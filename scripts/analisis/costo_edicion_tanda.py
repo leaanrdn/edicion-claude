@@ -453,16 +453,23 @@ def cierre_extras(info, tanda, seco):
             ("piloto plan de tokens", [sys.executable, str(Path(__file__).with_name("piloto_tokens.py")), tanda]),
             # 24-10 (§28): AVISO de autoría — quién tocó gates/cierre/motor + git diff --stat de esas rutas (nunca rojo)
             ("autoría del sistema", [sys.executable, str(RAIZ / "scripts/sistema/autoria_sistema.py")])]
+    # 11-11 (Leandro: «reportes de costo de absolutamente todo… desde el primer instante del análisis de REFS hasta la
+    # entrega»): el costo TOTAL de la renovada, por etapa y en % semanal → analisis/_costos/<T>-costo-total.md
+    if re.match(r"^[RH]\d{2}$", str(tanda), re.I):
+        cmds.insert(0, ("costo TOTAL de la renovada (REFS → entrega, % semanal)",
+                        [sys.executable, "-P", str(Path(__file__).with_name("costo_total_renovada.py")), tanda, "--guardar"]))
     for rotulo, cmd in cmds:
         print(f"\n--- {rotulo} ---")
         if seco:
             print("(--seco-cierre) ejecutaría: " + " ".join(cmd[1:]))
             continue
         try:
-            pr = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120,
-                                cwd=str(RAIZ), creationflags=SIN_VENTANA)
+            pr = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                timeout=300 if "TOTAL" in rotulo else 120, cwd=str(RAIZ), creationflags=SIN_VENTANA)
             out = (pr.stdout or pr.stderr or "sin salida").strip().split("\n")
-            print("\n".join(out[:5] if "piloto" in rotulo else (out[:30] if "autoría" in rotulo else out[-3:])) + (f"\n(rc {pr.returncode})" if pr.returncode else ""))
+            if "TOTAL" in rotulo:
+                out = out[:3] + out[-1:]
+            print("\n".join(out[:5] if "piloto" in rotulo else (out[:30] if "autoría" in rotulo else (out if "TOTAL" in rotulo else out[-3:]))) + (f"\n(rc {pr.returncode})" if pr.returncode else ""))
         except Exception as e:  # noqa: BLE001
             print(f"(aviso: {rotulo} no corrió: {e}; el cierre quedó bien)")
 

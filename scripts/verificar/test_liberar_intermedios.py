@@ -36,9 +36,9 @@ def f(rel, txt="x" * 2000):
 T = "FOUNDER/FOUNDER-H99-PRUEBA"
 E = f"{T}/ad1/edit"
 borrables = [f"{E}/av_nosubs_zoom.mp4", f"{E}/av_nosubs_cards_largo.mp4", f"{E}/final_txt_1.mp4", f"{E}/final_txt_2.mp4",
-             f"{E}/_old/pre-fv4/av_nosubs.mp4", f"{E}/_old/pre-verdes/av_nosubs_ORIGINAL.mp4",
-             f"{T}/_stock/q/pexels_11111.mp4"]
-quedan = [f"{E}/av_nosubs.mp4", f"{E}/av_nosubs_prebroll.mp4", f"{E}/av_nosubs_sin_zoom.mp4", f"{E}/av_nosubs_precards.mp4",
+             f"{E}/_old/pre-fv4/av_nosubs.mp4", f"{E}/_old/pre-verdes/av_nosubs_ORIGINAL.mp4"]
+quedan = [f"{T}/_stock/q/pexels_11111.mp4",          # 04-11: ni adoptado ni usado, pero es un CLIP B-ROLL («también guarda…»)
+f"{E}/av_nosubs.mp4", f"{E}/av_nosubs_prebroll.mp4", f"{E}/av_nosubs_sin_zoom.mp4", f"{E}/av_nosubs_precards.mp4",
           f"{E}/_compose/av_nosubs_ORIGINAL.mp4", f"{E}/final_txt.mp4", f"{E}/final.mp4",
           f"{E}/_old/pre-quitar-0101/av_nosubs_sin_zoom.mp4", f"{E}/_old/v1/final.mp4",
           f"{T}/_stock/q/pexels_22222.mp4",          # usado por la pieza (split.json)
@@ -62,11 +62,12 @@ tanda = DLF / T
 b, pr = LD.intermedios_de(tanda)
 lista = sorted(str(Path(p).relative_to(DLF)).replace("\\", "/") for v in b.values() for p, _ in v)
 chk("SECO: borraría EXACTAMENTE los intermedios", lista == sorted(borrables))
-chk("categorías: av_nosubs 2 · final_txt_N 2 · _old 2 · _stock 1",
-    [len(b[k]) for k in LD.CATS_INTER] == [2, 2, 2, 1])
+chk("categorías: av_nosubs 2 · final_txt_N 2 · _old 2 · _stock 0 (04-11: el clip de stock es b-roll y se guarda)",
+    [len(b[k]) for k in LD.CATS_INTER] == [2, 2, 2, 0])
 mot = {Path(p).name + "@" + Path(p).parent.name: w for p, _, w in pr}
+chk("stock ni adoptado ni usado: protegido como CLIP B-ROLL", "CLIP B-ROLL" in (mot.get("pexels_11111.mp4@q") or ""))
 chk("stock usado en split.json: protegido", any("pexels_22222" in k for k in mot))
-chk("stock adoptado al banco: protegido", mot.get("pexels_33333.mp4@q") == "adoptado al banco")
+chk("stock adoptado al banco: protegido", "pexels_33333.mp4@q" in mot)
 chk("stock citado sin extensión en el ledger: protegido", "pexels_55555.mp4@q" in mot)
 rc = LD.intermedios(["--intermedios", str(tanda)])
 chk("SECO no borra nada", rc == 0 and all((DLF / x).exists() for x in borrables))

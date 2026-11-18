@@ -1,0 +1,16 @@
+{
+ "fecha": "06-11",
+ "quien": "Leandro",
+ "cita": "lo de las canas lo mal interpretas tu, no eres capaz de percibir bien si alguien tiene canas o no. asi que olvidate porque no hay problema con el clip ni modelo",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔ Claude NO juzga canas en un frame (06-11)",
+ "reglas_texto": "Claude no percibe bien si una persona tiene canas o no en un cuadro generado: lo confunde con luz, reflejos o compresión. Al revisar clips/imágenes (consistencia de una estrella o avatar, «misma persona», control de un b-roll) NUNCA se reporta «salió más canoso», «el pelo más gris» o parecido como defecto, ni se descarta un clip o un cuadro por eso. Para decir si es la misma persona se usan rasgos estables (cara, anteojos, bigote, contextura, ropa) y si eso coincide, el clip está bien. Si Leandro pregunta por las canas, la respuesta es que eso lo ve él. No cambia la regla del 03-11 (los PROMPTS no nombran canas): ésa es sobre lo que se escribe, ésta sobre lo que Claude cree ver. Origen: el 06-11 Claude marcó el par 4 de la Fábrica H70–H73 (Alberto) como «más canoso, puede no pasar como el mismo»; Leandro: no había problema con el clip ni con el modelo.",
+ "skills": ["prompteo"],
+ "skill_texto": "⛔⛔ (06-11, Leandro) Claude NO juzga canas en un frame (no las percibe bien): nunca reportar «salió más canoso» como defecto ni descartar un clip por eso; misma persona = cara, anteojos, bigote, contextura, ropa. Detalle `reglas/PROMPTS-E-IMAGENES.md`.",
+ "recordatorio": "06-11 · Claude NO juzga canas en un frame (no las percibe bien): nunca se reporta «más canoso» como defecto de un clip → reglas/PROMPTS-E-IMAGENES.md",
+ "imprevisto": {
+  "sintoma": "Claude reporta que un clip generado salió «más canoso» / con el pelo más gris que la estrella o el avatar",
+  "causa": "Claude no percibe bien las canas en un cuadro (luz, reflejos, compresión): fue un falso defecto (par 4 Fábrica H70–H73, 06-11)",
+  "accion": "no se reporta ni se descarta por canas; misma persona = cara, anteojos, bigote, contextura, ropa (reglas/PROMPTS-E-IMAGENES.md 06-11)"
+ }
+}

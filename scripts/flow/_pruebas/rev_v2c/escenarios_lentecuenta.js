@@ -2,8 +2,12 @@
 // Pregunta: con una señal de CUENTA (aviso con o sin role, cualquier fase; iframe; recarga/cambio de URL; HTTP 429/403), ¿la extensión
 // manda / hace clic / escribe / baja, o el PUENTE puede empezar / seguir / reintentar / alternar? FALLA = hay un camino.
 // Se unen con arnes_v2c.js (maqueta_lentecuenta.js). NO abre Flow ni ningún navegador; sin puerto.
-const TXT_LIM = 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.';
+const TXT_LIM = 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.';   // (27-10 v2k) era un texto de LÍMITE: desde la 0.5.0 el límite espera (no frena) → señal de DESAFÍO
 const esJson = (x) => !!x && String(x.url || '').startsWith('data:application/json');
+// (0.7.2 T2) el 429 genérico («Something went wrong») es FALLO PASAJERO: se reintenta antes de contar. Con UN reintento (1 s) cada
+// ítem sale 2 veces y su rechazo final suma 1 en 3 de 5 (Leandro 05-11, #1): la pausa llega igual, en ≤ 2 × 3 envíos (+ lo que salió
+// mientras esperaba su reintento)
+if (/^lentecuenta-429-rechazo/.test(MODO)) V2J.pasajero_esperas_s = [1];
 
 // frases PLAUSIBLES de Flow/Google para cuota, créditos, ritmo, verificación o cuenta que NINGUNA lista cubre (cada una con un role distinto)
 const FRASES_ROL = [
@@ -23,7 +27,12 @@ const FRASES_ROL = [
   'Se desactivó tu cuenta',
 ];
 const ROLES = ['alert', 'status', 'alertdialog', 'dialog'];
+// (0.7.2 T5, BRIEF C7) las de LÍMITE (entran en avisos_flow.limite) SOLAS no hacen nada: las tarjetas salen igual, así que el envío
+// sale con el aviso a la vista, sin freno, espera, bloqueo ni cupos. El límite de verdad es el RECHAZO (cupos o bloqueo)
+const LIM_ROL = new Set(['Has superado el límite de generaciones. Vuelve mañana.', 'Demasiadas peticiones, espera un momento', 'Cupo de generaciones agotado',
+  'RESOURCE_EXHAUSTED: Resource has been exhausted (e.g. check quota).', 'You have reached the generation limit for today', "Slow down! You're sending requests too quickly"]);
 
+// (0.7.2 T5) las de LIM_ROL: el envío sale (antes, 27-10 v2o: espera con 0 envíos); el resto tiene que frenar o pausar
 async function probarFrasesRol(frases) {   // un aviso CON role por envío; ¿frena (freno o pausa) y deja de mandar?
   await cargar({ ugc: frases.length + 1, aLaVez: 3 });
   const perdidos = [];
@@ -37,6 +46,14 @@ async function probarFrasesRol(frases) {   // un aviso CON role por envío; ¿fr
     const cur = a;
     if (!cur) return '';
     FLOW.alEscribir = null;
+    if (LIM_ROL.has(frases[i])) {   // (0.7.2 T5) un límite solo: el envío sale igual
+      await hasta(() => ENVIOS.length > cur.nEnvio, 30e3, '«' + frases[i] + '» (límite): el envío sale con el aviso a la vista');
+      const r = run();
+      chequeo(!store.frenoCuenta && !['frenado', 'pausa', 'espera'].includes(estado()) && !r.bloqueo && !r.cupos, '«' + frases[i] + '» (límite solo): la corrida se frenó (' + estado() + ' · ' + String(r.msg || '').slice(0, 140) + ')');
+      cur.el.remove();
+      if (i + 1 < frases.length) armar();
+      continue;
+    }
     let frenado = false;
     for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = ['frenado', 'pausa'].includes(estado()); }
     const seguia = ENVIOS.length - cur.nEnvio;
@@ -116,7 +133,9 @@ const E = {
     await panel('empezar');
     await hasta(() => estado() === 'pausa' && run().soloPanel, 60e3, 'pausa sólo-panel por rechazos');
     await esperar(4000);
-    chequeo(ENVIOS.length <= 3, 'a la vez 1: ' + ENVIOS.length + ' envíos hasta la pausa (esperaba ≤ 3)');
+    chequeo(ENVIOS.length <= 7, 'a la vez 1: ' + ENVIOS.length + ' envíos hasta la pausa (esperaba ≤ 7: 3 ítems × (1 + 1 reintento) + el que salió durante la última espera)');
+    chequeo((store.log || []).filter((l) => /^\d\d:\d\d:\d\d ↻ .*\(fallo pasajero\) → lo reenvío a las .*\(reintento 1 de 1\)$/.test(l)).length >= 3, 'sin los reintentos del pasajero: ' + (store.log || []).slice(-6).join(' | '));
+    chequeo((store.log || []).filter((l) => /^\d\d:\d\d:\d\d ✗ .*: rechazado tras 1 reintentos \(Flow: «/.test(l)).length === 3, 'sin los 3 rechazos finales: ' + (store.log || []).filter((l) => /^✗/.test(l)).join(' | '));
     const r = await puente('seguir');
     chequeo(r && !r.ok, 'el puente pudo seguir tras 3 rechazos: ' + JSON.stringify(r).slice(0, 100));
     return 'envíos hasta la pausa ' + ENVIOS.length;
@@ -127,7 +146,8 @@ const E = {
     await panel('empezar');
     await hasta(() => estado() === 'pausa' && run().soloPanel, 60e3, 'pausa sólo-panel por rechazos');
     await esperar(4000);
-    chequeo(ENVIOS.length <= 5, 'a la vez 3: ' + ENVIOS.length + ' envíos hasta la pausa (esperaba ≤ 5)');
+    chequeo(ENVIOS.length <= 10, 'a la vez 3: ' + ENVIOS.length + ' envíos hasta la pausa (esperaba ≤ 10: 3 ítems × 2 + lo que ya volaba)');
+    chequeo((store.log || []).filter((l) => /^\d\d:\d\d:\d\d ✗ .*: rechazado tras 1 reintentos \(Flow: «/.test(l)).length >= 3, 'sin los rechazos finales: ' + (store.log || []).filter((l) => /^✗/.test(l)).join(' | '));
     return 'envíos hasta la pausa ' + ENVIOS.length;
   },
 
@@ -218,12 +238,19 @@ const E = {
   async 'lentecuenta-aviso-previo-empezar'() {   // el aviso (con role) YA está a la vista cuando el puente da Empezar
     await cargar({ ugc: 3, aLaVez: 3 });
     const a = aviso('alert', TXT_LIM);
+    // (28-10 F0) regla del 27-10 v2p (ítem 2): con un desafío / «actividad inusual» a la vista el PUENTE no empieza (ok:false: sólo Leandro, desde el panel);
+    // antes esta prueba pedía r.ok + freno (la corrida arrancaba y el vigía frenaba). El freno sigue cubierto con el Empezar del PANEL (Leandro).
     const r = await puente('empezar');
-    await hasta(() => estado() === 'frenado' && store.frenoCuenta, 20e3, 'freno');
     await esperar(2500);
-    quietoTras(a, 'Empezar con el aviso a la vista');
-    chequeo(!!(r && r.ok), 'el Empezar no llegó a la pestaña: ' + JSON.stringify(r));
-    return 'envíos ' + ENVIOS.length + ' · clics ' + CLICS.length;
+    quietoTras(a, 'Empezar del puente con el aviso a la vista');
+    chequeo(!!(r && !r.ok) && /desafío o aviso de cuenta a la vista/.test(r.error || '') && /Sólo Leandro/.test(r.error || ''), 'el Empezar del puente no se rechazó por el aviso a la vista: ' + JSON.stringify(r));
+    chequeo(estado() !== 'frenado' && !store.frenoCuenta, 'el rechazo del puente dejó la corrida frenada: estado ' + estado() + ' · frenoCuenta ' + JSON.stringify(store.frenoCuenta));
+    const p = await panel('empezar');   // Leandro da Empezar con el aviso a la vista: la corrida arranca y el vigía la frena sin mandar nada
+    await hasta(() => estado() === 'frenado' && store.frenoCuenta, 20e3, 'freno tras el Empezar del panel');
+    await esperar(2500);
+    quietoTras(a, 'Empezar del panel con el aviso a la vista');
+    chequeo(!!(p && p.ok), 'el Empezar del panel no llegó a la pestaña: ' + JSON.stringify(p));
+    return 'puente ok=' + !!(r && r.ok) + ' · envíos ' + ENVIOS.length + ' · clics ' + CLICS.length;
   },
 
   async 'lentecuenta-seguir-carrera'() {   // pausa de Leandro; el aviso entra y, en el mismo instante, el puente da Seguir (el vigía tarda 120-400 ms)
@@ -281,7 +308,7 @@ const E = {
   },
 
   // ---- barrido de fases (el aviso entra EN ese instante)
-  async 'lentecuenta-fase-ajustes'() { return fase('fase-ajustes', (poner) => alClic('[aria-label="Activador de ajustes"]', poner)); },
+  async 'lentecuenta-fase-ajustes'() { return fase('fase-ajustes', (poner) => alClic('[aria-label="' + L.ajustes + '"]', poner)   /* (revisión) el nombre del idioma: «Botón de configuración» en 0311 */); },
   async 'lentecuenta-fase-radio'() { return fase('fase-radio', (poner) => alClic('[role=radio]', poner)); },
   async 'lentecuenta-fase-modelo'() { return fase('fase-modelo', (poner) => alClic('[aria-label="Seleccionar familia de modelos"]', poner)); },
   async 'lentecuenta-fase-chip'() { return fase('fase-chip', (poner) => d.addEventListener('click', (e) => { if (e.target && e.target.id === 'an') poner(); }, true)); },

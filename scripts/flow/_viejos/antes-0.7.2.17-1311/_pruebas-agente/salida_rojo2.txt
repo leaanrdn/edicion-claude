@@ -1,0 +1,9 @@
+VEREDICTO cu-a3-empezar-limpio FALLA · run.cuenta tras el Empezar 2: leannnroldan, leaaroldan · vid@leannnroldan…55fc9d · vid@leaaroldan…7a8b90 · vid@leaaroldan…7a8b90 (54 s)
+  - la corrida 2 arrastró run.cuenta de la 1 (leannnroldan) después del Empezar: vi leannnroldan@gmail.com, leaaroldan@gmail.com
+VEREDICTO bl-limite-unica FALLA · leaaroldan 4 · otras 0 · No encuentro el botón «Nuevo proyecto» en la lista de proyectos de lean.rldn (y no hay ningún «MentraLabs»): ¿ (222 s)
+  - ⏱ no pasó: la pausa final del bloqueo (sólo panel) (run pausa · No encuentro el botón «Nuevo proyecto» en la lista de proyectos de lean.rldn (y no hay ningún «MentraLabs»): ¿cambió Flo)
+  - cambió de cuenta (esperaba 0): ["https://flow.google.com/u/1/?hl=es","https://flow.google.com/u/2/?hl=es"]
+  - sin «— no hay otra cuenta con saldo y sin límite»: ↻ paso a la cuenta lean.rldn (/u/1/) | 🔎 ext.cuenta.boton_css: original | · en /u/1/ está leannnroldan, no lean.rldn | ↻ paso a la cuenta lean.rldn (/u/2/) | 🔎 ext.cuenta.boton_css: original | 👤 Cuenta: lean.rldn (/u/2/) · lang «es-419» | 🔎 ext.proyecto.lista_css: original | PAUSA: No encuentro el botón «Nuevo proyecto» en la lista de proyectos de lean.rldn (y no hay ningún «MentraLabs»): ¿cambió Flow? Crealo vos y tocá Seguir
+  - A1: la pausa final no es la del bloqueo (sólo panel): pausa · No encuentro el botón «Nuevo proyecto» en la lista de proyectos de lean.rldn (y no hay ningún «MentraLabs»): ¿cambió Flow? Crealo vos y tocá Seguir · soloPanel null
+  - run.bloqueo: {}
+FIN

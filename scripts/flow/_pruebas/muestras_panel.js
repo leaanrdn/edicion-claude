@@ -25,6 +25,19 @@ const MUESTRAS = [
   ['pausa3', 4, 'pausa-3-de-5', '4 · Pausa: 3 rechazos de 5', 'ambar'],
   ['dudoso', 5, 'dudoso', '5 · Dudoso esperando a Leandro', 'ambar'],
   ['terminado', 6, 'terminado', '6 · Terminado con resumen', null],
+  ['multicuenta', 7, 'multicuenta-corriendo', '7 · 0.7.1: corriendo en una cuenta', null],
+  ['rota', 8, 'rota-de-cuenta', '8 · 0.7.1: cambia de cuenta por saldo', null],
+  ['duracion', 9, 'pausa-duracion', '9 · 0.7.1: pausa «sin duración»', null],
+  ['fuera', 10, 'fuera-de-flow', '10 · 0.7.1: quedó fuera de Flow', 'ambar'],
+  // (0.7.2 T1, BRIEF §2.13 / §2.11) el cartel con título corto + texto de Flow + motivo largo, y la fila con el %
+  ['duracion072', 11, 'pausa-duracion-072', '11 · 0.7.2: «⏸ Sin duración» con cartel', 'ambar'],
+  ['fuera072', 12, 'fuera-de-flow-072', '12 · 0.7.2: «⏸ Fuera de Flow» con cartel', 'ambar'],
+  ['pausa3c', 13, 'pausa-3-de-5-072', '13 · 0.7.2: «⏸ 3 rechazos de 5» + texto de Flow', 'ambar'],
+  ['pedida', 14, 'pausa-pedida-072', '14 · 0.7.2: pausa pedida (sin cartel)', null],
+  ['rara', 15, 'error-que-no-conozco-072', '15 · 0.7.2: «⏸ Error de Flow que no conozco»', 'ambar'],
+  ['bloqueo', 16, 'bloqueo-inusual-072', '16 · 0.7.2: bloqueo por actividad inusual (T3)', 'ambar'],
+  ['fila072', 17, 'filas-con-pct-072', '17 · 0.7.2: filas con «NN %», en cola, reintento y % quieto', null],
+  ['enlimite072', 18, 'cuenta-en-limite-072', '18 · 0.7.2: una cuenta «en límite» de los videos (T3)', null],
 ];
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -107,6 +120,8 @@ function medir(png) {
       await page.goto(ENVOLTORIO + '?m=' + n + '#' + estado, { waitUntil: 'load' });   // ?m= fuerza carga nueva (sólo el #hash no recarga)
       await page.waitForFunction(() => window.ColaFlow && document.getElementById('estado') && document.getElementById('estado').textContent.length > 0, { timeout: 10000 });
       await esperar(400);   // pintar() + tipografías
+      if (n >= 7) await page.evaluate(() => { const r = document.getElementById('registro'); if (r) r.open = true; });   // (0.7.1) el registro a la vista
+      await esperar(150);
       const dom = await page.evaluate(() => {
         const c = document.getElementById('cartel');
         return {
@@ -128,7 +143,7 @@ function medir(png) {
       if (m.ancho !== ANCHO * ESCALA) fallas.push(`${estado}: ancho ${m.ancho} px (esperaba ${ANCHO * ESCALA})`);
       if (kb < 20 || m.desvio < 12 || m.pctDistinto < 3) fallas.push(`${estado}: parece vacía (${kb.toFixed(0)} KB, desvío ${m.desvio.toFixed(1)}, ${m.pctDistinto.toFixed(1)} % distinto del fondo)`);
       hechas.push({ estado, rotulo, destino, png, ...m, kb, cartel: dom.cartel, textoCartel: dom.textoCartel, filas: dom.filas });
-      console.log(`${n} ${estado.padEnd(9)} ${m.ancho}×${m.alto} px · ${kb.toFixed(0)} KB · desvío ${m.desvio.toFixed(1)} · ${m.pctDistinto.toFixed(1)} % ≠ fondo · ${dom.filas} filas · cartel ${dom.cartel || '—'}${dom.textoCartel ? ' «' + dom.textoCartel.slice(0, 70) + '»' : ''} → ${destino}`);
+      console.log(`${n} ${estado.padEnd(11)} ${m.ancho}×${m.alto} px · ${kb.toFixed(0)} KB · desvío ${m.desvio.toFixed(1)} · ${m.pctDistinto.toFixed(1)} % ≠ fondo · ${dom.filas} filas · cartel ${dom.cartel || '—'}${dom.textoCartel ? ' «' + dom.textoCartel.slice(0, 70) + '»' : ''} → ${destino}`);
     }
     if (errores.length) fallas.push('errores de JS en la página: ' + errores.slice(0, 3).join(' | '));
     // ---------------------------------------------------------------- hoja con las 6 (3 × 2): HTML temporal file:// que
@@ -157,6 +172,6 @@ function medir(png) {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
   if (bloqueados.length) console.log('pedidos cortados (no file:/data:): ' + bloqueados.slice(0, 5).join(' · '));
-  console.log('VEREDICTO muestras', fallas.length ? 'FALLA\n  - ' + fallas.join('\n  - ') : 'OK (6 + hoja)');
+  console.log('VEREDICTO muestras', fallas.length ? 'FALLA\n  - ' + fallas.join('\n  - ') : 'OK (' + MUESTRAS.length + ' + hoja)');
   process.exit(fallas.length ? 1 : 0);
 })();

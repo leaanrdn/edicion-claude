@@ -1,0 +1,129 @@
+{
+ "notas": [
+  "Doc de bloques de **H75** · tanda PROPIA de 4 piezas · CONSCIENTES DEL PROBLEMA (Leandro 12-11) · tanda de MEDICIÓN de Flow. Guión: `mentra-h75-jueves-4.md`.",
+  "Cliente promedio = 45: todo avatar en cuadro de 40 a 55, sin canas, argentino/a. Avatares = archivos sueltos de `Downloads/AVATARS/`, uno por pieza (c1 DANIEL · c3 PATRICIA · c4 WALTER); c2 no tiene persona en cuadro. Cada madre de a-roll lleva avatar + `productoMentra.png`, con el gotero visible; en H75 no hay excepciones.",
+  "c1 = pizarrón con cara (sin b-roll) · c2 = voz sobre b-roll mudo (8 clips) · c3 = dualcast con split en el hook · c4 = talking-head con cartel. La ENDCARD se recicla de H74 (`[ENDCARD]` = `solo_edicion`): no se genera."
+ ],
+ "broll": [],
+ "broll_files": [
+  "_raw/broll-c2.json",
+  "_raw/broll-c3.json",
+  "_raw/broll-c4.json"
+ ],
+ "creativos": {
+  "1": {
+   "titulo": "1 · TALKING-HEAD · PIZARRÓN CON CARA · PROFESOR 48 · «Acostumbrarte al pitido está sobrevalorado»",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "MALE",
+   "edad": 48,
+   "avatar": "h DANIEL(36).png",
+   "imagenes": [
+    [
+     "Profe en la pizarra",
+     "madre",
+     "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 48 años, sin canas, camisa celeste arremangada, de pie en su aula vacía junto a una pizarra blanca grande; con una mano sostiene un frasco de gotero Mentra a la altura del pecho con la etiqueta a cámara y con la otra señala la pizarra, sin marcador ni tiza en ninguna mano. En la pizarra, un dibujo a marcador negro: un oído de perfil grande al centro, con ondas en zigzag en MARCADOR ROJO saliendo de adentro y el rótulo PITIDO arriba. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. mira a cámara, tranquilo. no ui. no blur."
+    ],
+    [
+     "La sangre",
+     "derivada",
+     "Sobre «Profe en la pizarra»: misma aula, pizarra, encuadre, luz, el mismo hombre y el mismo frasco. NADA SE REDIBUJA. Se suma SOLO una flecha curva en MARCADOR ROJO que llega al oído desde un manojo de venitas finas dibujadas, con el rótulo POCA SANGRE. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Las tres flechas",
+     "derivada",
+     "Sobre «La sangre»: misma aula, pizarra, encuadre, luz, hombre y frasco. NADA SE REDIBUJA. La flecha de las venitas queda sin rótulo; se suman SOLO dos flechas rojas al oído, rotuladas NERVIO y ESTRÉS. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Las hojas",
+     "derivada",
+     "Sobre «Las tres flechas»: misma aula, pizarra, encuadre, luz, hombre y frasco. NADA SE REDIBUJA. Las flechas quedan sin rótulo; se suman SOLO una hoja de ginkgo y una de melisa en MARCADOR VERDE, rotulada GINKGO. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Tres tildes",
+     "derivada",
+     "Sobre «Profe en la pizarra»: misma aula, encuadre, luz, el mismo hombre y el mismo frasco. La pizarra ahora está borrada y tiene un DIBUJO nuevo: tres tildes grandes en MARCADOR VERDE, una debajo de la otra, SIN NINGUNA LETRA ni número. no ui. no blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 0,
+    "DOLOR": 1,
+    "SEMILLA DE CONSECUENCIA": 2,
+    "PRODUCTO": 3,
+    "PRUEBA SOCIAL": 3,
+    "OFERTA + CTA": 4
+   },
+   "solo_edicion": {
+    "ENDCARD · OFERTA": "se recicla la endcard de H74 (imagen y Push in ya generados, no se genera): titular «Bajale el volumen al pitido.» · ✅ 60 días de garantía · ✅ Envío gratis · ✅ 3 cuotas sin interés · barra «Tocá el botón de MÁS INFORMACIÓN»."
+   },
+   "nota": "PIZARRÓN CON CARA (formato-pizarra): él en cuadro, la mano que señala, el frasco Mentra en la otra, el dibujo que avanza: oído + ondas → la flecha de la sangre → nervio y estrés → las hojas → tres tildes. **Sin b-roll.** Subtítulos arriba para no tapar el dibujo; transiciones sólo de luz; el cartel no va en la banda del mentón. ADJUNTAR EN FLOW (madre): `Downloads/AVATARS/h DANIEL(36).png` + `Downloads/AVATARS/productoMentra.png`. Al generar: mirar que PITIDO, POCA SANGRE, NERVIO, ESTRÉS y GINKGO salgan EXACTOS (Nanobanana traduce) y que no aparezca marcador en la mano.",
+   "relleno": {
+    "HOOK": "Te lo digo en serio.",
+    "OFERTA + CTA": "Escuchá bien lo que te digo.",
+    "ENDCARD · OFERTA": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Así es."
+   },
+   "senalar": {
+    "DOLOR": "sangre"
+   }
+  },
+  "2": {
+   "titulo": "2 · FACELESS · VO SOBRE B-ROLL · «Esto es para vos, si ya te resignaste» (voz de mujer de 45, la graba Leandro)",
+   "genero": "FEMALE",
+   "edad": 45,
+   "vo_sobre_broll": true,
+   "solo_edicion": {
+    "ENDCARD · OFERTA": "se recicla la endcard de H74 (imagen y Push in ya generados, no se genera): titular «Bajale el volumen al pitido.» · ✅ 60 días de garantía · ✅ Envío gratis · ✅ 3 cuotas sin interés · barra «Tocá el botón de MÁS INFORMACIÓN»."
+   },
+   "nota": "VO SOBRE B-ROLL MUDO: una sola lectura corrida en ElevenLabs (la graba Leandro), voz de mujer de 45; nadie aparece a cámara. Ocho planos mudos: 01 la oreja sobre la almohada (abre, pantalla completa) · 02 3D del nervio · 03 la mano sobre la oreja · 04 3D golden del nervio al cerebro · 05 3D de la mielina · 06 el frasco en la mesita (adjuntar `productoMentra.png`) · 07 3D sublingual · 08 el dormitorio al amanecer. Ningún plano muestra la cabeza: ningún avatar adjunto. Subtítulo estándar de la casa; música cama."
+  },
+  "3": {
+   "titulo": "3 · DUALCAST · QA · ADMINISTRATIVA 44 · el dormitorio de noche",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "FEMALE",
+   "edad": 44,
+   "avatar": "m PATRICIA(22).png",
+   "imagen": "Ella en la cama",
+   "prompt": "ugc, iphone shot. MISMA mujer de la foto adjunta PERO de 44 años, sin canas, buzo gris, sentada en su cama de noche, sostiene frasco de gotero Mentra al pecho, etiqueta a cámara. mira a cámara, cansada.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 44
+   },
+   "solo_edicion": {
+    "ENDCARD · OFERTA": "se recicla la endcard de H74 (imagen y Push in ya generados, no se genera): titular «Bajale el volumen al pitido.» · ✅ 60 días de garantía · ✅ Envío gratis · ✅ 3 cuotas sin interés · barra «Tocá el botón de MÁS INFORMACIÓN»."
+   },
+   "escena": {
+    "HOOK": "SPLIT 50/50: arriba el reloj de la mesita con las 3:12 (b-roll c3-B01), abajo el a-roll de ella en la cama. Se abre a full al terminar el bloque."
+   },
+   "nota": "ADJUNTAR EN FLOW (madre): `Downloads/AVATARS/m PATRICIA(22).png` + `Downloads/AVATARS/productoMentra.png`. El mismo dormitorio de noche en todo el a-roll. La VO es su marido (hombre ~44, fuera de cuadro, otra persona: no lleva imagen); él pregunta en los bloques 1, 2, 4 y 5 y el 6 lo cierra ella sola. Split 50/50 en EDICIÓN sobre el hook, el clip a-roll se genera full frame. Madre con el gotero visible.",
+   "relleno": {
+    "HOOK": "Tal cual.",
+    "OFERTA + CTA": "Te lo cuento tal cual es.",
+    "ENDCARD · OFERTA": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa."
+   }
+  },
+  "4": {
+   "titulo": "4 · TALKING-HEAD · cartel · ELECTRICISTA 50 · la camioneta de laburo",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "MALE",
+   "edad": 50,
+   "avatar": "h WALTER.jpeg",
+   "imagen": "Electricista en la camioneta",
+   "prompt": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 50 años, sin canas, campera azul, sentado al volante de su camioneta de noche, sostiene frasco de gotero Mentra al pecho, etiqueta a cámara. mira a cámara, cansado.",
+   "solo_edicion": {
+    "ENDCARD · OFERTA": "se recicla la endcard de H74 (imagen y Push in ya generados, no se genera): titular «Bajale el volumen al pitido.» · ✅ 60 días de garantía · ✅ Envío gratis · ✅ 3 cuotas sin interés · barra «Tocá el botón de MÁS INFORMACIÓN»."
+   },
+   "nota": "ADJUNTAR EN FLOW (madre): `Downloads/AVATARS/h WALTER.jpeg` + `Downloads/AVATARS/productoMentra.png`. Abre con el cartel «EL ERROR DE CADA NOCHE» (edición) sobre él en la camioneta, desde el frame 0; es el único arranque en a-roll de la tanda. En el bloque del producto él hace el gesto del gotero (sin mostrar cantidad); el 3D sublingual cae sobre «gotero debajo de la lengua». Madre con el gotero visible.",
+   "relleno": {
+    "HOOK": "Es más común de lo que parece.",
+    "OFERTA + CTA": "Esto lo tendría que saber todo el mundo. Tal cual.",
+    "ENDCARD · OFERTA": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Mirá lo que te estoy diciendo."
+   }
+  }
+ },
+ "notas_final": [
+  "**Generación:** a-roll Veo 3.1 Lite LP ×2 · b-roll ×1 · imágenes Nano Banana. **Endcard:** reciclada de H74 en las cuatro piezas (`solo_edicion`): no se genera.",
+  "**SPLIT (c3):** el split 50/50 se compone en EDICIÓN sobre el hook (c3-B01 arriba) y se abre a full al terminar; el clip se genera full frame."
+ ]
+}

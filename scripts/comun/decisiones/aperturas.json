@@ -55,6 +55,17 @@
       "flags": ["--apertura", "zoom_punch", "--zoom-kf", "punch_v03"],
       "whoosh": false,
       "nota": "RECURSO PUNCH de v03 (zoom seco en 1 cuadro, se queda, vuelve de golpe) reutilizable en la apertura o más adelante; los tiempos T:HOLD los pone quien lo use (`--punch-en`)."
+    },
+    "enfoque": {
+      "flags": ["--apertura", "enfoque"],
+      "whoosh": true,
+      "blur_px": 25,
+      "cuadros": 12,
+      "forma": [[0.0, 1.0], [0.375, 1.0], [0.625, 0.48], [0.875, 0.24], [1.0, 0.0]],
+      "sigma_por_px": 0.5,
+      "whoosh_db": -6,
+      "_fuente": "XCEPTION 17-11 P5b (técnica A03, _recursos-xception/CATALOGO-Y-PLAN.md): ficha 27 R1 medida a 30 fps = desenfoque gaussiano de 25 px de 0 a 0,10 s (cuadros 0-3), 12 px a 0,17 s (cuadro 5), 6 px a 0,23 s (cuadro 7), nítido a 0,27 s (cuadro 8); `forma` = esos puntos como [cuadro/cuadros, px/blur_px]. Los «px» son el RADIO del desenfoque: el cuadro 0 de edicion/videos/27_araaprudente.mp4 mide sigma ≈ 13 (Laplaciano multiescala contra el último cuadro nítido desenfocado a sigma conocida) -> sigma = px · sigma_por_px (0,5). Misma técnica en 28·R1, 19·R1 y 27·R10.",
+      "nota": "FOCUS-PULL en el cuadro 0: el a-roll arranca desenfocado y se enfoca en 8 cuadros (0,27 s), sin escala ni movimiento (fx_pass --apertura enfoque, pre-paso con la forma de whip). Whoosh SUAVE: el Fast Whoosh de siempre a whoosh_db (-6 dB) sobre --sfx-vol («apertura sin whoosh = sin apertura»). 17-11 (Leandro, MUESTRA P5b: «arreglá el defecto y que el borroso dure un poquito más»): `cuadros` 8 -> 12 (0,27 -> 0,40 s; la `forma` se estira igual: borroso pleno ~5 cuadros y se enfoca) y el TEXTO queda NÍTIDO desde el cuadro 0: editar.py pasa `--base-sin-texto edit/av_nosubs.mp4` y fx_pass desenfoca sólo la base (el texto = render − base, se pega encima). Test: scripts/verificar/test_enfoque_texto_nitido.py."
     }
   },
   "alias": {
@@ -66,7 +77,9 @@
     "corte-seco": "corte_seco",
     "ninguna": "sin",
     "off": "sin",
-    "none": "sin"
+    "none": "sin",
+    "focus-pull": "enfoque",
+    "focus_pull": "enfoque"
   },
   "arranques_propios": ["split", "texto_detras", "inserts", "broll_full"],
   "tipo_para_arranque_propio": "sin",

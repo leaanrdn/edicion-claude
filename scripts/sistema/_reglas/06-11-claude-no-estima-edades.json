@@ -1,0 +1,16 @@
+{
+ "fecha": "06-11",
+ "quien": "Leandro",
+ "cita": "además de mal percibir las canas, mal percibes las edades. por lo generales las edades de referncia son de entre 40 y 60. 2 menores levemente menores a 40 (ricarod y gustavo)",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔ Claude NO estima edades a ojo: las infla (06-11)",
+ "reglas_texto": "Claude percibe mal la edad de una persona en un cuadro y la SUBE. En los docs H70–H73 escribió 63–70 años a personas que, según el análisis de la referencia (`REPLICAS-LEAN/_referencias/_analisis/<REF>_PLANOS.json`, persona.edad), tienen 35–50: Alberto y Beatriz (S07) iban como 70, Elsa 63, Susana 66, Jorge 63. Leandro 06-11: las personas de las referencias por lo general tienen entre 40 y 60 años; dos están apenas por debajo de 40 (Ricardo, a-roll de H72 c7, y Gustavo, a-roll de H71 c3). Cómo aplicarlo: la edad de un prompt de réplica (avatar, b-roll, estrella de la Fábrica) sale del rango del análisis de ese plano o de lo que diga Leandro, NUNCA del ojo de Claude; una edad fuera de 40–60 se confirma con Leandro antes de escribirla. Complementa la regla 30-09 (el avatar tiene el sexo y la edad de la referencia: esta dice de dónde sale la edad) y la del 06-11 sobre canas (Claude tampoco las percibe). Lo ya generado no se toca.",
+ "skills": ["prompteo"],
+ "skill_texto": "⛔⛔ (06-11, Leandro) Claude NO estima edades a ojo (las infla: puso 63–70 a gente de 40–60). Edad de una réplica = rango de `<REF>_PLANOS.json` (persona.edad) o lo que diga Leandro; las refs suelen ser de 40–60 (Ricardo y Gustavo, apenas < 40). Fuera de 40–60 → confirmar con Leandro. Detalle `reglas/PROMPTS-E-IMAGENES.md`.",
+ "recordatorio": "06-11 · Claude NO estima edades a ojo (las infla): edad de réplica = rango de <REF>_PLANOS.json o Leandro; refs por lo general 40–60 → reglas/PROMPTS-E-IMAGENES.md",
+ "imprevisto": {
+  "sintoma": "prompts de réplica con personas de 63–70 años cuando la referencia muestra gente de 40–60",
+  "causa": "Claude estimó la edad a ojo y la infla (docs H70–H73: Alberto/Beatriz 70 contra 35-50 del análisis)",
+  "accion": "edad = rango persona.edad de <REF>_PLANOS.json o Leandro; fuera de 40–60 se confirma (reglas/PROMPTS-E-IMAGENES.md 06-11)"
+ }
+}

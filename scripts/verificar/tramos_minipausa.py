@@ -22,6 +22,9 @@ En `cierre_pieza.py` corre como AVISO hasta probarlo sobre las piezas entregadas
 03-11 (F2 «controles bien de entrada», OK de Leandro): la regla de los BORDES DE B-ROLL vive en el que arma/compone (`plan_broll.py`
 ancla al borde · `split_aroll.py` / `anclar_broll.py` al cuadro y al corte); acá queda la ALARMA. `--alarma` (lo que corre el cierre):
 sale 1 SÓLO si un borde de B-ROLL cae en plena voz; zooms / presets / «sin compartir» se imprimen como info y no ensucian el cierre.
+17-11 (Leandro «si, pasalo», ritmo Magic Clean): el borde de B-ROLL se ancla a PALABRAS, no a la minipausa → «en plena voz» =
+el borde PARTE una palabra (dentro de [s + tol, e − tol]); en cualquier hueco entre dos palabras está bien. Zooms / presets siguen
+con el borde de minipausa / corte / fin de oración.
 Los RECORTES internos de una toma (silencio quitado por el build = la minipausa que la onda ya no muestra) son borde «corte»
 (`cortes_aroll.cortes`, la misma lista que `bordes_broll`): antes daban «en plena voz» b-rolls que entraban justo en el salto.
 """
@@ -41,6 +44,7 @@ import linea_tiempo as LT  # noqa: E402
 import pausas_audio as PA  # noqa: E402
 sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 import cortes_aroll as CA  # noqa: E402
+import tope_broll as TB  # noqa: E402
 
 
 def _tanda(proy):
@@ -222,6 +226,16 @@ def analizar(proy, pieza, db=20.0, min_ms=50.0, tol=0.08, presets=None):
     viol, viol_broll = [], []
     for x in rec:
         for t, lado in ((x["t0"], "entra"), (x["t1"], "sale")):
+            if x["k"] == "broll":
+                # 17-11 (Leandro «si, pasalo», ritmo Magic Clean): el b-roll se ancla a PALABRAS (entra 0,04 s antes de la 1.ª,
+                # sale 0,10 s después de la última — `tope_broll.ventana_ancla`), no a la minipausa → «en plena voz» SÓLO si el
+                # borde PARTE una palabra (`tope_broll.parte_palabra`); en el hueco entre dos palabras está bien
+                pw = TB.parte_palabra(t, W, tol)
+                if pw is not None and tol < t < fin - tol:
+                    viol.append(f"broll «{x['nombre']}»{(' [' + x['modo'] + ']') if x['modo'] else ''} {lado} en {t:.2f} s EN PLENA VOZ "
+                                f"(parte «{pw['text']}» {pw['s']:.2f}-{pw['e']:.2f})")
+                    viol_broll.append(viol[-1])
+                continue
             if not _en_borde(t, Bs, fin, tol):
                 c = _cercano(t, Bs)
                 dd = 0 if c is None else (0 if c["lo"] <= t <= c["hi"] else min(abs(c["lo"] - t), abs(c["hi"] - t)))

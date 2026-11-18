@@ -187,7 +187,7 @@ def estado_pieza(tanda_dir, folder, cfg, logs):
     sb = editar.storyboard_de(d)
     r["vo_sobre_broll"] = bool(sb)
     pcfg = cfg.ed.get(folder, {}) if isinstance(cfg.ed.get(folder), dict) else {}
-    if sb and not pcfg.get("sin_voz") and not any(f.suffix.lower() in AUDIO_VO for f in d.iterdir() if f.is_file()):
+    if sb and not cfg.sin_voz(folder) and not any(f.suffix.lower() in AUDIO_VO for f in d.iterdir() if f.is_file()):
         r["falta"].append("falta VO (.mp3/.m4a/.wav)")
     # declaraciones
     r["declarado"] = sorted(k for k in pcfg if DECL.match(k))
@@ -394,6 +394,16 @@ def main(argv):
     est = ("sí" if b["publicado"] else f"armado, NO publicado ({b['copiados']}/{b['total']})" if b["armado"]
            else "no armado")
     L.append(f"Banco publicado: {est}" + (f" ({b['copiados']}/{b['total']} en el banco)" if b["publicado"] else ""))
+    # 14-11 (Ola 1 · ítem 3): `qa_clips` ya no frena la pieza; sus rojos (del clip/doc) quedan en la lista de la tanda
+    # y el coordinador los ve ACÁ (regenerar o declarar `_cierre_clips`). Misma declaración que lee editar.py.
+    try:
+        sys.path.insert(0, str(EDIC / "scripts"))
+        from comun import qa_clips_tanda as QT
+        ab = QT.pendientes(tanda_dir, lambda p: bool(editar.cierre_declarado(cfg, p, "clips")))
+        if ab:
+            L.append(f"Clips a decidir (qa_clips): {', '.join(ab)} → {tanda_dir / QT.LISTA}")
+    except Exception:  # noqa: BLE001 — el estado nunca se cae por esto
+        pass
     print("\n".join(L))
     return 0
 

@@ -1,0 +1,207 @@
+{
+  "notas": [
+    "Doc de bloques de **H73** · RÉPLICAS de 5 winners de «Videos de Lean» (Gonza, artifact, 06-11): O01 · O03 · O05 · O07 · O09. TEXTO DEL CLIENTE verbatim.",
+    "De la referencia se copia la FORMA; el contenido de cada plano es lo que dice NUESTRO guión. Su producto pasa a frasco de gotero Mentra. La noche vale; la calle no. Nunca canas.",
+    "c1 = fundadora a cámara en escritorio. c2 = dueño a cámara en el depósito. c3 = dueña en otro depósito, con 3 imágenes (madre, caja, frasco). c4 = mujer con libreta que va sumando la cuenta, 5 imágenes. c5 = mujer con vasos SÍ/NO, sin b-roll."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de O01 — Fundador avisa que hay copias (founder a cámara en escritorio)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 42,
+      "imagen": "Julieta",
+      "prompt": "ugc, iphone shot. Mujer argentina 42 años, pelo castaño ondulado a los hombros, camisa de lino verde salvia, sentada en su escritorio con laptop y biblioteca, mira a cámara, manos juntas sobre la mesa, serena, plano medio, no text.",
+      "objeto_en_mano": false,
+      "winner": "O01",
+      "nota": "Referencia `O01` (89 s, 9 planos): FUNDADORA a cámara en su escritorio, toma larga fija (plano medio, cabeza a manos, manos juntas sobre la mesa, luz de ventana). JULIETA, FEMALE 42, pelo castaño oscuro teñido ondulado a los hombros, sin canas ni lentes, camisa de lino verde salvia, escritorio de madera clara con laptop y biblioteca con carpetas, ventana a la izquierda; la ref es mujer ~40 de blusa crema: manda la ref (el texto del cliente no dice sexo ni edad). Sin objeto en mano: el a-roll nunca sostiene el frasco (los planos de frasco son b-roll de manos). Si Gonza graba él mismo, el prompt de avatar se saltea y el resto del doc no cambia (planos, b-roll, cards, carteles y tiempos igual). 4 b-roll VIDEO (broll-c1.json): P03 manos que abren el frasco en [PRODUCTO 1/3], P04 detalle macro del frasco original y P05 original junto a un pote genérico en [PRODUCTO 2/3], P09 manos con el frasco en [PRODUCTO 3/3] (racha P03-P05 de ≈10 s sin persona: manda la ref, se replica). CARDS de edición (las arma Claude, PNG 1080 px, sin marcas, logos ni nombres reales de sitios, ni Mercado Libre aunque lo diga la voz): (1) publicación trucha única con cruz roja, insert abajo ~77 % de ancho, en la 1.ª mitad de [DOLOR 1/2]; (2) grilla de 6 publicaciones truchas con una cruz roja grande, mismo insert, en [DOLOR 2/2]; (3) sello circular «60 días de garantía» arriba a la derecha sobre el b-roll P09, estático, en [PRODUCTO 3/3]; (4) placa de la oferta «3x2 / Envío gratis / 3 cuotas sin interés» (caja oscura, texto blanco), insert abajo, en [OFERTA 1/2]; (5) captura de la tienda oficial genérica de Mentra (sin URL ni dominio), insert abajo, en [OFERTA 2/2], y después «Tocá acá abajo» + flecha ↓ blanca sobre el a-roll, abajo, centrado. Cartel inicial = TEXTO HOOK del cliente verbatim, estático, 0-3 s, en oración, 3 renglones ≤22 caracteres: «Hay copias de Mentra» / «para el zumbido en» / «el oído dando vueltas» (la ref no tiene cartel de hook). ALTERNATIVA para Leandro: «HAY COPIAS DE / MENTRA» en MAYÚSCULA, 2 renglones. Subtítulo: la ref lo trae blanco con borde negro al centro, 2 renglones; en la casa rige el sub estándar. Cortes secos, sin luz; música: ninguna audible en la ref. Sin endcard en la ref (cierra en el a-roll con «Pincha abajo ↓»): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) casting: fundadora mujer ~42 como la ref; (2) canas: no aplica, castaño teñido; (3) tope de cartel vs texto del cliente verbatim → manda el cliente: el hook de 61 caracteres va en 3 renglones, la versión corta en mayúscula queda como alternativa; (4) la ref muestra cómo se hace el producto (diapasón, acero, 128 Hz): nuestro guión no habla de eso, se tradujo por función (original reconocible, original vs copia, garantía); (5) la ref cierra con el b-roll del sello; acá el sello va en [PRODUCTO 3/3] (garantía = «sesenta días») y el cierre queda en a-roll con la card de la tienda y «Tocá acá abajo»; (6) los inserts P2 (2) y P7 de la ref son capturas: van como cards, no se generan; (7) sin Mercado Libre ni otro nombre de sitio en cards ni prompts, aunque el guión hablado lo nombre; (8) calle: ninguna, todo escritorio o interior (P03 en cocina), sin cola «low-angle».",
+      "relleno": {
+        "HOOK": "Es algo que casi nadie te explica.",
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo.",
+        "DOLOR 2/2": "Es una de esas cosas que conviene saber. Tenelo muy en cuenta.",
+        "PRODUCTO 1/3": "Y te lo digo con conocimiento de causa. Así es.",
+        "PRODUCTO 2/3": "Pensalo un segundo.",
+        "PRODUCTO 3/3": "Eso es lo que quiero que entiendas. Posta.",
+        "OFERTA 1/2": "Y esto le pasa a muchísima gente. Es así.",
+        "OFERTA 2/2": "Lo digo con total tranquilidad. Clarísimo."
+      }
+    },
+    "2": {
+      "titulo": "2 · de O03 — Dueño saca la última excusa (dueño a cámara en el depósito)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 51,
+      "imagen": "Hernan",
+      "prompt": "ugc, iphone shot. Hombre argentino 51 años, pelo castaño corto, barba candado, remera gris con delantal azul y credencial, de pie en un depósito con estanterías y autoelevador atrás, mira a cámara, enérgico, frasco de gotero Mentra en la mano.",
+      "objeto_en_mano": true,
+      "winner": "O03",
+      "nota": "Referencia `O03` (32 s, 12 planos): DUEÑO a cámara en el depósito, alternado con b-roll de 1-2 s a pantalla completa. HERNÁN, MALE 51 (ref ~50), pelo castaño corto teñido, barba candado corta, sin canas ni lentes, remera gris oscura con delantal azul de trabajo y credencial colgada del cuello (cinta lisa, sin texto), de pie, plano medio filmado con el celular a la altura del pecho; depósito techado con estanterías de cajas, autoelevador al fondo y dos operarios con chaleco desenfocados. Frasco de gotero Mentra en la mano izquierda desde [HOOK] (la imagen ya lo lleva, sin «no text.»); con la derecha se señala el pecho en «te hablo yo, el dueño» (TOMA del cliente) y en [OFERTA 2/2] señala hacia abajo (botón). Los planos 1, 4, 6, 8 y 10 de la ref son el dueño (mandan los cuadros, no la marca «broll» de Gemma). 8 b-roll VIDEO (broll-c2.json, ninguno endcard): P09 hombre duda y P05 pareja abrazada en [DOLOR + PRODUCTO]; P07 clienta con el frasco y P07b segunda clienta en la cocina en [PRODUCTO]; P02 tres frascos con cartel manuscrito en [PRODUCTO + OFERTA]; P03 mesada en [OFERTA 1/2]; P11 hombre en el baño de noche y P12 abre el frasco en [OFERTA 2/2] (P09, P11 y P12 = el MISMO hombre, castaño teñido, 56 años). Racha máx. 2 clips seguidos (≤5 s sin la persona). El cartel manuscrito «3X2 / ENVÍO GRATIS / 3 CUOTAS» va DENTRO de la imagen de P02 (TEXTO EN B-ROLL DECLARADO), no es overlay. Cartel inicial = TEXTO HOOK del cliente verbatim, estático, arriba, en [HOOK], en oración, 3 renglones ≤22 caracteres: «Hace meses que el» / «zumbido en el oído» / «no se te baja» (la ref no tiene cartel de hook). ALTERNATIVA para Leandro: «HACE MESES / CON EL ZUMBIDO» en MAYÚSCULA (≤15 por renglón). Subtítulo: la ref lo trae en caja amarilla redondeada con texto negro en mayúscula; en la casa rige el sub estándar. Cortes secos, sin luz; música bajita todo el video. Sin endcard en la ref: se agrega la RECICLADA. CHOQUES DECLARADOS: (1) Gemma marcó planos del dueño como b-roll: mandan los cuadros (5 planos de a-roll); (2) casting: ref ~50 con camisa azul oscura; edad 51 y ropa de depósito (remera + delantal) para distinguirlo de c1 (fundadora en escritorio); credencial lisa, sin la marca de la ref; (3) canas: la ref no tiene; el hombre del b-roll y las mujeres, castaño teñido; (4) tope de cartel vs texto del cliente verbatim → manda el cliente: el hook cabe en 3 renglones ≤22, la versión corta queda como alternativa; (5) prompts de b-roll sin texto vs cartel manuscrito: P02 lleva el rótulo dentro de la imagen por pedido del cliente y no termina en «no text.» por el frasco Mentra; (6) P05 de la ref es una pareja abrazada por «se te vuelve a parar» (tema sexual): acá su función es alivio del zumbido en pareja, mismo encuadre; (7) P09, P11 y P12 de la ref son un hombre con canas: acá castaño teñido, 56 años, el mismo hombre en los tres; (8) producto: el pote de magnesio de la ref pasa a frasco de gotero Mentra; «cápsulas» y «12 formas de magnesio» no existen acá (P03 sin sub de producto); (9) garantía: la ref dice 30 días y el cliente 60 → manda el cliente; (10) largo: la ref tiene 12 planos en 32 s y nuestra pieza ~60 s: se repite la forma con contenido nuevo por función, clip extra P07b; (11) noche: P11 y P12 de noche en el baño (la noche vale; sin calle); (12) TOMA del cliente «tres frascos sobre la mesa» = P02 (la ref muestra un solo frasco detrás del cartel).",
+      "relleno": {
+        "HOOK": "Es un punto clave.",
+        "DOLOR": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR + PRODUCTO": "Así de simple.",
+        "PRODUCTO": "Posta.",
+        "PRODUCTO + OFERTA": "Es así.",
+        "OFERTA 1/2": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa.",
+        "OFERTA 2/2": "Clarísimo."
+      }
+    },
+    "3": {
+      "titulo": "3 · de O05 — Dueña eufórica anuncia el pack (dueña en el depósito)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 47,
+      "imagenes": [
+        [
+          "Marcela",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 47 años, castaño oscuro teñido en colita, buzo azul marino, de pie en un depósito con estanterías naranjas y fardos negros, mira a cámara, entusiasmada, puño en alto. no text."
+        ],
+        [
+          "MarcelaCaja",
+          "derivada",
+          "Sobre «Marcela»: sostiene con los dos brazos una caja de cartón abierta con tres frascos de gotero Mentra, sonriente, sin el puño en alto."
+        ],
+        [
+          "MarcelaFrasco",
+          "derivada",
+          "Sobre «Marcela»: sostiene un frasco de gotero Mentra en la mano izquierda y señala hacia abajo con la derecha, sonriente."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 0,
+        "DOLOR 1/2": 0,
+        "DOLOR 2/2": 0,
+        "OFERTA 1/5": 0,
+        "OFERTA 2/5": 0,
+        "OFERTA 3/5": 1,
+        "OFERTA 4/5": 2,
+        "OFERTA 5/5": 2
+      },
+      "objeto_en_mano": true,
+      "winner": "O05",
+      "nota": "Referencia `O05` (82,7 s, 26 planos): DUEÑA eufórica a cámara en un depósito, toma larga con cutaways de 0,5 a 6 s. MARCELA, FEMALE 47 (ref ~47), castaño oscuro teñido recogido en colita, sin canas ni lentes, buzo azul marino liso sin logo y pantalón gris oscuro; de pie, plano medio filmado con el celular a la altura del pecho (selfie con el brazo); nave techada con estanterías naranjas con cajas blancas, fardos negros apilados, tragaluces y portón abierto con luz de día, sin calle a la vista. Eufórica y teatral: puño en alto al arrancar, palma de «pará» en la objeción. Manos libres hasta [OFERTA 3/5], donde levanta con los dos brazos una caja de cartón abierta con tres frascos de gotero Mentra (TOMA del cliente; derivada MarcelaCaja, sin «no text.»); desde [OFERTA 4/5] el frasco en la izquierda y la derecha señala abajo en el botón (derivada MarcelaFrasco, sin «no text.»). 8 b-roll VIDEO (broll-c3.json, ninguno endcard): P08 bodegón del frasco en [DOLOR 1/2]; P09 cóclea 3D en [OFERTA 1/2]; P12 manos con té, P14 señora Norma (64, castaño rojizo teñido, pelo corto) en su living, P16 manos con el frasco en el baño y P17 manos con vaso de agua (derivada de P16) en [OFERTA 2/2]; P25 tres frascos sobre pedestal dorado en [OFERTA 4/5]; P23 brindis de fin de año en [OFERTA 5/5]. Racha máx.: P16 + P17 = 3,6 s sin la dueña. CARDS YA GENERADAS (edición, sobre P25): 4 stickers dorados en `C:/Users/user/Downloads/H73-LEAN/cards-c3-O05/`: sticker1-3x2.png, sticker2-envio-gratis.png, sticker3-3-cuotas-sin-interes.png, sticker4-garantia-60-dias.png (+ LEEME). Cartel inicial = TEXTO HOOK del cliente verbatim, estático, arriba, durante [HOOK], en oración, 3 renglones ≤22 caracteres: «Este fin de año» / «brindá sin el zumbido» / «en el oído al máximo» (la ref no tiene cartel de hook; es texto de edición, no PNG). ALTERNATIVA para Leandro: «BRINDÁ SIN / EL ZUMBIDO» en MAYÚSCULA (≤15 por renglón). Subtítulo: la ref lo trae blanco, negrita minúscula, contorno negro, 1-3 palabras; en la casa rige el sub estándar. Cortes secos, sin luz; música bajita todo el video (ritmo rápido, cortes cada 2 s). Sin endcard en la ref: se agrega la RECICLADA. CHOQUES DECLARADOS: (1) Gemma marcó 17 planos de la dueña como b-roll: mandan los cuadros (18 planos de a-roll; P14 es otra mujer y es b-roll); (2) casting: ref ~47, mujer; edad 47, buzo azul marino de la ref, sin canas; (3) tope de cartel vs texto del cliente verbatim → manda el cliente: el hook cabe en 3 renglones ≤22, la versión corta queda como alternativa; (4) caja: en la ref la levanta con 4 frascos al 12-19 s; el cliente la pone en [OFERTA 3/5] con tres frascos: manda el cliente; (5) producto: LiPo en cápsulas, AMPK, jengibre y demás → frasco de gotero Mentra; ingredientes y «metabolismo» no existen acá (P09 pasa a cóclea; P12 y P23 por función; la cápsula no existe y la pipeta no entra a la boca); (6) placa P25: ref «2x1» y «garantía 30 días» → «3X2» y «60 días» (texto del cliente); (7) mezcla 3D DIGITAL (P09) con PRODUCT y ACTING: manda la ref; (8) las «inspectoras», el depósito y el contrato son la historia del cliente, verbatim: no se agregan personas, uniformes ni logos; (9) P23 va después de P25 (en la ref antes): nuestro guión dice el brindis en [OFERTA 5/5]; (10) señora del living de 64 contra 35-50 de la ref: público 55-65; (11) la ref muestra la calle por el portón: acá portón abierto con luz de día, sin calle a la vista, todo techado.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es un punto clave.",
+        "HOOK + DOLOR": "Así es.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber.",
+        "DOLOR 2/2": "Es más común de lo que parece.",
+        "OFERTA 1/5": "Y te lo digo con conocimiento de causa. Es así, de verdad.",
+        "OFERTA 2/5": "Tal cual.",
+        "OFERTA 3/5": "Es algo que casi nadie te explica. De verdad.",
+        "OFERTA 4/5": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Clarísimo.",
+        "OFERTA 5/5": "No lo tomes a la ligera."
+      }
+    },
+    "4": {
+      "titulo": "4 · de O07 — Objeción «es caro» con cuentas (caja de preguntas + cuentas)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "Lucia",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 45 años, castaño oscuro lacio suelto, campera negra, sentada al escritorio, frasco de gotero Mentra a la izquierda, libreta en blanco al frente y lapicera en la mano; mira a cámara; estantes atrás."
+        ],
+        [
+          "LuciaCuenta",
+          "derivada",
+          "Sobre «Lucia»: la libreta muestra escrito a mano en letras grandes $77.990 ÷ 90 días =; la lapicera apoyada en la hoja; ella mira a cámara. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "LuciaCafe",
+          "derivada",
+          "Sobre «Lucia»: la libreta muestra escrito a mano $77.990 ÷ 90 días = menos de $900 por día, y debajo un dibujo a mano de una taza de café tachada con una X; ella mira a cámara. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "LuciaGarantia",
+          "derivada",
+          "Sobre «Lucia»: la libreta muestra $77.990 ÷ 90 días = menos de $900 por día, la taza de café tachada y debajo escrito a mano 60 días encerrado en un círculo; ella mira a cámara, sonriente. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "LuciaBoton",
+          "derivada",
+          "Sobre «Lucia»: libreta cerrada a un costado, ella mira a cámara, sonriente, y señala hacia abajo con la mano derecha; el frasco Mentra sigue a la izquierda."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/3": 0,
+        "DOLOR 2/3": 0,
+        "DOLOR 3/3": 1,
+        "DOLOR + PRODUCTO": 2,
+        "PRODUCTO 1/2": 3,
+        "PRODUCTO 2/2": 3,
+        "OFERTA 1/2": 3,
+        "OFERTA 2/2": 4
+      },
+      "objeto_en_mano": true,
+      "winner": "O07",
+      "nota": "Referencia `O07` (≈62 s, 14 planos): MUJER a cámara en su escritorio, plano medio fijo con celular, que anota las cuentas en una libreta con lapicera. LUCÍA, FEMALE 45 (ref ~42, análisis 35-50), castaño oscuro teñido lacio, largo y suelto con raya al medio, sin canas, campera acolchada negra sobre remera gris; oficina-showroom de su tienda con estantes de madera clara con filas de frascos ámbar, una planta, escritorio de madera con laptop. Mano: lapicera. Frasco Mentra de pie en la mesa, a la izquierda, TODO el video (cliente: «frasco en primer plano»; sin «no text.»). Los planos 1, 2, 3, 5, 8, 10 y 14 de la ref son ella (mandan los cuadros; Gemma marcó 1 y 2 como placa/b-roll). IMÁGENES DE A-ROLL (libreta DENTRO de la imagen: pedido del cliente, la libreta se lee; cada estado lleva «TEXTO SIEMPRE EN ESPAÑOL», sin comillas y con el texto exacto, como la pizarra de H71 c7 y H72 c6): A1 Lucia = hoja en blanco, en [HOOK], [DOLOR 1/3] y [DOLOR 2/3]; A2 LuciaCuenta = «$77.990 ÷ 90 días =» en [DOLOR 3/3]; A3 LuciaCafe = «$77.990 ÷ 90 días = menos de $900 por día» y debajo una taza de café tachada con una X, en [DOLOR + PRODUCTO]; A4 LuciaGarantia = lo de A3 + «60 días» encerrado en un círculo, en [PRODUCTO 1/2], [PRODUCTO 2/2] y [OFERTA 1/2]; A5 LuciaBoton = libreta cerrada a un costado, señala abajo con la derecha, en [OFERTA 2/2] (botón). Cambio de estado = corte seco entre imágenes; en cada Veo la lapicera queda apoyada y ella habla (`Handheld shot.`), no escribe. El corte A3→A4 queda ENTRE bloques (el círculo de «60 días» aparece desde [PRODUCTO 1/2]; no se adelanta). 7 b-roll VIDEO (broll-c4.json, ninguno endcard): P04 gastos previos (pote, blíster y gotas sin marca) en [DOLOR 1/3]; P06 mujer resignada en la cocina y P07 manos con pote y blíster en una farmacia (lugar público techado, con la cola «plano muy cercano, like snapshot low-angle.») en [DOLOR 2/3]; P09 frasco Mentra en manos en [DOLOR + PRODUCTO]; P11 cóclea 3D, P12 frasco macro y P13 abriendo el frasco en [PRODUCTO 2/2] (racha de ≈4,5 s sin la persona, por función). Ningún clip es la persona del a-roll. CARDS YA GENERADAS (edición, `C:/Users/user/Downloads/H73-LEAN/cards-c4-O07/`, con LEEME): `card1-caja-preguntas.png` en [HOOK], 0-3 s, caja de preguntas con el TEXTO HOOK del cliente palabra por palabra «Me interesó comprar Mentra para el zumbido en el oído, pero me pareció caro el precio» (una sola lectura; NO va un cartel aparte); `card1b-caja-preguntas-ALTERNATIVA-corta.png` = ALTERNATIVA para Leandro con el texto corto de EN PANTALLA «Me interesó comprar Mentra, pero me pareció caro el precio.»; `card2-placa-oferta.png` en [OFERTA 1/2] con «pagás dos y te llevás tres», ~4 s (3x2 / $77.990 / 3 cuotas de $25.997 / Envío gratis · 60 días). Subtítulo: la ref lo trae blanco negrita con contorno, 1-2 palabras; en la casa rige el sub estándar. Cortes secos, sin luz; música: ninguna audible en la ref. Sin endcard en la ref (cierra en el a-roll): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) EN PANTALLA vs TEXTO HOOK → manda el TEXTO HOOK dentro de la misma caja de preguntas (sin cartel aparte); el texto corto de EN PANTALLA queda como alternativa; (2) CIFRAS: la pantalla del guión del cliente llegó cortada («7.990 ÷ 90 días = menos de 00 por día», «7.990 · 3 cuotas de 5.997») → se usan las de la voz del cliente: $77.990 · menos de $900 por día · 3 cuotas de $25.997; (3) libreta DENTRO de la imagen (A2, A3 y A4), no cartel: es parte de la escena que pide el cliente, declarado como TEXTO EN B-ROLL DECLARADO; 5 imágenes de a-roll con corte seco en vez de escribir en vivo; (4) corte A3→A4 entre bloques, sin adelantarlo; (5) casting: Lucía 45, distinta de Julieta 42, Hernán 51, Marcela 47, Norma 64 y Silvia 49; (6) la caja de preguntas y la placa de la ref hablan de otro producto: todo es Mentra, y el café tachado reemplaza al gráfico de la ref; (7) racha P11-P13 por función en [PRODUCTO 2/2], no por posición; (8) b-roll ACTING con varias personas: P06 otra mujer (55), P07, P09 y P13 sólo manos; (9) otros productos (pastillas, blíster, gotas) en P04 y P07 = pote/blíster sin marca, nunca «frasco»; (10) Gemma marcó P1 y P2 como placa/b-roll: son a-roll.",
+      "relleno": {
+        "DOLOR 2/3": "Esto lo tendría que saber todo el mundo. Es un punto clave.",
+        "DOLOR 3/3": "Escuchá bien lo que te digo.",
+        "DOLOR + PRODUCTO": "Es una de esas cosas que conviene saber.",
+        "PRODUCTO 1/2": "Y te lo digo con conocimiento de causa. Lo repito porque importa mucho.",
+        "PRODUCTO 2/2": "Es algo que casi nadie te explica. Es así, de verdad.",
+        "OFERTA 2/2": "Ojo con esto."
+      }
+    },
+    "5": {
+      "titulo": "5 · de O09 — Ráfaga de preguntas sí o no (mujer + vasos SÍ/NO)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 49,
+      "imagenes": [
+        [
+          "Silvia",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 49 años, castaño oscuro largo ondulado, musculosa lila, sentada a la mesa del comedor, mira a cámara, sonriente; ficha blanca sobre dos vasos, amarillo y rosa, y frasco Mentra en la mesa; reloj atrás."
+        ],
+        [
+          "SilviaFrasco",
+          "derivada",
+          "Sobre «Silvia»: en lugar de la ficha, la mano derecha levanta el frasco Mentra a la altura del pecho; en la mesa ya no hay frasco."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR": 0,
+        "PRODUCTO 1/2": 0,
+        "PRODUCTO 2/2": 0,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 1
+      },
+      "objeto_en_mano": true,
+      "winner": "O09",
+      "nota": "Referencia `O09` (61,7 s, 7 planos): MUJER a cámara en UNA toma larga con leves reencuadres, sentada a la mesa de madera de su comedor (reloj de pared grande, lámpara de mesa con pantalla y plantas atrás), plano medio filmado con el celular fijo, luz cálida de tarde. SILVIA, FEMALE 49 (la ref muestra ~45; Gonza dice «55+» en «Qué copiar», que no es «Para Mentra:»: manda la ref), castaño oscuro teñido largo suelto con ondas, sin canas ni lentes, musculosa lila oscura. Pieza a-roll SIN b-roll: `broll-c5.json` vacío (los planos que Gemma marcó «broll» son ella, mandan los cuadros). Mecánica: la ficha blanca redonda de plástico cae en el vaso SÍ (amarillo, a la izquierda de cámara) o NO (rosa, a la derecha) dentro del Veo de cada bloque («Handheld shot.»); el frasco ámbar Mentra de pie en la mesa entre los vasos. Fichas: [HOOK] SÍ · NO · SÍ; [DOLOR] SÍ mirando a cámara (cliente); «¿Te tenés que acostumbrar al pitido?» NO, que cae en el «No» que abre [PRODUCTO 2/2]; [PRODUCTO 2/2] SÍ; las respuestas de [OFERTA] van sin ficha («¿Y si a vos tampoco te funciona?» es retórica, sin ficha). Imagen A1 = Silvia (sirve a [HOOK], [DOLOR], [PRODUCTO 1/2] y [PRODUCTO 2/2], con ficha, vasos y frasco; sin «no text.» por el frasco Mentra); derivada SilviaFrasco en [OFERTA 1/2] y [OFERTA 2/2]: levanta el frasco a la altura del pecho, sin ficha, y en [OFERTA 2/2] señala abajo con la derecha (botón). Los vasos van SIN texto: los rótulos son de EDICIÓN. TITULAR del cliente: «No lleva placa roja: en pantalla solo «Mentra», «SÍ ✅» y «NO ❌», como el original» → NO lleva cartel del TEXTO HOOK (excepción a la política de cartel inicial; el TITULAR manda). Rótulos de edición (los arma el editor, no PNG): «SÍ ✅» sobre el vaso amarillo y «NO ❌» sobre el rosa, blanco negrita con contorno oscuro; «Mentra» en caja verde redondeada con texto blanco, centrado sobre el frasco; desde 0 s hasta el fin de [OFERTA 1/2], desaparecen en [OFERTA 2/2]. Cartel de la oferta en [OFERTA 1/2] (cliente, edición): «3x2 · envío gratis · 3 cuotas · 60 días» en blanco sobre caja negra, 2 renglones («3x2 · envío gratis» / «3 cuotas · 60 días»); la posición la decide el coordinador. CARD YA GENERADA en [PRODUCTO 1/2] con «sesenta días»: escudo dorado «60 días», ~2 s, pop, centrado sobre la mesa sin tapar la cara: `C:/Users/user/Downloads/H73-LEAN/cards-c5-O09/card-escudo-60-dias.png` (+ LEEME). Subtítulo: la ref lo trae blanco en caja negra, 3-4 palabras; en la casa rige el sub estándar. Cortes secos, sin luz, reencuadres leves (zoom); música: ninguna oída en la ref. Sin endcard en la ref: se agrega la RECICLADA. CHOQUES DECLARADOS: (1) el TITULAR del cliente manda: sin cartel del TEXTO HOOK; (2) casting: ref ~45 contra «55+» de Gonza: manda la ref, edad 49; (3) rótulos de los vasos: no van dentro de la imagen sino como carteles de edición (la ref los superpone y sus vasos no tienen texto); (4) la ref pone un gotero sobre los vasos; acá ficha (pedido del cliente: no se muestra cómo se toma), la pipeta no se usa; (5) planos «broll» de Gemma = a-roll: 0 clips; (6) la ref tiene una pregunta cada ~2 s y el cliente pone sólo 6 fichas en ~65 s: las respuestas de [OFERTA] van sin ficha; (7) vasos de colores como la ref (SÍ amarillo, NO rosa); «Mentra» reemplaza «Hepatex».",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Ojo con esto.",
+        "DOLOR": "Lo repito porque importa mucho.",
+        "PRODUCTO 1/2": "Es un punto clave.",
+        "PRODUCTO 2/2": "Es así, de verdad.",
+        "OFERTA 1/2": "Así es."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas.",
+    "TEXTO EN B-ROLL DECLARADO: c2-P02-TRES-FRASCOS-CARTEL (tres frascos con el cartel manuscrito «3X2 / ENVÍO GRATIS / 3 CUOTAS»): es parte de la ESCENA filmada que pide el cliente (TOMA «tres frascos sobre la mesa; cartel escrito a mano»), no un overlay de edición; el texto va en el prompt, en español.",
+    "TEXTO EN B-ROLL DECLARADO: c4 imágenes de a-roll LuciaCuenta, LuciaCafe y LuciaGarantia (la libreta muestra «$77.990 ÷ 90 días =», «menos de $900 por día» con café tachado y «60 días» en un círculo): es parte de la ESCENA filmada que pide el cliente («ella anota en la libreta»), no un overlay de edición; el texto va en el prompt, en español, igual que la pizarra de H71 c7 y H72 c6."
+  ]
+}

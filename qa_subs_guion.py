@@ -40,32 +40,17 @@ sys.stdout.reconfigure(encoding="utf-8")
 # la misma tabla a los dos lados. Se importa del motor, no se copia, para que no se desincronice.
 # ⚠ Se LEE del archivo, no se importa: `subs.py` corre al importarse (parsea argv) y el import
 # fallaba en silencio cayendo al respaldo — un gate midiendo con una tabla vieja sin decirlo.
-NUM = {}
-try:
-    _s = (Path.home() / ".claude" / "skills" / "edicion-aroll" / "subs.py").read_text(
-        encoding="utf-8")
-    _m = re.search(r"^NUM\s*=\s*\{(.*?)\}", _s, re.S | re.M)
-    NUM = dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', _m.group(1))) if _m else {}
-except Exception:
-    pass
-if not NUM:
-    NUM = {"dos": "2", "tres": "3", "cuatro": "4", "cinco": "5", "seis": "6", "siete": "7",
-           "ocho": "8", "nueve": "9", "diez": "10"}
-    print("  ~ no pude leer la tabla NUM de subs.py: uso el respaldo (puede estar vieja)")
-
-# Los que NO convierte subs.py pero **Whisper ya transcribe en cifra**: para el gate dan lo mismo,
-# porque en los dos casos el cartel termina mostrando el número.
-NUM = {**NUM, "uno": "1", "once": "11", "doce": "12", "trece": "13", "catorce": "14",
-       "quince": "15", "veinte": "20", "treinta": "30", "cuarenta": "40", "cincuenta": "50",
-       "sesenta": "60", "setenta": "70", "ochenta": "80", "noventa": "90", "cien": "100"}
+# ⛔ 14-11: ya no se LEE la tabla con regex (palabra por palabra, se desincronizaba y no veía «treinta y cuatro»,
+# «cinco mil», «tres por dos»): se importa `numeros_es.py`, LA regla con la que quema subs.py. Cada lado se funde
+# (un número de varias palabras = un ítem) y se compara en cifra canónica.
+sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "edicion-aroll"))
+import numeros_es as _N  # noqa: E402
 
 
 def pelar(w):
-    """Sólo para COMPARAR: minúscula, sin tildes, sin puntuación, y el número en CIFRA
-    (que es como lo va a quemar `subs.py`)."""
-    w = unicodedata.normalize("NFD", w.lower())
-    w = "".join(c for c in w if unicodedata.category(c) != "Mn").strip(".,¿?¡!:;\"“”…—-")
-    return NUM.get(w, w)
+    """Sólo para COMPARAR: minúscula, sin tildes, sin puntuación, y el número en CIFRA canónica
+    (`w` puede ser un ítem fundido: «cinco mil» → «5000»)."""
+    return " ".join(_N.comparables(w))
 
 
 def bloques(guion, n):
@@ -82,7 +67,7 @@ def bloques(guion, n):
     # que más turnos tiene [[gates-ciegos-y-gates-que-mienten]].
     txt = " ".join(re.sub(r"\b(VO|A|B):", " ", l.split("`", 2)[-1]).replace("/", " ")
                    for l in sec.splitlines() if l.startswith("`["))
-    return [p for p in txt.split() if pelar(p)]
+    return _N.fundir([p for p in txt.split() if pelar(p)])
 
 
 def main():
@@ -109,7 +94,8 @@ def main():
         dicho = []
         for w in tl["words"]:
             k = w["text"].lower().strip('.,¿?¡!:;"“”')   # ← igual que subs.py: CON tildes
-            dicho += fix.get(k, w["text"]).split()
+            dicho += _N.a_cifras(fix[k], sueltas=True).split() if k in fix else w["text"].split()   # igual que subs.py
+        dicho = _N.fundir(dicho)
         g = bloques(guion, n)
         if g is None:
             print(f"===== ad{n}: !! el guión no tiene una pieza {n} — ¿numeración distinta?")

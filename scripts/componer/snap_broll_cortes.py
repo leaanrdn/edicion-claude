@@ -80,8 +80,9 @@ def revisar(proy, ad, aplicar):
                     # 01-11 (Leandro): un INSERT (plano `insert` de split · recuadro de compose) no tiene tope → el snap lo puede mover
                     es_insert = not et.startswith("extra") and (
                         x.get("modo") == "insert" or (not x.get("card") and TB.zona_es_recuadro(x.get("zona"))))
-                    if not es_insert and TB.excede(n1 - n0, nombre) and not TB.excede(x["t1"] - x["t0"], nombre):
-                        print(f"   ⚠ {et} {k}: el snap lo alargaría a {n1 - n0:.2f} s > {TB.TOPE_BROLL_S} s → NO se aplica "
+                    # 17-11 (ritmo Magic Clean): b-roll anclado a palabras → sin tope fijo; sólo la persona caminando (2,0 s)
+                    if not es_insert and TB.excede(n1 - n0, nombre, anclado=True) and not TB.excede(x["t1"] - x["t0"], nombre, anclado=True):
+                        print(f"   ⚠ {et} {k}: el snap lo alargaría a {n1 - n0:.2f} s > {TB.tope_para(nombre, anclado=True)} s (persona caminando) → NO se aplica "
                               "(partir en 2 clips o mover el otro borde)")
                         continue
                 if not r["ok"]:

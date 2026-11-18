@@ -45,7 +45,8 @@ QA = REPO / "qa_cortes.py"
 SR = 48000
 VOZ_DB, PISO_DB = -12.0, -62.0
 SIL_DB = -35.0                 # = build.SIL_DB = qa_cortes.SIL_CORTE
-ANCLAS = {"corte", "corten", "corto", "cort", "curte", "korte", "cortó", "corté"}
+sys.path.insert(0, str(REPO / "scripts"))
+from comun.ancla import es_ancla  # noqa: E402  (12-11: UNA regla del ancla; «me lo cortó Mentra» no es ancla)
 rng = np.random.default_rng(7)
 
 
@@ -478,9 +479,8 @@ def capa_reales(filtro):
             if trp.exists():
                 ws = json.load(io.open(trp, encoding="utf-8")).get("words", [])
                 c0 = t.get("cut0", 0.0)
-                ancla = [w["text"] for w in ws
-                         if re.sub(r"[^\wáéíóú]", "", (w.get("text") or "").lower()) in ANCLAS
-                         and c0 <= w["start"] < t["a1"] - 0.02]
+                ancla = [w["text"] for k, w in enumerate(ws)
+                         if es_ancla(ws, k) and c0 <= w["start"] < t["a1"] - 0.02]
             if ancla or lvl > -15:
                 malos += 1
                 pz_malos.append(f"take {t['i']}: " + (f"ANCLA adentro {ancla}" if ancla else f"voz plena en el corte ({lvl:.0f} dB)"))
@@ -573,6 +573,16 @@ def main():
             print("OK — capa VO" if ok else "!! FALLA — capa VO")
             return 0 if ok else 1
         ok1, proy = capa_motor(tmp)
+        # 16-11 (H77 ad5): ruido de arranque contado como voz + pedazo suelto antes de la 1ª palabra
+        _cr = subprocess.run([sys.executable, str(Path(__file__).parent / "test_cabeza_ruido.py")],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print(f"\n  {'✓' if _cr.returncode == 0 else '✗'} CABEZA CON RUIDO (test_cabeza_ruido.py, crudo real H77 ad5)")
+        ok1 = ok1 and _cr.returncode == 0
+        # 16-11 (H77 ad1/ad4): cola por guión con palabra pegada/separada («re acelerada» = «reacelerada»)
+        _cg = subprocess.run([sys.executable, str(Path(__file__).parent / "test_cola_guion.py")],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print(f"  {'✓' if _cg.returncode == 0 else '✗'} COLA POR GUIÓN (test_cola_guion.py, H77 ad1/ad4)")
+        ok1 = ok1 and _cg.returncode == 0
         ok2 = capa_instrumento(proy) if ok1 or (proy / "c1" / "edit" / "timeline.json").exists() else False
         ok2 = capa_vo(tmp) and ok2
         ok3 = capa_reales(filtro) if reales else True

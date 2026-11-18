@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # 16-11: con `python -P` no se veía musica_registro (vecino)
 EDIC = Path(__file__).resolve().parents[2]
 DL = Path.home() / "Downloads"
 MUS = EDIC / "MUSIC"
@@ -58,7 +59,15 @@ def fin_audible(f, umbral_db=-50.0):
 
 
 def remezclar(video, spine, musica, lufs, fade_s, salida):
-    """misma cadena que build.py::music_mux; devuelve rc."""
+    """misma cadena que build.py::music_mux; devuelve rc. `musica` None (16-11 `--sin`) = la voz sola, misma cadena sin la canción."""
+    if musica is None:
+        fc = f"[1:a]{VOX},volume=1.0,aformat=sample_rates=48000:channel_layouts=mono[v];[v]alimiter=limit=0.9:level=false[a]"
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(spine), "-filter_complex", fc,
+                            "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(salida)],
+                           capture_output=True, text=True)
+        if r.returncode:
+            print("!! ffmpeg:", r.stderr[-600:])
+        return r.returncode
     adur = dur(spine)
     fin, fd = adur, 2.0
     aud = fin_audible(musica)
@@ -76,6 +85,39 @@ def remezclar(video, spine, musica, lufs, fade_s, salida):
     return r.returncode
 
 
+def sin_musica(T, p, e, jf, job, a):
+    """16-11: `--sin` — saca la canción: job.json y _edicion.json con `music: ""` (sincronizar_job y el gate `musica` ya lo leen
+    como SIN música) y el audio de av_nosubs*.mp4 = la voz sola. Registro `_musica_mezclada.json` con archivo "" (como el build)."""
+    spine = e / "spine.wav"
+    objetivos = [q for q in [e / "av_nosubs.mp4"] + sorted(e.glob("av_nosubs_sin_*.mp4")) if q.exists()]
+    print(f"   SIN música (antes: {job.get('music') or '—'}) · {len(objetivos)} archivo(s)")
+    if not a.solo_job and (not spine.exists() or not objetivos):
+        print("!! falta edit/spine.wav o edit/av_nosubs.mp4 → `--solo-job` y la ruta completa (`editar.py --desde build`)")
+        return 2
+    if a.seco:
+        print("   --seco: nada escrito")
+        return 0
+    job["music"] = ""
+    jf.write_text(json.dumps(job, ensure_ascii=False, indent=1), encoding="utf-8")
+    edf = _dlx(T) / "_edicion.json"
+    if edf.exists():
+        ed = json.loads(edf.read_text(encoding="utf-8"))
+        ed.setdefault(p, {}).update({"music": "", "music_pedido": "sin música (musica_cambiar --sin)"})
+        edf.write_text(json.dumps(ed, ensure_ascii=False, indent=1), encoding="utf-8")
+    if a.solo_job:
+        return 0
+    for q in objetivos:
+        tmp = q.with_name(q.stem + "_musica.mp4")
+        if remezclar(q, spine, None, None, 0, tmp):
+            tmp.unlink(missing_ok=True)
+            return 1
+        tmp.replace(q)
+        print(f"   re-mezclado sin música {q.name}")
+    import musica_registro
+    musica_registro.escribir(e, "", None, "musica_cambiar --sin")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("tanda")
@@ -84,11 +126,15 @@ def main():
     ap.add_argument("--vol-db", type=float, help="nivel respecto de la voz (−18 = default de la casa)")
     ap.add_argument("--seco", action="store_true")
     ap.add_argument("--solo-job", action="store_true", help="sólo parchea job.json y _edicion.json (después va `editar.py --desde build`)")
+    ap.add_argument("--sin", action="store_true", help="16-11 (Leandro «corregir musica de fondo del ad1. quitalo»): SIN música: "
+                    "job.json y _edicion.json quedan con `music: \"\"` (convención de musica_registro 28-10) y se re-mezcla la voz sola")
     a = ap.parse_args()
     T, p = a.tanda, a.pieza
     e = _dlx(T, True) / p / "edit"
     jf = e / "job.json"
     job = json.loads(jf.read_text(encoding="utf-8"))
+    if a.sin:
+        return sin_musica(T, p, e, jf, job, a)
     musica = a.archivo or job.get("music")
     if not musica:
         sys.exit("!! la pieza no lleva música (job.json sin `music`) y no se pidió --archivo")

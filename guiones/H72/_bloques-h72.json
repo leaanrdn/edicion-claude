@@ -1,0 +1,364 @@
+{
+  "notas": [
+    "Doc de bloques de **H72** — RÉPLICAS de 7 winners de «Videos de Lean» (Gonza, artifact, 06-11): PR01 · PR03 · PR05 · PR07 · PR09 · PR11 · PR13. TEXTO DEL CLIENTE verbatim.",
+    "De la referencia se copia la FORMA; el contenido de cada plano es lo que dice NUESTRO guión. Su producto pasa a frasco de gotero Mentra. La noche vale; la calle no. Nunca canas.",
+    "c1 y c3 = VOZ EN OFF sobre b-roll mudo. c2 = entrevista con 2 personas en cuadro. c4 = médico con micrófono. c5 = médica a cámara con placas de pregunta. c6 = médica con pizarra ya dibujada. c7 = presentador a cámara con 4 testimonios."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json",
+    "_raw/broll-c7.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de PR01 — La peor compra del año (UGC lifestyle con voz en off, VO sobre b-roll)",
+      "genero": "FEMALE",
+      "edad": 52,
+      "winner": "PR01",
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "nota": "Referencia `PR01` (~49 s, 25 planos): VOZ EN OFF de la narradora «Marcela» (FEMALE 52, primera persona del cliente; voz ElevenLabs en UNA lectura, sin avatar a cámara) sobre planos MUDOS en los que ella aparece (pelo castaño teñido, sin canas; living, cocina, comedor, cama con velador). Sin a-roll: nadie habla a cámara (los «habla» de los planos 5 y 14 son llanto y un gesto de manos en los oídos). 28 entradas en broll-c1.json = 27 clips + endcard: P01-FRASCO-EN-MANO, P02-SERIA-CON-FRASCO, P03-SONRIE-CON-FRASCO, P04-RESIGNADA-SILLON, P10-CONSULTA-ME-DIJERON, P11-CAPSULAS-NO-SIRVEN, P04b-COCINA-VENTANA, P12-PROBE-MENTRA, P17-FRASCO-MESA, P18-SUBLINGUAL-3D, P15-OIDO-3D, P06-ANTES-SILLON-OREJA, P09-DUERME-NOCHE, P07-TE-TRANQUILA, P08-DESPUES-MESA, P08b-BRINDIS, P21b-OTRA-USUARIA, P14-MANOS-OIDOS, P16-NERVIO-3D, P19-CIRCULACION-3D, P05-NOCHE-MISMO-PITIDO, P13-ALIVIO-RECOSTADA, P20-ALIVIO-OJOS-CERRADOS, P21-SONRIE-CON-FRASCO-3X2, P22b-TRES-FRASCOS, P22-MANOS-FRASCO-LINK, P23-SONRIE-GARANTIA, P24-ENDCARD. Frasco de gotero Mentra en la mano desde el plano 1 (TOMA del cliente: cara seria y después sonríe). Subtítulo: la ref lo quema blanco, negrita, borde negro, 2 renglones al centro; en la casa rige el sub estándar. TEXTO HOOK del cliente (verbatim, en oración, 3 renglones ≤22): «Este fin de año lo / paso con el zumbido en / el oído bajito»; ALTERNATIVA corta en MAYÚSCULA: «ZUMBIDO BAJITO». PLACA DEL CLIENTE (cartel de EDICIÓN, estático, no se genera): «3x2 · envío gratis · 3 cuotas sin interés · 60 días de garantía» con la forma de la ref (planos 21-23): lista con ✅ apilada, texto blanco con halo turquesa, centro-bajo, un renglón tras otro que queda: «✅ 3x2» sobre P21 · «✅ Envío gratis» y «✅ 3 cuotas sin interés» sobre P22 · «✅ 60 días de garantía» sobre P23. Transiciones: cortes secos salvo luz en P12, P19 y la endcard, apertura en P08 y P15, zoom en P16 (nunca dos luces a <2 s). Música: cama continua de todo el video. Endcard: plano 24 de la ref (placa azul con producto, sello 60 días), RECICLADA al editar. CHOQUES DECLARADOS: (1) producto: la ref vende máscara térmica (sinusitis); cada plano se tradujo por su función (blíster, 3D de oído, nervio, sublingual y circulación); (2) casting: la ref mezcla 4 mujeres, una rubia; acá una sola narradora de 52 castaña teñida, sin canas ni rubio; (3) calle: plano 8 (lago) -> comedor de perfil; plano 3 (cama) -> sillón del living por la TOMA del cliente; (4) estilo: todo ACTING (la ref no es selfie aunque el análisis lo marque); (5) plano 6: un solo plano a pantalla completa (no split); (6) rachas de 3D (15-16 y 18-19) y de planos sin cara como en la ref: manda la ref; (7) placa del cliente reemplaza «50% off + 60 day money back» con el mismo diseño de lista; (8) 3D con colores y sistemas distintos; el sublingual del banco, la pipeta nunca entra a la boca; (9) cartel largo del cliente (56 car.) vs tope de cartel: manda el cliente, verbatim en oración.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Así es.",
+        "PRODUCTO 1/3": "Es una de esas cosas que conviene saber. Te lo cuento tal cual es.",
+        "PRODUCTO 2/3": "Posta.",
+        "PRODUCTO 3/3": "No lo tomes a la ligera.",
+        "PRUEBA SOCIAL + OFERTA": "Es importante que lo sepas.",
+        "OFERTA 2/2": "Y te lo digo con conocimiento de causa."
+      }
+    },
+    "2": {
+      "titulo": "2 · de PR03 — Entrevista callejera con micrófono (entrevista en galería techada, 2 personas en cuadro)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 62,
+      "imagenes": [
+        [
+          "Senora",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 62 años, pelo castaño claro, anteojos de sol, campera azul, cartera cruzada, de pie en galería techada con plantas junto a un hombre argentino 40 años con micrófono; no mira a cámara, sonriente. no text."
+        ],
+        [
+          "SenoraFrasco",
+          "derivada",
+          "Sobre «Senora»: frasco de gotero Mentra en su mano libre, a la altura del pecho; el entrevistador sin cambios."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 1,
+        "HOOK + DOLOR": 0,
+        "DOLOR": 0,
+        "PRODUCTO 1/2": 0,
+        "PRODUCTO 2/2": 0,
+        "PRUEBA SOCIAL 1/2": 0,
+        "PRUEBA SOCIAL 2/2": 0,
+        "OFERTA 1/2": 0,
+        "OFERTA 2/2": 1
+      },
+      "voces": {
+        "Senora": [
+          "FEMALE",
+          62
+        ],
+        "Entrevistador": [
+          "MALE",
+          40
+        ]
+      },
+      "multi_avatar": true,
+      "winner": "PR03",
+      "objeto_en_mano": true,
+      "nota": "Referencia `PR03` (114,6 s, 41 planos): UNA entrevista continua con dos cámaras alternando (los dos en cuadro / primer plano de ella / contraplano de él); no hay b-roll ni endcard (broll-c2.json = [] a propósito). DOS PERSONAS EN CUADRO: SEÑORA (A, FEMALE 62, pelo corto castaño claro teñido, anteojos de sol, aritos de perla, campera azul marino, cartera cruzada) habla en los renglones `A:` y sin etiqueta; ENTREVISTADOR (MALE 40, pelo corto oscuro, campera oscura, micrófono de mano) habla en cuadro con su propia voz en los turnos `VO:`, que quedan como están (la etiqueta sólo marca su turno), misma forma que H71 c1. Frasco de gotero Mentra en su mano libre en [HOOK] (TOMA del cliente) y en [OFERTA 2/2] (derivada, sin «no text.»); en el resto, mano en el bolsillo como en la ref. Reparto: HOOK = P1-P4 · HOOK + DOLOR = P5-P11 · DOLOR = P12-P17 · PRODUCTO 1/2 = P18-P20 · PRODUCTO 2/2 = P21-P24 · PRUEBA SOCIAL 1/2 = P25-P28 · PRUEBA SOCIAL 2/2 = P29-P31 · OFERTA 1/2 = P32-P35 · OFERTA 2/2 = P36-P41. Subtítulo: la ref lo hace palabra por palabra sin caja con una palabra clave en amarillo; en la casa rige el sub estándar. TEXTO HOOK del cliente (verbatim, en oración, 3 renglones ≤22): «Por el zumbido en el / oído dejaste de seguir / la charla familiar»; ALTERNATIVA corta en MAYÚSCULA: «ZUMBIDO Y CHARLA FAMILIAR». PLACA DEL CLIENTE (cartel de EDICIÓN estático, no se genera): «3x2 · envío gratis · 3 cuotas · 60 días de garantía», desde «envío gratis» hasta el final. Cortes secos, sin luz; música bajita todo el video. Sin endcard (la ref cierra en la señora). CHOQUES DECLARADOS: (1) Gemma marcó los 41 planos como b-roll: manda lo que se ve, todo a-roll de entrevista; (2) entrevistador: en el guión es `VO:` pero la TOMA del cliente y la ref lo ponen en cuadro -> en cuadro con su voz (voces + multi_avatar); (3) calle -> lugar público techado: la vereda arbolada pasa a una galería techada con plantas, sin autos ni calle; el avatar a-roll no lleva «plano muy cercano, like snapshot low-angle.» (esa cola es sólo de b-roll ACTING/SELFIE); (4) casting: sin «Para Mentra» de edad, manda Gonza («señora de 60+, anteojos de sol, cartera cruzada») y la ref; canas -> castaño claro teñido; (5) ref 41 planos en 114 s vs nuestra ~80 s: se agrupan por bloque; (6) frasco: la ref no lo muestra, lo pide la TOMA del cliente; (7) anteojos de sol todo el video por continuidad de la ref; (8) cartel largo del cliente (62 car.) vs tope de cartel: manda el cliente, verbatim en oración.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo.",
+        "HOOK + DOLOR": "Es una de esas cosas que conviene saber. Ojo con esto.",
+        "DOLOR": "Y te lo digo con conocimiento de causa. Es así, de verdad.",
+        "PRODUCTO 1/2": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Así es.",
+        "PRODUCTO 2/2": "Tal cual.",
+        "PRUEBA SOCIAL 1/2": "Y esto le pasa a muchísima gente. Posta.",
+        "PRUEBA SOCIAL 2/2": "Lo digo con total tranquilidad. Escuchá bien lo que te digo.",
+        "OFERTA 1/2": "Es más común de lo que parece.",
+        "OFERTA 2/2": "Lo repito porque importa mucho. Es así."
+      }
+    },
+    "3": {
+      "titulo": "3 · de PR05 — Narrador cuenta su cambio día a día (voz en off cinematográfica, VO sobre b-roll)",
+      "genero": "MALE",
+      "edad": 50,
+      "winner": "PR05",
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "nota": "Referencia `PR05` (126 s, 57 planos): VOZ EN OFF cinematográfica en TERCERA persona sobre planos MUDOS; la voz (ElevenLabs, UNA lectura, sin avatar a cámara) es de un narrador aparte que cuenta a Elsa, NO es Elsa. SEXO DEL NARRADOR: a definir por Leandro; default el de la ref (masculino, voz grave y cálida). ELSA (protagonista, aparece en los planos, no habla): mujer de 63, pelo castaño teñido a los hombros, sin canas ni anteojos; de día cárdigan verde oliva sobre remera blanca, de noche pijama celeste (bata en P45); living, cocina, dormitorio con velador, terraza sin calle. 33 entradas en broll-c3.json = 32 clips (uno es el insert P44) + endcard reciclada: P01-ELSA-HOOK-SILLON, P01b-SUBLINGUAL-3D, P02-FRASCO-MANOS-MESADA, P03-3D-NERVIO-IRRITADO, P04-ELSA-VENTANA-TAZA, P05-ELSA-OIDO-NOCHE, P15-ELSA-CAMA-GRILLOS, P16-ELSA-CARA-CELULAR, P06-3D-OIDO-ONDAS, P07-3D-CILIOS-COCLEA, P09-MANO-TOMA-FRASCO, P10-3D-CABEZA-OIDO, P12-3D-CIRCULACION, P17-3D-CEREBRO-AUDITIVO, P24-ELSA-DUERME-SONRIE, P25-ELSA-DESPIERTA-MANANA, P29-3D-HUESECILLOS, P32-ELSA-SILLON-MANTA, P40-ELSA-COCINA-SONRIE, P43-ELSA-CELU-NOCHE, P44-CELU-GRILLOS-INSERT, P45-ELSA-DORMITORIO-APAGA, P48-ANTES-OIDO-BN, P48b-DESPUES-TERRAZA-MATE, P46-ELSA-TERRAZA-PLANTAS, P47-ELSA-COCINA-MATE, P49-ELSA-FRASCO-SILLON, P50-ELSA-FRASCO-COMEDOR, P53-ELSA-COME-SONRIE, P55-ELSA-VENTANA-MATE, P54-ELSA-MANOS-OIDOS, P56-ELSA-ESPALDAS-VENTANA, P57-ENDCARD. Frasco de gotero Mentra en manos en P02/P09, en la mesita de P15 (TOMA del cliente) y a cámara en P49/P50. PLACA DEL HOOK (cartel de EDICIÓN estático, banda roja arriba, ~28% de alto, renglón 1 blanco, «Mentra toca su lengua» amarillo): TEXTO HOOK del cliente verbatim en oración, 4 renglones: «En el momento en que / Mentra toca su lengua, / algo cambia en el / zumbido en el oído»; ALTERNATIVA corta en MAYÚSCULA: «MENTRA TOCA / SU LENGUA». PLACA «+5.000 en Argentina» (cliente, P46-P47): fondo oscuro translúcido, «+5.000» amarillo grande y «en Argentina» blanco, centro, estática. Cartel de oferta en P50: «HASTA HOY» amarillo y «3x2» rojo grande. CARD: captura de garantía (la arma Claude, PNG 1080x1920, sin prompt), 3 s entre P50 y P53, que en su segunda mitad se oscurece con la caja «Garantía de devolución del dinero». Insert P44: recuadro del celular con grillos abajo sobre P43. Split vertical 50/50 P48 | P48b (izquierda blanco y negro, derecha color), corte seco. Subtítulo: la ref chico blanco sobre caja gris translúcida, 2 renglones; rige el sub estándar de la casa. Cortes secos, una luz en el cambio al P24, nunca dos a <2 s. Música: cama continua cálida. Endcard: plano 57 de la ref, RECICLADA. CHOQUES DECLARADOS: (1) la ref dura 126 s y nuestro guión ~64 s: se conservan 32 clips con prioridad a la TOMA del cliente y a la función en el arco; los 3D repetidos de cuello/músculo (8, 11, 13, 14, 18-23, 30), los de relleno (26-28, 31, 33-39, 41, 42) y la captura 51-52 (va como card) quedan fuera; (2) racha de 3 renders 3D seguidos (P10, P12, P17): se declara, la ref encadena 9; (3) producto: la ref vende un collar de cuello (EMS/calor), cada plano se tradujo por su función (oído, nervio, cóclea, circulación, cerebro, huesecillos; el sublingual es el del banco, la pipeta no entra a la boca); (4) casting: la ref es un hombre de pelo gris, el cliente pide señora de 63 -> Elsa, castaño teñido, sin canas; (5) P01: la ref es split horizontal, Gonza pide placa sobre la señora -> pantalla completa con la placa arriba y el 3D como P01b; (6) calle -> terraza, cocina y dormitorio sin calle; (7) cierre: la ref termina con el hombre de espaldas, el cliente pide ella de espaldas en la ventana (P56); (8) P54: sin spray ni campana, sólo la persona con las manos en los oídos; (9) estilo: ACTING + PRODUCT + 3D DIGITAL, todo VIDEO; (10) narrador aparte (no Elsa), sexo a definir por Leandro; (11) cartel largo del cliente (80 car.) vs tope de cartel: manda el cliente, verbatim.",
+      "relleno": {
+        "HOOK + PRODUCTO": "Así es.",
+        "PRODUCTO 1/4": "Esto lo tendría que saber todo el mundo. De verdad.",
+        "PRODUCTO 2/4": "Te lo cuento tal cual es.",
+        "PRODUCTO 3/4": "Es una de esas cosas que conviene saber. Es un punto clave.",
+        "PRODUCTO 4/4": "Y te lo digo con conocimiento de causa. Tenelo muy en cuenta.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Posta.",
+        "OFERTA 2/2": "Y esto le pasa a muchísima gente. Es más común de lo que parece."
+      }
+    },
+    "4": {
+      "titulo": "4 · de PR07 — Médico de podcast, uno por uno (médico con micrófono)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 55,
+      "imagenes": [
+        [
+          "Sergio",
+          "madre",
+          "ugc, iphone shot. Hombre argentino 55 años, médico sentado en estudio oscuro frente a un micrófono de podcast, guardapolvo blanco, estetoscopio, anteojos negros, barba corta castaña, mira a cámara, tranquilo. no text."
+        ],
+        [
+          "SergioFrasco",
+          "derivada",
+          "Sobre «Sergio»: frasco de gotero Mentra en sus dos manos delante del pecho; sobre la mesa, pastillas para dormir en blíster, un aparato de ruido blanco y tapones."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "PRODUCTO 1/4": 0,
+        "PRODUCTO 2/4": 1,
+        "PRODUCTO 3/4": 1,
+        "PRODUCTO 4/4": 1,
+        "PRUEBA SOCIAL + OFERTA": 1,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "winner": "PR07",
+      "nota": "Referencia `PR07` (17 planos): MÉDICO con micrófono. «Dr. Sergio» (MALE 55, pelo castaño teñido, barba corta castaña, anteojos de marco negro, guardapolvo, estetoscopio, camisa celeste) sentado en un estudio de podcast oscuro (estantería con libros y planta colgante a la izquierda, mesa oscura con una taza), plano medio fijo, micrófono grande de podcast en brazo articulado, mira a cámara. Antes de [PRODUCTO 2/4] la mesa va vacía (sólo la taza); desde [PRODUCTO 2/4] sostiene el frasco de gotero Mentra con las dos manos (derivada, sin «no text.») y delante, sobre la mesa, pastillas para dormir, aparato de ruido blanco y tapones (lo pide el cliente en «Qué es»). Sigue con el frasco hasta el final. 7 b-roll (broll-c4.json, sin endcard): P02-3D-NERVIO-AUDITIVO, P04-3D-SUBLINGUAL, P06-DESPERTADOR-0315, P07-HOMBRE-NOCHE-OREJA, P11-3D-CEREBRO-ZUMBIDO, P09-3D-PERSONA-ALIVIADA, P15-PAREJA-65-DURMIENDO. El despertador «03:15» es TEXTO EN B-ROLL DECLARADO (parte del objeto filmado). CARTEL INICIAL (edición, estático, 0-3 s; la ref no lo tiene pero el cliente da TEXTO HOOK): verbatim en oración, 3 renglones ≤22: «Si ya no dormís como / antes por el zumbido / en el oído, mirá esto»; ALTERNATIVA corta en MAYÚSCULA: «NO DORMÍS / COMO ANTES». PLACA «+5.000» (edición, estática, caja amarilla con texto negro, centrada) en [PRUEBA SOCIAL + OFERTA] al decir «más de cinco mil personas»; dura lo que la frase. Subtítulo: la ref usa píldora amarilla con texto negro, 1-2 palabras por vez, a la altura del pecho; DECISIÓN: rige el sub estándar de la casa (un solo estilo), no se copia la píldora. Inserts 3D con fundido (plano 2) o secos; cortes secos entre médico y b-roll; música baja de fondo; sin endcard, cierra en a-roll. CHOQUES DECLARADOS: (1) casting: sin edad en el cliente, manda la ref (50-65) -> 55, distinto de Carolina 36 (c5) y Mercedes 48 (c6) de esta tanda y de los médicos de H71; (2) canas: la ref canosa -> castaño teñido; la pareja de 65 sin canas; (3) frasco desde [PRODUCTO 2/4] y no desde la oferta, como pide el cliente y mantiene la ref (planos 13, 14, 16, 17); (4) plano 6 de la ref (persona acostada) -> despertador 03:15 del cliente; la persona acostada pasa al plano 7; (5) plano 9 es un 3D tipo Pixar que no habla: b-roll, coincide con «persona 3D aliviada»; (6) inserts de la ref de 3-6 s vs tope 2,2 s: se cortan en edición; (7) estilos 3D DIGITAL + ACTING + PRODUCT, sin SELFIE; (8) cartel del hook sin equivalente en la ref: va por pedido del cliente; cartel largo (63 car.) vs tope: manda el cliente, verbatim; (9) ninguna escena de calle.",
+      "relleno": {
+        "HOOK": "Es algo que casi nadie te explica.",
+        "PRODUCTO 1/4": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO 2/4": "Es una de esas cosas que conviene saber. Es así, de verdad.",
+        "PRODUCTO 4/4": "Y te lo digo con conocimiento de causa. Así es."
+      }
+    },
+    "5": {
+      "titulo": "5 · de PR09 — Médica con preguntas en placas (médica a cámara)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 36,
+      "imagenes": [
+        [
+          "DraCarolina",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 36 años, médica sentada en consultorio con un mate en el escritorio, pelo castaño oscuro en cola de caballo, guardapolvo blanco, estetoscopio, remera azul marino, mira a cámara, tranquila. no text."
+        ],
+        [
+          "DraCarolinaFrasco",
+          "derivada",
+          "Sobre «DraCarolina»: frasco de gotero Mentra en su mano, a la altura del pecho."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "HOOK + DOLOR": 0,
+        "DOLOR": 0,
+        "PRODUCTO": 0,
+        "PRODUCTO + PRUEBA SOCIAL": 0,
+        "PRUEBA SOCIAL + OFERTA": 0,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 1
+      },
+      "objeto_en_mano": true,
+      "winner": "PR09",
+      "nota": "Referencia `PR09` (200 s, 66 planos, 13 preguntas): MÉDICA a cámara. «Dra. Carolina» (FEMALE 36, castaña oscura con cola de caballo, sin lentes, guardapolvo, estetoscopio, remera azul marino) en consultorio chico y claro, sentada tras el escritorio con un mate con bombilla; cámara fija frontal, mira a cámara. Frasco de gotero Mentra en su mano desde [OFERTA 1/2] (derivada, sin «no text.»). 12 b-roll (broll-c5.json, sin endcard): P03-MUJER-NOCHE-OREJA, P05-3D-OIDO-ZUMBIDO, P06-3D-SUBLINGUAL, P09-SENORA-DURMIENDO, P49-MUJER-CORTINAS, P13-3D-NERVIO, P15-PERSONA-FRASCO-COCINA, P16-PERSONA2-FRASCO-LIVING, P22-PERSONA-CELULAR-SILLON, P65-FRASCO-MESADA-CARTEL, P63-MANOS-FRASCO, P29-HOMBRE-3AM-OREJA. PLACAS DE PREGUNTA (cartel de EDICIÓN, no se generan): caja blanca de esquinas redondeadas, ancho ~75-85%, tercio superior (y 0,04-0,20), píldora amarilla «PREGUNTA N» en negro y debajo la pregunta en negro, negrita, 1-3 renglones; entra al empezar la pregunta, dura 3-6 s y SIGUE encima del b-roll si cae uno. 1) en «La primera pregunta es si te tenés que acostumbrar»: «PREGUNTA 1 · ¿Me tengo que acostumbrar?» (CLIENTE, verbatim; sigue sobre P03) · 2) PROPUESTA armada con la voz del cliente, en «La segunda es si vas a volver a dormir de corrido»: «PREGUNTA 2 · ¿Voy a volver a dormir de corrido?» · 3) PROPUESTA, en «Y la tercera es qué pasa con el zumbido»: «PREGUNTA 3 · ¿Qué pasa con el zumbido?» · 4) PROPUESTA, en «La cuarta es si lo usa alguien más», sobre P15: «PREGUNTA 4 · ¿Lo usa alguien más?» · 5) PROPUESTA, en «La quinta es cómo lo pedís», sigue sobre P22: «PREGUNTA 5 · ¿Cómo lo pedís?». TEXTO HOOK del cliente (52 car., cartel inicial estático 0-3 s, verbatim en oración, 3 renglones ≤22): «A mitad de la noche / el zumbido en el oído / te despierta»; ALTERNATIVA corta en MAYÚSCULA: «ZUMBIDO DE MADRUGADA». P65 (frasco sobre la mesada con el cartel escrito a mano «3x2 · ENVÍO GRATIS · 3 CUOTAS», cuyo texto va en la escena) dura ≤2,2 s como todo b-roll; el resto de «Hoy está tres por dos…» lo cubren P63 (manos con el frasco) y la médica con el frasco, sin estirar. Subtítulo: la ref usa píldora amarilla palabra por palabra; rige el sub estándar. Cortes secos (la disolvencia y el zoom de la ref no se replican); música baja de fondo; sin endcard, cierra en la médica con el frasco. CHOQUES DECLARADOS: (1) pieza de 8 bloques (~64 s) vs ref de 200 s con 13 preguntas: se reparten los planos por posición en el arco y se saltean los de temas que no tenemos; (2) casting: sin edad en el cliente, manda la ref (~36, castaña, cola de caballo, sin lentes), distinta de la médica de H71 c4; (3) cartel inicial: titular del cliente de 52 car. vs tope de cartel -> manda el cliente verbatim en oración, la corta queda de alternativa; (4) placas 2-5 son PROPUESTAS con la voz del cliente (el cliente escribe sólo la 1); (5) P65 de 5,4 s en la ref vs tope de b-roll 2,2 s: va ≤2,2 s con P63 y la médica; su prompt no termina en «no text.» (frasco Mentra y texto en la escena); (6) P15/P16 misma persona en la ref, acá dos usuarios distintos por la función de prueba social; (7) estilos ACTING + PRODUCT + 3D DIGITAL, sin SELFIE; (8) ninguna escena de calle.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Así de simple.",
+        "DOLOR": "No lo tomes a la ligera.",
+        "PRODUCTO": "Escuchá bien lo que te digo.",
+        "PRODUCTO + PRUEBA SOCIAL": "Es algo que casi nadie te explica.",
+        "PRUEBA SOCIAL + OFERTA": "Es una de esas cosas que conviene saber. Tal cual.",
+        "OFERTA 1/2": "Y te lo digo con conocimiento de causa.",
+        "OFERTA 2/2": "Eso es lo que quiero que entiendas. Así es."
+      }
+    },
+    "6": {
+      "titulo": "6 · de PR11 — Médica explica mes por mes (médica + pizarrón)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagenes": [
+        [
+          "Mercedes",
+          "madre",
+          "ugc, iphone shot. Médica argentina 48 años, castaño caoba en carré, guardapolvo, de pie junto a pizarra blanca, plano medio, mira a cámara, sonriente, marcador en mano. Dibujo: oreja con ondas, ZUMBIDO EN EL OÍDO en óvalo rojo, flecha verde a 3 MESES. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "MercedesTresMeses",
+          "derivada",
+          "Sobre «Mercedes»: pizarra con 3 MESES en óvalo rojo, flecha verde a MES 1 → MES 3 y ¿Y DESPUÉS? subrayado en rojo; médica de pie, mira a cámara, plano medio, marcador en mano. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "MercedesAcostumbrate",
+          "derivada",
+          "Sobre «Mercedes»: pizarra con ACOSTUMBRATE tachado con X roja y un frasco de gotero dibujado con tilde verde; médica de pie, mira a cámara, plano medio, marcador en mano. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "MercedesMes1",
+          "derivada",
+          "Sobre «Mercedes»: pizarra con MES 1 en óvalo rojo, flecha verde a DORMÍS MEJOR con persona durmiendo dibujada y AFLOJA; médica de pie, mira a cámara, plano medio, marcador en mano. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "MercedesMes3",
+          "derivada",
+          "Sobre «Mercedes»: pizarra con MES 3 en óvalo rojo, flecha verde a MUCHO MENOS con oreja de una onda chica y tilde; médica de pie, mira a cámara, plano medio, marcador en mano. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "MercedesPrueba",
+          "derivada",
+          "Sobre «Mercedes»: pizarra con +5.000 en Argentina en óvalo rojo y el mapa de Argentina dibujado con tilde verde; médica de pie, mira a cámara, plano medio, marcador en mano. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "MercedesOferta",
+          "derivada",
+          "Sobre «Mercedes»: pizarra con 3x2 en óvalo rojo, camión ENVÍO GRATIS con tilde verde, 3 CUOTAS, 60 DÍAS DE GARANTÍA, flecha a TIENDA; médica de pie, mira a cámara, plano medio, marcador en mano. TEXTO SIEMPRE EN ESPAÑOL."
+        ]
+      ],
+      "mapa": {
+        "HOOK 1/2": 0,
+        "HOOK 2/2": 1,
+        "PRODUCTO 1/2": 2,
+        "PRODUCTO 2/2": 3,
+        "PRODUCTO + PRUEBA SOCIAL": 4,
+        "PRUEBA SOCIAL + OFERTA": 5,
+        "OFERTA 1/2": 6,
+        "OFERTA 2/2": 6
+      },
+      "winner": "PR11",
+      "nota": "Referencia `PR11` (73 s, 15 planos): MÉDICA que HABLA en cuadro de pie junto a una pizarra (la Dra. Mercedes, FEMALE 48, castaño caoba en carré, sin lentes, aros de perla chicos, guardapolvo, estetoscopio, remera blanca; sala clara de paredes blancas), marcador en la mano, sin producto (no hay OBJETO EN MANO). La ref NO dibuja en vivo: cada plano es la médica frente a una pizarra YA dibujada, así que son 7 estados = 1 madre + 6 derivadas «Sobre «Mercedes»» que sólo cambian lo dibujado; texto y dibujo van EN el prompt de imagen (parte de la escena, por eso no terminan en «no text.»). Reparto: HOOK 1/2 = ZUMBIDO EN EL OÍDO -> 3 MESES · HOOK 2/2 = 3 MESES -> MES 1 -> MES 3 -> ¿Y DESPUÉS? · PRODUCTO 1/2 = ACOSTUMBRATE tachado + frasco · PRODUCTO 2/2 = MES 1 (el editor corta a ACOSTUMBRATE hasta «te lo va bajando de a poco») · PRODUCTO + PRUEBA SOCIAL = MES 3 (el MES 1 cubre «Al mes…» y el editor corta a MES 3 en «Y a los tres meses…»; «Y esto no lo digo solo yo» ya en +5.000) · PRUEBA SOCIAL + OFERTA = +5.000 en Argentina (el editor corta a la pizarra de oferta en «Hoy está el tres por dos») · OFERTA 1/2 y OFERTA 2/2 = oferta dibujada. Cada imagen se anima con Veo (médica hablando, `Handheld shot.`, pizarra quieta) o foto con zoom lento; lo decide el editor; cambio de estado = corte seco. TEXTO HOOK del cliente («Zumbido en el oído → 3 meses → mes 1, mes 3 → ¿y después?») va como PIZARRA dentro de las imágenes 0 y 1, no como cartel (el cliente lo pide «Pizarra»). 4 b-roll (broll-c6.json, sin endcard): P04-3D-OIDO-BAJA, P07-SENORA-DESPIERTA, P10-3D-NERVIO-CALMA, P12-FRASCO-MANOS. Subtítulo: la ref blanco chico sin caja; rige el sub estándar. Cortes secos; música de fondo; los carteles de la ref («1 CÁPSULA DÍA», «DESPUÉS DE MESES», «BUENOS HÁBITOS») no se replican; sin endcard, cierra en a-roll. CHOQUES DECLARADOS: (1) pizarra ya dibujada con texto y dibujo en el prompt (declarado, como H71 c7), por eso las imágenes superan o rozan las 40 palabras y no terminan en «no text.»; (2) casting: la ref es una mujer de 35-50 con pelo oscuro, el texto no da edad -> 48, castaño caoba, nunca canas; distinta de Carolina 36 (c5) y de Sergio 55 (c4); (3) los planos 5 y 15 del análisis figuran como b-roll pero se ven como a-roll: sin entrada; A7 va a cámara (la ref mira la pizarra de perfil); (4) b-roll «señora despertándose tranquila» del cliente vs la ref (manos en la cintura): manda el cliente en el sujeto, plano corto ~2 s; (5) la ref tiene estados MES 2 y bloque «después» que nuestro guión no tiene: se omiten MES 2, P11-P14 y sus carteles; (6) dibujos literales (oreja, persona durmiendo, mapa, frasco, camión), sin analogías; (7) estilos ACTING + PRODUCT + 3D DIGITAL, sin SELFIE; (8) sin sublingual 3D: no hay pipeta en boca en la ref ni en el guión (4 b-roll, copia de la ref).",
+      "relleno": {
+        "HOOK 1/2": "Esto lo tendría que saber todo el mundo. Pensalo un segundo.",
+        "HOOK 2/2": "Así de simple.",
+        "PRODUCTO 1/2": "Así es.",
+        "PRODUCTO 2/2": "Posta.",
+        "PRODUCTO + PRUEBA SOCIAL": "Es un punto clave.",
+        "PRUEBA SOCIAL + OFERTA": "Es así, de verdad.",
+        "OFERTA 1/2": "Es una de esas cosas que conviene saber. Tenelo muy en cuenta.",
+        "OFERTA 2/2": "Y te lo digo con conocimiento de causa."
+      }
+    },
+    "7": {
+      "titulo": "7 · de PR13 — «Les pido perdón» + mensajes de clientes (disculpa + varios testimonios)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 54,
+      "imagenes": [
+        [
+          "Ricardo",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 54 años, castaño oscuro, barba corta, anteojos negros gruesos, remera negra, de pie en su living, mira a cámara, serio, gesticula con las manos. no text."
+        ],
+        [
+          "RicardoFrasco",
+          "derivada",
+          "Sobre «Ricardo»: sostiene el frasco de gotero Mentra con una mano a la altura del pecho."
+        ],
+        [
+          "Norma",
+          "madre",
+          "ugc, iphone selfie shot. Mujer argentina 57 años, castaño teñido, blusa floreada, en su cocina, de pie, mira a cámara, resignada. no text."
+        ],
+        [
+          "Osvaldo",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 68 años, castaño, bigote prolijo, camisa celeste, sentado en su sillón del living, mira a cámara, cansado. no text."
+        ],
+        [
+          "Teresa",
+          "madre",
+          "ugc, iphone selfie shot. Mujer argentina 61 años, castaño oscuro, bata, de pie en el pasillo de su casa de noche con luz tenue, mira a cámara, aliviada. no text."
+        ],
+        [
+          "Ruben",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 65 años, castaño, remera azul, acostado de costado en su cama con la luz de un velador, mira a cámara, aliviado. no text."
+        ]
+      ],
+      "selfie": [
+        "Ricardo",
+        "RicardoFrasco",
+        "Norma",
+        "Osvaldo",
+        "Teresa",
+        "Ruben"
+      ],
+      "mapa": {
+        "HOOK 1/2": 1,
+        "HOOK 2/2": 1,
+        "PRUEBA SOCIAL": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "PRODUCTO 1/3": 0,
+        "PRODUCTO 2/3": 0,
+        "PRODUCTO 3/3": 0,
+        "OFERTA 1/2": 0,
+        "OFERTA 2/2": 0
+      },
+      "escena": {
+        "PRUEBA SOCIAL": "Montaje de 4 personas, una por tramo: Norma «Me dijeron que me tenía que acostumbrar» · Osvaldo «y yo ya me había resignado.» · Teresa «Ahora me levanto al baño a las tres» · Rubén «y me vuelvo a dormir enseguida.» Se corta de una imagen a la otra en cada frase."
+      },
+      "voces": {
+        "Ricardo": [
+          "MALE",
+          54
+        ],
+        "RicardoFrasco": [
+          "MALE",
+          54
+        ],
+        "Norma": [
+          "FEMALE",
+          57
+        ],
+        "Osvaldo": [
+          "MALE",
+          68
+        ],
+        "Teresa": [
+          "FEMALE",
+          61
+        ],
+        "Ruben": [
+          "MALE",
+          65
+        ]
+      },
+      "objeto_en_mano": true,
+      "winner": "PR13",
+      "nota": "Referencia `PR13` (72,5 s, 47 planos): PRESENTADOR a cámara en selfie, con un montaje de testimonios en la prueba social. RICARDO (MALE 54, castaño oscuro, barba corta, anteojos negros gruesos, remera negra, living claro) habla a cámara; frasco de gotero Mentra en su mano en [HOOK 1/2] y [HOOK 2/2] (derivada, sin «no text.»), desde [PRODUCTO 1/3] vuelve la imagen sin frasco. TESTIMONIOS en [PRUEBA SOCIAL]: 4 personas, cada una en su casa en selfie, y las 2 frases del cliente repartidas VERBATIM en 4 tramos (sólo se corta cada frase en dos): NORMA (FEMALE 57, cocina) «Me dijeron que me tenía que acostumbrar» · OSVALDO (MALE 68, sillón) «y yo ya me había resignado.» · TERESA (FEMALE 61, pasillo de noche) «Ahora me levanto al baño a las tres» · RUBÉN (MALE 65, cama con velador) «y me vuelvo a dormir enseguida.» 27 entradas en broll-c7.json (26 clips + endcard reciclada; P21 salió a card): P02-SENOR-FRASCO, P03-MANOS-FRASCO-TAPA, P05-COMPRADOR-FRASCO, P06-SENORA-ALIVIADA, P11-PASILLO-NOCHE, P15-MANO-FRASCO-CAMARA, P16-FRASCO-MESA, P17-3D-SUBLINGUAL, P18-3D-COCLEA, P19-3D-NERVIO, P22-3D-HUESECILLOS, P23-3D-CEREBRO-SUENO, P25-MANOS-MUJER-FRASCO, P26-MANOS-HOMBRE-TAPA, P27-SENORA-CAMA-NOCHE, P28-SENORA-DESPIERTA-ESTIRA, P30-HOMBRE-ALIVIADO-COCINA, P31-SENORA-ESPEJO, P32-FRASCO-MESADA, P33-3D-CELULAS-CILIADAS, P35-3D-VASOS, P37-3D-CONDUCTO-TIMPANO, P40-MANOS-TRES-FRASCOS, P41-MANO-CAMINA-FRASCO, P46-FRASCO-PLACA-CUOTAS, P42-FRASCO-OSCURO-SELLO, P47-ENDCARD. CARDS YA GENERADAS (edición, no se generan), en `C:/Users/user/Downloads/H72-LEAN/cards-c7-PR13/`: `card1-comentario-tiktok.png` = burbuja de comentario de TikTok sobre el presentador en [HOOK 1/2]-[HOOK 2/2] (entra en el segundo 0 y sale en «escuchá la verdad»), que lleva el TEXTO HOOK del cliente palabra por palabra «¿Cuánto tarda Mentra en bajar el zumbido en el oído?»; ALTERNATIVA: `card1b-comentario-tiktok-ALTERNATIVA-corta.png` con el texto corto de EN PANTALLA «¿Cuánto tarda Mentra en hacer efecto?» · `card2-sello-60-dias.png` sobre P42 · `card3-placa-3-cuotas.png` (placa blanca «3 CUOTAS SIN INTERÉS») sobre P46 · `card4-dato-5000-pantalla-completa.png` («+5.000 / EN ARGENTINA») a PANTALLA COMPLETA en [PRODUCTO 2/3], al decir «más de cinco mil personas en Argentina», EN LUGAR del clip P21. Orden de la oferta: P46 (cuotas) antes que P42 (garantía), como dice la voz. Subtítulo: la ref usa caja blanca con texto negro; DECLARADO: va el subtítulo estándar de la casa, SIN caja (regla). Cortes secos; música de fondo; endcard: plano 47, RECICLADA. CHOQUES DECLARADOS: (1) casting: la ref es un hombre de 35-50 con barba y anteojos, el texto dice «señor» -> 54, castaño oscuro, sin canas; (2) montaje: la ref muestra hombres sin camisa (transformación de peso); se replica la FORMA (planos rápidos de distintas personas) con 4 testimonios de 57-68 años, distintos entre sí y del presentador; (3) planos 21-23 y 33-38 de la ref (testosterona, ingredientes, cápsula) no están en nuestro guión: se cubren con 3D de oído/cerebro y producto; (4) calle -> living y pasillo; (5) orden de la oferta cuotas antes que garantía; (6) sin «con Mercado Pago»; (7) racha de 3 renders 3D seguidos (P33, P35, P37) y 3D encadenados: manda la ref (si no entran todos, se descartan primero P35, P37, P22, P28); (8) EN PANTALLA vs TEXTO HOOK -> manda el TEXTO HOOK dentro de la misma burbuja, sin cartel aparte; (9) P21 «render 3D de un fondo» sin parte del cuerpo: sale de los clips y pasa a card de edición a pantalla completa; (10) 4 personas y 2 frases: declarado, ningún texto se agrega; (11) nombres y edades distintos de c1-c6 (Ricardo 54, Norma 57, Osvaldo 68, Teresa 61, Rubén 65).",
+      "relleno": {
+        "HOOK 1/2": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber.",
+        "HOOK 2/2": "Es así, de verdad.",
+        "PRUEBA SOCIAL": "Ojo con esto.",
+        "PRODUCTO 1/3": "Clarísimo.",
+        "PRODUCTO 2/3": "De verdad.",
+        "PRODUCTO 3/3": "Y te lo digo con conocimiento de causa. Te lo digo en serio.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica.",
+        "OFERTA 2/2": "Eso es lo que quiero que entiendas. Así es."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas.",
+    "TEXTO EN B-ROLL DECLARADO: c5-P65 (frasco sobre la mesada con el cartel escrito a mano «3x2 · ENVÍO GRATIS · 3 CUOTAS»): es parte de la ESCENA filmada que pide el cliente, no un overlay de edición; el texto va en el prompt, en español.",
+    "TEXTO EN B-ROLL DECLARADO: c4-P06-DESPERTADOR-0315 (el visor del despertador muestra «03:15», pedido por el cliente en la toma «despertador 03:15»; es parte del objeto filmado, no un cartel de edición)."
+  ]
+}

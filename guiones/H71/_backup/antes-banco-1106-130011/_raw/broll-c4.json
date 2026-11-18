@@ -1,0 +1,122 @@
+[
+ {
+  "id": "c4-P01-CELULAR-GRILLOS",
+  "titulo": "manos con el celular reproduciendo un video de grillos",
+  "para": "c4 [HOOK 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada en un sillón sosteniendo un celular con un video de grillos en la pantalla; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. The thumb taps the phone screen as the cricket video plays. No dialogue.",
+  "nota": "S17 plano 1 · 0,0-4,6 s · insert (recuadro inferior sobre la médica; ella sigue hablando) · VIDEO. En la ref es FOTO con zoom: zoom en edición. Función en la ref: mostrar lo que el espectador ya probó (el cardo mariano) → acá: lo que ya probó, los grillos de YouTube en el celular (toma pedida por Gonza: celular con grillos). Va sólo en el bloque 1 (termina en la coma). El cartel rojo del hook va encima del a-roll (ver aroll-c4.md)."
+ },
+ {
+  "id": "c4-P12-MUJER-PITIDO-NOCHE",
+  "titulo": "mujer de noche con la mano en la oreja, el pitido sigue",
+  "para": "c4 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 60 años sentada al borde de la cama de noche, con la mano en la oreja y gesto de dolor; no mira a cámara, angustiada. Pelo castaño oscuro. Luz de velador. no text.",
+  "veo": "Handheld shot. She presses her palm against her ear and closes her eyes, shoulders tense. No dialogue.",
+  "nota": "S17 plano 12 · 35,9-39,8 s · insert (recuadro inferior sobre la médica) · VIDEO. En la ref es foto de una mujer con las manos en las sienes. Función en la ref: la persona que carga con el problema mientras la médica explica por qué no funcionó → acá: el pitido que sigue ahí cuando termina el video de grillos (frase «Cuando se termina el video, el pitido sigue ahí igual»). Otra persona que la P64 (esa es la mujer de 56)."
+ },
+ {
+  "id": "c4-P14-CELULAR-MESA-LUZ",
+  "titulo": "celular con grillos apoyado en la mesa de luz de noche",
+  "para": "c4 [DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Plano detalle de un celular apoyado sobre una mesa de luz, de noche, con un video de grillos en la pantalla encendida, sin manos; al lado un vaso de agua. no text.",
+  "veo": "Macro static shot. The phone screen glows softly as the cricket video keeps playing. No dialogue.",
+  "nota": "S17 plano 14 · 44,7-53,8 s · insert (recuadro inferior sobre la médica; en la ref dura 9 s: acá ≤2,2 s) · VIDEO. En la ref es foto/ilustración estática. Función en la ref: poner en pantalla la cosa que la médica nombra (lo que se tomó y no limpió) → acá: «los grillos solamente lo tapan», el celular que usa para taparlo. Distinto del P01: de noche, apoyado, sin manos."
+ },
+ {
+  "id": "c4-P05-HOJA-GINKGO",
+  "titulo": "manos con una hoja de ginkgo biloba",
+  "para": "c4 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada sosteniendo una hoja de ginkgo biloba verde frente a una planta; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Macro static shot. Fingers gently turn the ginkgo leaf toward the light. No dialogue.",
+  "nota": "S17 plano 5 · 14,8-16,7 s · insert (recuadro inferior sobre la médica) · VIDEO. En la ref es FOTO (dibujo de la molécula): zoom en edición. Función en la ref: poner imagen al ingrediente activo que la médica nombra → acá: «Mentra tiene ginkgo biloba» (el ingrediente nombrado, literal). Entra en la palabra «ginkgo biloba»."
+ },
+ {
+  "id": "c4-P06-3D-OIDO-SANGRE",
+  "titulo": "render 3D de la cabeza con la sangre llegando al oído",
+  "para": "c4 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza humana de perfil, translúcida, con sangre que fluye hacia el oído, que se ilumina en dorado; fondo oscuro. no text.",
+  "veo": "Push in. Blood flows through the translucent head toward the glowing ear. No dialogue.",
+  "nota": "S17 plano 6 · 16,7-20,1 s · insert (recuadro inferior sobre la médica) · VIDEO. En la ref es FOTO 3D del torso con el hígado: zoom en edición. Función en la ref: mostrar el órgano donde actúa lo que se explica → acá: «hace que le llegue más sangre al oído» (toma pedida por Gonza: 3D del oído, la sangre llegando)."
+ },
+ {
+  "id": "c4-P07-3D-CAPILARES",
+  "titulo": "render 3D de capilares con glóbulos rojos fluyendo",
+  "para": "c4 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: capilares del oído interno con glóbulos rojos que fluyen y se multiplican, tonos rojos intensos; fondo oscuro. no text.",
+  "veo": "Push in. Red blood cells stream through the narrow capillary. No dialogue.",
+  "nota": "S17 plano 7 · 20,1-22,9 s · pantalla completa · VIDEO (en la ref dura 2,8 s: acá ≤2,2 s). Función en la ref: el mecanismo por dentro, sin la persona → acá: la sangre que llega al oído interno, «y así de a poco el zumbido va bajando». Con P08 forman 2 b-roll full seguidos (≈3,5 s sin la médica)."
+ },
+ {
+  "id": "c4-P08-3D-COCLEA",
+  "titulo": "render 3D de células ciliadas de la cóclea",
+  "para": "c4 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: células ciliadas de la cóclea que ondulan suavemente con un brillo violeta; fondo oscuro. no text.",
+  "veo": "Push in. The hair cells sway gently as a soft violet glow spreads. No dialogue.",
+  "nota": "S17 plano 8 · 22,9-24,3 s · pantalla completa · VIDEO. Función en la ref: cierre del mecanismo (el resultado dentro de la célula, «eso es real») → acá: el oído que se recupera, «el zumbido va bajando». Otro sistema, otro color y otro movimiento que P06 y P07."
+ },
+ {
+  "id": "c4-P62-MUJER-DURMIENDO",
+  "titulo": "mujer durmiendo tranquila de noche",
+  "para": "c4 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 56 años acostada de costado durmiendo en su cama de noche, tranquila, cara relajada; no mira a cámara. Pelo castaño claro. Luz tenue de velador. no text.",
+  "veo": "Handheld shot. She breathes slowly, asleep, one hand resting on the pillow. No dialogue.",
+  "nota": "S17 plano 62 · 196,8-199,6 s · insert (recuadro inferior sobre la médica) · VIDEO. En la ref es FOTO (selfie en espejo, primeros días): zoom en edición. Función en la ref: primeros cambios visibles a los pocos días → acá: «a las dos semanas ya estás durmiendo mucho mejor». = MISMA MUJER de P64 y P64b."
+ },
+ {
+  "id": "c4-P64-ANTES-COCINA-NOCHE",
+  "titulo": "mujer agobiada de noche en la cocina (mitad ANTES)",
+  "para": "c4 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 56 años de pie en la cocina de noche, apoyada en la mesada con la mano en la oreja, no mira a cámara, agobiada. Pelo castaño claro, pijama celeste. no text.",
+  "veo": "Handheld shot. She rubs her ear and sighs, leaning on the counter under the kitchen light. No dialogue.",
+  "nota": "S17 plano 64 · 204,8-207,2 s · pantalla completa · VIDEO. Composición en la ref: collage vertical ANTES | DESPUÉS (dos fotos lado a lado con barras desenfocadas arriba y abajo) = NOTA DE EDICIÓN: split vertical, esta es la mitad izquierda, P64b la derecha; ≤2,2 s. Función en la ref: resultado visible a las semanas → acá: «al mes el zumbido afloja muchísimo» (antes con zumbido / después aliviada). = MISMA MUJER de P62."
+ },
+ {
+  "id": "c4-P64b-DESPUES-COCINA-DIA",
+  "titulo": "la misma mujer tranquila de día con una taza (mitad DESPUÉS)",
+  "para": "c4 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 56 años de pie en la cocina de día, sonriente con una taza de té en la mano, mira a cámara, tranquila. Pelo castaño claro, remera blanca. no text.",
+  "veo": "Handheld shot. She smiles and takes a calm sip from the cup. No dialogue.",
+  "nota": "S17 plano 64 (2.º clip: mitad derecha del collage) · 204,8-207,2 s · pantalla completa · VIDEO. Función en la ref: el DESPUÉS del collage → acá: aliviada, sin zumbido. = MISMA PERSONA de P62 y P64 (otra ropa, de día)."
+ },
+ {
+  "id": "c4-P72-FRASCO-VENTANA",
+  "titulo": "una mano sostiene el frasco de Mentra frente a la ventana",
+  "para": "c4 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de una mano sosteniendo el frasco de gotero Mentra frente a una ventana, el frasco llena medio cuadro; no mira a cámara, sólo la mano en cuadro.",
+  "veo": "Handheld shot. The hand tilts the dropper bottle slightly toward the window light and holds it. No dialogue.",
+  "nota": "S17 plano 72 · 235,2-238,7 s · pantalla completa · VIDEO (en la ref 3,5 s: acá ≤2,2 s). Función en la ref: el producto en la mano antes de la garantía → acá: frasco en mano mientras entra «te vamos a devolver todo el dinero»."
+ },
+ {
+  "id": "c4-P73-FRASCO-MESA-DEDO",
+  "titulo": "manos con el frasco de Mentra sobre la mesa, un dedo lo señala",
+  "para": "c4 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada a una mesa sosteniendo el frasco de gotero Mentra y señalándolo con un dedo, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The index finger taps the dropper bottle twice as the hands hold it steady. No dialogue.",
+  "nota": "S17 plano 73 · 238,7-243,6 s · pantalla completa · VIDEO (en la ref 5 s: acá ≤2,2 s). Función en la ref: segundo ángulo del producto, el dedo marca lo que respalda la recomendación → acá: «sin excusas», el frasco como respaldo de la garantía. Distinto del P72: mesa, dos manos y dedo señalando."
+ }
+]

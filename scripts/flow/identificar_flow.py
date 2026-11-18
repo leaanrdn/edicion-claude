@@ -3,6 +3,14 @@
 
     python scripts/flow/identificar_flow.py <carpeta> --tanda H29 [--tandas-ajenas H6,R74,R75] [--seco] [--aplicar]
                                            [--simular <_IDENTIFICACION.json>] [--salida <prefijo>] [--umbral 0.8]
+                                           [--desde "AAAA-MM-DD HH:MM"] [--forzar <parte-del-nombre>=<id>]… [--principal]
+
+03-11 (2.ª tanda puesta a mano → al script): b-roll de la tanda va POR ID a `adN/<id>.mp4` y, si ya hay uno,
+a `adN/_variantes/<id>__vK.mp4` (K libre); `--principal` = el nuevo pisa al principal y el viejo pasa a `_variantes`
+(regeneración corregida: nuevo prompt, avatar adjunto). Gemma mira el CUADRO 0 (la imagen es el opening frame; con el
+del medio rechazó 3 clips buenos). Gemma «no» con texto ≥ 0,4 → DUDOSO (lo mira Claude), nunca al banco. `--desde`:
+la carpeta de bajadas acumula tandas; `--forzar`: el id que Claude ya confirmó mirando (el texto confunde palabras:
+«opening» calzó con «open box» de c1-P05 y era c2-P19 desenroscar).
 
 Método (el que se hizo a mano en H29, 26-10; antes ~60 min, ahora Gemma sólo para lo que el texto no resuelve):
   1. TEXTO (0 tokens, 0 GPU): el título de Flow (sin sello de tiempo, «…» truncado) contra `prompt_video` de la cola
@@ -169,12 +177,18 @@ def main():
     ap.add_argument("--simular", default="")
     ap.add_argument("--salida", default="")
     ap.add_argument("--umbral", type=float, default=0.8)
+    ap.add_argument("--desde", default="", help="sólo archivos bajados desde 'AAAA-MM-DD HH:MM' (la carpeta acumula tandas)")
+    ap.add_argument("--forzar", action="append", default=[], help="'<parte del nombre>=<id>': lo que Claude ya miró")
+    ap.add_argument("--principal", action="store_true", help="el clip nuevo pisa al principal <id>.mp4 (el viejo pasa a _variantes)")
     a = ap.parse_args()
     if a.aplicar and a.simular:
         sys.exit("--simular no se combina con --aplicar")
     t0 = time.time()
-    T = a.tanda
-    TD = DL / T
+    # 07-11: `--tanda H70` hacía `DL / "H70"` y CREABA `Downloads/H70/` (informe + caché) en vez de usar `H70-LEAN`; esa
+    # carpeta literal la toma después `tanda_nombre.dl_o("H70")` antes que la de verdad → se resuelve como el resto.
+    import tanda_nombre as TN
+    TD = TN.dl_o(a.tanda, estricto=True)
+    T = TD.name
     cache = TD / "_flow" / "_ident_cache"
     cache.mkdir(parents=True, exist_ok=True)
     cola = cargar_cola(T)
@@ -191,6 +205,9 @@ def main():
                     nombres[str(p).replace("\\", "/")] = r["nombre"]   # el nombre ORIGINAL (en el banco se renombró)
     else:
         arch = sorted(p for p in Path(a.carpeta).iterdir() if p.is_file() and p.suffix.lower() in (".mp4", ".jpg", ".jpeg", ".png"))
+        if a.desde:
+            t_desde = time.mktime(time.strptime(a.desde, "%Y-%m-%d %H:%M"))
+            arch = [p for p in arch if p.stat().st_mtime >= t_desde]
     propios = {str(p).replace("\\", "/") for p in arch}
     prev = {}  # hash -> (path) de lo ya puesto en la tanda (fuera de la carpeta)
     for p in TD.glob("ad*/**/*"):
@@ -254,15 +271,34 @@ def main():
         r.update(tipo="a-roll", id=it["id"], pieza=it["pieza"], puntaje=round(sim, 3), tanda_id=x, metodo="whisper+similitud",
                  nota=f"final cortado: {'SI' if cort else 'no'}; acento: {','.join(ac) or 'ninguno'}")
         r["clase"] = "H29" if (x == T and sim >= E.SIM_OK) else ("AJENO-AROLL" if sim >= E.SIM_OK else "DUDOSO")
+    if modelo is not None:  # 03-11: Whisper retenía GPU y turno → Gemma (~6 GB) no entraba (SinLocal con 3,7 GB libres)
+        del modelo
+        import gc
+        gc.collect()
+        try:
+            import torch
+            torch.cuda.empty_cache()
+        except Exception:  # noqa: BLE001
+            pass
+        from scripts.comun import gpu_lock
+        gpu_lock.soltar_whisper()
     # ---- b-roll / imágenes: texto -> Gemma sólo si hace falta
     brolls = [i for i in cola if i["tipo"] in ("video_broll", "imagen") and (i.get("prompt_video") or i.get("prompt_imagen"))]
     gem = Gemma()
     frames = cache / "frames"
     frames.mkdir(exist_ok=True)
+    forz = dict(f.split("=", 1) for f in a.forzar)
+    por_id = {i["id"]: i for i in cola}
     for r in recs:
         if r["clase"]:
             continue
         r["tipo"] = "imagen" if r["ext"] != ".mp4" else "b-roll"
+        fz = next((v for k, v in forz.items() if k in r["nombre"]), None)
+        if fz:   # 03-11: el texto confundió «Hands_opening_bottle_dropper» (c2-P19, desenroscar) con c1-P05 («open box»)
+            if fz not in por_id:
+                sys.exit(f"--forzar: {fz} no está en la cola de {T}")
+            r.update(clase="H29", id=fz, pieza=por_id[fz]["pieza"], metodo="forzado (Claude miró el cuadro)")
+            continue
         tt = toks(titulo(r["nombre"]))
 
         def cand(its):
@@ -292,9 +328,11 @@ def main():
         elif s1 < 0.3:
             r["clase"] = "AJENO"; r["metodo"] = "texto bajo (sin Gemma)"
         else:
-            img = frames / (r["sha1"][:10] + ".jpg")
+            # 03-11: el CUADRO 0 (la imagen = opening frame del clip); con el del medio Gemma dijo «no» a 3 clips buenos de
+            # H29 c2 (en la mitad ya entraba una mano o la caja estaba abierta) y los mandaba al banco
+            img = frames / (r["sha1"][:10] + "_c0.jpg")
             if not img.exists():
-                ss = ["-ss", f"{max(0.1, r['dur'] / 2):.2f}"] if r["ext"] == ".mp4" else []
+                ss = ["-ss", "0.10"] if r["ext"] == ".mp4" else []
                 subprocess.run(["ffmpeg", "-v", "error", "-y", *ss, "-i", r["origen"], "-frames:v", "1", "-vf", "scale=540:-2", str(img)], check=True)
             ok = None
             for it in (empatados if len(empatados) > 1 else [it1]):
@@ -305,6 +343,8 @@ def main():
                 r.update(clase="H29", id=ok["id"], pieza=ok["pieza"], metodo="texto+gemma sí/no")
                 if r["ext"] != ".mp4" and s1 < 0.5:
                     r["clase"] = "DUDOSO"; r["metodo"] += " (imagen con título flojo)"
+            elif s1 >= 0.4:   # 03-11: texto alto + Gemma «no» = Gemma se equivoca seguido (H29: 6 de 6) → lo mira Claude, nunca al banco
+                r["clase"] = "DUDOSO"; r["metodo"] = "gemma no con texto alto (lo mira Claude)"
             else:
                 r["clase"] = "AJENO"; r["metodo"] = "gemma no"
         if r["clase"] == "AJENO":
@@ -326,6 +366,14 @@ def main():
             if h in banco and r["clase"] == "H29":  # 26-10: el calce con la tanda gana al hash del banco (el banco no se toca)
                 r["nota"] = f"también en el banco: {banco[h]}"
             vistos[h] = r["nombre"]
+    tomados, con_principal = set(), set()
+
+    def variante_libre(sub, ident, ext):
+        k = 1
+        while (sub / "_variantes" / f"{ident}__v{k}{ext}").exists() or str(sub / "_variantes" / f"{ident}__v{k}{ext}") in tomados:
+            k += 1
+        tomados.add(str(sub / "_variantes" / f"{ident}__v{k}{ext}"))
+        return sub / "_variantes" / f"{ident}__v{k}{ext}"
     for r in recs:
         if r.get("dup"):
             r["destino"] = None
@@ -333,7 +381,21 @@ def main():
             continue
         c = r["clase"]
         r["clase_final"] = c
-        if c == "H29":
+        if c == "H29" and r["tipo"] == "b-roll" and r.get("id"):
+            # 03-11: por ID, como se venía poniendo a mano: adN/<id>.mp4 y el resto en adN/_variantes/<id>__vK.mp4
+            sub = TD / ("ad" + r["pieza"][1:])
+            prin = sub / (r["id"] + r["ext"])
+            if not prin.exists() and str(prin) not in tomados:
+                dst = prin
+            elif a.principal and prin.exists() and r["id"] not in con_principal:
+                r["desplaza"] = {"de": str(prin).replace("\\", "/"), "a": str(variante_libre(sub, r["id"], r["ext"])).replace("\\", "/")}
+                dst = prin
+            else:
+                dst = variante_libre(sub, r["id"], r["ext"])
+            if dst == prin:
+                tomados.add(str(prin)); con_principal.add(r["id"])
+            r["destino"] = str(dst).replace("\\", "/")
+        elif c == "H29":
             sub = TD / ("ad" + r["pieza"][1:]) / ("a-roll" if r["tipo"] == "a-roll" else "")
             r["destino"] = str(sub / r["nombre"]).replace("\\", "/")
         elif c == "DUDOSO":
@@ -353,6 +415,9 @@ def main():
             if not r.get("destino"):
                 continue
             dst = Path(r["destino"])
+            if r.get("desplaza"):   # el principal viejo pasa a _variantes antes de poner el nuevo
+                Path(r["desplaza"]["a"]).parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(r["desplaza"]["de"], r["desplaza"]["a"])
             if dst.exists():
                 if sha(dst) == r["sha1"]:
                     r["dup"] = True; r["clase_final"] = "duplicado"; r["nota"] = "ya estaba en destino"; r["destino"] = None
@@ -370,7 +435,7 @@ def main():
     # ---- informe
     pref = a.salida or ("_IDENTIFICACION" + ("" if a.aplicar else "-seco"))
     json.dump({"generado": time.strftime("%F %T"), "tanda": T, "aplicado": a.aplicar, "gemma_consultas": gem.llamadas, "whisper_clips": nw,
-               "nota": "deshacer: mover cada destino de vuelta a su origen", "archivos": recs},
+               "nota": "deshacer: mover cada destino de vuelta a su origen y después cada desplaza.a de vuelta a desplaza.de", "archivos": recs},
               open(TD / (pref + ".json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     have = defaultdict(list)
     viejo = defaultdict(list)  # 26-10: calza con el ítem pero es un clip VIEJO (hash = banco): sirve, pero no cuenta como generado
@@ -383,7 +448,7 @@ def main():
     previos = {}  # ya puestos en adN: por título contra lo asignado
     tit_id = {titulo(r["nombre"]): r["id"] for r in recs if r.get("id") and r["clase"] == "H29"}
     for h, p in prev.items():
-        i = tit_id.get(titulo(p.name))
+        i = tit_id.get(titulo(p.name)) or (p.stem.split("__v")[0] if p.stem.split("__v")[0] in por_id else None)  # 03-11: puesto por id
         for r in recs:
             if r["sha1"] == h and r.get("id"):
                 i = r["id"]

@@ -2,7 +2,7 @@
 
 > `python scripts/sistema/recetas.py --escribir` lo regenera. Antes de leer el CÓDIGO de un script para saber sus flags, buscar acá (`grep -A6 '### nombre.py' scripts/_RECETAS.md`). Ruta `SK/` = `~/.claude/skills/`. Intérprete: `"/c/Program Files/Python312/python.exe"` salvo **.venv-voz** (`.venv-voz/Scripts/python.exe`); siempre con `PYTHONUTF8=1`. [ruta] = lo corre `editar.py` o `cierre_pieza.py` (no hace falta llamarlo a mano). «⚠» = fila de IMPREVISTOS.md que lo nombra (síntoma → acción). En flags, `V` = un valor, `V…` = varios; `(…)` = comienzo de su `--help`. Config/timeline/texto de una pieza: `scripts/estado/pieza_info.py <T> <p>`.
 
-**Índice (238):** _ruta · actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cache_etapa_verificar · cadencia_clip · caja_seleccion · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · cierre_pieza · coherencia · cola_actualizar · comparar_rvm_matanyone · concurrencia_piezas · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · cortes_aroll · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · detras_visible · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · eventual_serif_un_renglon · eventual_tipografia · extender_caja_cabeza · ficha_pieza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · fonemas · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · gpu_lock · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · inserts_detras · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pausas_palabras · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · prellenar_edicion · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rojos_por_gate · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_encima_cartel · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · tanda_nombre · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · textos_renglones · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_intentos · voz_pedacitos · voz_recortada · zonas · zoom_tramos
+**Índice (247):** _ruta · actividad_proyecto · aire_bloques · aislar_voz · alfa_parpadeo · alinear_modos_a_subs · analizar_musica · anclar_bloques · anclas · aplicar_cards_reales · aplicar_zonas_pip · armar_job · aroll_escala · audio_agregado · auditoria_broll · autocorregir · bajar_aroll_titular · boca_cuadros · bordes_broll · bordes_crudo_a_armado · broll_map · broll_reuso_founder · broll_vs_reglas · build · build_av · byn_tramo · cache_etapa_verificar · cadencia_clip · caja_seleccion · caja_sobre_aroll · caja_sub_y · calendario_placa · capa_vs_persona · card_comentario · card_comentario_grande · card_redonda · cards_detras · cards_escalonadas · cards_presentes · cartel_auto · cartel_caracteres · cartel_centro_hueco · cartel_chat · cartel_contraste · cartel_hook_una_altura · cartel_lado_aire · checklist_placa · chip_pildora · cierre_pieza · claves_xc · coherencia · cola_actualizar · collage_bordes · comparar_rvm_matanyone · concurrencia_piezas · congelar_hook · contador_placa · contraste_capa · contraste_zonas · cortes_al_compas · cortes_aroll · costo_edicion_tanda · costura_degrade · cuadro_intruso · delta_split · desenfoque_tramo · desenfoque_ventanas · detras_visible · diagnostico_rojo · dibujo_campana · dibujo_oido · dif_tramo · dudosos_a_cuadros · edicion_vs_referencia · editar · elegir_musica · emoji_sticker · endcard_texto · energia_ventana · entregar · espacio_libre · estado_reno · estado_tanda · estilo_texto_referencia · estructura_referencia · etapa_pieza · eval_elegir_broll · eventual_barra · eventual_serif_un_renglon · eventual_tipografia · extender_caja_cabeza · ficha_pieza · fin_de_toma · final_sinmusica · flecha_circulo · flecha_dorada · fonemas · frase_por_plano · fuentes_estilo · fx_default · fx_pass · golden_comparar · gpu_lock · hoja_broll · hook_mas_cuerpo · hook_mas_cuerpo_sufijo · hook_pip_founder · huecos_broll · iconos_aplicar · iconos_blancos · iconos_tachados · identificar_musica · inicio_de_toma · insert_cerca · insert_oido · insert_pantalla_completa · insert_recuadro · inserts_detras · intentos_repetidos · interlineado_cartel · karaoke_vs_kbold · keywords_auto · lamina_oido · leer_entregable · leer_frames · letterbox · letterbox_sin_cita · leyenda_legal · leyenda_legal_aplicar · liberar_disco · limpiar_comentarios · linea_de_tiempo · linea_tiempo_placa · lista_carteles · mapear_pieza · marca_texto · marco_pip · matte_matanyone · matte_pip · matte_remap · medir_altura_letra · medir_piso · medir_zoom · micro_plano · musica_cambiar · musica_referencias · musica_registro · musica_sin_aroll_ref · mv_cara · ocultar_sub_huerfano · onda_placa · orientacion_toma · overlay_alfa · overlay_ventana · pagina_auditoria_broll · palabras_timeline · parchar_job · parche_fv4_ventana · parche_integridad · parche_ventana · parche_vs_completo · pausa_sfx · pausas_audio · pausas_palabras · pegar_comentario · pegar_hook_solovoz · pelo_aroll · pieza_info · ping_gemini · placa_png · placas_color · planos_a_cuadros · post_fx · prefijo_sufijo · prellenar_edicion · presencia_capas · preset_abajo_mayus · qa_caption_face · qa_clips_generados · qa_contraste_render · qa_cortes · qa_final_video · qa_orden_bloques · qa_subs_guion · quitar_tramo · reaplicar_tras_build · rearmar_hook_founder · rebobinar_overlay · recomponer_verdes · recortar_cabeza · recortar_tramos_vo · remap_compose · remap_cuadros · remap_tiempos · render_ugc · renombrar_comentarios · renombrar_tanda · rojos_por_gate · rotulo_dia · ruido_ventana · sello_garantia · sfx_retoques · slideshow_sin_voz · snap_broll_cortes · sonido_broll · split_aroll · split_founder · sub_encima_cartel · sub_un_renglon · sub_vs_cabeza_pip · sub_vs_texto · subs · subs_vs_guion · subs_zona · suggest_broll · taco_calendario · tamano_texto · tanda_nombre · test_cortes · texto_detras · texto_min_vs_sub · texto_pantalla · texto_vs_cara_final · textos_renglones · tiempos_founder · tinnitus_en_clip · tipo_pieza · tipografia_referencia · tomas_founder · tono_planos · tono_seco · tramos_minipausa · transcribir · transcribir_vo · ugc_dinamico · ver_freeze · verdes_tras_build · verificar_render · vistos_pendientes · voz_escondida · voz_fv4_en_base · voz_intentos · voz_pedacitos · voz_recortada · zonas · zoom_palabra · zoom_tramos
 
 ### _ruta.py
 `scripts/verificar/_ruta.py` · [ruta]
@@ -139,13 +139,13 @@
 `SK/edicion-aroll/build.py` · [ruta]
 - uso: ugc-aroll-ad build — reads <edit>/job.json, emits av_nosubs.mp4 + timeline.json. type "aroll": talking-head spine (hybrid silence + breath-trim) + mu…
 - flags: argv[1..1] posicionales
-- ⚠ (19-10, COORDINADOR, H50 chat 2) CUERPO grabado POR PARTES (crudos F1-F4) → `tomas_founder` arma 4 PIEZAS (ad1-ad4: FN → adN), no un cuerpo…
+- ⚠ (07-11) «ningún clip repetido en el video»: broll_reuso_founder REP nunca miró el `broll` del job.json, y las réplicas no FOUNDER no tienen…
 
 ### build_av.py
 `SK/ugc-broll-ad/build_av.py` · [ruta]
 - uso: Config-driven A/V builder for the UGC B-roll ad house style. Usage: python build_av.py <storyboard.json> Reads storyboard.json (see SKILL.md), measur…
 - flags: argv[1..1] posicionales
-- ⚠ `build_av.py <storyboard.json>` (VO sobre b-roll) frena con `!! CONGELADO medido en video_concat: <t>s (0.10)` en un instante que, decodifi…
+- ⚠ (07-11) «ningún clip repetido en el video»: broll_reuso_founder REP nunca miró el `broll` del job.json, y las réplicas no FOUNDER no tienen…
 
 ### byn_tramo.py
 `scripts/componer/byn_tramo.py`
@@ -241,7 +241,7 @@
 `scripts/verificar/cartel_caracteres.py` · [ruta]
 - uso: cartel_caracteres.py — GATE (PLAYGROUND, 22-10 noche): TODO texto que NO es subtítulo (cartel / texto en pantalla) cumple el estándar de caracteres, …
 - flags: tanda · pieza · --json · --sin-video · --cuadros V
-- ⚠ (22-10) Leandro: los carteles iniciales salen chicos o con poco contraste con el fondo → tamaño por `cartel_caracteres` (75 %); contraste c…
+- ⚠ (06-11) H70-LEAN ad1 (réplica Lean P01) frenó con `cartel_caracteres` ROJO: Titular de Gonza en 4 renglones (18/21/14/10 car.), «el máximo …
 
 ### cartel_centro_hueco.py
 `scripts/verificar/cartel_centro_hueco.py` · **.venv-voz** · [ruta]
@@ -346,7 +346,7 @@
 `scripts/analisis/costo_edicion_tanda.py` · [ruta]
 - uso: costo_edicion_tanda.py — cuántos tokens de CLAUDE gasta EDITAR una tanda (agentes + coordinador), y en qué. python scripts/analisis/costo_edicion_tan…
 - flags: tanda · --inicio · --cerrar · --desde V · --hasta V · --piezas V · --con TANDA · --seco-cierre · --sin-cuerpo
-- ⚠ (18-10, COORDINADOR H35) `costo_edicion_tanda.py <T> --desde X --cerrar` en una 2.ª ronda de la MISMA tanda PISÓ `analisis/_costos/<T>-cost…
+- ⚠ (11-11) pedir el % semanal de una renovada: ningún medidor contaba la generación en Flow con Claude in Chrome (10-11) ni la entrega; docs y…
 
 ### costura_degrade.py
 `scripts/verificar/costura_degrade.py` · [ruta]
@@ -431,6 +431,11 @@
 - uso: elegir_musica.py — (4) la canción de cada pieza sale de cruzar el TONO del guión con el Á…
 - flags: argv[1..1] posicionales · --escribir --todas
 - ⚠ (26-10) Tanda de 10: 4 piezas con la misma canción (H49 HappyUpbeat) y un editor con `elegir_musica.py --escribir` re-escribe la música de …
+
+### endcard_texto.py
+`scripts/componer/endcard_texto.py`
+- uso: endcard_texto.py — el TEXTO de una endcard NUEVA (H74: Leandro 12-11 «crea tu la endcard,…
+- flags: --out V · --fondo V · --muestra V · --titular V · --tildes V · --subir V · --tildes-y V · --tildes-fs V
 
 ### energia_ventana.py
 `scripts/verificar/energia_ventana.py`
@@ -586,7 +591,7 @@
 `scripts/componer/hook_mas_cuerpo.py` · [ruta]
 - uso: Hook (final_sinmusica) + CUERPO sin música, con UNA sola pista de música de punta a punta (H21, 10-10). Uso: python scripts/componer/hook_mas_cuerpo.…
 - flags: proyecto · ads · --cuerpo V · --out-dir V · --luz · --sin-luz · --relleno-crudo · --musica-cuerpo V · --ignorar-sinmusica-viejo · --sin-insert · --musica V · --cuerpo-pieza V · --hook V · --sufijo V
-- ⚠ (28-10) (28-10, COORDINADOR H66) Cuerpo `FOUNDER-CUERPO-H66-FR` (en Drive) y hooks R1 ad1/ad3 entregados CON música (resta contra `final_si…
+- ⚠ (07-11) «ningún clip repetido en el video»: broll_reuso_founder REP nunca miró el `broll` del job.json, y las réplicas no FOUNDER no tienen…
 
 ### hook_mas_cuerpo_sufijo.py
 `scripts/componer/hook_mas_cuerpo_sufijo.py`
@@ -967,8 +972,8 @@
 ### planos_a_cuadros.py
 `scripts/verificar/planos_a_cuadros.py`
 - uso: Un cuadro por PLANO de cada referencia + manifiesto con todo lo que el sistema ya sabe de…
-- flags: argv[1..1] posicionales
-- ⚠ (07-10, COORDINADOR) Doc de réplica sin Gemini: el análisis no dice QUÉ se ve en cada plano → `planos_a_cuadros.py Downloads/RNN` (un cuadr…
+- flags: --cache-espacios --out
+- ⚠ (07-11) planos_a_cuadros sobre REPLICAS-LEAN escribió «repetidos: []» en las 26 refs (S05 tiene 23 grupos) → planos_a_cuadros recalcula si …
 
 ### post_fx.py
 `scripts/componer/post_fx.py` · [ruta]
@@ -1167,7 +1172,7 @@
 `scripts/componer/split_aroll.py` · [ruta]
 - uso: split_aroll.py — b-roll en PANTALLA DIVIDIDA (a-roll arriba, b-roll abajo) o a PANTALLA COMPLETA, más PLACAS, sobre el `av_nosubs.mp4` de un a-roll G…
 - flags: argv[1..1] posicionales · --job --salida --ventana
-- ⚠ (28-10, HERRAMIENTA) `bordes_broll` ROJO en split «con zoom» (H66 #71): casi todos los b-rolls del split salen AUSENTE → `split_aroll` mide…
+- ⚠ (07-11) «ningún clip repetido en el video»: broll_reuso_founder REP nunca miró el `broll` del job.json, y las réplicas no FOUNDER no tienen…
 
 ### split_founder.py
 `scripts/componer/split_founder.py` · [ruta]
@@ -1239,7 +1244,7 @@
 `scripts/comun/tanda_nombre.py` · [ruta]
 - uso: tanda_nombre.py — UN solo lugar que resuelve el NOMBRE de una renovada (Leandro 16-10). Desde 16-10 las renovadas se nombran por su H<NN> (el número …
 - flags: (sin flags detectables)
-- ⚠ (16-10, HERRAMIENTA) Tras renombrar la carpeta de una tanda con el TIPO (`H29` → `H29-REF`, `FOUNDER-H39` → `FOUNDER-H39-FIN-DE-ANIO`) `est…
+- ⚠ (06-11) las 26 réplicas de Lean se abrieron como R78-R81 y Leandro corrigió «continua titulandolos con H, no R» → tanda nueva sin H = próxi…
 
 ### test_cortes.py
 `scripts/verificar/test_cortes.py` · [ruta]
@@ -1426,7 +1431,10 @@
 0. ¿Las referencias ya están en otra tanda? `scripts/comun/ref_cache.py Downloads/RNN`; dos zips con los MISMOS archivos (`cmp -s a b`) = UNA sola tanda de piezas (R72 = R73: 5 piezas, no 10). Costo: `scripts/analisis/costo_renovacion.py --plan` y decírselo a Leandro.
 1. `python scripts/verificar/analizar_referencias.py Downloads/RNN [--solo "rehook 1,rehook 2"]` (background; ~12 min para 5 refs; nombres con espacio entre comillas, separados por coma). Sale `_referencias/_analisis/_ESTRUCTURA.md` (⚠ dentro de `_analisis/`, no en `_referencias/` como dice su docstring) + `_analisis/<ref>.md` (≤ 40 líneas) + `<ref>.json` (`planos[]`: t0, t1, quien, composicion, tipo_imagen, desc · `overlays[]` · `subtitulo`). Tabla compacta de todos los planos: `ctx_execute` sobre los `.json`, no leerlos enteros.
    - Transcript: `_referencias/edit/transcripts/<ref>.json` = `{language, text, words[]}` (no hay `segments`). ⚠ Referencia en INGLÉS: Whisper la devuelve TRADUCIDA y mal («tissue», «empate» = patch, «ojo» = ear): reconstruir el original antes de calcar.
-   - ⭐ (07-10, R74/R75) Sin cuota de Gemini (`--sin-gemini`): `python scripts/verificar/dudosos_a_cuadros.py Downloads/RNN` (sólo los DUDOSOS) y `python scripts/verificar/planos_a_cuadros.py Downloads/RNN` (un cuadro por plano + `<ref>_PLANOS.json`) → agentes Sonnet con `guiones/R74/_raw/_BRIEF-AGENTES-PLANOS.md` escriben `_raw/broll-cN.json` + `aroll-cN.md` (≤ 4 a la vez; exigir «cuadros mirados N de M»); el coordinador escribe guión (`cp` del `partir-md.md`) + spec con `broll_files` = los `broll-cN.json`. Después, gates de prompts → un agente de CORRECCIÓN con lo aprendido (fila 07-10 de IMPREVISTOS). UNA vez: no se re-analiza (Leandro 07-10).
+   - ⭐ (07-10, R74/R75) Sin cuota de Gemini (`--sin-gemini`): `python scripts/verificar/dudosos_a_cuadros.py Downloads/RNN` (sólo los DUDOSOS) y `python scripts/verificar/planos_a_cuadros.py Downloads/RNN` (un cuadro por plano + `<ref>_PLANOS.json`) (muchas refs → `analizar_por_tandas.py <carpeta> "r1,r2;r3,r4,r5;…"`: tandas chicas `--solo` + cuadros, avisa en `_logs/por_tandas.log` y cada agente se lanza apenas su ref está LISTA; refs de ≥40 planos salen con hojas de contacto `_planos/<ref>_HOJA-NN.jpg` (`hoja_contacto_planos.py`) para que el agente vea TODOS los planos; 06-11, Leandro «apenas termine uno lanzar el agente») → agentes Sonnet con el brief VIGENTE `guiones/REPLICAS-LEAN/_BRIEF-AGENTES-PLANOS.md` (06-11; el de R74 está VENCIDO: traduce objeto → objeto, «Static camera», noche prohibida) escriben `_raw/broll-cN.json` + `aroll-cN.md` (≤ 4 a la vez; exigir «cuadros mirados N de M»); el coordinador escribe guión (`cp` del `partir-md.md`) + spec con `broll_files` = los `broll-cN.json`. Después, gates de prompts → un agente de CORRECCIÓN con lo aprendido (fila 07-10 de IMPREVISTOS). UNA vez: no se re-analiza (Leandro 07-10).
+   - (07-11, Leandro) **HABLA A CÁMARA + MISMO ESPACIO** salen solos del paso 1 (etapa E, GPU 0-18 s por ref — medido 07-11: las 26 de REPLICAS-LEAN en 1,7 min; caché `_work_sin_gemini/<ref>/espacios_pares.npz`): `<ref>.md` suma «HABLA A CÁMARA x %» y «ESPACIOS: E1 ≈ … (planos …)»; `planos_a_cuadros.py` los pasa a `_PLANOS.json` (`habla_camara`, `espacio`) y `hoja_contacto_planos.py <Downloads/RNN>` hace `_planos/<ref>_ESPACIOS-NN.jpg`. Análisis viejo sin eso → `planos_a_cuadros.py` los calcula desde la caché. Agentes: PLANO FUERA «es nuestro a-roll» = HC; mismo espacio → mismo `"lugar"` (mismas palabras) en sus prompts (brief `guiones/REPLICAS-LEAN/_BRIEF-AGENTES-PLANOS.md`); el gate es `planos_vs_prompts.py` (en qa_reno) y la marca cian «■ MISMO ESPACIO» la pone `pdf_produccion_desde_bloques.py` (suelto: `scripts/pdf/marcar_mismo_espacio.py <config> <T> [--seco]`). → reglas/PROMPTS-E-IMAGENES.md § HABLA A CÁMARA + MISMO ESPACIO.
+     VER A OJO si el análisis acierta (0 tokens): `scripts/verificar/muestra_cortes_color.py <Downloads/X> <ref>` → `Downloads/MUESTRA-<ref>-cortes-color.mp4` (placa de color que cambia en cada plano + «P<n> · E<k> · HC»: corte sin cambio de color = corte perdido) · `scripts/verificar/hoja_espacios_todos.py <Downloads/X> <ref>` → `Downloads/MUESTRA-<ref>_ESPACIOS-TODOS-NN.jpg` (TODOS los planos en orden, mismo color = mismo lugar); con `--por-espacio` → `Downloads/MUESTRA-POR-ESPACIO/<ref>/E01_<lugar>_<n>pl.jpg` = UNA imagen por espacio con sus planos uno al lado del otro (Leandro 07-11: la forma preferida de revisar). Espacios v3 (07-11, SigLIP + DINOv2 + ORB): refs filmadas F1 0,94 (precisión 0,98); ANIMADAS/3D (S05, PR05, S03, S21) F1 0,57 — junta consultorios parecidos con los mismos personajes → ahí el agente confirma cada espacio mirando la hoja. Calibrar: `espacios.py --eval` (verdad en `analisis/verdad-espacios/`). Re-analizar las 26 refs de REPLICAS-LEAN: 1,9 min de GPU, 0 tokens.
+   - (07-11 noche, Leandro «como la referencia») **CLIP REUSADO / ESPEJADO / MOSAICO** (espacios v4): `_PLANOS.json` trae `mismo_clip {de, espejo}` y `mosaico_de` por plano (+ `repetidos`, `mosaicos` con `cuadrantes`). La réplica copia la ref: el plano repetido NO lleva prompt propio (reusa el clip de la entrada de P<de>, hflip si espeja; mosaico en edición) = excepción declarada a «ningún clip repetido» SÓLO ahí. `planos_vs_prompts.py` lo da por cubierto («reusa como la ref») y `ficha_pieza.py` lo lista («Reuso de la ref»: sólo planos en nuestra edición, < 70 s de la ref, sin entrada ni PLANO FUERA). Análisis anterior a v4 (sin `repetidos`) → `planos_a_cuadros.py <Downloads/X> [--cache-espacios analisis/_banco/espacios/cache]` lo recalcula (GPU, 26 refs ≈ 2 min) + `copiar_analisis_tanda.py`. Edición: se declara con `reuso_ref` y el motor hace espejo (`espejo: true`) y mosaico 2×2 (`mosaico` 4 ix TL, TR, BL, BR + `espejo` ×4) — job.json `broll_fx[ix]` (build.py) · plano de `split.json` (split_aroll) · beat del storyboard (build_av); contrato `~/.claude/skills/edicion-aroll/broll_fx.py`, prueba `scripts/verificar/test_broll_fx.py` → reglas/PROMPTS-E-IMAGENES.md § clip REUSADO.
    - El `.md` NO trae sexo ni edad: frame del MEDIO de un plano a-roll (`ffmpeg -v error -y -ss <t> -i <ref> -frames:v 1 -vf scale=540:-1 <scratchpad>/x.jpg`) → `python scripts/verificar/leer_frames.py x.jpg --pregunta "sexo, edad aproximada, lentes, ropa, dónde está, postura, si mira a cámara"`. UN frame por llamada y la pregunta sólo sobre ESE frame (si nombra otras imágenes, Gemini mezcla las respuestas).
 2. Guión `guiones/RNN/mentra-rNN-<dia>-N.md` (cabecera + Matriz + secciones: plantilla `guiones/R72/mentra-r72-lunes-5.md`). Fonemas de varias frases candidatas de una vez (cwd = raíz): `python -c "from fonemas import fonemas; [print(fonemas(l), l) for l in ['frase 1', 'frase 2']]"`. Bloque ≤ 115, termina en punto.
    - Piezas que son el MISMO anuncio con otro hook (rehook 1/3/4): el cuerpo se escribe y genera UNA vez (c1); c2/c3 sólo `[HOOK]` + `[OFERTA]` + `ARCO DECLARADO: …` + `PLANO FUERA: <ref> plano 3, 4, … — el cuerpo es el de c1`.
@@ -1439,7 +1447,23 @@
 8. `python scripts/pdf/bloques_pendientes.py guiones/RNN/<…>-avatar-bloques.md ../RNN/_PENDIENTES-<…>.md` · cola `Downloads/RNN/_SIGUIENTE-SESION.md` · `python scripts/analisis/costo_renovacion.py RNN` (⚠ si la R ya se usó para otra cosa —R72: rehooks—, sus filas DESCARGA y EDICION mezclan esa sesión: decirlo al reportar).
 10. (10-10) **Otro largo de clip** para piezas sin generar: `python scripts/guion/reclip.py RNN 1,4,6 --clip 10` → `guiones/RNN-10S/` (guión + spec + b-roll de esas piezas; corta si el guión no es el docx) → `rellenos.py --aplicar` → `armar_bloques.py` → `qa_reno.py guiones/RNN-10S/` → config `analisis/_pdf-rnn-10s-produccion.json` (copia filtrada del de RNN) → `pdf_produccion_desde_bloques.py … RNN` → `frames_clave.py` → `pdf_auditoria.py`. Imagen que queda sin bloque (pizarra con derivadas en cadena): `reclip` la avisa; reasignar a mano en `mapa`.
 11. (10-10) **Google Omni** (un prompt único imagen + video por plano): agentes Sonnet con `guiones/R74-10S/_raw/_BRIEF-OMNI.md` escriben `<carpeta>/_omni/cN.json` (`imagenes_en` + `broll`) → `python scripts/pdf/omni_desde_bloques.py guiones/RNN-10S` (a-roll = imagen en inglés + el bloque de voz TAL CUAL; gate de estilo/cierre; sale `Downloads/MENTRA-RNN-10S-OMNI.pdf` + `-OMNI-COPIAR.md`).
+   - (03-11) **Avatar a adjuntar en Flow** — `python scripts/pdf/avatar_a_adjuntar.py <config> [--seco]`: b-roll «■ MISMA PERSONA» con el a-roll ya generado + bloque a-roll faltante cuya imagen ya existe → sección «AVATAR A ADJUNTAR EN FLOW» con el frame + «■ ADJUNTAR <archivo>» en cada fila + copia en `Downloads/<T>-AVATAR-<pieza>-<imagen>.png`. Fuente: original de Nanobanana en `<T>/_flow/subir/` y si no, el CUADRO 0 del clip a-roll (Leandro 03-11: «el frame inicial suele ser el ideal»; no se re-elige). Lo corre solo `pdf_produccion_desde_bloques.py`; en un doc de LO QUE FALTA (config armado aparte) se corre a mano ANTES de guardar el config en `analisis/` (la fábrica lo arma). Idempotente. Doc de LO QUE FALTA (03-11, H29 v11): sobre la copia del config, en este orden `prefijo_ugc.py` → `marcar_mismo_avatar.py` (ya lee el formato de 3 columnas y, sin avatar en la pieza, conserva la ■ MISMA PERSONA previa) → `avatar_a_adjuntar.py` → recién ahí a `analisis/`.
+   - (03-11) **Clips bajados de Flow → adN por ID** — `python -P scripts/flow/identificar_flow.py "<carpeta>" --tanda H<NN> --seco --desde "AAAA-MM-DD HH:MM"` (la carpeta de bajadas acumula; sólo lo nuevo) → lo que sale DUDOSO o con id dudoso lo mira Claude (cuadro 0 + 1 del medio, una tira) → `--aplicar … --forzar <parte-del-nombre>=<id>… [--principal] --salida _IDENTIFICACION-<fecha>-<hora>` (nunca pisar `_IDENTIFICACION.json`). B-roll va a `adN/<id>.mp4` o `adN/_variantes/<id>__vK.mp4`; `--principal` = regeneración corregida (prompt nuevo / avatar adjunto): el nuevo pisa al principal y el viejo pasa a `_variantes`. Deshacer: el .json (destino→origen, desplaza.a→desplaza.de). El .md marca FALTA de a-roll puesto con nombre de Flow aunque esté: lo que falta de verdad = ids del doc de LO QUE FALTA contra `adN/`.
+   - (07-11) **Nada suelto en Descargas: carpeta por ad** — `python -P scripts/flow/ordenar_ads.py H70 H71 … [--aplicar]` (sin `--aplicar` = seco): crea `<T>/ad1…adN` de TODAS las piezas del doc de producción y MUEVE (nunca copia) lo suelto en la raíz de Descargas que nombra un `<T>/_ORDEN-*.json` (`[{origen, destino, nota}]`: Fábrica, imágenes madre, `_SIN-IDENTIFICAR/`) o la identificación de a-roll (`_IDENTIFICACION*.json` → raíz del ad). Destino con copia idéntica → el original a `<T>/_flow/originales-flow/adN/` (no se borra); distinto → avisa y no lo toca. Escribe `adN/_CLIPS.md` (estado, guión, PDF, ref, bloque→clip, B-ROLL n→clip o FALTA). Deshacer: `--deshacer <T>/_flow/_MOVIDOS-<fecha>.json`. NUNCA `identificar_flow --aplicar` sobre toda Descargas (manda lo ajeno al BANCO).
+   - (12-11) **Flow → pieza** — `python -P scripts/flow/desempacar_aroll.py <T> <N> --doc <md> [--aplicar]` (a-roll `bajadas-*/zips` + `aroll/` → `adN/<id>__vK.mp4`) y `python -P scripts/flow/ordenar_ads.py <T> --doc <md> [--aplicar]`: COPIA (no mueve) el b-roll `bajadas-*/broll/ad<N>-B<K>[-j].mp4` → `adN/<id>.mp4` / `adN/_variantes/<id>__v<j>.mp4` sólo si el doc numera el b-roll de esa pieza igual que el PDF (si no, avisa: a mano) y cuenta los CLIPS MUDOS. Sin `--doc` usa `<T>/_flow/<t>.md`; sin doc no copia b-roll.
+   - (03-11) **Prefijo «ugc, iphone shot.» del b-roll realista** — `python scripts/pdf/prefijo_ugc.py <config> [--seco]` (seco: rc 1 si falta alguno): antepone «ugc, iphone shot. » al prompt Nanobanana de todo b-roll que no sea 3D / render / ilustración / derivada «Sobre «X»». Lo corre solo `pdf_produccion_desde_bloques.py`; un doc de LO QUE FALTA se corre a mano junto con `avatar_a_adjuntar.py` antes de guardarlo en `analisis/`.
+   - (03-11) **Con la FÁBRICA viva** (`python scripts/pdf/fabrica.py --estado`), los pasos 7 (desde `pdf_produccion_desde_bloques`) y 8 (`bloques_pendientes`) + la copia a PRODUCCIÓN los hace SOLA apenas se guarda el config completo (sin «COMPLETAR») o el doc de bloques: NO correrlos a mano a la vez (pisan el mismo config). Ver § FÁBRICA DE PDFs.
 9. Corrección de Leandro → `scripts/sistema/asentar_regla.py <json>` (la fila de IMPREVISTOS ≤ 550 car. sumando síntoma + causa + acción; si se pasa NO la escribe y avisa; re-correr es idempotente).
+
+### FÁBRICA DE PDFs (03-11; `scripts/pdf/fabrica.py` + `scripts/pdf/md_a_pdf.py`) — los PDF regulares se arman SOLOS, 0 tokens
+Vigilante local (arranca con Windows, `pythonw`, sin ventana; cada vuelta ~145 ms cada 4 s, 100 fuentes). Quien escribe sólo GUARDA la fuente; ~12 s después está el PDF y un aviso de Windows (✅ listo / ⛔ frenado — el rojo avisa UNA vez hasta que vuelve a verde).
+- **Recetas:** `Downloads/*PROMPTS-FLOW*.md` → `prompts_md_a_pdf.py` (su gate adentro) · `analisis/_pdf-<t>-produccion.json` + su `guiones/<T>/*-avatar-bloques.md` (cualquiera de los dos que cambie) → `qa_reno` (rojo = sin PDF) → `pdf_produccion_desde_bloques` → `frames_clave` → `pdf_auditoria` → `bloques_pendientes` → copia a `PRODUCCIÓN/<carpeta de la T>` · otros `_pdf-*.json` → `pdf_auditoria`/`pdf_informe`/`pdf_reno`/`pdf_analisis` según sus claves · `Downloads/*.md` con `<!-- pdf -->` en los 3 primeros renglones → `md_a_pdf.py` · `Downloads/FOCO VISUAL/<video>` → `vinet_saliency.py` (con candado de GPU) · **foco de la renovada:** `FINAL CLAUDE/<T>/` (los finales de `editar.py`) o una carpeta soltada en `FOCO VISUAL/` → foco de cada video nuevo o cambiado → `FOCO VISUAL/<T>/FOCO-<T>.pdf`.
+- **Foco de la renovada (03-11, Leandro: «el análisis de foco visual de un video / videos de una renovada»):** espera a que la carpeta quede quieta 120 s y a que no corra ningún `editar.py`; toma la GPU de a UN video (un Whisper de un `editor` espera como mucho un video, no la renovada). Medido: ~20× el largo del video (H62-HOOK1 53 s → 1054 s); 6 videos de 40 s ≈ 80 min. Corre en un hilo aparte, uno a la vez: el resto de los PDF no espera. El PDF = portada (tabla video · duración · elementos nuevos · página + cómo leerlo) + el `_foco.pdf` de cada video, con índice. Re-arma sólo los videos nuevos o cambiados (el resto «ya estaba») y vuelve a juntar. Salida fuera de FINAL CLAUDE porque esa carpeta va al Drive y cada foco pesa ~120 MB de mapas. Las ~30 carpetas que ya había al sumar la receta quedaron como vistas: una vieja → arrastrarla a `ARMAR-PDF.bat` (o `--archivo "FINAL CLAUDE/<T>"`).
+- **Informe = sólo el .md** (`md_a_pdf.py`, Edge headless + pie «título · n / N»): 1.er `#` = portada y el párrafo siguiente = bajada · `> **Título.** texto` = recuadro · `![pie](ruta relativa)` = figura con pie · `<!-- salto -->` = salto de página. Nunca más código reportlab a mano para un informe.
+- **Copia a PRODUCCIÓN (regla 11-10, mecánica):** pisa SÓLO si la copia de allá es idéntica a la última que dejó la fábrica o a la de Downloads de antes de regenerar (respaldo en `<carpeta>/_backup/`). Si tiene algo propio → NO la toca y deja `analisis/_fabrica/DIFF-<pdf>.txt` (diff del `.md`) para pasarlo a mano. Copia sólo si hay UNA carpeta que empieza con la T (`R74-H16`, `H29 REF`); config de tanda doble (`r68-r69`) o `-10s` → sólo PDF, sin copia.
+- **No es fuente todavía:** config con «COMPLETAR» (borrador de `config_base.py`) · `.md` sin la marca · archivos que empiezan con `.` o `~$`.
+- **Comandos:** `--estado` (viva + últimas 15 + rojos abiertos) · `--plan [--dias 7]` (fuente más nueva que su PDF) · `--una` (las arma y sale) · `--archivo <f>…` (ya; lo usa `Downloads/ARMAR-PDF.bat` al arrastrar) · `--instalar`/`--desinstalar`. Registro `analisis/_fabrica/fabrica.log`, rojos `ROJO-<fuente>.txt`. Pruebas sin tocar lo real: `FABRICA_DIR=<scratch>` + `AVISO_SONIDO=0`.
+- ⚠ La 1.ª vez —y cada vez que se suma una receta a `RECETAS`— toma lo que ya existe de esa receta como visto (no re-arma lo viejo). `--una` mira sólo 7 días: sin eso re-armaría los configs de R27-R46 (medios borrados). El CONTENIDO de los prompts sigue necesitando un modelo: la fábrica arma el PDF, no lo escribe.
 
 ### Cómo pasar los gates de prompts y copy a la primera (R72, 05-10)
 - **Imagen ≤ 40 palabras** de descripción (las guardas de rótulo/idioma no cuentan). Persona: POSE (sentada / de pie / acostada) + MIRADA («mira a cámara» / «no mira a cámara») + ÁNIMO si no mira a cámara (raíces: cansad · resignad · molest · angustiad · agobiad · aliviad · content · tranquil · relajad · seren · segur · sonriente · calm · entusiasmad · emocionad). Sólo manos: «Close-up manos de mujer de pie …; no mira a cámara, sólo las manos en cuadro» (pose + mirada; el ánimo no se exige desde 05-10).
@@ -1449,6 +1473,10 @@
 - **Veo abre con la cámara**: (⛔ NUNCA «Static camera», 31-10 Leandro → persona «Handheld shot.», 3D «Push in.») · «Push in.» · «Tracking shot …» · «Handheld POV.» · «Macro static shot.» (NO: «Slow push-in» —ya no funciona en Flow, 29-10—, «Slow camera push-in», «POV, …», «The camera follows…»).
 - **GATE DE PROMPTS DE FLOW (01-11)**: `python scripts/verificar/gate_prompts_flow.py <doc.md> [--sin-amarillos] [--json] [--debug]` (0 tokens; rc 1 = rojo). Lo corre SOLO `prompts_md_a_pdf.py` antes de renderizar: con rojo NO hay PDF. Frena: «Static camera» / «slow … push-in» · imagen ≠ CUADRO 0 (el Veo cambia un estado —cierra, apaga, se pone, se sienta, llena, se estira…— y la Nanobanana ya HACE la acción o dice el FINAL; escribir el ANTES: «el baúl bien abierto, la mano en la tapa», «la luz todavía prendida», «con los anteojos en la mano, todavía sin ponérselos») · analogía (campana, reloj, bosque, nieve, panal, canilla, tablero, ciudad, cable…) que la oración del hook no nombra. Falso positivo → en la sección del clip `CUADRO 0 DECLARADO: <motivo>` / `EXCEPCIÓN DECLARADA: <motivo>` (la cámara no se declara). AMARILLO (DUDOSO, apertura fuera de lista) no frena: leerlo. Escenografía literal (luz de vela, frente al mar, un sobre) no es analogía; la metáfora sí («la vela que se apaga»). Test: `scripts/verificar/test_gate_prompts_flow.py`.
 - **Dos prompts casi idénticos** (dos POV con el frasco) → diferenciar lugar, encuadre y acción en CADA uno.
+- **Frasco Mentra en cuadro, H74+ (07-11)** → la línea EXACTA de la etiqueta la pega `armar_bloques` sola (`scripts/comun/etiqueta_mentra.py`, autotest `python -P scripts/comun/etiqueta_mentra.py`); no se escribe ni se retoca. Doc escrito a mano → copiar `LINEA_NB` / `LINEA_VEO` de ese archivo. `qa_prompts_imagen` corta falta y deriva; los otros gates no la cuentan. Foto a adjuntar: `Downloads/AVATARS/productoMentra.png`.
+- **Plano CORTADO: la ref no muestra ojos/cara/manos (12-11, H74 c4)** → se DECLARA en el spec, no se escribe: `"off_screen": {"<Img>": {"ve": "la boca", "corta": ["ojos", "manos"]}}` (por imagen, como `voces`; la derivada «Sobre «X»» hereda; en una entrada de b-roll, el dict suelto) + opcional `"direccion_voz": "susurra"` SÓLO en una RÉPLICA (la pieza declara `"winner"` = la ref; sin él `armar_bloques` CORTA; una por pieza, nunca dict por imagen → «Expresiones: susurra tranquilo, …» en TODOS sus bloques). `armar_bloques` pone «Super close-up en la boca, ojos off-screen, sin manos en cuadro.» en la madre (después de «MISMO … foto adjunta») y en Expresiones, saca «gesticula … manos» y CORTA si la madre nombra mirada/ojos/párpados (se borran del prompt: nombrarlos los dibuja). Con `raw_file` no aplica (pasa verbatim): migrar la pieza a `imagenes`. La frase no cuenta en las 40 palabras. Gate: `planos_vs_prompts.py <T>` (qa_reno lo corre si el spec declara `off_screen`). Autotest `python -P scripts/comun/off_screen.py` · test `scripts/verificar/test_off_screen.py`.
+- **Expresiones fuera de la línea fija (12-11)** → `qa_prompts_imagen.py <doc>` lee TODAS las «Expresiones:» (renglón propio y dentro de los bloques `**[ET]**`) y las compara con lo permitido por pieza según el `_bloques-*.json` de al lado: «tono tranquilo, gesticula activamente con manos.» (o «tono tranquilo.» de selfie/pizarra) · «<direccion_voz> tranquilo…» sólo si la pieza tiene `winner` + `direccion_voz` · con `off_screen`, «tono tranquilo, <frase>.» (sin «gesticula» si corta manos). Otra cosa = rojo con el motivo. No se corrige el doc: se declara en el spec y se re-arma. Fuente `scripts/comun/expresiones.py` (autotest `python -P scripts/comun/expresiones.py`) · test `scripts/verificar/test_expresiones.py`.
+- **Doc de producción en .html (07-11)** → `pdf_auditoria.py` saca además `MENTRA-<T>-PRODUCCION.html` al lado del PDF (`scripts/pdf/html_produccion.py`, 0 tokens): botón Copiar por prompt (naranja Nanobanana/imagen · morado Veo/bloque · gris ruta del banco), cuadros de la ref y guión. A mano: `python -P scripts/pdf/html_produccion.py <config> [--out X] [--cache DIR]`; `"html": false` lo apaga; test `scripts/verificar/test_html_produccion.py`; visor = `scripts/pdf/plantilla_html_produccion/index.html` publicado como Artifact (se suelta el .html). Tras tocar `fabrica.py`, reiniciar la fábrica.
 - **qa_tanda**: «mirá esto» = RETENCIÓN-BAIT · «te quiero contar» = FRASE DE ANUNCIO · 5 palabras iguales entre dos piezas = rojo (variar la vía: «abajo de la lengua la piel es finita» / «la piel de abajo de la lengua es muy fina» / «se toma en gotas, debajo de la lengua»).
 - **qa_cruzado** (contra tandas entregadas): ya usadas y chocan → «les llega poca sangre y el nervio» · «pasan directo a la sangre sin» · «entran directo al torrente sin pasar» · «un pitido en los oídos que» · «el tuyo antes de que se» · «la lengua y el cuerpo lo». Reformular de entrada.
 
@@ -1459,7 +1487,8 @@
 - `cd` dentro de un comando Bash no persiste entre llamadas: rutas desde la raíz o `cd …;` en la misma línea.
 - `curl`/`wget` los bloquea el plugin context-mode → `ctx_execute` (javascript `fetch`) imprimiendo sólo lo derivado. `sleep` largo en Bash también está bloqueado → esperar con un proceso en background o un Monitor.
 - Memoria de GPU por proceso: `nvidia-smi` dice `[N/A]` en Windows → ⛔ NO lanzar `powershell` suelto desde Bash/PowerShell (abre ventana): hacerlo desde Python con el helper sin ventana: `python -c "import sys,subprocess; sys.path.insert(0,'scripts/sistema'); from sin_ventana import kwargs_sin_ventana as k; print(subprocess.run(['powershell','-NoProfile','-WindowStyle','Hidden','-Command',r\"(Get-Counter '\GPU Process Memory(*)\Dedicated Usage').CounterSamples | % {$_.Path+' '+$_.CookedValue}\"],capture_output=True,text=True,**k()).stdout)"` (idem `Shared Usage`). Disco: `df -h /c`; si cae de golpe sin archivos nuevos, es `C:\pagefile.sys` (mismo patrón con `Get-CimInstance Win32_PageFileUsage`, siempre con `**kwargs_sin_ventana()`).
-- ¿Máquina lenta? `"/c/Program Files/Python312/python.exe" scripts/estado/quien_frena.py` (12-10, sin argumentos, ≤15 líneas): % de commit de RAM, los 6 procesos con más memoria privada (pid, GB, comando), quién tiene el turno de GPU y de Whisper, y marca «OTRA SESIÓN → preguntar a Leandro antes de frenarlo» si el proceso trae el scratchpad de otra sesión. Sale 1 si el commit ≥ 85 %. No mata nada.
+- ⛔ ¿Lanzo otro editor/agente/control pesado? `python scripts/comun/ram_commit.py` (12-11, sin argumentos, UNA línea): «commit 67 % · OK lanzar (< 90)» (rc 0) o «commit 91 % · ESPERAR (≥ 90)» (rc 1). El tope es UNO: `scripts/comun/ram_commit.py` `UMBRAL_COMMIT_PCT` ← `scripts/comun/decisiones/ram_commit.json` (90 desde el 10-11, Leandro; antes 85). Nunca medir el commit a mano ni copiar el número en otro script (`from comun.ram_commit import puede_lanzar, commit_pct`).
+- ¿Máquina lenta? `"/c/Program Files/Python312/python.exe" scripts/estado/quien_frena.py` (12-10, sin argumentos, ≤15 líneas): % de commit de RAM, los 6 procesos con más memoria privada (pid, GB, comando), quién tiene el turno de GPU y de Whisper, y marca «OTRA SESIÓN → preguntar a Leandro antes de frenarlo» si el proceso trae el scratchpad de otra sesión. Sale 1 si el commit ≥ el tope de `comun/ram_commit.py` (90 % desde el 10-11). No mata nada.
 - `leer_frames.py --local` con el `python` del PATH (sin torch) se relanza solo con Python312 (12-10); un posicional que no es archivo ni carpeta sale con «¿la pregunta? va con --pregunta "…"» (rc 2). `pdf_auditoria.py`: `cierre` acepta lista, dict o string (se normaliza a `[{t, secciones}]`, 12-10).
 - Matar un python que corre un servidor llama.cpp NO mata `llama-server.exe` (queda ocupando la VRAM): `python -c "import psutil; [p.kill() for p in psutil.process_iter(['name']) if (p.info['name'] or '').lower()=='llama-server.exe']"` (psutil no abre ventana; no usar `Stop-Process`/`taskkill` sueltos).
 
@@ -1488,6 +1517,7 @@
 
 ### Extensión «Cola Flow v2» + puente_flow.py (26-10; `scripts/flow/extension-v2/README.md`)
 B-ROLL / UGC IA pegados o la cola de una tanda, hasta 3 a la vez, con Lite [Lower Priority]. Antes de cargarla hay que APAGAR la v1. Claude: `python -I scripts/flow/puente_flow.py prender` → `… broll bloques.txt` / `… ugc bloques.txt --subir foto.png` / `… cola H29 --pieza c6 --estado` → `… empezar` → `… estado` (quién espera ❤ → `… elegir <id> <n>`; «NECESITA LA MANO» → avisarle a Leandro) → `… tiempos <T|carpeta>` (minutos por clip). Lista pegada → `<carpeta|COLA-FLOW/<fecha>>/<bf|ugc>-NN-<slug>__vK.ext` + `_cola-flow-<fecha>.json` (prompt COMPLETO por archivo); cola de tanda → igual que la v1 (sigue con `registrar_bajadas.py`). Lo SIN PROBAR está en `FLOW-MAPA.md` § Extensión v2.
+- (17-11, 0.7.2.22) `… abrir [url] [--ventana] [--cerrar-huerfanas] [--seco]`: sin url = «Mentra Labs»; `--ventana` = ventana nueva (sola si el perfil no tiene ninguna); `--cerrar-huerfanas` = cierra las pestañas de Flow que no contestan SÓLO con nada en vuelo; con el puente apagado lo prende (espera ≤ 35 s la 1.ª consulta); con la extensión sin consultar (Brave cerrado) lanza el navegador fijado A MANO en `scripts/flow/navegador_flow.json` (Leandro 17-11, opción A; nunca lee ni lista perfiles; sin config → ✗) y espera ≤ 90 s; `--seco` = dice qué haría (el comando exacto), no prende ni lanza; con FRENO DE CUENTA o «actividad inusual» no abre ni lanza nada. MCP: `pestanas` accion «abrir» (+ `seco`).
 
 ### Extensión «Cola Flow» + registrar_bajadas.py (26-10; `scripts/flow/extension/README.md`)
 Flow corre en la pestaña de Leandro con la extensión → baja `<T>/<carpeta>/_variantes/<id>__vK.*` + `<T>/_flow/extension/<id>.json` → `python -I scripts/flow/registrar_bajadas.py <T> [--seco] [--elegir-favoritos]` (→ `estado.json`: video `bajado` + ❤ en `favorito_leandro`; imagen `elegido` + copia a `destino` si está libre; nunca toca un `elegido`) → `elegir.py` con Python312. Selectores: `scripts/flow/selectores.json` § `ext` (copia en `extension/`).
@@ -1773,3 +1803,181 @@ Pedido de Leandro 30-10: 2 inserts de video A LA VEZ, uno a cada lado de la cabe
 - **Tinnitus elegible:** `python scripts/componer/post_fx.py <T> <adN> --agregar tinnitus --sonido grillo|4000|<ruta> --desde-tramo-que-dice <PALABRA> [--ocurrencia N] [--tramo-min 1.0]` → `--aplicar`. Registro `scripts/comun/decisiones/sonidos_tinnitus.json` (`sonido_tinnitus.py`: grillo = loop con crossfade). Ventana: tramo de sub donde se dice; < 1,0 s → el anterior; t1 = fin del tramo de la última palabra de la oración (tope +0,25 s); mínimo 1,2 s. Sin `--sonido` = el 4000 de siempre. El editor de retoques (`exportar_editor.py`) lo nombra «Tinnitus grillo» y lo dibuja con su onda real.
 - **FOUNDER `--hasta fx`:** el paso fx corre `final_sinmusica.py --out <entregable>` al final (hay `edit/spine_fv4.wav`); `hook_mas_cuerpo.py` regenera `final_sinmusica` si falta o está viejo (0,3 s) y frena sólo si sigue viejo.
 - Tests: `scripts/verificar/test_sub_encima_cartel.py` (54) · `test_tinnitus_elegible.py` (25) · `test_parche_ventana_0111.py` (11). En un worktree: `test_hook_mas_cuerpo_costura` necesita `MUSIC/` (junction).
+
+### broll_fx — ESPEJO, MOSAICO 2×2 y REUSO «como la ref» (07-11, HERRAMIENTA; `SK/edicion-aroll/broll_fx.py`)
+(copia a mano de la nota que va junto a build.py en `_RECETAS.md`: el generado la pierde al regenerarse)
+- ⭐ (07-11, HERRAMIENTA) `broll_fx` en job.json — ESPEJO, MOSAICO 2×2 y REUSO «como la ref» (réplicas: donde la ref reusa, espeja o arma un mosaico con un clip, la edición hace lo mismo). Opcional, `broll` sigue {ix: archivo}: `"broll_fx": {"9": {"reuso_ref": "S05 P26 = P7"}, "7": {"espejo": true, "reuso_ref": "S05 P51 = P8 espejado"}, "12": {"mosaico": ["3","7","3","7"], "espejo": [false,false,true,true], "reuso_ref": "S05 P125"}}`. `mosaico` = 4 ix TL, TR, BL, BR (cuadrantes W/2×H/2 pegados; `broll[ix del mosaico]` = el archivo del 1.er cuadrante); el espejo de un cuadrante sale SÓLO de esa lista. Valida al arrancar (exit 1: ix fuera de `broll`, clave desconocida, cuadrante null/inexistente, mosaico ≠ 4); espejo/mosaico dan cuadros EXACTOS o sys.exit. Sin `reuso_ref` el clip repetido se avisa (`!! mismo clip repetido en el video SIN reuso_ref`); con él imprime `reuso como la ref: …`. Las mismas claves van en el plano de `split.json` (split_aroll; `mosaico` = 4 clips, sólo modo full; `mosaico_in`) y en el beat del storyboard (build_av). Controles que aceptan `reuso_ref`: plan_broll REPETIDO, broll_reuso_founder REP, hook_mas_cuerpo B-ROLL REPETIDO. Helper: `SK/edicion-aroll/broll_fx.py` · test: `scripts/verificar/test_broll_fx.py` (`--solo-motor` · `--dir <carpeta>` deja los videos).
+
+## CLIPS Y TROPIEZOS de una renovada → costo ÓPTIMO (11-11, HERRAMIENTA; `scripts/analisis/costo_clips_tropiezos.py`)
+- uso: `python -P scripts/analisis/costo_clips_tropiezos.py H29 H70 H71 H72 H73` — tabla por renovada (clips necesarios/distintos/pegados, desperdicio, REAL · ÓPTIMO · tropiezos · variación, FLOW y EDICION real→óptimo, SISTEMA) + costo óptimo por unidad (con su n) + renovada tipo (7 piezas) + un informe por tanda con los tropiezos ordenados por costo y su tipo de dato.
+- uso: `… H73 --detalle 10` — además: por pieza (necesarios/pegados/distintas, LISTO, DESCARGA, mp4, a-roll usado), agentes de Flow con su rol (base · encargo nuevo · relevo · causa · descargas · ajeno) y las 10 ventanas con más extra.
+- uso: `… --guardar` → `analisis/_costos/<T>-clips-tropiezos.md` + `analisis/_costos/clips-tropiezos.json` (`_unidades`, `_renovada_tipo`). `costo_total_renovada.py <T> --guardar` (y por él `costo_edicion_tanda.py --cerrar`) pega la sección «Clips y tropiezos» al final de `<T>-costo-total.md`.
+- flags: tandas… · --guardar · --detalle N · --desde-paso "2026-11-10 13:22" (default) · --workers V (máx. 3)
+- Lectura: CERTERO = conteos · MEDIDO = tokens de pasos identificados por comando · DEDUCIDO = % semanal (1 % ≈ 14 M EQ, ESTIMADO) y la causa (palabra clave de la bitácora o herencia). Unidades y renovada tipo salen de TODAS las tandas con bitácora: no cambian según qué tandas se pidan. Tropiezo de UN paso (error/timeout de Chrome, error de script, SIN TURNO) = 2 × ese paso; Veo/aviso/error del agente = desde el paso que lo vio hasta el próximo PEGAR; reenvío = la ventana entera; lo que sobra queda en PROD (variación).
+- Control que imprime: «máx. diferencia partes vs total» por agente (tiene que dar 0.000 %) y «PEGAR hallados / filas agente de la bitácora» por tanda.
+- Límites: sólo desde la bitácora de Flow (antes = PRE-BITÁCORA, tal cual en real y óptimo); «mp4 en bajadas» cuenta sólo lo que sigue en `_flow/bajadas-*`; PEGAR = proxy del envío; b-roll usado no se mide.
+
+## BARRA DE USO SEMANAL → calibrar `plan_1pct_eq` (12-11, HERRAMIENTA; `scripts/analisis/calibrar_uso.py`)
+- uso (1.ª captura): `PYTHONIOENCODING=utf-8 python scripts/analisis/calibrar_uso.py "<captura.png>" --reset "2026-11-14 16:00" --guardar` — % de la barra «Weekly (7 day)» medido en píxeles (2 decimales + resolución %/px) → `analisis/_costos/uso-barra.json` + copia del PNG en `analisis/_costos/uso-barra/` + informe `analisis/_costos/uso-barra.md`. Sin `--guardar` sólo muestra.
+- uso (2.ª captura, MISMA semana, ≥ 3 % más arriba): `… "<captura2.png>" --guardar` (el reset se hereda de la anterior) → aparece (b) MEDIDO.
+- uso: `… --aplicar` → escribe `plan_1pct_eq` + nota «MEDIDO <fecha> · lecturas #i→#j» en `analisis/_costos/vara-procesos.json` SÓLO con (b) y Δ% ≥ 3, con backup antes en `_viejos/`. Sin el flag muestra qué escribiría; nunca escribe solo.
+- flags: captura · --hora "AAAA-MM-DD HH:MM" (default: mtime del PNG) · --reset (default: heredado, corrido ± 7 d) · --barra N (si la captura trae varias barras) · --guardar · --aplicar · --workers 4 · --sin-historial
+- Lectura: % barra = MEDIDO (filas centrales, bordes subpíxel, ± ½ px). (a) reset → lectura = DEDUCIDO (supone 0 % en el reset). (b) entre lecturas = MEDIDO con banda ± ½ px. Cada «1 % =» sale en EQ_MODELO · EQ · CRUDO + reparto Opus/Sonnet. Todo es PISO: el disco no ve claude.ai/Desktop/celular, sesiones en la nube ni otras PC. El historial de Claude Desktop (`plan-usage-history.json`, enteros) = DEDUCIDO: acota el piso y elige la unidad (hoy EQ_MODELO, la que menos se dispersa).
+- Límites: la captura necesita margen de fondo arriba/abajo de la barra y los extremos redondeados (sin barra clara, para con el motivo); (b) sólo dentro de la misma ventana; Δ% < 3 no se aplica.
+
+### sin_subs_cuadro.py — cuadro de referencia SIN subtítulo antes de subirlo a Flow (15-11, Leandro H77; `scripts/flow/`)
+- uso: `python -P scripts/flow/sin_subs_cuadro.py <cuadro.jpg …> [--sufijo LIMPIO] [--ver] [--hoja <salida.jpg>]` → «… LIMPIO.jpg» al lado
+  (cambia «CUADRO» del nombre por el sufijo). `--ver` = sólo lista lo que lee el OCR, con SUB marcado y su estilo (oscuro/claro).
+  `--hoja` = antes|después de todos en una imagen (mirarla una vez). «!! QUEDA TEXTO» = el OCR del limpio volvió a leer sub.
+- La cola adjunta los LIMPIO, nunca los CUADRO (regla 15-11 en `reglas/PROMPTS-E-IMAGENES.md`).
+
+
+## CLAVES XC EN `editar.py` (17-11) — una clave de `_edicion.json[adN]` = su herramienta, en su paso; sin la clave, byte-igual
+Traductor único: `scripts/comun/claves_xc.py` (clave → comandos; nunca dibuja ni mide). Test: `scripts/verificar/test_cableado_xc.py`
+(golden sin claves + cada clave + fixes). Énfasis = lo que se DICE: todo tiempo sale de un ancla `por` TEXTUAL
+(`comun/anclas.py`: «texto#n» = n-ésima vez; repetido sin `n` o parecido → ERROR con candidatas). Nada por densidad/cadencia/reloj.
+
+| clave | forma | herramienta (comando que arma) | paso |
+|---|---|---|---|
+| `zoom_palabra` | `[{por, tipo?: seco\|progresivo\|seguir, f?, dura?: efimero\|frase, n?, saltos_en?: [{por, f}]}]` | `componer/zoom_palabra.py <edit>` → `zooms.json` (lo aplica `reaplicar_tras_build` → zoom_tramos) | build, antes de reaplicar |
+| `letterbox` | `"TITULAR"` o `{cita, fondo?: negro\|blanco\|desenfocado, renglones?, fuente?, tramo?: {por, hasta?} (lo que se dice: de que arranca `por` a que termina `hasta`) o [t0,t1]}` | `componer/letterbox.py <edit> --formato 1x1 --difuminado 0 --fondo F --cita … --fuente … --cita-renglones 2 [--tramo t0 t1]` | build, después de reaplicar |
+| `dinamico_script` | `[{r2, por, r1?, fuente?}]` | `componer/textos_renglones.py <T> <p> --script --aplicar` (sin master.ass → subs.py 1 vez antes) | subs, antes de subs.py |
+| `keywords` | `{palabras: [str \| {por, en}]}` o lista | `plan/keywords_auto.py <T> <p> --segun-edicion --escribir` (sacada la clave: `--quitar`) | subs, antes de subs.py |
+| `tachado` | `[{texto (VERBATIM), reemplazo, por, dur? (4), entrada?, glitch?}]` | ocultar_sub (ventana de `ocultar_sub_carteles`) + `componer/marca_texto.py tachado --out edit/xc/tachado-N.mov --texto … --reemplazo … --desde T --video <src> --edit <edit>` | subs + fx (overlay_card) |
+| `subrayado` | `[{texto, subrayar, por, dur? (2)}]` | igual, `marca_texto.py subrayado … --subrayar …` | subs + fx |
+| `cartel_entrada` | `true`/`"auto"` (rota entre piezas) o el tipo | `texto_pantalla.py … --entrada <tipo>` (si el cartel no trae una); rota entre las que ESE cartel puede hacer: `pop` sólo con `--estilo renglon` o `sombra --sombra nube` (`claves_xc.entrada_vale`) | cartel |
+| `cartel_chat` | `[{texto, tipo: "burbuja", por\|desde, dura\|hasta, entrada?, y?, fs?}]` | `componer/cartel_chat.py <final_txt> <final_txt> items.json --estilo burbuja` (EN SITIO, último eslabón del cartel; `--colocar insert` default) | cartel |
+| `stickers` | `[{emoji, por, n?, ancho?, pos?, entrada?, dura?, retraso?}]` | `componer/emoji_sticker.py <edit> --video <src>` → `edit/stickers.json` | fx (overlay_card) |
+| `chips` | `[{tipo: promo\|ubicacion\|marca\|lower_third\|follow…, texto, por, …}]` | `componer/chip_pildora.py <edit> --video <src>` → `stickers.json` | fx |
+| `collage` | `[{img (emoji o ruta), por, ancho?, rot?, cerca?}]` | `componer/collage_bordes.py <edit> --video <src>` → `stickers.json` (fusiona por `_por`) | fx |
+| `contador` | `{valores, en_palabras, sufijo?, prefijo?, animar?, entrada_numero?, insignia?, anillo?, y?, x?, sostener?, tramos?}` | `componer/contador_placa.py --alfa --out edit/xc/contador.mov --tramos … --valores … --en-palabras … --edit <edit>` | fx |
+| `apertura: "enfoque"` | — | ya cableada (fx_pass `--base-sin-texto`) | fx |
+
+- Los overlays van a `post_fx` como `overlay_card` con `"_origen": "xc_overlays"`; `post_fx.py <T> <p> --sincronizar-overlays`
+  los reemplaza en cada corrida (los declarados a mano no se tocan). Rotan entre piezas: `cartel_entrada` true/"auto" y el
+  `fondo` del letterbox sin fondo → opción (n−1) mod k (ad3 = la 3.ª). Un valor explícito manda.
+- Contador: cifras SÓLO las que trae la clave (de /marcas); tramos ≤ `tope_broll` desde que se DICE el 1.er valor.
+- Contador = TEXTO DINÁMICO → REEMPLAZA al sub (una lectura): `claves_xc.ventana_contador` (1.er t0 → último t0 + `contador_placa.cuadros_pieza`)
+  → `ocultar_sub` en el paso subs (`ocultar_sub_huerfano` lo toma como dueño). La `cita` del `letterbox` es texto BÁSICO: convive con el sub.
+- ⚠ `letterbox` SIN `tramo` + `zoom_palabra` → zoom_palabra NO corre (el zoom de toda la pieza letterbox va con `letterbox.py
+  --zoom`). Con `tramo` corren los dos (zoom_tramos primero); un zoom que cae DENTRO del tramo → `letterbox.py` da ERROR
+  (`choque_zoom`: se agrandaría 2 veces) → anclalo fuera o pasalo a `--zoom`.
+- ⚠ Sacar una clave NO borra lo que dejó: `edit/zooms.json` (tramos `_por: zoom_palabra`) y el `ocultar_sub` de tachado/subrayado
+  quedan → borrarlos a mano o re-correr la herramienta sin anclas.
+- `kenburns` NO es clave de pieza: va en cada spec de `insert_pantalla_completa.py` (`"kenburns": 1.08`/true), herramienta manual.
+- `editar.py` con `python -P` necesita `PYTHONPATH=<repo>` (viejo: `from scripts.comun.gpu_lock import …`).
+
+### anclas.py
+`scripts/comun/anclas.py` · [compartida]
+- uso: resolución ÚNICA de anclas textuales `por` contra `timeline.json` words (XC fix 7): `resolver(words, por, n)` / `tiempo(words,
+  por, n)`; normaliza (minúscula, sin tildes ni puntuación), «texto#n», repetido sin n o no encontrado → ERROR con candidatas.
+  La importan zoom_palabra, emoji_sticker, chip_pildora, collage_bordes, textos_renglones (--script) y claves_xc. Nunca elige por reloj.
+
+### zoom_palabra.py
+`scripts/componer/zoom_palabra.py`
+- uso: `python -P scripts/componer/zoom_palabra.py <edit/>` (anclas de `_edicion.json[adN].zoom_palabra`) · `--ancla "texto[#n]"`
+  (repetible) `--tipo seco|progresivo|seguir --f 1.12 --dura efimero|frase` · `--sugerir` / `--probar` (no escriben) · `--out`.
+  Escribe/fusiona `<edit>/zooms.json`; lo aplica `zoom_tramos.py`. seguir: f 1,0–techo 1,3 (`saltos_en` con `por`, «#n» dentro del
+  tramo); `deriva`/`saltos` (escala por reloj) → ERROR (fix 3). Exit 2 = ancla mala (no escribe) o letterbox de TODA la pieza
+  (`letterbox_toda_la_pieza`; uno por tramo NO frena: re-correr `--desde build` ya no da rojo).
+
+### emoji_sticker.py · chip_pildora.py · collage_bordes.py
+`scripts/componer/emoji_sticker.py` · `scripts/componer/chip_pildora.py` · `scripts/componer/collage_bordes.py`
+- uso: los tres leen su clave de `_edicion.json[adN]` (stickers / chips / collage), MIDEN cara/producto/texto sobre `--video`
+  (default `<edit>/final.mp4`) y escriben `<edit>/stickers.json` (fusionan por `_por`). `--probar` imprime · `--aplicar --out-video X`
+  pega todo stickers.json (overlay_alfa) · `--sin-medir` = AVISO. A mano: emoji `--sticker EMOJI POR --ancho 14 --pos auto
+  --entrada pop --dura efimero|frase|fin|s`; chip `--chip TIPO TEXTO POR` o `--tipo lower_third --texto … --texto2 … --fuente …`;
+  collage `--img IMG POR --ancho … --cerca … --dura frase|corte|s`.
+
+### marca_texto.py
+`scripts/componer/marca_texto.py`
+- uso: `python -P scripts/componer/marca_texto.py tachado|subrayado --out X.mov --texto "<VERBATIM>" [--reemplazo …] [--subrayar …]
+  --desde T [--dur s] --video <base> --edit <edit/> [--lado auto|arriba|abajo] [--entrada-reemplazo …] [--glitch px]` → ProRes 4444
+  + sidecar `X.mov.json` (su `aplicar.post_fx` = el overlay_card). Reemplaza al sub (ocultar_sub). Texto dinámico: sin caja.
+
+### keywords_auto.py
+`scripts/plan/keywords_auto.py`
+- uso: `python -P scripts/plan/keywords_auto.py <T> <p> --segun-edicion --escribir` (palabras de `_edicion.json[adN].keywords`
+  → `palabras_estilo` del job con `_origen: keywords_auto`) · `--palabra X[@fragmento]` · `--sugerir` · `--quitar` (sólo las
+  propias) · `--muestra [mp4] --tramo S E`. Nunca automático por %.
+
+### textos_renglones.py — modo `--script` (dinamico_script)
+- uso: `python -P scripts/componer/textos_renglones.py <T> <p> --script [--aplicar] [--sombra …]`: `dinamico_script:[{r2, por,
+  r1?}]` → el 2.º renglón dinámico anclado a lo que se dice. Altura del sub = la del `master.ass` (fix 9c); el chequeo de ojos
+  no cuenta el cuadro de salida (9a); los cutaways «full» de split.json cortan el tramo (9b).
+- `--aplicar` (modo textos y --script) encuentra la pieza en `_edicion.json` con CUALQUIER indentación (`_pieza_en`, 17-11): antes
+  exigía 2 espacios y H73–H77 (indent 1) daban «adN no está en _edicion.json».
+
+### post_fx.py — `--sincronizar-overlays`
+- uso: `python -P scripts/componer/post_fx.py <T> <p> --sincronizar-overlays [--fase post_fx]`: reemplaza en `post_fx` los
+  `overlay_card` con `_origen: xc_overlays` por los de las claves presentes (sin claves → los saca). Lo corre editar.py en fx.
+
+### cartel_chat.py — burbuja = INSERT de mensaje (P7, 17-11)
+- uso: `cartel_chat.py <entrada> <salida> items.json --estilo burbuja [--colocar insert|cartel] [--entrada <curva>] [--tapar-cabeza]`.
+  `--colocar insert` (default): regla de INSERT pegado a cabeza/cuello; `cartel` = hueco de arriba (lo de antes). entrada == salida
+  → en sitio (temporal + replace). El tipeo sobre la persona también vale (D16).
+- 17-11 (prueba integral): el sub PEGADO a la cabeza (tope sobre la mitad, p. ej. banda 803-951) ahora cuenta como obstáculo:
+  `espacio_insert.sub_en_tramo` llama `texto_pantalla.subs_reales(..., mitad_abajo=False)` → la burbuja/insert se pega DEBAJO del sub
+  (fondo + 35). Antes daba «sub None» y la burbuja quedaba debajo del sub (H77 ad1 30,3 s). `subs_reales` por defecto no cambió.
+
+### letterbox.py — base con zoom + `--tramo` (XC 17-11)
+- `choque_zoom(edit, tramo, hay_pre)`: base que ya trae zoom_tramos (`av_nosubs_sin_zoom.mp4`) → letterbox de toda la pieza =
+  ERROR como siempre; por `--tramo` sigue salvo que un zoom de `edit/zooms.json` caiga dentro (o no tenga t0/t1) → ERROR.
+- `mv_sub(info)` = MarginV del SUB mientras dura el letterbox: ancla pegada ARRIBA del borde de abajo de la ventana (−difuminado,
+  `AIRE_SUB` 10 px), nunca en el piso de la barra (FOUNDER § LETTERBOX 25-10). Con la clave `letterbox`, `editar.py` (paso subs)
+  lo suma como mv_zona del tramo (`claves_xc.mv_letterbox`) y en SU tramo manda sobre todo, también sobre las `mv_zonas` de
+  `_edicion.json` (mv_cara las guarda medidas en cuadro completo y cubren la pieza entera). Test: test_cableado_xc N.
+- ⚠ Tramo a ojo en segundos parte un evento de sub (subs.py toma la altura del ARRANQUE del evento): usá `tramo: {por, hasta}`.
+
+### parche_ventana.py — apertura `enfoque` (XC fix 6)
+- uso: como siempre. Con `apertura: "enfoque"`: ventana que arranca en F0 ≥ 12 cuadros (`aperturas.json` tipos.enfoque.cuadros)
+  → sólo la pasada de codificación del pre-paso (como whip; medido cuadro a cuadro en test_cableado_xc K). F0 < 12 → NO SOPORTADO
+  → ruta completa (`editar.py --desde <paso> --hasta fx`).
+
+### subs.py — `mv_zonas` de 4 (XC fix 8)
+- la x de cada zona se limita para que el renglón entre en 0–1080 (`x = clamp(x, ancho/2+pad, 1080−ancho/2−pad)`; más ancho que el
+  cuadro → 540). Test: test_cableado_xc H + test_subs_opt_in.
+
+### ocultar_sub_huerfano.py · variedad_tanda.py (XC fix 4 / 5)
+- `ocultar_sub_huerfano`: los `overlay_card` de post_fx (claves XC) cuentan como texto que reemplaza al sub (no da huérfano); y en la
+  etapa texto (antes de fx, sin overlay_card todavía) las claves `tachado`/`subrayado` mismas son dueñas (`claves_xc.ventanas_marca`).
+- `variedad_tanda.real_de_pieza`: la `apertura`/`arranque_formato` de la pieza (o `_default`) MANDA sobre lo que infería.
+
+### receta.py — la receta de UN script, no el archivo entero (18-11, HERRAMIENTA C)
+`scripts/sistema/receta.py`
+- uso: imprime SÓLO la sección de `_RECETAS.md` que nombra un script o una palabra (título `##`–`####` hasta el próximo de igual
+  nivel o más alto; `### x.py` exacto primero). Ningún título la nombra → los renglones que la nombran, con su título (≤ 15).
+  Tope 60 renglones con aviso «… N renglones más» (seguí con `--max` o Read con offset en el `L` de la cabecera). Nada → rc 1.
+- ej.: `python -P scripts/sistema/receta.py prefijo_sufijo` · `python -P scripts/sistema/receta.py "flujo rehook" --max 120`
+- flags: termino · --max N (default 60) · --archivo V (otro _RECETAS; prueba)
+- Lo usa el agente `editor` (nunca `_RECETAS.md` entero). Test: `scripts/verificar/test_ficha_sola.py`.
+- `ficha_pieza.py` (mismo día): la ficha trae «Cortes de ESTA pieza» (réplica o no; números de SU ref), «Subtítulo de ESTA
+  pieza» y «Endcard de ESTA pieza» (largo por ffprobe); el editor no lee `reglas/` ni el RUNBOOK.
+
+### Sesión corta — una tanda por sesión (18-11, HERRAMIENTA A)
+`.claude/hooks/candados.py` (punto 5) · `scripts/comun/tema_sesion.py` · `scripts/estado/cola_actualizar.py --crear`
+- solo: lanzar `[TAREA: EDICION|CORRECCION · …]` desde una sesión SUCIA (+60 k sobre el piso, compactada, o ≥ 3 pasos de otra tanda /
+  Flow / Cola Flow / HERRAMIENTA / XC) → arma la cola, abre pestaña nueva con su 1.ª línea (Leandro da Enter) y rechaza; sin pestaña →
+  deny «sesión nueva: <ruta> — una tanda por sesión (18-11)». Apagar: SESION_CORTA_OFF=1. Test: `scripts/verificar/test_sesion_corta.py`.
+- cola a mano: `python -P scripts/estado/cola_actualizar.py H77 --crear [--seco]` (sin carpeta → rc 2); `prellenar_edicion.py` la crea sola.
+- costo: TANDA/OTRA_COSA/temas viven en `tema_sesion.py` (los importan costo_total_renovada y costo_renovacion); HERRAMIENTA/XC/Cola Flow → «sin tanda».
+
+### Sin rojo — herramientas de edición bien de entrada (18-11, HERRAMIENTA B)
+`scripts/analisis/tasa_rojos_gates.py` · `editar.py` · `qa_contraste_render.py` · `scripts/verificar/cierre_pieza.py` · `analisis/_controles/arreglos_gates.json`
+- medir: `python -P scripts/analisis/tasa_rojos_gates.py H77 [--desde "2026-11-18 02:00"] [--json]` → 2.ª tabla PASOS (de
+  `<T>/_logs/_tiempos_pasos.jsonl` + logs): comandos fallidos por paso y gate · 1.ª pasada / sigue rojo / vuelta idéntica · ESTADO por control.
+- arreglo nuevo → 1 renglón en `analisis/_controles/arreglos_gates.json` {gate, patron (regex sobre el texto del rojo), fecha, que, test,
+  tipo arreglo|real|entorno|sin repro}. NO en `scripts/comun/decisiones/` (firma_etapa la hashea: invalida cachés de etapa).
+- vueltas idénticas: tras un qa_build rojo NO se rehace el build si las entradas = las del último build verde (`edit/_build_firma.json`);
+  una etapa con la misma huella que su último ROJO (`edit/_etapas_rojo.json`) imprime ese rojo y rc 1 sin re-medir → cambiar lo que lee
+  el control; forzar: `python scripts/verificar/etapa_pieza.py <T> <p> av|texto --forzar`.
+- contraste del sub: el paso subs corre `qa_contraste_render.py <T> <p> --estilo E --aplicar` justo antes del subs.py final (no
+  ugc-dinámico/robles): la sombra que pide la escalera va a `_edicion.json` + job; verde → `edit/_contraste_verde.json` y el qa_subs no
+  re-mide (`--forzar` mide igual). No alcanza / SIN MEDIR → rc 0 + ⚠ y el rojo lo da qa_subs.
+- cartel: `--desde/--hasta <SECCIÓN>_INI|_FIN` (HOOK_FIN…) se resuelven contra timeline.json (`scripts/comun/marcadores_tiempo.py`, =
+  cartel_auto); lo que no se puede FRENA el paso cartel con el marcador, antes de texto_pantalla.
+- subs: palabra de duración 0 («Mmm,») se funde con su vecina (`presets_texto.fundir_ceros`: subs.py + ugc_dinamico.cargar).
+- costura: build.py corta cabeza/cola con la medida del gate (`aire_bloques.costura`, umbrales_voz, ataque_desde_corte, arranque_sobre_sala).
+- tamaño: `"_cierre_tamano"` sola en la pieza ya declara (`cierre_pieza.ALIAS_CIERRE`; etapa y cierre leen `buscar_declarado`). Las
+  otras claves cortas (`_cierre_clips`/`_orden`/`_subs`) siguen necesitando «adN <gate>» en el texto.
+- Test: `python -P scripts/verificar/test_sin_rojo_1811.py [costura|vueltas|placeholder|subs|contraste|tamano]`.

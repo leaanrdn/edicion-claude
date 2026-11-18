@@ -184,7 +184,11 @@ def luces_fx(proy, ad, e):
             fx = (cfg.get(ad) or {}).get("fx") or (cfg.get("_default") or {}).get("fx") or fx
         except Exception:
             pass
-    a = shlex.split(fx) if isinstance(fx, str) else list(map(str, fx))
+    try:                        # 16-11 (H70-LEAN ad4, H72-LEAN ad7): «--cuts a,b,c» con comas tiraba ValueError → fx_args
+        from comun import fx_default as _fxa  # noqa: PLC0415
+        a = _fxa.fx_args(fx)
+    except ImportError:
+        a = shlex.split(fx) if isinstance(fx, str) else list(map(str, fx))
 
     def vals(k):
         if k not in a:
@@ -217,6 +221,27 @@ def luces_fx(proy, ad, e):
             print(f"   (luces del fx no calculadas: {ex})")
             cuts = []
     return [round(float(x) * FPS) for x in (cuts or [])], apertura
+
+
+def _med(x, z):
+    return float(np.median(np.abs(x)[z]))
+
+
+def aroll_asoma(V, B, z, f, fa, fb):
+    """¿el cuadro `f` de un tramo de b-roll [fa, fb) muestra el A-ROLL en la zona `z`? Lo usan los 3 chequeos de ADENTRO del
+    tramo (A-ROLL ASOMA en los bordes, B-ROLL AUSENTE, CORTE DESFASADO por cuadros); «B-ROLL de más fuera» sigue con la mediana.
+    16-11 (H70-LEAN ad4 ginkgo con el fondo oscuro del a-roll; H29 ad5 la misma mujer en su cuarto): un b-roll PARECIDO al
+    a-roll, bien pegado, da mediana |V−B| 3-12 ≤ UMBRAL → «AUSENTE 0 %» / «ASOMA» falsos. Ahora, además de la mediana baja,
+    el cuadro tiene que parecerse a la BASE al menos tanto como a su propio b-roll (el cuadro del tramo más «b-roll» a 2-10
+    cuadros). Fuga real (a-roll + sub): |V−B| ≈ 0-2 contra 5-13 al b-roll → sigue rojo. Test: test_bordes_similar.py."""
+    dB = _med(V[f] - B[f], z)
+    if dB > UMBRAL:
+        return False
+    cand = [g for g in range(max(fa, f - 10), min(fb, len(V), len(B), f + 11)) if abs(g - f) >= 2]
+    if not cand:
+        return True
+    g = max(cand, key=lambda g: _med(V[g] - B[g], z))
+    return dB <= _med(V[f] - V[g], z)
 
 
 def revisar(proy, ad, video=None, base=None):
@@ -270,7 +295,7 @@ def revisar(proy, ad, video=None, base=None):
             difiere = float(np.median(D[f][z])) > UMBRAL
             otro = [j for j in dentro(f) if j != k]
             esperado = fa <= f < fb
-            if esperado and not difiere and f in (fa, fa + 1, fb - 2, fb - 1):
+            if esperado and not difiere and f in (fa, fa + 1, fb - 2, fb - 1) and aroll_asoma(V, B, z, f, fa, fb):
                 malos.append((f / FPS, k, modo, "A-ROLL ASOMA dentro del b-roll"))
             elif not esperado and difiere and not otro and not ruido(f) and (fa - MARGEN <= f < fa or fb <= f < fb + MARGEN):
                 malos.append((f / FPS, k, modo, "B-ROLL de más fuera de su tramo (¿o una luz del fx?)"))
@@ -281,7 +306,7 @@ def revisar(proy, ad, video=None, base=None):
         if fb <= fa:
             continue
         z = zona_t(modo, cost, e, a, b)
-        cub = np.mean([float(np.median(D[f][z])) > UMBRAL for f in range(fa, fb)])
+        cub = np.mean([not aroll_asoma(V, B, z, f, fa, fb) for f in range(fa, fb)])
         if cub < 0.6:
             malos.append((a, k, modo, f"B-ROLL AUSENTE: sólo {cub:.0%} de los cuadros del tramo lo muestran"))
     # 07-10 «CORTE DESFASADO» (no declarable): un borde de b-roll a ≤ 0,25 s de un CORTE del a-roll tiene que CUBRIR el corte
@@ -305,7 +330,7 @@ def revisar(proy, ad, video=None, base=None):
             fc = round(r["corte"] * FPS)
             fa, fb = round(a * FPS), round(b * FPS)
             for f in range(max(0, fc - MARGEN), min(n, fc + MARGEN + 1)):
-                if fa <= f < fb and float(np.median(D[f][z])) <= UMBRAL and not any(m[0] == f / FPS and m[1] == k for m in malos):
+                if fa <= f < fb and aroll_asoma(V, B, z, f, fa, fb) and not any(m[0] == f / FPS and m[1] == k for m in malos):
                     malos.append((f / FPS, k, modo, f"CORTE DESFASADO: a-roll asoma en el cuadro {f} junto al corte {r['corte']:.3f} ({tipo})"))
     print(f"== {ad} · {len(T)} tramos de b-roll · base {base.name}")
     # 28-10 (H66 cuerpo ad1, etapa av 02:30): `split_aroll` se cayó (KeyError «cajas») y el av_nosubs medido NO tenía los 14

@@ -238,7 +238,7 @@
 - (19-10) PDF de producción/prompts: bajo CADA prompt/bloque 4 copias en letra mínima de 1 renglón (copiables) + imágenes impresas (Leandro 19-10).
 - (19-10) Visual: Gemini/Gemma primero; lo que Gemma no puede resolver lo mira CLAUDE (sólo esos cuadros) (Leandro 19-10).
 - (19-10) Prompts para Leandro (imagen/video/sesión siguiente): PEGADOS en el chat, un bloque de código por prompt, listos para copiar; el link al doc no alcanza (Leandro 19-10).
-- (19-10) Prompts de imagen de insert/b-roll: SÓLO los elementos que se ven y cómo se relacionan; sin «ugc, iphone shot», sin estilo, sin fondo (Leandro 19-10).
+- (19-10) Prompts de imagen de insert/b-roll: SÓLO los elementos que se ven y cómo se relacionan; ~~sin ugc, iphone shot~~ (PISADO 03-11: b-roll realista SIEMPRE con «ugc, iphone shot.»), sin estilo, sin fondo (Leandro 19-10).
 - (19-10) Insert del oído: variar el TIPO (maqueta, póster ondas rojas, render 3D, dibujo, persona), no todas personas (Leandro 19-10).
 - (19-10) FINAL CLAUDE: completos → carpeta «H<NN> <TIPO> - <TEMA>» (suelta la última de cada pieza, viejas en vN/); raíz = sólo hooks/cuerpo a chequear (Leandro 19-10).
 - (19-10) Link .mp4 en el chat → `preview_con_sonido.py` y pasar `Downloads/_PREVIEW/…` (VS Code no suena con AAC) (Leandro 19-10).
@@ -533,3 +533,105 @@
 - (02-11) 02-11: toda PROPUESTA visual (paleta, letra, efecto, layout, recurso) va con MUESTRA (imagen o video) en el mismo mensaje, nunca una tabla sola → SISTEMA-Y-PROTOCOLO § Recursos nombrados.
 - (03-11) 03-11: todo recurso tiene INTENCIÓN: EN EL ESPACIO = pegado, sin hueco (declarable) · SOBRE la cara del a-roll = foco, ≤ ritmo de cortes del video (NO declarable; card de comentario = excepción) → BROLL § INSERTS (01-11).
 - (03-11) 03-11: silencios ENTRE oraciones = se recortan siempre · mini-silencios DENTRO de la oración (entre palabras / minipausas) = según el ritmo del video: dinámico (default) se recortan, pausado se dejan → EDICION-CORTES § Silencios (03-11).
+- (03-11) 03-11 Cola Flow: 3 cuentas propias en el perfil «leo» con créditos gratis; video = 0 créditos o el más barato, ×1; cambia de cuenta sola, sin saldo en ninguna → frena; los videos los baja la extensión → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 b Cola Flow: 4 cuentas (+ leaaroldan); pruebas a 360p (lo más barato) hasta la suscripción; la 0.6.1 no anda en cuentas con Flow en es-419 → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 c Cola Flow: nombres originales intactos + SUSTITUTOS (sólo si el original no aparece); Flow sigue el idioma de la CUENTA (es / es-419) → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 d Cola Flow: Flow siempre con `?hl=es` (nombres originales); sustitutos es-419 = respaldo → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 e Cola Flow: CERO interacción (Cola Flow, Claude, scripts, agentes) con las extensiones de proveedores y su perfil «a» → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) (03-11) Costo de tokens = TODO desde cero hasta la entrega (ubicar/ordenar, planear, docs, editar, corregir, entregar), por video y total; nunca una etapa sola.
+- (03-11) PROMPTS (03-11): mujer u hombre → NUNCA canas/pelo o barba gris, salvo REF con el pelo COMPLETAMENTE canoso; con 55+ nombrar un color no gris.
+- (03-11) DOC PRODUCCIÓN (03-11): b-roll ■ MISMA PERSONA con a-roll ya generado → frame del avatar en el PDF + Downloads/<T>-AVATAR-…png → `scripts/pdf/avatar_a_adjuntar.py`.
+- (03-11) AVATAR de un a-roll (03-11): el frame = el CUADRO 0 del clip («suele ser el ideal»); nunca uno del medio.
+- (03-11) PROMPTS (03-11): b-roll realista → Nanobanana SIEMPRE con «ugc, iphone shot.» (o «ugc, POV:»); sin prefijo sólo 3D/render/ilustración/derivada «Sobre». `scripts/pdf/prefijo_ugc.py`.
+- (03-11) RÉPLICA (03-11): b-roll de la ref → su FUNCIÓN en el guión articulada con NUESTRO problema, con su encuadre (persona/cara/manos/superficie); nunca objeto→objeto; fila «Función en la ref: X → acá: Y»; metáforas siguen prohibidas.
+- (03-11) 03-11 RÉPLICA: la ref encadena >3 b-roll seguidos → MANDA LA REF (se copia, fila «racha de la ref <ref> planos X-Y»); ≤3 / ≤5 s sigue fuera de réplica y en planos que la ref no tiene → reglas/BROLL.md § Posición.
+- (03-11) 03-11 f Cola Flow: elegir opciones bien de entrada, sin re-chequeo antes de cada envío (el freno de costo sigue) → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 RÉPLICA a-roll más larga que la ref: (1) TONO/EMOCIÓN de la frase decide cara/b-roll (gemela = ritmo de su pasaje, ≥×1,5 → +1; frase sin par = pasaje de la ref con el mismo tono) · (2) ninguna cara > el a-roll más largo de la ref → alternar → reglas/TRANSICIONES-RITMO-SONIDO.md § Réplica a-roll más larga.
+- (03-11) 03-11 archivar 8+ días: `archivar_tandas.py` (entregados/repetidos → Papelera; importante → Drive 100 GB leaaroldan u/1; texto queda) → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive.
+- (04-11) 04-11 CUERPO EDITADO (el que se concatena a cada hook) JAMÁS se elimina, ni archivando 8+ días ni liberando disco (el crudo sí); lo frena `liberar_tandas.es_cuerpo_editado()` → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive cada renovación.
+- (04-11) 04-11 CARDS, INSERTS y CLIPS B-ROLL JAMÁS se eliminan (como el cuerpo editado: ni Papelera ni Drive-y-borrar ni intermedio; NI las copias repetidas; en la Papelera → `papelera_protegidos.py --restaurar` sin preguntar); lo frena `liberar_tandas.es_material_guardado()` → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive cada renovación.
+- (04-11) 04-11 Cola Flow: límite diario de un modelo de imagen → otro Nano Banana y sigue (a implementar en la 0.7.2) → reglas/BLOQUES-Y-GENERACION.md.
+- (04-11) 04-11 b Cola Flow (0.7.2): fallo pasajero reintenta 10 veces; actividad inusual/límite general = aviso + reintentos cortos + enfriar 5 min ×3 → pausa; sin rotar cuenta → reglas/BLOQUES-Y-GENERACION.md.
+- (04-11) 04-11 c Cola Flow (0.7.2): límite = CUPOS (cada generación nuestra que termina libera 1 cupo; un envío ×3 ocupa 3); reloj sólo sin nada nuestro en curso → reglas/BLOQUES-Y-GENERACION.md.
+- (04-11) 04-11 d Cola Flow: cuenta Ultra → «Veo 3.1 - Lite [Lower Priority]» (0 créditos) PRIMERO; cuentas gratis no lo tienen → reglas/BLOQUES-Y-GENERACION.md.
+- (04-11) 04-11 e Cola Flow (0.7.2): límite de uso que persiste → otra cuenta gratis (en la Ultra no) → reglas/BLOQUES-Y-GENERACION.md.
+- (04-11) 04-11 f Cola Flow (0.7.2): un proyecto por marca y cuenta («MentraLabs»): existe → entra; no → lo crea una vez → reglas/BLOQUES-Y-GENERACION.md.
+- (05-11) 05-11 a Cola Flow: diferencia con la Flow real → arreglarla YA hasta que ande sola (maqueta + prueba + reinstalar) → reglas/BLOQUES-Y-GENERACION.md.
+- (06-11) 06-11 Leandro: tanda nueva SIN H de Gonza (réplicas de Lean) → próximo H libre, NUNCA R (réplicas de Lean = H70-H73).
+- (06-11) 06-11 · «Misma persona» en un b-roll (■ MISMA PERSONA, avatar adjunto, estrella de la Fábrica) SÓLO si se ve por lo menos la CABEZA; manos/POV/oído van sin marca ni avatar → reglas/PROMPTS-E-IMAGENES.md
+- (06-11) 06-11 · Claude NO juzga canas en un frame (no las percibe bien): nunca se reporta «más canoso» como defecto de un clip → reglas/PROMPTS-E-IMAGENES.md
+- (06-11) 06-11 · Claude NO estima edades a ojo (las infla): edad de réplica = rango de <REF>_PLANOS.json o Leandro; refs por lo general 40–60 → reglas/PROMPTS-E-IMAGENES.md
+- (06-11) 06-11 · Pizarra FACELESS = bloques de a-roll (voz de Veo), madre = pizarra EN BLANCO, derivadas con el dibujo ya hecho, la mano sólo señala + «no man on screen, just hand.»; nunca vo_sobre_broll → reglas/PROMPTS-E-IMAGENES.md
+- (06-11) 06-11 · Doc de producción: cada b-roll = oración del guión con su TRAMO en azul (spec `"tramo"` textual, armar_bloques lo controla); la «Función en la ref» no se muestra → reglas/PROMPTS-E-IMAGENES.md
+- (06-11) 06-11 · Videos de Lean: el «Titular» de Gonza = placa del hook en caja blanca, VERBATIM, sin tope de cartel de renovada (se declara `cartel_caracteres`); bloques sólo con subs → reglas/SUBS-CARTELES-OVERLAYS.md
+- (06-11) 06-11 · Imagen Pixar → termina «… no text. NO BLUR, 9:16.» (sólo Pixar; lo pone armar_bloques) → reglas/PROMPTS-E-IMAGENES.md
+- (06-11) 06-11 · Animado de personajes = A-ROLL: cada personaje habla en cuadro con su voz, uno por bloque; nunca VO → reglas/BLOQUES-Y-GENERACION.md
+- (07-11) 07-11 · Clips nunca sueltos en Descargas: `ordenar_ads.py <T…> --aplicar` los MUEVE a `<T>/adN/` + `_CLIPS.md` por ad → reglas/SISTEMA-Y-PROTOCOLO.md
+- (07-11) 07-11 réplica: `_PLANOS.json` trae `habla_camara` (HC/HP/MC) y `espacio`: PLANO FUERA a-roll = HC, nunca MC (selfie muda); mismo espacio → el mismo `lugar` con las mismas palabras en todos sus prompts → reglas/PROMPTS-E-IMAGENES.md § HABLA A CÁMARA + MISMO ESPACIO.
+- (07-11) 07-11 réplica: mismo espacio ≠ misma imagen → cada prompt dice lo que su plano CAMBIA (quién, dónde está en el lugar, hacia dónde mira/de perfil, objetos en mano y del fondo); entrada con `"cambia"`; comparar con `hoja_espacios_todos.py --por-espacio` → reglas/PROMPTS-E-IMAGENES.md § MISMO ESPACIO.
+- (07-11) 07-11 réplica: clip REUSADO/ESPEJADO/MOSAICO en la ref → se copia igual (mismo clip nuestro, hflip si espeja, mosaico en edición); excepción declarada a «ningún clip repetido» sólo ahí; sin prompt propio → reglas/PROMPTS-E-IMAGENES.md § clip REUSADO
+- (07-11) SUBESTILO 3D «ANATÓMICO COLOR REAL» (Leandro 07-11): `Render 3d anatómico, color real: <escala: translúcido · atlas/en corte · microscopía> …, fondo negro neutro. no text.` Sin glow ni luz dorada/azulada; una sustancia = un color en toda la renovada.
+- (07-11) 07-11 · Desde H74 el frasco Mentra lleva su etiqueta DICTADA (texto exacto de productoMentra.png; la pone armar_bloques, no se escribe ni se retoca a mano — qa_prompts_imagen corta) y en Nanobanana se adjunta la foto oficial Downloads/AVATARS/productoMentra.png.
+- (07-11) (07-11) Pizarra faceless en OMNI = marcador dibujando desde UNA pizarra en blanco; dibujo que sigue → clip desde el último cuadro del anterior (Leandro lo saca en Flow) → reglas/PROMPTS-E-IMAGENES.md § Doc para Google Omni
+- (07-11) (07-11) Doc de producción = ORDEN DEL FLUJO (imagen → sus videos → derivada → sus videos; guión arriba) + ícono 9:16 con el n.º de la madre en cada derivada → reglas/PROMPTS-E-IMAGENES.md
+- (07-11) (07-11) Producto Mentra en pizarra = DIBUJADO con etiqueta MENTRA/LABS (+ginkgo) o REAL en la mano con la imagen del gotero MENTRA LABS declarada (pisa «gotero sin letras»), antes del relleno → reglas/PROMPTS-E-IMAGENES.md
+- (07-11) (07-11) .html de producción: prompt con frasco Mentra → a la izquierda la ruta de productoMentra.png con «Copiar ruta» (sale solo, html_produccion.py) → reglas/PROMPTS-E-IMAGENES.md
+- (07-11) (07-11) Doc de producción: ORDEN DEL FLUJO + íconos madre/derivada + diseño aprobado, sale SOLO del motor (flujo_produccion.py · pdf_flujo.py · html_produccion.py); Omni = "omni" en el config → reglas/PROMPTS-E-IMAGENES.md
+- (10-11) 10-11 · Flow: Claude genera con Claude in Chrome (leaaroldan, Lite Lower Priority); COLA FLOW NUNCA; 1.er inusual → freno; elige Claude; a-roll ×2 · b-roll ×1 → reglas/BLOQUES-Y-GENERACION.md
+- (10-11) Flow 10-11: cada envío con `bitacora_flow.py <T> pegar …` + ctrl+V (no `type`), LISTO/AVISO anotados; `tiempos_flow.py <T>` al cerrar cada tanda de envíos.
+- (10-11) 10-11: texto de VO para ElevenLabs → SIEMPRE con duración aprox. (`scripts/verificar/duracion_vo.py <doc> --escribir`).
+- (10-11) 10-11: pizarra faceless = A-ROLL con la voz de Veo; jamás pedir su VO en ElevenLabs.
+- (10-11) 10-11: pizarra faceless en Flow → Omni 10 s ×1 (el más barato).
+- (10-11) 10-11: cartel que no entra (cartel_caracteres) → reescribirlo lo más parecido posible, nunca pedir OK del rojo ni 4 renglones.
+- (10-11) Flow 10-11 noche: videos en RÁFAGAS por cupo (≤8 en curso ×2 · ≤6 ×1; se manda al liberarse uno) y cada ~15 videos `esperar 35 50`; imágenes sin pausa. Freno ante el 1.er aviso, igual.
+- (10-11) Flow 10-11: «No se pudo generar el audio» → ⚙ → «Generar videos sin sonido» ON y reintentar (b-roll mudo); antes de a-roll, verificar que esté OFF.
+- (10-11) SUB CON FONDO BLANCO/NEGRO = 1 sola pieza por renovada (Leandro 10-11); las demás otro estilo → reglas/SUBS-CARTELES-OVERLAYS.md
+- (10-11) ROJO/DUDA DE EDICIÓN → NO preguntarle a Leandro (10-11): MUESTRA igual, decide el coordinador (arregla o acepta con nota «criterio Claude 10-11») y 1 línea con link → reglas/SISTEMA-Y-PROTOCOLO.md § Rojos
+- (10-11) LÍMITE DE MEMORIA = commit de RAM < 90 % (Leandro 10-11, era 85) antes de lanzar otro agente `editor`; el cierre espera con CIERRE_RAM_MAX=90 por default → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes
+- (10-11) RE-CORRER SÓLO DESDE LO QUE CAMBIÓ (Leandro 10-11, H71 ad6): cartel → `editar.py <T> <p> --desde cartel`; altura/estilo del sub (`mv`) → `--desde subs`; fx → `--desde fx`; `--desde build` SÓLO si cambian b-roll, anclas, tomas o clips. Nunca rearmar el video entero para mover el cartel o el sub.
+- (11-11) 11-11 Leandro: reporte de costo TOTAL de toda renovada, de las REFS a la entrega (% semanal por etapa): `costo_total_renovada.py H<NN> --guardar`; corre solo al `costo_edicion_tanda.py --cerrar` y va en el reporte final.
+- (11-11) Costo de renovada (11-11): además del total por etapa, la fila CLIPS Y TROPIEZOS (costo_clips_tropiezos.py, sale sola en --guardar/--cerrar): necesarios/pegados, REAL vs ÓPTIMO, tropiezos más caros.
+- (11-11) Flow (11-11): b-roll ■ en OTRO espacio que el a-roll → adjuntar la REFERENCIA DEL AVATAR, nunca la madre/frame generado (Flow copia el living). Madre/frame sólo si es el mismo lugar.
+- (11-11) Textos (11-11): en toda renovada (también REF) cartel y sub VARÍAN entre piezas: cartel = texto/tiempo de la ref con estilo rotado; sub = combinación única letra×animación×color×tamaño; el estilo exacto de la ref en ≤1 pieza.
+- (12-11) (12-11) CÓDIGO del sistema: RESTAR (¿ya existe? causa raíz en la función compartida + consumidores nombrados) · ALINEAR (copiar el ejemplo más cercano y nombrarlo) · DEMOSTRAR (test que falla antes) → reglas/SISTEMA-Y-PROTOCOLO.md § HERRAMIENTA
+- (12-11) brief de Flow de una tanda = `scripts/flow/brief_tanda_flow.py <T> --doc <md>` (tablas desde el doc/spec: `avatar`, `avatares`, `sin_frasco`, b-roll `adjuntar`, `solo_edicion`); nunca tablas a mano → reglas/BLOQUES-Y-GENERACION.md § 12-11.
+- (12-11) Réplica: plano de la ref que corta ojos/cara/manos → el prompt (madre Y bloque) dice «super close-up en la boca, ojos off-screen»; nunca «mirada…» ni «gesticula con manos» → reglas/PROMPTS-E-IMAGENES.md.
+- (12-11) Expresiones: «tono tranquilo» fijo; sólo una RÉPLICA cuya ref susurra/grita cambia «tono» por ese registro, en toda la pieza (`direccion_voz`) → reglas/BLOQUES-Y-GENERACION.md.
+- (12-11) Flow 12-11 (Leandro): el aviso sale por SATURACIÓN de creación, no por el tipeo ni la herramienta; el ritmo NO lo evita (corrección 12-11); freno al 1.er aviso igual.
+- (12-11) Flow 12-11 (Leandro «si»): «Cola Flow nunca» LEVANTADO → vuelve como programa de clics y bajadas; hasta que esté al día y probada, se sigue con Claude in Chrome.
+- (12-11) 12-11 (Leandro): video en Flow = SIEMPRE Veo 3.1 Lite [Lower Priority] (0 créditos), Cola Flow y pruebas incluidas; sin LP o costo ≠ 0 → pausa, nunca otro modelo (pizarra faceless: Omni 10 s ×1 sigue hasta que Leandro diga).
+- (12-11) 12-11 (Leandro): el ritmo NO evita el aviso de Flow (ni cupos, ni ráfagas, ni pausas): nunca presentarlo como prevención. Los cupos del 10-11 siguen como regla de cuántos van en curso; freno al 1.er aviso igual.
+- (13-11) 13-11 (Leandro): pizarra faceless SIEMPRE Omni 10 s ×1 (excepción fija a «video = sólo Lite LP»), también en Cola Flow.
+- (13-11) 13-11 (Leandro): prompt que nombra Mentra → productoMentra.png adjunto SIEMPRE, también en copias/derivadas, en Cola Flow y Claude in Chrome (reglas/BLOQUES-Y-GENERACION.md § 13-11).
+- (13-11) 13-11 Cola Flow: memoria de la caja de prompt — mismo envío = sin abrir ajustes; revisión completa sólo tras F5/mano/aviso o si el botón cerrado no coincide (amplía 03-11 f).
+- (14-11) 14-11 NÚMEROS: el sub va en cifra solo (numeros_es.py, una regla para subs.py y los controles). Nunca un fix que pase «34»→«treinta y cuatro» o «2x1»→«dos por uno».
+- (14-11) 14-11 CUELLO: capa entera debajo de cabeza+cuello = 20 px (zonas.margen_capa, capa_vs_persona + texto_pantalla); cabeza y cara de b-roll siguen 30; el sub no cambia.
+- (14-11) 14-11 MACRO DE BOCA: la referencia del control es el LABIO, no el cuello; cartel pegado al labio = bien (el plano enfoca la boca).
+- (14-11) COLA CERO sin mordida medida por qa_cortes = dato, no alarma (no re-correr build/anclar) → reglas/EDICION-CORTES-Y-MOTOR.md § COLA CERO 14-11.
+- (14-11) qa_clips no frena: sus rojos van a <T>/_CLIPS-A-DECIDIR.md (una vez por set de clips); se cierran regenerando o con `_cierre_clips` → reglas/EDICION-CORTES-Y-MOTOR.md § qa_clips 14-11.
+- (14-11) texto_vs_cara_final: el sub propio se reconoce por texto + lugar; una card que repite la voz lejos del sub = otra capa (sin --visto) → reglas/SUBS-CARTELES-OVERLAYS.md § 14-11.
+- (14-11) Congelado en la endcard o en el sufijo declarado = dato (build_av y cierre); fuera, rojo. Sin zoom «para que se mueva» → reglas/EDICION-CORTES-Y-MOTOR.md § Congelado 14-11.
+- (14-11) «MÚSICA: referencias sin medir» sólo avisa donde cambia algo (prellenar, o pieza sin "music"); se mide una vez por tanda → reglas/TRANSICIONES-RITMO-SONIDO.md § 14-11.
+- (14-11) 14-11 cp1252: PYTHONUTF8=1 vive en el env de ~/.claude/settings.json (no sacarlo); un UnicodeEncodeError cp1252 = proceso lanzado fuera de Claude Code → -X utf8.
+- (15-11) A-ROLL en Flow = SIEMPRE Video · Ingredientes (madre + producto), NUNCA Fotogramas/«Iniciar»; b-roll Fotogramas → reglas/BLOQUES-Y-GENERACION.md § 15-11 (CF.modoVideo, Cola Flow 0.7.2.19).
+- (15-11) (15-11) Flow: video SIEMPRE 720p, nunca menos (Leandro) → reglas/BLOQUES-Y-GENERACION.md.
+- (15-11) 15-11 (Leandro) cuadro de referencia que se SUBE a Flow = sin subtítulos: `scripts/flow/sin_subs_cuadro.py` → «… LIMPIO.jpg» → reglas/PROMPTS-E-IMAGENES.md.
+- (15-11) Réplica: ¿la ref tiene cartel (texto FIJO, no el sub)? No → sin cartel (Leandro 15-11).
+- (15-11) 15-11 (Leandro) Animado de un solo espacio → UNA madre; zoom en edición, nunca otra imagen.
+- (15-11) 15-11 (Leandro) Línea-eco de un dato sacado → reescribir sin repetir la frase anterior.
+- (15-11) 15-11 (Leandro) Acento español en un clip → regenerar; voces «argentina, porteña».
+- (15-11) 15-11 (Leandro) Cola Flow: tipeo y pausa entre envíos a la mitad (~35 s por envío).
+- (16-11) 16-11 (Leandro) prompt de video con objetos en mano: línea MANOS = qué objeto en cada mano, igual del primer al último cuadro; nada flota ni cambia de mano; nunca más objetos que manos (H77 ad2: vaso/paquete flotando).
+- (16-11) 16-11 (Leandro) gate con ≥10 % de rojo → se arregla la HERRAMIENTA (tasa_rojos_gates.py mide; re-medir con --desde).
+- (16-11) Ref con música PARCIAL (< 0,5 de los tramos) → réplica SIN música de fondo ("music": ""), nunca la pista sin voz entera; lo hace solo comun/musica_ref_pendiente.pista_de_ref → TRANSICIONES-RITMO-SONIDO § 16-11.
+- (16-11) 16-11 (Leandro) 2+ personajes que hablan: el que habla domina la imagen de su clip; si no, close-up de él solo (derivado de la madre, demás off-screen) y el clip sale de esa imagen (H77 ad6 J1: habló el paquete) → quien_habla.py / cola.py --revisar → PROMPTS-E-IMAGENES.
+- (16-11) 16-11 Réplica de ref PAUSADA: punto y aparte = pausa mediana de la ref (~0,5 s), no 0,185 → reglas/EDICION-CORTES-Y-MOTOR.md § Silencios.
+- (17-11) 17-11 RITMO MAGIC CLEAN (pisa el tope 2,2 s / promedio 1,9 s del 10-10): b-roll del a-roll = habla de sus palabras ancla (−0,04/+0,10 s), sin tope fijo, techo = fin de frase (CRUZA_FRASE rojo); acción piso 2,2 s; caminando ≤ 2,0 s; 1 b-roll por ancla concreta → reglas/BROLL.md
+- (17-11) 17-11 RACHA EN ENUMERACIÓN = libre (Leandro «se puede»): en una lista (comas u oraciones de ≤ 4 palabras) valen > 3 b-roll seguidos y > ~5 s sin la persona; fuera de listas sigue ≤ 3 / ≤ ~5 s → reglas/BROLL.md § Posición
+- (17-11) 17-11 (Leandro) REFORMA: SUBTÍTULO BÁSICO (transcribe con un estilo fijo; karaoke/k-bold/REVELA/POP incluidos) · TEXTO BÁSICO (cartel estático) · TEXTO DINÁMICO (sub o texto con animación/apertura; transcribe todo, parte o nada; puede usar 2.º renglón) → reglas/SUBS-CARTELES-OVERLAYS.md § REFORMA 17-11.
+- (17-11) 17-11 (Leandro) LETTERBOX = recuadro 1:1, borde recto, 3 variantes: negro liso / blanco liso / video desenfocado de fondo → reglas/FOUNDER-GRABACION-REAL.md § LETTERBOX.
+- (17-11) 17-11 (Leandro) ZOOM = LO QUE SE DICE: en la palabra/frase que lo justifica, nunca por ritmo ni cantidad de tiempo; sin palabra ancla = sin zoom (zooms alternados cada 0,7 s RECHAZADOS) → reglas/TRANSICIONES-RITMO-SONIDO.md.
+- (17-11) 17-11 (Leandro) PALABRA DE COLOR en el sub = sólo palabras CLAVE elegidas leyendo el guión, nunca una por bloque ni por % (keywords cada bloque RECHAZADO) → reglas/SUBS-CARTELES-OVERLAYS.md.
+- (17-11) 17-11 (Leandro) COLLAGE = imágenes AGRUPADAS alrededor de algo, nunca dispersas en las esquinas (orden) → reglas/BROLL.md.
+- (17-11) 17-11 (Leandro) burbuja de chat = INSERT de mensaje (no cartel); tipeo vale también sobre la persona → reglas/SUBS-CARTELES-OVERLAYS.md.
+- (18-11) 18-11 (Leandro «si a todo»): EDICION/CORRECCION se lanza desde una sesión CORTA (una tanda, +60 k máx. sobre el piso, sin Flow/HERRAMIENTA/XC); si no, candados.py abre un chat nuevo con la cola de la tanda y rechaza el lanzamiento.

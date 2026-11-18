@@ -1,0 +1,170 @@
+{
+ "notas": [
+  "Doc de bloques de **H74** · tanda PROPIA de 6 piezas · CONSCIENTES DEL PROBLEMA (Leandro 12-11). Guión: `mentra-h74-jueves-6.md`.",
+  "Cliente promedio = 45: todo avatar en cuadro de 40 a 55, sin canas, argentino/a. Avatares = archivos sueltos de `Downloads/AVATARS/`, ninguno repetido entre piezas (c2 RICARDO · c3 ROBERTO y ALBERTO · c4 RAMIRO, BEATRIZ, Gustavo, ELSA, JORGE, LILIANA, SUSANA · c5 DANIEL · c6 CLAUDIA). Cada madre de a-roll de una persona lleva avatar + `productoMentra.png`, con el gotero visible (c4 y c1 son la excepción declarada).",
+  "c1 = pizarrón faceless (Omni 10 s ×1) · c2 = text-stack mudo (3 clips b-roll) · c3 = dualcast · c4 = vox-pop de 7 bocas · c5 y c6 = talking-head (c6 con pantalla partida). La ENDCARD es NUEVA y la genera aparte el coordinador (§ 5 del guión): no va en este spec."
+ ],
+ "broll_files": [
+  "_raw/broll-c3.json",
+  "_raw/broll-c5.json",
+  "_raw/broll-c6.json"
+ ],
+ "broll": [],
+ "creativos": {
+  "1": {
+   "titulo": "1 · FACELESS · PIZARRÓN · «Dejé de pelearme con el pitido» (sólo la mano que señala + voz de hombre de 45)",
+   "generacion": "silencio",
+   "clip_s": 10,
+   "genero": "MALE",
+   "edad": 45,
+   "imagenes": [
+    [
+     "Pizarra en blanco",
+     "madre",
+     "Plano frontal cerrado de una pizarra blanca de pared sobre un escritorio, ocupando todo el cuadro, COMPLETAMENTE EN BLANCO: sin ningún dibujo, letra, número ni marca. Desde abajo a la derecha entra SOLO una mano de hombre de unos 45 años con el dedo índice señalando, sin marcador ni nada en la mano; nadie en cuadro salvo la mano. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja. no ui. no blur."
+    ],
+    [
+     "Oído con ondas",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Se suma SOLO un dibujo a marcador negro: un oído de perfil grande al centro, con ondas en zigzag en MARCADOR ROJO saliendo de adentro y el rótulo PITIDO arriba. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Círculo",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Pizarra borrada, con un DIBUJO nuevo a marcador negro: el oído de perfil chiquito al centro y alrededor un círculo de tres flechas curvas en MARCADOR ROJO que pasan por los rótulos ESTRÉS, DORMÍS MAL y PITIDO y vuelven al principio. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Hojas y corte",
+     "derivada",
+     "Sobre «Círculo»: misma pizarra, encuadre, luz y mano. NADA SE REDIBUJA. Se suman SOLO una hoja de melisa y otra de ginkgo en MARCADOR VERDE y una línea que corta el círculo. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Círculo abierto",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Pizarra borrada, con un DIBUJO nuevo a marcador negro: el círculo de flechas ahora ABIERTO, con una flecha que sale hacia afuera, y chiquito a un costado un frasco de gotero dibujado con el mismo trazo, SIN NINGUNA LETRA en la etiqueta. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 1,
+    "DOLOR": 2,
+    "SEMILLA DE CONSECUENCIA": 2,
+    "PRODUCTO": 3,
+    "PRODUCTO + PRUEBA SOCIAL": 3,
+    "OFERTA + CTA": 4
+   },
+   "senala": {
+    "HOOK": "el oído y después las ondas rojas del pitido",
+    "DOLOR": "ESTRÉS, después DORMÍS MAL y después PITIDO",
+    "SEMILLA DE CONSECUENCIA": "la flecha roja que vuelve al principio, y después el oído",
+    "PRODUCTO": "la hoja de melisa y después la línea que corta el círculo",
+    "PRODUCTO + PRUEBA SOCIAL": "la hoja de ginkgo y después el oído",
+    "OFERTA + CTA": "el círculo abierto y después la flecha que sale"
+   },
+   "nota": "PIZARRA FACELESS (copia la forma de H70-10S c2): voz de hombre de 45 (Veo, no-lipsync), nadie en cuadro salvo la mano que SEÑALA (sin marcador), cámara estática, SIN b-roll. Imagen MADRE = la pizarra de pared EN BLANCO sobre un escritorio (no va en ningún bloque: es la base) + 4 derivadas con el dibujo ya hecho. Reparto 1·2·2·1: HOOK = el oído con las ondas del pitido · DOLOR + SEMILLA = el círculo · PRODUCTO ×2 = las hojas y el corte (derivada mínima del círculo) · CTA = cambio TOTAL, círculo abierto + gotero DIBUJADO chiquito sin letras. Marcador negro, acentos ROJO (flechas/ondas: marca) y VERDE (hojas: lo que tiene ese color); lo anatómico en neutro. **Generación: Omni 10 s ×1 por bloque** (regla 10-11), no Veo ×2. Sin avatar ni frasco real: excepción que el coordinador le consulta a Leandro (el frasco aparece sólo dibujado, sin letras). Al generar: mirar que PITIDO, ESTRÉS y DORMÍS MAL salgan EXACTOS (Nanobanana traduce). Subtítulos arriba para no tapar el dibujo; transiciones sólo de luz. La ENDCARD nueva la genera aparte el coordinador (§ 5 del guión).",
+   "relleno": {
+    "HOOK": "Esto lo tendría que saber todo el mundo. Eso es lo que quiero que entiendas.",
+    "DOLOR": "Es una de esas cosas que conviene saber. Así es.",
+    "SEMILLA DE CONSECUENCIA": "Y te lo digo con conocimiento de causa.",
+    "PRODUCTO": "Es algo que casi nadie te explica. Te juro.",
+    "PRODUCTO + PRUEBA SOCIAL": "Y esto le pasa a muchísima gente. Posta.",
+    "OFERTA + CTA": "Lo digo con total tranquilidad. Lo repito porque importa mucho. Es así, de verdad."
+   }
+  },
+  "2": {
+   "titulo": "2 · FACELESS · TEXT-STACK MUDO · «A los 45 nadie me avisó» 🧪 TEST (sin voz, texto quemado en edición + música)",
+   "genero": "MALE",
+   "edad": 46,
+   "nota": "TEXT-STACK MUDO (forma de R71 c1: `raw`): sin voz, sin a-roll, sin fonemas ni Lalanne; el texto ES el guión y se quema en edición. 3 clips b-roll ×1 mudos de ~8 s (01: él de perfil en la ventana del living con el mate, h RICARDO(46) adjunto · 02: close-up de su mano con el mate y las gotas en el vidrio · 03: el frasco Mentra en el marco de la ventana, productoMentra.png). ARCO DECLARADO en el guión.",
+   "raw": "**LOS 3 CLIPS DE C2 (b-roll ×1, MUDOS, ~8 s cada uno): sin voz, sin a-roll.** El texto de las tarjetas se quema en EDICIÓN (nunca en el prompt): header «A los 45 nadie me avisó del pitido.» desde el frame 0 · «Que iba a extrañar el silencio.» · la pila «La siesta.» / «La lluvia en el techo.» / «Mis hijos hablando bajito.» / «Leer sin nada de fondo.» · «Quiero volver a escuchar nada.» · «Mentra no lo tapa: va derecho a donde nace.» / «Tenés el link abajo.» + música. Después, la ENDCARD nueva (la genera el coordinador, no va acá). ~28 s en total. Día de lluvia, puertas adentro, el mismo living en los tres.\n\n**ADJUNTAR EN FLOW:** clip 01 → `Downloads/AVATARS/h RICARDO(46).png` (se ve la cabeza) · clip 02 → ninguno (sólo la mano) · clip 03 → `Downloads/AVATARS/productoMentra.png`.\n\n### ▸ Clip **01 · él de perfil en la ventana con el mate** — `[HEADER · EL LOOP]` — **VIDEO** · ~8 s · estilo: filmado por otro, plano medio de perfil, la lluvia afuera\n\n`Nanobanana Pro:` `ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 46 años, sin canas, buzo gris, de pie y de perfil junto a la ventana del living, mirando por el vidrio, sosteniendo un mate; afuera llueve. Plano medio, melancólico.`\n\n`Veo 3.1:` `Handheld shot. He stands in profile by the living room window holding a mate, looking at the rain outside, and takes a slow sip. Mouth closed. No dialogue.`\n\n### ▸ Clip **02 · close-up de su mano con el mate y las gotas en el vidrio** — `[LA PILA]` — **VIDEO** · ~8 s · estilo: macro, sólo la mano\n\n`Nanobanana Pro:` `ugc, iphone shot. Close-up de las manos de un hombre sosteniendo un mate junto a la ventana del living; detrás, gotas de lluvia en el vidrio desenfocado; sólo las manos en cuadro. no text.`\n\n`Veo 3.1:` `Macro static shot. The hand holding the mate stays still while raindrops slowly run down the glass behind it. No dialogue.`\n\n### ▸ Clip **03 · el frasco Mentra en el marco de la ventana con la lluvia atrás** — `[EL DESEO · CIERRE]` — **VIDEO** · ~8 s · estilo: PRODUCT\n\n`Nanobanana Pro:` `ugc, iphone shot. Close-up de un frasco de gotero Mentra apoyado en el marco de la ventana del living, llenando medio cuadro, único en foco; detrás, la lluvia en el vidrio desenfocada. nadie en cuadro. La etiqueta del frasco se lee tal cual la foto adjunta, sin comillas: «MENTRA» (M-E-N-T-R-A), «LABS», «SUPLEMENTO ALIMENTARIO LÍQUIDO», «OÍDOS · EQUILIBRIO · DESCANSO», «60 ml», «INDUSTRIA ARGENTINA»; ninguna letra cambia.`\n\n`Veo 3.1:` `Push in. The Mentra dropper bottle stays still on the window frame while rain streaks the glass behind it. The label keeps reading MENTRA LABS exactly as in the image; the letters never change. No dialogue.`"
+  },
+  "3": {
+   "titulo": "3 · QA-DUALCAST · GUARDIA DE SEGURIDAD 47 · la garita a las 3 de la mañana",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "MALE",
+   "edad": 47,
+   "imagen": "Guardia en la garita",
+   "prompt": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 47 años, sin canas, uniforme, sentado en la garita de noche con monitor y radio, sostiene frasco de gotero Mentra al pecho, etiqueta a cámara. mira a cámara, cansado.",
+   "vo": {
+    "genero": "hombre",
+    "edad": 44,
+    "mismo_genero": "el guión de Leandro (12-11) pide al compañero de turno, un hombre de ~44, preguntando al guardia de 47: las dos voces son de hombre; se separan por edad (44 / 47) y por el lugar (la VO va fuera de cuadro)"
+   },
+   "nota": "ADJUNTAR EN FLOW (madre): `Downloads/AVATARS/h ROBERTO(9).png` + `Downloads/AVATARS/productoMentra.png`. El monitor de las cámaras y la radio sobre el escritorio, en cuadro todo el video. La VO es el compañero de turno (hombre ~44, otra persona: ver b-roll c3-B01, h ALBERTO(3)); el CTA lo cierra el guardia solo, sin VO. Madre con el gotero visible (regla 11-11).",
+   "relleno": {
+    "HOOK": "Es un punto clave.",
+    "DOLOR": "Así es.",
+    "SEMILLA DE CONSECUENCIA": "Posta.",
+    "EL ESTUDIO": "Es así.",
+    "DÓNDE NACE": "Te juro.",
+    "PRODUCTO": "Es real.",
+    "PRUEBA SOCIAL": "Tal cual.",
+    "CIERRE · OFERTA": "Es importante que lo sepas."
+   }
+  },
+  "4": {
+   "titulo": "4 · VOX-POP · BOCAS · «¿Con qué tapás el pitido?» (siete bocas en macro, forma de la ref keWQ)",
+   "genero": "MALE",
+   "edad": 45,
+   "nota": "Calca la forma de la ref `keWQXADKt2augKYk.mp4` (planos en `Downloads/H74/_referencias/keWQ_HOJA-planos.jpg`; los tiempos están en el guión): UNA boca = UN a-roll ×2 con su madre propia, macro de labios, siete personas distintas de 42 a 55 (CAMBIO DECLARADO en el guión). **Avatar adjunto en cada madre:** HOOK: `Downloads/AVATARS/h RAMIRO(5).png` · BOCA 2: `Downloads/AVATARS/m BEATRIZ(8).png` · BOCA 3: `Downloads/AVATARS/h Gustavo.png` · BOCA 4: `Downloads/AVATARS/m ELSA(59).png` · BOCA 5: `Downloads/AVATARS/h JORGE (frank).png` · BOCA 6: `Downloads/AVATARS/m LILIANA (24).png` · TODO: `Downloads/AVATARS/m SUSANA(25).jpeg`. **SIN gotero en las bocas** (excepción que el coordinador le consulta a Leandro): el frasco aparece recién en el logo y la endcard. 7 madres, 14 envíos. Las tarjetas «Todo lo tapa.» / «Menos Mentra.» / logo con bajada / «Tenés el link abajo.» y el header «¿Con qué tapás el pitido?» van en EDICIÓN. Sin música. La voz es un SUSURRO a cámara (decisión de edición/generación: el bloque no lleva dirección de voz).",
+   "raw_file": "_raw/aroll-c4.md",
+   "raw": "",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "relleno": {
+    "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Tal cual.",
+    "BOCA 2": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Así es.",
+    "BOCA 3": "Lo repito porque importa mucho. Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Es algo que se repite muchísimo. De verdad.",
+    "BOCA 4": "Mirá lo que te estoy diciendo. Es más común de lo que parece. Es importante que lo sepas. Por eso te lo quiero contar. No lo tomes a la ligera.",
+    "BOCA 5": "Prestale atención a esto. Vale la pena que lo escuches. No hay que darle más vueltas. Escuchá bien lo que te digo. Seguime un segundo más.",
+    "BOCA 6": "Te lo cuento tal cual es. Tenelo muy en cuenta. No es un detalle menor. Vale la pena saberlo. Y no lo digo por decir. Es exactamente así.",
+    "TODO": "Pensalo un segundo. Fijate bien en esto. Guardate este dato. Te lo digo en serio. Es un punto clave. Es así, de verdad. Quedate con esto. Posta.",
+    "TARJETAS · OFERTA": "Así de simple. Ojo con esto. Sin vueltas. Clarísimo. Es así."
+   }
+  },
+  "5": {
+   "titulo": "5 · TALKING-HEAD · cartel · MECÁNICO 48 · el taller",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "MALE",
+   "edad": 48,
+   "imagen": "Mecanico en el taller",
+   "prompt": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 48 años, sin canas, mameluco gris, de pie en su taller, sostiene frasco de gotero Mentra al pecho, etiqueta a cámara. mira a cámara, tranquilo.",
+   "nota": "ADJUNTAR EN FLOW (madre): `Downloads/AVATARS/h DANIEL(36).png` + `Downloads/AVATARS/productoMentra.png`. Abre con el cartel «3 cosas que dejé de hacer y el pitido bajó» (edición) sobre el b-roll de las tres cosas en el banco de trabajo (0-3 s); después él a cámara en el taller. 8 inserts en ~62 s (7,7 por minuto, un poco sobre el 5-7 de la base): decisión, porque cada una de las tres cosas se nombra y se muestra sobre su palabra.",
+   "relleno": {
+    "HOOK": "Es algo que casi nadie te explica.",
+    "DOLOR · UNO": "De verdad.",
+    "DOLOR · DOS": "Así es.",
+    "EL GASTO": "Posta.",
+    "EL ERROR": "Es así.",
+    "PRODUCTO": "Ojo con esto.",
+    "PRUEBA SOCIAL": "Te juro.",
+    "CIERRE · OFERTA": "Es más común de lo que parece."
+   }
+  },
+  "6": {
+   "titulo": "6 · PANTALLA PARTIDA · ENFERMERA DE GUARDIA 44 · el dormitorio con persiana",
+   "generacion": "silencio",
+   "clip_s": 8,
+   "genero": "FEMALE",
+   "edad": 44,
+   "imagen": "Enfermera en el dormitorio",
+   "prompt": "ugc, iphone shot. MISMA mujer de la foto adjunta PERO de 44 años, sin canas, ambo verde, sentada en su cama, dormitorio con persiana bajada, sostiene frasco de gotero Mentra al pecho, etiqueta a cámara. mira a cámara, agotada.",
+   "nota": "ADJUNTAR EN FLOW (madre): `Downloads/AVATARS/m CLAUDIA(21).png` + `Downloads/AVATARS/productoMentra.png`. MISMO dormitorio en todo el a-roll. Split 50/50 en EDICIÓN sobre el hook (c6-B01 arriba: la persiana que baja con el sol filtrándose), se abre a pantalla completa al terminar el hook; el clip a-roll se genera full frame.",
+   "escena": {
+    "HOOK": "SPLIT 50/50: arriba la persiana que baja con el sol filtrándose (b-roll c6-B01), abajo el a-roll. Se abre a full al terminar el bloque."
+   },
+   "relleno": {
+    "HOOK": "Ojo con esto.",
+    "SEMILLA DE CONSECUENCIA": "Te juro.",
+    "PRODUCTO": "Es así, de verdad.",
+    "PRUEBA SOCIAL": "Así es.",
+    "CIERRE · OFERTA": "Esto lo tendría que saber todo el mundo. Posta."
+   }
+  }
+ },
+ "notas_final": [
+  "**Generación:** a-roll Veo 3.1 Lite LP ×2 · b-roll ×1 · bloques de pizarra faceless (c1) Omni 10 s ×1. **PANTALLA DIVIDIDA (c6):** el split 50/50 se compone en EDICIÓN sobre el hook —c6-B01 arriba— y se abre a full al terminar. El clip se genera full frame. Ref: la nota del split de R46 c9/c10.",
+  "**Endcard NUEVA (Leandro 12-11):** no va en este spec; la imagen y el Push in los arma el coordinador (§ 5 del guión)."
+ ]
+}

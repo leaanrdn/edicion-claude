@@ -1,9 +1,15 @@
 # -*- coding: utf-8 -*-
-"""tope_broll.py — UN solo lugar para el tope de duración de un b-roll en pantalla (Leandro 07-10).
+"""tope_broll.py — UN solo lugar para la duración de un b-roll en pantalla (Leandro 07-10 · 17-11).
 
-⛔ NINGÚN B-ROLL > 2,2 s EN PANTALLA, siempre (Leandro 10-10: promedio ~1,9 s; pisa el 3,0 del 07-10 y el 4 viejo). Cuenta todo clip a pantalla completa, cutaway,
-plano de un split y fondo de pantalla verde; la ENDCARD queda afuera. Si un tramo pide más, se agrega un 2.º clip.
-Los topes más estrictos siguen: ~2,5 s sobre a-roll (`broll_vs_reglas.py` B3), 2,5 s en rehook.
+⛔ 17-11 (Leandro «si, pasalo», ritmo de MAGIC-CLEAN v6 — `Downloads/MAGIC-CLEAN/_MEDICION/editar_magic.py` L590-596): sobre A-ROLL
+(hay palabras que anclan) el b-roll DURA LO QUE SE TARDA EN DECIR SUS PALABRAS ANCLA → `ventana_ancla` (entra 0,04 s antes de la
+1.ª palabra, sale 0,10 s después de la última). SIN TOPE FIJO: el techo es el FIN DE FRASE (`cruza_frase` → rojo, no declarable).
+Piso 0,5 s; la ACCIÓN (rocía, aplica, gotero… `es_accion`) tiene piso 2,2 s recortado por el fin de frase. Huecos de cara
+< 0,45 s entre dos b-roll (< 0,35 s en la cabeza/cola) se cubren → `cubrir_destellos`. Reemplaza el «tope 2,2 s / promedio ~1,9 s /
+uno estirado a 2,6 s» del 10-10 / 20-10 para el a-roll (`anclado=True`).
+  · SIN palabras que anclen (editor de VO, slideshow sin voz, placas generadas onda/contador/línea de tiempo) sigue el tope
+    2,2 s del 10-10 (`TOPE_SIN_ANCLA_S`, default `anclado=False`) y la tolerancia de estirado (`evaluar_estirado`).
+Cuenta todo clip a pantalla completa, cutaway, plano de un split y fondo de pantalla verde; la ENDCARD queda afuera.
 
 ⛔ CLIP DE PERSONA CAMINANDO → máx. 2,0 s (Leandro 08-10, R70-ad1 0:15 `Man_walking_toward_camera_smiling`, 4 s:
 «muy monótono, no pasa mucho»). Se detecta por el NOMBRE del clip («walk», «camin») o por la DESCRIPCIÓN del índice del
@@ -28,8 +34,19 @@ import re
 import time
 from pathlib import Path
 
-TOPE_BROLL_S = 2.2          # Leandro 10-10: promedio ~1,9 s, tope 2,2 s (pisa 3,0)
-TOPE_CAMINANDO_S = 2.0
+TOPE_SIN_ANCLA_S = 2.2      # Leandro 10-10 — desde 17-11 SÓLO sin palabras que anclen (VO / slideshow / placas)
+TOPE_BROLL_S = TOPE_SIN_ANCLA_S   # alias histórico (llamadores sin voz)
+TOPE_CAMINANDO_S = 2.0      # Leandro 08-10 — vale SIEMPRE, anclado o no
+
+# ── 17-11 ritmo Magic Clean (editar_magic.py L590-596) ──
+MARGEN_IN_S = 0.04          # entra 0,04 s antes de la 1.ª palabra ancla
+MARGEN_OUT_S = 0.10         # sale 0,10 s después de la última
+PEGADA_S = 0.03             # … pero no se mete más de 1 cuadro en la palabra vecina pegada (no parte una palabra)
+ACCION_MIN_S = 2.2          # Leandro 15-11 «b-rolls más largos para que se vea la acción» — recortado por el fin de frase
+PISO_BROLL_S = 0.5          # un plano de 0,5-1 s vale (listas, hook, «el inodoro» 0,56 s)
+DESTELLO_ENTRE_S = 0.45     # hueco de cara < 0,45 s entre dos b-roll → se cubre (encadenados)
+DESTELLO_BORDE_S = 0.35     # < 0,35 s de cara en la cabeza / cola → el b-roll llega al borde
+CRUZA_TOL_S = 0.10          # habla de la otra oración que se tolera bajo el b-roll (la salida +0,10 en la pausa del punto)
 TOLERANCIA_S = 0.04          # 1 cuadro a 30 fps de redondeo (2,233 s se acepta como 2,2)
 _ENDCARD = ("endcard", "placa_publicitaria", "placa publicitaria", "animar_endcard")
 _CAMINA = re.compile(r"walk|camin|strol", re.I)
@@ -113,14 +130,229 @@ def es_caminando(nombre, desc=None):
     return bool(_CAMINA.search(Path(str(nombre or "")).name) or _CAMINA.search(d))
 
 
-def tope_para(nombre="", desc=None):
-    """Tope en segundos para el clip `nombre`: 2,0 si es persona caminando, si no 2,2 (`TOPE_BROLL_S`)."""
-    return TOPE_CAMINANDO_S if es_caminando(nombre, desc) else TOPE_BROLL_S
+def tope_para(nombre="", desc=None, anclado=False):
+    """Tope en segundos para el clip `nombre`: 2,0 si es persona caminando; si no, ANCLADO a palabras (a-roll, 17-11) → None (sin
+    tope fijo: manda el fin de frase), SIN anclar (VO / slideshow / placas) → 2,2 (`TOPE_SIN_ANCLA_S`)."""
+    if es_caminando(nombre, desc):
+        return TOPE_CAMINANDO_S
+    return None if anclado else TOPE_SIN_ANCLA_S
 
 
-def excede(dur, nombre="", desc=None):
-    """True si el b-roll de `dur` segundos (clip `nombre`) viola su tope; la endcard queda afuera."""
-    return dur > tope_para(nombre, desc) + TOLERANCIA_S and not es_endcard(nombre) and not es_captura_fondo(nombre)
+def excede(dur, nombre="", desc=None, anclado=False):
+    """True si el b-roll de `dur` segundos (clip `nombre`) viola su tope; la endcard queda afuera. `anclado=True` (a-roll): sólo el
+    tope de persona caminando — el fin de frase lo mide `cruza_frase`."""
+    t = tope_para(nombre, desc, anclado)
+    return t is not None and dur > t + TOLERANCIA_S and not es_endcard(nombre) and not es_captura_fondo(nombre)
+
+
+# ── 17-11 (Leandro «si, pasalo»): el b-roll del a-roll dura lo que se tarda en decir sus palabras ancla ─────────────────────
+_ACCION = re.compile(r"roc[ií]a|rociando|spray|pulveriz|aplica|aplicando|unta|limpi|frota|refrieg|restrieg|cepill|"
+                     r"vierte|vertiendo|echa\b|sirve\b|gotas?\b|gotero|dropper|masaj|massag|se (?:pone|coloca|pasa|pone)\b|"
+                     r"pone (?:unas|las|una|el|la)|bajo la lengua|sublingual|abre el frasco|desenrosc|enrosc|exprime|escurre|"
+                     r"lava\b|lavando|seca\b|secando|pours?\b|pouring|appl(?:y|ies|ying)|wip(?:e|es|ing)\b|scrub|rub(?:s|bing)?\b|"
+                     r"clean(?:s|ing)\b|drops?\b|spray", re.I)
+_FIN_FRASE = re.compile(r"[.?!…]+[\"'»”)\]]*$")
+
+
+def es_accion(nombre="", desc=None, declarado=None):
+    """True si el b-roll muestra un GESTO que necesita verse (piso 2,2 s, Leandro 15-11). Manda lo DECLARADO (`"accion": true/false`
+    en `_PLAN-BROLL.json`); si no, la descripción (la del plan o la del índice del banco) y el nombre del clip."""
+    if declarado is not None:
+        return bool(declarado)
+    d = desc if desc is not None else _descripcion(nombre)
+    return bool(_ACCION.search(d or "") or _ACCION.search(Path(str(nombre or "")).stem.replace("_", " ")))
+
+
+def _txt(w):
+    return str(w.get("text") or w.get("word") or w.get("w") or "").strip()
+
+
+def es_fin_frase(w):
+    """la palabra cierra oración (. ? ! … al final, con comillas/paréntesis de cierre)."""
+    return bool(_FIN_FRASE.search(_txt(w)))
+
+
+def fin_de_frase(W, k):
+    """índice de la última palabra de la oración que contiene a la palabra k (la última de W si no hay puntuación)."""
+    j = k
+    while j < len(W) - 1 and not es_fin_frase(W[j]):
+        j += 1
+    return j
+
+
+def salida_palabra(W, k):
+    """borde de SALIDA limpio tras la palabra k: +0,10 s, sin meterse más de 1 cuadro (0,03) en la palabra siguiente pegada."""
+    e = W[k]["e"]
+    if k + 1 < len(W):
+        return min(e + MARGEN_OUT_S, max(e, W[k + 1]["s"]) + PEGADA_S)
+    return e + MARGEN_OUT_S
+
+
+def parte_palabra(t, W, tol=0.08):
+    """La palabra de W que un borde de b-roll en `t` PARTE (cae dentro de [s + tol, e − tol]); None si cae entre palabras.
+    17-11: el borde del b-roll se ancla a las palabras (`entrada_palabra` / `salida_palabra`), no a la minipausa de la onda —
+    una «t» o una «p» hacen silencio DENTRO de la palabra y no son borde (H75 ad4: «necesi|tan.»)."""
+    return next((w for w in W if w["s"] + tol < t < w["e"] - tol), None)
+
+
+def entrada_palabra(W, k):
+    """borde de ENTRADA limpio antes de la palabra k: −0,04 s, sin meterse más de 1 cuadro en la cola de la anterior pegada."""
+    s = W[k]["s"]
+    a = s - MARGEN_IN_S
+    if k > 0:
+        a = max(a, min(s, W[k - 1]["e"]) - PEGADA_S)
+    return max(0.0, a)
+
+
+def ventana_ancla(W, i0, i1, accion=False, techo=None):
+    """(t0, t1) del b-roll anclado a las palabras W[i0..i1] (W = [{text, s, e}] en el tiempo de la pieza). Es la cuenta de
+    `editar_magic.py` L590-596: entra −0,04 s / sale +0,10 s; si dura menos que el piso (2,2 s ACCIÓN, si no 0,5 s) sale en la 1.ª
+    palabra siguiente que lo alcanza (nunca en mitad de una palabra); el TECHO es la salida de la última palabra de la frase
+    (o `techo` si se pasa). Sin tope fijo."""
+    oa = entrada_palabra(W, i0)
+    jf = fin_de_frase(W, i1)
+    tope = salida_palabra(W, jf) if techo is None else techo
+    ob = salida_palabra(W, i1)
+    mn = ACCION_MIN_S if accion else PISO_BROLL_S
+    k = i1
+    while ob - oa < mn - 1e-9 and k < jf:
+        k += 1
+        ob = salida_palabra(W, k)
+    return round(oa, 4), round(min(ob, tope), 4)
+
+
+def _nombre_item(x):
+    return x.get("clip") or x.get("nombre") or x.get("src") or ""
+
+
+def cubrir_destellos(v, fin, nombre=_nombre_item, fijo=lambda x: False, W=None):
+    """paso «sin destellos» de `editar_magic.py` L596. `v` = [{t0, t1, …}] ORDENADOS por t0 (se modifican en el lugar):
+    < 0,35 s de cara en la cabeza → t0 = 0 · hueco de cara < 0,45 s entre dos → comparten borde · < 0,35 s antes de `fin` → t1 = fin
+    (`fin=None`: la cola no se toca). Se estira el de ANTES; entra antes el de DESPUÉS si estirar el de antes lo pasa de su tope
+    (persona caminando), si es `fijo(x)` (no se mueve) o si el de antes cierra oración justo ahí (con `W`: el hueco es el arranque de
+    la oración siguiente → lo tapa el que la cuenta, sin CRUZA_FRASE). → v"""
+    if not v:
+        return v
+    p = v[0]
+    if 0 < p["t0"] < DESTELLO_BORDE_S and not fijo(p) and not excede(p["t1"], nombre(p), anclado=True):
+        p["t0"] = 0.0
+    for a, b in zip(v, v[1:]):
+        if not 0 < b["t0"] - a["t1"] < DESTELLO_ENTRE_S:
+            continue
+        cierra = W is not None and any(es_fin_frase(w) and a["t1"] - MARGEN_OUT_S - 0.05 <= w["e"] <= a["t1"] for w in W)
+        va_a = not fijo(a) and not excede(b["t0"] - a["t0"], nombre(a), anclado=True)
+        va_b = not fijo(b) and not excede(b["t1"] - a["t1"], nombre(b), anclado=True)
+        if va_a and not (cierra and va_b):
+            a["t1"] = b["t0"]
+        elif va_b:
+            b["t0"] = a["t1"]
+    u = v[-1]
+    if fin is not None and 0 < fin - u["t1"] < DESTELLO_BORDE_S and not fijo(u) \
+            and not excede(fin - u["t0"], nombre(u), anclado=True):
+        u["t1"] = fin
+    return v
+
+
+SIN_CARA_MAX = 0.80         # 17-11: > 80 % del video tapado por b-roll → aviso (Magic Clean v1 dio 87 % y se bajó a 71 %)
+RACHA_MAX = 3               # ≤ 3 b-roll seguidos sin volver a la cara (regla que sigue)
+
+
+CON_PERSONA = ("split", "verde", "pip", "esquina")
+
+
+def tapa_persona(x):
+    """¿El b-roll `x` saca a la persona del cuadro? Sí a pantalla completa (full / cutaway / insert); no en split, verde o PIP,
+    donde la persona sigue en cuadro (Leandro 23-10: «b-rolls en split: NO, no cuenta» para la racha). Mira `formato`
+    (broll_vs_reglas) o `modo` (split.json / plan_broll)."""
+    f = str(x.get("formato") or x.get("modo") or "full").lower()
+    return not any(k in f for k in CON_PERSONA)
+
+
+def cobertura(v, fin):
+    """fracción del video [0, fin] SIN la persona: la tapan los planos `v` ([{t0, t1, formato|modo}], unión) que la sacan del
+    cuadro (`tapa_persona`)."""
+    cub, t = 0.0, 0.0
+    for p in sorted((x for x in v if tapa_persona(x)), key=lambda x: x["t0"]):
+        a, b = max(p["t0"], t), min(p["t1"], fin)
+        if b > a:
+            cub += b - a
+        t = max(t, p["t1"])
+    return cub / fin if fin else 0.0
+
+
+ENUM_CORTA = 4              # oración de ≤ 4 palabras = ítem de lista coral («Cansancio. Mareos. Zumbido.»)
+_SEP_LISTA = (",", ";", ":")
+
+
+def es_enumeracion(t0, t1, W, tol=CRUZA_TOL_S):
+    """¿La tira de b-roll [t0, t1] tapa una ENUMERACIÓN? (Leandro 17-11 «se puede»: ahí valen > 3 b-roll seguidos y > 5 s
+    sin la cara — Magic Clean v6 encadena 6 en «el horno…, la campana…, abajo de la bacha, cinco productos…, hasta que…».)
+    Sí si los separadores de lista dentro del tramo son ≥ 2 — cada «,» «;» «:» que no cierra la oración + cada oración
+    corta (≤ ENUM_CORTA palabras, lista coral) — y no tapa dos o más oraciones LARGAS (eso es explicar, no enumerar)."""
+    tocadas = [o for o in oraciones(W)
+               if sum(max(0.0, min(t1, w["e"]) - max(t0, w["s"])) for w in o) > tol]
+    largas = [o for o in tocadas if len(o) > ENUM_CORTA]
+    if len(largas) >= 2:
+        return False
+    sep = len(tocadas) - len(largas)
+    for o in largas:
+        sep += sum(1 for w in o[:-1] if t0 - tol < w["s"] < t1 + tol and _txt(w).endswith(_SEP_LISTA))
+    return sep >= 2
+
+
+def rachas(v, max_=RACHA_MAX, W=None, enumeraciones=None):
+    """[(t0, t1, n)] de cada tira de MÁS de `max_` b-rolls encadenados (sin cara entre ellos, borde a < 0,01 s).
+    Uno que PISA al anterior (arranca > 0,10 s antes de que termine) es el mismo lugar — el plan y su plano FIJO de
+    split.json (H75 ad4, 17-11) — y no suma otro b-roll a la tira. Sólo cuentan los que sacan a la persona (`tapa_persona`).
+    Con las palabras `W`, la tira que tapa una enumeración (`es_enumeracion`, Leandro 17-11 «se puede») no se devuelve:
+    se anota en la lista `enumeraciones` si viene."""
+    out, n, t0_cur, fin_cur = [], 0, None, None
+
+    def _cerrar():
+        if n <= max_:
+            return
+        if W and es_enumeracion(t0_cur, fin_cur, W):
+            if enumeraciones is not None:
+                enumeraciones.append((t0_cur, fin_cur, n))
+            return
+        out.append((t0_cur, fin_cur, n))
+
+    for p in sorted((x for x in v if tapa_persona(x)), key=lambda x: x["t0"]):
+        if n and p["t0"] - fin_cur < 0.01:
+            if p["t0"] > fin_cur - 0.10:
+                n += 1
+            fin_cur = max(fin_cur, p["t1"])
+            continue
+        _cerrar()
+        n, t0_cur, fin_cur = 1, p["t0"], p["t1"]
+    _cerrar()
+    return out
+
+
+def oraciones(W):
+    """W partido en oraciones (listas de palabras) por la puntuación de cierre."""
+    out, cur = [], []
+    for w in W:
+        cur.append(w)
+        if es_fin_frase(w):
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def cruza_frase(t0, t1, W, tol=CRUZA_TOL_S):
+    """None si el b-roll [t0, t1] tapa habla de UNA sola oración; si tapa > `tol` s de habla de dos o más → «tras «palabra»» (la
+    última palabra de la 1.ª oración tapada). Es el techo del b-roll anclado (17-11): ROJO, no declarable."""
+    tocadas = []
+    for o in oraciones(W):
+        hab = sum(max(0.0, min(t1, w["e"]) - max(t0, w["s"])) for w in o)
+        if hab > tol:
+            tocadas.append(o)
+    if len(tocadas) < 2:
+        return None
+    return f"tras «{_txt(tocadas[0][-1])}»"
 
 
 def es_captura_fondo(nombre):

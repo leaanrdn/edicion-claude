@@ -1,0 +1,1413 @@
+{
+ "out": "C:/Users/user/Downloads/MENTRA-H70-PRODUCCION.pdf",
+ "pie": "EdicionClaude · Mentra Labs · H70 · réplicas de Lean · doc de producción",
+ "titulo": "MENTRA — H70 · réplicas de Lean · doc de producción",
+ "subtitulo": "Las <b>7 piezas</b> de H70: réplicas de los winners de «Videos de Lean» (Gonza, P01 · P03 · S01 · S03 · S05 · S07 · S09), de OTRAS marcas, con el <b>texto del cliente verbatim</b>.",
+ "resumen": [
+  [
+   "Qué se replica",
+   "De cada referencia: el orden de los planos, su estilo (selfie, pizarra, animación 3D, médica a cámara, hombre con lista), encuadre, subtítulo, cortes y música. El CONTENIDO de cada plano es lo que dice nuestro guión ahí; su producto pasa a <b>frasco de gotero Mentra</b>."
+  ],
+  [
+   "Voz",
+   "c1 (mujer 58, auto), c3 (hombre 64, terraza), c6 (médica 48) y c7 (hombre 58) HABLAN a cámara. c4 son <b>tres voces</b>: el Frasco habla en cuadro (MALE 40); Ventilador (MALE 35) y Ginkgo (FEMALE 45) son voz sobre su plano animado. c2 (pizarra) y c5 (animación con narradora): <b>voz en off</b>, una lectura de ElevenLabs sobre el b-roll."
+  ],
+  [
+   "Carteles y rótulos",
+   "Ningún prompt de b-roll pide texto: carteles, números y lettering de pizarra se ponen en edición (c2 etiqueta roja y rótulos de marcador · c4 cartel naranja del hook y barra «2 semanas · 1 mes · 3 meses» · c6 cartel rojo del hook · c7 números «1», «2», «3»)."
+  ],
+  [
+   "Cuánto se genera",
+   "c1 y c3: 7 bloques de a-roll cada una, 0 b-roll · c2: 19 clips de pizarra · c4: 7 bloques + 12 b-roll · c5: 18 clips · c6: 8 bloques + 24 b-roll · c7: 7 bloques + 21 b-roll (la endcard se recicla)."
+  ]
+ ],
+ "tablero": {
+  "titulo": "LAS 7 PIEZAS",
+  "cols": [
+   "pieza",
+   "referencia",
+   "formato",
+   "a generar"
+  ],
+  "widths": [
+   55,
+   60,
+   295,
+   60
+  ],
+  "rows": [
+   [
+    "H70 · c1",
+    "P01",
+    "UGC selfie en el auto",
+    "7 bloques + 0 clips"
+   ],
+   [
+    "H70 · c2",
+    "P03",
+    "Pizarra dibujada (whiteboard)",
+    "0 bloques + 19 clips"
+   ],
+   [
+    "H70 · c3",
+    "S01",
+    "Selfie a cámara al aire libre",
+    "7 bloques + 0 clips"
+   ],
+   [
+    "H70 · c4",
+    "S03",
+    "Animación 3D estilo Pixar",
+    "7 bloques + 12 clips"
+   ],
+   [
+    "H70 · c5",
+    "S05",
+    "Animación 3D con narradora",
+    "0 bloques + 18 clips"
+   ],
+   [
+    "H70 · c6",
+    "S07",
+    "Médica a cámara + 3D",
+    "8 bloques + 24 clips"
+   ],
+   [
+    "H70 · c7",
+    "S09",
+    "Hombre a cámara con lista",
+    "7 bloques + 22 clips"
+   ]
+  ]
+ },
+ "lectura": [
+  [
+   "Qué es un bloque",
+   "Un bloque = <b>un clip de Veo de 8 s</b> con la voz. El relleno (en rojo) va pegado al final del audioline y se corta en edición."
+  ],
+  [
+   "Qué es un clip",
+   "Un clip = un plano de la referencia: prompt de imagen (Nanobanana) + prompt de Veo, MUDO. «DEL BANCO» no se genera."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "H70 · c1",
+   "archivo": "1 · de P01 — Testimonio a cámara en el auto · NIVEL PROBLEMA (UGC selfie en el auto)",
+   "meta": "Referencia <b>P01</b> · Problema.",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/P01.jpg",
+     "img_w": 44,
+     "img_cap": "P01 @ 24,6 s · persona habla a cámara · sentado · frente · mira a cámara · mujer (plano 1, 0,0-49,3 s): es nuestro a-roll."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — AUTOSELFIE",
+     "cita": "ugc, iphone selfie shot. Mujer argentina 58 años sentada en un auto estacionado en una cochera techada, pelo castaño oscuro a media melena, buzo verde grisáceo; selfie, mira a cámara, sonriente y entusiasmada. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "AutoSelfie",
+        "HOOK",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>"
+       ],
+       [
+        "2",
+        "AutoSelfie",
+        "DOLOR",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "AutoSelfie",
+        "DOLOR + SEMILLA DE CONSECUENCIA",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "4",
+        "AutoSelfie",
+        "PRUEBA SOCIAL 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "5",
+        "AutoSelfie",
+        "PRUEBA SOCIAL 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "AutoSelfie",
+        "PRUEBA SOCIAL + OFERTA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "7",
+        "AutoSelfie",
+        "OFERTA",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Gente, por fin le gané a mi zumbido en el oído después de doce años de pitido, zumbido y silbido sin parar. En serio, es mucho más fácil de lo que pensás.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Yo apagaba la luz y era lo único que se escuchaba. Ponía grillos de YouTube en el celular para poder dormirme. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR + SEMILLA DE CONSECUENCIA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y todos me decían que me tenía que acostumbrar. Y casi me resigno, eh. Pensé que iba a vivir con esto toda la vida. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/2</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Ya sé que no me creés, yo tampoco me lo creía. Pero resulta que el zumbido en el oído se puede revertir, no te tenés que acostumbrar. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/2</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Mi prima me pasó Mentra, y después me enteré de que más de cinco mil personas en Argentina ya lo usan para bajarlo. <font color='#D32F2F'><b>Es más común de lo que parece.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y anoche, por primera vez en años, me dormí sin los grillos. Mirá, si seguís igual, esta noche vas a volver a poner los grillos para no escucharlo. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC SELFIE SHOT, FEMALE, 58, ARGENTINIAN.]<br/>Audioline: \"Así que tocá el link de acá abajo y después contame cómo te fue. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    }
+   ]
+  },
+  {
+   "n": "H70 · c2",
+   "archivo": "2 · de P03 — Cinco efectos dibujados en pizarra · NIVEL PROBLEMA (Pizarra dibujada (whiteboard))",
+   "meta": "Referencia <b>P03</b> · Problema.",
+   "veredicto_badge": "19 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/P03.jpg",
+     "img_w": 44,
+     "img_cap": "P03 @ 0,5 s · close-up manos de persona sosteniendo un círculo con bolígrafo blanco sobre superficie blanca, fondo blanco (plano 1 de 31)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/P03-P03-MUNECO-OREJA.jpg",
+       "cap": "<b>c2-P03-MUNECO-OREJA</b> · muñequito de palitos con rayitas en la oreja · P03 @ 5,45 s (1,4-9,5 s)"
+      }
+     ]
+    },
+    {
+     "t": "EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 185 palabras · ≈ 58-71 s · termina en «Así que tocá el link de acá abajo y fijate cómo lo hicieron.»",
+     "cita": "El zumbido en el oído te hace cinco cosas sin que lo sepas, dormir mal, saltar por cualquier cosa, perder el hilo de las charlas, todo tiene que ver con esto.<br/><br/>Te cuento qué está pasando adentro. El primero es que te despierta de madrugada. El segundo es que saltás por cualquier cosa.<br/><br/>El tercero es que en la mesa perdés el hilo de la charla. El cuarto es que no podés estar sin la tele prendida.<br/><br/>Y el quinto, que es el peor, es que te dijeron tantas veces que te acostumbres que casi te resignaste. Y ojo, que una cosa trae la otra.<br/><br/>Dormís mal, al otro día estás más nervioso, y así lo escuchás todavía más fuerte. Pero la buena noticia es que el zumbido en el oído se puede revertir.<br/><br/>Y ya hay más de cinco mil personas en Argentina que usan Mentra para bajarlo. Si no hacés nada, esta noche va a ser una más con ese pitido en el oído.<br/><br/>Pero no te tenés que acostumbrar. Así que tocá el link de acá abajo y fijate cómo lo hicieron.",
+     "texto": "<font color='#C0392B'><b>Al bajar el audio:</b> tiene que durar ≈ 58-71 s y terminar en «Así que tocá el link de acá abajo y fijate cómo lo hicieron.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.</font>"
+    },
+    {
+     "t": "B-ROLL A GENERAR · 19",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c2-P01-MANO-EMPIEZA</b><br/>mano empieza el muñequito en la pizarra<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c2-P03-MUNECO-OREJA», «c2-P03b-NUMERO-CINCO», «c2-P04-EFECTO1-CAMA», «c2-P06-EFECTO2-ENOJO», «c2-P09-EFECTO3-MESA», «c2-P11-GLOBOS-CHARLA», «c2-P13-EFECTO4-TELE», «c2-P15-RESIGNADO», «c2-P17-EFECTO5-ACOSTUMBRATE», «c2-P18-LUNA-INICIO», «c2-P21-CIRCULO», «c2-P23-CINCO-ICONOS», «c2-P25-UNION-OREJA», «c2-P28-LISTA-TILDES»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca vacía, mano con marcador negro arriba al centro, a punto de dibujar la cabeza de un muñequito de palitos; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws a small circle for a stick figure's head, then starts the body line. No dialogue.<br/><i>P03 planos 1, 2 (de 0,0 a 1,4) · pantalla completa · VIDEO. Función en la ref: arranque del dibujo en vivo (cabeza del muñequito) → acá: la mano arranca el muñequito que va a sufrir el zumbido. NOTA DE EDICIÓN: etiqueta roja arriba (dos renglones: «LO QUE EL ZUMBIDO EN EL OÍDO» sobre caja roja con letras blancas / «LE HACE A TU CUERPO» sobre caja blanca con letras rojas) desde 0 s hasta el plano 3 inclusive; subtítulo en caja blanca con texto negro, abajo del centro.</i>"
+       ],
+       [
+        "<b>c2-P03-MUNECO-OREJA</b><br/>muñequito de palitos con rayitas en la oreja<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca: muñequito de palitos de cuerpo entero con la cabeza redonda; mano con marcador negro junto a su oreja, a punto de dibujar rayitas; plano cenital, nadie en cuadro; rayitas en rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws short zigzag lines beside the stick figure's ear, then a few more around the head. No dialogue.<br/><i>P03 plano 3 · 1,4-9,5 s · pantalla completa · VIDEO. Función en la ref: muñequito central al que le rodean las flechas del problema → acá: el muñequito con rayitas en la oreja (toma del cliente: «muñequito con rayitas en la oreja»). La ref lo mantiene 8 s: se divide en este clip y P03b. NOTA DE EDICIÓN: etiqueta roja arriba (la misma del clip anterior, sigue visible); rótulo escrito «ZUMBIDO» con flecha hacia arriba arriba a la derecha (estilo letra de marcador); subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P03b-NUMERO-CINCO</b><br/>el muñequito con rayitas y la mano a punto de escribir el cinco<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c2-P03-MUNECO-OREJA»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c2-P03-MUNECO-OREJA»: las rayitas de zumbido ya dibujadas junto a la oreja y la mano con el marcador arriba a la izquierda del muñequito, lista para escribir un número.<br/><b>Veo:</b> Macro static shot. The hand draws a large number five at the top left, then four short arrows pointing at the stick figure. No dialogue.<br/><i>P03 plano 3 (2.º clip) · 1,4-9,5 s · pantalla completa · VIDEO. Función en la ref: «5» grande al costado del muñequito y flechas que lo rodean (los cinco efectos que vienen) → acá: la promesa de cinco cosas que el zumbido le hace. NOTA DE EDICIÓN: el «5» grande escrito a mano arriba a la izquierda va en edición (el clip dibuja sólo la forma de la flecha; el número en letra de marcador); etiqueta roja arriba hasta el final del plano.</i>"
+       ],
+       [
+        "<b>c2-P04-EFECTO1-CAMA</b><br/>óvalo del efecto 1 y el muñequito despierto en la cama con la luna<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK + DOLOR]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca, arriba un óvalo grande vacío; la mano con marcador negro empieza abajo el marco de una cama, sin muñequito aún; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws a bed, a stick figure lying awake with wide eyes under the blanket, and a crescent moon with stars. No dialogue.<br/><i>P03 planos 4, 5 (de 9,5 a 17,4) · pantalla completa · VIDEO. Función en la ref: efecto 1 = óvalo con título + dibujo que se arma mientras habla → acá: «te despierta de madrugada»: cama con luna y muñequito con los ojos abiertos (toma del cliente: «cama con luna»). NOTA DE EDICIÓN: dentro del óvalo, letra de marcador «EFECTO 1»; subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P06-EFECTO2-ENOJO</b><br/>óvalo del efecto 2 y la carita enojada del muñequito<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK + DOLOR]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca, la mano con marcador negro escribe arriba un óvalo grande vacío; abajo, nada aún, el marcador listo para un muñequito de palitos; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws a stick figure with an angry face, fists up, and small zigzag lines above its head. No dialogue.<br/><i>P03 planos 6, 7, 8 (de 17,4 a 31,2) · pantalla completa · VIDEO. Función en la ref: efecto 2 = óvalo + muñequito que muestra el daño → acá: «saltás por cualquier cosa»: muñequito de palitos con cara enojada y puños (toma del cliente: «carita enojada»). NOTA DE EDICIÓN: dentro del óvalo, letra de marcador «EFECTO 2»; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P09-EFECTO3-MESA</b><br/>óvalo del efecto 3 y la mesa con gente<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca, óvalo grande vacío arriba; la mano con marcador negro dibuja abajo el borde de una mesa redonda, sin personas aún; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws three stick figures around the round table, one of them with its head turned away. No dialogue.<br/><i>P03 planos 9, 10 (de 31,2 a 36,6) · pantalla completa · VIDEO. Función en la ref: efecto 3 = óvalo + muñequito decaído → acá: «en la mesa perdés el hilo de la charla»: mesa con gente, uno de los muñequitos mira para otro lado (toma del cliente: «mesa con gente»). NOTA DE EDICIÓN: dentro del óvalo, letra de marcador «EFECTO 3»; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P11-GLOBOS-CHARLA</b><br/>globos de charla vacíos y el muñequito que no sigue<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c2-P09-EFECTO3-MESA»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c2-P09-EFECTO3-MESA»: la mesa con los tres muñequitos ya dibujada y la mano con el marcador arriba de ellos, a punto de dibujar globos de diálogo.<br/><b>Veo:</b> Macro static shot. The hand draws speech bubbles above two figures and a small zigzag line beside the third one's ear. No dialogue.<br/><i>P03 planos 11, 12 (de 36,6 a 42,2) · pantalla completa · VIDEO. Función en la ref: segundo dibujo del mismo efecto, el peso que aplasta y lo que se apaga (batería, corazón) → acá: la charla que sigue sin él (globos vacíos y el zumbido en su oreja). Sin letras en los globos. NOTA DE EDICIÓN: subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P13-EFECTO4-TELE</b><br/>óvalo del efecto 4 y el muñequito frente a la tele<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca, óvalo grande vacío arriba; la mano con marcador negro dibuja el marco de una televisión en el centro, pantalla vacía; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws the TV screen with small sound waves, then a stick figure sitting in front of it. No dialogue.<br/><i>P03 planos 13, 14 (de 42,2 a 51,5) · pantalla completa · VIDEO. Función en la ref: efecto 4 = óvalo + muñequito agobiado → acá: «no podés estar sin la tele prendida»: tele con ondas de sonido y el muñequito sentado frente a ella (toma del cliente: «tele»). NOTA DE EDICIÓN: dentro del óvalo, letra de marcador «EFECTO 4»; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P15-RESIGNADO</b><br/>muñequito de palitos de perfil con la cabeza gacha<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + SEMILLA DE CONSECUENCIA]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca, la mano con marcador negro dibuja la cabeza de un muñequito de palitos de perfil, sentado, hombros apenas esbozados; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand finishes the stick figure with drooping shoulders and bowed head, then adds a flat mouth. No dialogue.<br/><i>P03 planos 15, 16 (de 51,5 a 54,1) · pantalla completa · VIDEO. Función en la ref: la cabeza de perfil con el enredo (el efecto llegando al cerebro) → acá: «casi te resignaste»: muñequito de perfil, hombros caídos y boca recta. NOTA DE EDICIÓN: subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P17-EFECTO5-ACOSTUMBRATE</b><br/>óvalo del efecto 5 y la carita resignada<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + SEMILLA DE CONSECUENCIA]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca, la mano con marcador negro dibuja arriba un óvalo grande vacío; abajo, un círculo vacío grande para una cara; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws a resigned face with half-closed eyes and a flat mouth, then a small speech bubble beside it. No dialogue.<br/><i>P03 plano 17 · 54,1-63,0 s · pantalla completa · VIDEO. Función en la ref: efecto 5, el último y más fuerte, con el dibujo largo → acá: «el quinto, que es el peor»: carita resignada con globo de diálogo vacío (toma del cliente: «carita resignada con ACOSTUMBRATE»). NOTA DE EDICIÓN: dentro del óvalo, letra de marcador «EFECTO 5»; dentro del globo, letra de marcador «ACOSTUMBRATE»; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P18-LUNA-INICIO</b><br/>la mano empieza una luna creciente y una flecha<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + SEMILLA DE CONSECUENCIA]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca vacía, la mano con marcador negro empieza a trazar arriba al centro el arco de una luna creciente; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand draws a crescent moon, then a curved arrow starting below it. No dialogue.<br/><i>P03 planos 18, 19, 20 (de 63,0 a 65,7) · pantalla completa · VIDEO. Función en la ref: pizarra nueva que arranca el círculo vicioso con la luna → acá: «una cosa trae la otra»: arranca el ciclo con la luna (mal dormir). NOTA DE EDICIÓN: subtítulos caja blanca con texto negro; sin carteles.</i>"
+       ],
+       [
+        "<b>c2-P21-CIRCULO</b><br/>flechas en círculo entre la luna, la carita enojada y la oreja<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA + PRUEBA SOCIAL]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca: luna creciente arriba y carita enojada abajo a la derecha, dentro de un círculo de flecha a medio trazar; la mano con marcador sigue el arco; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand closes the circular arrow and draws a small ear with zigzag lines at the bottom left. No dialogue.<br/><i>P03 planos 21, 22 (de 65,7 a 66,7) · pantalla completa · VIDEO. Función en la ref: la flecha en círculo = círculo vicioso → acá: dormís mal → más nervioso → lo escuchás más fuerte (luna, cara enojada, oreja con rayitas unidas por la flecha circular; toma del cliente: «flechas en círculo»). NOTA DE EDICIÓN: en el centro del círculo, letra de marcador «CÍRCULO VICIOSO»; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P23-CINCO-ICONOS</b><br/>los cinco íconos en fila<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA + PRUEBA SOCIAL]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca: fila de cuadrados a marcador negro, el primero con una cama y la luna, los otros vacíos; la mano con marcador sobre el segundo; plano cenital, nadie en cuadro; trazo rojo. no text.<br/><b>Veo:</b> Macro static shot. The hand fills the empty squares one by one with a face, a table, a TV and a resigned face. No dialogue.<br/><i>P03 planos 23, 24 (de 66,7 a 71,8) · pantalla completa · VIDEO. Función en la ref: los íconos de los efectos en fila de cuadros (resumen: «no son problemas separados») → acá: los cinco íconos (cama con luna, carita enojada, mesa, tele, carita resignada) en fila (toma del cliente: «cinco íconos en fila»). NOTA DE EDICIÓN: subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P25-UNION-OREJA</b><br/>líneas desde los íconos hasta la oreja con zumbido<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA + PRUEBA SOCIAL]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c2-P23-CINCO-ICONOS»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c2-P23-CINCO-ICONOS»: la fila de cinco íconos completa y la mano con marcador debajo, a punto de trazar líneas hacia abajo que se juntan en el centro.<br/><b>Veo:</b> Macro static shot. The hand draws five lines from the icons converging on a drawn ear with zigzag lines. No dialogue.<br/><i>P03 plano 25 · 71,8-73,2 s · pantalla completa · VIDEO. Función en la ref: las cuatro líneas de los íconos convergen en una sola causa → acá: los cinco efectos nacen del mismo zumbido (líneas que bajan a una oreja dibujada con rayitas). NOTA DE EDICIÓN: rótulo en letra de marcador «ZUMBIDO» al costado de la oreja; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P26-FRASCO-PIZARRA</b><br/>el frasco Mentra sobre la pizarra con una flecha desde la oreja<br/><font size=6 color='#888888'>PRODUCT · entra en [PRUEBA SOCIAL + OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c2-P27-GENTE-FELIZ», «c2-P29-MUNECO-ALIVIADO», «c2-P31-FLECHA-ABAJO»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca: el frasco de gotero Mentra en el centro; a la izquierda una oreja con flecha a medio trazar hacia el frasco, la mano con marcador; plano cenital, nadie en cuadro; flecha verde.<br/><b>Veo:</b> Macro static shot. The hand finishes the arrow from the drawn ear to the dropper bottle. No dialogue.<br/><i>P03 plano 26 · 73,2-74,7 s · pantalla completa · VIDEO. Función en la ref: aparece el producto (placa sobre la pizarra) y la mano escribe su beneficio → acá: «Mentra para bajarlo»: el frasco de gotero Mentra sobre la pizarra y la flecha desde la oreja. El frasco lo pone la imagen; la pizarra queda como fondo. NOTA DE EDICIÓN: rótulo escrito a mano «MENTRA» arriba del frasco no hace falta (el frasco ya lo muestra); subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P27-GENTE-FELIZ</b><br/>muñequitos sonrientes alrededor del frasco Mentra<br/><font size=6 color='#888888'>PRODUCT · entra en [PRUEBA SOCIAL + OFERTA]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c2-P26-FRASCO-PIZARRA»</b></font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P26-FRASCO-PIZARRA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c2-P26-FRASCO-PIZARRA»: tres muñequitos de palitos sonrientes dibujados alrededor del frasco, el tercero a medio trazar, y la mano con el marcador a su lado.<br/><b>Veo:</b> Macro static shot. The hand finishes the third smiling stick figure beside the dropper bottle. No dialogue.<br/><i>P03 plano 27 · 74,7-78,7 s · pantalla completa · VIDEO. Función en la ref: más rótulos y flechas alrededor del frasco (lo que hace el producto) → acá: «más de cinco mil personas en Argentina»: muñequitos contentos alrededor del frasco. NOTA DE EDICIÓN: rótulo escrito a mano «+5.000 PERSONAS» arriba a la derecha; subtítulos caja blanca.</i>"
+       ],
+       [
+        "<b>c2-P28-LISTA-TILDES</b><br/>lista de cinco tildes dibujada<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRUEBA SOCIAL + OFERTA]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P01-MANO-EMPIEZA»</b></font>",
+        "<b>Nanobanana:</b> Dibujo en pizarra blanca: columna de cinco casillas a marcador negro, las cuatro de arriba con tilde y la quinta vacía; la mano con marcador sobre la quinta; plano cenital, nadie en cuadro; tildes verdes. no text.<br/><b>Veo:</b> Macro static shot. The hand draws a check mark in the fifth box, completing the list of five. No dialogue.<br/><i>P03 plano 28 · 78,7-82,0 s · pantalla completa · VIDEO. Función en la ref: la pizarra se cierra con una lista numerada de los cinco efectos (la ref muestra un desenfoque de apertura al entrar) → acá: lista de cinco tildes = los cinco efectos que se pueden revertir (toma del cliente: «lista de cinco tildes»). NOTA DE EDICIÓN: subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P29-MUNECO-ALIVIADO</b><br/>muñequito sonriente de pie junto al frasco Mentra<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c2-P26-FRASCO-PIZARRA»</b></font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P26-FRASCO-PIZARRA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c2-P26-FRASCO-PIZARRA»: un muñequito de palitos de pie, a medio dibujar, a la izquierda del frasco, sin la flecha ni la oreja; la mano con el marcador junto a su cabeza.<br/><b>Veo:</b> Macro static shot. The hand draws a smiling face and open arms on the stick figure beside the dropper bottle. No dialogue.<br/><i>P03 planos 29, 30 (de 82,0 a 87,9) · pantalla completa · VIDEO. Función en la ref: íconos de garantía y cuotas alrededor del frasco, cierre de beneficios → acá: «no te tenés que acostumbrar»: muñequito contento de pie junto al frasco (alivio). NOTA DE EDICIÓN: carteles de la ref en edición: texto blanco sin caja con el nombre del producto y caja azul con texto oscuro «GARANTÍA 30 DÍAS» sólo si el cliente lo pide (nuestro guión no la nombra: no se pone); subtítulos caja blanca con texto negro.</i>"
+       ],
+       [
+        "<b>c2-P31-FLECHA-ABAJO</b><br/>flecha grande hacia abajo junto al frasco Mentra<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c2-P26-FRASCO-PIZARRA»</b></font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c2-P26-FRASCO-PIZARRA»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c2-P26-FRASCO-PIZARRA»: debajo del frasco una flecha grande hacia abajo a medio trazar, sin la oreja ni la flecha anterior, y la mano con el marcador en la punta.<br/><b>Veo:</b> Macro static shot. The hand finishes the large downward arrow and draws a small storefront icon beside it. No dialogue.<br/><i>P03 plano 31 · 87,9-90,1 s · pantalla completa · VIDEO. Función en la ref: «link abajo» con flecha y tienda dibujada = cierre con llamado → acá: «tocá el link de acá abajo» (toma del cliente: «flecha dibujada hacia abajo»). NOTA DE EDICIÓN: rótulo en letra de marcador «LINK ABAJO» junto a la flecha; sin endcard (la ref cierra en la pizarra); subtítulos caja blanca.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H70 · c3",
+   "archivo": "3 · de S01 — Selfie de revancha en terraza · NIVEL SOLUCIÓN (Selfie a cámara al aire libre)",
+   "meta": "Referencia <b>S01</b> · Solución.",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S01.jpg",
+     "img_w": 44,
+     "img_cap": "S01 @ 43,4 s · persona habla a cámara · de pie · frente · mira a cámara · hombre (plano 1, 0,0-86,7 s): es nuestro a-roll."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — TERRAZASELFIE",
+     "cita": "ugc, iphone selfie shot. Hombre argentino 64 años, pelo castaño corto, barba corta, camisa azul, de pie en la terraza de su casa con plantas y baranda; selfie, de frente, mira a cámara, sonriente y seguro. no text."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "TerrazaSelfie",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "TerrazaSelfie",
+        "HOOK + DOLOR",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "TerrazaSelfie",
+        "DOLOR",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "4",
+        "TerrazaSelfie",
+        "PRODUCTO 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "TerrazaSelfie",
+        "PRODUCTO 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "TerrazaSelfie",
+        "PRODUCTO + OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "TerrazaSelfie",
+        "OFERTA",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Los médicos se me rieron en la cara cuando les dije que el zumbido en el oído se podía revertir. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK + DOLOR</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Pero cuando Mentra me devolvió el silencio total, se quedaron callados. Me despertaba y el pitido ya estaba ahí. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Y todos me decían que me tenía que acostumbrar. Probé con ruido blanco, con la radio y hasta con pastillas, pero todo eso te lo tapa un rato y nada más.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Y resulta que el zumbido en el oído se puede revertir, no te tenés que acostumbrar. A mí lo que me sirvió es Mentra. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así ese ruido molesto se va bajando. A las dos semanas ya dormía mucho mejor. <font color='#D32F2F'><b>Es real.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO + OFERTA</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Al mes el zumbido me había aflojado muchísimo. Así que si seguís igual, esta noche te vas a acostar otra vez con el mismo pitido. <font color='#D32F2F'><b>Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+        "[UGC SELFIE SHOT, MALE, 64, ARGENTINIAN.]<br/>Audioline: \"Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    }
+   ]
+  },
+  {
+   "n": "H70 · c4",
+   "archivo": "4 · de S03 — Personajes animados que se presentan · NIVEL SOLUCIÓN (Animación 3D estilo Pixar)",
+   "meta": "Referencia <b>S03</b> · Solución.",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S03.jpg",
+     "img_w": 44,
+     "img_cap": "S03 @ 41,7 s · persona habla a cámara · frente · mujer (plano 12, 38,0-45,4 s): es nuestro a-roll."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — FRASCO",
+     "cita": "Render 3d: personaje animado estilo Pixar, frasco de gotero Mentra ámbar con cara y bracitos sobre una mesa de madera, afiche del oído detrás, mira a cámara, sonriente, chispas doradas. perfect lipsync. NO BLUR, 9:16."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VENTILADOR",
+     "cita": "Render 3d: personaje animado estilo Pixar, un ventilador de pie con cara simpática y bracitos cruzados en el centro de un dormitorio de noche, de frente, mira a cámara, serio, fondo oscuro. perfect lipsync. no text. NO BLUR, 9:16."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — NUBE",
+     "cita": "Render 3d: personaje animado estilo Pixar, una nube gris con cara aburrida y bracitos cruzados, flotando al pie de una cama deshecha en un dormitorio, plano medio, de frente, mira a cámara, resignada, fondo oscuro. perfect lipsync. no text. NO BLUR, 9:16."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — GINKGO",
+     "cita": "Render 3d: personaje animado estilo Pixar, una hoja de ginkgo verde dorado con cara amable y bracitos, flotando de frente, mira a cámara, sonriente, brillo dorado, fondo oscuro. perfect lipsync. no text. NO BLUR, 9:16."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — FRASCOCUENTA · derivada ← Frasco (cambio MÍNIMO",
+     "cita": "Sobre «Frasco»: misma mesa, mismo afiche, misma luz, el frasco igual; ahora levanta un bracito y cuenta con los deditos, entusiasmado, mira a cámara. perfect lipsync. NO BLUR, 9:16."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — FRASCOSERIO · derivada ← Frasco (cambio MÍNIMO",
+     "cita": "Sobre «Frasco»: misma mesa, mismo afiche, misma luz, el frasco igual; ahora serio, se inclina hacia cámara con los bracitos abiertos. perfect lipsync. NO BLUR, 9:16."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — FRASCOLINK · derivada ← Frasco (cambio MÍNIMO",
+     "cita": "Sobre «Frasco»: misma mesa, mismo afiche, misma luz, el frasco igual; sonriente, señala hacia abajo con un bracito, mira a cámara. perfect lipsync. NO BLUR, 9:16."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Frasco",
+        "HOOK",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>"
+       ],
+       [
+        "2",
+        "Ventilador",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "Nube",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "4",
+        "Ginkgo",
+        "PRODUCTO 1/2",
+        "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>"
+       ],
+       [
+        "5",
+        "Ginkgo",
+        "PRODUCTO 2/2",
+        "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>"
+       ],
+       [
+        "6",
+        "Ginkgo",
+        "OFERTA 1/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "7",
+        "Ginkgo",
+        "OFERTA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 40, ARGENTINIAN.]<br/>Audioline: \"Si alguien con zumbido en el oído tomara mi poderosa fórmula durante tres meses, esto es lo que pasaría. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. At 'oído' señalar cartel de atrás. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Soy el ventilador, y lo único que hago es taparlo. Cuando me apagás, el pitido sigue ahí. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Pensalo un segundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, FEMALE, 60, ARGENTINIAN.]<br/>Audioline: \"Y yo soy el «acostumbrate». Soy lo que te dijeron todos cuando nada te sirvió, y te hago creer que es para siempre. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+        "[UGC, FEMALE, 45, ARGENTINIAN.]<br/>Audioline: \"Y yo soy el ginkgo biloba, y vengo a decirte que el zumbido en el oído se puede revertir. Hago que le llegue más sangre al oído, y así ese ruido se va bajando.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+        "[UGC, MALE, 40, ARGENTINIAN.]<br/>Audioline: \"A las dos semanas ya dormís mucho mejor. Al mes el zumbido te afloja muchísimo, y a los tres meses la mayoría ya vive con mucho menos zumbido en el oído.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, MALE, 40, ARGENTINIAN.]<br/>Audioline: \"Así que no te tenés que acostumbrar. Si no hacés nada, esta noche vas a tener el mismo pitido de siempre. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, MALE, 40, ARGENTINIAN.]<br/>Audioline: \"Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. <font color='#D32F2F'><b>Es algo que casi nadie te explica. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 10",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c4-P04-VENTILADOR-TAPA</b><br/>el ventilador apagado y el pitido que sigue<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: personaje animado estilo Pixar, el ventilador con cara y aspas paradas, gesto de culpa, junto a una almohada; ondas rojas de pitido flotan sobre ella; dormitorio de noche, fondo oscuro. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Push in. The fan's blades slow to a stop while red sound waves keep floating over the pillow. No dialogue.<br/><i>Tramo: «y lo único que hago es taparlo. Cuando me apagás, el pitido sigue ahí». S03 plano 4 · 7,6-14,9 s · insert · VIDEO. Función en la ref: el personaje explica qué hace en el oído → acá: el ventilador explica que sólo tapa el pitido y que al apagarlo sigue ahí. Composición insert como la ref (escena arriba, la mesa del frasco asoma abajo); luz dorada en el corte de salida como la ref. Clip único de ~7 s: se recorta al largo del renglón.</i>"
+       ],
+       [
+        "<b>c4-P06-NUBE-OIDO</b><br/>la nube se acomoda junto al oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: oído humano en primer plano, una nube gris animada con cara se acomoda cómoda junto al canal del oído; ondas rojas de pitido a su alrededor, fondo oscuro. no text.<br/><b>Veo:</b> Push in. The gray cloud settles comfortably beside the ear canal as red sound waves pulse around it. No dialogue.<br/><i>Tramo: «Soy lo que te dijeron todos cuando nada te sirvió». S03 plano 6 · 15,5-22,1 s · pantalla completa · VIDEO. Función en la ref: el personaje cuenta su función dentro del oído (calma los nervios) → acá: la nube instalada en el oído que te hace creer que el pitido es para siempre. Línea de luz dorada al final como la ref.</i>"
+       ],
+       [
+        "<b>c4-P07-NUBE-DORMIDA</b><br/>la nube dormida en el canal del oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: canal del oído visto por dentro, una nube gris animada con cara dormida flotando, un pulso azul débil y apagado, fondo oscuro. no text.<br/><b>Veo:</b> Push in. The sleeping gray cloud drifts inside the ear canal, a faint blue pulse fading. No dialogue.<br/><i>Tramo: «y te hago creer que es para siempre». S03 plano 7 · 22,1-22,7 s · pantalla completa · VIDEO. Función en la ref: flash de remate de la escena del personaje (dormido, pulso) → acá: remate de la resignación (la nube se queda dormida). Corte con luz como la ref.</i>"
+       ],
+       [
+        "<b>c4-P08-GINKGO-EMPUJA</b><br/>la hoja de ginkgo empuja la nube fuera del oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: personaje animado estilo Pixar, una hoja de ginkgo verde dorado con cara y bracitos empuja a una nube gris fuera de un oído; fondo oscuro. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Push in. The ginkgo leaf character pushes the gray cloud out of the ear with determined effort. No dialogue.<br/><i>Tramo: «Y yo soy el ginkgo biloba, y vengo a decirte que el zumbido en el oído se puede revertir». S03 plano 8 · 22,7-29,6 s · pantalla completa · VIDEO. Función en la ref: nuevo personaje se presenta y dice qué hace → acá: el ginkgo se presenta y viene a revertir el zumbido (toma del cliente). Voz en off del ginkgo. El ícono de silencio sobre el nervio de la ref no se genera.</i>"
+       ],
+       [
+        "<b>c4-P09-GINKGO-GUINO</b><br/>primer plano de la hoja de ginkgo guiñando<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: primer plano de una hoja de ginkgo animada con cara que guiña un ojo, brillo dorado alrededor y bracitos levantados, fondo oscuro. no text.<br/><b>Veo:</b> Push in. The ginkgo leaf winks and sparkles of golden light bloom around it. No dialogue.<br/><i>Tramo: «Hago que le llegue más sangre al oído». S03 plano 9 · 29,6-30,2 s · pantalla completa · VIDEO. Función en la ref: flash del siguiente personaje antes de explicar («Soy») → acá: el ginkgo anuncia cómo actúa (más sangre al oído).</i>"
+       ],
+       [
+        "<b>c4-P10-GINKGO-VASOS</b><br/>los vasos del oído se llenan de rojo brillante<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: personaje animado estilo Pixar, una hoja de ginkgo con cara junto a una cóclea; los vasos sanguíneos del oído se llenan de sangre roja brillante; fondo oscuro. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Push in. Bright red blood fills the tiny vessels around the ginkgo leaf, glowing. No dialogue.<br/><i>Tramo: «y así ese ruido se va bajando». S03 plano 10 · 30,2-37,5 s · split horizontal · VIDEO. Función en la ref: el personaje explica su acción (microcirculación, limpia la estática) → acá: el ginkgo hace llegar más sangre al oído y el ruido baja (toma del cliente: vasos rojos brillantes). Split en la ref: arriba el personaje en la cóclea, abajo los vasos, línea dorada en el medio; se arma en edición con este clip. 7 s: se recorta.</i>"
+       ],
+       [
+        "<b>c4-P11-VASO-FLUJO</b><br/>la sangre fluye por un vaso del oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c4-P12-GINKGO-CALMA»</b></font>",
+        "<b>Nanobanana:</b> Render 3d: primer plano de un vaso sanguíneo del oído interno por el que fluye sangre roja con destellos dorados y pequeñas partículas de luz, fondo oscuro. no text.<br/><b>Veo:</b> Push in. Red blood flows steadily through the vessel with golden sparkles. No dialogue.<br/><i>S03 plano 11 · 37,5-38,0 s · pantalla completa · VIDEO. Función en la ref: flash de remate entre personajes → acá: remate visual de «el ruido se va bajando» antes de la línea de tiempos. Corte con luz como la ref.</i>"
+       ],
+       [
+        "<b>c4-P12-GINKGO-CALMA</b><br/>el ginkgo sereno en un oído en calma<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c4-P11-VASO-FLUJO»</b></font>",
+        "<b>Nanobanana:</b> Render 3d: una hoja de ginkgo animada con cara serena flota dentro del oído interno en calma; las ondas rojas de pitido se desvanecen, vasos rojos tranquilos, fondo oscuro. no text.<br/><b>Veo:</b> Push in. The red sound waves fade as the ginkgo leaf smiles calmly inside the ear. No dialogue.<br/><i>Tramo: «A las dos semanas ya dormís mucho mejor. Al mes el zumbido te afloja muchísimo, y a los tres meses la mayoría ya vive con mucho menos zumbido en el oído». S03 plano 12 · 38,0-45,4 s · pantalla completa · VIDEO. Función en la ref: personaje explica la protección y el silencio que vuelve → acá: resultado gradual, oído que se calma. NOTA DE EDICIÓN: barra de progreso con 3 hitos «2 semanas · 1 mes · 3 meses» en el tercio inferior (la ref tiene una barra «biological synergy»). La voz es el Frasco (a-roll), el clip va a pantalla completa. Se recorta a ~8 s.</i>"
+       ],
+       [
+        "<b>c4-P13-VENTILADOR-NUBE</b><br/>el ventilador y la nube resignados juntos<br/><font size=6 color='#888888'>3D DIGITAL · entra en [OFERTA 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: personajes animados estilo Pixar, un ventilador y una nube gris con cara, sentados juntos y resignados frente a una almohada; ondas rojas de pitido arriba, fondo oscuro. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Push in. The fan and the gray cloud sit together, shoulders slumped, red sound waves still pulsing. No dialogue.<br/><i>Tramo: «Si no hacés nada, esta noche vas a tener el mismo pitido de siempre». S03 plano 13 · 45,4-45,9 s · pantalla completa · VIDEO. Función en la ref: flash donde se juntan los personajes → acá: lo que pasa si no hacés nada, el mismo pitido esta noche (ventilador y nube juntos, nada cambia). Corte corto sobre el Frasco que habla; luz como la ref. OTRO ESPACIO</i>"
+       ],
+       [
+        "<b>c4-P14-GINKGO-FESTEJA</b><br/>el ginkgo festeja con los vasos rojos<br/><font size=6 color='#888888'>3D DIGITAL · entra en [OFERTA 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: personaje animado estilo Pixar, una hoja de ginkgo con cara feliz abre los brazos junto a vasos rojos brillantes y un oído en silencio, destellos dorados, fondo oscuro. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Push in. The ginkgo leaf opens its arms happily as golden sparkles drift around the ear. No dialogue.<br/><i>Tramo: «y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas». S03 plano 14 · 45,9-51,0 s · pantalla completa · VIDEO. Función en la ref: los personajes juntos traen el silencio de vuelta (cierre feliz) → acá: alivio si tocás el link (te devolvemos la plata si no baja). Sólo el ginkgo (único activo nombrado). La voz es el Frasco.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H70 · c5",
+   "archivo": "5 · de S05 — Historia animada de años con el zumbido · NIVEL SOLUCIÓN (Animación 3D con narradora)",
+   "meta": "Referencia <b>S05</b> · Solución.",
+   "veredicto_badge": "18 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S05.jpg",
+     "img_w": 44,
+     "img_cap": "S05 @ 357,8 s · persona habla a cámara · sentado · frente · mujer (plano 171, 356,4-359,2 s): es nuestro a-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 356,4 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S05-P01-CONSULTORIO-OTOSCOPIO.jpg",
+       "cap": "<b>c5-P01-CONSULTORIO-OTOSCOPIO</b> · médico revisa el oído de la narradora en el consultorio · S05 @ 2,15 s (0-4,3 s)"
+      }
+     ]
+    },
+    {
+     "t": "EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 176 palabras · ≈ 55-68 s · termina en «Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas.»",
+     "cita": "Me diagnosticaron zumbido en el oído a los treinta y cuatro. Hoy tengo cuarenta y ocho, y resulta que nunca me tuve que acostumbrar.<br/><br/>Pasé catorce años con el ventilador prendido toda la noche. Pasé catorce años sin querer quedarme sola en casa.<br/><br/>Y pasé catorce años escuchando que me tenía que acostumbrar, que era así. Hasta que mi vecina me dijo algo que nadie me había dicho.<br/><br/>Me dijo que el zumbido en el oído se puede revertir, que no me tenía que acostumbrar. Ella me pasó Mentra, que tiene ginkgo biloba.<br/><br/>El ginkgo hace que le llegue más sangre al oído. No lo tapa como el ventilador, y así ese ruido se va bajando de a poco.<br/><br/>A las dos semanas ya dormía mucho mejor, y al mes el zumbido me había aflojado muchísimo. No dejes pasar los años como yo.<br/><br/>Si seguís igual, esta noche vas a tener el mismo pitido. Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas.",
+     "texto": "<font color='#C0392B'><b>Al bajar el audio:</b> tiene que durar ≈ 55-68 s y terminar en «Tocá el link de acá abajo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.</font>"
+    },
+    {
+     "t": "B-ROLL A GENERAR · 17",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P01-CONSULTORIO-OTOSCOPIO</b><br/>médico revisa el oído de la narradora en el consultorio<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en un consultorio. Médico de pelo oscuro con guardapolvo acerca un otoscopio al oído de Mujer argentina 48 años sentada, pelo castaño, cárdigan marrón; no mira a cámara, preocupada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. The doctor leans in with the otoscope as she tenses her shoulders, worried. No dialogue.<br/><i>Tramo: «Me diagnosticaron zumbido en el oído a los treinta y cuatro». S05 plano 1 · 0,0-4,3 s · pantalla completa · VIDEO. Función en la ref: momento del diagnóstico (el médico mira el oído, ella asustada) → acá: «me diagnosticaron zumbido en el oído a los treinta y cuatro» = el médico examinando su oído. Animación Pixar de la ref; la narradora es la MISMA en todos los clips (cárdigan marrón claro sobre remera gris, castaño). El médico sigue médico (guardapolvo).</i>"
+       ],
+       [
+        "<b>c5-P03-COCINA-ONDAS-ROJAS</b><br/>la narradora en la cocina con la mano en la oreja y ondas rojas<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en la cocina. Mujer argentina 48 años de pie junto a la mesada con la mano en la oreja, pelo castaño, cárdigan marrón; no mira a cámara, agobiada. Ondas rojas salen del oído. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She presses her hand to her ear and winces while red waves pulse from it. No dialogue.<br/><i>Tramo: «Hoy tengo cuarenta y ocho, y resulta que nunca me tuve que acostumbrar». S05 plano 3 · 8,9-12,1 s · pantalla completa · VIDEO. Función en la ref: su vida cotidiana en la cocina con el problema encima → acá: «hoy tengo cuarenta y ocho, y resulta que nunca me tuve que acostumbrar» = el zumbido interrumpiendo su cocina (toma pedida por el cliente: mano en la oreja, ondas rojas). En la ref amasa sonriendo; el gesto de la mano en la oreja y las ondas rojas están en otros planos de la ref (5, 18, 20). Las ondas van dibujadas en la animación, sin texto.</i>"
+       ],
+       [
+        "<b>c5-P07-VENTILADOR-MESITA</b><br/>apoya el ventilador en la mesita de luz de noche<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c5-P08-DESPIERTA-VENTILADOR», «c5-P162-DUERME-DE-COSTADO»</b></font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el dormitorio de noche. Mujer argentina 48 años sentada en el borde de la cama, pelo castaño, cárdigan marrón, sostiene un ventilador de mesa todavía en las manos; no mira a cámara, cansada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She sets the small fan on the nightstand and switches it on, shoulders slumped. No dialogue.<br/><i>Tramo: «Pasé catorce años con el ventilador». S05 plano 7 · 18,3-20,5 s · pantalla completa · VIDEO. Función en la ref: el esfuerzo nocturno para tapar el zumbido (apoya la máquina de ruido blanco en la mesita) → acá: «el ventilador prendido toda la noche». Producto de la ref (máquina de ruido blanco) → ventilador de mesa, que es lo que nombra nuestro guión.</i>"
+       ],
+       [
+        "<b>c5-P08-DESPIERTA-VENTILADOR</b><br/>acostada despierta con el ventilador encendido<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c5-P07-VENTILADOR-MESITA»</b></font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el dormitorio de noche. Mujer argentina 48 años acostada boca arriba con los ojos abiertos, pelo castaño, ventilador de mesa encendido en la mesita; no mira a cámara, agotada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. Wide awake in bed, she blinks at the ceiling while the fan blades spin. No dialogue.<br/><i>Tramo: «prendido toda la noche». S05 plano 8 · 20,5-22,9 s · pantalla completa · VIDEO. Función en la ref: la noche en vela pese al aparato → acá: «catorce años con el ventilador prendido toda la noche» = sigue despierta con el ventilador andando. Plano más abierto y ella acostada, distinto del anterior (sentada, de cerca).</i>"
+       ],
+       [
+        "<b>c5-P06-LIVING-SOLA</b><br/>sola en el living con la mano en la oreja<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el living. Mujer argentina 48 años recostada sola en el sillón con la mano en la oreja, pelo castaño, cárdigan marrón; no mira a cámara, angustiada, el living vacío alrededor. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She shifts on the empty couch, hand on her ear, glancing around the quiet room. No dialogue.<br/><i>Tramo: «Pasé catorce años sin querer quedarme sola en casa». S05 plano 6 · 16,0-18,3 s · pantalla completa · VIDEO. Función en la ref: ella sola en casa, el zumbido sin escape → acá: «catorce años sin querer quedarme sola en casa» (toma del cliente: living vacío). Orden: va al final del bloque aunque el plano 6 de la ref esté antes que el 7 y el 8.</i>"
+       ],
+       [
+        "<b>c5-P15-CONSULTORIO-ACOSTUMBRATE</b><br/>el médico anota mientras ella se resigna<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + PRODUCTO]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en un consultorio. Mujer argentina 48 años sentada, mano en la frente, ojos cerrados, pelo castaño, cárdigan marrón; médico de pelo oscuro anota en una tablilla; no mira a cámara, resignada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. The doctor keeps writing while she sighs, hand on her head, eyes closed. No dialogue.<br/><i>Tramo: «Y pasé catorce años escuchando que me tenía que acostumbrar, que era así». S05 plano 15 · 34,0-36,8 s · pantalla completa · VIDEO. Función en la ref: la sentencia del médico «no hay cura, aprendé a vivir con eso» → acá: «escuchando que me tenía que acostumbrar, que era así». En la ref se ve en el consultorio un afiche de anatomía del oído; en el prompt va sin texto.</i>"
+       ],
+       [
+        "<b>c5-P13-VECINA-LIVING</b><br/>la vecina le habla con calma en el living<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + PRODUCTO]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el living. Vecina argentina 50 años de pelo oscuro sentada en un sillón frente a Mujer argentina 48 años, pelo castaño, cárdigan marrón; la narradora no mira a cámara, esperanzada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. The neighbor speaks gently and gestures; the woman listens, her expression turning hopeful. No dialogue.<br/><i>Tramo: «Hasta que mi vecina me dijo algo que nadie me había dicho». S05 plano 13 · 30,4-32,8 s · pantalla completa · VIDEO. Función en la ref: otra persona sentada frente a ella, ella escucha (la terapeuta) → acá: el giro, «hasta que mi vecina me dijo algo que nadie me había dicho». La terapeuta con la tablilla pasa a vecina sin tablilla (personaje nuevo, mismo estilo).</i>"
+       ],
+       [
+        "<b>c5-P33-VECINA-HOMBRO</b><br/>la vecina le apoya la mano en el hombro y el brillo rojo del oído baja<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en la cocina. Mujer argentina 48 años sentada a la mesa, pelo castaño, cárdigan marrón, brillo rojo en la oreja; vecina oscura de pie, mano en su hombro; no mira a cámara, esperanzada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. The neighbor rests a hand on her shoulder; the red glow at her ear softens. No dialogue.<br/><i>Tramo: «Me dijo que el zumbido en el oído se puede revertir, que no me tenía que acostumbrar». S05 plano 33 · 70,6-75,1 s · pantalla completa · VIDEO. Función en la ref: la persona que por primera vez la escucha, con el oído brillando rojo → acá: «me dijo que el zumbido en el oído se puede revertir, que no me tenía que acostumbrar» = alguien que le da esperanza. La terapeuta con tablilla pasa a vecina en la cocina.</i>"
+       ],
+       [
+        "<b>c5-P36-MANOS-FRASCO</b><br/>la vecina le pasa el frasco Mentra<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, close-up manos de una vecina de pie ofreciendo el frasco de gotero Mentra a otras manos, en la cocina, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. One hand passes the dropper bottle across to the other hand, which closes around it. No dialogue.<br/><i>Tramo: «Ella me pasó Mentra, que tiene ginkgo biloba». S05 plano 36 · 80,3-82,1 s · pantalla completa · VIDEO. Función en la ref: manos de otra persona que actúan sobre el problema real → acá: «ella me pasó Mentra, que tiene ginkgo biloba» = recibir el frasco. Aparece el frasco: va sin «no text.» por llevar Mentra. OTRO ESPACIO</i>"
+       ],
+       [
+        "<b>c5-P66-OIDO-SANGRE</b><br/>arterias rojas llevando sangre a la cóclea<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: oído interno visto en corte, arterias rojas llevando glóbulos rojos hasta la cóclea, que se ilumina; fondo oscuro. no text.<br/><b>Veo:</b> Push in. Red blood cells flow along the arteries toward the cochlea, glowing brighter. No dialogue.<br/><i>S05 plano 66 · 140,5-143,8 s · pantalla completa · VIDEO. Función en la ref: mecanismo (las arterias que llevan sangre al oído interno) → acá: «el ginkgo hace que le llegue más sangre al oído». Animación 3D realista (anatomía), no el Pixar de los personajes; el rojo es el color de este clip. En la ref el fondo es beige; acá oscuro por regla.</i>"
+       ],
+       [
+        "<b>c5-P69-COCLEA-ONDAS-BAJAN</b><br/>ondas azules alrededor de la cóclea que se apagan<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: cóclea con ondas azules intensas alrededor, que se van apagando; fondo oscuro. no text.<br/><b>Veo:</b> Push in. Blue sound waves around the cochlea fade and dim until almost still. No dialogue.<br/><i>S05 plano 69 · 149,4-152,9 s · pantalla completa · VIDEO. Función en la ref: el zumbido como ondas azules saliendo del oído hacia el cerebro → acá: «no lo tapa como el ventilador, y así ese ruido se va bajando de a poco» = las ondas bajan. En la ref es la cabeza de la protagonista translúcida con el cerebro azul; acá sólo la cóclea para que no repita el sistema de los otros 3D.</i>"
+       ],
+       [
+        "<b>c5-P162-DUERME-DE-COSTADO</b><br/>duerme de costado, tranquila<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO + OFERTA]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c5-P07-VENTILADOR-MESITA»</b></font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el dormitorio de noche. Mujer argentina 48 años acostada de costado con la mejilla en la almohada, pelo castaño, ojos cerrados; no mira a cámara, serena. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She breathes slowly, asleep, a small smile forming as morning light creeps in. No dialogue.<br/><i>Tramo: «A las dos semanas ya dormía mucho mejor». S05 plano 162 · 333,6-337,1 s · pantalla completa · VIDEO. Función en la ref: resultado, duerme toda la noche → acá: «a las dos semanas ya dormía mucho mejor». Contrasta con el clip de la noche en vela (acostada boca arriba, ojos abiertos, ventilador): ahora de costado, ojos cerrados y sin ventilador.</i>"
+       ],
+       [
+        "<b>c5-P159-COCINA-TAZA-QUIETA</b><br/>toma el café en la cocina, calma<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO + OFERTA]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en la cocina de mañana. Mujer argentina 48 años sentada a la mesa con una taza entre las manos, pelo castaño, cárdigan marrón; mira de costado, no mira a cámara, serena. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She lifts the cup, listens to the quiet kitchen, and a relaxed smile appears. No dialogue.<br/><i>Tramo: «y al mes el zumbido me había aflojado muchísimo». S05 plano 159 · 323,1-325,9 s · pantalla completa · VIDEO. Función en la ref: alivio, la mañana tranquila donde por fin se oye lo real → acá: «al mes el zumbido me había aflojado muchísimo». Sentada y con taza, distinto del plano de la cocina del hook (de pie, mano en la oreja).</i>"
+       ],
+       [
+        "<b>c5-P183-PATIO-REGANDO</b><br/>riega una planta en el patio y mira a cámara<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO + OFERTA]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el patio de su casa. Mujer argentina 48 años de pie regando una planta, pelo castaño, cárdigan marrón; mira a cámara, seria y cálida. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She waters the plant, turns to the lens and nods earnestly. No dialogue.<br/><i>Tramo: «No dejes pasar los años como yo». S05 plano 183 · 379,5-382,4 s · pantalla completa · VIDEO. Función en la ref: la advertencia final de la narradora mirando a cámara («no dejes que sea el tuyo») → acá: «no dejes pasar los años como yo». Patio de la casa, sin calle a la vista (la ref muestra vereda: se evita).</i>"
+       ],
+       [
+        "<b>c5-P20-NOCHE-BRILLO-OIDO</b><br/>de noche en el borde de la cama con el oído brillando rojo<br/><font size=6 color='#888888'>3D DIGITAL · entra en [OFERTA]</font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en el dormitorio de noche. Mujer argentina 48 años sentada de frente en el borde de la cama, pelo castaño, cárdigan marrón, brillo rojo en la oreja; no mira a cámara, angustiada. no text. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. The red glow at her ear pulses as she stares into the dark. No dialogue.<br/><i>Tramo: «Si seguís igual, esta noche vas a tener el mismo pitido». S05 plano 20 · 47,1-49,9 s · pantalla completa · VIDEO. Función en la ref: el pitido que llena el silencio de la noche → acá: «si seguís igual, esta noche vas a tener el mismo pitido». Sin ventilador y sin luz de velador, distinto de los clips de dolor del dormitorio.</i>"
+       ],
+       [
+        "<b>c5-P166-FRASCO-SONRISA</b><br/>sonríe mirando el frasco Mentra en la mano<br/><font size=6 color='#888888'>3D DIGITAL · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en su cocina. Primer plano de Mujer argentina 48 años de pie sonriendo, pelo castaño, cárdigan marrón, mira el frasco de gotero Mentra en su mano; no mira a cámara, aliviada, el frasco llena medio cuadro. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She turns the bottle in her hand and smiles, relieved. No dialogue.<br/><i>Tramo: «y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas». S05 plano 166 · 343,6-346,0 s · pantalla completa · VIDEO. Función en la ref: oferta (precio), ella contenta mirando el producto en la mano → acá: «si vos no notás que baja, te vamos a devolver todo el dinero sin excusas» = frasco en mano, persona feliz. Producto de la ref (aparato celeste) → frasco de gotero Mentra; sin «no text.» por llevar Mentra. En la ref el precio sólo está en la voz y el subtítulo (no hay cartel); nuestro guión no tiene precio: no se agrega nada.</i>"
+       ],
+       [
+        "<b>c5-P176-CTA-FRASCO-CAMARA</b><br/>de pie en el living, el frasco Mentra en las dos manos, sonríe a cámara<br/><font size=6 color='#888888'>3D DIGITAL · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> Animación 3D estilo Pixar, en su living luminoso. Mujer argentina 48 años de pie, plano medio, pelo castaño, cárdigan marrón, sostiene el frasco de gotero Mentra con las dos manos a la altura del pecho; mira a cámara, sonriente. NO BLUR, 9:16.<br/><b>Veo:</b> Handheld shot. She lifts the bottle slightly and smiles at the lens, nodding. No dialogue.<br/><i>Tramo: «Tocá el link de acá abajo». S05 plano 176 · 366,6-368,5 s · pantalla completa · VIDEO. Función en la ref: el cierre que manda a tocar el link («below this video»), ella feliz con el producto mirando a cámara → acá: «tocá el link de acá abajo». Producto de la ref (aparato celeste) → frasco de gotero Mentra; sin «no text.» por llevar Mentra. Más abierto y mirando a cámara, distinto del clip anterior (primer plano mirando el frasco). EDICIÓN: la ref no lleva cartel en este plano (sólo el subtítulo); si el editor quiere flecha hacia el link, va en edición. Reemplaza al clip del celular (plano 11) de la primera versión.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P67-SUBLINGUAL-ABSORCION</b><br/>gotas doradas absorbidas bajo la lengua<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/2]</font>",
+        "<b>DEL BANCO (no se genera):</b> <code>sublingual/3d/r64-c4_gota-bajo-la-lengua-sube-al-oido.mp4</code> (5.0 s) — Una representación digital de un perfil lateral de una cabeza humana translúcida muestra una gota rosada bajo la lengua ascendiendo hacia los vasos sanguíneos brillantes <br/><i>S05 plano 67 · 143,8-147,1 s · pantalla completa · VIDEO · o DEL BANCO sublingual/. Función en la ref: cuerpo translúcido que muestra cómo llega la sangre al oído → acá: cómo llega el ginkgo al torrente («hace que le llegue más sangre»). Clip extra: el guión pide el 3D sublingual de la pieza; sistema distinto (vasos de la boca) y color dorado.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H70 · c6",
+   "archivo": "6 · de S07 — Médica explica con maqueta del oído · NIVEL SOLUCIÓN (Médica a cámara + 3D)",
+   "meta": "Referencia <b>S07</b> · Solución.",
+   "veredicto_badge": "8 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S07.jpg",
+     "img_w": 44,
+     "img_cap": "S07 @ 2,8 s · persona habla a cámara · de pie · frente · mira a cámara · mujer (plano 3, 2,3-3,2 s): es nuestro a-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 2,3 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S07-P01-HOMBRE-LIVING-BN.jpg",
+       "cap": "<b>c6-P01-HOMBRE-LIVING-BN</b> · hombre serio en el sillón de su living · S07 @ 0,9 s (0-1,8 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S07-P02-OIDO-PENUMBRA.jpg",
+       "cap": "<b>c6-P02-OIDO-PENUMBRA</b> · primer plano del oído del hombre en penumbra · S07 @ 2,05 s (1,8-2,3 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DRAPAULA",
+     "cita": "ugc, iphone shot. Mujer argentina 48 años médica sentada en su consultorio, guardapolvo blanco, estetoscopio al cuello, blusa celeste, pelo castaño claro largo suelto; manos sobre el escritorio; mira a cámara, serena. Plano medio. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DRAPAULAMAQUETA · derivada",
+     "cita": "Sobre «DraPaula»: maqueta del oído de colores en la mano izquierda, la señala."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DRAPAULAFRASCO · derivada",
+     "cita": "Sobre «DraPaula»: frasco de gotero Mentra en la mano izquierda."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 8 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "DraPaula",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "2",
+        "DraPaula",
+        "HOOK + DOLOR",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "3",
+        "DraPaula",
+        "DOLOR",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "4",
+        "DraPaula",
+        "DOLOR + PRODUCTO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "DraPaula",
+        "PRODUCTO 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "6",
+        "DraPaula",
+        "PRODUCTO 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "7",
+        "DraPaula",
+        "OFERTA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "8",
+        "DraPaula",
+        "OFERTA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Te muestro por qué tenés zumbido en el oído. Esta capa roja de acá son los vasitos que le llevan la sangre al oído. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>HOOK + DOLOR</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Y si la abrimos, ves abajo lo poquito que le llega. Seguro te dijeron que es la edad y que te tenés que acostumbrar. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Pero si fuera solo la edad, lo tendrían todos los de setenta. Y mientras tanto lo tapás con la radio o con el ventilador, y el ruido sigue ahí. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR + PRODUCTO</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Pero te quiero decir algo, el zumbido en el oído se puede revertir. Mentra no lo tapa. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así el zumbido va bajando, tengas la edad que tengas. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"En general, a las dos semanas ya notás que dormís mejor. Y al mes el zumbido afloja muchísimo. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Clarísimo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font><br/><font size=6 color='#1565C0'><b>DraPaulaMaqueta</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Si no hacés nada, esta noche te vas a acostar con el mismo pitido. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Lo digo con total tranquilidad. Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font><br/><font size=6 color='#1565C0'><b>DraPaulaFrasco</b></font>",
+        "[UGC, FEMALE, 48, ARGENTINIAN.]<br/>Audioline: \"Así que probalo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Tocá el link de acá abajo. <font color='#D32F2F'><b>Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 23",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c6-P01-HOMBRE-LIVING-BN</b><br/>hombre serio en el sillón de su living<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA: vuelve en «c6-P07-HOMBRE-MANO-OREJA», «c6-P08-HOMBRE-ALMOHADA», «c6-P10-HOMBRE-VENTANA-NOCHE», «c6-P16-HOMBRE-BANO-CEPILLO», «c6-P44-HOMBRE-DESPIERTO-CAMA», «c6-P29-HOMBRE-BORDE-CAMA-NOCHE»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 70 años sentado en el sillón de su living, mira hacia un costado, no mira a cámara, serio y preocupado. Pelo corto castaño oscuro teñido, buzo negro. no text.<br/><b>Veo:</b> Handheld shot. He sits motionless looking aside, then slowly lifts a hand toward his ear. No dialogue.<br/><i>S07 plano 1 · 0,0-1,8 s · pip · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: hook, el que sufre el problema con la médica recortada encima → acá: el hombre que vive el zumbido. NOTA DE EDICIÓN: tratamiento blanco y negro; la médica del a-roll recortada abajo a la izquierda (pip sobre el fondo); cartel rojo con caja arriba = TEXTO HOOK «Te dijeron que el zumbido en el oído es por la edad», 0-2,3 s. En la ref el fondo era un jardín; acá interior (ver CHOQUES).</i>"
+       ],
+       [
+        "<b>c6-P02-OIDO-PENUMBRA</b><br/>primer plano del oído del hombre en penumbra<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=7 color='#7B1FA2'><b>■ DERIVADA de «c6-P01-HOMBRE-LIVING-BN»</b></font>",
+        "<b>Nanobanana:</b> Sobre «c6-P01-HOMBRE-LIVING-BN»: primer plano del oído del hombre de perfil, en penumbra, el resto del cuadro oscuro.<br/><b>Veo:</b> Handheld shot. Slow drift closer to the ear in dim light. No dialogue.<br/><i>S07 plano 2 · 1,8-2,3 s · pip · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: del hombre al oído, lleva la mirada a lo que se va a mostrar → acá: igual, el oído de quien sufre. = MISMO HOMBRE del P01. NOTA DE EDICIÓN: mismo cartel rojo del hook y la médica recortada abajo a la izquierda.</i>"
+       ],
+       [
+        "<b>c6-P06-3D-VASITOS-POCA-SANGRE</b><br/>3D oído con vasitos finos y poca sangre<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK + DOLOR]</font>",
+        "<b>Nanobanana:</b> Render 3d: corte del oído interno con vasitos rojos muy finos y angostos por los que pasa apenas un hilo de sangre, tejido beige, fondo oscuro. no text.<br/><b>Veo:</b> Push in. Thin red vessels in the inner ear carry only a faint trickle of blood. No dialogue.<br/><i>S07 plano 6 · 8,2-10,5 s · pantalla completa · VIDEO. Función en la ref: mostrar por dentro la zona donde está el problema → acá: los vasitos que le llevan sangre al oído y lo poco que le llega. NOTA DE EDICIÓN: flecha roja señalando los vasitos (toma de Gonza).</i>"
+       ],
+       [
+        "<b>c6-P07-HOMBRE-MANO-OREJA</b><br/>hombre con la mano en la oreja, gesto de dolor<br/><font size=6 color='#888888'>ACTING · entra en [HOOK + DOLOR]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P01-HOMBRE-LIVING-BN»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de hombre argentino 70 años de perfil, sentado, con la mano contra la oreja y los ojos cerrados, molesto, mueca de dolor. Pelo corto castaño oscuro teñido, campera azul. Piel con arrugas. no text.<br/><b>Veo:</b> Handheld shot. He presses his hand against his ear and winces. No dialogue.<br/><i>S07 plano 7 · 10,5-12,3 s · pantalla completa · VIDEO. Función en la ref: el momento del dolor → acá: el momento del zumbido que le dijeron que es por la edad. = MISMO HOMBRE del P01 (otra ropa: campera azul, como la ref).</i>"
+       ],
+       [
+        "<b>c6-P08-HOMBRE-ALMOHADA</b><br/>hombre acostado de costado con la oreja en la almohada<br/><font size=6 color='#888888'>ACTING · entra en [HOOK + DOLOR]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P01-HOMBRE-LIVING-BN»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c6-P29-HOMBRE-BORDE-CAMA-NOCHE»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de hombre argentino 70 años acostado de costado en la cama de día, la oreja sobre la almohada, no mira a cámara, resignado y agotado. Remera gris. Piel con arrugas. no text.<br/><b>Veo:</b> Handheld shot. He lies still on the pillow, eyes open, then blinks slowly. No dialogue.<br/><i>S07 plano 8 · 12,3-12,9 s · pantalla completa · VIDEO. Función en la ref: cansancio de convivir con el zumbido → acá: la resignación de «te dijeron que te acostumbres». = MISMO HOMBRE del P01.</i>"
+       ],
+       [
+        "<b>c6-P10-HOMBRE-VENTANA-NOCHE</b><br/>hombre de noche junto a la ventana con la mano en la oreja<br/><font size=6 color='#888888'>ACTING · entra en [HOOK + DOLOR]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P01-HOMBRE-LIVING-BN»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 70 años de pie junto a la ventana de su dormitorio de noche, mano en la oreja, no mira a cámara, angustiado; luz de velador. Remera gris. no text.<br/><b>Veo:</b> Handheld shot. He stands by the window at night, hand over his ear, shoulders tense. No dialogue.<br/><i>S07 plano 10 · 15,6-16,8 s · pantalla completa · VIDEO. Función en la ref: el zumbido que no se va de noche → acá: «te tenés que acostumbrar» y sigue ahí. = MISMO HOMBRE del P01. En la ref el cuadro muestra la ciudad de noche tras el vidrio; acá sólo interior (ver CHOQUES).</i>"
+       ],
+       [
+        "<b>c6-P16-HOMBRE-BANO-CEPILLO</b><br/>hombre en el baño cepillándose con la mano en la oreja<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P01-HOMBRE-LIVING-BN»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 70 años de pie en el baño frente al espejo, se cepilla los dientes con una mano y con la otra se toca la oreja, agobiado, no mira a cámara. Remera gris. no text.<br/><b>Veo:</b> Handheld shot. He brushes his teeth, presses his hand against his ear and frowns. No dialogue.<br/><i>S07 plano 16 · 26,0-26,8 s · pantalla completa · VIDEO. Función en la ref: el zumbido en lo cotidiano de todos los días → acá: la edad no lo explica, lo vive igual que cualquiera de setenta. = MISMO HOMBRE del P01 (remera gris igual). El P18 de la ref es la misma escena: no se repite.</i>"
+       ],
+       [
+        "<b>c6-P45-MANOS-RADIO</b><br/>manos encienden una radio<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, POV: close-up manos de mujer girando la perilla de una radio portátil apagada sobre la mesa de la cocina; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. A hand turns the knob and the radio lights up. No dialogue.<br/><i>S07 plano 45 · 89,8-90,7 s · pantalla completa · VIDEO. Función en la ref: tapar el zumbido con un sonido (solución que no sirve) → acá: «lo tapás con la radio». Sólo manos, POV, sobre superficie. Plano de otro lugar de la ref reubicado por función.</i>"
+       ],
+       [
+        "<b>c6-P46-MANOS-VENTILADOR</b><br/>dedo prende un ventilador en el velador de noche<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up manos de mujer de pie en un dormitorio de noche, el dedo sobre el botón de un ventilador de mesa apagado en el velador; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. Her finger presses the button and the fan blades start spinning. No dialogue.<br/><i>S07 plano 46 · 90,7-92,3 s · pantalla completa · VIDEO. Función en la ref: tapar el zumbido de noche con un aparato (presionar el botón en la penumbra) → acá: «o con el ventilador». Sólo manos, de noche, luz de velador. Plano de otro lugar de la ref reubicado por función.</i>"
+       ],
+       [
+        "<b>c6-P44-HOMBRE-DESPIERTO-CAMA</b><br/>hombre despierto en la cama de noche<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P01-HOMBRE-LIVING-BN»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c6-P91-MUJER-CAMA-DESCANSADA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 70 años acostado boca arriba en la cama de noche, despierto, tapado hasta el pecho, mira a cámara, agobiado. Pelo corto castaño oscuro teñido, remera gris. no text.<br/><b>Veo:</b> Handheld shot. He lies awake in bed, blinks slowly and exhales heavily. No dialogue.<br/><i>S07 plano 44 · 88,9-89,8 s · pip (según análisis; el cuadro se ve lleno: confirmar con caja_sobre_aroll) · VIDEO. Función en la ref: la persona que sigue despierta a pesar de las soluciones → acá: «y el ruido sigue ahí» (señor de 70 despierto = TOMA para Mentra de Gonza). = MISMO HOMBRE del P01.</i>"
+       ],
+       [
+        "<b>c6-P19-3D-OIDO-SANO-AZUL</b><br/>3D cóclea con luz azul<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + PRODUCTO]</font>",
+        "<b>Nanobanana:</b> Render 3d: cóclea en espiral del oído con luz azul eléctrica brillante recorriéndola, tejido azul oscuro alrededor, fondo oscuro. no text.<br/><b>Veo:</b> Push in. Blue electric light pulses through the coiled cochlea. No dialogue.<br/><i>S07 plano 19 · 31,4-34,6 s · pantalla completa · VIDEO. Función en la ref: mostrar por dentro el sistema que se explica → acá: el oído por dentro cuando se dice «se puede revertir». Azul, distinto de los 3D rojos.</i>"
+       ],
+       [
+        "<b>c6-P47-HOJAS-GINKGO</b><br/>hojas de ginkgo biloba con gotas<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up de hojas de ginkgo biloba verdes en forma de abanico con gotas de rocío sobre una rama, luz natural, nadie en cuadro. no text.<br/><b>Veo:</b> Macro static shot. Water droplets slide slowly down fan-shaped ginkgo leaves. No dialogue.<br/><i>S07 plano 47 · 92,2-94,2 s · pantalla completa · VIDEO. Función en la ref: mostrar el ingrediente que se nombra → acá: el ginkgo biloba de Mentra («tiene ginkgo biloba»). Misma función, mismo objeto porque nuestro texto nombra el ginkgo.</i>"
+       ],
+       [
+        "<b>c6-P48-3D-CAPILARES-NARANJA</b><br/>3D capilares llevando sangre hacia el oído<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: capilares finos y ramificados junto a la cóclea con glóbulos rojos fluyendo hacia el oído interno, tonos anaranjados, fondo oscuro. no text.<br/><b>Veo:</b> Push in. Red blood cells flow along the fine capillaries toward the inner ear. No dialogue.<br/><i>S07 plano 48 · 94,2-95,9 s · pantalla completa · VIDEO. Función en la ref: la sangre que llega al oído → acá: «hace que le llegue más sangre al oído» (3D con sangre llegando, toma de Gonza). NOTA DE EDICIÓN: flecha roja en el sentido del flujo.</i>"
+       ],
+       [
+        "<b>c6-P70-3D-TORRENTE-DORADO</b><br/>3D torrente de sangre con partículas doradas<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: arteria cortada a lo largo con glóbulos rojos y partículas doradas avanzando en el torrente de sangre, tono rojo y ámbar, fondo oscuro. no text.<br/><b>Veo:</b> Push in. Red blood cells and golden particles stream forward through the artery. No dialogue.<br/><i>S07 plano 70 · 133,1-138,1 s · pip (3D con la médica recortada abajo a la derecha) · VIDEO. Función en la ref: la sangre fluye mejor gracias al ingrediente → acá: «y así el zumbido va bajando». NOTA DE EDICIÓN: la médica del a-roll recortada abajo a la derecha. En la ref dura 5 s; acá se usa el tope de edición.</i>"
+       ],
+       [
+        "<b>c6-P74-3D-CABEZA-RAYOS-X</b><br/>3D cabeza en rayos X con el oído interno en rojo<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: cabeza humana de perfil en rayos X azul traslúcido con el oído interno resaltado en rojo brillante que se aclara, fondo azul oscuro. no text.<br/><b>Veo:</b> Push in. The red glow inside the ear fades gently as the head turns slightly. No dialogue.<br/><i>S07 plano 74 · 142,8-145,5 s · pantalla completa · VIDEO. Función en la ref: el oído por dentro, zona a proteger → acá: el zumbido va bajando, tengas la edad que tengas. Rojo que se apaga, distinto de los otros 3D.</i>"
+       ],
+       [
+        "<b>c6-P91-MUJER-CAMA-DESCANSADA</b><br/>mujer durmiendo tranquila en la cama<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P85-MUJER-FRASCO-MESA»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c6-P44-HOMBRE-DESPIERTO-CAMA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 70 años acostada durmiendo tranquila en la cama de noche, de costado, ojos cerrados, tapada con el acolchado, no mira a cámara, serena. Pelo castaño claro teñido, pijama celeste. no text.<br/><b>Veo:</b> Handheld shot. She sleeps peacefully, a slow breath moves the blanket. No dialogue.<br/><i>S07 plano 91 · 175,1-176,2 s · pantalla completa · VIDEO. Función en la ref: alivio, amanecer sin el zumbido (en la ref despierta) → acá: «a las dos semanas dormís mejor» (señora de 70 durmiendo tranquila = TOMA para Mentra de Gonza; la ref la muestra despertando descansada y manda Gonza). = MISMA MUJER del P85.</i>"
+       ],
+       [
+        "<b>c6-P92-MUJER-PERFIL-SERENA</b><br/>primer plano de mujer serena de perfil<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P85-MUJER-FRASCO-MESA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de mujer argentina 70 años de perfil, sentada, ojos hacia abajo, no mira a cámara, serena y tranquila. Pelo castaño claro teñido hasta los hombros, aros. Piel con arrugas. no text.<br/><b>Veo:</b> Handheld shot. She breathes out slowly with a calm, peaceful expression. No dialogue.<br/><i>S07 plano 92 · 176,2-177,5 s · pantalla completa · VIDEO. Función en la ref: la calma cuando el pensamiento deja de ser el zumbido → acá: «al mes el zumbido afloja muchísimo». = MISMA MUJER del P85.</i>"
+       ],
+       [
+        "<b>c6-P89-MUJER-SILLON-MANTA</b><br/>mujer relajada en el sillón con una manta<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P85-MUJER-FRASCO-MESA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 70 años sentada en un sillón del living, tapada con una manta, mira hacia un costado, no mira a cámara, relajada y tranquila. Cárdigan beige. no text.<br/><b>Veo:</b> Handheld shot. She sits quietly under the blanket, relaxed, her gaze drifting aside. No dialogue.<br/><i>S07 plano 89 · 170,9-172,9 s · pantalla completa · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: quedarse tranquila sin que el tono mande → acá: el zumbido aflojó, vida cotidiana en calma. = MISMA MUJER del P85.</i>"
+       ],
+       [
+        "<b>c6-P29-HOMBRE-BORDE-CAMA-NOCHE</b><br/>hombre sentado al borde de la cama de noche con la mano en la oreja<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA 1/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P01-HOMBRE-LIVING-BN»</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c6-P08-HOMBRE-ALMOHADA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 70 años sentado al borde de la cama de noche, mano en la oreja, mira a cámara, angustiado; luz de velador. Remera gris. no text.<br/><b>Veo:</b> Handheld shot. He sits on the edge of the bed at night, hand over his ear, sighing. No dialogue.<br/><i>S07 plano 29 · 58,0-59,0 s · pantalla completa · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: la noche con el pitido → acá: «esta noche te vas a acostar con el mismo pitido». = MISMO HOMBRE del P01. El P25 de la ref no se usa (misma función).</i>"
+       ],
+       [
+        "<b>c6-P79b-3D-PIP-ESPIRAL-ROSA</b><br/>3D cóclea rosa y azul (recuadro del frasco)<br/><font size=6 color='#888888'>3D DIGITAL · entra en [OFERTA 2/2]</font>",
+        "<b>Nanobanana:</b> Render 3d: cóclea en espiral con luz rosa y azul girando suavemente, tejido oscuro alrededor, fondo oscuro. no text.<br/><b>Veo:</b> Push in. The cochlea spiral glows pink and blue and turns slowly. No dialogue.<br/><i>S07 plano 79 · 152,8-155,6 s · recuadro circular sobre el P79 · VIDEO. Función en la ref: el 3D del oído dentro de un círculo sobre el producto → acá: lo mismo sobre el frasco Mentra. NOTA DE EDICIÓN: recorte circular abajo a la izquierda del P79. Clip extra: es un insert. OTRO ESPACIO</i>"
+       ],
+       [
+        "<b>c6-P80-MANOS-BILLETES</b><br/>manos con un fajo de billetes<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c6-P82-BILLETES-PILA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up manos de mujer sostienen un fajo de billetes de pesos argentinos sobre una mesa; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. Hands slowly fan out a stack of banknotes. No dialogue.<br/><i>S07 plano 80 · 155,6-156,1 s · pantalla completa · VIDEO. Función en la ref: la garantía, se devuelve la plata → acá: «te vamos a devolver todo el dinero». Euros de la ref → pesos argentinos. El P81 de la ref (misma escena) no se usa.</i>"
+       ],
+       [
+        "<b>c6-P82-BILLETES-PILA</b><br/>billetes apilados y una mano que los acomoda<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c6-P80-MANOS-BILLETES»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Macro de una pila de billetes de pesos argentinos sobre una mesa de madera, una mano los acomoda; no mira a cámara, sólo la mano en cuadro. no text.<br/><b>Veo:</b> Macro static shot. A hand squares a small stack of banknotes on the table. No dialogue.<br/><i>S07 plano 82 · 158,0-158,5 s · pantalla completa · VIDEO. Función en la ref: remate de la garantía → acá: «sin excusas». Otro encuadre y otra acción que el P80.</i>"
+       ],
+       [
+        "<b>c6-P85-MUJER-FRASCO-MESA</b><br/>mujer sentada mirando el frasco Mentra<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA: vuelve en «c6-P91-MUJER-CAMA-DESCANSADA», «c6-P92-MUJER-PERFIL-SERENA», «c6-P89-MUJER-SILLON-MANTA», «c6-P79-MANOS-FRASCO-MENTRA»</b></font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up de mujer argentina 70 años sentada a la mesa, sostiene el frasco de gotero Mentra y lo mira; el frasco llena medio cuadro, no mira a cámara, serena. Cárdigan beige.<br/><b>Veo:</b> Handheld shot. She studies the Mentra bottle in her hand, then nods slightly. No dialogue.<br/><i>S07 plano 85 · 162,5-163,8 s · pantalla completa · VIDEO. Función en la ref: la persona con el producto lista para probarlo → acá: frasco Mentra en mano al cierre, «tocá el link». Es la MUJER de referencia de P79, P89, P91 y P92.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c6-P79-MANOS-FRASCO-MENTRA</b><br/>manos sostienen el frasco Mentra<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c6-P85-MUJER-FRASCO-MESA»</b></font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4</code> (6.0 s) — una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina<br/><i>S07 plano 79 · 152,8-155,6 s · pip (el recuadro es el P79b) · VIDEO. Función en la ref: producto en mano en la oferta → acá: frasco Mentra en mano en «probalo». NOTA DE EDICIÓN: recuadro redondo con el 3D (P79b) abajo a la izquierda, sobre el frasco. Manos de la misma mujer del P85.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H70 · c7",
+   "archivo": "7 · de S09 — Los tres errores, numerados · NIVEL SOLUCIÓN (Hombre a cámara con lista)",
+   "meta": "Referencia <b>S09</b> · Solución.",
+   "veredicto_badge": "7 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S09.jpg",
+     "img_w": 44,
+     "img_cap": "S09 @ 4,0 s · persona habla a cámara · de pie · frente · mira a cámara · hombre (plano 4, 3,0-5,1 s): es nuestro a-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 3 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S09-P01-OIDO-ROJO.jpg",
+       "cap": "<b>c7-P01-OIDO-ROJO</b> · 3D del oído con el zumbido en rojo · S09 @ 0,55 s (0-1,1 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S09-P02-CAMA-TELE-NOCHE.jpg",
+       "cap": "<b>c7-P02-CAMA-TELE-NOCHE</b> · mujer en la cama de noche con la tele prendida · S09 @ 1,65 s (1,1-2,2 s)"
+      }
+     ]
+    },
+    {
+     "t": "ENDCARD · frame de la referencia",
+     "texto": "La placa final como queda en la referencia (estilo y textos; la oferta es la del cliente).",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h70/S09-endcard.jpg",
+       "cap": "<b>c7-P88-ENDCARD</b> · endcard reciclada · S09 @ 159,9 s (153,6-160,9 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — HERNAN",
+     "cita": "ugc, iphone shot. Hombre argentino 58 años sentado a la mesa de madera de un living, manos juntas, suéter azul de lana, pelo corto castaño oscuro, biblioteca y plantas detrás; mira a cámara, tranquilo. Plano medio. no text."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — HERNANFRASCO · derivada",
+     "cita": "Sobre «Hernan»: frasco de gotero Mentra en la mano derecha."
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración"
+      ],
+      "widths": [
+       22,
+       100,
+       220,
+       80
+      ],
+      "rows": [
+       [
+        "1",
+        "Hernan",
+        "HOOK",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "2",
+        "Hernan",
+        "DOLOR 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "3",
+        "Hernan",
+        "DOLOR 2/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>"
+       ],
+       [
+        "4",
+        "Hernan",
+        "DOLOR + PRODUCTO",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ],
+       [
+        "5",
+        "Hernan",
+        "PRODUCTO",
+        "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>119 fonemas</font>"
+       ],
+       [
+        "6",
+        "Hernan",
+        "PRODUCTO + OFERTA",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>"
+       ],
+       [
+        "7",
+        "Hernan",
+        "OFERTA",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Si tu zumbido en el oído no mejora a pesar de la tele prendida y el ruido blanco, seguramente estás cometiendo uno de estos tres errores. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"El primer error es taparlo con la tele o con el ventilador. El segundo es esperar que se vaya solo. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y el tercero, que es el más común, es creer lo que te dijeron, que te tenés que acostumbrar y convivir con ese ruido siempre. <font color='#D32F2F'><b>Es importante que lo sepas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR + PRODUCTO</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y no es así, porque el zumbido en el oído se puede revertir. Para eso está Mentra, que no lo tapa. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Clarísimo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>PRODUCTO</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Tiene ginkgo biloba, que hace que le llegue más sangre al oído, y así ese ruido molesto va bajando. Por lo general, a las dos semanas ya notás que dormís mejor.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO + OFERTA</font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Y al mes el zumbido afloja muchísimo. Si no hacés nada, esta noche vas a volver a prender la tele para taparlo. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font><br/><font size=6 color='#1565C0'><b>HernanFrasco</b></font>",
+        "[UGC, MALE, 58, ARGENTINIAN.]<br/>Audioline: \"Así que probalo, y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas. Tocá el link de acá abajo. <font color='#D32F2F'><b>Mirá lo que te estoy diciendo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 21",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c7-P01-OIDO-ROJO</b><br/>3D del oído con el zumbido en rojo<br/><font size=6 color='#888888'>3D DIGITAL · entra en [HOOK]</font>",
+        "<b>Nanobanana:</b> Render 3d: oído humano translúcido en corte con ondas rojas pulsando dentro del conducto, fondo oscuro, no text.<br/><b>Veo:</b> Push in. Red pulses ripple inside the ear canal. No dialogue.<br/><i>S09 plano 1 · 0,0-1,1 s · pantalla completa · VIDEO. Función en la ref: abre el video mostrando dónde está el problema (el oído con ruido) → acá: el zumbido en el oído que nombra el hook. En la ref el cuadro lleva la caja blanca del hook: acá NO (el titular del cliente dice «No lleva»).</i>"
+       ],
+       [
+        "<b>c7-P02-CAMA-TELE-NOCHE</b><br/>mujer en la cama de noche con la tele prendida<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c7-P81-CAMA-TELE-HOMBRE»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años acostada de lado en la cama de noche, la luz azul de la tele prendida sobre su cara, no mira a cámara, agobiada. no text.<br/><b>Veo:</b> Handheld shot. She lies awake, eyes open, TV light flickering on her face. No dialogue.<br/><i>S09 plano 2 · 1,1-2,2 s · pantalla completa · VIDEO. Función en la ref: momento del dolor: noche en vela con el aparato de ruido prendido → acá: noche en vela con la tele prendida para tapar el zumbido. Otra persona (no la del a-roll).</i>"
+       ],
+       [
+        "<b>c7-P05-TAPARSE-OREJAS</b><br/>mujer sentada se tapa las orejas con las manos<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 48 años sentada en un sillón del living, tele prendida detrás, se tapa las dos orejas con las manos, ojos cerrados, no mira a cámara, agobiada. no text.<br/><b>Veo:</b> Handheld shot. She presses her hands over both ears, frowns and exhales tensely. No dialogue.<br/><i>S09 plano 5 · 5,1-8,1 s · pantalla completa · VIDEO. Función en la ref: esfuerzo por taparlo con ruido blanco (auriculares) → acá: taparlo con la tele; mismo encuadre medio, manos a los lados de la cabeza.</i>"
+       ],
+       [
+        "<b>c7-P17-PRENDE-VENTILADOR</b><br/>hombre al borde de la cama prende el ventilador<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c7-P18-RESIGNADO-CAMA»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 58 años sentado al borde de la cama de noche, prende con la mano un ventilador sobre la mesita, no mira a cámara, resignado. Suéter azul de lana. no text.<br/><b>Veo:</b> Handheld shot. He presses the fan button on the nightstand, then sits motionless. No dialogue.<br/><i>S09 plano 17 · 28,0-29,8 s · pantalla completa · VIDEO. Función en la ref: cotidiano: prende el aparato de ruido para tapar → acá: prende el ventilador para tapar el zumbido. = MISMA PERSONA DEL A-ROLL (mismo suéter azul, otro cuarto, de noche).</i>"
+       ],
+       [
+        "<b>c7-P06-MANOS-QUIETAS</b><br/>manos quietas colgando entre las rodillas<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<b>Nanobanana:</b> ugc, POV: close-up manos de hombre sentado al borde de la cama, manos juntas colgando entre las rodillas, quietas; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. The hands stay still, thumbs rub slowly together, nothing changes. No dialogue.<br/><i>S09 plano 6 · 8,1-10,8 s · pip sobre el a-roll · VIDEO. Función en la ref: segundo error (la hoja de ginkgo sola en la mano: «sólo eso no alcanza») → acá: segundo error = esperar que se vaya solo: manos quietas, sin hacer nada. Pip de manos sobre el a-roll, como en la ref; no repite el objeto (la hoja de ginkgo va en [PRODUCTO]).</i>"
+       ],
+       [
+        "<b>c7-P08-MEDICA-CONSULTA</b><br/>consulta con la médica, paciente de espaldas<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Consultorio: médica argentina 45 años con guardapolvo blanco muestra una hoja a un paciente de espaldas, pelo castaño, sentados frente al escritorio; ella mira al paciente, seria. Plano medio. no text.<br/><b>Veo:</b> Handheld shot. The doctor shakes her head slowly while holding the sheet toward the patient. No dialogue.<br/><i>S09 plano 8 · 11,3-14,0 s · insert sobre el a-roll · VIDEO. Función en la ref: «si el médico no encuentra nada» → acá: el que te dijo que te tenés que acostumbrar; médica sigue médica; insert sobre el a-roll.</i>"
+       ],
+       [
+        "<b>c7-P18-RESIGNADO-CAMA</b><br/>primer plano del hombre mirando hacia abajo<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c7-P17-PRENDE-VENTILADOR»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Primer plano de hombre argentino 58 años sentado al borde de la cama de noche, luz del velador, mira hacia abajo, no mira a cámara, resignado. Suéter azul de lana. no text.<br/><b>Veo:</b> Handheld shot. He lowers his gaze, presses his lips together and breathes out slowly. No dialogue.<br/><i>S09 plano 18 · 29,8-31,0 s · pantalla completa · VIDEO. Función en la ref: resignación: vuelve a oír el pitido apenas se apaga el aparato → acá: resignación de vivir con esto toda la vida. = MISMA PERSONA DEL A-ROLL (mismo suéter azul, mismo cuarto que P17).</i>"
+       ],
+       [
+        "<b>c7-P30-PACIENTE-ESCUCHA</b><br/>paciente mira hacia abajo frente a la médica<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Consultorio: hombre argentino 58 años de camisa azul oscura, pelo castaño, sentado frente a la médica de espaldas con guardapolvo, mira hacia abajo, resignado. Plano medio. no text.<br/><b>Veo:</b> Handheld shot. He looks down, nods slightly and sinks his shoulders. No dialogue.<br/><i>S09 plano 30 · 50,1-51,5 s · pantalla completa · VIDEO. Función en la ref: «con esto tenés que vivir»: el paciente recibe el veredicto → acá: te dijeron que te acostumbres. Otro hombre (no el del a-roll).</i>"
+       ],
+       [
+        "<b>c7-P13-COCLEA-VERDE</b><br/>3D de la cóclea con ondas que se calman<br/><font size=6 color='#888888'>3D DIGITAL · entra en [DOLOR + PRODUCTO]</font>",
+        "<b>Nanobanana:</b> Render 3d: cóclea en espiral con ondas verde agua que se vuelven suaves y lentas, fondo oscuro, no text.<br/><b>Veo:</b> Push in. The green waves inside the cochlea slow down and soften. No dialogue.<br/><i>S09 plano 13 · 21,5-23,0 s · pantalla completa · VIDEO. Función en la ref: causa/mecanismo del pitido en el oído → acá: «se puede revertir», el zumbido que baja; otra parte del oído y otro color que el P01.</i>"
+       ],
+       [
+        "<b>c7-P47-FRASCO-MESA</b><br/>frasco Mentra sobre la mesa<br/><font size=6 color='#888888'>PRODUCT · entra en [DOLOR + PRODUCTO]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Frasco de gotero Mentra solo sobre una mesa de madera en el living, close-up, el frasco llena medio cuadro, de frente, con una biblioteca desenfocada detrás.<br/><b>Veo:</b> Macro static shot. Soft daylight, the bottle stays still. No dialogue.<br/><i>S09 plano 47 · 81,5-84,8 s · pantalla completa · VIDEO. Función en la ref: presenta el producto en su lugar de uso → acá: «para eso está Mentra»; frasco en pantalla completa.</i>"
+       ],
+       [
+        "<b>c7-P19-HOJA-GINKGO</b><br/>mano sostiene una hoja de ginkgo<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO]</font>",
+        "<b>Nanobanana:</b> ugc, POV: close-up manos de hombre sosteniendo una hoja de ginkgo amarilla entre los dedos; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. The fingers turn the yellow ginkgo leaf slowly. No dialogue.<br/><i>S09 plano 19 · 31,0-33,0 s · pip sobre el a-roll · VIDEO. Función en la ref: ingrediente nombrado («el ginkgo no es inútil») → acá: «tiene ginkgo biloba» (toma sugerida por Gonza: hoja en la mano). Pip sobre el a-roll como en la ref. OTRO ESPACIO</i>"
+       ],
+       [
+        "<b>c7-P22-CAPILARES-ROSA</b><br/>3D de capilares con sangre fluyendo<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO]</font>",
+        "<b>Nanobanana:</b> Render 3d: capilares del oído interno rosa claro con glóbulos rojos fluyendo hacia una zona de tejido apagado que se enciende, fondo oscuro, no text.<br/><b>Veo:</b> Push in. Red blood cells flow through the capillaries and the tissue brightens. No dialogue.<br/><i>S09 plano 22 · 34,5-36,8 s · pantalla completa · VIDEO. Función en la ref: mecanismo de la circulación («apoya la circulación») → acá: «le llegue más sangre al oído».</i>"
+       ],
+       [
+        "<b>c7-P14-NERVIO-AZUL</b><br/>3D del nervio auditivo que se apaga<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO]</font>",
+        "<b>Nanobanana:</b> Render 3d: nervio auditivo con destellos azul eléctrico que se debilitan camino al cerebro, fondo oscuro, no text.<br/><b>Veo:</b> Push in. The electric blue sparks along the nerve fade out gradually. No dialogue.<br/><i>S09 plano 14 · 23,0-25,5 s · pantalla completa · VIDEO. Función en la ref: la señal que el cerebro toma como ruido real → acá: «ese ruido molesto va bajando»; otro sistema (nervio) y otro color.</i>"
+       ],
+       [
+        "<b>c7-P59-DURMIENDO</b><br/>mujer durmiendo tranquila<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 50 años acostada de lado en la cama de día, ojos cerrados, abrazada a la almohada, tranquila, no mira a cámara. no text.<br/><b>Veo:</b> Handheld shot. She sleeps peacefully and breathes slowly. No dialogue.<br/><i>S09 plano 59 · 105,2-107,9 s · pantalla completa · VIDEO. Función en la ref: alivio: ya no presta atención al ruido → acá: «a las dos semanas dormís mejor».</i>"
+       ],
+       [
+        "<b>c7-P60-SENORA-LEYENDO</b><br/>señora leyendo tranquila en el sillón<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO + OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Mujer argentina 62 años sentada en un sillón del living leyendo un libro, pelo castaño, no mira a cámara, tranquila. no text.<br/><b>Veo:</b> Handheld shot. She turns a page and smiles calmly. No dialogue.<br/><i>S09 plano 60 · 107,9-112,8 s · insert sobre el a-roll · VIDEO. Función en la ref: alivio: mira tele sin chequear el oído → acá: «al mes el zumbido afloja muchísimo» (toma de Gonza: señora leyendo tranquila en el sillón). Insert sobre el a-roll.</i>"
+       ],
+       [
+        "<b>c7-P81-CAMA-TELE-HOMBRE</b><br/>hombre acostado de noche con la tele prendida<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO + OFERTA]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c7-P02-CAMA-TELE-NOCHE»</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 58 años acostado en la cama de noche, la luz de la tele prendida sobre su cara, no mira a cámara, resignado. Suéter azul de lana. no text.<br/><b>Veo:</b> Handheld shot. He lies awake, TV light flickering on his face, then closes his eyes. No dialogue.<br/><i>S09 plano 81 · 144,4-145,1 s · pantalla completa · VIDEO. Función en la ref: noche con el aparato prendido para taparlo → acá: «esta noche vas a volver a prender la tele». = MISMA PERSONA DEL A-ROLL (mismo suéter azul). En la ref es una mujer; acá el hombre del a-roll (toma de Gonza: hombre resignado en la cama).</i>"
+       ],
+       [
+        "<b>c7-P82-CONTROL-REMOTO</b><br/>mano toma el control remoto de noche<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO + OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, POV: close-up manos de hombre acostado de noche tomando el control remoto de la mesita, luz tenue de velador; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. The hand picks up the remote and presses the power button. No dialogue.<br/><i>S09 plano 82 · 145,1-146,4 s · pantalla completa · VIDEO. Función en la ref: el aparato de ruido en primer plano, prendido → acá: la tele que se vuelve a prender (en el a-roll dice «prender la tele»).</i>"
+       ],
+       [
+        "<b>c7-P74-DEVUELVE-PAQUETE</b><br/>persona entrega un paquete al repartidor en el hall<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Hombre argentino 55 años de pie en el hall de un edificio entrega un paquete de cartón a un repartidor con gorra; no mira a cámara, tranquilo. no text.<br/><b>Veo:</b> Handheld shot. He hands the cardboard box to the courier, who takes it. No dialogue.<br/><i>S09 plano 74 · 135,5-136,4 s · pantalla completa · VIDEO. Función en la ref: devolución del producto («lo mandás de vuelta») → acá: «te vamos a devolver todo el dinero»; puerta de calle de la ref → hall de edificio. Otra persona (no el del a-roll).</i>"
+       ],
+       [
+        "<b>c7-P75-BILLETES</b><br/>manos devuelven billetes sobre fondo negro<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA]</font>",
+        "<b>Nanobanana:</b> ugc, POV: close-up manos de una persona de pie recibiendo billetes en pesos argentinos que otra mano le entrega, fondo negro; no mira a cámara, sólo las manos en cuadro. no text.<br/><b>Veo:</b> Handheld POV. One hand passes a few banknotes into the other. No dialogue.<br/><i>S09 plano 75 · 136,4-137,8 s · pantalla completa · VIDEO. Función en la ref: «te devuelven el dinero» → acá: «te vamos a devolver todo el dinero sin excusas».</i>"
+       ],
+       [
+        "<b>c7-P87-MUJER-CON-FRASCO</b><br/>mujer sonriente con el frasco Mentra<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. Close-up de mujer argentina 55 años de pie en la cocina sonriendo con el frasco de gotero Mentra en la mano, el frasco llena medio cuadro, mira a cámara, contenta.<br/><b>Veo:</b> Handheld shot. She smiles and lifts the Mentra bottle toward the camera. No dialogue.<br/><i>S09 plano 87 · 150,8-153,6 s · pantalla completa · VIDEO. Función en la ref: cierre con el beneficio del producto (neurona 3D dorada) → acá: persona feliz con el frasco en mano antes del link. El 3D golden se cambia por escena real (no se mezcla con 3D DIGITAL). Cierre antes de la placa.</i>"
+       ],
+       [
+        "<b>c7-P88-ENDCARD</b><br/>endcard reciclada<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>Nanobanana:</b> ugc, iphone shot. ENDCARD RECICLADA (no se genera)<br/><b>Veo:</b> — <b>IMAGEN fija</b>, no se anima<br/><i>S09 plano 88 · 153,6-160,9 s · placa final · ENDCARD RECICLADA. Función en la ref: placa de oferta con producto y botón → acá: la endcard reciclada de Mentra.</i>"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "B-ROLL DEL BANCO (no se genera) · 1",
+     "tabla": {
+      "cols": [
+       "plano",
+       "clip del banco"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c7-P72-MANOS-FRASCO</b><br/>manos sostienen el frasco Mentra<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA]</font><br/><font size=7 color='#2E7D32'><b>■ PRODUCTO MENTRA</b></font>",
+        "<b>DEL BANCO (no se genera):</b> <code>frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4</code> (6.0 s) — una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina<br/><i>S09 plano 72 · 131,5-133,9 s · pantalla completa · VIDEO. Función en la ref: producto en las manos del que lo prueba («90 días de prueba») → acá: «así que probalo».</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "ESTADO DE LOS CONTROLES",
+   "secciones": [
+    {
+     "t": "qa_reno (06-11): TANDA OK — los 5 controles en verde",
+     "bullets": [
+      "<b>H70</b> — qa_tanda 8/8 · qa_cruzado sin repetidas · sync_bloques coincide en los 7 · qa_prompts_imagen sin incumplimientos · guion_vs_cliente verbatim · planos_vs_prompts cada plano con su prompt o declarado fuera (PLANO FUERA en c4-c7) · qa_coherencia 7/7.",
+      "Declarado (texto del cliente): léxico, «más de cinco mil personas», oferta y garantía repetidas entre piezas a propósito.",
+      "Banco: 3 clips casi idénticos al prompt (c5-P67 gotas bajo la lengua, c6-P79 y c7-P72 mano con el frasco en la cocina), cada uno ≤ 2 % del video."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "CHOQUES DECLARADOS",
+   "secciones": [
+    {
+     "t": "Decididos con Gonza y la coordinación (una línea por choque: pieza · qué choca · qué se decidió)",
+     "bullets": [
+      "<b>c1 · P01</b> · la ref es un auto con la calle a la vista · se decidió: auto estacionado dentro de una cochera techada, sin calle.",
+      "<b>c1 · P01</b> · edad: la ref tiene ~30 y Gonza pide 55-65 · se decidió: manda Gonza, mujer de 58; pelo castaño oscuro a media melena, nunca canas.",
+      "<b>c1 · P01</b> · la ref dura 49 s y nuestro guión ~56 s · se decidió: se sigue la forma (toma única), no la duración; 0 b-roll.",
+      "<b>c2 · P03</b> · los dibujos de la ref eran de cortisol (grasa, músculo, testosterona, cerebro) · se decidió: pizarra con las metáforas reemplazadas por los cinco efectos literales del guión (cama con luna, carita enojada, mesa con gente, tele, carita resignada); el lettering va en edición.",
+      "<b>c2 · P03</b> · los planos 11-12 de la ref (pesa y batería) son metáforas · se decidió: no se copian; globos de charla vacíos.",
+      "<b>c2 · P03</b> · 31 planos / 90 s de la ref vs 56 s nuestros · se decidió: 18 clips agrupados (+1 clip extra P03b); imágenes de pizarra 3D DIGITAL y clips con el frasco en PRODUCT.",
+      "<b>c3 · S01</b> · terraza con la ciudad atrás (ref y toma de Gonza) vs «nunca la calle» · se decidió: terraza de su casa, sin calle a la vista (cielo, plantas, baranda).",
+      "<b>c3 · S01</b> · edad: la ref tiene ~30 y Gonza pide 60-68 · se decidió: manda Gonza, hombre de 64; pelo castaño, nunca canas.",
+      "<b>c3 · S01</b> · la ref dura 87 s y nuestro a-roll ~56 s · se decidió: se sigue la forma (una toma continua); 0 b-roll.",
+      "<b>c4 · S03</b> · la ref es un narrador sobre personajes y nuestro texto son tres voces · se decidió: Frasco en cuadro (voz A), Ventilador y Ginkgo en off sobre su plano, la nube sin voz propia (la presta el ventilador).",
+      "<b>c4 · S03</b> · el gate ANIMADO pide un personaje con lipsync e imagen por bloque · se decidió: no se aplica (VO sobre el plano animado); el título de la pieza dice «animación 3D estilo Pixar», no «animado». Punto abierto para Leandro.",
+      "<b>c4 · S03</b> · la ref nombra 5 vitaminas · se decidió: sólo ginkgo (hoja con cara) + ventilador y nube; no se generan otros activos.",
+      "<b>c4 · S03</b> · planos 1, 2, 15, 16 de la ref son a-roll animado y el 12 lo marcó como aroll el análisis · se decidió: el a-roll es el Frasco (personaje 3D); el 12 va como b-roll P12; planos largos recortados al renglón.",
+      "<b>c4 · S03</b> · casting: la ref no tiene personas y Gonza no escribe «Para Mentra» · se decidió: Frasco con cara de gotero, producto en cuadro sin «no text.».",
+      "<b>c5 · S05</b> · Gonza pide mujer de 60+ pero el texto dice 48 · se decidió: manda el texto, 48 años; pelo castaño sin las mechas claras de la ref, nunca canas.",
+      "<b>c5 · S05</b> · la ref ancla en calle/vereda, línea de alta tensión y restaurante · se decidió: patio de la casa sin calle; sin línea ni restaurante.",
+      "<b>c5 · S05</b> · la ref mezcla animación Pixar con anatomía 3D realista · se decidió: ambos 3D DIGITAL (el anatómico con «Render 3d:», fondo oscuro), con los 3D distintos entre sí (arterias rojas, gotas doradas, ondas azules).",
+      "<b>c5 · S05</b> · el análisis marca insert/pip en varios planos pero no hay a-roll debajo · se decidió: todo a pantalla completa; la vecina reemplaza a la terapeuta/enfermera.",
+      "<b>c6 · S07</b> · edades: la ref ~55 y Gonza pide señor/señora de 70 · se decidió: manda Gonza, b-roll de 70 años, castaño teñido, nunca canas.",
+      "<b>c6 · S07</b> · calle: P01 era un jardín exterior y P10 mostraba la ciudad tras el vidrio · se decidió: living interior y dormitorio sin ciudad.",
+      "<b>c6 · S07</b> · la ref no pone producto en la mano de la médica y Gonza lo pide («Médica a cámara + frasco») · se decidió: manda Gonza, maqueta del oído desde [HOOK] y frasco desde [OFERTA 2/2].",
+      "<b>c6 · S07</b> · la ref encadena más de 3 b-roll (planos 44-48, 59-65, 80-82) · se decidió: se replica la racha (P45-P46-P44 en [DOLOR]); el pip y el insert circular van en edición con clips a pantalla completa.",
+      "<b>c6 · S07</b> · 186 s / 94 planos de la ref vs 64 s nuestros · se decidió: 14 a-roll + 24 b-roll; se omiten ingredientes de otro producto, audífonos y escenas repetidas; euros del plano 80-82 pasan a pesos argentinos; subtítulo con caja negra no se copia.",
+      "<b>c7 · S09</b> · casting: la ref muestra ~40 y Gonza escribe «Hombre de 58» · se decidió: manda Gonza, 58, castaño oscuro, nunca canas.",
+      "<b>c7 · S09</b> · hook: Gonza pide caja blanca con titular pero el TITULAR del cliente dice «No lleva» · se decidió: manda el titular del cliente, sin caja.",
+      "<b>c7 · S09</b> · la ref no lleva producto en la mano del presentador · se decidió: frasco desde [OFERTA] (Gonza y nuestro texto).",
+      "<b>c7 · S09</b> · la ref dice que el ginkgo solo NO alcanza y nuestro guión lo usa como solución · se decidió: P6/P19 por función propia; P77 (escudo dorado) se omite porque 3D GOLDEN no se mezcla con 3D DIGITAL.",
+      "<b>c7 · S09</b> · calle y lugares: P74 (repartidor en la puerta) y P11 (lago); P08 y P30 en consultorio · se decidió: hall de edificio y lago omitido; P08 y P30 sin «plano muy cercano, like snapshot low-angle».",
+      "<b>c7 · S09</b> · la placa final «-33%» de P88 es de la ref · se decidió: endcard reciclada de Mentra; los números 1, 2, 3 van como cartel de edición."
+     ]
+    }
+   ]
+  }
+ ]
+}

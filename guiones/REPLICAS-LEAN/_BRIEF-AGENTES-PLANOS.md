@@ -1,4 +1,4 @@
-# Brief común — prompts plano a plano de las RÉPLICAS «Videos de Lean» (R78 · R79 · R80 · R81, 06-11)
+# Brief común — prompts plano a plano de las RÉPLICAS «Videos de Lean» (H70 · H71 · H72 · H73, 06-11)
 
 Sos un agente que escribe los PROMPTS DE B-ROLL de UNA pieza de un doc de producción (Mentra Labs: gotero
 sublingual para el zumbido/pitido en el oído, público argentino 45-70). La pieza REPLICA un video ganador de OTRA
@@ -8,21 +8,39 @@ encuadre, toma, insert/pip/split/full, duración). **El CONTENIDO lo dice NUESTR
 cliente, verbatim — no se toca ni se comenta).
 
 ## Pieza ↔ referencia
-- R78: c1=P01 · c2=P03 · c3=S01 · c4=S03 · c5=S05 · c6=S07 · c7=S09
-- R79: c1=S11 · c2=S13 · c3=S15 · c4=S17 · c5=S19 · c6=S21 · c7=S23
-- R80: c1=PR01 · c2=PR03 · c3=PR05 · c4=PR07 · c5=PR09 · c6=PR11 · c7=PR13
-- R81: c1=O01 · c2=O03 · c3=O05 · c4=O07 · c5=O09
+- H70: c1=P01 · c2=P03 · c3=S01 · c4=S03 · c5=S05 · c6=S07 · c7=S09
+- H71: c1=S11 · c2=S13 · c3=S15 · c4=S17 · c5=S19 · c6=S21 · c7=S23
+- H72: c1=PR01 · c2=PR03 · c3=PR05 · c4=PR07 · c5=PR09 · c6=PR11 · c7=PR13
+- H73: c1=O01 · c2=O03 · c3=O05 · c4=O07 · c5=O09
 
-## Qué tenés (la tanda T va como `R78`, la carpeta de Downloads como `R78-LEAN`)
-- `Downloads/<T>-LEAN/_referencias/_analisis/<ref>_PLANOS.json`: por plano → `plano` (número DESDE 1), `t0`, `t1`,
+## Qué tenés (la tanda T va como `H70`; el análisis de las 26 refs vive en `Downloads/REPLICAS-LEAN`)
+- `Downloads/REPLICAS-LEAN/_referencias/_analisis/<ref>_PLANOS.json` (cuadros en `…/_analisis/_planos/<ref>_pNN.jpg`;
+  el video, si hace falta el nombre: `Downloads/REPLICAS-LEAN/_referencias/<ref>.mp4`): por plano → `plano` (número DESDE 1), `t0`, `t1`,
   `dur`, `img` (cuadro del medio del plano), `quien` (aroll = habla en cuadro / broll), `composicion` (full / insert /
   pip / split), `tipo_imagen`, `medio`, `toma`, `persona` (Gemma: puede errar, manda lo que VES), `dice` (la VOZ de la
   ref en ese tramo; ⚠ en inglés Whisper la trae traducida o rara: sirve para ubicarte, no se copia), `overlays`.
+  (07-11, medido: boca + cara de frente + voz, 92 % de aciertos contra lo que vieron los agentes de H70–H73)
+  `habla_camara` = `{modo, seguro}`: `habla_a_camara` (HC: habla Y mira a cámara) · `habla_sin_mirar` (HP: habla de
+  perfil / con otro: entrevista, diálogo) · `mira_sin_hablar` (MC: mira a cámara con la boca quieta = selfie MUDA, es
+  VO, NUNCA a-roll) · `persona_muda` · `sin_cara`; `seguro: false` = DUDOSO → ese cuadro se mira sí o sí.
+  `espacio` = `E1`, `E2`… (mismo LUGAR físico: el fondo sin la persona; en refs filmadas precisión 0,98, se le escapa ~1 de cada 10 pares; en refs ANIMADAS/3D
+  junta consultorios parecidos con los mismos personajes: ahí confirmá cada espacio mirando la hoja)
+  + arriba `espacios[]` (`id`, `planos`, `lugar_tentativo` «≈ cocina», orientativo) y `espacios_dudosos` (pares
+  «¿mismo lugar?»). Hoja `…/_planos/<ref>_ESPACIOS-NN.jpg`: una fila por espacio con sus cuadros + los pares DUDOSOS
+  al final; los rótulos de las hojas suman «· E2 · HC» («?» = dudoso).
 - Mirá CADA cuadro con Read (uno por plano; no extraigas más cuadros ni abras videos). ⛔ TODOS, sin excepción:
   deducir el plano por tiempos/texto NO vale. En el informe: «cuadros mirados: N de M».
+  Ref LARGA (≥ 40 planos; 06-11, S05 tenía 184 y el agente miró 32): si existen `…/_planos/<ref>_HOJA-NN.jpg`
+  (hojas de contacto, 16 cuadros numerados «P<n> · <t0>s» por hoja), mirá TODAS las hojas primero (cubren todos los
+  planos) y después abrí a tamaño completo los cuadros que importan: uno por escena distinta, todo cuadro con
+  cartel/sticker/texto, y cada plano al que le escribís prompt. Informe: «cuadros mirados: N completos + hojas H de H
+  (M planos)».
+  Ref de UNA TOMA (≤ 3 planos y ≥ 15 s): `…/_planos/<ref>_HOJA-T-NN.jpg` = un cuadro cada 4 s rotulado «t <s>s · P<n>»
+  (sueltos en `<ref>_t<seg>.jpg`). Mirá todas: ahí se ve qué hace la persona, gestos, objetos y carteles a lo largo de la toma.
 - El guión de Gonza para esta ref (qué copiar, tomas sugeridas, quién habla): `guiones/REPLICAS-LEAN/<ref>-*.md`
   (secciones «Qué copiar» y las líneas *Toma:*). Las tomas de Gonza ORIENTAN; si la ref muestra otra cosa, manda la ref
-  y lo decís en la nota.
+  y lo decís en la nota. EXCEPCIÓN casting (06-11, coordinador): si Gonza escribe «Para Mentra: <sexo/edad>», MANDA
+  Gonza sobre la ref (es el cliente adaptando a la marca); si NUESTRO texto dice la edad, manda el texto. Va en CHOQUES.
 - NUESTRO guión partido en bloques de 8 s: `guiones/<T>/mentra-<t>-viernes-<N>.md`, sección `## <K> ·` (renglones
   `` `[ETIQUETA]` texto ``; diálogo `VO: … / A: …`, A = el que está en cuadro). Nuestro guión casi nunca dura lo
   mismo que la ref: repartí los planos de la ref sobre NUESTROS bloques por posición en el arco (hook ↔ hook,
@@ -37,10 +55,28 @@ cliente, verbatim — no se toca ni se comenta).
   Mal: ensalada → té porque la ref dice «cenes» y el nuestro «tomes». Las metáforas/analogías siguen PROHIBIDAS:
   el relleno muestra cosas reales (la persona, su dolor, su cotidiano, el frasco), nunca un símbolo. Prueba:
   «¿se entiende sin traducir un símbolo, y qué función cumple?».
-- Ejemplo de formato: `guiones/R74/_raw/broll-c2.json` (6 entradas) y `guiones/R74/_raw/aroll-c2.md`. Leé sólo eso.
+- Ejemplo de formato: `guiones/R74/_raw/broll-c2.json` (6 entradas) y `guiones/R74/_raw/aroll-c2.md`. Leé sólo eso. ⚠ Ese ejemplo es de ANTES del 31-10 y sus Veo dicen «Static camera»: copiá sólo la FORMA (claves), nunca su apertura de cámara (06-11, agente H70 c4).
 
 ## Qué entregás (en `guiones/<T>/_raw/`, creá la carpeta si no existe)
-### 1. `broll-c<K>.json` — lista JSON de `{id, titulo, para, org, estilo, nanobanana, veo, nota}`
+### 1. `broll-c<K>.json` — lista JSON de `{id, titulo, para, org, estilo, nanobanana, veo, nota}` (+ `lugar` y `cambia`, abajo)
+- (07-11) `lugar` = las palabras EXACTAS del lugar en su prompt («en la cocina de madera») cuando su plano cae en un
+  espacio con otros planos (`espacio` del `_PLANOS.json`). Todas las entradas de ese espacio llevan el MISMO `lugar`
+  y lo dicen igual en el `nanobanana`; el 1.er plano del espacio lo define. El espacio NO lo escribís: el gate lo saca
+  de tu `nota` («<ref> plano 7 · 9,4-10,8 s»). Si mirando los cuadros son lugares distintos (el detector se equivocó):
+  «OTRO ESPACIO» en la nota y cada uno con su lugar.
+- (07-11, Leandro) `cambia` = mismo espacio NO es misma imagen: en cada entrada que no es el 1.er plano del espacio,
+  lo que ESE plano tiene distinto (comparalos en la fila del espacio de `_ESPACIOS-NN.jpg`): quién está, DÓNDE está
+  dentro del lugar, hacia dónde mira o si está de perfil/de espaldas, la postura, objetos en mano o sobre el cuerpo y
+  objetos del fondo que aparecen/faltan/cambian; con las MISMAS palabras que pusiste en su `nanobanana` («nada» si de
+  verdad no cambia). Ej. S05 E5 (living): P88 «sentada derecha, de frente, almohadilla térmica naranja en el cuello,
+  sostenida con las dos manos» · P90 «recostada hacia atrás en el sofá, cabeza inclinada, ojos cerrados, masajeador
+  cervical gris en el cuello». Los elementos fijos del fondo, sólo si SE VEN en ese plano.
+- ⛔ (07-11, Leandro «como la referencia») Plano con `mismo_clip {de: N, espejo}` en el `_PLANOS.json` = la ref REUSA el
+  clip del plano N (igual o espejado) · plano con `mosaico_de` = MOSAICO 2×2 de esos planos. NO le escribas prompt
+  propio (no se genera dos veces): la réplica reusa el clip de la entrada de P<N> (espejado si la ref espeja) y arma
+  el mosaico en edición. En la `nota` de la entrada de P<N> sumá «la ref lo reusa en P<a>, P<b> (espejo)». El gate
+  lo da por cubierto («reusa como la ref») y la ficha de edición lo lista. Mirá los cuadros: si NO es el mismo clip
+  (el detector se equivocó), escribile su prompt como a cualquier plano.
 - `id` = `c<K>-P<NN>-<NOMBRE-CORTO>` (NN = plano de la ref, 2 dígitos; 2.º clip del mismo plano = `P<NN>b`).
 - `para` = `c<K> [<ETIQUETA EXACTA de nuestro bloque>]` (copiala del renglón, con su «1/2»).
 - `org` = `madre`, o `derivada de <id>` (imagen IGUAL a otra salvo un objeto agregado → nanobanana =
@@ -61,7 +97,11 @@ cliente, verbatim — no se toca ni se comenta).
 - Endcard / placa final de oferta de la ref → entrada con `"nanobanana": "ENDCARD RECICLADA (no se genera)"`, `"veo": ""`.
 
 ### 2. `aroll-c<K>.md` (≤ 45 líneas)
-- `PLANO FUERA: <ref> plano N, M, … — es nuestro a-roll` (o «ninguno: pieza VO»).
+- `PLANO FUERA: <ref> plano N, M, … — es nuestro a-roll` (o «ninguno: pieza VO»). (07-11) Arranque = los planos
+  `habla_a_camara` (+ los `habla_sin_mirar` si la ref es entrevista/diálogo y el que habla es nuestro avatar); un
+  `mira_sin_hablar` NUNCA va acá (selfie muda = b-roll con VO); los DUDOSOS los decidís mirando el cuadro. Otras
+  líneas `PLANO FUERA:` («sin equivalente en nuestro texto») van aparte y SIN «nuestro a-roll»: el gate y la marca
+  del PDF toman como a-roll SÓLO la línea que dice «es nuestro a-roll».
 - Cada persona que HABLA, mirando sus cuadros: sexo, edad aprox., pelo, barba/lentes, ropa, DÓNDE está (1-3 elementos
   del fondo), postura, frente a qué, toma (selfie con el brazo / en espejo / filmado por otro / dos en cuadro), mirada,
   ánimo, luz, distancia · si cambia de lugar o ropa, en qué planos · qué tiene EN LA MANO y desde qué plano (producto de
@@ -69,6 +109,8 @@ cliente, verbatim — no se toca ni se comenta).
 - **PROMPT AVATAR** (uno por cada imagen de a-roll que haga falta; en VO = el narrador que pone la voz, no sale en
   cuadro): `AVATAR <Nombre>: genero MALE|FEMALE · edad NN · prompt: <prompt Nanobanana ≤ 40 palabras>` con las reglas
   de abajo; si sostiene el producto: `OBJETO EN MANO: desde el bloque [<ETIQUETA>]` (imagen derivada con el frasco).
+  (07-11) El avatar habla en 2+ espacios → UNA imagen por espacio (regla «misma persona, otro fondo»). Si un b-roll
+  comparte espacio con el a-roll, su prompt nombra el lugar con las MISMAS palabras que el PROMPT AVATAR.
 - Edición de la ref: carteles/stickers/placas (texto traducido al español rioplatense, estilo, posición, tiempos),
   transiciones (secas / disolvencia / luz), música (tono), endcard (plano, se RECICLA).
 - `CHOQUES:` lo que de la ref choca con una regla (y qué hiciste).
@@ -77,6 +119,10 @@ cliente, verbatim — no se toca ni se comenta).
 - **Imagen 25-35 palabras (tope 40), SÓLO LO QUE SE DEBE VER**: los elementos del cuadro y cómo se relacionan; el lugar
   en 1-3 palabras («en la cocina», «en un café»), sin describir paredes, luz de ventana ni muebles; sin órdenes de
   composición ni «Vertical 9:16». 3D = `Render 3d:` + UNA parte del cuerpo + lo que le pasa + fondo oscuro + `no text.`
+  (07-11, Leandro) **Mismo espacio en la ref = mismo lugar en los prompts**: las mismas palabras de lugar y los mismos
+  1-3 elementos del fondo (los que se ven en ese plano) en todos los prompts de ese espacio (b-roll Y avatar), **+ lo
+  que CAMBIA en cada plano** (`cambia`: quién, dónde está, hacia dónde mira/de perfil, objetos). El PDF lo marca en cian «■ MISMO
+  ESPACIO que …»; nada se adjunta en Flow. `qa_reno` → ROJO si un mismo espacio declara dos `lugar` distintos.
 - **NUNCA canas** (mujer u hombre: ni «canoso», «pelo gris», «entrecano», «grey hair», «salt and pepper»), salvo que la
   persona de la ref tenga el pelo COMPLETAMENTE canoso; con 55+ nombrá otro color (castaño, castaño claro, oscuro).
 - Realista (ACTING / SELFIE / PRODUCT / POV / objetos reales) arranca SIEMPRE con `ugc, iphone shot.` (o `ugc, iphone
@@ -126,3 +172,4 @@ Archivos escritos · cuadros mirados N de M · clips (VIDEO a generar / endcard 
 edición) · PLANO FUERA · pieza a-roll o VO · avatares propuestos (nombre, sexo, edad) · CHOQUES · lo que NO pudiste
 resolver · `Imprevistos:` (cuadro negro, plano que no se entiende…). NO corras `armar_bloques.py` ni `qa_reno.py`; no
 toques otros archivos.
+Scripts temporales: nombre ÚNICO en el scratchpad de tu sesión (p. ej. `<scratchpad>/h72_c3_largos.py`), nunca `/tmp/mk.py` ni nombres genéricos: corren varios agentes a la vez y el 06-11 un agente ejecutó el script temporal de otro.

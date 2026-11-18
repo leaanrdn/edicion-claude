@@ -50,6 +50,7 @@ RE_MD = re.compile(r"(?:%s)/[^|`\n]*?\.(?:mp4|mov|webm|mkv|m4v)|(?:%s)/[^\s|`]+"
 EXCL = ("comments", "cuerpo+ctanoche", "endcard")
 CLAVES = ("src", "clip")
 REP = set()    # (proy, pieza, stem): el MISMO clip 2+ veces dentro de un json de la pieza (repeticion dentro del video)
+DECL = set()   # 07-11: (proy, pieza, stem) reusado DECLARADO «como la ref» (`reuso_ref`): no es REP, se lista aparte
 PIEZA_RE = re.compile(r"^adh?\d+$", re.I)
 
 
@@ -87,18 +88,65 @@ def rel_banco(p):
     return s
 
 
-def claves_json(o, out):
+def _decl_ok(d):
+    v = d.get("reuso_ref") if isinstance(d, dict) else None
+    return isinstance(v, str) and v.strip() != ""
+
+
+def claves_json(o, out, decl=None):
+    """Cuenta cada clip del banco usado por un plano/beat (`src`/`clip`) en `out` (Counter de stems).
+    ⛔ 07-11 (Leandro: en las RÉPLICAS, donde la ref reusa, espeja o arma un mosaico con un clip, la edición hace lo mismo):
+    un plano con `reuso_ref` (texto no vacío, «S05 P26 = P7») es un reuso DECLARADO → va a `decl` (no a `out`), así el
+    REPETIDO de abajo (`out[st] > 1`) sólo ve los usos sin declarar; un `mosaico` [4 clips] cuenta UNA vez cada archivo
+    distinto. Sin `decl` (llamada vieja) todo va a `out`, como antes."""
     if isinstance(o, dict):
+        mos = o.get("mosaico") if isinstance(o.get("mosaico"), list) else None
+        cl = next((o[k] for k in CLAVES if isinstance(o.get(k), str)), None)
+        if cl is not None and (mos or _decl_ok(o)):
+            dest = decl if (decl is not None and _decl_ok(o)) else out
+            for st in {stem(r) for r in (rel_banco(x) for x in (mos or [cl]) if isinstance(x, str)) if r}:
+                dest[st] += 1
+            for k, v in o.items():
+                if k not in CLAVES and k not in ("mosaico", "mosaico_in"):
+                    claves_json(v, out, decl)
+            return
         for k, v in o.items():
             if k in CLAVES and isinstance(v, str):
                 r = rel_banco(v)
                 if r:
                     out[stem(r)] += 1
             else:
-                claves_json(v, out)
+                claves_json(v, out, decl)
     elif isinstance(o, list):
         for v in o:
-            claves_json(v, out)
+            claves_json(v, out, decl)
+
+
+def declarados_pieza(pdir, pz):
+    """07-11: stems del banco que la pieza reusa DECLARADOS «como la ref» (`reuso_ref`) en sus json de edición: plano de
+    split/compose, beat del storyboard, y `broll_fx[ix]` del job.json (el archivo de `broll[ix]` + los de su `mosaico`).
+    Lo usa `hook_mas_cuerpo.broll_repetido` para no marcar como REPETIDO lo que la ref repite a propósito."""
+    out = set()
+    for fn in JSONS_ED:
+        j = Path(pdir) / pz / "edit" / fn
+        if not j.is_file():
+            continue
+        try:
+            o = json.loads(j.read_text(encoding="utf8", errors="ignore"))
+        except Exception:  # noqa: BLE001
+            continue
+        s, dcl = Counter(), Counter()
+        claves_json(o, s, dcl)
+        out |= set(dcl)
+        if isinstance(o, dict) and isinstance(o.get("broll"), dict) and isinstance(o.get("broll_fx"), dict):
+            for ix, d in o["broll_fx"].items():
+                if not _decl_ok(d):
+                    continue
+                for x in [ix] + [str(q) for q in (d.get("mosaico") or [])]:
+                    r = rel_banco(str(o["broll"].get(str(x)) or ""))
+                    if r:
+                        out.add(stem(r))
+    return out
 
 
 def clips_de_md(texto):
@@ -188,14 +236,16 @@ def reunir():
                 f = rp / fn
                 if f.exists():
                     try:
-                        s = Counter()
-                        claves_json(json.loads(f.read_text(encoding="utf8", errors="ignore")), s)
+                        s, dcl = Counter(), Counter()   # 07-11: dcl = usos con `reuso_ref` (no cuentan para REP)
+                        claves_json(json.loads(f.read_text(encoding="utf8", errors="ignore")), s, dcl)
                     except Exception:
                         continue
-                    for st in s:
+                    for st in set(s) | set(dcl):
                         add(st, proy, pieza, fn)
                         if s[st] > 1:
                             REP.add((proy, pieza, st))
+                        if dcl[st]:
+                            DECL.add((proy, pieza, st))
             dirs[:] = []
     return uso
 
@@ -618,6 +668,9 @@ def main_cuerpo(proy_dir, solo):
             if con:
                 rojas.append(f"   - {st}  ->  " + " · ".join(f"{h} {p}" for h, p in con)
                              + " (REPETIDO en el completo: hook que se pega a este cuerpo)")
+        for st in propios:   # 07-11: el reuso declarado («como la ref») pasa y se lista
+            if (nom, pz, st) in DECL:
+                print(f"   reuso como la ref: {nom} {pz} {st} (`reuso_ref` en el json de la pieza)")
         if rojas:
             rc = 1
             print(f"!! {proy_dir.name} {pz}: {len(rojas)} b-roll(s) repetidos en el mismo video (NO declarable)")

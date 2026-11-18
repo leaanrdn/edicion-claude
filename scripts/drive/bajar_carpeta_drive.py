@@ -40,6 +40,10 @@ def listar(folder):
         # el tooltip es «<nombre> <tipo>»: el tipo son las últimas palabras (Video, Microsoft Word, …)
         m = re.match(r"(.+\.\w{2,5})\s+(.+)$", tip)
         nombre, tipo = (m.group(1), m.group(2)) if m else (tip, "")
+        # 15-11 (H77): una subcarpeta no tiene extensión; su tooltip es «<nombre> Shared folder» (UI en inglés)
+        # o «<nombre> Carpeta [compartida]» → antes caía como archivo y la bajada daba 404.
+        c = re.match(r"(.+?)\s+((?:Shared\s+)?folder|Carpeta(?:\s+compartida)?)$", tip, re.I) if not m else None
+        if c: nombre, tipo = c.group(1), "Carpeta"
         filas.append((i, nombre, tipo))
     return titulo, filas
 
@@ -115,11 +119,21 @@ def main():
         print(f"== {titulo}  ({len(filas)} en el HTML)  ->  {carpeta}")
         for i, nombre, tipo in filas:
             if tipo.lower().startswith("carpeta") or tipo.lower() == "folder":
-                print(f"   (subcarpeta, no se baja) {nombre}"); continue
+                # 15-11 (H77): la subcarpeta («transcripciones») se baja a <carpeta>/<nombre>/, un nivel
+                sub = carpeta / re.sub(r'[<>:"/\|?*]', "_", nombre); sub.mkdir(exist_ok=True)
+                _, hijos = listar(i)
+                print(f"   [subcarpeta] {nombre}  ({len(hijos)} en el HTML)  ->  {sub}")
+                for j, n2, t2 in hijos:
+                    if t2 == "Carpeta": print(f"      (sub-subcarpeta, no se baja) {n2}"); continue
+                    d2 = sub / re.sub(r'[<>:"/\|?*]', "_", n2)
+                    print(f"      {n2:57.57}  {bajar(j, d2)}", flush=True)
+                    if d2.suffix.lower() == ".docx": print(f"         -> {a_md(d2)}")
+                continue
             d = carpeta / re.sub(r'[<>:"/\\|?*]', "_", nombre)
             print(f"   {nombre:60.60}  {bajar(i, d)}", flush=True)
             if d.suffix.lower() == ".docx": print(f"      -> {a_md(d)}")
-        en_disco = [p for p in carpeta.iterdir() if p.is_file() and not p.name.endswith((".md", ".part"))]
+        en_disco = [p for p in carpeta.iterdir() if (p.is_file() and not p.name.endswith((".md", ".part")))
+                    or (p.is_dir() and any(f for _, f, t in filas if t == "Carpeta" and p.name == re.sub(r'[<>:"/\|?*]', "_", f)))]
         print(f"   en disco: {len(en_disco)} de {len(filas)}")
 
 

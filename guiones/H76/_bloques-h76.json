@@ -1,0 +1,32 @@
+{
+ "notas": [
+  "Doc de bloques de **H76** — RÉPLICAS de 2 referencias de la competencia (electroestimulador abdominal EMS «Nubeo Ultra»): ANIMADO2 · NOTICIERO. Renovada PILOTO de Cola Flow (Paso 2 del plan «Cola Flow vuelve»).",
+  "Calco del transcript renglón por renglón; de la referencia se copia la FORMA y cada plano se traduce por su FUNCIÓN. Su producto pasa a frasco de gotero Mentra. Matriz aprobada por Leandro el 13-11: `guiones/H76/_MATRIZ-H76.md`.",
+  "Las dos piezas son VOZ EN OFF sobre b-roll mudo (0 a-roll): c1 = esqueleto 3D animado estilo Pixar con VO de hombre · c2 = noticiero / pronóstico del clima con VO de mujer y zócalos de TV."
+ ],
+ "broll_files": ["_raw/broll-c1.json", "_raw/broll-c2.json"],
+ "creativos": {
+  "1": {
+   "titulo": "1 · de ANIMADO2 — Por qué a la noche suena más fuerte (esqueleto 3D animado con voz en off, VO sobre b-roll)",
+   "genero": "MALE",
+   "edad": 50,
+   "winner": "ANIMADO2",
+   "vo_sobre_broll": true,
+   "nota": "Referencia `ANIMADO2` (103 s, 22 planos, 21 cortes): VOZ EN OFF de hombre (ElevenLabs, UNA lectura, registro tranquilo explicativo) sobre 22 planos 3D animados de un ESQUELETO estilo Pixar en su día. Nadie habla en cuadro: 0 a-roll. Personaje = el esqueleto de c1-P01-CAMA-PITIDO (madre); sus demás planos son derivadas. 21 entradas de b-roll = 21 clips: el plano 8 de la ref (pantalla dividida vertical, 31,6-35,2 s) se ARMA EN EDICIÓN con c1-P06 (arriba, poco flujo) y c1-P07 (abajo, flujo abierto). Producto: la ref vende un cinturón EMS; acá el frasco de gotero Mentra, que el esqueleto acerca a la mandíbula con la cabeza derecha y cero gotas (un esqueleto no tiene lengua: lo sublingual lo explica la voz). CARTEL (EDICIÓN, estático): 93,2-98,2 s arriba-centro (y≈0,21) «3x2 SOLO POR HOY / 60 DÍAS DE GARANTÍA», estilo ROTADO (no el de la ref). Sub: la ref, blanco con contorno a y≈0,63; acá la combinación de `_edicion.json`. Transiciones: cortes secos y aperturas como la ref en 11,3 · 17,0 · 52,3 · 98,0 s. Música: `MUSIC/referencias/H76-ANIMADO2.wav` (aislada de la ref), cama continua. Sin endcard (la ref cierra con el esqueleto). CHOQUES DECLARADOS: (1) producto EMS → frasco Mentra, cada plano traducido por su función; (2) mecanismo: circulación muscular → microcirculación del oído interno (Ginkgo biloba), melisa + B12/B9 en «no se queda solo ahí»; (3) el «salta con energía» de la ref (plano 12) → duerme tranquilo (el beneficio nuestro es el descanso)."
+  },
+  "2": {
+   "titulo": "2 · de NOTICIERO — El pronóstico para tus oídos (noticiero / pronóstico del clima con voz en off, VO sobre b-roll)",
+   "genero": "FEMALE",
+   "edad": 45,
+   "winner": "NOTICIERO",
+   "vo_sobre_broll": true,
+   "avatar": "h ROBERTO(9).png",
+   "nota": "Referencia `NOTICIERO` (56,5 s, 16 planos, 15 cortes): VOZ EN OFF de mujer en registro de NOTICIERO (ElevenLabs, UNA lectura) sobre b-roll mudo con zócalos de TV. 0 a-roll. Persona: el MISMO hombre de 50 (avatar `h ROBERTO(9).png`, se ADJUNTA en cada plano suyo porque cada uno es en otro espacio) en las seis semanas; la ref usa hombres distintos de stock. El compañero de la semana 4 es otro hombre. Planos 3-5 de la ref (tres platos de 0,5 s) = IMAGEN fija (blíster · tapones · té de tilo). Plano 15 de la ref (producto, foto) = la FOTO OFICIAL del frasco (`Downloads/AVATARS/productoMentra.png`) en edición, 0 Flow. Plano 16 (alarma del celular «TU PRIMER DÍA») = imagen fija generada. ZÓCALOS (EDICIÓN, estilo de noticiero como la ref: ES el formato): arriba «ÚLTIMO MOMENTO» y abajo «YA SE ME VA A PASAR» (0,25-9,25 s) · arriba «7 ACTIVOS» + «ABAJO DE LA LENGUA», abajo «SIN APARATOS NI PASTILLAS» (9,25-15,75 s) · arriba «PRONÓSTICO 6 SEMANAS», abajo «TUS OÍDOS ESTA SEMANA» (16,25-21,75 s) · abajo, uno por semana: «NOCHES MÁS TRANQUILAS» · «MEJOR DESCANSO» · «LAS NOCHES SE SIENTEN DISTINTAS» · «¿DORMISTE BIEN?» · «SEMANA 5 · CIELO DESPEJADO» · «PITIDO EN SEGUNDO PLANO» · sobre el producto «3 CUOTAS SIN INTERÉS» y «ENVÍO GRATIS · 60 DÍAS DE GARANTÍA» (46,75-53,75 s). Sub: la ref, blanco con contorno a y≈0,67; acá la combinación de `_edicion.json`. Música: `MUSIC/referencias/H76-NOTICIERO.wav`. CHOQUES DECLARADOS: (1) producto EMS → Mentra; el «pronóstico de 6 semanas» calza con el claim «la reducción llega entre la semana 4 y la 6»: semanas 1-3 calma y descanso, semana 4 empieza a bajar, semana 6 pasa a segundo plano; (2) casting: un mismo hombre en vez de stock variado."
+  }
+ },
+ "notas_final": [
+  "Endcard: c1 no lleva (la ref cierra con el esqueleto); c2 cierra con la alarma «TU PRIMER DÍA» como la ref.",
+  "TEXTO EN B-ROLL DECLARADO: c2-P16-ALARMA-PRIMER-DIA (el celular con la alarma y «TU PRIMER DÍA»): replica el cierre de la ref con el texto adentro de la imagen; va en el prompt, en español.",
+  "Las 2 VO se graban en ElevenLabs (Leandro), UNA lectura cada una, con su duración aproximada (`duracion_vo.py`)."
+ ]
+}

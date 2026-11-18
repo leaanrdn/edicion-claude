@@ -24,6 +24,19 @@ async function prepararSubida(n) {
 }
 
 // Prueba una lista de textos de CUENTA, uno por envío, en un <div class="toast"> SIN role: cada uno que NO frena se anota.
+// (0.7.2 T5, BRIEF C7) un aviso de LÍMITE solo NO hace nada: el envío sale con el aviso a la vista, sin freno, espera, bloqueo
+// ni cupos (limiteSigue). Antes (27-10 v2o) esperaba con 0 envíos hasta el Seguir. Igual que escenarios_avisos.js
+const LIMITES = new Set(['You’ve hit your limit for today', 'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta']);
+async function limiteSigue(a, que) {
+  const nAv = AVISOS.length;   // AVISOS es acumulado: el aviso de cuenta de un freno ANTERIOR no cuenta
+  await hasta(() => ENVIOS.length > a.nEnvio, 20e3, que + ': el envío sale con el límite a la vista');
+  chequeo(!store.frenoCuenta && estado() !== 'frenado' && !AVISOS.slice(nAv).some((x) => x.id === 'colaflow-cuenta'), que + ': FRENO por un límite: ' + JSON.stringify(store.frenoCuenta || null).slice(0, 160));
+  const r = run();
+  chequeo(!['espera', 'pausa'].includes(estado()) && !r.bloqueo && !r.cupos, que + ': la corrida se frenó por el aviso solo (' + estado() + ' · ' + String(r.msg || '').slice(0, 140) + ')');
+  const raros = (store.log || []).filter((l) => /⏳|vuelve a la cola|no salió nada|▦ cupos/.test(l));
+  chequeo(!raros.length, que + ': el registro reaccionó al aviso solo: ' + raros.join(' | ').slice(0, 300));
+  a.el.remove();
+}
 async function probarSinRol(frases, rol) {
   await cargar({ ugc: frases.length + 1 });
   const perdidos = [];
@@ -37,10 +50,15 @@ async function probarSinRol(frases, rol) {
     const cur = a;
     if (!cur) return '';
     FLOW.alEscribir = null;
+    if (LIMITES.has(frases[i])) {   // (0.7.2 T5) un límite solo: el envío sale igual
+      await limiteSigue(cur, (rol ? 'role=' + rol : 'sin role') + ' «' + frases[i] + '» (límite)');
+      if (i + 1 < frases.length) armar();
+      continue;
+    }
     let frenado = false;
     for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = estado() === 'frenado' && !!store.frenoCuenta; }
     if (!frenado) { perdidos.push(frases[i]); cur.el.remove(); }
-    else { cur.el.remove(); const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }
+    else { cur.el.remove(); const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }   // espera: un límite anterior sigue abierto
     if (i + 1 < frases.length) armar();
   }
   FLOW.alEscribir = null;
@@ -69,7 +87,7 @@ const E = {
   async 'avisosadv-subida-freno-esperando'() {   // freno de cuenta JUSTO tras soltar la foto: ¿al seguir sube de NUEVO?
     const { subidas } = await prepararSubida(2);
     let a = null;
-    d.addEventListener('drop', () => setTimeout(() => { if (!a) a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); }, 150));
+    d.addEventListener('drop', () => setTimeout(() => { if (!a) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); }, 150));
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso tras el drop');
     if (!a) return '';
@@ -103,7 +121,7 @@ const E = {
   async 'avisosadv-sin-rol-resto-a'() {   // frases de CUENTA fuertes que están en `cuenta` pero NO en `cuenta_pagina`, sin role
     return probarSinRol(['Confirma que eres tú para continuar', 'Confirm it’s you to continue', 'Verify it is you', 'No eres un robot', 'Confirma tu identidad para seguir']);
   },
-  async 'avisosadv-sin-rol-resto-b'() {
+  async 'avisosadv-sin-rol-resto-b'() {   // (v2o) las 3 de LÍMITE esperan con 0 envíos; las 2 de cuenta suspendida frenan
     return probarSinRol(['Tu cuenta ha sido suspendida', 'Your account has been suspended', 'You’ve hit your limit for today', 'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta']);
   },
   async 'avisosadv-iframe-estilos'() {   // iframes de accounts.google.com grandes pero invisibles por CSS → no frenan

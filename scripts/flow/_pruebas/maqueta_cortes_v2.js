@@ -5,6 +5,9 @@
 //   node scripts/flow/_pruebas/maqueta_cortes_v2.js todos [--j 5]          (todos, en paralelo)
 //   node scripts/flow/_pruebas/maqueta_cortes_v2.js <esc>[,<esc>…] [carpeta extension-v2]
 // Cada corrida imprime «VEREDICTO <esc> OK|FALLA · …».
+// (0.7.0) COLA_FLOW_DOM=0311 → la MISMA Flow falsa en es-419 (los nombres del 03-11, el panel que sólo abre, las capas con
+//   fondo, el submenú de «Descargar» y las trampas: variante_flow.js). Sin la variable, la de siempre (es), igual byte a byte.
+//   En las dos: el idioma anotado UNA vez; en es, ningún sustituto; en es-419, ninguna trampa tocada
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -36,13 +39,15 @@ if (MODO === 'todos' || MODO.includes(',')) {
   Promise.all(Array.from({ length: J }, uno)).then(() => {
     const malos = lista.filter((m) => !/ OK/.test(res[m].split('\n')[0]));
     lista.forEach((m) => console.log(res[m]));
-    console.log(`\n${lista.length - malos.length}/${lista.length} OK` + (malos.length ? ' · FALLAN: ' + malos.join(', ') : ''));
+    console.log(`\n${lista.length - malos.length}/${lista.length} OK` + (malos.length ? ' · FALLAN: ' + malos.join(', ') : '') + (process.env.COLA_FLOW_DOM ? ' · DOM ' + process.env.COLA_FLOW_DOM : ''));
     process.exit(malos.length ? 1 : 0);
   });
   return;
 }
 
 const { JSDOM } = require('C:/Users/user/Downloads/EdicionClaude/hyperframes/node_modules/.bun/jsdom@29.1.1/node_modules/jsdom');
+const V = require('./variante_flow.js');   // (0.7.0) es / es-419 según COLA_FLOW_DOM
+const L = V.L;
 const EXT = path.resolve(EXTARG) + path.sep;
 const T0 = Date.now();
 const seg = () => ((Date.now() - T0) / 1000).toFixed(1) + 's';
@@ -51,9 +56,11 @@ const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)
 const SELJ = JSON.parse(fs.readFileSync(EXT + 'selectores.json', 'utf8'));
 Object.assign(SELJ.tiempos, { poll_s: 1, pausa_entre_descargas_s: [0, 0], pausa_accion_s: [0, 0], pausa_entre_envios_s: [0, 0], timeout_imagen_s: 60, timeout_video_s: 60, timeout_selector_s: 6 });
 SELJ.ext.espera_arranque_s = 10;
+Object.assign(SELJ.ext, { variantes_video: 3, forzar_hl: false });   // (0.7.1 parte B) las pruebas viejas: video ×3 y sin la recarga ?hl=es (su tabs.update no navega)
 const V2J = JSON.parse(fs.readFileSync(EXT + 'selectores-v2.json', 'utf8'));
 const V2_REAL = clone(V2J);
 Object.assign(V2J, { llegada_estable_ms: 150, llegada_parcial_s: 3, eleccion_aviso_s: 1, tarjeta_rara_s: 3, puente: { url: 'http://127.0.0.1:1', reintento_s: 999, tick_s: 1, empuje_s: 0.3 } });
+V2J.reenvio_imagen_nada = false;   // (0.7.2 T3) los dudosos de IMAGEN como antes de T2 (el reenvío solo se prueba en rev_v2c/escenarios_pasajero.js)
 const MANIF = JSON.parse(fs.readFileSync(EXT + 'manifest.json', 'utf8'));
 const EXT_ID = crypto.createHash('sha256').update(Buffer.from(MANIF.key, 'base64')).digest('hex').slice(0, 32).replace(/./g, (c) => String.fromCharCode(97 + parseInt(c, 16)));
 const SRC_COMUN = fs.readFileSync(EXT + 'comun.js', 'utf8');
@@ -76,7 +83,8 @@ function nuevoCtx(nombre, tm) {
   CTXS.add(C);
   return C;
 }
-function avisarCambio(ch) { for (const C of CTXS) if (!C.muerta) for (const f of C.chLs) setTimeout(() => { if (!C.muerta) f(ch, 'local'); }, 0); }
+const TODO_LOG = new Set();   // (0.7.0) cada renglón que pasó por store.log
+function avisarCambio(ch) { if (ch.log) (ch.log.newValue || []).forEach((l) => TODO_LOG.add(l)); for (const C of CTXS) if (!C.muerta) for (const f of C.chLs) setTimeout(() => { if (!C.muerta) f(ch, 'local'); }, 0); }
 function storageDe(C) {
   return {
     local: {
@@ -136,7 +144,7 @@ function arrancarSW() {
   const chrome = {
     storage: storageDe(C),
     runtime: { id: EXT_ID, lastError: undefined, getManifest: () => ({ version: MANIF.version }), getURL: (p) => 'ext://' + p, onInstalled: lst([]), onStartup: lst([]), onMessage: lst(C.onMsg) },
-    tabs: { sendMessage: (tab, msg) => (C.muerta ? nunca() : aContenido(msg)), get: async (id) => ({ id, windowId: 1, active: true }), query: async () => [{ id: 7, windowId: 1, active: true, url: 'https://flow.google.com/project/x' }], update: async () => {} },
+    tabs: { sendMessage: (tab, msg) => (C.muerta ? nunca() : aContenido(msg)), get: async (id) => ({ id, windowId: 1, active: true }), query: async () => [{ id: 7, windowId: 1, active: true, url: V.url('https://flow.google.com/project/x') }], update: async () => {} },
     windows: { update: async () => {} },
     action: { setBadgeText: async (o) => { if (!C.muerta && BADGE[BADGE.length - 1] !== o.text) BADGE.push(o.text); }, setBadgeBackgroundColor: async () => {}, setTitle: async () => {} },
     sidePanel: { setPanelBehavior: async () => {} },
@@ -168,7 +176,7 @@ function reiniciarSW() {
 }
 
 // ---------------- la página de Flow (la de rev_maqueta.js) + ganchos por escenario
-const dom = new JSDOM(`<!doctype html><html><body>
+const dom = new JSDOM(V.html(`<!doctype html><html><body>
 <button aria-label="Activador de ajustes">tune</button>
 <div id="aj" hidden>
  <div role="radio" g="m" aria-checked="true">image Imagen</div><div role="radio" g="m" aria-checked="false">videocam Vídeo</div>
@@ -192,7 +200,7 @@ const dom = new JSDOM(`<!doctype html><html><body>
  <div class="ProseMirror" contenteditable="true"></div>
  <div id="costo">La generación consumirá 0 puntos</div>
  <button aria-label="Iniciar generación">arrow_forward</button>
-</div></body></html>`, { pretendToBeVisual: true, runScripts: 'outside-only', url: 'https://flow.google.com/project/25c52755-2314-493b-8349-f910aa55fc9d' });
+</div></body></html>`), { pretendToBeVisual: true, runScripts: 'outside-only', url: V.url('https://flow.google.com/project/25c52755-2314-493b-8349-f910aa55fc9d') });
 const W = dom.window;
 const d = W.document;
 const $ = (s) => d.querySelector(s);
@@ -216,13 +224,18 @@ W.Element.prototype.getBoundingClientRect = function () {
 };
 d.elementFromPoint = (x, y) => { const w = porCentro.get(x + ',' + y) || porCentro.get(Math.round(x) + ',' + Math.round(y)); const el = w && w.deref(); return el && el.isConnected && !oculto(el) ? el : null; };
 W.Element.prototype.scrollIntoView = function () {};
-Object.defineProperty(W.HTMLElement.prototype, 'innerText', { get() { return oculto(this) ? '' : this.textContent; } });
+Object.defineProperty(W.HTMLElement.prototype, 'innerText', { get() { return oculto(this) ? '' : L.nueva ? V.textoVisible(this, oculto) : this.textContent; } });   // (0.7.0) es-419: sin lo oculto, como Chrome
 const FLOW = { alEnviar: null, alEscribir: null, alMenu: null, reut: false, perderClic: false };
-let nEscrito = 0;
+let nEscrito = 0, selTodo = null;
+// (0.7.2.16) como el NAVEGADOR: después de selectAll (en un input, también su select()), insertText REEMPLAZA; si no, AGREGA al final
 d.execCommand = (cmd, ui, val) => {
   const a = d.activeElement;
+  if (cmd === 'selectAll') { selTodo = a; return true; }
   if (cmd !== 'insertText' || !a) return true;
-  if ('value' in a) a.value = val; else a.textContent = val;
+  const inp = 'value' in a;
+  const antes = selTodo === a || (inp && a.selectionStart === 0 && a.selectionEnd === a.value.length) ? '' : inp ? a.value : a.textContent;
+  selTodo = null;
+  if (inp) a.value = antes + val; else a.textContent = antes + val;
   if (a.classList && a.classList.contains('ProseMirror') && val && FLOW.alEscribir) FLOW.alEscribir(val, ++nEscrito);
   return true;
 };
@@ -242,33 +255,44 @@ function raton(p) {
   if (p.type === 'mouseReleased') { mk('mouseup'); mk('click'); }
 }
 const radioDe = (l) => [...d.querySelectorAll('[role=radio]')].find((r) => r.textContent.trim().endsWith(l));
-const marcado = (l) => radioDe(l).getAttribute('aria-checked') === 'true';
+const marcado = (l) => { const r = radioDe(l); return !!r && r.getAttribute('aria-checked') === 'true'; };   // (0.7.0) el radio puede no estar (duración según el modelo)
 let modelo = 'Nano Banana Pro';
-const costo = () => { $('#costo').textContent = 'La generación consumirá ' + (/Fast/.test(modelo) ? 20 : modelo === 'Veo 3.1 - Lite' ? 10 : 0) + ' puntos'; };
+// (0.7.1 parte B) el costo según modelo, resolución y duración (V.costoDe). Diferido: el panel es-419 redibuja duración y
+// resolución DESPUÉS del modelo; también se repinta con cada radio. La cuenta de la pestaña con saldo de sobra (no rota)
+const costo = () => setTimeout(() => { const r = V.marcados(d); $('#costo').textContent = L.costo(V.costoDe(modelo, r.res, r.dur)); }, 0);
+d.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[role=radio]')) costo(); });
+V.cuenta(d, { email: 'leaaroldan@gmail.com',   // (0.7.2.17 A1) la cuenta de fábrica (CF.CUENTAS_DEF)
+  nombre: 'Leandro', saldo: 1000, renueva: '20:42', avisar: (t) => NOTAS.push(seg() + ' ' + t) });
 const VERDAD = new Map();
 const GENS = new Map();
 const FAV = new Set();
 let gen = 0;
 const claveDeSrc = (s) => (/asb\/([\w-]+)=/.exec(s || '') || [0, ''])[1];
-$('[aria-label="Activador de ajustes"]').addEventListener('click', () => { $('#aj').toggleAttribute('hidden'); });
-d.querySelectorAll('[role=radio]').forEach((r) => r.addEventListener('click', () => { d.querySelectorAll(`[role=radio][g=${r.getAttribute('g')}]`).forEach((o) => o.setAttribute('aria-checked', String(o === r))); }));
-$('[aria-label="Seleccionar familia de modelos"]').addEventListener('click', () => {
-  const ops = marcado('Imagen') ? ['Nano Banana Pro', 'Nano Banana 2 Lite', 'Nano Banana 2.1'] : ['Veo 3.1 - Fast', 'Veo 3.1 - Lite', 'Veo 3.1 - Lite [Lower Priority]'];
-  $('#mm').innerHTML = ops.map((o) => `<div role="menuitem">${o}</div>`).join('');
-  $('#mm').querySelectorAll('[role=menuitem]').forEach((m) => m.addEventListener('click', () => { modelo = m.textContent; $('[aria-label="Seleccionar familia de modelos"]').textContent = modelo; $('#mm').hidden = true; costo(); }));
-  $('#mm').hidden = false;
-});
-d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#mm').hidden = true; $('#mt').hidden = true; } });
+if (!L.nueva) {   // la de siempre (es)
+  $('[aria-label="Activador de ajustes"]').addEventListener('click', () => { $('#aj').toggleAttribute('hidden'); });
+  d.querySelectorAll('[role=radio]').forEach((r) => r.addEventListener('click', () => { d.querySelectorAll(`[role=radio][g=${r.getAttribute('g')}]`).forEach((o) => o.setAttribute('aria-checked', String(o === r))); }));
+  $('[aria-label="Seleccionar familia de modelos"]').addEventListener('click', () => {
+    const ops = marcado('Imagen') ? ['Nano Banana Pro', 'Nano Banana 2 Lite', 'Nano Banana 2.1'] : ['Veo 3.1 - Fast', 'Veo 3.1 - Lite', 'Veo 3.1 - Lite [Lower Priority]'];
+    $('#mm').innerHTML = ops.map((o) => `<div role="menuitem">${o}</div>`).join('');
+    $('#mm').querySelectorAll('[role=menuitem]').forEach((m) => m.addEventListener('click', () => { modelo = m.textContent; $('[aria-label="Seleccionar familia de modelos"]').textContent = modelo; $('#mm').hidden = true; costo(); }));
+    $('#mm').hidden = false;
+  });
+} else {   // (0.7.0) es-419: panel que sólo abre, radios según el modelo, menús con ícono y capas con fondo (variante_flow.js)
+  V.ajustes({ d, marcado, getModelo: () => modelo, setModelo: (m) => { modelo = m; $('[aria-label="Seleccionar familia de modelos"]').textContent = m; costo(); } });
+  V.capas(d, (t) => NOTAS.push(seg() + ' ' + t));
+}
+// (0.7.0) es-419: un Escape SINTÉTICO no cierra nada (medido en el menú de la tarjeta); la tecla real, sí
+d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (!L.nueva || e.isTrusted)) { $('#mm').hidden = true; $('#mt').hidden = true; } });
 function chip(src) {
   const c = d.createElement('flow-image-ingredient-chip');
   // 27-10: como la Flow real (la «×» es un mat-icon «cancel» transparente hasta el hover, no un img[alt=cancel])
   c.innerHTML = `<button class="chip-container" aria-label="Ingrediente"><div class="chip-image-wrapper"><img alt="Imagen del ingrediente" class="chip-image" src="${src}"></div><div class="hover-icon-overlay" style="opacity:0"><mat-icon role="img" class="mat-icon hover-icon google-symbols" aria-hidden="true">cancel</mat-icon></div></button>`;
-  c.querySelector('mat-icon.hover-icon').addEventListener('click', (e) => { if (e.__cdp) { c.remove(); $('#inicio').innerHTML = 'Inicio'; } });
+  c.querySelector('mat-icon.hover-icon').addEventListener('click', (e) => { if (e.__cdp) { c.remove(); if ($('#inicio')) $('#inicio').innerHTML = L.inicio; } });
   $('#chips').appendChild(c);
 }
 function abrirLista(e) {
   if (!e.__cdp) return;
-  const recursos = [...d.querySelectorAll('#grilla img[data-media-id]')].map((i) => ({ src: i.src, t: i.alt, fav: !!i.closest('.tile').querySelector('[aria-label="Eliminar favorito"]') }));
+  const recursos = [...d.querySelectorAll('#grilla img[data-media-id]')].map((i) => ({ src: i.src, t: i.alt, fav: !!i.closest('.tile').querySelector('[aria-label="' + L.favSi + '"]') }));
   let lb = $('#lb');
   if (lb) lb.remove();
   lb = d.createElement('div');
@@ -279,41 +303,50 @@ function abrirLista(e) {
   lb.querySelectorAll('[role=option]').forEach((o) => o.addEventListener('click', (ev2) => {
     if (!ev2.__cdp) return;
     const b = d.createElement('button');
-    b.textContent = 'Añadir a petición';
+    b.textContent = L.confirmar;
     d.body.appendChild(b);
     b.addEventListener('click', (ev3) => {
       if (!ev3.__cdp) return;
       const src = o.querySelector('img').src;
       chip(src);
-      if (marcado('Fotogramas') && marcado('Vídeo')) $('#inicio').innerHTML = `<img src="${src}">Inicio`;
+      if (marcado('Fotogramas') && marcado(L.video)) $('#inicio').innerHTML = `<img src="${src}">${L.inicio}`;
       b.remove();
       lb.remove();
     });
   }));
 }
 $('#inicio').addEventListener('click', abrirLista);
-$('[aria-label="Añadir ingredientes a ventana para peticiones"]').addEventListener('click', abrirLista);
+$('[aria-label="' + L.ingrediente + '"]').addEventListener('click', abrirLista);
 let nMenu = 0;
 function menuTarjeta(tile) {
   const img = tile.querySelector('img[data-media-id]');
   const vid = tile.querySelector('video');
   if (FLOW.alMenu) FLOW.alMenu(tile, ++nMenu);
+  const anadir = () => { chip(img.src); if (marcado('Fotogramas') && marcado(L.video)) $('#inicio').innerHTML = `<img src="${img.src}">${L.inicio}`; };
+  const elegir = () => {
+    const k = claveDeSrc(img ? img.src : vid && vid.getAttribute('src'));
+    setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), 120);
+  };
+  if (L.nueva) {   // (0.7.0) es-419: el menú medido; «Descargar ▸» abre un SUBMENÚ aparte (SIN VER: lo que trae; variante_flow.js)
+    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : ['270p GIF animado', 'Tamaño original', '4K 50 ' + L.unidad], anadir, alElegir: elegir,
+      fav: () => { const b = tile.querySelector('[aria-label="' + L.favNo + '"]'); if (b) { MAQ++; b.click(); MAQ--; } } });
+    return;
+  }
   $('#mt').innerHTML = (img ? '<div role="menuitem" id="an">add Añadir a la petición</div>' : '') + '<div role="menuitem" id="de">download Descargar</div>';
   $('#mt').hidden = false;
-  if (img) $('#an').addEventListener('click', () => { chip(img.src); if (marcado('Fotogramas') && marcado('Vídeo')) $('#inicio').innerHTML = `<img src="${img.src}">Inicio`; $('#mt').hidden = true; });
+  if (img) $('#an').addEventListener('click', () => { anadir(); $('#mt').hidden = true; });
   $('#de').addEventListener('click', () => {
     $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : '<div role="menuitem">720p Tamaño original</div>';
     $('#mt').querySelectorAll('[role=menuitem]').forEach((q) => q.addEventListener('click', () => {
       $('#mt').hidden = true;
-      const k = claveDeSrc(img ? img.src : vid && vid.getAttribute('src'));
-      setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), 120);
+      elegir();
     }));
   });
 }
 d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="Más opciones"]'); if (b) menuTarjeta(b.closest('.tile')); });
-d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="Marcar como favorito"]'); if (b) { b.setAttribute('aria-label', 'Eliminar favorito'); b.textContent = 'favorite'; } });
-d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="Reutilizar petición"]'); if (b) $('.ProseMirror').textContent = b.closest('.tile').__prompt || ''; });
-const botones = () => '<button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button>' + (FLOW.reut ? '<button aria-label="Reutilizar petición">reuse</button>' : '');
+d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="' + L.favNo + '"]'); if (b) { b.setAttribute('aria-label', L.favSi); b.textContent = 'favorite'; } });
+d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="' + L.reutilizar + '"]'); if (b && b.closest('.tile')) $('.ProseMirror').textContent = b.closest('.tile').__prompt || ''; });
+const botones = () => `<button aria-label="${L.favNo}">favorite_border</button><button aria-label="Más opciones">more</button>` + (FLOW.reut ? `<button aria-label="${L.reutilizar}">reuse</button>` : '');
 function marcador(g, i) { const t = d.createElement('div'); t.className = 'tile'; t.innerHTML = '<span>12 %</span><button aria-label="Más opciones">more</button>'; t.__g = g; t.__i = i; return t; }
 const RECHAZO_TXT = 'No se pudo generar: infringe nuestras políticas';
 function completar(g) {
@@ -330,11 +363,11 @@ function completar(g) {
   });
   G.listo = true;
   G.tListo = Date.now();
-  if (!pl.rechazo && !G.video && FAV.has(G.prompt)) setTimeout(() => { const b = G.tiles[1].querySelector('[aria-label="Marcar como favorito"]'); if (b) { MAQ++; b.click(); MAQ--; } }, 600);
+  if (!pl.rechazo && !G.video && FAV.has(G.prompt)) setTimeout(() => { const b = G.tiles[1].querySelector('[aria-label="' + L.favNo + '"]'); if (b) { MAQ++; b.click(); MAQ--; } }, 600);
 }
 $('[aria-label="Iniciar generación"]').addEventListener('click', (e) => {
   if (!e.__cdp) { NOTAS.push('CLIC NO REAL en enviar'); return; }
-  const video = marcado('Vídeo');
+  const video = marcado(L.video);
   const prompt = $('.ProseMirror').textContent;
   const g = ++gen;
   const info = { g, t: seg(), ms: Date.now(), vuelo: [...GENS.values()].filter((x) => !x.listo).length + 1, video, prompt, modelo, x3: marcado('x3'), r916: marcado('9:16'),
@@ -393,8 +426,8 @@ async function recargar() {
   }
   $('.ProseMirror').textContent = '';
   $('#chips').innerHTML = '';
-  $('#inicio').innerHTML = 'Inicio';
-  for (const s of ['#aj', '#mm', '#mt']) $(s).hidden = true;
+  $('#inicio').innerHTML = L.inicio;
+  for (const s of ['#aj', '#mm', '#mt', '#panel-cuenta', ...(L.nueva ? ['#sub'] : [])]) $(s).hidden = true;   // (0.7.0) es-419: también el submenú · (0.7.1) y el panel de la cuenta
   [...d.querySelectorAll('#lb, [data-cola-flow]')].forEach((x) => x.remove());
   delete W.__colaFlow2;
   nuevaInstancia();
@@ -597,12 +630,16 @@ const E = {
       'Alcanzaste tu límite diario de generaciones', 'Llegaste al límite de generaciones de hoy', 'Límite alcanzado', 'Superaste la cuota', 'Too many requests', "You've reached your daily limit",
       'Usage limit reached', "Verify it's you", 'Confirma que eres tú', 'No tienes suficientes créditos', 'Inténtalo de nuevo más tarde', 'Vuelve a intentarlo más tarde', 'Volvé a intentarlo más tarde',
       'Try again later', 'Rate limit exceeded', 'Vuelve a intentarlo mañana'];
-    const no = ['La generación consumirá 0 puntos', '12 %', 'Generando…', 'Imagen generada', 'Generated image', 'Veo 3.1 - Lite [Lower Priority]', 'Nano Banana 2.1', 'Descarga iniciada',
+    const no = ['La generación consumirá 0 puntos', 'La generación usará 0 créditos', 'La generación usará 10 créditos', '12 %', 'Generando…', 'Imagen generada', 'Generated image', 'Veo 3.1 - Lite [Lower Priority]', 'Nano Banana 2.1', 'Descarga iniciada',
       'Se añadió a la petición', 'No se pudo generar: infringe nuestras políticas', 'Algo salió mal', 'Reutilizar petición', 'Añadir a la petición', 'Política de privacidad', 'Inténtalo de nuevo.',
       // (v2c H8) contadores y textos de cuenta que NO son un aviso: una raíz suelta (credit, limit, quota, robot…) los frenaría para siempre
       'Créditos: 120', 'Créditos de IA restantes: 1.200', 'Puntos disponibles: 80', 'Unlimited generations', 'Generaciones ilimitadas', 'Límite de 500 caracteres', 'Character limit: 1,000', 'Tu cuenta de Google',
       'Gestionar tu cuenta', 'Manage your Google Account', 'Account settings', 'Tu plan: Google AI Pro', 'Tu suscripción incluye 12.500 créditos', 'Ver planes', 'Contenido restringido', 'Verifica tu correo',
       'Signed in as leandro', 'Quitar de la petición', 'Imagen de referencia',
+      // (0.7.0) los nombres es-419 (03-11) de la página: ninguno es un aviso de cuenta
+      'Volver a usar la instrucción', 'Agregar a la instrucción', 'Agregar a Favoritos', 'Quitar de favoritos', 'Botón de configuración', 'Configuración', 'Página principal',
+      'Detalles de la cuenta', 'Más opciones para el proyecto', 'Opciones para filtrar y ordenar', 'Agregar menú de contenido multimedia', 'Ayuda sobre el producto',
+      'Agregar ingredientes al cuadro de instrucción', 'Expandir la instrucción', 'Enviar lote a la papelera', 'Intercambiar el primer y el último marco', 'Iniciar', 'Finalizar', 'Omni 1.1 Flash',
       // (v2c H8, repar. 2) límites del PROMPT: no son de la cuenta (un freno total por esto para toda la corrida)
       'Se ha superado el límite de caracteres del prompt', 'Superaste el límite de caracteres', 'Límite de generaciones simultáneas: 3', 'Character limit exceeded', 'Se ha alcanzado el límite de 4 imágenes de referencia'];
     for (const s of si) chequeo(cuenta.some((x) => n(s).includes(x)), 'CUENTA no detecta «' + s + '»');
@@ -621,7 +658,7 @@ const E = {
   async 'cuenta-antes'() {   // aparece mientras prepara el envío 2 (antes del clic)
     await cargar({ ugc: 4 });
     let a = null;
-    FLOW.alEscribir = (v, n) => { if (n === 2 && !a) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Inténtalo de nuevo más tarde.'); };
+    FLOW.alEscribir = (v, n) => { if (n === 2 && !a) a = aviso('status', 'Tu cuenta ha sido suspendida temporalmente. Inténtalo de nuevo más tarde.'); };   // (0.7.2 T3) era «actividad inusual»: ahora es BLOQUEO (no freno)
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso puesto');
     if (!a) return '';
@@ -635,7 +672,7 @@ const E = {
   async 'cuenta-despues'() {   // aparece en el mismo clic de envío 1
     await cargar({ ugc: 4 });
     let a = null;
-    FLOW.alEnviar = (g) => (g === 1 ? { alClic: () => { a = aviso('alert', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); } } : null);
+    FLOW.alEnviar = (g) => (g === 1 ? { alClic: () => { a = aviso('alert', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } } : null);
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso puesto');
     if (!a) return '';
@@ -648,7 +685,7 @@ const E = {
   async 'cuenta-descarga'() {   // aparece al abrir el menú de la 1.ª bajada
     await cargar({ ugc: 2 });
     let a = null;
-    FLOW.alMenu = (t, n) => { if (n === 1) a = aviso('status', 'Has alcanzado el límite de uso diario. Vuelve mañana.'); };
+    FLOW.alMenu = (t, n) => { if (n === 1) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); };
     await panel('empezar');
     await hasta(() => a, 40e3, 'aviso puesto');
     if (!a) return '';
@@ -668,9 +705,17 @@ const E = {
     await recargar();
     await hasta(() => estado() === 'pausa' && /recarg/i.test(run().msg || ''), 8e3, 'en pausa tras recargar');
     const a = aviso('', '', { html: '<b>Detectamos actividad inusual.</b> Para continuar, verificá que sos vos.' });
-    // (26-10 v2d, H3) tras una recarga la pausa es SÓLO PANEL: el puente se rechaza y sigue Leandro, desde el panel
-    const rp = await puente('seguir');
-    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir tras la recarga: ' + JSON.stringify(rp));
+    // (27-10 v2o) antes (26-10 v2d, H3): tras una recarga, SÓLO PANEL. Regla 27-10 ~13:40: tras una recarga el puente SIGUE,
+    // pero acá hay un DESAFÍO a la vista. (27-10 v2p, coordinador) el desafío es sólo de Leandro, como con el dudoso: el
+    // puente se RECHAZA DE ENTRADA (Seguir y Empezar), aunque el freno de cuenta todavía no esté anotado. 0 clics/envíos/bajadas.
+    let rechazo = '';
+    for (const acc of ['seguir', 'empezar']) {
+      const rp = await puente(acc);
+      chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo ' + acc + ' con un desafío a la vista tras la recarga: ' + JSON.stringify(rp));
+      rechazo = String((rp && rp.error) || '').slice(0, 70);
+    }
+    await esperar(1500);
+    quietoTras(a, 'puente tras recarga con el desafío');
     const r = await panel('seguir');
     chequeo(r && r.ok, 'el panel debería poder pedir Seguir tras la recarga: ' + JSON.stringify(r));
     a.exacto = 'Detectamos actividad inusual. Para continuar, verificá que sos vos.';
@@ -678,14 +723,14 @@ const E = {
     await seguirPanelHastaFin(a, 'tras recargar', 150e3);
     chequeo(ENVIOS.length === 4 && BAJADO.length === 12, 'tras seguir: envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length);
     verdadOk();
-    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length;
+    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length + ' · puente: ' + rechazo;
   },
   async 'cuenta-dialogo'() {   // un diálogo modal «límite» con 2 en vuelo
     await cargar({ ugc: 4 });
     await panel('empezar');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
     await esperar(300);
-    const a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Límite alcanzado</h2><p>Llegaste al límite diario de generaciones. Volvé a intentarlo mañana.</p><button>Entendido</button>' });
+    const a = aviso('dialog', '', { attrs: { 'aria-modal': 'true' }, html: '<h2>Verifica que eres tú</h2><p>Detectamos actividad inusual en tu cuenta. Volvé a intentarlo mañana.</p><button>Entendido</button>' });
     await frenoDeCuenta(a, 'diálogo');
     await seguirPanelHastaFin(a, 'diálogo');
     verdadOk();
@@ -696,7 +741,7 @@ const E = {
     await panel('empezar');
     await hasta(() => ENVIOS.length === 3, 30e3, '3 en vuelo');
     await esperar(800);
-    const a = aviso('status', 'Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.');
+    const a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.');
     await frenoDeCuenta(a, '3 en vuelo');
     await esperar(11000);   // los 3 terminan en Flow mientras está congelado
     quietoTras(a, '3 en vuelo (congelado 11 s)');
@@ -755,8 +800,10 @@ const E = {
     aviso('status', 'Tu video se guardó en la galería');
     await hasta(() => ENVIOS.length === 2, 30e3, '2 envíos');
     chequeo(estado() !== 'pausa', 'un aviso que no suena a error pausó: ' + run().msg);
-    const casos = [['status', 'Se produjo un error. Inténtalo de nuevo.', '', false], ['status', 'Uy, hubo un problema al procesar tu solicitud.', '', true],
-      ['dialog', '', '<h2>Novedades de Flow</h2><p>Ahora podés organizar tus proyectos en carpetas.</p><button>Entendido</button>', true]];
+    // (27-10 v2o, regla de Leandro 27-10 ~13:40: Claude sigue «también tras un error nuevo») el DESCONOCIDO y la ventana modal
+    // ya NO son sólo panel: pausa suave que el puente sigue (antes `true` = H4 26-10). Siguen exigiendo 0 envíos en la pausa.
+    const casos = [['status', 'Se produjo un error. Inténtalo de nuevo.', '', false], ['status', 'Uy, hubo un problema al procesar tu solicitud.', '', false],
+      ['dialog', '', '<h2>Novedades de Flow</h2><p>Ahora podés organizar tus proyectos en carpetas.</p><button>Entendido</button>', false]];
     for (const [rol, texto, html, solo] of casos) {
       await esperar(300);
       const a = aviso(rol, texto, html ? { html, attrs: { 'aria-modal': 'true' } } : {});
@@ -808,7 +855,7 @@ const E = {
     verdadOk();
     return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length;
   },
-  async 'dudoso-nunca'() {   // nunca llegan: sigue bloqueado; el puente no lo resuelve; Leandro sí (fila = saltear)
+  async 'dudoso-nunca'() {   // nunca llegan: sigue bloqueado (nunca por tiempo); (27-10 v2m) el puente lo saltea (= 1.er toque del panel) y no lo reenvía sin mirar Flow
     await cargar({ broll: 2, ugc: 1 });
     FLOW.alEnviar = (g) => (g === 1 ? { marcadores: 'nunca' } : null);
     const [b1, b2, u1] = items();
@@ -821,10 +868,12 @@ const E = {
     await hasta(() => AVISOS.some((x) => x.id === 'colaflow-dudoso'), 15e3, 'aviso del dudoso');
     await esperar(3000);
     chequeo(envDe(b2, false) === 0 && envDe(u1, true) === 0 && estado() === 'espera' && /resolvelo para seguir con los videos/.test(run().msg || ''), 'se desbloqueó solo: ' + estado() + ' · ' + run().msg);
+    // (27-10 v2m) antes: el puente NO podía tocar un dudoso (lo salteaba Leandro en el panel). Ahora `alternar` del puente = saltear
+    // (el 1.er toque del panel) y el 2.º toque del puente (salteado → pendiente = REENVÍO) se rechaza: reenviarlo pide mirar Flow
     let r = await puente('alternar', { item: b1.id });
-    chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el puente resolvió un dudoso: ' + JSON.stringify(r));
-    r = await panel('alternar', { item: b1.id });
-    chequeo(r && r.ok, 'alternar del panel: ' + JSON.stringify(r));
+    chequeo(r && r.ok && r.estado === 'saltear', 'alternar del puente (saltear el dudoso): ' + JSON.stringify(r));
+    r = await puente('alternar', { item: b1.id });
+    chequeo(r && !r.ok && /fue DUDOSO/.test(r.error || ''), 'el 2.º alternar del puente reenvió un dudoso sin mirar Flow: ' + JSON.stringify(r));
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
     chequeo(envDe(b1, false) === 1 && envDe(b2, false) === 1 && envDe(b2, true) === 1 && envDe(u1, true) === 1, 'envíos por ítem');
     verdadOk();
@@ -929,13 +978,14 @@ const E = {
     FLOW.alEnviar = (g) => (g === 1 ? { texto: 'Procesando en cola prioritaria', dura: 30000 } : null);   // dura: que el texto viva > tarjeta_rara_s entre dos miradas
     await panel('empezar');
     await hasta(() => estado() === 'pausa' && /Procesando en cola prioritaria/.test(run().msg || ''), 30e3, 'pausa con el texto');
-    chequeo(AVISOS.some((x) => x.id === 'colaflow-error'), 'sin aviso');
-    chequeo(!!run().soloPanel, 'la tarjeta rara pausó SIN soloPanel (el puente podría seguir): ' + JSON.stringify(run().soloPanel));
+    chequeo(AVISOS.some((x) => x.id === 'colaflow-rara'), 'sin aviso');   // (0.7.2 T1, §2.13) la clave de la pausa por tarjeta rara es «rara» (antes «error»)
+    // (27-10 v2o, regla 27-10 ~13:40: error nuevo → el puente sigue) antes H4 26-10: la tarjeta rara era SÓLO PANEL
+    chequeo(!run().soloPanel, 'la tarjeta rara pausó SÓLO PANEL (la regla 27-10 deja seguir al puente): ' + JSON.stringify(run().soloPanel));
+    const n0 = ENVIOS.length;
     await esperar(8000);
-    const rp = await puente('seguir');   // H4 (26-10 v2d): una tarjeta rara es SÓLO PANEL
-    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente pudo seguir una pausa por tarjeta rara: ' + JSON.stringify(rp));
-    const rl = await panel('seguir');
-    chequeo(rl && rl.ok, 'seguir del panel: ' + JSON.stringify(rl));
+    chequeo(ENVIOS.length === n0, 'mandó en la pausa por la tarjeta rara: +' + (ENVIOS.length - n0));
+    const rp = await puente('seguir');
+    chequeo(rp && rp.ok, 'el puente no pudo seguir una pausa por tarjeta rara: ' + JSON.stringify(rp));
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length);
     verdadOk();
@@ -958,7 +1008,7 @@ const E = {
     const k2 = prog(b2.id).g_img.ordenKeys[1];   // Leandro: ❤ en Flow a la 2.ª
     const r = await panel('elegir', { item: b1.id, n: 3 });
     chequeo(r && r.ok, 'elegir del panel: ' + JSON.stringify(r));
-    const fav = d.querySelector(`img[data-media-id="${k2.replace(/^m:/, '')}"]`).closest('.tile').querySelector('[aria-label="Marcar como favorito"]');
+    const fav = d.querySelector(`img[data-media-id="${k2.replace(/^m:/, '')}"]`).closest('.tile').querySelector('[aria-label="' + L.favNo + '"]');
     MAQ++; fav.click(); MAQ--;
     await hasta(() => estado() === 'terminado', 90e3, 'terminado');
     for (const [it, k] of [[b1, k1], [b2, k2]]) {
@@ -1000,7 +1050,7 @@ const E = {
   'orden-a1': () => ordenC6({ aLaVez: 1 }),
   'orden-rechazo': () => ordenC6({ aLaVez: 3, rechazo: true }),
   'orden-dudoso': () => ordenC6({ aLaVez: 3, dudoso: true }),
-  async 'claude-elige'() {   // «Claude elige» APAGADO por defecto: el puente no elige ni lo prende; Leandro lo prende en el panel
+  async 'claude-elige'() {   // «Claude elige» APAGADO por defecto: apagado, el puente no elige; (0.7.2.16) lo prenden el panel Y el puente
     await cargar({ broll: 2 });
     FAV.clear();   // nadie toca ❤
     const [b1, b2] = items();
@@ -1010,10 +1060,15 @@ const E = {
     chequeo(f.claude_elige === false, '/estado claude_elige por defecto: ' + f.claude_elige);
     let r = await puente('elegir', { item: b1.id, n: 2 });
     chequeo(r && !r.ok && r.error === 'Claude elige: apagado en el panel', 'elegir del puente con el botón apagado: ' + JSON.stringify(r));
-    r = await puente('claude_elige', { si: true });
-    chequeo(r && !r.ok && /panel/.test(r.error || '') && !store.claudeElige, 'el puente prendió «Claude elige»: ' + JSON.stringify(r));
     await esperar(3000);
     chequeo(!ENVIOS.some((e) => e.video) && !prog(b1.id).elegida && !prog(b2.id).elegida, 'eligió con el botón apagado');
+    // (0.7.2.16, Leandro 12-11 «claude hace todo») el PUENTE lo prende y lo apaga; queda en el registro
+    r = await puente('claude_elige', { si: true });
+    chequeo(r && r.ok && store.claudeElige === true, '0.7.2.16: el puente no prendió «Claude elige»: ' + JSON.stringify(r));
+    chequeo((store.log || []).some((l) => /🤖 Claude elige: prendido \(Claude, puente\)/.test(l)), '0.7.2.16: «Claude elige» prendido por el puente no quedó en el registro');
+    r = await puente('claude_elige', { si: false });
+    chequeo(r && r.ok && store.claudeElige === false, '0.7.2.16: el puente no apagó «Claude elige»: ' + JSON.stringify(r));
+    chequeo((store.log || []).some((l) => /🤖 Claude elige: apagado \(Claude, puente\)/.test(l)), '0.7.2.16: «Claude elige» apagado por el puente no quedó en el registro');
     r = await panel('claude_elige', { si: true });
     chequeo(r && r.ok && store.claudeElige === true, 'el panel no prendió «Claude elige»: ' + JSON.stringify(r));
     f = await SW.actual.ctx.foto();
@@ -1035,7 +1090,7 @@ const E = {
       chequeo(ev.length === 1 && ev[0].inicio === k.replace(/^m:/, ''), it.id + ': el video no salió de la elegida ' + k + ' → ' + JSON.stringify(ev.map((e) => e.inicio)));
     }
     verdadOk();
-    return 'apagado: puente rechazado ×2 · prender por el puente: rechazado · prendido: elige · panel: siempre';
+    return 'apagado: puente rechazado ×2 · el puente lo prende y lo apaga (registro) · prendido: elige · panel: siempre';
   },
   async 'timeout-parcial'() {   // imagen: llegan 2 de 3 y la 3.ª queda en curso → al vencer, pausa; se va → sigue con 2
     await cargar({ broll: 1 });
@@ -1060,10 +1115,18 @@ const E = {
   try {
     if (!E[MODO]) throw new Error('escenario desconocido: ' + MODO);
     CF = require(EXT + 'comun.js');
-    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0], bajarVideos: true, bajarImagenes: true };   // (0.7.2.13) también el camino de BAJAR la imagen elegida (viene apagado)   // (0.6.1 v2q) prueban el camino de BAJAR: la opción, prendida
     if (MODO !== 'frases') { arrancarSW(); nuevaInstancia(); await esperar(400); }
     resumen = await E[MODO]();
     if (MODO !== 'frases') chequeo(!NOTAS.some((n) => /NO REAL/.test(n)), 'clic no real');
+    if (MODO !== 'frases') {   // (0.7.0) el idioma UNA vez por pestaña (también tras recargar); es = ningún sustituto; es-419 = ninguna trampa
+      const LOGS = [...TODO_LOG];
+      const idioma = LOGS.filter((l) => l.includes('🌐 Flow en lang'));
+      chequeo(idioma.length === 1 && idioma[0].includes(L.nueva ? '«es-419»' : '«(sin lang)»'), 'el idioma se anotó ' + idioma.length + ' veces: ' + idioma.join(' | '));
+      if (!L.nueva) chequeo(!LOGS.some((l) => /🔎 .*sustituto/.test(l)), 'es: se usó un sustituto: ' + LOGS.filter((l) => /🔎 .*sustituto/.test(l)).join(' | '));
+      else if (ENVIOS.length) chequeo(LOGS.some((l) => l.includes('🔎 sel.ajustes.css: sustituto n.º 1')), 'es-419: el botón de ajustes no salió por su sustituto');
+      chequeo(!NOTAS.some((n) => /TRAMPA/.test(n)), 'tocó una trampa: ' + NOTAS.filter((n) => /TRAMPA/.test(n)).join(' | '));
+    }
   } catch (e) {
     FALLAS.push('EXCEPCIÓN ' + (e && e.stack));
   }
@@ -1072,6 +1135,7 @@ const E = {
     console.log('NOTAS ' + NOTAS.join(' | ').slice(0, 1500));
     console.log('NOTAS bajado: ' + BAJADO.map((b) => b.final.split('/').pop() + '@' + b.t).join(' '));
   }
+  if (L.nueva) console.log('DOM', L.nombre);
   console.log(`VEREDICTO ${MODO} ${FALLAS.length ? 'FALLA' : 'OK'} · ${resumen || ''}` + (FALLAS.length ? '\n  - ' + [...new Set(FALLAS)].slice(0, 12).join('\n  - ') : ''));
   process.exit(0);
 })();

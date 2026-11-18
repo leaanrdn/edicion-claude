@@ -1,0 +1,133 @@
+{
+ "ref": "S13",
+ "n_planos": 34,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "consultorio médico",
+   "elementos": [
+    "escritorio de madera",
+    "biblioteca",
+    "diploma enmarcado",
+    "ventana"
+   ],
+   "planos": [
+    1,
+    2,
+    6,
+    8,
+    10,
+    11,
+    13,
+    15,
+    16,
+    18,
+    20,
+    22,
+    23,
+    26,
+    27,
+    30,
+    32,
+    34
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "dormitorio nocturno",
+   "elementos": [
+    "cama",
+    "luz de noche"
+   ],
+   "planos": [
+    3,
+    9,
+    25
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "dormitorio claro pareja",
+   "elementos": [
+    "cortina",
+    "mesita con reloj"
+   ],
+   "planos": [
+    19
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "baño",
+   "elementos": [
+    "inodoro",
+    "paredes oscuras"
+   ],
+   "planos": [
+    4
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "mesa de cocina con café",
+   "elementos": [
+    "mesa de madera",
+    "taza",
+    "ventana"
+   ],
+   "planos": [
+    7
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "cocina mesada granito",
+   "elementos": [
+    "mesada de granito",
+    "cafetera",
+    "tostadora"
+   ],
+   "planos": [
+    21,
+    24,
+    33
+   ]
+  }
+ ],
+ "sin_espacio": [
+  5,
+  12,
+  14,
+  17,
+  28,
+  29,
+  31
+ ],
+ "dudosos": [
+  {
+   "plano": 3,
+   "razon": "cama con cabecero de madera; podría ser C"
+  },
+  {
+   "plano": 9,
+   "razon": "cama oscura con lámpara; podría ser B o C"
+  },
+  {
+   "plano": 25,
+   "razon": "cuarto oscuro con ventana nocturna; podría ser B"
+  },
+  {
+   "plano": 7,
+   "razon": "cocina distinta o la misma que F"
+  },
+  {
+   "plano": 4,
+   "razon": "figura 3D sobre baño de fondo; podría ser sin espacio"
+  },
+  {
+   "plano": 31,
+   "razon": "producto sobre mesa de madera, encuadre REC; sin lugar"
+  }
+ ],
+ "notas": "Médico/pareja siempre en A; el 3D del P4 está superpuesto a un baño real; dormitorios con distinta luz podrían ser el mismo."
+}

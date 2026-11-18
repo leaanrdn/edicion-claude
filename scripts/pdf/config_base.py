@@ -112,7 +112,8 @@ def main():
         cfg = json.loads(out.read_text(encoding="utf-8"))
     else:
         cfg = {
-            "out": str(DL / f"MENTRA-{tit.replace(' / ', '-').replace(' ', '')}-PRODUCCION.pdf").replace("\\", "/"),
+            # 06-11 (H70): el nombre del archivo usa lo de ANTES de « · » («H70 · réplicas de Lean» → MENTRA-H70-PRODUCCION.pdf)
+            "out": str(DL / f"MENTRA-{tit.split(' · ')[0].replace(' / ', '-').replace(' ', '')}-PRODUCCION.pdf").replace("\\", "/"),
             "pie": f"EdicionClaude · Mentra Labs · {tit} · doc de producción",
             "titulo": f"MENTRA — {tit} · doc de producción",
             "subtitulo": f"Las <b>{len(ps)} piezas</b> de {T}. COMPLETAR: de dónde vienen y qué se replica.",

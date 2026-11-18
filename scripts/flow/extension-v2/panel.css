@@ -1,60 +1,138 @@
+/* Cola Flow v2 — panel lateral (~400 px). Lo primero que se lee es el ESTADO (lámpara + palabra + motivo).
+   Colores con significado: ROJO = sólo vos seguís (freno de cuenta) · ÁMBAR = mirá Flow / tocá algo · VERDE = anda o
+   salió · gris = nada que hacer. Los rellenos fuertes quedan para lo que pide tu mano; lo demás va en tinte suave.
+   Contrastes medidos (WCAG 2.2): texto ≥ 4.5:1, bordes de campo / lámparas / foco ≥ 3:1, en claro y en oscuro. */
 :root {
-  --fondo: #ffffff; --texto: #1a1a1a; --suave: #666; --borde: #d6d6d6; --caja: #f4f4f4;
-  --oro: #c8941e; --ok: #2e7d32; --mal: #c62828; --azul: #1565c0;
+  --fondo: #ffffff; --texto: #1a1a1a; --suave: #595959; --apagado: #9a9a9a; --borde: #d6d6d6; --linea: #8a8a8a; --caja: #f3f3f3;
+  --oro: #c8941e; --oro-suave: #fbf0d8; --oro-lampara: #a8740a;
+  --ok: #2e7d32; --ok-suave: #e4f1e5; --ok-tx: #1b5e20;
+  --mal: #c62828; --mal-suave: #fbe7e7; --mal-tx: #c62828; --mal-tx2: #a61b1b;
+  --azul: #1565c0; --azul-tx: #1565c0; --foco: #1a1a1a;
+  --letra: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --letra-chica: "Segoe UI Variable Small", "Segoe UI", system-ui, sans-serif;
+  --letra-grande: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --fondo: #1e1e1e; --texto: #eeeeee; --suave: #aaa; --borde: #444; --caja: #2a2a2a; }
+  :root {
+    --fondo: #1e1e1e; --texto: #eeeeee; --suave: #ababab; --apagado: #707070; --borde: #444; --linea: #7c7c7c; --caja: #2a2a2a;
+    --oro-suave: #3b3120; --oro-lampara: #d9a43a; --ok-suave: #1f3a22; --ok-tx: #9fd8a2;
+    --mal-suave: #44201f; --mal-tx: #ff8a80; --mal-tx2: #ffaaa3; --azul-tx: #7cb8f5; --foco: #eeeeee;
+  }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }   /* que «hidden» gane aunque la clase ponga display (p. ej. .fila) */
-body { margin: 0; padding: 10px; font: 13px/1.35 system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+body { margin: 0; padding: 10px; font: 13px/1.4 var(--letra); background: var(--fondo); color: var(--texto); }
 header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.chip { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--caja); color: var(--suave); }
-.chip.on { background: var(--ok); color: #fff; }
-.tabs { display: flex; gap: 4px; margin-bottom: 6px; }
-.tabs button { flex: 1; border-radius: 6px 6px 0 0; }
-.tabs button.on { background: var(--texto); color: var(--fondo); }
-textarea { width: 100%; resize: vertical; font: 12px/1.35 ui-monospace, monospace; padding: 6px; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); color: var(--texto); }
+header b { font-weight: 600; }
+.chip { font: 11px/1.4 var(--letra-chica); padding: 2px 8px; border-radius: 10px; background: var(--caja); color: var(--suave); }
+.chip.on { background: var(--ok-suave); color: var(--ok-tx); }   /* puente bien = tranquilo; no compite con el estado */
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- ESTADO: lámpara + palabra + motivo */
+.estado { position: relative; margin: 0 0 4px; padding: 7px 10px 8px 30px; border-radius: 8px; background: var(--caja); min-height: 18px; }
+.estado::before { content: ''; position: absolute; left: 11px; top: 12px; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--linea); }
+.estado .nombre { display: block; font: 600 15px/1.3 var(--letra-grande); }
+.estado .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* «: » sólo para el lector de pantalla */
+.estado .motivo { display: block; margin-top: 1px; }
+.est-corriendo::before, .est-terminado::before { background: var(--ok); box-shadow: none; }
+.est-pausa.con-msg::before, .est-cortado::before, .est-espera::before { background: var(--oro-lampara); box-shadow: none; }
+.est-frenado::before { border-radius: 2px; background: var(--mal); box-shadow: none; }   /* cuadrado = frenada (no sólo color) */
+.est-pausa.con-msg, .est-cortado { background: var(--oro-suave); }   /* pausa automática: mirá Flow y tocá Seguir */
+.estado.espera { background: var(--oro); color: #1a1a1a; }   /* espera tu mano: relleno fuerte */
+.estado.espera::before { background: #1a1a1a; }
+.estado.frenado { background: var(--mal); color: #fff; }   /* frenada con motivo y sin cartel */
+.estado.frenado::before { background: #fff; }
+/* con el cartel a la vista, el color ya está arriba: la línea de estado queda neutra (sólo su lámpara) */
+#cartel:not([hidden]) ~ #estado { background: var(--caja); color: var(--texto); }
+#cartel:not([hidden]) ~ #estado.espera::before { background: var(--oro-lampara); }
+#cartel:not([hidden]) ~ #estado.frenado::before { background: var(--mal); }
+/* «qué pasa en Flow» pegado abajo del estado: una sola tarjeta, del mismo color */
+#estado:has(+ #enFlow:not([hidden])) { margin-bottom: 0; border-radius: 8px 8px 0 0; padding-bottom: 2px; }
+#enFlow { margin: 0 0 6px; padding: 0 10px 7px 30px; border-radius: 0 0 8px 8px; background: var(--caja); color: var(--texto); font-variant-numeric: tabular-nums; }
+.est-pausa.con-msg + #enFlow, .est-cortado + #enFlow { background: var(--oro-suave); }
+.estado.espera + #enFlow { background: var(--oro); color: #1a1a1a; }
+.estado.frenado + #enFlow { background: var(--mal); color: #fff; }
+#cartel:not([hidden]) ~ #enFlow { background: var(--caja); color: var(--texto); }
+
+/* ---------------------------------------------------------------- elegir (tu mano): ámbar */
+#elegir .op { display: flex; gap: 4px; align-items: center; margin: 4px 0 6px; }
+#elegir .op b { margin-right: 4px; padding: 2px 8px; border-radius: 9px; background: var(--oro); color: #1a1a1a; font-weight: 700; }
+#elegir button { min-width: 32px; padding: 3px 0; font-weight: 700; }
+
+/* ---------------------------------------------------------------- controles */
 .fila { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
 .ancho { flex: 1; display: flex; gap: 4px; align-items: center; }
 .ancho input { flex: 1; min-width: 0; }
-input, select { font: inherit; padding: 3px 5px; border: 1px solid var(--borde); border-radius: 5px; background: var(--fondo); color: var(--texto); }
+input, select { font: inherit; padding: 3px 5px; border: 1px solid var(--linea); border-radius: 5px; background: var(--fondo); color: var(--texto); }
 button, .boton { font: inherit; padding: 4px 10px; border: 1px solid var(--borde); border-radius: 6px; background: var(--caja); color: var(--texto); cursor: pointer; }
-button:disabled { opacity: .45; cursor: default; }
-.prim { background: var(--azul); color: #fff; border-color: var(--azul); }
+button:not(:disabled):hover, .boton:hover { border-color: var(--linea); }
+button:disabled { cursor: default; background: transparent; color: var(--apagado); border-color: var(--borde); }   /* inerte de verdad: sin relleno ni color de marca */
+.prim { background: transparent; color: var(--azul-tx); border-color: var(--azul); }   /* Cargar: secundario (el primario es Empezar) */
 .ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-.mal { color: var(--mal); }
-.mando { justify-content: space-between; }
-.interruptor[aria-pressed="true"] { background: var(--oro); color: #1a1a1a; border-color: var(--oro); font-weight: 700; }
-.estado { margin: 6px 0; padding: 6px 8px; border-radius: 6px; background: var(--caja); min-height: 18px; }
-.estado.espera { background: var(--oro); color: #1a1a1a; font-weight: 600; }
-.estado.frenado { background: var(--mal); color: #fff; }
+.mal { color: var(--mal-tx); }
+.mando { justify-content: space-between; margin-top: 8px; }
+/* con un cartel arriba, lo que hay que tocar es su Seguir: Empezar no se ofrece en verde */
+#cartel:not([hidden]) ~ .mando .ok:not(:disabled) { background: var(--caja); color: var(--texto); border-color: var(--borde); }
+/* interruptores: una llavecita dibujada (posición + relleno), el texto «sí/no» no cambia */
+.interruptor { display: inline-flex; align-items: center; gap: 7px; }
+.interruptor::before { content: ''; flex: none; width: 22px; height: 12px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--linea);
+  background: radial-gradient(circle at 6px 6px, var(--linea) 3.5px, transparent 4px); }
+.interruptor[aria-pressed="true"] { font-weight: 600; }
+.interruptor[aria-pressed="true"]::before { box-shadow: none; background: radial-gradient(circle at 16px 6px, var(--fondo) 3.5px, transparent 4px), var(--texto); }
+
+/* ---------------------------------------------------------------- cuentas: la de esta pestaña se lee, las otras quedan atrás */
+.cuentas { margin: 6px 0; font: 12px/1.45 var(--letra-chica); font-variant-numeric: tabular-nums; font-variant-emoji: text; }   /* ⚠ ⏳ (0.7.2) en el color del texto */
+.cuentas .actual { color: var(--texto); font-weight: 500; }
+.cuentas .mal { color: var(--mal-tx); font-weight: 600; }
+
+/* ---------------------------------------------------------------- cargar bloques (con la corrida viva, Cargar está apagado: la caja se achica) */
+.tabs { display: flex; gap: 4px; margin: 10px 0 0; border-bottom: 1px solid var(--borde); }
+.tabs button { flex: 1; border-radius: 6px 6px 0 0; border-bottom: 0; color: var(--suave); }
+.tabs button.on { background: var(--fondo); color: var(--texto); font-weight: 600; box-shadow: inset 0 2px 0 var(--texto); }
+section { padding-top: 6px; }
+textarea { width: 100%; resize: vertical; font: 12px/1.35 ui-monospace, monospace; padding: 6px; border: 1px solid var(--linea); border-radius: 6px; background: var(--fondo); color: var(--texto); }
+body.vivo textarea { height: 48px; }
 .nota { color: var(--suave); font-size: 12px; }
-.nota.mal { color: var(--mal); font-weight: 600; }
-#elegir .op { display: flex; gap: 4px; align-items: center; margin: 4px 0; }
-#elegir .op b { min-width: 40px; color: var(--oro); }
-#elegir button { min-width: 32px; padding: 3px 0; font-weight: 700; }
-#lista { list-style: none; margin: 6px 0; padding: 0; }
-#lista li { display: grid; grid-template-columns: 38px 1fr auto; gap: 6px; padding: 4px 2px; border-bottom: 1px solid var(--borde); cursor: pointer; }
-#lista li .et { font-weight: 700; }
-#lista li .tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#lista li .hs { grid-column: 2 / 4; color: var(--suave); font-size: 11px; }
-#lista li .es { font-size: 11px; padding: 1px 6px; border-radius: 8px; background: var(--caja); }
-#lista li.hecho .es { background: var(--ok); color: #fff; }
-#lista li.espera .es { background: var(--oro); color: #1a1a1a; }
-#lista li.error .es, #lista li.parado .es { background: var(--mal); color: #fff; }
-#lista li.dudoso .es { background: var(--oro); color: #1a1a1a; font-weight: 700; }
-/* cartel fijo arriba: rojo = freno de cuenta · ámbar = pausa sólo-panel / dudosos */
-.cartel { position: sticky; top: 0; z-index: 5; margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
-.cartel.rojo { background: #c62828; color: #fff; }
+.nota.mal { color: var(--mal-tx); font-weight: 600; }
+#resumen { margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- lista: el título se lee entero; el estado de cada fila, por peso */
+#lista { list-style: none; margin: 4px 0 6px; padding: 0; border-top: 1px solid var(--borde); }
+#lista li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 2px 6px; align-items: start; padding: 6px 2px 6px 6px; border-bottom: 1px solid var(--borde); cursor: pointer; }
+#lista li:hover { background: var(--caja); }
+#lista li .et { font-weight: 700; font-variant-numeric: tabular-nums; }
+#lista li .tx { overflow-wrap: anywhere; }
+#lista li .hs { grid-column: 2 / 4; color: var(--suave); font: 11px/1.4 var(--letra-chica); font-variant-numeric: tabular-nums; font-variant-emoji: text; }   /* 👤 en gris, no en color */
+#lista li .es { justify-self: end; font: 11px/1.4 var(--letra-chica); padding: 1px 7px; border: 1px solid transparent; border-radius: 9px; background: var(--caja); white-space: nowrap; font-variant-numeric: tabular-nums; font-variant-emoji: text; }
+#lista li.pendiente .es { background: transparent; border-color: var(--borde); color: var(--suave); }   /* vacío = no empezó */
+#lista li.hecho .es { background: var(--ok-suave); color: var(--ok-tx); }   /* listo: tranquilo */
+#lista li.espera .es, #lista li.dudoso .es { background: var(--oro); color: #1a1a1a; font-weight: 700; }   /* pide tu mano */
+#lista li.espera, #lista li.dudoso { box-shadow: inset 3px 0 0 var(--oro); }   /* «tocá su fila»: la fila se ve desde lejos */
+#lista li.error .es, #lista li.parado .es, #lista li.invalido .es { background: var(--mal-suave); color: var(--mal-tx2); font-weight: 600; }   /* tinte: el rojo lleno es del cartel */
+#lista li.saltear, #lista li.salteado, #lista li.endisco { color: var(--suave); }   /* atenuado sin bajar de 4.5:1 (antes opacity .5) */
+#lista li.saltear .es, #lista li.salteado .es, #lista li.endisco .es { background: transparent; border-color: var(--borde); color: var(--suave); }
+
+/* ---------------------------------------------------------------- cartel fijo arriba: rojo = freno de cuenta · ámbar = pausa sólo-panel / dudosos */
+.cartel { position: sticky; top: 0; z-index: 5; margin: 0 0 8px; padding: 9px 12px 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.cartel.rojo { background: var(--mal); color: #fff; }
 .cartel.ambar { background: var(--oro); color: #1a1a1a; }
-.cartel .tit { display: block; font-size: 14px; font-weight: 800; }
-.cartel .flow { margin: 4px 0; padding: 4px 6px; border-radius: 5px; background: rgba(0, 0, 0, .22); font-style: italic; word-break: break-word; max-height: 7.5em; overflow: auto; }
-.cartel .pie { margin: 4px 0 0; justify-content: space-between; }
-.cartel #cartelAccion, .cartel .acc { font-weight: 700; }
-.cartel #cartelFilas > div + div { margin-top: 6px; }
-.cartel button { background: #fff; color: #1a1a1a; border-color: #fff; font-weight: 800; }
-#lista li.saltear, #lista li.salteado, #lista li.endisco { opacity: .5; }
+.cartel .tit { display: block; font: 700 15px/1.3 var(--letra-grande); font-variant-emoji: text; font-variant-numeric: tabular-nums; }
+.cartel .flow { margin: 5px 0 4px; padding: 5px 8px; border-radius: 5px; background: rgba(0, 0, 0, .22); font-style: italic; word-break: break-word; max-height: 7.5em; overflow: auto; }
+.cartel .largo { margin: 3px 0 0; font-size: 12.5px; }   /* (lugar para 0.7.2: el motivo largo visible) */
+.cartel .pie { margin: 6px 0 0; justify-content: space-between; flex-wrap: nowrap; }
+.cartel #cartelAccion, .cartel .acc { font-weight: 600; }
+.cartel .acc { margin-top: 2px; }
+.cartel #cartelFilas > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(0, 0, 0, .2); }
+.cartel button { flex: none; padding: 5px 16px; background: #fff; color: #1a1a1a; border-color: #fff; font-weight: 700; }
+.cartel.rojo :focus-visible { outline-color: #fff; }
+.cartel.ambar :focus-visible { outline-color: #1a1a1a; }
+
 pre#log { max-height: 220px; overflow: auto; font-size: 11px; white-space: pre-wrap; background: var(--caja); padding: 6px; border-radius: 6px; }
-details { margin: 6px 0; }
-summary { cursor: pointer; color: var(--suave); }
+details { margin: 4px 0; }
+summary { padding: 4px 0; cursor: pointer; color: var(--suave); }   /* ≥ 24 px de alto para el dedo/mouse */
+/* (0.7.2 T1, BRIEF §2.13) el motivo largo de la pausa, visible en el cartel (no sólo en el hover). (T3.5) el tamaño y el margen
+   son los de la revisión UI (.cartel .largo de arriba); de la 0.7.2 quedan el interlineado y el corte de palabras largas */
+.cartel .largo { line-height: 1.35; word-break: break-word; }
+/* (0.7.2 T3.5) el estado de la fila puede ser largo en la 0.7.2 («⏳ fallo pasajero de Flow (no cobra): reintento k de n a las HH:MM»):
+   con el nowrap de la revisión se pasaba del ancho y el título quedaba en 0 px → corta renglón a partir de ~36ch */
+#lista li .es { white-space: normal; max-width: 36ch; text-align: right; overflow-wrap: anywhere; }

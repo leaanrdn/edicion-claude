@@ -125,6 +125,14 @@ def extraer(video, hasta):
                          "cara_cy": round((b_ + (L[1].y) * ch * sc) / H, 4),
                          "frente": frente,
                          "boca": [round(bx0 / W, 4), round(by0 / H, 4), round(bx1 / W, 4), round(by1 / H, 4)]})
+            if bs:
+                # mirada de los OJOS (07-11, para «habla a cámara»): + = hacia la derecha de la imagen / arriba.
+                # Se GUARDA para calibrar; habla_camara.py todavía no la usa en la decisión.
+                g_ = lambda k: float(bs.get(k, 0))  # noqa: E731
+                fila["ojo_h"] = round(((g_("eyeLookOutLeft") + g_("eyeLookInRight"))
+                                       - (g_("eyeLookInLeft") + g_("eyeLookOutRight"))) / 2, 4)
+                fila["ojo_v"] = round(((g_("eyeLookUpLeft") + g_("eyeLookUpRight"))
+                                       - (g_("eyeLookDownLeft") + g_("eyeLookDownRight"))) / 2, 4)
             break
         g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
         if prev_gray is not None:

@@ -1,0 +1,2176 @@
+{
+ "H29": {
+  "conteos": {
+   "ad1": {
+    "nec": {
+     "aroll": 1,
+     "broll": 0,
+     "imagen": 0
+    },
+    "peg": {
+     "aroll": 1,
+     "broll": 0,
+     "imagen": 0
+    },
+    "dist": {
+     "aroll": 1,
+     "broll": 0,
+     "imagen": 0
+    },
+    "listo": 2,
+    "desc": 2,
+    "mp4": 2,
+    "usados": 13,
+    "dur": 86.3
+   },
+   "ad3": {
+    "nec": {
+     "aroll": 0,
+     "broll": 21,
+     "imagen": 21
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 24,
+     "imagen": 21
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 21,
+     "imagen": 21
+    },
+    "listo": 18,
+    "desc": 21,
+    "mp4": 21,
+    "usados": 8,
+    "dur": 52.833
+   },
+   "ad5": {
+    "nec": {
+     "aroll": 11,
+     "broll": 16,
+     "imagen": 18
+    },
+    "peg": {
+     "aroll": 11,
+     "broll": 26,
+     "imagen": 19
+    },
+    "dist": {
+     "aroll": 11,
+     "broll": 16,
+     "imagen": 17
+    },
+    "listo": 26,
+    "desc": 37,
+    "mp4": 37,
+    "usados": 11,
+    "dur": 55.2
+   },
+   "ad6": {
+    "nec": {
+     "aroll": 0,
+     "broll": 3,
+     "imagen": 3
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 1,
+     "imagen": 1
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 1,
+     "imagen": 1
+    },
+    "listo": 1,
+    "desc": 1,
+    "mp4": 1,
+    "usados": 7,
+    "dur": 42.1
+   },
+   "ad7": {
+    "nec": {
+     "aroll": 9,
+     "broll": 18,
+     "imagen": 20
+    },
+    "peg": {
+     "aroll": 10,
+     "broll": 19,
+     "imagen": 24
+    },
+    "dist": {
+     "aroll": 9,
+     "broll": 18,
+     "imagen": 19
+    },
+    "listo": 26,
+    "desc": 36,
+    "mp4": 36,
+    "usados": 9,
+    "dur": 59.9
+   }
+  },
+  "etiquetas_agentes": {
+   "aroll": 21,
+   "broll": 56,
+   "imagen": 58
+  },
+  "videos": 98,
+  "encargos": [
+   "a59fec56",
+   "a9c36afd",
+   "abb3644e"
+  ],
+  "piezas_flow": 5,
+  "opt_comp": {
+   "envíos": 9020237.05,
+   "arranques": 578736.9,
+   "descargas": 6521206.375160257,
+   "coordinación": 7725218.29004854,
+   "pre-bitácora": 1146956.1666666665
+  },
+  "real": 52573245.32777773,
+  "etapas": {
+   "EDICION": 17262952.386111118,
+   "FLOW": 33027620.630555496,
+   "DOCS": 405415.8333333333,
+   "SISTEMA": 380753.4500000001,
+   "REFS": 1496503.0277777778
+  },
+  "flow_real": 33027620.630555496,
+  "flow_opt": 24992354.781875465,
+  "ed_real": 17262952.386111118,
+  "ed_opt": 15634815.702777784,
+  "ed": {
+   "n_piezas": 7,
+   "piezas": [
+    {
+     "T": "H29",
+     "pieza": "ad5",
+     "dur": 55.2,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 5,
+     "cierres": 6,
+     "base": 395006.8,
+     "rojo": 619012.8499999999,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H29",
+     "pieza": "ad1",
+     "dur": 86.3,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 0,
+     "cierres": 0,
+     "base": 414652.05,
+     "rojo": 0.0,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H29",
+     "pieza": "ad3",
+     "dur": 52.833,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 0,
+     "cierres": 0,
+     "base": 194959.00000000003,
+     "rojo": 0.0,
+     "corr": 0.0,
+     "relevo": 0.0
+    }
+   ]
+  },
+  "sistema": 380753.4500000001,
+  "resto": 1901918.861111111,
+  "pre": 1146956.1666666665,
+  "opt": 42529089.34576436,
+  "trop": {
+   "edición: coordinador sobre rojos": 1009123.8333333333,
+   "relevo · pestaña colgada / timeout": 982127.8999999997,
+   "reenvío · Veo: sin audio": 939291.8499999996,
+   "reenvío · AVISO actividad inusual": 779997.5500000002,
+   "reenvío · repegado (pegado fallido)": 767755.2999999999,
+   "relevo · contexto largo (corte)": 672126.4000000001,
+   "edición: rojo del cierre": 619012.8499999999,
+   "reenvío · ajuste «sin sonido»": 516087.25,
+   "SISTEMA: herramientas/reglas a mitad de tanda": 380753.4500000001,
+   "AVISO actividad inusual": 375801.39999999997,
+   "manejo de AVISO (coordinador)": 322460.1666666667,
+   "error de herramienta Chrome": 251909.79999999996,
+   "timeout de captura (Chrome)": 191647.8166666667,
+   "ajuste «sin sonido»": 146638.95,
+   "reenvío · política (rechazo)": 145449.55,
+   "reenvío · error operativo del agente": 46101.5,
+   "cupo cerrado (otro)": 43752.66666666667,
+   "activo no encontrado (avatar/imagen)": 31500.0,
+   "contexto largo (corte)": 24098.95,
+   "pestaña colgada / timeout": 22262.2,
+   "portapapeles: sin turno / freno": 18861.16666666667,
+   "error operativo del agente": 13957.449999999997,
+   "Veo: sin audio": 9843.800000000003
+  },
+  "trop_total": 8310561.8,
+  "variacion": 1733594.1820133673,
+  "cat": {
+   "ED|coordinador": 12285714.98611111,
+   "COORD|base": 5038684.338888886,
+   "PRE|pre-bitácora": 1146956.1666666665,
+   "DESC|coordinador": 2040986.2500000002,
+   "TROPIEZO|portapapeles: sin turno / freno": 18861.16666666667,
+   "TROPIEZO|edición: coordinador sobre rojos": 1009123.8333333333,
+   "OTRAS|DOCS": 405415.8333333333,
+   "TROPIEZO|SISTEMA: herramientas/reglas a mitad de tanda": 380753.4500000001,
+   "TROPIEZO|manejo de AVISO (coordinador)": 322460.1666666667,
+   "OTRAS|REFS": 1496503.0277777778,
+   "TROPIEZO|cupo cerrado (otro)": 43752.66666666667,
+   "TROPIEZO|timeout de captura (Chrome)": 191647.8166666667,
+   "TROPIEZO|error de herramienta Chrome": 251909.79999999996,
+   "ARRANQUE|base": 784640.9500000001,
+   "PROD|imagen": 4161341.300000001,
+   "TROPIEZO|ajuste «sin sonido»": 146638.95,
+   "PROD|aroll": 2251574.3000000003,
+   "TROPIEZO|AVISO actividad inusual": 375801.39999999997,
+   "TROPIEZO|reenvío · AVISO actividad inusual": 779997.5500000002,
+   "TROPIEZO|reenvío · repegado (pegado fallido)": 767755.2999999999,
+   "PROD|broll": 4457621.449999999,
+   "CIERRE|base": 682665.5,
+   "TROPIEZO|reenvío · error operativo del agente": 46101.5,
+   "TROPIEZO|error operativo del agente": 13957.449999999997,
+   "DESC|base": 4985742.158333332,
+   "TROPIEZO|activo no encontrado (avatar/imagen)": 31500.0,
+   "TROPIEZO|relevo · contexto largo (corte)": 672126.4000000001,
+   "TROPIEZO|Veo: sin audio": 9843.800000000003,
+   "TROPIEZO|reenvío · Veo: sin audio": 939291.8499999996,
+   "TROPIEZO|reenvío · política (rechazo)": 145449.55,
+   "TROPIEZO|relevo · pestaña colgada / timeout": 982127.8999999997,
+   "TROPIEZO|contexto largo (corte)": 24098.95,
+   "TROPIEZO|pestaña colgada / timeout": 22262.2,
+   "TROPIEZO|reenvío · ajuste «sin sonido»": 516087.25,
+   "AJENO|editor": 1175736.55,
+   "ED|editor": 1004617.8499999996,
+   "TROPIEZO|edición: rojo del cierre": 619012.8499999999,
+   "ED|otros agentes": 2344482.8666666667
+  },
+  "agentes": [
+   {
+    "id": "aea1824f",
+    "desc": "Map H73 Flow+edit pipeline scripts",
+    "pestana": "?",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T15:29:35.467Z",
+    "eqm": 466367.7083333333,
+    "pre": true
+   },
+   {
+    "id": "a9c36afd",
+    "desc": "Flow H29 pestaña 1",
+    "pestana": "p1",
+    "rol": "base",
+    "pegar": 25,
+    "desde": "2026-11-11T16:00:03.661Z",
+    "eqm": 3761991.600000002,
+    "pre": false
+   },
+   {
+    "id": "a59fec56",
+    "desc": "Flow H29 pestaña 2",
+    "pestana": "p2",
+    "rol": "base",
+    "pegar": 26,
+    "desde": "2026-11-11T16:00:06.295Z",
+    "eqm": 2065958.9500000002,
+    "pre": false
+   },
+   {
+    "id": "a7782f9a",
+    "desc": "Editor H29 ad2",
+    "pestana": "?",
+    "rol": "ajeno (editor con etapa FLOW por su pedido)",
+    "pegar": 0,
+    "desde": "2026-11-11T16:13:55.340Z",
+    "eqm": 795227.4500000001,
+    "pre": false
+   },
+   {
+    "id": "ac5c3f9e",
+    "desc": "Editor H29 ad4",
+    "pestana": "?",
+    "rol": "ajeno (editor con etapa FLOW por su pedido)",
+    "pegar": 0,
+    "desde": "2026-11-11T16:13:57.774Z",
+    "eqm": 380509.1,
+    "pre": false
+   },
+   {
+    "id": "ac4a8d5b",
+    "desc": "Flow H29 descargas pestaña 3",
+    "pestana": "p3",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T19:07:16.628Z",
+    "eqm": 1493943.45,
+    "pre": false
+   },
+   {
+    "id": "abb3644e",
+    "desc": "Flow H29 p2 relevo ad7 b-roll",
+    "pestana": "p2",
+    "rol": "encargo nuevo",
+    "pegar": 21,
+    "desde": "2026-11-11T19:13:56.191Z",
+    "eqm": 1793335.5500000005,
+    "pre": false
+   },
+   {
+    "id": "a02a7cdf",
+    "desc": "Flow H29 p1 relevo ad5 b-roll",
+    "pestana": "p1",
+    "rol": "relevo · contexto largo (corte)",
+    "pegar": 39,
+    "desde": "2026-11-11T19:20:18.368Z",
+    "eqm": 3733920.55,
+    "pre": false
+   },
+   {
+    "id": "af8e98d6",
+    "desc": "Flow H29 descargas relevo",
+    "pestana": "p3",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T19:28:03.771Z",
+    "eqm": 528589.2500000001,
+    "pre": false
+   },
+   {
+    "id": "ae53cad3",
+    "desc": "Flow H29 p2 videos ad7",
+    "pestana": "p2",
+    "rol": "relevo · contexto largo (corte)",
+    "pegar": 19,
+    "desde": "2026-11-11T19:30:39.508Z",
+    "eqm": 2029189.8000000003,
+    "pre": false
+   },
+   {
+    "id": "a3ca7d87",
+    "desc": "Flow H29 descargas b-roll",
+    "pestana": "p3",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T19:40:40.829Z",
+    "eqm": 1473008.95,
+    "pre": false
+   },
+   {
+    "id": "a781fa01",
+    "desc": "Flow H29 descargas r3",
+    "pestana": "tab771534488",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T20:04:06.999Z",
+    "eqm": 740804.45,
+    "pre": false
+   },
+   {
+    "id": "a40a473b",
+    "desc": "Flow H29 p1 ad5 sin sonido",
+    "pestana": "p1",
+    "rol": "relevo · pestaña colgada / timeout",
+    "pegar": 3,
+    "desde": "2026-11-11T20:07:34.888Z",
+    "eqm": 747497.85,
+    "pre": false
+   },
+   {
+    "id": "a0ce5a9a",
+    "desc": "Flow p1: ad1 b1 + downloads",
+    "pestana": "p1",
+    "rol": "relevo · pestaña colgada / timeout",
+    "pegar": 2,
+    "desde": "2026-11-11T21:10:02.329Z",
+    "eqm": 1185816.85,
+    "pre": false
+   },
+   {
+    "id": "a658a917",
+    "desc": "Flow p2: ad3 misma persona",
+    "pestana": "p2",
+    "rol": "relevo · pestaña colgada / timeout",
+    "pegar": 22,
+    "desde": "2026-11-11T21:10:06.314Z",
+    "eqm": 3005401.1999999983,
+    "pre": false
+   }
+  ],
+  "medido": "2026-11-11T18:55"
+ },
+ "H70": {
+  "conteos": {
+   "ad1": {
+    "nec": {
+     "aroll": 7,
+     "broll": 0,
+     "imagen": 1
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 0,
+     "imagen": 0
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 0,
+     "imagen": 0
+    },
+    "listo": 0,
+    "desc": 0,
+    "mp4": 0,
+    "usados": 7,
+    "dur": 42.467
+   },
+   "ad2": {
+    "nec": {
+     "aroll": 6,
+     "broll": 0,
+     "imagen": 0
+    },
+    "peg": {
+     "aroll": 4,
+     "broll": 0,
+     "imagen": 0
+    },
+    "dist": {
+     "aroll": 3,
+     "broll": 0,
+     "imagen": 0
+    },
+    "listo": 3,
+    "desc": 3,
+    "mp4": 3,
+    "usados": 6,
+    "dur": 45.233
+   },
+   "ad3": {
+    "nec": {
+     "aroll": 7,
+     "broll": 0,
+     "imagen": 1
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 0,
+     "imagen": 0
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 0,
+     "imagen": 0
+    },
+    "listo": 0,
+    "desc": 0,
+    "mp4": 0,
+    "usados": 7,
+    "dur": 43.4
+   },
+   "ad4": {
+    "nec": {
+     "aroll": 7,
+     "broll": 9,
+     "imagen": 16
+    },
+    "peg": {
+     "aroll": 22,
+     "broll": 13,
+     "imagen": 20
+    },
+    "dist": {
+     "aroll": 7,
+     "broll": 9,
+     "imagen": 16
+    },
+    "listo": 31,
+    "desc": 0,
+    "mp4": 8,
+    "usados": 7,
+    "dur": 42.0
+   },
+   "ad5": {
+    "nec": {
+     "aroll": 0,
+     "broll": 15,
+     "imagen": 15
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 29,
+     "imagen": 26
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 15,
+     "imagen": 15
+    },
+    "listo": 32,
+    "desc": 1,
+    "mp4": 18,
+    "usados": 0,
+    "dur": 49.79499999999999
+   },
+   "ad6": {
+    "nec": {
+     "aroll": 8,
+     "broll": 0,
+     "imagen": 3
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 0,
+     "imagen": 0
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 0,
+     "imagen": 0
+    },
+    "listo": 0,
+    "desc": 0,
+    "mp4": 0,
+    "usados": 8,
+    "dur": 42.8
+   },
+   "ad7": {
+    "nec": {
+     "aroll": 7,
+     "broll": 0,
+     "imagen": 2
+    },
+    "peg": {
+     "aroll": 8,
+     "broll": 0,
+     "imagen": 0
+    },
+    "dist": {
+     "aroll": 5,
+     "broll": 0,
+     "imagen": 0
+    },
+    "listo": 7,
+    "desc": 0,
+    "mp4": 0,
+    "usados": 7,
+    "dur": 41.633
+   }
+  },
+  "etiquetas_agentes": {
+   "aroll": 15,
+   "broll": 24,
+   "imagen": 31
+  },
+  "videos": 54,
+  "encargos": [
+   "aa40f4a8",
+   "ad7efbca",
+   "aea9989c",
+   "aeb54c17"
+  ],
+  "piezas_flow": 4,
+  "opt_comp": {
+   "envíos": 4661270.6,
+   "arranques": 771649.2000000001,
+   "descargas": 3593317.7985576927,
+   "coordinación": 4005668.742988132,
+   "pre-bitácora": 4933807.216666671
+  },
+  "real": 55211063.68194444,
+  "etapas": {
+   "EDICION": 17638242.909722228,
+   "DOCS": 643764.4166666666,
+   "ENTREGA": 369990.08333333343,
+   "SISTEMA": 1601255.6972222216,
+   "FLOW": 32623283.061111096,
+   "REFS": 2334527.513888889
+  },
+  "flow_real": 32623283.061111096,
+  "flow_opt": 17965713.558212496,
+  "ed_real": 17638242.909722228,
+  "ed_opt": 16423810.29305556,
+  "ed": {
+   "n_piezas": 6,
+   "piezas": [
+    {
+     "T": "H70",
+     "pieza": "ad4",
+     "dur": 42.0,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 4,
+     "cierres": 5,
+     "base": 1698048.75,
+     "rojo": 203698.45,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H70",
+     "pieza": "ad7",
+     "dur": 41.633,
+     "verde_1er_cierre": true,
+     "editores": 1,
+     "limpia": true,
+     "rojos_cierre": 0,
+     "cierres": 2,
+     "base": 1104843.0,
+     "rojo": 0.0,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H70",
+     "pieza": "ad2",
+     "dur": 45.233,
+     "verde_1er_cierre": true,
+     "editores": 1,
+     "limpia": true,
+     "rojos_cierre": 0,
+     "cierres": 2,
+     "base": 744277.95,
+     "rojo": 0.0,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H70",
+     "pieza": "ad5",
+     "dur": 49.79499999999999,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 1,
+     "cierres": 2,
+     "base": 592439.2999999999,
+     "rojo": 112832.25,
+     "corr": 0.0,
+     "relevo": 0.0
+    }
+   ]
+  },
+  "sistema": 1601255.6972222216,
+  "resto": 3348282.013888889,
+  "pre": 4933807.216666671,
+  "opt": 37737805.86515694,
+  "trop": {
+   "reenvío · Veo: sin audio": 2316667.75,
+   "reenvío · AVISO actividad inusual": 1901859.2499999998,
+   "SISTEMA: herramientas/reglas a mitad de tanda": 1601255.6972222216,
+   "reenvío · imagen rehecha (calidad)": 1328740.3499999996,
+   "manejo de AVISO (coordinador)": 1132487.166666667,
+   "reenvío · repegado (pegado fallido)": 968445.8250000001,
+   "reenvío · sin causa anotada": 946800.3000000002,
+   "edición: coordinador sobre rojos": 897901.916666667,
+   "edición: rojo del cierre": 316530.70000000007,
+   "reenvío · política (rechazo)": 264375.3,
+   "política (rechazo)": 190280.95,
+   "AVISO actividad inusual": 172559.84999999995,
+   "relevo · ajuste «sin sonido»": 164478.85,
+   "imagen rehecha (calidad)": 134469.45,
+   "Veo: sin audio": 110061.45000000003,
+   "timeout de captura (Chrome)": 62333.5,
+   "error operativo del agente": 9686.650000000001,
+   "error de herramienta Chrome": 2984.6999999999975
+  },
+  "trop_total": 12521919.655555556,
+  "variacion": 4951338.161231941,
+  "cat": {
+   "ED|coordinador": 10350169.43055556,
+   "OTRAS|DOCS": 643764.4166666666,
+   "OTRAS|ENTREGA": 369990.08333333343,
+   "TROPIEZO|SISTEMA: herramientas/reglas a mitad de tanda": 1601255.6972222216,
+   "PRE|pre-bitácora": 4933807.216666671,
+   "COORD|base": 5986784.227777778,
+   "DESC|coordinador": 722346.7500000001,
+   "TROPIEZO|manejo de AVISO (coordinador)": 1132487.166666667,
+   "TROPIEZO|edición: coordinador sobre rojos": 897901.916666667,
+   "OTRAS|REFS": 2334527.513888889,
+   "ARRANQUE|base": 1216663.75,
+   "PROD|imagen": 4056009.9000000027,
+   "TROPIEZO|reenvío · sin causa anotada": 946800.3000000002,
+   "PROD|aroll": 1917225.2750000004,
+   "TROPIEZO|reenvío · repegado (pegado fallido)": 968445.8250000001,
+   "TROPIEZO|política (rechazo)": 190280.95,
+   "PROD|broll": 2403353.4000000004,
+   "TROPIEZO|reenvío · AVISO actividad inusual": 1901859.2499999998,
+   "TROPIEZO|error de herramienta Chrome": 2984.6999999999975,
+   "TROPIEZO|reenvío · política (rechazo)": 264375.3,
+   "DESC|base": 1680861.2000000002,
+   "TROPIEZO|reenvío · Veo: sin audio": 2316667.75,
+   "TROPIEZO|reenvío · imagen rehecha (calidad)": 1328740.3499999996,
+   "TROPIEZO|error operativo del agente": 9686.650000000001,
+   "TROPIEZO|imagen rehecha (calidad)": 134469.45,
+   "TROPIEZO|timeout de captura (Chrome)": 62333.5,
+   "TROPIEZO|Veo: sin audio": 110061.45000000003,
+   "TROPIEZO|AVISO actividad inusual": 172559.84999999995,
+   "TROPIEZO|relevo · ajuste «sin sonido»": 164478.85,
+   "OTRAS|EDICION": 1934031.862500001,
+   "ED|editor": 4139609.0000000005,
+   "TROPIEZO|edición: rojo del cierre": 316530.70000000007
+  },
+  "agentes": [
+   {
+    "id": "ab75b590",
+    "desc": "Sonnet drives Flow: ad6 downloads + ad7",
+    "pestana": "tab771534078",
+    "rol": "base",
+    "pegar": 8,
+    "desde": "2026-11-10T17:34:31.154Z",
+    "eqm": 2343596.0500000007,
+    "pre": true
+   },
+   {
+    "id": "aa40f4a8",
+    "desc": "Flow: generar H70 ad4 (Pixar)",
+    "pestana": "tab771534090",
+    "rol": "base",
+    "pegar": 43,
+    "desde": "2026-11-10T18:57:51.018Z",
+    "eqm": 6898248.9,
+    "pre": false
+   },
+   {
+    "id": "aea9989c",
+    "desc": "Flow: b-roll H70 ad5 (Pixar)",
+    "pestana": "tab771534117",
+    "rol": "base",
+    "pegar": 35,
+    "desde": "2026-11-10T21:14:48.783Z",
+    "eqm": 4408871.6,
+    "pre": false
+   },
+   {
+    "id": "ad7efbca",
+    "desc": "Flow: completar y bajar H70 ad5",
+    "pestana": "tab771534128",
+    "rol": "base",
+    "pegar": 17,
+    "desde": "2026-11-10T22:22:02.162Z",
+    "eqm": 4987683.550000004,
+    "pre": false
+   },
+   {
+    "id": "aeb54c17",
+    "desc": "Flow H70 ad2 Omni + ad5 B7",
+    "pestana": "tab771534128",
+    "rol": "encargo nuevo",
+    "pegar": 7,
+    "desde": "2026-11-10T23:27:12.022Z",
+    "eqm": 1060405.3,
+    "pre": false
+   },
+   {
+    "id": "a0074b4f",
+    "desc": "Flow H71 ad4+ad6 images+aroll",
+    "pestana": "tab771534128",
+    "rol": "relevo · ajuste «sin sonido»",
+    "pegar": 18,
+    "desde": "2026-11-11T00:22:30.601Z",
+    "eqm": 1090177.35,
+    "pre": false
+   }
+  ],
+  "medido": "2026-11-11T18:55"
+ },
+ "H71": {
+  "conteos": {
+   "ad1": {
+    "nec": {
+     "aroll": 8,
+     "broll": 0,
+     "imagen": 2
+    },
+    "peg": {
+     "aroll": 9,
+     "broll": 0,
+     "imagen": 3
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 0,
+     "imagen": 2
+    },
+    "listo": 10,
+    "desc": 8,
+    "mp4": 0,
+    "usados": 8,
+    "dur": 46.933
+   },
+   "ad2": {
+    "nec": {
+     "aroll": 7,
+     "broll": 1,
+     "imagen": 3
+    },
+    "peg": {
+     "aroll": 9,
+     "broll": 1,
+     "imagen": 3
+    },
+    "dist": {
+     "aroll": 7,
+     "broll": 1,
+     "imagen": 3
+    },
+    "listo": 5,
+    "desc": 10,
+    "mp4": 1,
+    "usados": 8,
+    "dur": 41.933
+   },
+   "ad3": {
+    "nec": {
+     "aroll": 8,
+     "broll": 1,
+     "imagen": 7
+    },
+    "peg": {
+     "aroll": 11,
+     "broll": 1,
+     "imagen": 7
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 1,
+     "imagen": 7
+    },
+    "listo": 7,
+    "desc": 9,
+    "mp4": 1,
+    "usados": 8,
+    "dur": 42.667
+   },
+   "ad4": {
+    "nec": {
+     "aroll": 8,
+     "broll": 1,
+     "imagen": 2
+    },
+    "peg": {
+     "aroll": 8,
+     "broll": 2,
+     "imagen": 4
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 1,
+     "imagen": 2
+    },
+    "listo": 11,
+    "desc": 9,
+    "mp4": 1,
+    "usados": 8,
+    "dur": 50.133
+   },
+   "ad5": {
+    "nec": {
+     "aroll": 7,
+     "broll": 14,
+     "imagen": 15
+    },
+    "peg": {
+     "aroll": 8,
+     "broll": 14,
+     "imagen": 17
+    },
+    "dist": {
+     "aroll": 7,
+     "broll": 14,
+     "imagen": 15
+    },
+    "listo": 26,
+    "desc": 22,
+    "mp4": 14,
+    "usados": 7,
+    "dur": 44.0
+   },
+   "ad6": {
+    "nec": {
+     "aroll": 7,
+     "broll": 14,
+     "imagen": 15
+    },
+    "peg": {
+     "aroll": 7,
+     "broll": 17,
+     "imagen": 18
+    },
+    "dist": {
+     "aroll": 7,
+     "broll": 14,
+     "imagen": 15
+    },
+    "listo": 36,
+    "desc": 21,
+    "mp4": 14,
+    "usados": 7,
+    "dur": 41.3
+   },
+   "ad7": {
+    "nec": {
+     "aroll": 8,
+     "broll": 0,
+     "imagen": 5
+    },
+    "peg": {
+     "aroll": 15,
+     "broll": 0,
+     "imagen": 9
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 0,
+     "imagen": 5
+    },
+    "listo": 20,
+    "desc": 14,
+    "mp4": 0,
+    "usados": 8,
+    "dur": 40.133
+   }
+  },
+  "etiquetas_agentes": {
+   "aroll": 53,
+   "broll": 31,
+   "imagen": 49
+  },
+  "videos": 137,
+  "encargos": [
+   "a230d064",
+   "aab948f3",
+   "afe5dcab"
+  ],
+  "piezas_flow": 7,
+  "opt_comp": {
+   "envíos": 9219948.0,
+   "arranques": 578736.9,
+   "descargas": 9116380.340785258,
+   "coordinación": 7610770.61167745,
+   "pre-bitácora": 1106573.1166666665
+  },
+  "real": 57898376.030555524,
+  "etapas": {
+   "EDICION": 19851534.341666654,
+   "SISTEMA": 1186681.6138888884,
+   "FLOW": 34896406.68611109,
+   "DOCS": 460557.6666666667,
+   "REFS": 870252.5555555555,
+   "ENTREGA": 632943.1666666667
+  },
+  "flow_real": 34896406.68611109,
+  "flow_opt": 27632408.969129372,
+  "ed_real": 19851534.341666654,
+  "ed_opt": 16908558.563888878,
+  "ed": {
+   "n_piezas": 7,
+   "piezas": [
+    {
+     "T": "H71",
+     "pieza": "ad5",
+     "dur": 44.0,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 10,
+     "cierres": 11,
+     "base": 395505.6000000001,
+     "rojo": 713054.1000000001,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H71",
+     "pieza": "ad1",
+     "dur": 46.933,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 2,
+     "cierres": 3,
+     "base": 305008.39999999997,
+     "rojo": 1029173.7499999998,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H71",
+     "pieza": "ad2",
+     "dur": 41.933,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 2,
+     "cierres": 4,
+     "base": 622168.2000000002,
+     "rojo": 138978.65000000002,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H71",
+     "pieza": "ad7",
+     "dur": 40.133,
+     "verde_1er_cierre": true,
+     "editores": 1,
+     "limpia": true,
+     "rojos_cierre": 1,
+     "cierres": 4,
+     "base": 576219.2,
+     "rojo": 0.0,
+     "corr": 0.0,
+     "relevo": 0.0
+    }
+   ]
+  },
+  "sistema": 1186681.6138888884,
+  "resto": 1963753.388888889,
+  "pre": 1106573.1166666665,
+  "opt": 46504720.921907134,
+  "trop": {
+   "edición: rojo del cierre": 1881206.5000000005,
+   "SISTEMA: herramientas/reglas a mitad de tanda": 1186681.6138888884,
+   "edición: coordinador sobre rojos": 1061769.2777777778,
+   "reenvío · repegado (pegado fallido)": 1051802.2750000001,
+   "reenvío · pestaña colgada / timeout": 973010.8999999997,
+   "reenvío · AVISO actividad inusual": 560330.0,
+   "timeout de captura (Chrome)": 499228.95000000024,
+   "reenvío · sin causa anotada": 484177.8,
+   "relevo · ajuste «sin sonido»": 371275.05,
+   "relevo · pestaña colgada / timeout": 343245.7,
+   "AVISO actividad inusual": 264087.05,
+   "error operativo del agente": 258830.95,
+   "error de herramienta Chrome": 243054.23333333334,
+   "reenvío · imagen rehecha (calidad)": 205658.6,
+   "manejo de AVISO (coordinador)": 202771.83333333337,
+   "pestaña colgada / timeout": 117749.6,
+   "error de comando (scripts de Flow)": 15386.95,
+   "descarga repetida": 10533.5
+  },
+  "trop_total": 9730800.783333333,
+  "variacion": 1662854.3253150564,
+  "cat": {
+   "ED|coordinador": 12679496.263888888,
+   "TROPIEZO|SISTEMA: herramientas/reglas a mitad de tanda": 1186681.6138888884,
+   "PRE|pre-bitácora": 1106573.1166666665,
+   "COORD|base": 9578383.519444447,
+   "DESC|coordinador": 1793026.083333334,
+   "TROPIEZO|manejo de AVISO (coordinador)": 202771.83333333337,
+   "OTRAS|DOCS": 460557.6666666667,
+   "OTRAS|REFS": 870252.5555555555,
+   "TROPIEZO|edición: coordinador sobre rojos": 1061769.2777777778,
+   "OTRAS|ENTREGA": 632943.1666666667,
+   "TROPIEZO|error de herramienta Chrome": 243054.23333333334,
+   "ARRANQUE|base": 562895.4000000001,
+   "PROD|imagen": 5292622.749999999,
+   "TROPIEZO|error operativo del agente": 258830.95,
+   "PROD|aroll": 4145593.0749999993,
+   "TROPIEZO|timeout de captura (Chrome)": 499228.95000000024,
+   "TROPIEZO|AVISO actividad inusual": 264087.05,
+   "TROPIEZO|reenvío · AVISO actividad inusual": 560330.0,
+   "TROPIEZO|pestaña colgada / timeout": 117749.6,
+   "TROPIEZO|reenvío · sin causa anotada": 484177.8,
+   "PROD|broll": 3747233.75,
+   "DESC|base": 2924566.3000000007,
+   "TROPIEZO|descarga repetida": 10533.5,
+   "TROPIEZO|reenvío · repegado (pegado fallido)": 1051802.2750000001,
+   "TROPIEZO|error de comando (scripts de Flow)": 15386.95,
+   "TROPIEZO|relevo · ajuste «sin sonido»": 371275.05,
+   "TROPIEZO|relevo · pestaña colgada / timeout": 343245.7,
+   "TROPIEZO|reenvío · pestaña colgada / timeout": 973010.8999999997,
+   "TROPIEZO|reenvío · imagen rehecha (calidad)": 205658.6,
+   "CIERRE|base": 144369.3,
+   "ED|editor": 1898901.3999999997,
+   "TROPIEZO|edición: rojo del cierre": 1881206.5000000005,
+   "OTRAS|EDICION": 2330160.8999999994
+  },
+  "agentes": [
+   {
+    "id": "a184e05b",
+    "desc": "Flow H71 ad1 images+aroll",
+    "pestana": "tab771534128",
+    "rol": "base",
+    "pegar": 12,
+    "desde": "2026-11-10T23:55:09.729Z",
+    "eqm": 1534870.4000000004,
+    "pre": true
+   },
+   {
+    "id": "a0074b4f",
+    "desc": "Flow H71 ad4+ad6 images+aroll",
+    "pestana": "tab771534128",
+    "rol": "relevo · ajuste «sin sonido»",
+    "pegar": 18,
+    "desde": "2026-11-11T00:22:30.601Z",
+    "eqm": 1090177.35,
+    "pre": false
+   },
+   {
+    "id": "a16938b7",
+    "desc": "Flow H71 b-roll ad4 B1 + ad6",
+    "pestana": "tab771534128",
+    "rol": "relevo · ajuste «sin sonido»",
+    "pegar": 38,
+    "desde": "2026-11-11T00:53:13.185Z",
+    "eqm": 3517433.0999999987,
+    "pre": false
+   },
+   {
+    "id": "afe5dcab",
+    "desc": "Flow H71 ad7 Horacio pizarra",
+    "pestana": "tab771534128",
+    "rol": "encargo nuevo",
+    "pegar": 15,
+    "desde": "2026-11-11T01:25:28.449Z",
+    "eqm": 2482871.9,
+    "pre": false
+   },
+   {
+    "id": "a9b6f813",
+    "desc": "Flow H71 ad7 redo white board",
+    "pestana": "tab771534128",
+    "rol": "relevo · pestaña colgada / timeout",
+    "pegar": 9,
+    "desde": "2026-11-11T01:55:49.229Z",
+    "eqm": 1962307.7500000005,
+    "pre": false
+   },
+   {
+    "id": "a230d064",
+    "desc": "Flow H71 ad2+ad3 generation",
+    "pestana": "tab771534128",
+    "rol": "encargo nuevo",
+    "pegar": 30,
+    "desde": "2026-11-11T02:16:55.811Z",
+    "eqm": 5439347.249999999,
+    "pre": false
+   },
+   {
+    "id": "aab948f3",
+    "desc": "Flow H71 ad5 Jorge generation",
+    "pestana": "tab771534195",
+    "rol": "base",
+    "pegar": 41,
+    "desde": "2026-11-11T03:10:38.023Z",
+    "eqm": 6284284.000000002,
+    "pre": false
+   }
+  ],
+  "medido": "2026-11-11T18:55"
+ },
+ "H72": {
+  "conteos": {
+   "ad1": {
+    "nec": {
+     "aroll": 0,
+     "broll": 27,
+     "imagen": 28
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 36,
+     "imagen": 28
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 27,
+     "imagen": 27
+    },
+    "listo": 27,
+    "desc": 30,
+    "mp4": 27,
+    "usados": 0,
+    "dur": 46.875938
+   },
+   "ad2": {
+    "nec": {
+     "aroll": 9,
+     "broll": 0,
+     "imagen": 2
+    },
+    "peg": {
+     "aroll": 9,
+     "broll": 0,
+     "imagen": 2
+    },
+    "dist": {
+     "aroll": 9,
+     "broll": 0,
+     "imagen": 2
+    },
+    "listo": 9,
+    "desc": 9,
+    "mp4": 0,
+    "usados": 9,
+    "dur": 46.633
+   },
+   "ad3": {
+    "nec": {
+     "aroll": 0,
+     "broll": 32,
+     "imagen": 33
+    },
+    "peg": {
+     "aroll": 0,
+     "broll": 39,
+     "imagen": 36
+    },
+    "dist": {
+     "aroll": 0,
+     "broll": 32,
+     "imagen": 32
+    },
+    "listo": 31,
+    "desc": 32,
+    "mp4": 31,
+    "usados": 0,
+    "dur": 44.379999999999995
+   },
+   "ad4": {
+    "nec": {
+     "aroll": 7,
+     "broll": 5,
+     "imagen": 7
+    },
+    "peg": {
+     "aroll": 7,
+     "broll": 5,
+     "imagen": 8
+    },
+    "dist": {
+     "aroll": 7,
+     "broll": 5,
+     "imagen": 7
+    },
+    "listo": 12,
+    "desc": 12,
+    "mp4": 5,
+    "usados": 7,
+    "dur": 42.567
+   },
+   "ad5": {
+    "nec": {
+     "aroll": 8,
+     "broll": 11,
+     "imagen": 13
+    },
+    "peg": {
+     "aroll": 12,
+     "broll": 11,
+     "imagen": 13
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 11,
+     "imagen": 13
+    },
+    "listo": 19,
+    "desc": 19,
+    "mp4": 11,
+    "usados": 8,
+    "dur": 45.567
+   },
+   "ad6": {
+    "nec": {
+     "aroll": 8,
+     "broll": 4,
+     "imagen": 11
+    },
+    "peg": {
+     "aroll": 8,
+     "broll": 4,
+     "imagen": 11
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 4,
+     "imagen": 11
+    },
+    "listo": 12,
+    "desc": 12,
+    "mp4": 4,
+    "usados": 8,
+    "dur": 45.967
+   },
+   "ad7": {
+    "nec": {
+     "aroll": 11,
+     "broll": 26,
+     "imagen": 33
+    },
+    "peg": {
+     "aroll": 13,
+     "broll": 34,
+     "imagen": 34
+    },
+    "dist": {
+     "aroll": 11,
+     "broll": 26,
+     "imagen": 32
+    },
+    "listo": 41,
+    "desc": 39,
+    "mp4": 25,
+    "usados": 11,
+    "dur": 44.667
+   }
+  },
+  "etiquetas_agentes": {
+   "aroll": 43,
+   "broll": 105,
+   "imagen": 124
+  },
+  "videos": 191,
+  "encargos": [
+   "aaa4342c",
+   "ad0e9f42"
+  ],
+  "piezas_flow": 7,
+  "opt_comp": {
+   "envíos": 17963832.05,
+   "arranques": 385824.60000000003,
+   "descargas": 12709698.13934295,
+   "coordinación": 15564884.25846817,
+   "pre-bitácora": 1610559.4666666666
+  },
+  "real": 86618863.82222208,
+  "etapas": {
+   "EDICION": 23283518.994444445,
+   "DOCS": 609920.5833333334,
+   "SISTEMA": 1324811.1972222216,
+   "FLOW": 59762483.74166653,
+   "REFS": 1285988.4722222225,
+   "ENTREGA": 352140.8333333333
+  },
+  "flow_real": 59762483.74166653,
+  "flow_opt": 48234798.51447779,
+  "ed_real": 23283518.994444445,
+  "ed_opt": 18210530.644444443,
+  "ed": {
+   "n_piezas": 7,
+   "piezas": [
+    {
+     "T": "H72",
+     "pieza": "ad5",
+     "dur": 45.567,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 6,
+     "cierres": 7,
+     "base": 1327844.8000000007,
+     "rojo": 937641.2,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H72",
+     "pieza": "ad1",
+     "dur": 46.875938,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 7,
+     "cierres": 8,
+     "base": 429552.5000000001,
+     "rojo": 799322.6999999998,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H72",
+     "pieza": "ad2",
+     "dur": 46.633,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 4,
+     "cierres": 5,
+     "base": 754223.8500000001,
+     "rojo": 982700.6499999999,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H72",
+     "pieza": "ad7",
+     "dur": 44.667,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 3,
+     "cierres": 5,
+     "base": 2482974.3,
+     "rojo": 576912.7000000001,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H72",
+     "pieza": "ad6",
+     "dur": 45.967,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 4,
+     "cierres": 5,
+     "base": 568930.5,
+     "rojo": 298483.25,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H72",
+     "pieza": "ad4",
+     "dur": 42.567,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 4,
+     "cierres": 6,
+     "base": 347171.95,
+     "rojo": 727852.8499999997,
+     "corr": 0.0,
+     "relevo": 0.0
+    }
+   ]
+  },
+  "sistema": 1324811.1972222216,
+  "resto": 2248049.888888889,
+  "pre": 1610559.4666666666,
+  "opt": 68693379.04781112,
+  "trop": {
+   "edición: rojo del cierre": 4322913.35,
+   "manejo de AVISO (coordinador)": 3013866.1666666665,
+   "relevo · AVISO actividad inusual": 2492592.450000001,
+   "SISTEMA: herramientas/reglas a mitad de tanda": 1324811.1972222216,
+   "reenvío · repegado (pegado fallido)": 1242270.25,
+   "reenvío · imagen rehecha (calidad)": 853016.05,
+   "error de herramienta Chrome": 792102.5,
+   "reenvío · AVISO actividad inusual": 753069.5000000001,
+   "edición: coordinador sobre rojos": 750075.0,
+   "reenvío · Veo: sin audio": 639689.7999999999,
+   "relevo · contexto largo (corte)": 554147.0499999999,
+   "AVISO actividad inusual": 489749.85000000015,
+   "imagen rehecha (calidad)": 358409.2,
+   "reenvío · cupo cerrado (otro)": 213533.70000000004,
+   "relevo · pestaña colgada / timeout": 175826.45,
+   "Veo: sin audio": 158221.60000000003,
+   "portapapeles: sin turno / freno": 136339.0,
+   "reenvío · sin causa anotada": 124718.1,
+   "contexto largo (corte)": 117796.25,
+   "cupo cerrado (otro)": 87458.75,
+   "timeout de captura (Chrome)": 87215.41666666669,
+   "falla de UI (predicción)": 75759.19999999998,
+   "error operativo del agente": 74919.1,
+   "reenvío · ajuste «sin sonido»": 62503.100000000006,
+   "reenvío · error operativo del agente": 47886.0,
+   "error de comando (scripts de Flow)": 30903.000000000007,
+   "activo no encontrado (avatar/imagen)": 22449.550000000003
+  },
+  "trop_total": 19002241.580555554,
+  "variacion": -1076756.8061445914,
+  "cat": {
+   "ED|coordinador": 11275995.944444444,
+   "OTRAS|DOCS": 609920.5833333334,
+   "TROPIEZO|SISTEMA: herramientas/reglas a mitad de tanda": 1324811.1972222216,
+   "PRE|pre-bitácora": 1610559.4666666666,
+   "COORD|base": 12073078.991666673,
+   "DESC|coordinador": 2221375.4999999995,
+   "TROPIEZO|manejo de AVISO (coordinador)": 3013866.1666666665,
+   "OTRAS|REFS": 1285988.4722222225,
+   "TROPIEZO|edición: coordinador sobre rojos": 750075.0,
+   "OTRAS|ENTREGA": 352140.8333333333,
+   "TROPIEZO|portapapeles: sin turno / freno": 136339.0,
+   "TROPIEZO|error de comando (scripts de Flow)": 30903.000000000007,
+   "TROPIEZO|timeout de captura (Chrome)": 87215.41666666669,
+   "TROPIEZO|cupo cerrado (otro)": 87458.75,
+   "TROPIEZO|error operativo del agente": 74919.1,
+   "TROPIEZO|relevo · AVISO actividad inusual": 2492592.450000001,
+   "DESC|base": 5944971.85,
+   "TROPIEZO|reenvío · AVISO actividad inusual": 753069.5000000001,
+   "PROD|aroll": 4673528.8999999985,
+   "TROPIEZO|error de herramienta Chrome": 792102.5,
+   "PROD|imagen": 11989257.65000001,
+   "TROPIEZO|reenvío · repegado (pegado fallido)": 1242270.25,
+   "PROD|otro": 28245.050000000003,
+   "PROD|broll": 8287375.499999998,
+   "ARRANQUE|base": 329648.8000000001,
+   "TROPIEZO|AVISO actividad inusual": 489749.85000000015,
+   "TROPIEZO|imagen rehecha (calidad)": 358409.2,
+   "TROPIEZO|reenvío · ajuste «sin sonido»": 62503.100000000006,
+   "TROPIEZO|reenvío · imagen rehecha (calidad)": 853016.05,
+   "TROPIEZO|Veo: sin audio": 158221.60000000003,
+   "TROPIEZO|contexto largo (corte)": 117796.25,
+   "TROPIEZO|reenvío · Veo: sin audio": 639689.7999999999,
+   "TROPIEZO|reenvío · cupo cerrado (otro)": 213533.70000000004,
+   "TROPIEZO|relevo · contexto largo (corte)": 554147.0499999999,
+   "ED|editor": 5910697.8999999985,
+   "TROPIEZO|edición: rojo del cierre": 4322913.35,
+   "TROPIEZO|relevo · pestaña colgada / timeout": 175826.45,
+   "TROPIEZO|falla de UI (predicción)": 75759.19999999998,
+   "TROPIEZO|reenvío · sin causa anotada": 124718.1,
+   "TROPIEZO|activo no encontrado (avatar/imagen)": 22449.550000000003,
+   "ED|otros agentes": 1023836.7999999999,
+   "TROPIEZO|reenvío · error operativo del agente": 47886.0
+  },
+  "agentes": [
+   {
+    "id": "adb7e6c4",
+    "desc": "Flow H72 c4+c5+c6",
+    "pestana": "tab771534195",
+    "rol": "base",
+    "pegar": 26,
+    "desde": "2026-11-11T05:14:09.014Z",
+    "eqm": 2546089.65,
+    "pre": true
+   },
+   {
+    "id": "a65919ad",
+    "desc": "Flow H72 downloads only",
+    "pestana": "tab771534195",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T05:36:11.094Z",
+    "eqm": 571257.7000000001,
+    "pre": false
+   },
+   {
+    "id": "a37405cc",
+    "desc": "Flow H72 c4-c6 continuation",
+    "pestana": "tab771534195",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 53,
+    "desde": "2026-11-11T05:42:48.407Z",
+    "eqm": 5722428.600000005,
+    "pre": false
+   },
+   {
+    "id": "aaa4342c",
+    "desc": "Flow H72 pestaña 2 imágenes",
+    "pestana": "p2",
+    "rol": "base",
+    "pegar": 42,
+    "desde": "2026-11-11T06:06:34.938Z",
+    "eqm": 4039599.8000000003,
+    "pre": false
+   },
+   {
+    "id": "aa82328b",
+    "desc": "Flow pestaña 2: c7 + c2",
+    "pestana": "p2",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 11,
+    "desde": "2026-11-11T06:46:30.475Z",
+    "eqm": 2050812.1999999997,
+    "pre": false
+   },
+   {
+    "id": "ad0e9f42",
+    "desc": "Flow pestaña 1: c1 + c3 + descargas",
+    "pestana": "p1",
+    "rol": "base",
+    "pegar": 15,
+    "desde": "2026-11-11T06:46:34.234Z",
+    "eqm": 1766538.5000000005,
+    "pre": false
+   },
+   {
+    "id": "accf927b",
+    "desc": "Flow pestaña 1: seguir c1",
+    "pestana": "p1",
+    "rol": "relevo · contexto largo (corte)",
+    "pegar": 0,
+    "desde": "2026-11-11T07:03:42.573Z",
+    "eqm": 226142.89999999994,
+    "pre": false
+   },
+   {
+    "id": "a0eb2562",
+    "desc": "Flow pestaña 1: c1 B8–B27",
+    "pestana": "p1",
+    "rol": "relevo · contexto largo (corte)",
+    "pegar": 19,
+    "desde": "2026-11-11T07:09:47.883Z",
+    "eqm": 1663694.1499999992,
+    "pre": false
+   },
+   {
+    "id": "aa223a8e",
+    "desc": "Flow pestaña 2: c7 + c2 sigue",
+    "pestana": "p2",
+    "rol": "relevo · pestaña colgada / timeout",
+    "pegar": 6,
+    "desde": "2026-11-11T07:09:51.956Z",
+    "eqm": 1287510.5000000002,
+    "pre": false
+   },
+   {
+    "id": "a1eae1fb",
+    "desc": "Flow H72 p1 c1 sigue",
+    "pestana": "p1",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 26,
+    "desde": "2026-11-11T07:52:11.997Z",
+    "eqm": 3963971.6499999976,
+    "pre": false
+   },
+   {
+    "id": "adcdfba9",
+    "desc": "Flow H72 p2 c7+c3",
+    "pestana": "p2",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 30,
+    "desde": "2026-11-11T07:52:14.901Z",
+    "eqm": 2675639.9,
+    "pre": false
+   },
+   {
+    "id": "a2d949ff",
+    "desc": "Flow H72 p2 c3",
+    "pestana": "p2",
+    "rol": "relevo · contexto largo (corte)",
+    "pegar": 27,
+    "desde": "2026-11-11T08:21:53.939Z",
+    "eqm": 2950030.699999999,
+    "pre": false
+   },
+   {
+    "id": "abd2c945",
+    "desc": "Flow H72 descargas p1",
+    "pestana": "p1",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T08:28:38.498Z",
+    "eqm": 1120423.15,
+    "pre": false
+   },
+   {
+    "id": "a5f4e872",
+    "desc": "Flow H72 p2 c3 sigue",
+    "pestana": "p2",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 1,
+    "desde": "2026-11-11T08:55:10.238Z",
+    "eqm": 235231.65,
+    "pre": false
+   },
+   {
+    "id": "a429c84e",
+    "desc": "Flow H72 descargas p1 b-roll",
+    "pestana": "p1",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T08:55:12.787Z",
+    "eqm": 1956919.2499999998,
+    "pre": false
+   },
+   {
+    "id": "af098d30",
+    "desc": "Flow H72 p2 c3 sigue",
+    "pestana": "p2",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 38,
+    "desde": "2026-11-11T09:14:39.500Z",
+    "eqm": 4464334.299999999,
+    "pre": false
+   },
+   {
+    "id": "adc5bf6d",
+    "desc": "Flow H72 p1 descargas ronda 3",
+    "pestana": "p1",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 1,
+    "desde": "2026-11-11T09:45:02.011Z",
+    "eqm": 299132.00000000006,
+    "pre": false
+   },
+   {
+    "id": "a47918c5",
+    "desc": "Flow H72 p2 c3 sigue 0655",
+    "pestana": "p2",
+    "rol": "relevo · AVISO actividad inusual",
+    "pegar": 15,
+    "desde": "2026-11-11T09:55:46.851Z",
+    "eqm": 1486035.2499999998,
+    "pre": false
+   },
+   {
+    "id": "a358bd11",
+    "desc": "Flow H72 p1 descargas ronda 4",
+    "pestana": "p1",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T09:55:50.167Z",
+    "eqm": 1236261.5,
+    "pre": false
+   },
+   {
+    "id": "a1a9b4fe",
+    "desc": "Flow H72 p1 descargas ronda 5",
+    "pestana": "p1",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T10:09:52.122Z",
+    "eqm": 431041.14999999997,
+    "pre": false
+   }
+  ],
+  "medido": "2026-11-11T18:55"
+ },
+ "H73": {
+  "conteos": {
+   "ad1": {
+    "nec": {
+     "aroll": 8,
+     "broll": 4,
+     "imagen": 5
+    },
+    "peg": {
+     "aroll": 16,
+     "broll": 4,
+     "imagen": 10
+    },
+    "dist": {
+     "aroll": 8,
+     "broll": 4,
+     "imagen": 5
+    },
+    "listo": 15,
+    "desc": 20,
+    "mp4": 20,
+    "usados": 8,
+    "dur": 40.3
+   },
+   "ad2": {
+    "nec": {
+     "aroll": 7,
+     "broll": 8,
+     "imagen": 9
+    },
+    "peg": {
+     "aroll": 7,
+     "broll": 11,
+     "imagen": 12
+    },
+    "dist": {
+     "aroll": 7,
+     "broll": 8,
+     "imagen": 9
+    },
+    "listo": 15,
+    "desc": 21,
+    "mp4": 22,
+    "usados": 7,
+    "dur": 40.367
+   },
+   "ad3": {
+    "nec": {
+     "aroll": 9,
+     "broll": 8,
+     "imagen": 11
+    },
+    "peg": {
+     "aroll": 11,
+     "broll": 11,
+     "imagen": 17
+    },
+    "dist": {
+     "aroll": 9,
+     "broll": 8,
+     "imagen": 11
+    },
+    "listo": 18,
+    "desc": 26,
+    "mp4": 26,
+    "usados": 9,
+    "dur": 48.233
+   },
+   "ad4": {
+    "nec": {
+     "aroll": 9,
+     "broll": 6,
+     "imagen": 11
+    },
+    "peg": {
+     "aroll": 10,
+     "broll": 6,
+     "imagen": 22
+    },
+    "dist": {
+     "aroll": 9,
+     "broll": 6,
+     "imagen": 11
+    },
+    "listo": 16,
+    "desc": 24,
+    "mp4": 24,
+    "usados": 9,
+    "dur": 51.933
+   },
+   "ad5": {
+    "nec": {
+     "aroll": 6,
+     "broll": 0,
+     "imagen": 2
+    },
+    "peg": {
+     "aroll": 6,
+     "broll": 0,
+     "imagen": 5
+    },
+    "dist": {
+     "aroll": 6,
+     "broll": 0,
+     "imagen": 2
+    },
+    "listo": 6,
+    "desc": 13,
+    "mp4": 12,
+    "usados": 6,
+    "dur": 38.033
+   }
+  },
+  "etiquetas_agentes": {
+   "aroll": 39,
+   "broll": 26,
+   "imagen": 38
+  },
+  "videos": 104,
+  "encargos": [
+   "a0c075aa",
+   "ad32540c",
+   "afb5589a"
+  ],
+  "piezas_flow": 5,
+  "opt_comp": {
+   "envíos": 7132911.15,
+   "arranques": 578736.9,
+   "descargas": 6920463.908333334,
+   "coordinación": 5894055.436111108,
+   "pre-bitácora": 967086.9999999999
+  },
+  "real": 50619049.97222218,
+  "etapas": {
+   "EDICION": 12310066.975000001,
+   "SISTEMA": 2051931.419444444,
+   "FLOW": 35459830.7444444,
+   "DOCS": 139239.5,
+   "REFS": 441900.6666666667,
+   "ENTREGA": 216080.66666666666
+  },
+  "flow_real": 35459830.7444444,
+  "flow_opt": 21493254.394444443,
+  "ed_real": 12310066.975000001,
+  "ed_opt": 9853683.375,
+  "ed": {
+   "n_piezas": 5,
+   "piezas": [
+    {
+     "T": "H73",
+     "pieza": "ad5",
+     "dur": 38.033,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 2,
+     "cierres": 4,
+     "base": 651071.15,
+     "rojo": 351000.05000000005,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H73",
+     "pieza": "ad1",
+     "dur": 40.3,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 3,
+     "cierres": 4,
+     "base": 939296.1500000003,
+     "rojo": 235552.65000000002,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H73",
+     "pieza": "ad3",
+     "dur": 48.233,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 5,
+     "cierres": 6,
+     "base": 388308.95,
+     "rojo": 314942.3,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H73",
+     "pieza": "ad4",
+     "dur": 51.933,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 3,
+     "cierres": 4,
+     "base": 350974.50000000006,
+     "rojo": 815784.95,
+     "corr": 0.0,
+     "relevo": 0.0
+    },
+    {
+     "T": "H73",
+     "pieza": "ad2",
+     "dur": 40.367,
+     "verde_1er_cierre": false,
+     "editores": 1,
+     "limpia": false,
+     "rojos_cierre": 5,
+     "cierres": 6,
+     "base": 615754.5,
+     "rojo": 210283.65000000002,
+     "corr": 0.0,
+     "relevo": 0.0
+    }
+   ]
+  },
+  "sistema": 2051931.419444444,
+  "resto": 797220.8333333334,
+  "pre": 967086.9999999999,
+  "opt": 32144158.602777775,
+  "trop": {
+   "reenvío · material rehecho (madres)": 3098849.800000001,
+   "SISTEMA: herramientas/reglas a mitad de tanda": 2051931.419444444,
+   "edición: rojo del cierre": 1927563.600000001,
+   "reenvío · sin causa anotada": 1310459.5500000003,
+   "reenvío · activo no encontrado (avatar/imagen)": 1233245.8500000003,
+   "reenvío · repegado (pegado fallido)": 1103047.9500000002,
+   "reenvío · imagen rehecha (calidad)": 698873.1000000001,
+   "Veo: sin audio": 601116.6499999999,
+   "edición: coordinador sobre rojos": 528820.0000000001,
+   "error de herramienta Chrome": 444130.16666666657,
+   "reenvío · ajuste «sin sonido»": 203330.55,
+   "reenvío · Veo: sin audio": 183223.5,
+   "timeout de captura (Chrome)": 83858.13333333333,
+   "cupo cerrado (otro)": 75273.45,
+   "manejo de AVISO (coordinador)": 70641.33333333334,
+   "relevo · freno/paro del agente": 63676.95,
+   "Veo: falla de generación": 51645.200000000004,
+   "ajuste «sin sonido»": 36849.5,
+   "freno/paro del agente": 25507.5,
+   "descarga repetida": 21266.75,
+   "portapapeles: sin turno / freno": 18861.16666666667,
+   "activo no encontrado (avatar/imagen)": 17895.15
+  },
+  "trop_total": 13850067.269444447,
+  "variacion": 4624824.099999957,
+  "cat": {
+   "ED|coordinador": 6908278.124999998,
+   "TROPIEZO|SISTEMA: herramientas/reglas a mitad de tanda": 2051931.419444444,
+   "PRE|pre-bitácora": 967086.9999999999,
+   "COORD|base": 5894055.436111108,
+   "DESC|coordinador": 1892713.75,
+   "TROPIEZO|manejo de AVISO (coordinador)": 70641.33333333334,
+   "OTRAS|DOCS": 139239.5,
+   "OTRAS|REFS": 441900.6666666667,
+   "TROPIEZO|edición: coordinador sobre rojos": 528820.0000000001,
+   "OTRAS|ENTREGA": 216080.66666666666,
+   "TROPIEZO|cupo cerrado (otro)": 75273.45,
+   "TROPIEZO|error de herramienta Chrome": 444130.16666666657,
+   "TROPIEZO|timeout de captura (Chrome)": 83858.13333333333,
+   "TROPIEZO|portapapeles: sin turno / freno": 18861.16666666667,
+   "ARRANQUE|base": 1221303.7999999996,
+   "PROD|imagen": 4270250.549999999,
+   "TROPIEZO|ajuste «sin sonido»": 36849.5,
+   "PROD|aroll": 3890323.5500000017,
+   "TROPIEZO|reenvío · material rehecho (madres)": 3098849.800000001,
+   "TROPIEZO|reenvío · sin causa anotada": 1310459.5500000003,
+   "TROPIEZO|reenvío · repegado (pegado fallido)": 1103047.9500000002,
+   "PROD|broll": 2530809.9,
+   "TROPIEZO|Veo: sin audio": 601116.6499999999,
+   "TROPIEZO|reenvío · Veo: sin audio": 183223.5,
+   "PROD|varias": 386146.1500000001,
+   "TROPIEZO|reenvío · ajuste «sin sonido»": 203330.55,
+   "TROPIEZO|reenvío · imagen rehecha (calidad)": 698873.1000000001,
+   "TROPIEZO|Veo: falla de generación": 51645.200000000004,
+   "CIERRE|base": 37638.2,
+   "TROPIEZO|relevo · freno/paro del agente": 63676.95,
+   "DESC|base": 5027750.158333335,
+   "TROPIEZO|reenvío · activo no encontrado (avatar/imagen)": 1233245.8500000003,
+   "TROPIEZO|descarga repetida": 21266.75,
+   "TROPIEZO|activo no encontrado (avatar/imagen)": 17895.15,
+   "ED|editor": 2945405.250000003,
+   "TROPIEZO|edición: rojo del cierre": 1927563.600000001,
+   "TROPIEZO|freno/paro del agente": 25507.5
+  },
+  "agentes": [
+   {
+    "id": "ad32540c",
+    "desc": "Flow H73 p2 ad1 ad3 ad5",
+    "pestana": "p2",
+    "rol": "base",
+    "pegar": 72,
+    "desde": "2026-11-11T10:25:50.392Z",
+    "eqm": 10529610.250000002,
+    "pre": false
+   },
+   {
+    "id": "a0c075aa",
+    "desc": "Flow H73 p1 ad2 ad4",
+    "pestana": "p1",
+    "rol": "base",
+    "pegar": 51,
+    "desde": "2026-11-11T10:25:52.988Z",
+    "eqm": 6853861.499999995,
+    "pre": false
+   },
+   {
+    "id": "afb5589a",
+    "desc": "Flow H73 p1 continuación",
+    "pestana": "p1",
+    "rol": "encargo nuevo",
+    "pegar": 17,
+    "desde": "2026-11-11T11:20:43.695Z",
+    "eqm": 2509115.9,
+    "pre": false
+   },
+   {
+    "id": "a5c55d91",
+    "desc": "Flow H73 p2 descargas",
+    "pestana": "p2",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T11:40:48.299Z",
+    "eqm": 219888.25,
+    "pre": false
+   },
+   {
+    "id": "a5df55c7",
+    "desc": "Flow H73 p1 reenvío+descargas",
+    "pestana": "p1",
+    "rol": "relevo · freno/paro del agente",
+    "pegar": 1,
+    "desde": "2026-11-11T11:42:10.449Z",
+    "eqm": 344959.6,
+    "pre": false
+   },
+   {
+    "id": "a91c1aa7",
+    "desc": "Flow H73 p2 descargas v2",
+    "pestana": "p2",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T11:46:36.124Z",
+    "eqm": 2089375.9500000007,
+    "pre": false
+   },
+   {
+    "id": "a721cc37",
+    "desc": "Flow H73 p1 B4+descargas v2",
+    "pestana": "p1",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T11:46:39.076Z",
+    "eqm": 588791.2,
+    "pre": false
+   },
+   {
+    "id": "a27ac181",
+    "desc": "Flow H73 p1 B4+descargas v3",
+    "pestana": "p1",
+    "rol": "relevo · freno/paro del agente",
+    "pegar": 3,
+    "desde": "2026-11-11T11:52:25.340Z",
+    "eqm": 2828798.449999999,
+    "pre": false
+   },
+   {
+    "id": "aea1824f",
+    "desc": "Map H73 Flow+edit pipeline scripts",
+    "pestana": "?",
+    "rol": "descargas",
+    "pegar": 0,
+    "desde": "2026-11-11T15:29:35.467Z",
+    "eqm": 466367.7083333333,
+    "pre": true
+   }
+  ],
+  "medido": "2026-11-11T18:55"
+ },
+ "_unidades": {
+  "med": {
+   "aroll": 81973.95000000001,
+   "broll": 79145.2,
+   "imagen": 49425.05
+  },
+  "n": {
+   "aroll": 128,
+   "broll": 207,
+   "imagen": 259
+  },
+  "n_trop": {
+   "aroll": 16,
+   "broll": 30,
+   "imagen": 29
+  },
+  "arranque": 192912.30000000002,
+  "n_arranque": 15,
+  "desc_video": 66542.92219551283,
+  "n_desc": 5,
+  "coord_clip": 57223.83918554474,
+  "n_coord": 5,
+  "ed_pieza": 744277.95,
+  "ed_seg": 16454.313222647183,
+  "n_ed": 3,
+  "ed_coord_pieza": 2587542.35763889,
+  "n_ed_coord": 5,
+  "encargos_pieza": 0.6,
+  "ed_base_pieza": 2415508.3662698395,
+  "n_ed_base": 5,
+  "medido": "2026-11-11T18:55"
+ },
+ "_renovada_tipo": {
+  "piezas_doc": 31,
+  "prom_pieza": {
+   "aroll": 6.387096774193548,
+   "broll": 7.870967741935484,
+   "imagen": 10.129032258064516
+  },
+  "etiquetas": {
+   "aroll": 44.70967741935483,
+   "broll": 55.096774193548384,
+   "imagen": 70.90322580645162
+  },
+  "clips": {
+   "aroll": 89.41935483870967,
+   "broll": 55.096774193548384,
+   "imagen": 141.80645161290323
+  },
+  "flow": 31725489.873090327,
+  "edicion": 16908558.563888878,
+  "resto": 19508160.38888889,
+  "resto_fuente": "mediana de costo-total-renovadas.json (renovada entera)",
+  "total": 68142208.8258681
+ }
+}

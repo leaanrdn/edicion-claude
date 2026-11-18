@@ -55,6 +55,7 @@ BANCO = DL / "BANCO CLIPS MENTRA LABS"
 LEDGER = EDIC / "MENTRALABS B-ROLL" / "_LEDGER.json"
 sys.path.insert(0, str(EDIC))
 sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # 06-11 (SPEC H70): con `python -P` faltaba buscar_broll
 import tanda_nombre as tn  # noqa: E402  (16-10: nombres H<NN> y R<NN>)
 
 

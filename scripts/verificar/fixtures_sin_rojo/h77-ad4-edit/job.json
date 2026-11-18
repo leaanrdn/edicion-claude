@@ -1,0 +1,843 @@
+{
+ "type": "aroll",
+ "root": "C:\\Users\\user\\Downloads\\H77\\ad4",
+ "clips_dir": ".",
+ "music": "referencias/H77-4.wav",
+ "music_lufs": -32,
+ "broll_dir": "C:\\Users\\user\\Downloads\\BANCO CLIPS MENTRA LABS",
+ "takes": [
+  {
+   "m": "c4-HOOK__v1",
+   "g": "Te ayuda a bajar los antojos, si sos de las que piensa en comida todo el día.",
+   "seccion": "HOOK"
+  },
+  {
+   "m": "c4-PRODUCTO-1__v1",
+   "g": "Pero bueno, me voy a preparar uno ahora mismo. Este es sabor frutos rojos.",
+   "seccion": "PRODUCTO 1"
+  },
+  {
+   "m": "c4-PRODUCTO-2__v1",
+   "g": "Y se toma uno solo por día: no es de esas bebidas que podés tomar a toda hora. Lo tomás y listo.",
+   "seccion": "PRODUCTO 2"
+  },
+  {
+   "m": "c4-PRODUCTO-3__v1",
+   "g": "Lo ideal es tomarlo antes de almorzar, así ya está trabajando cuando llega la comida.",
+   "seccion": "PRODUCTO 3"
+  },
+  {
+   "m": "c4-PRUEBA-SOCIAL-1__v1",
+   "g": "Muchísima gente notó el cambio en noventa días. Vas a ver gente contando que le bajó un montón la cintura.",
+   "seccion": "PRUEBA SOCIAL 1"
+  },
+  {
+   "m": "c4-PRUEBA-SOCIAL-2__v1-rc",
+   "g": "A mí me ayudó un montón a la hora de bajar de peso.",
+   "seccion": "PRUEBA SOCIAL 2"
+  },
+  {
+   "m": "c4-PRODUCTO-4__v1-rc",
+   "g": "Y no tiene nada de cafeína, porque sé que a mucha gente le preocupan los supresores del apetito o cualquier cosa del metabolismo, porque te ponen re acelerada.",
+   "seccion": "PRODUCTO 4"
+  },
+  {
+   "m": "c4-PRODUCTO-5__v1",
+   "g": "Esto trabaja en la digestión, no en tu sistema nervioso. Por eso no tenés ese bajón. No te acelera. Solo te ayuda con el hambre y con los antojos.",
+   "seccion": "PRODUCTO 5"
+  },
+  {
+   "m": "c4-OFERTA-CTA__v1",
+   "g": "Mmm, está riquísimo. Así que bueno, te dejo el link. Ahora mismo está en descuento.",
+   "seccion": "OFERTA + CTA"
+  }
+ ],
+ "broll": {},
+ "inserts": {},
+ "transitions": false,
+ "trans_dur": 0.15,
+ "sub": 134,
+ "subw": 1400,
+ "maxw": 3,
+ "subcap": 13,
+ "estilo": "2",
+ "karaoke": true,
+ "karaoke_color": "&H00FFFF",
+ "proper": [
+  "ginkgo",
+  "biloba",
+  "hesperidina",
+  "mentra",
+  "labs",
+  "teanina"
+ ],
+ "concepts": [
+  "microcirculación",
+  "tinnitus"
+ ],
+ "fix": {
+  "jingo": "ginkgo",
+  "jinggo": "ginkgo",
+  "gingo": "ginkgo",
+  "shingo": "ginkgo",
+  "djingo": "ginkgo",
+  "xingo": "ginkgo",
+  "chingo": "ginkgo",
+  "gingoviloba": "Ginkgo Biloba",
+  "ginkgoviloba": "Ginkgo Biloba",
+  "esperidina": "hesperidina",
+  "eletianina": "L-Teanina",
+  "eleteanina": "L-Teanina",
+  "etanina": "L-Teanina",
+  "-tanina": "L-Teanina",
+  "-teanina": "L-Teanina",
+  "-tianina": "L-Teanina",
+  "tanina": "L-Teanina",
+  "l": "",
+  "fosfatidinserina": "Fosfatidilserina",
+  "fosfatidilserina": "Fosfatidilserina",
+  "fosfatidilcerina": "Fosfatidilserina",
+  "fosfatidilserina,": "Fosfatidilserina",
+  "caula": "causa",
+  "b12": "B12",
+  "b6": "B6",
+  "b9": "B9",
+  "d3": "D3",
+  "zinc": "Zinc",
+  "melisa": "Melisa",
+  "melissa": "Melisa",
+  "selenio": "Selenio",
+  "selenium": "Selenio",
+  "tenéis": "tenés",
+  "teneis": "tenés",
+  "tenés": "tenés",
+  "podéis": "podés",
+  "queréis": "querés",
+  "sabéis": "sabés",
+  "vais": "vas",
+  "notas": "notás",
+  "recomendas": "recomendás",
+  "escuchas": "escuchás",
+  "necesitas": "necesitás",
+  "sentis": "sentís",
+  "vivis": "vivís",
+  "tienen": "tiene",
+  "reacelerada": "re acelerada"
+ },
+ "tracking_pct": 0,
+ "mv_zonas": [
+  [
+   0.0,
+   0.34,
+   903
+  ],
+  [
+   0.34,
+   0.68,
+   974
+  ],
+  [
+   0.68,
+   0.94,
+   903
+  ],
+  [
+   0.94,
+   1.16,
+   974
+  ],
+  [
+   1.16,
+   1.73,
+   903
+  ],
+  [
+   1.73,
+   1.96,
+   974
+  ],
+  [
+   1.96,
+   2.14,
+   903
+  ],
+  [
+   2.14,
+   2.48,
+   974
+  ],
+  [
+   2.48,
+   2.68,
+   903
+  ],
+  [
+   2.68,
+   3.2,
+   974
+  ],
+  [
+   3.2,
+   3.5,
+   903
+  ],
+  [
+   3.5,
+   3.94,
+   974
+  ],
+  [
+   3.94,
+   4.14,
+   903
+  ],
+  [
+   4.14,
+   4.53,
+   974
+  ],
+  [
+   4.53,
+   4.75,
+   903
+  ],
+  [
+   4.75,
+   5.31,
+   974
+  ],
+  [
+   5.31,
+   5.43,
+   903
+  ],
+  [
+   5.43,
+   5.59,
+   974
+  ],
+  [
+   5.59,
+   6.05,
+   903
+  ],
+  [
+   6.05,
+   6.47,
+   974
+  ],
+  [
+   6.47,
+   6.85,
+   903
+  ],
+  [
+   6.85,
+   7.33,
+   974
+  ],
+  [
+   7.33,
+   7.77,
+   903
+  ],
+  [
+   7.77,
+   8.47,
+   974
+  ],
+  [
+   8.47,
+   8.89,
+   903
+  ],
+  [
+   8.89,
+   9.5,
+   974
+  ],
+  [
+   9.5,
+   9.67,
+   903
+  ],
+  [
+   9.67,
+   10.07,
+   974
+  ],
+  [
+   10.07,
+   10.49,
+   903
+  ],
+  [
+   10.49,
+   10.75,
+   974
+  ],
+  [
+   10.75,
+   10.99,
+   903
+  ],
+  [
+   10.99,
+   11.59,
+   974
+  ],
+  [
+   11.59,
+   11.69,
+   903
+  ],
+  [
+   11.69,
+   11.93,
+   974
+  ],
+  [
+   11.93,
+   12.05,
+   903
+  ],
+  [
+   12.05,
+   12.39,
+   974
+  ],
+  [
+   12.39,
+   12.55,
+   903
+  ],
+  [
+   12.55,
+   12.79,
+   974
+  ],
+  [
+   12.79,
+   13.05,
+   903
+  ],
+  [
+   13.05,
+   13.23,
+   974
+  ],
+  [
+   13.23,
+   13.39,
+   903
+  ],
+  [
+   13.39,
+   13.85,
+   974
+  ],
+  [
+   13.85,
+   14.07,
+   903
+  ],
+  [
+   14.07,
+   14.45,
+   974
+  ],
+  [
+   14.45,
+   14.65,
+   903
+  ],
+  [
+   14.65,
+   15.2,
+   974
+  ],
+  [
+   15.2,
+   15.68,
+   903
+  ],
+  [
+   15.68,
+   16.12,
+   974
+  ],
+  [
+   16.12,
+   16.5,
+   903
+  ],
+  [
+   16.5,
+   16.84,
+   974
+  ],
+  [
+   16.84,
+   16.96,
+   903
+  ],
+  [
+   16.96,
+   17.68,
+   974
+  ],
+  [
+   17.68,
+   17.78,
+   903
+  ],
+  [
+   17.78,
+   18.16,
+   974
+  ],
+  [
+   18.16,
+   18.66,
+   903
+  ],
+  [
+   18.66,
+   18.96,
+   974
+  ],
+  [
+   18.96,
+   19.18,
+   903
+  ],
+  [
+   19.18,
+   19.83,
+   974
+  ],
+  [
+   19.83,
+   20.34,
+   903
+  ],
+  [
+   20.34,
+   20.62,
+   974
+  ],
+  [
+   20.62,
+   20.96,
+   903
+  ],
+  [
+   20.96,
+   21.1,
+   974
+  ],
+  [
+   21.1,
+   21.42,
+   903
+  ],
+  [
+   21.42,
+   21.74,
+   974
+  ],
+  [
+   21.74,
+   22.1,
+   903
+  ],
+  [
+   22.1,
+   22.58,
+   974
+  ],
+  [
+   22.58,
+   22.74,
+   903
+  ],
+  [
+   22.74,
+   22.98,
+   974
+  ],
+  [
+   22.98,
+   23.26,
+   903
+  ],
+  [
+   23.26,
+   23.8,
+   974
+  ],
+  [
+   23.8,
+   23.94,
+   903
+  ],
+  [
+   23.94,
+   24.34,
+   974
+  ],
+  [
+   24.34,
+   24.46,
+   903
+  ],
+  [
+   24.46,
+   24.72,
+   974
+  ],
+  [
+   24.72,
+   24.96,
+   903
+  ],
+  [
+   24.96,
+   25.67,
+   974
+  ],
+  [
+   25.67,
+   25.84,
+   903
+  ],
+  [
+   25.84,
+   26.18,
+   974
+  ],
+  [
+   26.18,
+   26.46,
+   903
+  ],
+  [
+   26.46,
+   26.62,
+   974
+  ],
+  [
+   26.62,
+   27.06,
+   903
+  ],
+  [
+   27.06,
+   27.46,
+   974
+  ],
+  [
+   27.46,
+   27.62,
+   903
+  ],
+  [
+   27.62,
+   28.1,
+   974
+  ],
+  [
+   28.1,
+   28.24,
+   903
+  ],
+  [
+   28.24,
+   28.63,
+   974
+  ],
+  [
+   28.63,
+   28.87,
+   903
+  ],
+  [
+   28.87,
+   29.23,
+   974
+  ],
+  [
+   29.23,
+   29.51,
+   903
+  ],
+  [
+   29.51,
+   30.49,
+   974
+  ],
+  [
+   30.49,
+   30.57,
+   903
+  ],
+  [
+   30.57,
+   30.83,
+   974
+  ],
+  [
+   30.83,
+   30.93,
+   903
+  ],
+  [
+   30.93,
+   31.35,
+   974
+  ],
+  [
+   31.35,
+   31.61,
+   903
+  ],
+  [
+   31.61,
+   31.99,
+   974
+  ],
+  [
+   31.99,
+   32.21,
+   903
+  ],
+  [
+   32.21,
+   32.65,
+   974
+  ],
+  [
+   32.65,
+   32.81,
+   903
+  ],
+  [
+   32.81,
+   33.77,
+   974
+  ],
+  [
+   33.77,
+   34.01,
+   903
+  ],
+  [
+   34.01,
+   34.23,
+   974
+  ],
+  [
+   34.23,
+   34.47,
+   903
+  ],
+  [
+   34.47,
+   35.01,
+   974
+  ],
+  [
+   35.01,
+   35.45,
+   903
+  ],
+  [
+   35.45,
+   35.69,
+   974
+  ],
+  [
+   35.69,
+   36.01,
+   903
+  ],
+  [
+   36.01,
+   36.83,
+   974
+  ],
+  [
+   36.83,
+   37.09,
+   903
+  ],
+  [
+   37.09,
+   37.47,
+   974
+  ],
+  [
+   37.47,
+   37.57,
+   903
+  ],
+  [
+   37.57,
+   38.51,
+   974
+  ],
+  [
+   38.51,
+   38.55,
+   903
+  ],
+  [
+   38.55,
+   38.73,
+   974
+  ],
+  [
+   38.73,
+   39.09,
+   903
+  ],
+  [
+   39.09,
+   39.81,
+   974
+  ],
+  [
+   39.81,
+   39.9,
+   903
+  ],
+  [
+   39.9,
+   40.2,
+   974
+  ],
+  [
+   40.2,
+   40.44,
+   903
+  ],
+  [
+   40.44,
+   41.26,
+   974
+  ],
+  [
+   41.26,
+   41.38,
+   903
+  ],
+  [
+   41.38,
+   42.24,
+   974
+  ],
+  [
+   42.24,
+   42.46,
+   903
+  ],
+  [
+   42.46,
+   42.84,
+   974
+  ],
+  [
+   42.84,
+   43.08,
+   903
+  ],
+  [
+   43.08,
+   43.48,
+   974
+  ],
+  [
+   43.48,
+   43.66,
+   903
+  ],
+  [
+   43.66,
+   43.76,
+   974
+  ],
+  [
+   43.76,
+   44.0,
+   903
+  ],
+  [
+   44.0,
+   44.88,
+   974
+  ],
+  [
+   44.88,
+   45.44,
+   880
+  ],
+  [
+   45.44,
+   46.12,
+   974
+  ],
+  [
+   46.12,
+   46.48,
+   903
+  ],
+  [
+   46.48,
+   46.88,
+   974
+  ],
+  [
+   46.88,
+   47.09,
+   903
+  ],
+  [
+   47.09,
+   47.49,
+   974
+  ],
+  [
+   47.49,
+   47.73,
+   903
+  ],
+  [
+   47.73,
+   48.05,
+   974
+  ],
+  [
+   48.05,
+   48.26,
+   903
+  ],
+  [
+   48.26,
+   48.45,
+   974
+  ],
+  [
+   48.45,
+   48.59,
+   903
+  ],
+  [
+   48.59,
+   49.294,
+   974
+  ]
+ ],
+ "fix_seq": {
+  "mmm está": "Mmm, está"
+ }
+}

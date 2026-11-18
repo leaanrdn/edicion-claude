@@ -1,0 +1,319 @@
+{
+  "notas": [
+    "Doc de bloques de **H71** — RÉPLICAS de 7 winners de «Videos de Lean» (Gonza, artifact, 06-11): S11 · S13 · S15 · S17 · S19 · S21 · S23. TEXTO DEL CLIENTE verbatim.",
+    "De la referencia se copia la FORMA; el contenido de cada plano es lo que dice NUESTRO guión. Su producto pasa a frasco de gotero Mentra. La noche vale; la calle no. Nunca canas.",
+    "c1 = entrevista con 2 voces en cuadro. c2 = consulta con 3 voces. c3 = selfie con 5 etapas. c4, c5, c6 = a-roll de una persona. c7 = médico con 5 estados de pizarra, sin b-roll."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json",
+    "_raw/broll-c7.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de S11 — Médico puntúa del 1 al 10 (entrevista a médico, 2 personas en cuadro)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 58,
+      "imagenes": [
+        [
+          "Medico",
+          "madre",
+          "ugc, iphone shot. Hombre argentino 58 años, calvo, guardapolvo blanco, sentado en un consultorio junto a una mujer argentina de 30 años de blazer negro que le acerca un micrófono; él no mira a cámara, sereno. no text."
+        ],
+        [
+          "MedicoFrasco",
+          "derivada",
+          "Sobre «Medico»: frasco de gotero Mentra en su mano derecha, a la altura del pecho; la entrevistadora sin cambios."
+        ]
+      ],
+      "mapa": {
+        "HOOK 1/2": 0,
+        "HOOK 2/2": 0,
+        "DOLOR 1/2": 0,
+        "DOLOR 2/2": 0,
+        "PRODUCTO 1/2": 1,
+        "PRODUCTO 2/2": 1,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 1
+      },
+      "voces": {
+        "Medico": [
+          "MALE",
+          58
+        ],
+        "Entrevistadora": [
+          "FEMALE",
+          30
+        ]
+      },
+      "multi_avatar": true,
+      "winner": "S11",
+      "objeto_en_mano": true,
+      "nota": "Referencia `S11` (~2,2 min, 16 planos): ENTREVISTA con DOS PERSONAS EN CUADRO (toma del cliente: «Los dos sentados, ella le acerca el micrófono»). MÉDICO (A, MALE 58, calvo, guardapolvo blanco, sin canas) habla en cuadro; ENTREVISTADORA (FEMALE 30, pelo largo castaño oscuro, blazer negro, micrófono de solapa) habla en cuadro en los turnos `VO:` del texto del cliente, que quedan como están (la etiqueta sólo marca su turno). Renglones sin etiqueta ([HOOK 2/2], [OFERTA 1/2], [OFERTA 2/2]) = médico. La imagen de a-roll es la del Médico, que ya la incluye; frasco de gotero Mentra en su mano desde [PRODUCTO 1/2] (derivada). 6 b-roll (broll-c1.json): 3 renders 3D (sangre al oído, cóclea, nervio) y 3 selfies de clientes en ráfaga de ~1 s. Placa roja de edición (caja roja, texto blanco, 2 renglones, arriba centrada, dura toda la respuesta): «Pastilla para dormir / 2/10» en [DOLOR 1/2], «Acostumbrarte / 0/10» en [DOLOR 2/2], «Mentra / 10/10» en [PRODUCTO 1/2] (textos del cliente; el 10/10 cumple la función del cartel «Forte Max» de la ref, no se agrega otro). Subtítulo: la ref usa palabra suelta en caja amarilla; en la casa rige el sub estándar. CARD de comentario en [OFERTA 1/2], después de los selfies, arriba sobre el médico: YA GENERADA, Instagram, `Downloads/H71-LEAN/cards-c1-S11/instagram-01-graciela.rossi58.png`. Cortes secos, sin luz; música bajita todo el video, tono sobrio. Sin endcard en la ref (cierra en el médico): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) la ref trae un comentario de Facebook y el generador no tiene Facebook -> la card va de Instagram; (2) entrevistadora: en el guión es `VO:` pero toma y ref la ponen en cuadro -> en cuadro con su propia voz; (3) sin «Para Mentra» de sexo/edad: manda la ref (médico ~58, entrevistadora ~30); (4) canas: médico calvo, selfies de clientes en castaño oscuro, nunca canas; (5) P14 al aire libre -> galería techada de la casa, sin calle; (6) los 3D P07+P08 suman 6 s seguidos sin persona (> 5 s): manda la ref; (7) la ref tiene 6 b-roll en 2,2 min y nuestro guión ~1 min: 3 renders + 3 selfies comprimidos; (8) 3D DIGITAL: los tres renders (en la ref P08 es dorado, acá mismo estilo con otro color); selfies = SELFIE, sin ACTING; (9) placa roja y sub con caja: réplica = el estilo de su ref.",
+      "relleno": {
+        "HOOK 1/2": "De verdad.",
+        "HOOK 2/2": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber. Posta.",
+        "DOLOR 2/2": "Es importante que lo sepas.",
+        "PRODUCTO 1/2": "Eso es lo que quiero que entiendas.",
+        "PRODUCTO 2/2": "Ojo con esto.",
+        "OFERTA 1/2": "Lo repito porque importa mucho.",
+        "OFERTA 2/2": "Y te lo digo con conocimiento de causa."
+      }
+    },
+    "2": {
+      "titulo": "2 · de S13 — Familiar lo lleva al médico (consulta médica en diálogo, 3 personas)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 52,
+      "imagenes": [
+        [
+          "Ramiro",
+          "madre",
+          "ugc, iphone shot. Hombre argentino 52 años, médico de guardapolvo blanco y estetoscopio, pelo castaño claro y barba corta, sentado tras un escritorio en el consultorio, frente a una pareja sentada; no mira a cámara, seguro y sereno. no text."
+        ],
+        [
+          "RamiroFrasco",
+          "derivada",
+          "Sobre «Ramiro»: frasco de gotero Mentra apoyado sobre el escritorio, a su izquierda."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR": 0,
+        "DOLOR + PRODUCTO": 0,
+        "PRODUCTO": 1,
+        "PRODUCTO + OFERTA": 1,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 1
+      },
+      "voces": {
+        "Ramiro": [
+          "MALE",
+          52
+        ],
+        "Marcela": [
+          "FEMALE",
+          45
+        ],
+        "Daniel": [
+          "MALE",
+          48
+        ]
+      },
+      "multi_avatar": true,
+      "winner": "S13",
+      "objeto_en_mano": true,
+      "nota": "Referencia `S13` (34+ planos): consulta con TRES personas, «los tres en el consultorio». MÉDICO Ramiro (A, MALE 52, pelo castaño claro, barba corta, guardapolvo y estetoscopio) habla en cuadro en [DOLOR] «¿Qué probaron?», [DOLOR + PRODUCTO] «No, no se tiene que acostumbrar…», [PRODUCTO], [PRODUCTO + OFERTA] «Por lo general, a las dos semanas…», [OFERTA 1/2] y [OFERTA 2/2]. ESPOSA Marcela (FEMALE 45, voz en off) dice [HOOK], su parte de [DOLOR] y «¿Y cuándo lo va a notar?». PACIENTE Daniel (MALE 48, voz en off) dice «Yo ya me estaba resignando, doctor.» y «¿Y si no me sirve?». Cuando hablan ellos va b-roll MUDO (boca cerrada) de su escena (P01, P06, P08, P30, P19, P03, P09, P21), misma forma que H70 c4. Frasco de gotero Mentra apoyado en el escritorio desde [PRODUCTO] (derivada). 18 b-roll (broll-c2.json), incluida la endcard P33. Titular del cliente: no lleva (arranca diciendo «Doctor, tiene un zumbido…»). Subtítulo: la ref lleva caja amarilla con texto oscuro; en la casa rige el sub estándar. Cartel de edición con el nombre Mentra en P24; P31 con marco de cámara REC. Cortes secos, sin luz; música todo el video. Endcard: la placa del plano 33 de la ref se RECICLA (entrada c2-P33-ENDCARD). Ritmo: tope de 3 b-roll 3D seguidos, volver al médico entre medio. CHOQUES DECLARADOS: (1) 3 personas: médico en cuadro (A), esposa y paciente en VO sobre sus planos; los planos 1, 6, 8 y 30 de la ref (habla ella en cuadro) pasan a b-roll mudo; (2) la ref vende potencia sexual y magnesio: vejiga, nervios y erección se tradujeron por función a oído, nervio auditivo y sangre al oído; (3) circulatorio 3D repetido (vaso vs arterias del cuello): la ref lo repite, se diferencia por escala y composición; (4) sin momento de uso del producto en la ref: ni 3D sublingual ni gotero, el frasco sólo apoyado; (5) P14 Pixar con fondo oscuro por la regla de 3D; P25 cortina cerrada en vez de calle; (6) P33 = endcard reciclada y la prueba social de la ref (15.000 argentinos) no existe en nuestro texto: P31 queda como frasco en primer plano durante la garantía; (7) canas: castaño claro y castaño oscuro; edad sin «Para Mentra»: la de la ref (45-52).",
+      "relleno": {
+        "HOOK": "Así es.",
+        "DOLOR": "Te juro.",
+        "DOLOR + PRODUCTO": "Mirá lo que te estoy diciendo.",
+        "PRODUCTO": "Escuchá bien lo que te digo.",
+        "PRODUCTO + OFERTA": "Esto lo tendría que saber todo el mundo. Posta.",
+        "OFERTA 1/2": "Lo repito porque importa mucho.",
+        "OFERTA 2/2": "Es una de esas cosas que conviene saber. Es así."
+      }
+    },
+    "3": {
+      "titulo": "3 · de S15 — Diario de prueba semana a semana (selfie, diario de prueba)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 56,
+      "imagenes": [
+        [
+          "Cocina",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 56 años, pelo castaño corto, camisa a cuadros, de pie en su cocina; selfie, mira a cámara, escéptico y cercano. no text."
+        ],
+        [
+          "Patio",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 56 años, pelo castaño corto, buzo gris, de pie en el patio de su casa con una mesa y una radio al fondo; selfie, mira a cámara, resignado. no text."
+        ],
+        [
+          "Living",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 56 años, pelo castaño corto, buzo negro, de pie en el living de su casa frente a unas cortinas; selfie, mira a cámara, serio y cercano. no text."
+        ],
+        [
+          "Mesa",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 56 años, pelo castaño corto, camisa azul de rayas, sentado a la mesa familiar con gente desenfocada atrás; selfie, mira a cámara, sonriente. no text."
+        ],
+        [
+          "Cierre",
+          "madre",
+          "ugc, iphone selfie shot. Hombre argentino 56 años, pelo castaño corto, remera azul, de pie en su cocina; selfie, mira a cámara, sereno y cercano. no text."
+        ],
+        [
+          "CierreFrasco",
+          "derivada",
+          "Sobre «Cierre»: frasco de gotero Mentra en la mano, a la altura del pecho."
+        ]
+      ],
+      "selfie": [
+        "Cocina",
+        "Patio",
+        "Living",
+        "Mesa",
+        "Cierre",
+        "CierreFrasco"
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR": 1,
+        "DOLOR + PRODUCTO": 2,
+        "PRODUCTO 1/2": 2,
+        "PRODUCTO 2/2": 2,
+        "PRODUCTO + OFERTA": 3,
+        "OFERTA 1/2": 4,
+        "OFERTA 2/2": 5
+      },
+      "objeto_en_mano": true,
+      "winner": "S15",
+      "nota": "Referencia `S15` (40 planos): diario de prueba; un MISMO hombre (Osvaldo, MALE 56, pelo castaño teñido corto, sin canas ni barba ni lentes) HABLA a cámara en selfie con el brazo, con ropa y lugar distintos por etapa (como la ref): Día 1 en la cocina (camisa a cuadros; mate y frasco en la mesada de atrás) · patio (buzo gris, radio en la mesa) en [DOLOR] · living (buzo negro) en «semana dos» ([DOLOR + PRODUCTO] y [PRODUCTO 1/2]) · mesa familiar (camisa azul de rayas, sonriente) en «semana cuatro» ([PRODUCTO + OFERTA]) · cocina de cierre (remera azul) en [OFERTA 1/2] y, con el frasco de gotero Mentra a la altura del pecho, en [OFERTA 2/2] (derivada, sin «no text.»). 5 imágenes madre + 1 derivada. 16 b-roll (broll-c3.json), el b-roll de persona no es selfie (ACTING). Carteles de edición (texto grande blanco con sombra, estático, textos del cliente): «Día 1 / Mentra» arriba a la derecha sobre el hook (0,8-2,8 s), «Semana 2» al centro sobre el selfie del living y «Semana 4» al centro-izquierda sobre la mesa familiar; el «Semana 8» de la ref no se copia. CARD de chat de WhatsApp YA GENERADA: `Downloads/H71-LEAN/cards-c3-S15/whatsapp-Carlos-Club-1254.png` (contacto «Carlos Club», 11:38 yo / 11:40 «Se puede revertir, a mí me bajó», verbatim del cliente); va en [PRODUCTO 1/2] después de P11 (manos escribiendo); el PNG es la pantalla del teléfono y sale de pantalla completa: en edición se recorta o se hace zoom a las burbujas. Subtítulo: la ref blanco con contorno, en la casa rige el sub estándar. Cortes secos; música cálida de diario (S15.json). Sin endcard en la ref (cierra en el selfie con frasco): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) edad: la ref ronda los 40, manda el cliente («cincuenta y pico»): 56, castaño teñido, sin canas; (2) el análisis da la ref como VO con b-roll, pero se ve al hombre hablando a cámara en todos los planos de a-roll: se trató como a-roll selfie; (3) hook: la ref muestra el mate en la mano, el cliente pone mate y frasco en la mesada: el mate va en el insert P02; (4) la radio no está en la ref, es TOMA del cliente: P09 y de fondo en el selfie del patio; (5) «Semana 4» en la mesa familiar: en la ref es selfie con espejo, manda el cliente; (6) P18 en la ref es split horizontal; va a pantalla completa (se puede dividir en edición con P19); (7) calle -> interior: P06 cocina; P18, P19 y P37 (playa) -> pasillo, galería, terraza; P36 hall techado; (8) mecanismo: la ref habla de enzimas y grasa, nuestro texto es ginkgo y sangre al oído: P14 y P15 son 3D de oído y circulación; (9) sin canas y ropa distinta por etapa (P34 de otro hombre, sólo torso y manos; P05 y P06 otros hombres); (10) estilos: a-roll SELFIE, b-roll de persona ACTING, PRODUCT para el frasco, 3D DIGITAL sin mezclar con GOLDEN; (11) la ref tiene 40 planos y nuestro guión ~17 clips: 16 b-roll por función, sin frase equivalente para la fórmula de 10 ingredientes ni la Semana 8.",
+      "relleno": {
+        "HOOK": "No lo tomes a la ligera.",
+        "DOLOR": "Esto lo tendría que saber todo el mundo. Así es.",
+        "DOLOR + PRODUCTO": "Clarísimo.",
+        "PRODUCTO 1/2": "Es una de esas cosas que conviene saber. Posta.",
+        "PRODUCTO 2/2": "Y te lo digo con conocimiento de causa.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Es así.",
+        "OFERTA 2/2": "Y esto le pasa a muchísima gente. Pensalo un segundo."
+      }
+    },
+    "4": {
+      "titulo": "4 · de S17 — Médica responde preguntas en comentarios (médica a cámara + comentarios)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 42,
+      "imagen": "DraLucia",
+      "prompt": "ugc, iphone shot. Mujer argentina 42 años, médica sentada en su consultorio, pelo negro hasta los hombros, lentes transparentes, guardapolvo blanco con estetoscopio, remera azul marino; mira a cámara, tranquila. Plano medio. no text.",
+      "objeto_en_mano": false,
+      "winner": "S17",
+      "nota": "Referencia `S17` (76 planos): médica (FEMALE 42, pelo negro a los hombros, lentes transparentes, guardapolvo, estetoscopio, remera azul marino) HABLA a cámara en su consultorio, cámara fija frontal tipo videollamada; mira a cámara, sin objeto en la mano (el frasco sólo sale en b-roll). Hook partido en la coma ([HOOK 1/2] / [HOOK 2/2], 149 fonemas). 12 b-roll (broll-c4.json): inserts en recuadro inferior (P01, P05, P06, P12, P14, P62) y a pantalla completa (P07, P08, P64/P64b, P72, P73). CARDS de comentario de TikTok, YA GENERADAS (`Downloads/H71-LEAN/cards-c4-S17/`), en el orden de aroll-c4.md, cada una entra al empezar su pregunta y dura 3-5 s sobre la médica: (1) card1-tiktok-patricia_abuelita.png en [DOLOR] «La primera es por qué no les sirven los grillos»; (2) card2-tiktok-carlos.medina62.png en [PRODUCTO 1/3] «La segunda es si se tienen que acostumbrar»; (3) card3-tiktok-susana_ferreyra.png en el final de [PRODUCTO 2/3] «La tercera es cuánto tarda en notarse», antes de P62; (4) card4-tiktok-ingenierogimenez.png en [OFERTA 1/2] «Y la cuarta…». Los textos son los del cliente (EN PANTALLA). Cartel rojo del hook (caja roja, texto blanco, estático, 0-8,8 s sobre HOOK 1/2 y 2/2): texto del cliente verbatim, en oración, 3 renglones: «Por qué no te / funcionan los grillos / de YouTube». ALTERNATIVA para Leandro (la ref, MAYÚSCULA, 2 renglones, pasa el tope de 15): «POR QUÉ NO TE FUNCIONAN / LOS GRILLOS DE YOUTUBE». Cartel de garantía en [OFERTA 1/2] en «sesenta días»: «PRUEBA SIN RIESGO DE 60 DÍAS» (propuesta, a confirmar). Subtítulo: la ref lo trae blanco con contorno negro palabra por palabra; en la casa rige el sub estándar. Cortes secos, sin luz; música ninguna o muy baja. Sin endcard en la ref: se agrega la RECICLADA. En [OFERTA 2/2] la médica señala hacia abajo (la ref sólo gesticula; flecha en edición si hace falta). CHOQUES DECLARADOS: (1) la ref usa caja blanca de comentario con likes y «Reply»; nuestro generador hace el sticker de TikTok «Responde al comentario de…»: se usa el del generador; (2) cartel rojo del hook de 48 caracteres en un renglón en la ref vs tope de cartel: manda el texto del cliente verbatim en oración (3 renglones), la versión en mayúscula queda como alternativa; (3) los planos «split_h manos» (3, 15, 22, 41, 46, 47, 51, 58, 61, 74) son cards sobre la médica, no b-roll; (4) la racha P17-20 (4 b-roll, 7,7 s de síntomas) y la serie de placas/pote P24-33 no se replican: nuestro guión no tiene lista de síntomas ni compara marcas; (5) P05/P14 (fórmula 2D) sin equivalente: P05 pasa a la hoja de ginkgo, P14 al celular con grillos; (6) estilos mezclados ACTING + PRODUCT + 3D DIGITAL, sin SELFIE.",
+      "relleno": {
+        "HOOK 1/2": "Esto lo tendría que saber todo el mundo. Así es.",
+        "HOOK 2/2": "De verdad.",
+        "DOLOR": "Posta.",
+        "PRODUCTO 1/3": "Te lo cuento tal cual es.",
+        "PRODUCTO 2/3": "Es así.",
+        "PRODUCTO 3/3": "Es una de esas cosas que conviene saber. Te juro.",
+        "OFERTA 1/2": "Tal cual.",
+        "OFERTA 2/2": "Es más común de lo que parece."
+      }
+    },
+    "5": {
+      "titulo": "5 · de S19 — Relato: hice lo que me dijeron (historia en primera persona, selfie)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 63,
+      "imagen": "GaleriaSelfie",
+      "prompt": "ugc, iphone selfie shot. Hombre argentino 63 años, pelo castaño corto, barba corta castaña, remera azul, de pie en la galería techada de su casa frente a una puerta de madera; selfie, mira a cámara, serio y cercano. no text.",
+      "selfie": [
+        "GaleriaSelfie"
+      ],
+      "objeto_en_mano": false,
+      "winner": "S19",
+      "nota": "Referencia `S19` (221 s, 89 planos): historia en primera persona de un hombre de 63 (Rubén; pelo castaño teñido corto, barba corta castaña, remera azul, galería techada de su casa), selfie a cámara con el brazo. HOOK: arranca con la audiometría y la placa «ME DIAGNOSTICARON» (cartel de edición sobre P01, desde «Me diagnosticaron…») y el selfie entra a más tardar en «Hice exactamente lo que dijo el médico», así lo pide el EN PANTALLA del cliente; luego b-roll y selfie intercalados (selfie de nuevo en [DOLOR 1/2], P30 en [PRODUCTO 1/2], P55 y P74 en [PRODUCTO 2/2], P80 en [PRODUCTO + OFERTA], P82 y P84 en [OFERTA], P89 de cierre). 30 b-roll (broll-c5.json); ≤3 b-roll seguidos y ≤5 s sin la persona. Titular del cliente: no lleva. Overlays de la ref que NO se copian: contador «ALT» y cartel «MIGUEL» de la lápida. Subtítulo: la ref usa caja blanca con letra negra; en la casa rige el sub estándar. Cortes secos, sin luz; música: seguir la de la ref (S19.json). Sin endcard en la ref (cierra en el selfie): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) edad: la ref ronda los 45 con canas; manda la TOMA del cliente (63) y «Para Mentra» (55+), castaño teñido, nunca canas; (2) HOOK: manda el EN PANTALLA del cliente (audiometría con placa + selfie), de la ref queda la apertura en b-roll P1-5; (3) la «placa» ME DIAGNOSTICARON es en la ref sólo el subtítulo grande en caja blanca: va como cartel de edición, con una hoja de audiometría en lugar de la ecografía; (4) la ref dura 221 s y nuestro guión ~70 s: se tradujeron 30 planos por función; (5) calle -> interior: P11 galería, P20 borde de la bañera, P86 galería; (6) P07-08 los marca Gemma como a-roll, es un médico al teléfono: b-roll P07; P10 lo marca como b-roll y es el selfie: a-roll; (7) estilos: b-roll de persona = ACTING, frasco/manos = PRODUCT, mecanismo = 3D DIGITAL, a-roll selfie, sin b-roll SELFIE; (8) P36 (reloj) sube a [DOLOR 2/2] porque la TOMA del cliente pone el reloj 2:47 en «Lo que ya probé»; (9) cardo/NAC/hígado de la ref -> 3D del oído y la circulación; un 3D sublingual (P73) para el frasco; clips de 3,2-4,4 s de la ref se usan ≤2,2 s en edición.",
+      "relleno": {
+        "HOOK": "Te juro.",
+        "DOLOR 1/2": "Así es.",
+        "DOLOR 2/2": "Esto lo tendría que saber todo el mundo. Es así, de verdad.",
+        "PRODUCTO 1/2": "Ojo con esto.",
+        "PRODUCTO 2/2": "De verdad.",
+        "OFERTA": "Lo repito porque importa mucho."
+      }
+    },
+    "6": {
+      "titulo": "6 · de S21 — «Si te pasa esto, es…» ×3 (3D + médico a cámara)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 42,
+      "imagen": "DrMartin",
+      "prompt": "ugc, iphone shot. Hombre argentino 42 años, médico sentado en su consultorio con los brazos cruzados, pelo y barba castaño oscuro, lentes de marco negro, ambo azul marino, sillón negro; mira a cámara, sonriente. no text.",
+      "objeto_en_mano": false,
+      "winner": "S21",
+      "nota": "Referencia `S21` (38 planos): médico (Dr. Martín, MALE 42, pelo y barba castaño oscuro, lentes de marco negro, ambo azul marino sin guardapolvo) HABLA a cámara sentado en el sillón de su consultorio, brazos cruzados casi toda la toma, cámara fija frontal (filmado por otro, no selfie), sin objeto en la mano (el frasco sólo sale como b-roll P33). Una sola imagen: en [OFERTA 2/2] «señala abajo» es la acción del clip (descruza un brazo y señala), no otra imagen. 15 b-roll (broll-c6.json), todos a PANTALLA COMPLETA (sin inserts ni pip), con un 3D distinto en cada frase del hook (P01 cian, P03 ámbar, P05 violeta) y P06 y P07 sobre la pregunta. PLACA ROJA FIJA (caja roja de esquinas rectas, texto blanco, en TODOS los planos, centro a ~0,62-0,69 del alto, sobre el pecho y sobre el 3D; los subs van debajo, nunca encima): texto del cliente verbatim, en oración, 3 renglones: «¿La tele prendida no / te soluciona el / zumbido en el oído?». ALTERNATIVA para Leandro (propuesta del análisis, corta, MAYÚSCULA): «¿LA TELE / NO TE SOLUCIONA / EL ZUMBIDO?». Subtítulo: la ref blanco con contorno (y≈0,72), en la casa rige el sub estándar, debajo de la placa. Cortes secos, sin luz; música serena-expectante bajo la voz. Sin endcard en la ref: se agrega la RECICLADA. CHOQUES DECLARADOS: (1) tope de cartel vs texto del cliente verbatim: manda el cliente (la placa lleva el TEXTO HOOK completo en oración, el corto queda como alternativa); (2) placa fija en todo el video (ref y Gonza) vs «cartel del hook en una altura»: se mantiene fija; (3) hook: el cliente pide 3D en cada frase y la ref intercala 2 planos con persona o manos (P02, P04): se hicieron como cortes breves dentro de cada frase; (4) rachas de b-roll a pantalla completa P01-P07 (11,8 s) y P33-P28-P29-P30: manda la ref, los clips largos (P07, P30) se acortan a ≤2,2 s; (5) estilos 3D DIGITAL + PRODUCT + ACTING, sin SELFIE (P15 y P16 son selfie en la ref, acá ACTING); sexo y edad del b-roll = los de la ref; (6) Gonza «médico señala abajo» vs ref sin gesto: manda Gonza, es acción del clip; (7) «insertos: tele prendida · médico de brazos cruzados» en [DOLOR]: la tele va de b-roll (P14), el médico de brazos cruzados es el a-roll; (8) P35 (3D de resultado en la ref) pasa a la consecuencia «va a volver el pitido»; (9) producto de la ref (Zent) -> frasco de gotero Mentra (P33), sin 3D de activos individuales.",
+      "relleno": {
+        "HOOK 1/2": "Te lo cuento tal cual es.",
+        "DOLOR": "No lo tomes a la ligera.",
+        "PRODUCTO 2/2": "Esto lo tendría que saber todo el mundo. Así es.",
+        "OFERTA 1/2": "Es una de esas cosas que conviene saber. Es algo que casi nadie te explica.",
+        "OFERTA 2/2": "Es más común de lo que parece."
+      }
+    },
+    "7": {
+      "titulo": "7 · de S23 — Médico con pizarra: apunta mal (médico + pizarra dibujada)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 61,
+      "imagenes": [
+        [
+          "Horacio",
+          "madre",
+          "ugc, iphone shot. Médico argentino 61 años, castaño teñido, lentes, camisa verde, de pie junto a una pizarra blanca, plano medio, mira a cámara, manos al frente. Dibujo: OBJETIVO EQUIVOCADO, flecha a TAPAR, X roja. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "HoracioGrillos",
+          "derivada",
+          "Sobre «Horacio»: pizarra con dibujo de un celular con grillos sobre una onda de pitido roja que sigue igual; médico de pie, mira a cámara, plano medio, manos al frente."
+        ],
+        [
+          "HoracioSangre",
+          "derivada",
+          "Sobre «Horacio»: pizarra con dibujo de un oído con sus vasos y una flecha verde y MÁS SANGRE; médico de pie, mira a cámara, plano medio, manos al frente. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "HoracioSemanas",
+          "derivada",
+          "Sobre «Horacio»: pizarra con 2 SEMANAS · 1 MES y trazos verdes; médico de pie, mira a cámara, plano medio, manos al frente. TEXTO SIEMPRE EN ESPAÑOL."
+        ],
+        [
+          "HoracioBajarlo",
+          "derivada",
+          "Sobre «Horacio»: pizarra con ACOSTUMBRARTE tachado en rojo y debajo BAJARLO con tilde verde; médico de pie, mira a cámara, plano medio, manos al frente. TEXTO SIEMPRE EN ESPAÑOL."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/2": 1,
+        "DOLOR 2/2": 1,
+        "PRODUCTO 1/3": 2,
+        "PRODUCTO 2/3": 2,
+        "PRODUCTO 3/3": 3,
+        "PRODUCTO + OFERTA": 4,
+        "OFERTA": 4
+      },
+      "winner": "S23",
+      "nota": "Referencia `S23` (12 planos de ~11 s, sin b-roll: `broll-c7.json` = []): el médico (Dr. Horacio, MALE 61, castaño teñido, lentes, camisa verde de cuadritos, sin guardapolvo) HABLA en cuadro de pie junto a una pizarra blanca en un estudio-consultorio (biblioteca, planta colgante); marcador en la mano, sin producto (no hay OBJETO EN MANO). La ref NO dibuja en vivo: cada plano es una foto del médico frente a una pizarra YA dibujada, así que son 5 estados = 1 madre + 4 derivadas «Sobre «Horacio»» que sólo cambian lo dibujado; el texto y el dibujo van EN el prompt de imagen (son parte de la escena, por eso no terminan en «no text.»). Reparto: HOOK = «OBJETIVO EQUIVOCADO» con flecha a «TAPAR» · [DOLOR 1/2] y [DOLOR 2/2] = celular con grillos sobre onda de pitido · [PRODUCTO 1/3] y [PRODUCTO 2/3] = oído con vasos y flecha verde «MÁS SANGRE» · [PRODUCTO 3/3] = «2 SEMANAS · 1 MES» · [PRODUCTO + OFERTA] y [OFERTA] = «ACOSTUMBRARTE» tachado y «BAJARLO» con tilde verde (la 1.ª frase de [PRODUCTO + OFERTA], «Y al mes…», cae todavía en el estado de las semanas: el editor corta a la última pizarra en «Si no hacés nada…»). Cada imagen se anima con Veo (médico hablando, `Handheld shot.`, pizarra quieta) o se usa como foto con zoom lento, como la ref; lo decide el editor. Cambio de estado = corte seco. PLACA AMARILLA arriba solo en [HOOK] (0-6,2 s; caja amarilla redondeada, texto negro en negrita, centrada, cartel de edición): texto del cliente verbatim en oración, 4 renglones: «Un otorrino explica / qué está haciendo que / tu zumbido en el oído / suene más fuerte». ALTERNATIVA para Leandro (corta, MAYÚSCULA): «TU ZUMBIDO / SUENA MÁS FUERTE». Subtítulo: la ref serif blanco con contorno, centrado y≈0,50; en la casa rige el sub estándar (lo decide el coordinador). Cortes secos, sin música, sin luz. Sin endcard en la ref (cierra en el a-roll P12): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) casting: la ref es un hombre calvo con barba y pelo canos; nunca canas -> castaño teñido; edad 61 (c1 ya es un médico de 58, c2 se llama Ramiro, la ref ronda 60); (2) prompt de pizarra con texto y dibujo por pedido expreso (es parte de la escena); sólo la placa va en edición; (3) placa del hook: la ref a y≈0,58 sobre el pecho, Gonza «arriba»: manda el cliente; ~80 caracteres exceden el tope de cartel (≤22 en oración, ≤3 renglones): manda el texto del cliente verbatim; (4) 12 planos de la ref contra ~60 s: 5 estados (los de Gonza); P11 (garantía «90 DÍAS») no tiene pizarra propia, nuestro cierre es ACOSTUMBRARTE -> BAJARLO; (5) derivadas con pose, mirada, encuadre y manos repetidos y acento de color (lo pide el gate de pizarras); (6) P1 de la ref es de perfil mirando la pizarra, A1 va de frente a cámara; (7) dibujos literales (celular, onda de pitido, oído con vasos), sin analogías.",
+      "relleno": {
+        "HOOK": "Eso es lo que quiero que entiendas.",
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo. No lo tomes a la ligera.",
+        "DOLOR 2/2": "De verdad.",
+        "PRODUCTO 1/3": "Es una de esas cosas que conviene saber. Así es.",
+        "PRODUCTO 2/3": "Y te lo digo con conocimiento de causa.",
+        "PRODUCTO 3/3": "Es algo que casi nadie te explica. Y esto le pasa a muchísima gente. Posta.",
+        "PRODUCTO + OFERTA": "Lo digo con total tranquilidad. Es así, de verdad.",
+        "OFERTA": "Es más común de lo que parece."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas."
+  ]
+}

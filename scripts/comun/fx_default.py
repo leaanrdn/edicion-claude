@@ -62,6 +62,23 @@ def fx_por_defecto(edit, entregable=None):
     return FX_VIEJO if ya_editada(edit, entregable) else FX_NUEVO
 
 
+def fx_args(fx):
+    """El `fx` de `_edicion.json` como tokens de fx_pass. Una lista con COMAS vale igual que con espacios: 16-11 (H70-LEAN ad4
+    `--cuts 5.267,10.033,16.233,23.9`, H72-LEAN ad7 `--cuts 9.6,33.867`, escritos a mano) tiraban fx_pass («invalid float»),
+    `cierre_pieza.luces_reales` y el gate `bordes_broll` (ValueError). La usan `editar.Cfg.get("fx")` (paso fx y cierre),
+    `bordes_broll.luces_fx` y `parche_ventana.parse_fx`. Test: scripts/verificar/test_fx_cuts_comas.py."""
+    def _num(x):
+        try:
+            float(x); return True
+        except ValueError:
+            return False
+    out = []
+    for t in (fx.split() if isinstance(fx, str) else [str(x) for x in (fx or [])]):
+        partes = [p for p in t.split(",") if p]
+        out += partes if ("," in t and not t.startswith("--") and partes and all(_num(p) for p in partes)) else [t]
+    return out
+
+
 def saltos_activos(edit, entregable=None):
     """¿rige la luz de SALTO DE PLANO (excepción (a)) en esta pieza? Sólo en las NUEVAS: una pieza ya editada puede traer un
     `salto_plano` viejo en su timeline y re-renderizarla por una corrección NO debe sumarle una luz (lo ya editado queda como vino).

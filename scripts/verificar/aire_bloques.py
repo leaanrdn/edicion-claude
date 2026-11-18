@@ -56,6 +56,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from _ruta import edit, entregable  # noqa: E402
+if str(Path(__file__).resolve().parents[1] / "comun") not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parents[1] / "comun"))   # al final: no tapa a nadie
+try:
+    import costura as COS  # noqa: E402  16-11: el hueco por pieza (réplica de una ref PAUSADA) — UNA función, ver costura.py
+except ImportError:
+    COS = None
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -65,11 +71,29 @@ BORDE_DB = 31.0        # borde de la palabra: hasta voz(p95) − 31 dB (≈ −4
 HOP = 0.005            # envolvente de 5 ms
 CABEZA_JUSTA = 0.040   # «justo antes» del ataque
 PCT_JUSTAS = 0.80      # la regla: ≥80 % de las cabezas justas
-OBJETIVO = {"seguido": 0.080, "aparte": 0.185}   # = build.COSTURA_HUECO (ver docstring)
+OBJETIVO = {"seguido": 0.080, "aparte": 0.185}   # = build.COSTURA_HUECO = comun/costura.OBJETIVO (ver docstring)
 TOLERANCIA = 0.030
+if COS is not None:
+    OBJETIVO, TOLERANCIA = dict(COS.OBJETIVO), COS.TOLERANCIA
 AIRE_DB = -80.0        # «aire insertado»: el silencio digital sale del loudnorm/resample a −100…−180, no a cero exacto
 COLGADO_MAX = 0.070   # cola que NO es aire: guarda 30 ms + redondeo a cuadro ≤17 + 5 de ventana
 BANDAS = {k: (v - TOLERANCIA, v + TOLERANCIA) for k, v in OBJETIVO.items()}
+
+
+def objetivo_pieza(E_dir):
+    """(OBJETIVO, BANDAS) de ESTA pieza (16-11, Leandro): la réplica de una ref PAUSADA mide el aparte contra la pausa
+    de su ref (`comun/costura.py`, el mismo valor que usó `build.py`/`build_av.py`); cualquier otra, la regla 27-09."""
+    if COS is None:
+        return OBJETIVO, BANDAS
+    job = None
+    try:
+        job = json.loads((Path(E_dir) / "job.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    pr = COS.pausas_ref(E_dir, job)
+    if pr:
+        print("   " + COS.linea(pr))
+    return COS.objetivo(E_dir, job), COS.bandas(E_dir, job)
 
 
 def tipo_costura(takes, i):
@@ -111,8 +135,50 @@ def dur(p):
                                  "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout)
 
 
-def costura(E, s, pisos=None):
+FLOJO_SOBRE_PISO = 12.0   # arranque FLOJO de la voz: ≥ sala + 12 dB (la sala de Veo vive a ≤ +8 del piso, H77 ad4)
+FLOJO_POZO_DB = 10.0      # pozo entre un sonido previo y la voz (H75 ad3 2→3: 22 dB; la /t/ de H77 ad2: 5 dB)
+ANILLO_DB = -70.0         # techo del «anillo» del filtro sobre el aire: lo de abajo no es sala (H77 ad5 2→3: −80/−73)
+
+
+def umbrales_voz(w, piso, aire=AIRE_DB):
+    """(salto, borde) en dB para el tramo w: LA fórmula de la voz, UNA vez (18-11, HERRAMIENTA «sin rojo»).
+    salto = voz(p95) − SALTO_DB; borde = voz − BORDE_DB, nunca debajo de min(sala + 6, salto − 3).
+    LOS QUE LA LEEN: `costura()` (cola y cabeza del gate) · `~/.claude/skills/edicion-aroll/build.py` `_umbrales`
+    (ataque_voz / fin_voz_audible, `aire=-150`: su envolvente 16 kHz) y `_cola_render` · vía `costura`:
+    `medir_pausa` (main_vo, build_av, `_ataque_gate`), `scripts/componer/cortar_entregable.py`."""
+    w = w[w > aire]     # el aire (cero digital con el «ring» del filtro, −70…−180) no es sala
+    if not len(w):
+        return -33.0, -44.0
+    v = float(np.percentile(w, 95))
+    return v - SALTO_DB, max(v - BORDE_DB, min(piso + 6.0, v - SALTO_DB - 3.0))
+
+
+def ataque_desde_corte(E, piso, corte):
+    """El ataque (s) que el gate VA A MEDIR si el take arranca en `corte` (s): la cabeza de `costura(flojo=True)`.
+    Lo pregunta `build.py` (`_ataque_de_la_costura`) antes de cortar: así corta donde mide el gate (18-11)."""
+    return corte + costura(E, corte, (piso, piso), flojo=True)[1]
+
+
+def arranque_sobre_sala(E, piso, t0, t1):
+    """Arranque (s) del 1.er sonido ≥ sala + FLOJO_SOBRE_PISO sostenido 10 ms en [t0, t1), caminado hacia atrás hasta
+    sala + 6; None si no hay. Separa una palabra FLOJA real separada de la voz por un pozo (test_cortes 15/16: «y»/«que»
+    13-17 dB sobre la sala tras el pasa-altos) del tono de sala de Veo (≤ +8: H77 ad4 6, donde el `ataque_voz` angosto
+    caía en 0,065). Lo usa `build.py` `_ataque_de_la_costura` (18-11)."""
+    u = piso + FLOJO_SOBRE_PISO
+    i0, i1 = max(1, int(t0 / HOP)), min(len(E), int(t1 / HOP))
+    for i in range(i0 + 1, i1):
+        if E[i] >= u and E[i - 1] >= u:
+            j = i - 1
+            while j > i0 and E[j - 1] >= piso + 6.0:
+                j -= 1
+            return j * HOP
+    return None
+
+
+def costura(E, s, pisos=None, flojo=False):
     """(cola, cabeza, mordida_cola, mordida_cabeza, borde_dB) en segundos, alrededor de s.
+    `flojo` (18-11): la cabeza cuenta el arranque FLOJO pegado a la voz (≥ sala + FLOJO_SOBRE_PISO, sin pozo) — la
+    costura a-roll de `main` y el motor (`ataque_desde_corte`); las pausas de VO (`medir_pausa`) siguen como antes.
 
     ⛔ NO con −35 fijo (2026-09-27, R66): el tono de sala de los clips de Veo anda en −34…−45 dBFS,
     justo sobre el umbral, y el −35 lo contaba como voz — R66-c1 costura 0→1 daba «cabeza 10 ms»
@@ -139,12 +205,7 @@ def costura(E, s, pisos=None):
     n = int(BUSCA / HOP)
     pc, ph = pisos if pisos else (-90.0, -90.0)
 
-    def umbrales(w, piso):
-        w = w[w > AIRE_DB]     # el aire (cero digital con el «ring» del filtro, −70…−180) no es sala
-        if not len(w):
-            return -33.0, -44.0
-        v = float(np.percentile(w, 95))
-        return v - SALTO_DB, max(v - BORDE_DB, min(piso + 6.0, v - SALTO_DB - 3.0))
+    umbrales = umbrales_voz
 
     # cola: hacia atrás hasta el último salto sostenido, y de ahí hacia adelante por la caída.
     # Voz y piso sobre el TAKE ENTERO que sale (E[:k] es ese take, alineado a su arranque): con una
@@ -167,6 +228,31 @@ def costura(E, s, pisos=None):
         ata += 1
     while ata > k and E[ata - 1] >= bh:
         ata -= 1
+    if flojo:
+        # 18-11 (H77 ad2 7→8, «Tiene»): el arranque FLOJO pegado a la voz (la /t/: −45…−51 dB, 15-20 dB sobre la sala,
+        # SIN pozo hasta la vocal) es voz: se sigue caminando mientras quede ≥ sala + FLOJO_SOBRE_PISO. Una respiración
+        # o un ruido SEPARADO de la voz por un pozo (H72 ad4 1→2, H73 ad1 2→3: −35 dB, 35-50 ms a −50) sigue siendo cabeza.
+        # El pozo también cuenta SOBRE la sala+12 (H75 ad3 2→3: ruido a −29, pozo a −51 con sala −66, voz a −28): si
+        # hacia atrás la envolvente vuelve a SUBIR > FLOJO_POZO_DB sobre el mínimo, lo de antes es otro sonido → se
+        # queda en el pozo. La /t/ (sube 5 dB tras su oclusión) entra. La mordida sigue con el ataque ESTRICTO.
+        ata_estricto, m = ata, ata
+        # La sala se mide TAMBIÉN en la propia cabeza (2.º valor más bajo, sin el aire): el p2 del take USADO sale alto
+        # cuando el take casi no trae sala (H77 ad2 7→8 en el spine: p2 −51,6 vs sala real −62 en la cabeza → la /t/
+        # quedaba bajo sala+12). Así el motor (clip crudo, `ataque_desde_corte`) y el gate (spine) miden lo mismo.
+        # Sin el aire NI su anillo (−70…−180, `umbrales_voz`): en H77 ad5 2→3 la rampa −80/−73 del aire pasaba por sala
+        # y 50 ms de ruido a −32…−40 (sala del take −41) contaban como voz.
+        w = E[k:ata_estricto]
+        w = np.sort(w[w > ANILLO_DB])
+        sala = min(ph, float(w[1])) if len(w) >= 3 else ph
+        while ata > k and E[ata - 1] >= sala + FLOJO_SOBRE_PISO:
+            ata -= 1
+            if E[ata] < E[m]:
+                m = ata
+            elif E[ata] > E[m] + FLOJO_POZO_DB:
+                ata = m if m == ata_estricto else m + 1
+                break
+        cabeza = (ata - k) * HOP
+        return cola, cabeza, cola_ini >= k, ata_estricto <= k, (bc, bh)
     cabeza = (ata - k) * HOP
     return cola, cabeza, cola_ini >= k, ata <= k, (bc, bh)
 
@@ -370,6 +456,7 @@ def pausas_vo(words, clases, E, piso, key_s="start", key_e="end"):
 
 def main_vo(tanda, pieza):
     E_dir = edit(tanda, pieza)
+    OBJETIVO, BANDAS = objetivo_pieza(E_dir)
     tlp, vp = E_dir / "timeline.json", E_dir / "voice_trimmed.wav"
     for p in (tlp, vp):
         if not p.exists():
@@ -494,6 +581,7 @@ def main():
     if "--vo" in sys.argv:
         return main_vo(tanda, pieza)
     E_dir = edit(tanda, pieza)
+    OBJETIVO, BANDAS = objetivo_pieza(E_dir)
     if "--segs" in sys.argv:
         medir_segs(E_dir)
         return 0
@@ -586,7 +674,7 @@ def main():
     justas, cedidas, fuera, mord, H, sin_mat, colgados = 0, 0, 0, 0, [], [], 0
     for ti, s in seams:
         EL, sl, Ec, Eh = local(rng[ti][0], s, rng[ti + 1][1])
-        cola, cab, mc, mh, _ = costura(EL, sl, (piso_take(Ec, 0, 1e9), piso_take(Eh, 0, 1e9)))
+        cola, cab, mc, mh, _ = costura(EL, sl, (piso_take(Ec, 0, 1e9), piso_take(Eh, 0, 1e9)), flojo=True)
         h = cola + cab
         H.append(h)
         est = []

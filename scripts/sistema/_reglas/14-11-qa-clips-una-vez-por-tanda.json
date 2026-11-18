@@ -1,0 +1,19 @@
+{
+ "fecha": "14-11",
+ "quien": "Leandro",
+ "cita": "quiero que lo fixees óptimo y eficiente; sin fallas, huecos, ni errores innecesarios (Ola 1 de la revisión real)",
+ "reglas_archivo": "reglas/EDICION-CORTES-Y-MOTOR.md",
+ "reglas_seccion": "## qa_clips: una vez por set de clips, a la lista de la tanda, sin frenar la pieza (14-11)",
+ "reglas_texto": "⛔ (14-11, revisión real B.5, Ola 1 ítem 3) El paso `qa_clips` de `editar.py` (`qa_clips_generados.py`) frenó 16 piezas por cosas del CLIP o del DOC que la edición no arregla (FALTAN / BLOQUES SIN CLIP de la endcard reciclada, DRIFT, ACENTO, EDICIÓN MANUAL) y las 16 siguieron con `--saltear qa_clips`/`--seguir`. Ahora (`scripts/comun/qa_clips_tanda.py`): juzga cada pieza UNA vez por set de clips (firma de transcripts + clips + guión + control en `<T>/_logs/_qa_clips.json`), sus rojos van a `<T>/_CLIPS-A-DECIDIR.md` y NO frena (sólo un control ROTO, rc ≠ 0/1, para). No se afloja: el log sigue rc=1, `estado_reno.py` muestra «Clips a decidir (qa_clips): …» y la pieza sale de la lista regenerando el clip (otra firma) o con `\"_cierre_clips\": \"aceptado <pieza>: <motivo>\"`. El disparo vive en la EDICIÓN (nada de Flow). Test `scripts/verificar/test_qa_clips_tanda.py`.",
+ "skills": [
+  "edicion-aroll",
+  "renovacion"
+ ],
+ "skill_texto": "(14-11) `qa_clips` ya no frena la pieza: corre una vez por set de clips y deja sus rojos en `<T>/_CLIPS-A-DECIDIR.md` (estado_reno los muestra). Se resuelven regenerando el clip o con `_cierre_clips` «aceptado <pieza>: …». Nada de `--saltear qa_clips`. Detalle `reglas/EDICION-CORTES-Y-MOTOR.md`.",
+ "recordatorio": "qa_clips no frena: sus rojos van a <T>/_CLIPS-A-DECIDIR.md (una vez por set de clips); se cierran regenerando o con `_cierre_clips` → reglas/EDICION-CORTES-Y-MOTOR.md § qa_clips 14-11.",
+ "imprevisto": {
+  "sintoma": "«!! qa_clips salió en rojo — se para» y el editor sigue con --saltear qa_clips",
+  "causa": "el control del clip/doc frenaba la edición, que no lo puede arreglar",
+  "accion": "14-11: qa_clips una vez por set de clips → <T>/_CLIPS-A-DECIDIR.md, no frena; cerrar regenerando o con _cierre_clips"
+ }
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "id": "c5-P01-AUDIOMETRIA",
+  "titulo": "hoja de audiometría sobre el escritorio del médico",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano detalle de hoja de audiometría con curvas azul y roja apoyada sobre el escritorio del consultorio, mano de médico sosteniendo una lapicera junto al gráfico; sin otras personas. no text.",
+  "veo": "Handheld shot. The doctor's hand slides the audiogram forward and taps the curve with a pen. No dialogue.",
+  "nota": "S19 planos 1, 2 (de 0,0 a 1,8) · pantalla completa · VIDEO. Función en la ref: momento del diagnóstico (ecografía) → acá: la audiometría donde le dan el diagnóstico del zumbido (EN PANTALLA del cliente). NOTA DE EDICIÓN: placa «ME DIAGNOSTICARON» (cartel estático, caja blanca con letra negra como el sub de la ref) desde «Me diagnosticaron…». Clip ≤2,2 s; después entra el selfie."
+ },
+ {
+  "id": "c5-P03-RADIO-DORMITORIO",
+  "titulo": "hombre apoya una radio en la mesa de luz",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años de pie en su dormitorio apoya una radio sobre la mesa de luz, la mano sobre el botón, todavía apagada; no mira a cámara, resignado. Remera azul. no text.",
+  "veo": "Handheld shot. He presses the button, the radio lights up, he sits on the bed with a resigned sigh. No dialogue.",
+  "nota": "S19 plano 3 · 1,83-3,88 s · pantalla completa · VIDEO. Función en la ref: hace «exactamente lo que dijo el médico» (tira todo) → acá: obedece el «acostumbrate» y empieza con la radio prendida (entra con «Me dijeron que me acostumbrara»). = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P04-ARREPENTIDO-VENTANA",
+  "titulo": "hombre de pie junto a la ventana, arrepentido",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años de pie junto a la ventana del living, la mano en la nuca, mira al piso; no mira a cámara, arrepentido y agobiado. Remera azul. no text.",
+  "veo": "Handheld shot. He lowers his head, rubs the back of his neck, and sighs. No dialogue.",
+  "nota": "S19 plano 4 · 3,88-5,92 s · pantalla completa · VIDEO. Función en la ref: «ojalá no lo hubiera hecho» (arrepentimiento) → acá: el mismo arrepentimiento por haberse acostumbrado. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P05-CAMA-DIA",
+  "titulo": "hombre recostado en la cama mirando al vacío",
+  "para": "c5 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años recostado en la cama de día apoyado en almohadas, mira al vacío; no mira a cámara, agobiado. Remera azul. no text.",
+  "veo": "Handheld shot. He stares blankly, then slowly closes his eyes and exhales. No dialogue.",
+  "nota": "S19 plano 5 · 5,92-6,88 s · pantalla completa · VIDEO. Función en la ref: costo de haber obedecido (cama de hospital) → acá: el desgaste de convivir con el zumbido. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P06-CELULAR-OFICINA",
+  "titulo": "hombre escucha al médico por teléfono en la oficina",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años sentado en un escritorio de oficina con el celular en la oreja, escucha serio; no mira a cámara, angustiado. Camisa a cuadros. no text.",
+  "veo": "Handheld shot. He listens on the phone, his face slowly drops. No dialogue.",
+  "nota": "S19 plano 6 · 6,88-8,79 s · pantalla completa · VIDEO. Función en la ref: recibe el llamado del médico un martes → acá: recibe el «acostumbrate». = MISMA PERSONA DEL A-ROLL. Ropa cambia (camisa a cuadros) como en la ref."
+ },
+ {
+  "id": "c5-P07-MEDICO-TELEFONO",
+  "titulo": "médico hablando por teléfono",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 58 años, médico de ambo azul, pelo castaño claro, sentado en su escritorio de consultorio con el teléfono en la oreja, habla; no mira a cámara, serio. no text.",
+  "veo": "Handheld shot. The doctor talks on the phone, glances at a paper, and nods. No dialogue.",
+  "nota": "S19 planos 7, 8 (de 8,8 a 14,1) · pantalla completa · VIDEO. Función en la ref: el médico da la indicación («dejá de tomar») → acá: el médico que le dice que se acostumbre. Son 5,3 s en la ref: en edición un tramo ≤2,2 s o dos cortes del mismo clip. Gemma los marcó aroll: es el médico, no nuestro avatar. Médico sigue médico."
+ },
+ {
+  "id": "c5-P09-COCINA-RADIO",
+  "titulo": "hombre lavando platos con la radio prendida",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años de pie de perfil en la cocina lavando platos, una radio encendida sobre la mesada; no mira a cámara, agobiado. Remera azul. no text.",
+  "veo": "Handheld shot. He washes a plate while the radio plays beside him, jaw tense. No dialogue.",
+  "nota": "S19 plano 9 · 14,12-15,42 s · pantalla completa · VIDEO. Función en la ref: acción cotidiana de «hacer todo lo que dijeron» (tirar el alcohol) → acá: la radio prendida todo el día en lo cotidiano. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P11-GALERIA-PLANTA",
+  "titulo": "hombre regando una planta con la radio al lado",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años de pie en la galería de su casa regando una planta, una radio portátil sobre una silla; no mira a cámara, cansado. Remera gris. no text.",
+  "veo": "Tracking shot from the side. He waters the plant slowly while a radio sits on the chair beside him. No dialogue.",
+  "nota": "S19 plano 11 · 17,62-18,92 s · pantalla completa · VIDEO. Función en la ref: rutina diaria de esfuerzo («caminé todas las mañanas»; en la calle) → acá: rutina de cada mañana con la radio de fondo, en la galería de su casa. = MISMA PERSONA DEL A-ROLL. Ropa gris como en la ref."
+ },
+ {
+  "id": "c5-P13-COMEDOR-COMIENDO",
+  "titulo": "hombre comiendo solo con la radio junto al plato",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 63 años sentado en el comedor comiendo con la mirada baja, una radio junto al plato; no mira a cámara, resignado. Remera azul. no text.",
+  "veo": "Handheld shot. He eats slowly with lowered eyes while the radio plays beside the plate. No dialogue.",
+  "nota": "S19 plano 13 · 20,0-21,42 s · pantalla completa · VIDEO. Función en la ref: otro esfuerzo diario que no alcanza (dieta) → acá: comer con la radio prendida para no escucharlo. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P16-SILLON-RADIO",
+  "titulo": "hombre sentado en el sillón con la radio prendida",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años sentado en un sillón individual del living, manos entrelazadas, mirada baja, radio prendida sobre la mesa ratona; no mira a cámara, resignado. Remera azul. no text.",
+  "veo": "Handheld shot. He sits motionless, eyes lowered, the radio glowing beside him, then rubs his forehead. No dialogue.",
+  "nota": "S19 plano 16 · 23,46-25,04 s · pantalla completa · VIDEO. Función en la ref: resignación en el sillón (whisky del sábado) → acá: resignación en el sillón con la radio prendida. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P17-VUELVE-CONSULTORIO",
+  "titulo": "hombre y médico en el consultorio",
+  "para": "c5 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años sentado en un consultorio frente a un médico de guardapolvo que le habla con las manos abiertas; el paciente no mira a cámara, resignado. Remera azul. no text.",
+  "veo": "Handheld shot. The doctor gestures while explaining, the patient nods slowly, resigned. No dialogue.",
+  "nota": "S19 plano 17 · 25,04-26,42 s · pantalla completa · VIDEO (la ref lo da como pip). Función en la ref: pasa el tiempo y vuelve al médico → acá: «así estuve dos años», vuelve al consultorio y le repiten lo mismo. = MISMA PERSONA DEL A-ROLL. Dos en cuadro; médico = médico."
+ },
+ {
+  "id": "c5-P20-BANIO-MADRUGADA",
+  "titulo": "hombre sentado en el borde de la bañera de madrugada",
+  "para": "c5 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años en pijama sentado en el borde de la bañera de madrugada con luz tenue, codos sobre las rodillas, mira al piso; no mira a cámara, molesto. no text.",
+  "veo": "Handheld shot. He pushes both hands through his hair and exhales, irritated. No dialogue.",
+  "nota": "S19 plano 20 · 32,12-36,25 s · pantalla completa · VIDEO. Función en la ref: frustración sentado sin salida (auto en la calle) → acá: la bronca de no poder dormir. Dura 4,1 s en la ref: en edición ≤2,2 s. Ref en la calle → interior (baño). = MISMA PERSONA DEL A-ROLL. Pijama de noche."
+ },
+ {
+  "id": "c5-P27-CAMA-NOCHE",
+  "titulo": "hombre acostado de noche con los ojos abiertos",
+  "para": "c5 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 63 años acostado de lado en la cama de noche, ojos abiertos, luz tenue del celular sobre la almohada; no mira a cámara, agobiado. no text.",
+  "veo": "Handheld shot. He shifts on the pillow, eyes open in the dark, then turns over. No dialogue.",
+  "nota": "S19 plano 27 · 45,08-47,38 s · pantalla completa · VIDEO. Función en la ref: «a las dos de la mañana me rendí con el sueño» → acá: no puede dormir. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P28-ESCALERA-PIJAMA",
+  "titulo": "hombre baja la escalera en pijama",
+  "para": "c5 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años en pijama de pie en lo alto de la escalera de su casa de madrugada, luz tenue, mira hacia abajo; no mira a cámara, molesto. no text.",
+  "veo": "Handheld shot. He walks down the stairs in the dim light, holding the rail. No dialogue.",
+  "nota": "S19 plano 28 · 47,38-47,79 s · pantalla completa · VIDEO. Función en la ref: «bajé» a la cocina de madrugada → acá: «bajé a la cocina con una bronca bárbara». Plano de 0,4 s en la ref. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P36-RELOJ-247",
+  "titulo": "reloj de pared marcando las 2:47",
+  "para": "c5 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano detalle de un reloj de pared redondo, colgado en la cocina a oscuras con las agujas marcando las dos y cuarenta y siete, luz tenue de la heladera; sin personas. no text.",
+  "veo": "Macro static shot. The second hand of the wall clock ticks in the dark kitchen. No dialogue.",
+  "nota": "S19 plano 36 · 75,92-77,46 s · pantalla completa · VIDEO (la ref lo da como insert). Función en la ref: marca la hora de la madrugada (2:47) → acá: la misma hora en la cocina a oscuras (TOMA del cliente: reloj 2:47). Objeto real, sin persona."
+ },
+ {
+  "id": "c5-P29-NOTEBOOK-COCINA",
+  "titulo": "hombre buscando en la notebook en la cocina",
+  "para": "c5 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años en pijama sentado en la cocina a oscuras frente a una notebook abierta, su cara iluminada por la pantalla; mira la pantalla, no mira a cámara, cansado. no text.",
+  "veo": "Handheld shot. He scrolls on the laptop, face lit by the screen, leaning closer. No dialogue.",
+  "nota": "S19 plano 29 · 47,79-52,21 s · pantalla completa · VIDEO. Función en la ref: «abrí la laptop y empecé a investigar» → acá: se pone a buscar en la computadora de madrugada. Dura 4,4 s en la ref: en edición ≤2,2 s. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P31-MANO-BOCA",
+  "titulo": "hombre leyendo con la mano en la boca",
+  "para": "c5 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 63 años en pijama sentado en la cocina, mano sobre la boca, mirando la notebook con ojos abiertos, entusiasmado. no text.",
+  "veo": "Handheld shot. He looks at the screen, slowly lowers his hand from his mouth, eyebrows rising. No dialogue.",
+  "nota": "S19 plano 31 · 57,58-59,04 s · pantalla completa · VIDEO. Función en la ref: lee y se da cuenta de algo → acá: se entera de que el zumbido se puede revertir. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P33-HOMBRO-NOTEBOOK",
+  "titulo": "por encima del hombro tipeando en la notebook",
+  "para": "c5 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de hombre argentino 63 años en pijama, de espaldas y sentado, manos sobre el teclado de una notebook en la cocina de madrugada, mirando la pantalla, cansado. no text.",
+  "veo": "Handheld shot over his shoulder. His fingers type fast on the laptop in the dim kitchen. No dialogue.",
+  "nota": "S19 plano 33 · 64,42-67,25 s · pantalla completa · VIDEO. Función en la ref: sigue investigando en la notebook → acá: sigue buscando hasta encontrar Mentra. Dura 2,8 s: en edición ≤2,2 s. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P56-3D-CABEZA-SANGRE",
+  "titulo": "3D de la cabeza con la sangre llegando al oído",
+  "para": "c5 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza humana de perfil translúcida, la sangre roja fluye por las arterias del cuello y la cabeza hasta llegar al oído interno, fondo oscuro, no text.",
+  "veo": "Push in. Red blood flows through the arteries toward the ear. No dialogue.",
+  "nota": "S19 plano 56 · 122,88-126,17 s · pantalla completa · VIDEO. Función en la ref: mecanismo (el compuesto actúa en el hígado) → acá: el ginkgo hace que le llegue más sangre al oído (TOMA: 3D del oído con la sangre llegando). Dura 3,3 s: en edición ≤2,2 s."
+ },
+ {
+  "id": "c5-P58-3D-COCLEA",
+  "titulo": "3D de la cóclea con células ciliadas azules",
+  "para": "c5 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cóclea del oído interno en corte, con diminutas células ciliadas alineadas en espiral que se encienden en azul una tras otra, fondo oscuro, no text.",
+  "veo": "Push in. The tiny hair cells glow blue one after another. No dialogue.",
+  "nota": "S19 plano 58 · 127,75-130,46 s · pantalla completa · VIDEO. Función en la ref: lo que se repone en el interior (partículas doradas) → acá: el oído interno recibiendo lo que necesita para que el zumbido baje. Otro sistema y otro color que el P56. Dura 2,7 s: en edición ≤2,2 s."
+ },
+ {
+  "id": "c5-P72-GOTA-ROSA",
+  "titulo": "gota rosa en la punta del gotero",
+  "para": "c5 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Macro de una gota rosa colgada de la punta del gotero sobre el frasco de gotero Mentra, que llena medio cuadro; fondo claro.",
+  "veo": "Macro static shot. A pink drop swells slowly at the dropper tip, light glinting. No dialogue.",
+  "nota": "S19 plano 72 · 175,25-175,92 s · pantalla completa · VIDEO. Función en la ref: presenta el formato líquido (gota) → acá: presenta el gotero Mentra. Plano de 0,7 s. La gota cuelga, no cae."
+ },
+ {
+  "id": "c5-P73-3D-SUBLINGUAL",
+  "titulo": "3D sublingual, el líquido pasa a la sangre",
+  "para": "c5 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte debajo de la lengua con capilares finos, un líquido rosa se absorbe por la mucosa y pasa a la sangre, fondo oscuro, no text.",
+  "veo": "Push in. Pink liquid is absorbed under the tongue and flows into the capillaries. No dialogue.",
+  "nota": "S19 plano 73 · 175,92-179,08 s · pantalla completa · VIDEO (o DEL BANCO sublingual/). Función en la ref: el líquido entra directo al torrente → acá: lo mismo, por vía sublingual (la pipeta nunca entra a la boca). Dura 3,2 s: en edición ≤2,2 s."
+ },
+ {
+  "id": "c5-P76-SIESTA-SOFA",
+  "titulo": "hombre durmiendo la siesta con la radio apagada",
+  "para": "c5 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años dormido de día acostado en el sofá del living, cabeza apoyada en un almohadón, radio apagada sobre la mesa ratona; no mira a cámara, sereno. Remera azul. no text.",
+  "veo": "Handheld shot. He sleeps soundly, chest rising slowly, a faint smile. No dialogue.",
+  "nota": "S19 plano 76 · 183,88-185,92 s · pantalla completa · VIDEO. Función en la ref: resultado de las semanas de uso (llegan los análisis) → acá: «a las dos semanas dormía mucho mejor» (TOMA: siesta con la radio apagada). = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P75-FRASCO-COCINA-MANANA",
+  "titulo": "hombre con el frasco Mentra junto a la taza",
+  "para": "c5 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de hombre argentino 63 años en la cocina de mañana sosteniendo el frasco de gotero Mentra junto a una taza de café, mirando el frasco, tranquilo; el frasco llena medio cuadro. Remera azul.",
+  "veo": "Handheld shot. He turns the Mentra bottle in his hand, glances at it, calm. No dialogue.",
+  "nota": "S19 plano 75 · 181,71-183,88 s · pantalla completa · VIDEO. Función en la ref: uso diario en la rutina de la mañana → acá: el frasco Mentra en la rutina del mes. Boca cerrada, el gotero no se usa en cuadro. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P77-GALERIA-SILENCIO",
+  "titulo": "hombre sonriendo en la galería con un café",
+  "para": "c5 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años sentado en la galería de su casa con una taza de café, ojos cerrados, sonriente, disfrutando el silencio; no mira a cámara. Remera azul. no text.",
+  "veo": "Handheld shot. He breathes in, opens his eyes slowly, and smiles at the garden. No dialogue.",
+  "nota": "S19 plano 77 · 185,92-189,46 s · pantalla completa · VIDEO. Función en la ref: alivio/resultado (ALT 41, baja el número) → acá: alivio, el zumbido aflojó. Sin overlay numérico (nuestro texto no da cifras). Dura 3,5 s: en edición ≤2,2 s. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P81-3D-NERVIO",
+  "titulo": "3D del nervio auditivo con pulsos verdes parejos",
+  "para": "c5 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo en primer plano, fibras translúcidas recorridas por impulsos luminosos verdes suaves y parejos que avanzan hacia el cerebro, fondo oscuro, no text.",
+  "veo": "Push in. Soft green pulses travel steadily along the auditory nerve. No dialogue.",
+  "nota": "S19 plano 81 · 200,25-203,46 s · pantalla completa · VIDEO. Función en la ref: el daño se frena (3D del órgano) → acá: el zumbido aflojó (nervio tranquilo). Otro sistema y color que P56, P58 y P73. Dura 3,2 s: en edición ≤2,2 s."
+ },
+ {
+  "id": "c5-P88-COCINA-RADIO-NOCHE",
+  "titulo": "hombre mirando fijo la mesa con la radio prendida",
+  "para": "c5 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 63 años sentado a la mesa de la cocina de noche, radio prendida al lado, mira fijo la mesa; no mira a cámara, resignado. Remera gris oscura. no text.",
+  "veo": "Handheld shot. He stares at the table, the radio plays beside him, shoulders slumped. No dialogue.",
+  "nota": "S19 plano 88 · 216,08-218,67 s · pantalla completa · VIDEO. Función en la ref: la pérdida de tiempo mirando un número que no mejora → acá: «no pierdas dos años con la radio prendida». En la ref cae al final (216 s) pero su función encaja con esta frase. = MISMA PERSONA DEL A-ROLL."
+ },
+ {
+  "id": "c5-P83-MANOS-FRASCO",
+  "titulo": "manos sosteniendo el frasco Mentra",
+  "para": "c5 [OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sosteniendo el frasco de gotero Mentra con el gotero afuera, líquido rosa; el frasco llena medio cuadro; no mira a cámara, sólo las manos.",
+  "veo": "Handheld shot. The hands lift the Mentra bottle toward the camera, dropper tip glistening. No dialogue.",
+  "nota": "S19 plano 83 · 207,25-209,38 s · pantalla completa · VIDEO (la ref lo da como pip). Función en la ref: producto en mano al hablar de la garantía → acá: frasco en mano al hablar de los sesenta días."
+ },
+ {
+  "id": "c5-P85-FRASCOS-GRANITO",
+  "titulo": "tres frascos Mentra sobre la mesada",
+  "para": "c5 [OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sostienen un frasco de gotero Mentra frente a otros dos frascos Mentra sobre una mesada de granito; el frasco llena medio cuadro; no mira a cámara, sólo las manos.",
+  "veo": "Handheld shot. A hand lifts one Mentra bottle from a row of three, tilting it slightly. No dialogue.",
+  "nota": "S19 plano 85 · 210,71-212,25 s · pantalla completa · VIDEO. Función en la ref: stock/frascos en mano (fabrican en lotes) → acá: frascos listos, «te devuelven todo el dinero». Distinto del P83 por cantidad de frascos y superficie."
+ },
+ {
+  "id": "c5-P86-GOTERO-MESA",
+  "titulo": "gotero sobre el frasco en una mesa de la galería",
+  "para": "c5 [OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de frasco de gotero Mentra sobre una mesa de la galería junto a un vasito, una mano sostiene el gotero lleno de líquido rosa sobre el frasco; sólo la mano en cuadro.",
+  "veo": "Handheld shot. A hand lowers the dropper into the Mentra bottle, pink liquid glinting in sunlight. No dialogue.",
+  "nota": "S19 plano 86 · 212,25-213,75 s · pantalla completa · VIDEO. Función en la ref: frasco en uso, llamada a probarlo → acá: el frasco en uso, antes del botón. Ref en una mesa de jardín: acá galería de la casa (sin calle)."
+ }
+]

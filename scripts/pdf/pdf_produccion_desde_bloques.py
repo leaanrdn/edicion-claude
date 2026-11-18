@@ -22,6 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from fonemas import fonemas, BLOQUE_10S  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import marcar_mismo_avatar  # noqa: E402
+import marcar_mismo_espacio  # noqa: E402
+import avatar_a_adjuntar  # noqa: E402
+import prefijo_ugc  # noqa: E402
 FON_POR_SEG = 13.3          # el mismo modelo que armar_bloques._duracion
 AUTOGEN = ("PROMPT DE IMAGEN", "ÍNDICE DE BLOQUES", "BLOQUES DE PRODUCCIÓN", "EN EDICIÓN",
            "B-ROLL A GENERAR", "B-ROLL DEL BANCO", "CLIPS MUDOS A GENERAR", "EL VO —", "RELLENO",
@@ -87,6 +90,10 @@ def piezas_del_doc(md):
         if m:
             cur["bloques"].append((img, m.group(1), m.group(2)))
             continue
+        m = re.match(r"^> 🎬 \*\*\[([^\]]+)\]\*\* (.+)$", ln)     # 12-11: bloque `solo_edicion` (no se genera)
+        if m:
+            cur["escenas"].append((m.group(1), m.group(2)))
+            continue
         m = re.match(r"^> 🎬 (.+)$", ln)
         if m and cur["bloques"]:
             cur["escenas"].append((cur["bloques"][-1][1], m.group(1)))
@@ -108,7 +115,8 @@ def piezas_del_doc(md):
                                ("banco", r"^> 🏦 \*\*DEL BANCO \(no se genera\):\*\* (.+)$"),
                                ("nanobanana", r"^`Nanobanana Pro:` `(.+)`\s*$"),
                                ("veo", r"^`Veo 3\.1:` `(.+)`\s*$"),
-                               ("nota", r"^> ⚠ (.+)$")):
+                               ("nota", r"^> ⚠ (.+)$"),
+                               ("adjuntar", r"^> 📎 \*\*adjuntar:\*\* (.+)$")):     # 12-11: qué se adjunta en Flow
                 m = re.match(pat, ln)
                 if m:
                     b[clave] = m.group(1)
@@ -241,10 +249,12 @@ def secciones(p, rellenos=None):
         if org.startswith("madre") or madre is None:
             madre = nom
         quien[nom] = madre
+    # 12-11: + «imagen» = la imagen del bloque según el `mapa` (al FINAL: avatar_a_adjuntar lee fila[1]/fila[2]). Sin
+    # ella «El video, en orden» (flujo_produccion) tomaba «lo dice» y H74 c1 salía con la madre en los 6 bloques.
     s.append({"t": f"ÍNDICE DE BLOQUES DE GUIÓN · {n} clips", "tabla": {
-        "cols": ["#", "lo dice", "etiqueta", "duración"],
-        "widths": [22, 100, 220, 80],
-        "rows": [[str(i), quien.get(img, img), et, _fon(pr)]
+        "cols": ["#", "lo dice", "etiqueta", "duración", "imagen"],
+        "widths": [22, 90, 190, 80, 112],
+        "rows": [[str(i), quien.get(img, img), et, _fon(pr), img]
                  for i, (img, et, pr) in enumerate(p["bloques"], 1)]}})
     # SÓLO en los bloques cuya imagen TIENE el objeto que se incorpora (la derivada «… ahora
     # sostiene … en la mano»), en azul y negrita (Leandro 27-09). Un cambio de escenario o de
@@ -313,7 +323,15 @@ def main(cfg_path, md, prefijo, piezas=None):
         resto = [x for x in viejas if not x["t"].startswith("REFERENCIA") and x not in clave
                  and not x["t"].startswith(AUTOGEN)]
         v["secciones"] = ref + clave + secciones(doc[n], _rell(n)) + resto
-        marcar_mismo_avatar.marcar_video(v)   # 05-10: b-roll con la MISMA persona del a-roll, en violeta
+        marcar_mismo_avatar.marcar_video(v, Path(md).parent.name)   # 05-10: b-roll con la MISMA persona del a-roll, en violeta
+        try:   # 07-11: b-roll en el MISMO LUGAR que otro / que el a-roll (espacios medidos), en cian; sin datos no marca
+            marcar_mismo_espacio.marcar_video(v, Path(md).parent.name, (spec.get(str(n)) or {}).get("winner"))
+        except Exception as e:  # noqa: BLE001
+            print(f"{prefijo} · c{n}: marca MISMO ESPACIO falló ({str(e)[:120]}) — el PDF sale sin ella")
+        avatar_a_adjuntar.adjuntar_video(v)   # 03-11: a-roll ya generado → su frame en el doc + copia en Descargas
+        prefijo_ugc.arreglar_video(v)   # 03-11: b-roll realista → «ugc, iphone shot.» al principio, siempre
+        # 12-11: qué adjuntar y cómo renombrar cada imagen en Flow, del spec (antes, tablas a mano en brief-<t>.md)
+        avatar_a_adjuntar.adjuntos_flow(v, prefijo, n, spec.get(str(n)) or {}, doc[n])
         nb = len(doc[n]["bloques"])
         v["veredicto_badge"] = (f"{nb} CLIPS" if nb else
                                 f"{len(doc[n]['clips']) or len(doc[n]['broll'])} CLIPS + VO" if (doc[n]["vo"] or doc[n]["clips"])

@@ -1,0 +1,18 @@
+{
+ "fecha": "15-11",
+ "quien": "Leandro",
+ "cita": "los a-roll SIEMPRE PERO SIEMPRE, con INGREDIENTS; NUNCA FOTOGRAMA CON A-ROLL",
+ "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+ "reglas_seccion": "## ⛔⛔ 15-11: A-ROLL en Flow = SIEMPRE Video · «Ingredientes», NUNCA «Fotogramas»/«Iniciar»",
+ "reglas_texto": "⛔⛔ (15-11, Leandro, en mayúsculas, prueba Magic Clean) Todo video a-roll se envía en Video · **Ingredientes**: la madre/derivada del bloque va como INGREDIENTE (+ el producto si el prompt lo nombra, ver 13-11), «Iniciar» queda VACÍO. B-roll sigue en Fotogramas con su imagen en «Iniciar». Vale para Claude in Chrome, Cola Flow (cola del doc con `iniciar` Y panel UGC), FLOW-ASISTIDO y briefs de tanda. Como con ingredientes Veo puede reencuadrar, el prompt del a-roll lleva una ESCENA que describe el encuadre de la madre + «sin texto, botones ni interfaz». Antes de cada envío: zoom al chip de ajustes = «Ingredientes» + chips madre/producto en la caja. Código: la decisión vive en `CF.modoVideo` (comun.js, Cola Flow 0.7.2.19; content.js la usa en enviarVideo y en el reporte; el panel UGC ya no ofrece Fotogramas); `brief_tanda_flow` titula la tabla «Ingrediente … NUNCA en «Iniciar»»; `asistido_flow` anuncia Ingredientes; PROCEDIMIENTO §3 y BRIEF-FLOW-COMUN reescritos. Test `scripts/verificar/test_aroll_ingredientes.py`. ABIERTO: pizarra faceless (Omni 10 s ×1) sigue en Fotogramas hasta que Leandro confirme.",
+ "skills": [
+  "prompteo"
+ ],
+ "skill_texto": "(15-11, Leandro) A-roll en Flow = SIEMPRE Video · Ingredientes (madre/derivada + producto como ingredientes, «Iniciar» vacío), NUNCA Fotogramas; b-roll sigue en Fotogramas. El prompt del a-roll describe el ENCUADRE de la madre (Escena: …) + «sin texto, botones ni interfaz». Detalle `reglas/BLOQUES-Y-GENERACION.md` § 15-11.",
+ "recordatorio": "A-ROLL en Flow = SIEMPRE Video · Ingredientes (madre + producto), NUNCA Fotogramas/«Iniciar»; b-roll Fotogramas → reglas/BLOQUES-Y-GENERACION.md § 15-11 (CF.modoVideo, Cola Flow 0.7.2.19).",
+ "imprevisto": {
+  "sintoma": "a-roll enviado en Video · Fotogramas con la madre en «Iniciar» (Magic Clean v3, Cola Flow 0.7.2.18, PROCEDIMIENTO)",
+  "causa": "procedimiento y Cola Flow decían Fotogramas para todo a-roll con `iniciar`",
+  "accion": "15-11: a-roll SIEMPRE Ingredientes; decisión única CF.modoVideo (0.7.2.19), docs reescritos, test test_aroll_ingredientes.py"
+ }
+}

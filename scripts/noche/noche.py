@@ -9,8 +9,8 @@ Qué pieza entra (sin --piezas): no entregada, con material, sin «falta» en `e
 `<pieza>/_FICHA.md` y la línea `NOCHE: OK` en la ficha — la pone el coordinador cuando terminó las
 DECISIONES (de noche no hay nadie para decidir criterio). Con --piezas, la lista explícita alcanza.
 
-Por pieza: chequea `Downloads/_NOCHE-STOP` (si existe, para) · hora límite · RAM comprometida < 85 %
-(espera hasta 10 min) → lanza `claude -p "[TAREA: EDICION · <T> <p>] …" --agent editor --model sonnet
+Por pieza: chequea `Downloads/_NOCHE-STOP` (si existe, para) · hora límite · commit de RAM < `UMBRAL_COMMIT_PCT`
+(90 %, `scripts/comun/ram_commit.py`; espera hasta 10 min) → lanza `claude -p "[TAREA: EDICION · <T> <p>] …" --agent editor --model sonnet
 --permission-mode auto --output-format json` desde la raíz del repo, con tope de tiempo (mata el árbol).
 Log crudo en `<T>/_logs/noche/<p>-<hora>.json`; resumen en `Downloads/_NOCHE-<fecha>.md`, reescrito tras
 cada pieza (veredicto del `_INFORME.json`, turnos, costo, session_id para `claude --resume <id>`).
@@ -32,6 +32,7 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = EDIC.parent
 sys.path.insert(0, str(EDIC / "scripts"))
 from sistema.sin_ventana import kwargs_sin_ventana  # noqa: E402  (sin ventanas de consola)
+from comun.ram_commit import UMBRAL_COMMIT_PCT, commit_pct  # noqa: E402,F401  (12-11: tope y medición ÚNICOS)
 STOP = DL / "_NOCHE-STOP"
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -50,20 +51,6 @@ def _dlx(n, estricto=False):
         sys.path.append(str(_c))
     import tanda_nombre as _TN
     return _TN.dl_o(n, estricto)
-
-
-def commit_pct():
-    """Memoria comprometida (commit charge) en %, la misma que mide Get-CimInstance."""
-    class MS(ctypes.Structure):
-        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
-                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
-                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
-                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
-                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
-    m = MS()
-    m.dwLength = ctypes.sizeof(MS)
-    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
-    return 100.0 * (m.ullTotalPageFile - m.ullAvailPageFile) / m.ullTotalPageFile
 
 
 def no_dormir(on):
@@ -110,14 +97,16 @@ def informe(t, p):
 
 
 def correr(t, p, a, logdir):
-    if commit_pct() >= 85:
-        print(f"   RAM comprometida {commit_pct():.0f} % — espero hasta 10 min")
+    # 12-11: entraba con ≥ 90 y salía sólo con < 85 → con 87 % saltaba la pieza. Tope ÚNICO: comun/ram_commit.py
+    tope = UMBRAL_COMMIT_PCT
+    if (commit_pct() or 0) >= tope:
+        print(f"   RAM comprometida {commit_pct() or 0:.0f} % (tope {tope:.0f}) — espero hasta 10 min")
         for _ in range(10):
             time.sleep(60)
-            if commit_pct() < 85:
+            if (commit_pct() or 0) < tope:
                 break
         else:
-            return {"estado": "SALTADA: RAM ≥ 85 %"}
+            return {"estado": f"SALTADA: RAM ≥ {tope:.0f} %"}
     claude = shutil.which("claude") or "claude"
     cmd = [claude, "-p", PROMPT.format(t=t, p=p), "--agent", "editor", "--model", a.model,
            "--permission-mode", a.permisos, "--output-format", "json"]

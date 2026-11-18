@@ -5,8 +5,9 @@ cruzar el punto; su control es «≤ 3 tramos» (el suyo + 2). El tope SIGUE par
 pip/croma. Fixture sintético en tmp: 8 oraciones de 3 palabras de 0,5 s (tramo k = [1,5·k, 1,5·k + 1,45] s); sin audio.
 Uso: python scripts/verificar/test_inserts_tope.py   (exit 0 = pasa)
 
-Cada pieza que mide el TOPE de una forma de 2,5 s lleva antes un full de 2,4 s que gasta la tolerancia de estirado (UN
-b-roll por video hasta 2,6 s, Leandro 20-10): sin eso, un 2,5 s solo pasa con «tolerancia 1/1», que es la regla vigente."""
+17-11 (Leandro «si, pasalo», ritmo Magic Clean): el b-roll full / split / fondo ya NO tiene tope fijo; su techo es el FIN DE
+FRASE (`tope_broll.cruza_frase`). Las formas de 2,5 s (4,0-6,5) tapan habla de 3 oraciones → siguen en rojo, ahora por CRUZA LA
+FRASE. Cada pieza lleva antes un full de UNA oración (0,0-1,45) que debe pasar verde (antes gastaba la tolerancia de estirado)."""
 import contextlib
 import io
 import json
@@ -25,7 +26,7 @@ fallas = []
 TEXTO = ["uno", "dos", "tres.", "cuatro", "cinco", "seis.", "siete", "ocho", "nueve.", "diez", "once", "doce.",
          "trece", "catorce", "quince.", "dieciséis", "diecisiete", "dieciocho.", "diecinueve", "veinte", "veintiuno.",
          "veintidós", "veintitrés", "veinticuatro."]
-FULL_TOL = {"t0": 0.0, "t1": 2.4, "modo": "full", "clip": "broll/tolerancia.mp4"}   # gasta la tolerancia de estirado
+FULL_TOL = {"t0": 0.0, "t1": 1.45, "modo": "full", "clip": "broll/una_oracion.mp4"}   # full de una oración: verde
 
 
 def chk(n, ok, extra=""):
@@ -71,7 +72,7 @@ try:
     pieza(T, "ad1", planos=[{"t0": 1.5, "t1": 5.5, "modo": "insert", "clip": "broll/ins4s.mp4"}])
     # (2) insert de post_fx (insert_recuadro) de 4 tramos (1,5-7,1) → rojo
     pieza(T, "ad2", post_fx=[{"paso": "insert_recuadro", "imagen": "C:/x/lupa.mp4", "desde": 1.5, "hasta": 7.1}])
-    # (3) b-roll FULL de 2,5 s → rojo (tope)
+    # (3) b-roll FULL de 2,5 s que tapa 3 oraciones → rojo (cruza la frase)
     pieza(T, "ad3", planos=[FULL_TOL, {"t0": 4.0, "t1": 6.5, "modo": "full", "clip": "broll/full25.mp4"}])
     # (4) FONDO de pip de 2,5 s (compose a pantalla completa con pips) → rojo; el recuadro chico del mismo compose → insert
     pieza(T, "ad4", planos=[FULL_TOL], compose={
@@ -105,16 +106,17 @@ try:
     rc, s = gate(T, "ad2")
     chk("(2) insert de 4 tramos (post_fx insert_recuadro) → rojo", rc == 1 and "!! ad2 1.50-7.10 insert abarca 4 tramos > 3" in s, s)
     rc, s = gate(T, "ad3")
-    chk("(3) b-roll FULL de 2,5 s → rojo", rc == 1 and "!! ad3 4.00-6.50 dura 2.50 s > 2.2 (full" in s, s)
+    chk("(3) b-roll FULL de 2,5 s que tapa 3 oraciones → rojo CRUZA LA FRASE", rc == 1 and "!! ad3 4.00-6.50 cruza el fin de frase" in s
+        and "(full" in s and "ad3 0.00" not in s, s)
     rc, s = gate(T, "ad4")
     chk("(4) FONDO de pip de 2,5 s → rojo · su recuadro chico de 4 s → insert verde",
-        rc == 1 and "!! ad4 4.00-6.50 dura 2.50 s > 2.2 (pip" in s and "ad4 7.50-11.50 insert 4.00 s" in s
+        rc == 1 and "!! ad4 4.00-6.50 cruza el fin de frase" in s and "(pip" in s and "ad4 7.50-11.50 insert 4.00 s" in s
         and "!! ad4 7.50" not in s, s)
     rc, s = gate(T, "ad5")
-    chk("(5) plano SPLIT de 2,5 s → rojo", rc == 1 and "!! ad5 4.00-6.50 dura 2.50 s > 2.2 (split" in s, s)
+    chk("(5) plano SPLIT de 2,5 s → rojo", rc == 1 and "!! ad5 4.00-6.50 cruza el fin de frase" in s and "(split" in s, s)
     rc, s = gate(T, "ad6")
-    chk("(6) el mismo 2,5 s como INSERT → verde y la tolerancia queda en el full",
-        rc == 0 and "!!" not in s and "ad6 0.00-2.40 tolerancia 1/1" in s and "ad6: 1 b-roll" in s, s)
+    chk("(6) el mismo 2,5 s como INSERT → verde (puede cruzar el punto) y el full de una oración también",
+        rc == 0 and "!!" not in s and "ad6: 1 b-roll" in s, s)
     rc, s = gate(T, "ad7")
     chk("(7) franja de compose a todo el ancho (split) de 2,5 s → rojo", rc == 1 and "!! ad7 4.00-6.50" in s, s)
     rc, s = gate(T, "ad8")
@@ -122,17 +124,19 @@ try:
         rc == 1 and s.count("ad8 1.50-5.50 insert") == 1 and "!! ad8 6.00-11.90 insert abarca 4 tramos" in s
         and "2 insert(s) fuera del tope · 1 > 3 tramos" in s, s)
     rc, s = gate(T, "ad9")
-    chk("(9) `_broll_extra` fondo de croma de 2,5 s → rojo", rc == 1 and "!! ad9 4.00-6.50 dura 2.50 s > 2.2 (verde" in s, s)
+    chk("(9) `_broll_extra` fondo de croma de 2,5 s → rojo", rc == 1 and "!! ad9 4.00-6.50 cruza el fin de frase" in s and "(verde" in s, s)
     rc, s = gate(T, "ad10")
     chk("(10) card de compose (zona chica + card) → NO es insert, sigue con tope", rc == 1 and "!! ad10 4.00-6.50" in s, s)
 
-    # modo completo: B3/B6 no aplican al insert; B6 sigue como aviso para un full que cruza el punto
+    # modo completo: B3/B6 no aplican al insert; B6 (cruza el punto) es ROJO para un full desde el 17-11 (sin tope fijo, el
+    # fin de frase es el techo); B3 (> 2,6 s) ya no existe
     m1 = BR.medir(str(T), "ad1")
     m3 = BR.medir(str(T), "ad3")
-    chk("(11) modo completo: insert sin B3 ni B6 · full de 2,5 s cruza el punto → aviso B6",
-        m1[0].get("insert") and not any(r.startswith("B3") for r in m1[0]["rojos"])
+    chk("(11) modo completo: insert sin B6 · full de 2,5 s cruza el punto → ROJO B6 · full de una oración limpio",
+        m1[0].get("insert") and not any(r.startswith(("B3", "B6")) for r in m1[0]["rojos"])
         and not any(a.startswith("B6") for a in m1[0]["avisos"])
-        and any(a.startswith("B6") for a in m3[1]["avisos"]) and not m3[1].get("insert"), f"{m1} {m3}")
+        and any(r.startswith("B6") for r in m3[1]["rojos"]) and not m3[1].get("insert")
+        and not m3[0]["rojos"] and not any(r.startswith("B3") for x in m3 for r in x["rojos"]), f"{m1} {m3}")
 
     # PLANEADOR: entra en «cuatro» (palabra 3, tramo 1) → su tramo + 1 por default (sale tras «nueve.»), + 2 a pedido
     v1 = BR.ventana_insert(str(T), "ad1", 3, ts=ts, ocupados=[])

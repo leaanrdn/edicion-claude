@@ -1,0 +1,155 @@
+[
+ {
+  "id": "c6-P01-3D-ONDAS-CONDUCTO",
+  "titulo": "3D cian: ondas de sonido entrando por el conducto hacia la cóclea",
+  "para": "c6 [HOOK 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Corte del oído interno con la cóclea en espiral, ondas de sonido cian entrando por el conducto auditivo y viajando hacia adentro, brillo suave, fondo oscuro. no text.",
+  "veo": "Push in. The cyan sound waves travel through the ear canal into the spiral cochlea. No dialogue.",
+  "nota": "S21 plano 1 · 0,0-2,2 s · pantalla completa · VIDEO. Función en la ref: 1.ª frase «Si te duele al ir al baño…» con un 3D del órgano → acá: 1.ª frase «Si te zumba cuando apagás la luz, es zumbido en el oído» con el oído por dentro (ondas, cian). NOTA DE EDICIÓN: placa roja fija encima + sub debajo (ver aroll-c6.md). 3D 1 de 3 del hook: otro sistema/color que P03 y P05."
+ },
+ {
+  "id": "c6-P02-MANOS-VELADOR",
+  "titulo": "manos apagando el velador de la mesa de luz",
+  "para": "c6 [HOOK 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada en la cama, una mano sobre el velador encendido a punto de apagarlo; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. A finger presses the lamp switch and the room goes dark. No dialogue.",
+  "nota": "S21 plano 2 · 2,2-3,5 s · pantalla completa · VIDEO. Función en la ref: manos con el síntoma concreto (el papel con sangre) al empezar la 2.ª frase → acá: «Si escuchás un pitido cuando todo se calla»: el momento en que se apaga todo y queda el silencio. Sólo manos, sin cara. Placa roja + sub encima en edición."
+ },
+ {
+  "id": "c6-P03-3D-COCLEA-AMBAR",
+  "titulo": "3D ámbar: la cóclea late con anillos de luz",
+  "para": "c6 [HOOK 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Corte del oído interno, la cóclea en espiral llena de líquido ámbar vibra y late desde adentro con anillos de luz naranja, brillo cálido, fondo oscuro. no text.",
+  "veo": "Push in. The amber fluid inside the cochlea pulses in slow rings. No dialogue.",
+  "nota": "S21 plano 3 · 3,5-4,6 s · pantalla completa · VIDEO. Función en la ref: cierre de la 2.ª frase («son hemorroides») con 3D del órgano → acá: «es zumbido en el oído» con el oído interno en corte, ámbar. 3D 2 de 3 del hook (distinto de P01 cian y P05 violeta). Placa roja + sub encima en edición."
+ },
+ {
+  "id": "c6-P04-HOMBRE-ACOSTADO",
+  "titulo": "hombre acostado de lado de noche con la mano en la oreja",
+  "para": "c6 [HOOK 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 32 años acostado de lado en la cama de noche, de perfil, no mira a cámara, con la mano en la oreja, agobiado. Pelo castaño corto. Luz de velador. no text.",
+  "veo": "Handheld shot. He turns onto his back and presses his ear into the pillow, eyes open. No dialogue.",
+  "nota": "S21 plano 4 · 4,6-6,5 s · pantalla completa · VIDEO. Función en la ref: persona de perfil que sufre al sentarse («sentarte se siente como un castigo») → acá: «Si acostarte se siente como un castigo»: el hombre que no puede acostarse tranquilo por el pitido. Perfil, no mira a cámara (como la ref). En la ref la toma no es selfie → ACTING (no se mezcla con SELFIE). Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P05-3D-NERVIO-VIOLETA",
+  "titulo": "3D violeta: impulsos eléctricos por el nervio del oído",
+  "para": "c6 [HOOK 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Nervio auditivo saliendo de la cóclea, impulsos eléctricos violeta corren por la fibra hacia el cerebro, brillo suave, fondo oscuro. no text.",
+  "veo": "Push in. Violet electric pulses race along the auditory nerve. No dialogue.",
+  "nota": "S21 plano 5 · 6,5-7,6 s · pantalla completa · VIDEO. Función en la ref: cierre de la 3.ª frase («son hemorroides») con un 3D del cuerpo → acá: «es zumbido en el oído» con otro sistema del oído (el nervio, violeta). 3D 3 de 3 del hook (distinto de P01 y P03). Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P06-3D-CABEZA-OIDO",
+  "titulo": "3D blanco azulado: cabeza translúcida con el oído latiendo",
+  "para": "c6 [HOOK 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Cabeza humana de perfil translúcida, el oído por dentro brilla en blanco azulado y late como un pulso, silueta apenas visible, fondo oscuro. no text.",
+  "veo": "Push in. The glow inside the translucent ear pulses and grows brighter. No dialogue.",
+  "nota": "S21 plano 6 · 7,6-9,0 s · pantalla completa · VIDEO. Función en la ref: abre la pregunta «¿Cómo pretendés solucionarlas…?» con un 3D amplio del órgano → acá: «¿Cómo pretendés solucionarlo…?», el oído como zona del problema. Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P07-3D-CONDUCTO-POV",
+  "titulo": "3D rosado: viaje por dentro del conducto auditivo",
+  "para": "c6 [HOOK 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Vista desde adentro del conducto auditivo, paredes rosadas y húmedas que se estrechan hacia el fondo, luz tenue al final, fondo oscuro. no text.",
+  "veo": "Push in. The camera glides down the pink ear canal toward the dim light at the end. No dialogue.",
+  "nota": "S21 plano 7 · 9,0-11,8 s · pantalla completa · VIDEO. Función en la ref: cámara que entra a lo que causa el problema («qué es lo que realmente las causa») → acá: «si ni siquiera entendés qué es lo que realmente lo causa»: viaje hacia adentro del oído. Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P14-TELE-PRENDIDA",
+  "titulo": "televisor prendido en el cuarto a oscuras",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Plano general de un televisor prendido con un paisaje en la pantalla en un cuarto a oscuras, el control remoto apoyado sobre el sillón de al lado, sin personas. no text.",
+  "veo": "Handheld POV. A slow drift toward the glowing TV screen in the dark room. No dialogue.",
+  "nota": "S21 plano 14 · 27,3-28,8 s · pantalla completa · VIDEO. Función en la ref: la cosa que te dieron o te recetaron para el síntoma (la caja de crema) → acá: la tele prendida que probaste (toma pedida por Gonza: «tele prendida en el cuarto»). Entra en «la tele prendida». Sin personas. Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P15-HOMBRE-SILLON-TELE",
+  "titulo": "hombre en el sillón con la tele prendida, resignado",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 45 años sentado en un sillón con la tele prendida de fondo, mira a cámara, resignado. Pelo y barba corta castaño oscuro. no text.",
+  "veo": "Handheld shot. He glances at the TV, then back at the camera and sighs. No dialogue.",
+  "nota": "S21 plano 15 · 28,8-30,4 s · pantalla completa · VIDEO. Función en la ref: persona que prueba el remedio casero que le recomiendan (la tostada con fibra) y mira a cámara → acá: «que te sirve unas horas y nada más»: la persona que prueba la tele para distraerse. Persona de b-roll, NO es el médico. En la ref es selfie; acá ACTING para no mezclar con P04 (filmado por otro). Hombre de 35-50 como la ref."
+ },
+ {
+  "id": "c6-P16-MUJER-CAMA-NOCHE",
+  "titulo": "mujer sentada al borde de la cama de noche, resignada",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 30 años sentada al borde de la cama de noche, mira a cámara, resignada. Pelo castaño atado. Luz de velador. no text.",
+  "veo": "Handheld shot. She lowers her eyes and shakes her head slowly. No dialogue.",
+  "nota": "S21 plano 16 · 30,4-31,3 s · pantalla completa · VIDEO. Función en la ref: otra persona que hace el remedio y sigue igual (baño de asiento) → acá: «y encima te dijeron que te tenés que acostumbrar»: la resignación. Mujer de 25-35 como la ref. En la ref es selfie; acá ACTING. Clip de 0,9 s en la ref: editor ≤1,5 s."
+ },
+ {
+  "id": "c6-P33-FRASCO-MENTRA-MANOS",
+  "titulo": "manos con el frasco de gotero Mentra frente a una planta",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sentada en el living sosteniendo el frasco de gotero Mentra frente a una planta, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hand tilts the Mentra dropper bottle slightly toward the camera. No dialogue.",
+  "nota": "S21 plano 33 · 112,1-115,4 s · pantalla completa · VIDEO. Función en la ref: mostrar el producto en mano cuando se nombra la fórmula → acá: «Mentra tiene ginkgo biloba» (el frasco en mano). Gotero cerrado, nada de gotas. En la ref es exterior con plantas: acá interior con una planta de maceta. Entra en «Mentra». Placa roja + sub encima.",
+  "banco": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+  "banco_desc": "una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c6-P28-3D-ARTERIA-ROJA",
+  "titulo": "3D rojo: glóbulos rojos fluyendo por un vaso hacia el oído interno",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Arteria pequeña del oído interno, glóbulos rojos brillantes fluyen con fuerza por el vaso hacia la cóclea, fondo oscuro. no text.",
+  "veo": "Push in. Red blood cells flow steadily along the vessel toward the inner ear. No dialogue.",
+  "nota": "S21 plano 28 · 91,6-93,6 s · pantalla completa · VIDEO. Función en la ref: 3D del activo que actúa sobre el tejido (el compuesto que baja la inflamación) → acá: «que hace que le llegue más sangre al oído»: la sangre llegando por los vasos (toma pedida por Gonza). Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P29-3D-CAPILARES-DORADOS",
+  "titulo": "3D dorado: capilares finos de la cóclea llenándose de sangre",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Red de capilares finísimos alrededor de la cóclea, se llenan de sangre con destellos dorados, vasos translúcidos, fondo oscuro. no text.",
+  "veo": "Push in. Golden-red blood fills the thin capillaries around the cochlea. No dialogue.",
+  "nota": "S21 plano 29 · 93,6-95,6 s · pantalla completa · VIDEO. Función en la ref: 3D del segundo activo limpiando el tejido → acá: «más sangre al oído», segunda vista de la sangre llegando (capilares, dorado, distinto de P28). Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P30-3D-ONDAS-VERDES-CALMAN",
+  "titulo": "3D verde: las ondas dentro de la cóclea se aplanan y se calman",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Cóclea en espiral con ondas verdes suaves que se van aplanando y calmando poco a poco, brillo tranquilo, fondo oscuro. no text.",
+  "veo": "Push in. The green waves inside the cochlea slowly flatten and calm down. No dialogue.",
+  "nota": "S21 plano 30 · 95,6-99,9 s · pantalla completa · VIDEO. Función en la ref: 3D del resultado del activo (saca los desechos acumulados) → acá: «y así el zumbido se va bajando»: las ondas que se calman. En la ref dura 4,3 s: acá ≤2,2 s en edición. Placa roja + sub encima."
+ },
+ {
+  "id": "c6-P35-3D-ONDAS-VUELVEN",
+  "titulo": "3D naranja: las ondas vuelven a pulsar en la cóclea a oscuras",
+  "para": "c6 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: Oído interno en corte a oscuras, ondas naranja intenso vuelven a pulsar dentro de la cóclea, brillo creciente, fondo oscuro. no text.",
+  "veo": "Push in. Bright orange waves flare up again inside the dark cochlea. No dialogue.",
+  "nota": "S21 plano 35 · 118,0-120,8 s · pantalla completa · VIDEO. Función en la ref: 3D del órgano mientras el médico cierra con lo que el cuerpo por fin puede hacer → acá: «esta noche, cuando apagues la luz, va a volver el pitido»: la consecuencia de no hacer nada (el pitido vuelve). En la ref dura 2,7 s: acá ≤2,2 s. Placa roja + sub encima."
+ }
+]

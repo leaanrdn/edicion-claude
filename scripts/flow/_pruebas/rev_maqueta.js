@@ -19,6 +19,9 @@ const seg = () => ((Date.now() - T0) / 1000).toFixed(1) + 's';
 const SELJ = JSON.parse(fs.readFileSync(EXT + 'selectores.json', 'utf8'));
 Object.assign(SELJ.tiempos, { poll_s: 1, pausa_entre_descargas_s: [0, 0], pausa_accion_s: [0, 0], pausa_entre_envios_s: [0, 0], timeout_imagen_s: 60, timeout_video_s: 60, timeout_selector_s: 6 });
 SELJ.ext.espera_arranque_s = 10;
+Object.assign(SELJ.ext, { variantes_video: 3, forzar_hl: false });   // (0.7.1 parte B) las pruebas viejas: video ×3 y sin la recarga ?hl=es (su tabs.update no navega)
+const V = require('./variante_flow.js');   // (0.7.1 parte B) SÓLO la cuenta (V.cuenta) y los costos (V.costoDe): la página sigue siendo la es de siempre
+const TRAMPAS = [];
 const V2J = JSON.parse(fs.readFileSync(EXT + 'selectores-v2.json', 'utf8'));
 Object.assign(V2J, { llegada_estable_ms: 150, llegada_parcial_s: 3, eleccion_aviso_s: 1, mano_espera_s: 20, puente: { url: 'http://127.0.0.1:1', reintento_s: 999, tick_s: 1, empuje_s: 0.3 } });
 const MANIF = JSON.parse(fs.readFileSync(EXT + 'manifest.json', 'utf8'));
@@ -171,11 +174,16 @@ W.Element.prototype.getBoundingClientRect = function () {
 d.elementFromPoint = (x, y) => { const w = porCentro.get(Math.round(x) + ',' + Math.round(y)); const el = w && w.deref(); return el && el.isConnected && !oculto(el) ? el : null; };
 W.Element.prototype.scrollIntoView = function () {};
 Object.defineProperty(W.HTMLElement.prototype, 'innerText', { get() { return oculto(this) ? '' : this.textContent; } });
-let alEscribirPrompt = null;
+let alEscribirPrompt = null, selTodo = null;
+// (0.7.2.16) como el NAVEGADOR: después de selectAll (en un input, también su select()), insertText REEMPLAZA; si no, AGREGA al final
 d.execCommand = (cmd, ui, val) => {
   const a = d.activeElement;
+  if (cmd === 'selectAll') { selTodo = a; return true; }
   if (cmd !== 'insertText' || !a) return true;
-  if ('value' in a) a.value = val; else a.textContent = val;
+  const inp = 'value' in a;
+  const antes = selTodo === a || (inp && a.selectionStart === 0 && a.selectionEnd === a.value.length) ? '' : inp ? a.value : a.textContent;
+  selTodo = null;
+  if (inp) a.value = antes + val; else a.textContent = antes + val;
   if (a.classList && a.classList.contains('ProseMirror') && val && alEscribirPrompt) alEscribirPrompt(val);
   return true;
 };
@@ -187,7 +195,10 @@ W.EventTarget.prototype.addEventListener = function (t, f, o) {
 const radioDe = (l) => [...d.querySelectorAll('[role=radio]')].find((r) => r.textContent.trim().endsWith(l));
 const marcado = (l) => radioDe(l).getAttribute('aria-checked') === 'true';
 let modelo = 'Nano Banana Pro';
-const costo = () => { $('#costo').textContent = 'La generación consumirá ' + (/Fast/.test(modelo) ? 20 : modelo === 'Veo 3.1 - Lite' ? 10 : 0) + ' puntos'; };
+// (0.7.1 parte B) el costo de V.costoDe (Fast 20 · Lite 10 · LP e imágenes 0) y la cuenta de la pestaña con saldo de sobra (no rota)
+const costo = () => { $('#costo').textContent = 'La generación consumirá ' + V.costoDe(modelo, null, null) + ' puntos'; };
+V.cuenta(d, { email: 'leaaroldan@gmail.com',   // (0.7.2.17 A1) la cuenta de fábrica (CF.CUENTAS_DEF)
+  nombre: 'Leandro', saldo: 1000, renueva: '20:42', es419: false, avisar: (t) => { TRAMPAS.push(t); NOTAS.push(seg() + ' ' + t); } });
 const VERDAD = new Map();
 const ENVIOS = [];
 const GENS = new Map();
@@ -324,7 +335,7 @@ const promptDeKey = (k) => (VERDAD.get(String(k || '').replace(/^m:/, '')) || {}
   const out = [];
   const R = (s) => out.push(s);
   try {
-    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0], bajarVideos: true, bajarImagenes: true };   // (0.7.2.13) también el camino de BAJAR la imagen elegida (viene apagado)   // (0.6.1 v2q) prueban el camino de BAJAR: la opción, prendida
     W.chrome = chromeDe('ct');
     W.eval(fs.readFileSync(EXT + 'comun.js', 'utf8'));
     W.eval(fs.readFileSync(EXT + 'content.js', 'utf8'));
@@ -435,6 +446,7 @@ const promptDeKey = (k) => (VERDAD.get(String(k || '').replace(/^m:/, '')) || {}
   } catch (e) {
     R('EXCEPCIÓN ' + (e && e.stack));
   } finally {
+    if (TRAMPAS.length) out.push('FALLA ' + TRAMPAS.join(' | '));   // (0.7.1) tocó algo del panel de la cuenta que NUNCA se toca
     console.log('=== ' + MODO + ' · ' + EXT);
     console.log(out.join('\n'));
     console.log('NOTAS: ' + NOTAS.join(' | '));

@@ -22,7 +22,9 @@ INTERMEDIOS (28-10, #73: H67 ad1/ad5 cortadas por DISCO LLENO): lo regenerable d
   final_txt_N   `edit/final_txt_<N>.mp4` (pasos intermedios de carteles encadenados; se rehacen en cada corrida)
   _old          los medios de `edit/_old/**` (respaldos pre-fv4/pre-verdes; las carpetas y los .json quedan) MENOS
                 `_old/pre-quitar-*` (quitar_tramo lo relee al reanudar) y `final*` (un entregado viejo)
-  _stock        `_stock/**/<pexels|mixkit>_<id>.mp4` NO adoptados al banco (`stock/*.json` con ese id), NO usados en ningún
+  _stock        ⛔ 04-11: VACÍA — el clip de stock es un CLIP B-ROLL y se guarda siempre (Leandro: «también guarda las cards,
+                inserts y clips b-rolls»; `liberar_tandas.motivo_siempre`). Lo de abajo queda como 2.º filtro si eso se levanta.
+                `_stock/**/<pexels|mixkit>_<id>.mp4` NO adoptados al banco (`stock/*.json` con ese id), NO usados en ningún
                 entregado (`broll_reuso_founder.reunir_entregados`) y NO citados en ningún .json/.md de la tanda. Su lista de
                 ids NO se pierde: queda en el `.json` de al lado y en `_candidatos.md` (texto, no se borra) — ningún gate lee
                 los candidatos del disco (`broll_reuso_founder` lee rutas en jsons/ledgers), así que no cambia ningún veredicto.

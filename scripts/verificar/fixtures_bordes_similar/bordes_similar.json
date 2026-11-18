@@ -1,0 +1,107 @@
+{
+ "h70_ad4_t5": {
+  "origen": "H70-LEAN/ad4 entregable H70-LEAN-ad4.mp4 vs av_nosubs_prebroll.mp4 (54x96 gris, 30 fps)",
+  "tramo_real": [
+   20.7,
+   22.3667,
+   "full"
+  ],
+  "ventana_cuadros": [
+   613,
+   679
+  ],
+  "tramo_en_ventana": [
+   6,
+   26
+  ],
+  "cuadros_reales": [
+   615,
+   616,
+   617,
+   618,
+   619,
+   620,
+   621,
+   622,
+   623,
+   624,
+   625,
+   626,
+   627,
+   628,
+   629,
+   630,
+   661,
+   662,
+   663,
+   664,
+   665,
+   666,
+   667,
+   668,
+   669,
+   670,
+   671,
+   672,
+   673,
+   674,
+   675,
+   676
+  ],
+  "nota": "ventana recortada: 6 cuadros a cada lado del tramo + 10 cuadros de adentro junto a cada borde (el medio del tramo no se guarda)"
+ },
+ "h29_ad5_t8": {
+  "origen": "H29/ad5 entregable H29-ad5.mp4 vs av_nosubs_prebroll.mp4 (54x96 gris, 30 fps)",
+  "tramo_real": [
+   26.7333,
+   28.9,
+   "full"
+  ],
+  "ventana_cuadros": [
+   794,
+   875
+  ],
+  "tramo_en_ventana": [
+   6,
+   26
+  ],
+  "corte_real": 28.867,
+  "cuadros_reales": [
+   796,
+   797,
+   798,
+   799,
+   800,
+   801,
+   802,
+   803,
+   804,
+   805,
+   806,
+   807,
+   808,
+   809,
+   810,
+   811,
+   857,
+   858,
+   859,
+   860,
+   861,
+   862,
+   863,
+   864,
+   865,
+   866,
+   867,
+   868,
+   869,
+   870,
+   871,
+   872
+  ],
+  "nota": "ventana recortada: 6 cuadros a cada lado del tramo + 10 cuadros de adentro junto a cada borde (el medio del tramo no se guarda)",
+  "corte_en_ventana": 25
+ },
+ "_caso": "16-11 HERRAMIENTA B: b-roll del MISMO cuarto/persona que el a-roll (H70-LEAN ad4 ginkgo fondo oscuro; H29 ad5 la misma mujer) -> mediana |V-B| 3-12 < UMBRAL 14 -> el gate NO declarable daba «B-ROLL AUSENTE 0 %» + «A-ROLL ASOMA» + «CORTE DESFASADO» con el b-roll bien pegado (IMPREVISTOS 10-11 H70-LEAN ad4, 11-11 H29 ad5). Entregas intactas: sólo se copiaron cuadros."
+}

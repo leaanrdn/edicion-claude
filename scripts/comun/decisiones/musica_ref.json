@@ -1,0 +1,6 @@
+{
+  "_fuente": "Leandro 16-11 (H77, VELIA): ad1 «corregir musica de fondo del ad1. quitalo» · ad5 «quitar musica de fondo que le pusiste. dejarlo sin musica de fondo H77-ad5». Referencia con música PARCIAL (< fraccion_min_cama de sus tramos de 10 s con AST «Music» >= 0,30) → la réplica va SIN música de fondo (\"music\": \"\"), no con la pista sin voz entera. Pisa el «⚠ PARCIAL → decidir con Leandro» de musica_referencias.py (30-09). reglas/TRANSICIONES-RITMO-SONIDO.md",
+  "_fecha": "2026-11-16",
+  "_nota": "Medido 16-11 (HERRAMIENTA D) en las 70 referencias con música de todos los _musica.json: 9 por debajo de 0,5 (0,43 · 0,43 · 0,29 · 0,22 · 0,20 · 0,18 · 0,17 · 0,12 · 0,03), la siguiente es 0,60: el 0,5 cae en el hueco vacío 0,43-0,60. H77-1/4/5 (0,43/0,29/0,17): AST «Music» en la MEZCLA original 0,00-0,01 en todos los tramos = no había música (rumble < 120 Hz, vasos, hielo y en la 5 voz filtrada de la ref); H77-6 (1,0): 0,24-0,40 en todos. Lo lee scripts/comun/musica_ref_pendiente.py (pista_de_ref / piezas_musica) y de ahí musica_referencias.py, editar.py, prellenar_edicion.py, ficha_pieza.py, armar_storyboard.py, pieza_info.py, entregar.py. Test: scripts/verificar/test_musica_ref_parcial.py",
+  "fraccion_min_cama": 0.5
+}

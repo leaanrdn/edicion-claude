@@ -1,0 +1,12 @@
+{
+ "fecha": "12-11",
+ "quien": "Leandro",
+ "cita": "los prompts los hiciste un poco mal, ya que en los planos del video de referencia, no se ven ojos. y la mayoria de estos si se les ve los ojos. en ese caso puedes ponerle 'super close-up en la boca, ojos off-screen' para darte un ejemplo",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔ Réplica: lo que la REFERENCIA deja FUERA de cuadro se dice «off-screen» (12-11)",
+ "reglas_texto": "⛔⛔ (12-11, Leandro, H74 ad4 vox-pop de bocas, ref keWQ) Si el plano de la referencia CORTA una parte del cuerpo (macro de boca sin ojos, manos sin cara, etc.), el prompt lo dice explícito: «super close-up en la boca, ojos off-screen» (ídem «cara off-screen», «manos off-screen»). «Macro de su boca centrada» NO alcanza, y una palabra que nombre lo cortado la trae de vuelta: «mirada baja» → salieron los ojos en 13 de 14 tomas. Va en la MADRE y repetido en el BLOQUE de video (Veo abre el plano), y el bloque no lleva «gesticula activamente con manos» si las manos no están en la ref (salieron manos en 10 de 14). Test: leer el prompt y preguntar «¿nombra algo que la ref no muestra?».",
+ "skills": ["renovacion", "prompteo"],
+ "skill_texto": "⛔⛔ (12-11, Leandro) Réplica: lo que el plano de la ref deja FUERA de cuadro se escribe «off-screen» en la madre Y en el bloque («super close-up en la boca, ojos off-screen»); nunca una palabra que lo nombre («mirada baja» trajo los ojos) ni «gesticula con manos» si la ref no tiene manos. Detalle `reglas/PROMPTS-E-IMAGENES.md`.",
+ "recordatorio": "Réplica: plano de la ref que corta ojos/cara/manos → el prompt (madre Y bloque) dice «super close-up en la boca, ojos off-screen»; nunca «mirada…» ni «gesticula con manos» → reglas/PROMPTS-E-IMAGENES.md.",
+ "imprevisto": {"sintoma": "(12-11, COORDINADOR, H74 ad4 bocas) 13 de 14 tomas muestran los ojos y 10 las manos; la ref keWQ son macros de boca sin ojos", "causa": "la madre decía «Macro de su boca centrada… mirada baja» (nombra los ojos) y el bloque traía «gesticula activamente con manos» de la plantilla", "accion": "madre y bloque con «super close-up en la boca, ojos off-screen», sin «mirada», «sin manos en cuadro»; regenerar las bocas"}
+}

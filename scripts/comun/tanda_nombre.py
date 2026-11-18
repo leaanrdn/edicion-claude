@@ -29,7 +29,9 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = EDIC.parent                      # C:/Users/user/Downloads
 GUIONES = EDIC / "guiones"
 
-ALIAS_R_A_H = {"R76": "H29", "R77": "H30"}
+ALIAS_R_A_H = {"R76": "H29", "R77": "H30",
+               # 06-11: réplicas de Lean (artifact de Gonza) — Leandro «continua titulandolos con H, no R»
+               "R78": "H70", "R79": "H71", "R80": "H72", "R81": "H73"}
 ALIAS_H_A_R = {v: k for k, v in ALIAS_R_A_H.items()}
 
 _PAT = re.compile(r"(?<![A-Za-z0-9])(FOUNDER-)?([RH])(\d{1,3})(?![0-9])", re.I)

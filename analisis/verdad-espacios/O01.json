@@ -1,0 +1,59 @@
+{
+ "ref": "O01",
+ "n_planos": 9,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "escritorio doctora",
+   "elementos": [
+    "estantería con carpetas",
+    "laptop",
+    "ventana"
+   ],
+   "planos": [
+    1,
+    2,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "consultorio con ecógrafo",
+   "elementos": [
+    "camilla",
+    "ecógrafo"
+   ],
+   "planos": [
+    3
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "sala con puerta de madera",
+   "elementos": [
+    "silla de madera",
+    "mesa de madera"
+   ],
+   "planos": [
+    9
+   ]
+  }
+ ],
+ "sin_espacio": [
+  4,
+  5
+ ],
+ "dudosos": [
+  {
+   "plano": 9,
+   "razon": "mano con diapasón sobre mesa, fondo borroso; podría ser sin_espacio"
+  },
+  {
+   "plano": 5,
+   "razon": "diapasones sobre mesa de madera, fondo borroso con planta; dejado sin espacio"
+  }
+ ],
+ "notas": "Doctora siempre en el mismo escritorio (A); P7 es insert de captura sobre A."
+}

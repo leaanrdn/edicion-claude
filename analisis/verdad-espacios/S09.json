@@ -1,0 +1,317 @@
+{
+ "ref": "S09",
+ "n_planos": 88,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "living del presentador",
+   "elementos": [
+    "estantería con plantas",
+    "mesa de madera",
+    "ventanal"
+   ],
+   "planos": [
+    3,
+    4,
+    7,
+    9,
+    10,
+    12,
+    15,
+    20,
+    24,
+    26,
+    27,
+    31,
+    34,
+    36,
+    37,
+    39,
+    41,
+    53,
+    56,
+    58,
+    61,
+    63,
+    65,
+    68,
+    71,
+    73,
+    76,
+    79,
+    83,
+    86
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "dormitorio nocturno lámpara",
+   "elementos": [
+    "lámpara de ruido blanco",
+    "mesita",
+    "almohada"
+   ],
+   "planos": [
+    2,
+    81,
+    82
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "living mujer auriculares",
+   "elementos": [
+    "sillón gris",
+    "estantería"
+   ],
+   "planos": [
+    5,
+    16,
+    57
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "consultorio HNO",
+   "elementos": [
+    "ventanal con ciudad",
+    "escritorio de madera",
+    "estantería"
+   ],
+   "planos": [
+    8,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "orilla de lago",
+   "elementos": [
+    "juncos",
+    "árboles"
+   ],
+   "planos": [
+    11
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "living con laptop",
+   "elementos": [
+    "sillón",
+    "mesa baja",
+    "radiador"
+   ],
+   "planos": [
+    32,
+    33
+   ]
+  },
+  {
+   "id": "G",
+   "lugar": "dormitorio oscuro mujer",
+   "elementos": [
+    "almohada gris",
+    "cama"
+   ],
+   "planos": [
+    35
+   ]
+  },
+  {
+   "id": "H",
+   "lugar": "home office hombre",
+   "elementos": [
+    "biblioteca de madera",
+    "corcho con notas",
+    "laptop"
+   ],
+   "planos": [
+    38,
+    64,
+    84,
+    85
+   ]
+  },
+  {
+   "id": "I",
+   "lugar": "calle urbana",
+   "elementos": [
+    "cielo",
+    "edificios borrosos"
+   ],
+   "planos": [
+    40
+   ]
+  },
+  {
+   "id": "J",
+   "lugar": "cama blanca",
+   "elementos": [
+    "sábanas blancas",
+    "almohada"
+   ],
+   "planos": [
+    59
+   ]
+  },
+  {
+   "id": "K",
+   "lugar": "living acogedor con TV",
+   "elementos": [
+    "TV",
+    "biblioteca",
+    "luces cálidas"
+   ],
+   "planos": [
+    60
+   ]
+  },
+  {
+   "id": "L",
+   "lugar": "cocina con ventanal",
+   "elementos": [
+    "isla de madera",
+    "ventanal"
+   ],
+   "planos": [
+    62
+   ]
+  },
+  {
+   "id": "M",
+   "lugar": "mesa de café",
+   "elementos": [
+    "mesa de madera",
+    "cuaderno",
+    "taza"
+   ],
+   "planos": [
+    72
+   ]
+  },
+  {
+   "id": "N",
+   "lugar": "puerta de entrada",
+   "elementos": [
+    "puerta negra",
+    "pared blanca"
+   ],
+   "planos": [
+    74
+   ]
+  },
+  {
+   "id": "Q",
+   "lugar": "dormitorio hombre biblioteca",
+   "elementos": [
+    "biblioteca",
+    "cama",
+    "parlante blanco"
+   ],
+   "planos": [
+    17,
+    18
+   ]
+  }
+ ],
+ "sin_espacio": [
+  1,
+  6,
+  13,
+  14,
+  19,
+  21,
+  22,
+  23,
+  25,
+  28,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  54,
+  55,
+  66,
+  67,
+  69,
+  70,
+  75,
+  77,
+  78,
+  80,
+  87,
+  88
+ ],
+ "dudosos": [
+  {
+   "plano": 2,
+   "razon": "oscuro, solo lámpara; probable B"
+  },
+  {
+   "plano": 17,
+   "razon": "parlante igual que B pero cuarto con biblioteca; podría ser B"
+  },
+  {
+   "plano": 18,
+   "razon": "idem 17"
+  },
+  {
+   "plano": 28,
+   "razon": "mujer con otoscopio, fondo claro sin lugar"
+  },
+  {
+   "plano": 30,
+   "razon": "misma oficina HNO pero otro ángulo, pizarra"
+  },
+  {
+   "plano": 33,
+   "razon": "primer plano mujer, sofá; podría ser F"
+  },
+  {
+   "plano": 35,
+   "razon": "dormitorio oscuro; podría ser B (81)"
+  },
+  {
+   "plano": 47,
+   "razon": "AuroVia sobre escritorio oscuro con libros"
+  },
+  {
+   "plano": 55,
+   "razon": "mujer sobre fondo gris liso, sin lugar"
+  },
+  {
+   "plano": 72,
+   "razon": "mesa de café con manos; podría ser sin lugar"
+  },
+  {
+   "plano": 78,
+   "razon": "fondo estantería borroso"
+  },
+  {
+   "plano": 81,
+   "razon": "podría ser G"
+  },
+  {
+   "plano": 88,
+   "razon": "sillón borroso de fondo"
+  },
+  {
+   "plano": 59,
+   "razon": "cama blanca distinta de B/G"
+  },
+  {
+   "plano": 32,
+   "razon": "podría ser C/F mismo living"
+  }
+ ],
+ "notas": "Presentador siempre en el mismo living (A); varios dormitorios y oficinas distintos generados por IA."
+}

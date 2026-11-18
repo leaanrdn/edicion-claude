@@ -16,7 +16,8 @@ El spec (JSON) lleva lo que NO está en el guión:
 {
   "accent": "ACCENT: ...",                       // opcional, hay default
   "notas": ["párrafo md", ...],                  // cabecera del doc
-  "broll": [ {"id","titulo","para","nanobanana","veo","nota"?} ],
+  "broll": [ {"id","titulo","para","tramo","nanobanana","veo","nota"?} ],   // tramo = palabras TEXTUALES del guión donde cae
+
   "creativos": {
     "1": {"titulo": "1 · Mujer 42 — el swap",    // DEBE empezar con el número (sync lo exige)
           "genero": "FEMALE", "edad": 42,
@@ -34,7 +35,14 @@ El spec (JSON) lleva lo que NO está en el guión:
           // VO SOBRE B-ROLL sin a-roll (12-10): SIN imagen/prompt/generacion/relleno; emite «EL VO» + b-roll
           "vo_sobre_broll": true,
           // POV del dueño con voz de Veo (12-10): la voz va en el Veo de los planos POV (audioline + accent)
-          "pov_voz": {"genero": "MALE", "edad": 45, "planos": {"ETIQUETA": "id-del-plano-POV"}} }
+          "pov_voz": {"genero": "MALE", "edad": 45, "planos": {"ETIQUETA": "id-del-plano-POV"}},
+          // 12-11 QUÉ SE ADJUNTA EN FLOW (scripts/pdf/avatar_a_adjuntar.py → línea «_adjuntá: … → renombrar «…»_»):
+          "avatar": "h ALBERTO(3).png",           // archivo de Downloads/AVATARS: va con la madre y el b-roll ■ de la persona
+          "avatares": {"Boca ventilador": "h RAMIRO(5).png"},   // avatar POR imagen o clip mudo «01» (vox-pop bocas)
+          "sin_frasco": "motivo",                 // madre sin gotero aprobada (pizarra faceless, bocas en macro)
+          "solo_edicion": {"ETIQUETA": "qué se hace en edición"},  // bloque del guión que NO se genera (tarjetas)
+          // b-roll (en "broll" o sus broll_files): "adjuntar": "avatar + producto" | ["madre"] | "nada" | "<archivo>"
+          }
   },
   "notas_final": ["párrafo md", ...]             // cola del doc
 }
@@ -57,8 +65,20 @@ tiene, o si guión y spec no tienen los mismos creativos — eso ES el drift que
 import json, re, sys, unicodedata
 from pathlib import Path
 
+# 06-11 (SPEC H70): con `python -P` (la forma de correr Python en esta PC) la carpeta del script no entra al path
+# y `import fonemas` fallaba → el agente tenía que poner PYTHONPATH=. a mano.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.append(str(Path(__file__).resolve().parent / "scripts" / "comun"))   # 07-11: etiqueta_mentra
+import etiqueta_mentra as _EM  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parent / "scripts" / "pdf"))      # 12-11: qué se adjunta en Flow
+import avatar_a_adjuntar as _AA  # noqa: E402
+import off_screen as _OS  # noqa: E402  (12-11: lo que queda FUERA DE CUADRO, scripts/comun)
+import expresiones as _EX  # noqa: E402  (12-11: la línea fija de Expresiones y sus 2 excepciones, scripts/comun)
+import manos as _MA  # noqa: E402  (16-11: qué objeto en cada mano, del primer al último cuadro, scripts/comun)
+
 sys.stdout.reconfigure(encoding="utf-8")
 _YA_GENERADAS = set()
+_ETIQUETA = False   # 07-11: tanda H74+ → el frasco Mentra lleva su etiqueta dictada (ver _etiqueta_spec)
 ACC_DEFAULT = "ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural."
 
 # ⛔ ENCUADRE FIJO AL FINAL DE TODO BLOQUE (Leandro, 2026-09-22: *«siempre en los bloques también
@@ -73,6 +93,110 @@ FIJO = " encuadre fijo."
 # motor la toma como referencia y la re-interpreta: cambia el encuadre, la ropa o la cara en el
 # frame 1 y los clips de una misma pieza dejan de ser la misma persona en el mismo lugar.
 MISMA = " misma imagen exacta."
+
+# ⛔ IMAGEN PIXAR TERMINA EN «NO BLUR, 9:16.» (Leandro 06-11: «que cuando sea animado 3d estilo pixar, los prompts imagen
+# digan al final textual "NO BLUR, 9:16."» · sólo Pixar · va después de «no text.» · en Pixar le gana a la duda del 19-10
+# sobre sacar «Vertical 9:16»). Se pone UNA vez sobre el spec, antes de emitir nada: madres que dicen «pixar» y sus
+# derivadas «Sobre «X»» (en cadena). Así ningún punto de emisión se lo olvida.
+NO_BLUR = "NO BLUR, 9:16."
+
+
+def _cierre_pixar(pr, pixar):
+    if not pr:
+        return pr
+    m = re.match(r"\s*Sobre «([^»]+)»", pr)
+    if not (re.search(r"pixar", pr, re.I) or (m and m.group(1) in pixar)):
+        return pr
+    s = pr.rstrip()
+    return s if s.endswith(NO_BLUR) else f"{s} {NO_BLUR}"
+
+
+def _cerrar_pixar_spec(spec):
+    prompts = {b["id"]: b.get("nanobanana") or "" for b in spec.get("broll", []) if b.get("id")}
+    for c in spec["creativos"].values():
+        prompts.update({x[0]: x[2] or "" for x in c.get("imagenes") or []})
+        if c.get("imagen") and c.get("prompt"):
+            prompts[c["imagen"]] = c["prompt"]
+    pixar = {k for k, p in prompts.items() if re.search(r"pixar", p, re.I)}
+    while True:                                       # derivada de derivada de una Pixar
+        mas = {k for k, p in prompts.items() if k not in pixar
+               and (m := re.match(r"\s*Sobre «([^»]+)»", p)) and m.group(1) in pixar}
+        if not mas:
+            break
+        pixar |= mas
+    for b in spec.get("broll", []):
+        if b.get("nanobanana"):
+            b["nanobanana"] = _cierre_pixar(b["nanobanana"], pixar)
+    for c in spec["creativos"].values():
+        if c.get("prompt"):
+            c["prompt"] = _cierre_pixar(c["prompt"], pixar)
+        if c.get("imagenes"):
+            c["imagenes"] = [[x[0], x[1], _cierre_pixar(x[2], pixar)] for x in c["imagenes"]]
+
+
+# ⛔ ETIQUETA DEL FRASCO DICTADA (Leandro 07-11, desde H74 — `scripts/comun/etiqueta_mentra.py`). Nanobanana y Veo
+# deforman las letras de la etiqueta («SERUMENTO ALMINESANT CIGNE»); el prompt de MenLab que dicta su etiqueta letra
+# por letra no se deformaba. El frasco se sigue NOMBRANDO («frasco de gotero Mentra», sin describirlo) y a ese nombre
+# se le suma SIEMPRE LA MISMA línea: la del texto exacto (Nanobanana) y la de «las letras no cambian» (Veo). La foto
+# oficial va adjunta (la marca ■ PRODUCTO MENTRA lo recuerda). Se pone UNA vez sobre el spec, como el cierre Pixar:
+# ningún punto de emisión se la olvida y nadie la escribe a mano (qa_prompts_imagen corta la versión retocada).
+def _etiqueta_spec(spec):
+    for b in spec.get("broll", []):
+        nb = b.get("nanobanana") or ""
+        fr = _EM.con_frasco(nb) or _EM.con_frasco(b.get("veo") or "")
+        if nb:
+            b["nanobanana"] = _EM.con_etiqueta_nb(nb)
+        if b.get("veo"):
+            b["veo"] = _EM.con_etiqueta_veo(b["veo"], frasco=fr)
+    for c in spec["creativos"].values():
+        if c.get("prompt"):
+            c["prompt"] = _EM.con_etiqueta_nb(c["prompt"])
+        if c.get("imagenes"):
+            c["imagenes"] = [[x[0], x[1], _EM.con_etiqueta_nb(x[2])] for x in c["imagenes"]]
+
+
+# ⛔ LO QUE QUEDA FUERA DE CUADRO (Leandro 12-11, H74 c4 — `scripts/comun/off_screen.py`). La madre de un vox-pop de bocas
+# decía «Macro de su boca…, mirada baja» y salieron ojos en 13 de 14 tomas: nombrar la mirada se la dibuja. Se declara
+# (`off_screen` por imagen; en el b-roll, en la entrada) y la frase «Super close-up en la boca, ojos off-screen, sin manos
+# en cuadro.» va UNA vez sobre el spec, como el cierre Pixar; el bloque la repite en Expresiones (`_cola_bloque`).
+def _off_screen_spec(spec):
+    for b in spec.get("broll", []):
+        if b.get("nanobanana") and b.get("off_screen"):
+            b["nanobanana"] = _OS.con_frase_nb(b["nanobanana"], b["off_screen"])
+    for c in spec["creativos"].values():
+        dec = c.get("off_screen") or {}
+        if c.get("prompt") and c.get("imagen") in dec:
+            c["prompt"] = _OS.con_frase_nb(c["prompt"], dec[c["imagen"]])
+        if c.get("imagenes"):
+            c["imagenes"] = [[x[0], x[1], _OS.con_frase_nb(x[2], dec.get(x[0]))] for x in c["imagenes"]]
+
+
+# ⛔ QUÉ OBJETO EN CADA MANO (Leandro 16-11, H77 ad2 — `scripts/comun/manos.py`). T4 decía «sostiene el paquete … Acción:
+# termina de verter» sin la otra mano: Veo soltó el paquete, lo cambió de mano y vertió líquido. Se declara (`manos` por
+# imagen; en el b-roll, en la entrada) y sale sola, como lo off-screen: la madre dice «En cada mano: …» (cuadro 0), el
+# bloque a-roll la línea MANOS antes del Audioline (`_cola_bloque`) y el Veo del b-roll «HANDS, from the first…».
+def _manos_spec(spec):
+    for b in spec.get("broll", []):
+        if b.get("veo") and b.get("manos"):
+            b["veo"] = _MA.con_manos(b["veo"], b["manos"])
+    for c in spec["creativos"].values():
+        dec = c.get("manos") or {}
+        if c.get("prompt") and c.get("imagen") in dec:
+            c["prompt"] = _MA.con_frase_imagen(c["prompt"], dec[c["imagen"]])
+        if c.get("imagenes") and dec:
+            c["imagenes"] = [[*x[:2], _MA.con_frase_imagen(x[2], dec.get(x[0])), *x[3:]] for x in c["imagenes"]]
+
+
+def _frasco_en_toma(c, nom, _vistos=()):
+    """¿La imagen que anima el bloque a-roll tiene el frasco Mentra? La propia o, si es derivada «Sobre «X»» que no
+    lo saca, la de su madre (en cadena)."""
+    pr = _prompt_de(c, nom)
+    if _EM.con_frasco(pr):
+        return True
+    if _EM._NIEGA.search(pr or ""):
+        return False
+    m = re.match(r"\s*Sobre «([^»]+)»", pr)
+    return _frasco_en_toma(c, m.group(1), _vistos + (nom,)) if m and m.group(1) not in _vistos else False
 
 # ⛔ Y SI EL PROMPT ES SELFIE, ANTES DE ESO VA LA MANO (Leandro, 2026-09-22 — *«si está sostenida
 # con una mano (selfie shot, front-camera shot, brazo extendido hacia la cámara)»*). Sin la línea
@@ -220,7 +344,9 @@ def _no_escribe(hay_pizarra, elemento=None):
         return ""
     sup = hay_pizarra if isinstance(hay_pizarra, str) else "pizarra"
     if elemento:
-        return f" Cámara estática. Señala {elemento}. No modificar {sup}."
+        # 06-11 (Leandro, H70 c2): «debes poner que señala. + no man on screen, just hand.» — en el faceless el
+        # motor metía un hombre entero delante de la pizarra; la línea va en TODO bloque faceless, sola.
+        return f" Cámara estática. Señala {elemento}. No modificar {sup}. no man on screen, just hand."
     return " Cámara estática. No escribe, solo señala."
 
 
@@ -502,6 +628,13 @@ def _cola_bloque(c, s):
     m = re.search(r"a-roll: ([^*]+)\*\*", s)
     if m:
         s = s.replace("`[UGC, ", f"`[UGC{_toma(c, m.group(1).strip())}, ", 1)
+        s = _OS.en_expresiones(s, _OS.de_imagen(c, m.group(1).strip()))   # 12-11: lo cortado, como en su madre
+        if "Audioline:" in s:      # 16-11 (H77 ad2): qué objeto en cada mano, el de su madre, antes del Audioline
+            s = _MA.con_manos(s, _OS.de_imagen(c, m.group(1).strip(), clave="manos"))
+    s = _EX.con_registro(s, c)       # 12-11 (H74 c4): «susurra tranquilo» sólo en RÉPLICA, una por pieza (19-08)
+    # 07-11 (H74+): el frasco en la imagen que Veo anima → «las letras de la etiqueta no cambian»
+    if _ETIQUETA and m and s.endswith("`") and _frasco_en_toma(c, m.group(1).strip()):
+        s = f"{s[:-1]} {_EM.LINEA_VEO}`"
     cola = (c.get("cola_bloque") or "").strip()
     return f"{s[:-1]} {cola}`" if cola and s.endswith("`") else s
 
@@ -533,7 +666,7 @@ def _ya_generadas(md_path):
 
 def main(guion_md):
     gp = Path(guion_md)
-    global _YA_GENERADAS
+    global _YA_GENERADAS, _ETIQUETA
     _YA_GENERADAS = _ya_generadas(guion_md)
     spec_files = sorted(gp.parent.glob("_bloques-*.json"))
     if not spec_files:
@@ -552,8 +685,15 @@ def main(guion_md):
     for _f in spec.get("broll_files", []):
         spec.setdefault("broll", []).extend(
             json.loads((spec_files[0].parent / _f).read_text(encoding="utf-8")))
+    _cerrar_pixar_spec(spec)
+    _off_screen_spec(spec)
+    _manos_spec(spec)
+    _ETIQUETA = _EM.aplica(gp)
+    if _ETIQUETA:
+        _etiqueta_spec(spec)
     acc = spec.get("accent", ACC_DEFAULT)
     CRE = leer_guion(gp)
+    CRE_TODO = {n: list(v) for n, v in CRE.items()}   # 12-11: con los bloques `solo_edicion` (CRE[k] los pierde)
 
     en_spec = {int(k) for k in spec["creativos"]}
     if en_spec != set(CRE):
@@ -561,6 +701,8 @@ def main(guion_md):
 
     L = [f"# {gp.stem.replace('mentra-', '').replace('-', ' ').upper()} — imágenes y bloques\n"]
     L += [f"> **Guión:** `{gp.name}`.\n"]
+    if _ETIQUETA:
+        L += [f"> 🏷 **Frasco Mentra:** en todo prompt con el frasco, **adjuntá la foto oficial** `{_EM.FOTO}` en Nanobanana. La línea de la etiqueta ya va pegada al prompt (no se retoca).\n"]
     # ⛔ CÓMO SE LLAMA CADA COSA (Leandro, 2026-09-22). «Bloque» significaba cuatro cosas
     # distintas y pedir «el bloque» devolvía cualquiera de las cuatro. La tabla va en TODO doc
     # generado, que es donde se usan los nombres.
@@ -708,6 +850,10 @@ def main(guion_md):
             # cuando el guión nombra un lugar [[broll-cuatro-estilos-que-funcionan]].
             if b.get("estilo"):
                 L.append(f"> **estilo:** {b['estilo']}\n")
+            # 12-11: qué se adjunta en Flow (avatar · madre · producto · nada · <archivo>) — el doc lo convierte en
+            # «adjuntá: … → renombrar «<T>c<N> B<K>»» (avatar_a_adjuntar.adjuntos_flow); sin el campo, la regla sola
+            if b.get("adjuntar"):
+                L.append(f"> 📎 **adjuntar:** {' + '.join(_AA._lista(b['adjuntar']))}\n")
             # 04-10 (Leandro: b-roll del banco en los docs, sin repetir, nunca en los primeros 7 s, ≤24 %):
             # el plano con un clip CONCRETO del banco no lleva prompts — `banco_para_doc.py --aplicar`.
             if b.get("banco"):
@@ -734,6 +880,17 @@ def main(guion_md):
             # IMAGEN fija (01-10, réplica plano a plano): sin `veo` → no se anima, no lleva línea
             # de Veo (antes se rellenaba con texto falso para que el gate de Veo no fallara).
             veo, nota = b.get("veo"), b.get("nota")
+            # 06-11 (Leandro: «ahí pon la oración del guión + en azul donde se ubica el clip. eso en cada b-roll»): el
+            # spec dice DÓNDE cae el clip — `"tramo": "<palabras textuales del guión>"` — y legible.py lo pinta en azul
+            # dentro de su oración en el PDF (la «Función en la ref» queda en la nota, ya no se muestra).
+            if b.get("tramo"):
+                _pl = lambda s: " ".join(re.sub(r"[^\w]+", " ", _norm(s)).split())  # noqa: E731
+                if _pl(b["tramo"]) not in _pl(" ".join(t for _, t in CRE_TODO.get(n, []))):
+                    fallas.append(f"b-roll {b['id']}: su `tramo` «{b['tramo'][:60]}» no está textual en el guión de "
+                                  f"c{n} — son las palabras exactas donde cae el clip")
+                nota = f"Tramo: «{b['tramo']}». " + (nota or "")
+            else:
+                print(f"~~ b-roll {b['id']}: sin `tramo` — en el PDF no va a tener su oración con el tramo en azul")
             # ⛔ POV CON VOZ DE VEO (12-10, Leandro, R75 c3-c4): el POV del dueño (cámara = él, se ven
             # sólo sus manos) lleva en el Veo, además de la acción del b-roll, el Audioline del tramo de
             # VO + ACCENT: la voz es la del que filma, fuera de cuadro y SIN lipsync (formato de la VO
@@ -768,6 +925,43 @@ def main(guion_md):
     import fonemas as _F
     _filmadas = _F._ya_generados(guion_md)
     fallas = list(fallas_estilo)
+    # 12-11: lo que el doc va a mandar ADJUNTAR en Flow sale del spec (`avatar`, `avatares`, b-roll `adjuntar`) →
+    # tiene que estar y existir. Corta desde H75; H74 (docs-h74 armando con el spec viejo) y las R, aviso.
+    try:
+        import tanda_nombre as _TN
+        _t = _TN.resolver(gp.parent.name)
+        _corta_adj = _t.tipo in ("H", "F") and bool(_t.num) and _t.num >= _AA.CORTA_DESDE
+    except Exception:  # noqa: BLE001
+        _m = re.match(r"H(\d{2,3})\b", gp.parent.name, re.I)
+        _corta_adj = bool(_m) and int(_m.group(1)) >= _AA.CORTA_DESDE
+    for k in sorted(CRE):
+        for grave, msg in _AA.revisar_spec(k, spec["creativos"][str(k)], porc.get(k, [])):
+            if grave and _corta_adj:
+                fallas.append(msg)
+            else:
+                print("~~ " + msg)
+    # 12-11 (H74 c4): con ojos/cara/manos `off_screen`, la madre (o su derivada) no nombra la mirada ni pide gesticular
+    for k in sorted(CRE):
+        c = spec["creativos"][str(k)]
+        dec = c.get("off_screen") or {}
+        noms = [x[0] for x in c.get("imagenes") or []] + ([c["imagen"]] if c.get("imagen") else [])
+        for nom, oc in dec.items():
+            mal = _OS.validar(oc) or (None if nom in noms else "no es una imagen de la pieza (un `raw` pasa verbatim)")
+            if mal:
+                fallas.append(f"c{k}: off_screen «{nom}»: {mal}")
+        for nom in noms:
+            oc = _OS.de_imagen(c, nom)
+            if oc and not _OS.validar(oc):
+                fallas += [f"c{k}: off-screen «{nom}»: {p}" for p in _OS.revisar(_prompt_de(c, nom), oc, nom in dec)]
+        if _EX.falla_direccion(c):     # 12-11: sólo en una RÉPLICA (`winner`), simple, una por pieza
+            fallas.append(f"c{k}: {_EX.falla_direccion(c)}")
+    for b in spec.get("broll", []):
+        oc = b.get("off_screen")
+        if oc:
+            fallas += [f"b-roll {b.get('id')}: off-screen: {p}" for p in
+                       ([_OS.validar(oc)] if _OS.validar(oc) else _OS.revisar(b.get("nanobanana") or "", oc))]
+    if _MA.aplica(gp):       # 16-11 (H77 ad2): objeto en mano sin `manos`, 3.ª mano, suelta/flota → freno desde H78
+        fallas += _MA.revisar_spec(spec)
     for k in sorted(CRE):
         c = spec["creativos"][str(k)]
         global _COLA_VIEJA, _CLIP_S, _VIEJO_10
@@ -795,6 +989,16 @@ def main(guion_md):
             emitir_broll(k)       # con `pov_voz` la voz va DENTRO del Veo de cada plano POV (sin «EL VO» aparte)
             continue
         etiquetas = [e for e, _ in CRE[k]]
+        # 12-11 (H74 c4, antes `post_h74.py` a mano: pasaba la pieza a `raw_file` para borrar el bloque): un bloque del
+        # guión que NO se genera — tarjetas en pantalla, logo con bajada — se declara `solo_edicion`
+        # {ETIQUETA: qué se hace en edición}. Sale de los bloques Veo (sin relleno ni gate de fonemas) y va como nota
+        # 🎬 → «EN EDICIÓN» del doc. El guión no se toca.
+        solo = c.get("solo_edicion") or {}
+        for e in solo:
+            if e not in etiquetas:
+                fallas.append(f"c{k}: `solo_edicion` nombra [{e}] y el guión no lo tiene")
+        if solo:
+            CRE[k] = [(e, t) for e, t in CRE[k] if e not in solo]
         # ⛔ EL GUIÓN NO LLEVA «Corte.» ESCRITO — lo agrega este generador (2026-08-12).
         # R41 se escribió con «Corte.» en los 98 bloques y salió «… Corte. Corte.» en todos.
         # Y no fue sólo cosmético: `fonemas.py` lo estaba CONTANDO, así que cada bloque medía
@@ -840,8 +1044,9 @@ def main(guion_md):
         # (`YA GENERADO:` en la sección de la pieza) — [[ya-generado-el-gate-mide-el-pasado]].
         sil = c.get("generacion") == "silencio"
         # (el dualcast en formato silencio quedó implementado el 2026-09-24 para R65-c2)
-        if etiquetas and k not in _YA_GENERADAS and not sil:
-            for q, et in (("HOOK", etiquetas[0]), ("CTA", etiquetas[-1])):
+        _gen = [e for e in etiquetas if e not in solo]       # el HOOK/CTA que SE GENERA
+        if _gen and k not in _YA_GENERADAS and not sil:
+            for q, et in (("HOOK", _gen[0]), ("CTA", _gen[-1])):
                 if et not in rel:
                     fallas.append(
                         f"c{k}: el {q} [{et}] no declara `relleno` en el spec — sin él el motor lo "
@@ -1125,6 +1330,9 @@ def main(guion_md):
                 esc = (c.get("escena") or {}).get(et)
                 if esc:
                     L.append(f"> 🎬 {esc}\n")
+        for et, tx in CRE_TODO[k]:                          # 12-11: `solo_edicion` → nota de EDICIÓN con su etiqueta
+            if et in solo:
+                L.append(f"> 🎬 **[{et}]** no se genera: {solo[et]} · guión: «{' '.join(tx.split())}»\n")
 
         emitir_broll(k)          # el b-roll de la pieza, al final de la pieza
 

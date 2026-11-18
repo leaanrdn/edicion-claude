@@ -1,0 +1,20 @@
+{
+ "Alberto": {
+  "par": 1,
+  "cuadro": 24,
+  "clip": "broll_1_Handheld_shot__1794003530794.mp4",
+  "img": "EdicionClaude/analisis/_img-fabrica-h70-h73/Alberto_par1.jpg"
+ },
+ "Beatriz": {
+  "par": 10,
+  "cuadro": 39,
+  "clip": "broll_10_Handheld_shot__1794003908925.mp4",
+  "img": "EdicionClaude/analisis/_img-fabrica-h70-h73/Beatriz_par10.jpg"
+ },
+ "Roberto": {
+  "par": 16,
+  "cuadro": 51,
+  "clip": "broll_16_Handheld_shot__1794004142300.mp4",
+  "img": "EdicionClaude/analisis/_img-fabrica-h70-h73/Roberto_par16.jpg"
+ }
+}

@@ -28,6 +28,7 @@ DL = Path.home() / "Downloads"
 MUSIC = EDIC / "MUSIC"
 sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 import tanda_nombre as TN  # noqa: E402  (16-10) H29 nuevo / R76 viejo
+import musica_ref_pendiente as _mrp  # noqa: E402  (16-11) pieza → música de su ref (parcial → "")
 FINAL = DL / "FINAL CLAUDE"
 
 
@@ -64,7 +65,7 @@ def musica_de(tdir, p, pdir):
     ed = leer(tdir / "_edicion.json").get(p) or {}
     for v in (leer(pdir / "storyboard.json").get("music"), leer(pdir / "edit" / "job.json").get("music"),
               ed.get("music") if isinstance(ed, dict) else None,
-              (leer(tdir / "_referencias" / "_musica.json").get("piezas") or {}).get(p)):
+              _mrp.piezas_musica(leer(tdir / "_referencias" / "_musica.json")).get(p)):   # 16-11: parcial → ""
         if v:
             f = Path(v) if Path(v).is_absolute() else MUSIC / v
             if f.exists():

@@ -1,0 +1,80 @@
+{
+ "1": {
+  "inicio_habla": 0.0,
+  "fin_habla": 64.84,
+  "habla_s": 62.8,
+  "pausas": 3,
+  "pausas_por_min": 2.9,
+  "pausa_mediana_s": 0.72,
+  "frase_mediana_s": 10.8,
+  "silabas_en": 301,
+  "sil_s_en": 4.8,
+  "cadencia": "NORMAL",
+  "sil_s_es_objetivo": 6.24
+ },
+ "2": {
+  "inicio_habla": 0.0,
+  "fin_habla": 54.48,
+  "habla_s": 54.5,
+  "pausas": 0,
+  "pausas_por_min": 0.0,
+  "pausa_mediana_s": 0,
+  "frase_mediana_s": 54.5,
+  "silabas_en": 289,
+  "sil_s_en": 5.3,
+  "cadencia": "RÁPIDA",
+  "sil_s_es_objetivo": 6.89
+ },
+ "3": {
+  "inicio_habla": 0.0,
+  "fin_habla": 53.56,
+  "habla_s": 52.1,
+  "pausas": 3,
+  "pausas_por_min": 3.5,
+  "pausa_mediana_s": 0.5,
+  "frase_mediana_s": 8.5,
+  "silabas_en": 243,
+  "sil_s_en": 4.67,
+  "cadencia": "NORMAL",
+  "sil_s_es_objetivo": 6.07
+ },
+ "4": {
+  "inicio_habla": 0.0,
+  "fin_habla": 64.96,
+  "habla_s": 61.4,
+  "pausas": 5,
+  "pausas_por_min": 4.9,
+  "pausa_mediana_s": 0.64,
+  "frase_mediana_s": 7.6,
+  "silabas_en": 301,
+  "sil_s_en": 4.91,
+  "cadencia": "NORMAL",
+  "sil_s_es_objetivo": 6.38
+ },
+ "5": {
+  "inicio_habla": 0.0,
+  "fin_habla": 58.86,
+  "habla_s": 57.4,
+  "pausas": 3,
+  "pausas_por_min": 3.1,
+  "pausa_mediana_s": 0.5,
+  "frase_mediana_s": 11.6,
+  "silabas_en": 255,
+  "sil_s_en": 4.44,
+  "cadencia": "NORMAL",
+  "sil_s_es_objetivo": 5.77
+ },
+ "6": {
+  "inicio_habla": 0.0,
+  "fin_habla": 68.5,
+  "habla_s": 56.1,
+  "pausas": 21,
+  "pausas_por_min": 22.5,
+  "pausa_mediana_s": 0.48,
+  "frase_mediana_s": 1.7,
+  "silabas_en": 220,
+  "sil_s_en": 3.92,
+  "cadencia": "PAUSADA",
+  "sil_s_es_objetivo": 5.1
+ }
+}

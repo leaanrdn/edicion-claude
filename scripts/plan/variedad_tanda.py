@@ -681,6 +681,19 @@ def real_de_pieza(tdir, pid, ed, tipo):
         ap = "sin"
     if "--sin-whoosh" in fx and m and apertura_tipo(m.group(1)) == "corte_seco":
         ap = "sin"
+    # 17-11 (XC consolidación, fix 5): la clave `apertura` / `arranque_formato` de la pieza (o `_default`) MANDA — editar.py suma sus
+    # flags DESPUÉS del fx (argparse: gana el último --apertura). Antes sólo se leía el fx y «enfoque» salía como el default.
+    _d = ed.get("_default", {}) if isinstance(ed.get("_default"), dict) else {}
+    _av, _af = ep.get("apertura", _d.get("apertura")), ep.get("arranque_formato", _d.get("arranque_formato"))
+    if _av or _af:
+        if str(EDIC / "scripts") not in sys.path:
+            sys.path.insert(0, str(EDIC / "scripts"))
+        from comun import apertura_fx as _apf
+        try:
+            _t, _ = _apf.tipo_de(_av, _af)
+            ap = _t or ap
+        except ValueError as e:
+            notas.append(f"apertura: {e}")
     # formato grueso
     fmt, grueso = "aroll", True
     sp = tdir / pid / "edit" / "split.json"

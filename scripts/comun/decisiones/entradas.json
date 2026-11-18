@@ -1,0 +1,103 @@
+{
+  "_fuente": "XCEPTION 17-11 (_recursos-xception/CATALOGO-Y-PLAN.md § A D01 · A07 · A02 · A01 · T01 · E01 · C05 y § D.2 P1) + fichas _recursos-xception/edicion/fichas/ 01 · 03 · 08 · 21 · 22 · 27 · 30 · 33 · 36 · 39 · 41 (curvas MEDIDAS a 30 fps sobre 1080x1920). Crea P1 ENTRADAS-TEXTO; P3 · P12 · P7 · P13 · P2b la LEEN con scripts/comun/entradas.py (no copian números).",
+  "_doc": {
+    "que_es": "La tabla ÚNICA de curvas de ENTRADA de un elemento (texto, chip, overlay). Cada tipo = cómo pasa del estado inicial al de reposo en `cuadros` cuadros a 30 fps. El reposo es siempre: nítido (blur 0), opaco (alfa 1), en su lugar (dy 0, dx 0), escala 1, giro 0.",
+    "como_se_lee": "from comun import entradas as EN  →  EN.tipos('texto') · EN.curva('blur', ms=None) · EN.estado(curva, t_ms) · EN.por_cuadro(curva) · EN.ease(nombre, u) · EN.blur_ass(px). Sumar un tipo = agregar una entrada en `tipos` (el código no se toca).",
+    "claves": {
+      "cuadros": "duración MEDIDA en cuadros a 30 fps (puede ser fraccionaria = mediana de medidas, p. ej. 4,5 = 4-5 cuadros). ms = round(cuadros · 1000 / fps). Un `ms` del pedido la pisa.",
+      "ease": "nombre de la curva de avance (ver `eases`). Default out_quad = la de la casa (presets_texto._ease, medida 57/84 en P7).",
+      "blur_px": "desenfoque inicial del GLIFO = sigma gaussiana en px de 1080x1920 (PIL GaussianBlur(radius=sigma)). En ASS se dibuja con \\bord0\\blur<blur_ass(px)> (ver `blur_ass_por_px`). Va a 0 con el ease.",
+      "op0": "opacidad inicial (0-1); va a 1 con el ease. ⚠ En carteles de texto_pantalla sólo con --entrada-opacidad (regla 22-10 T4: sin fundido de alfa).",
+      "sube_px": "corrimiento inicial vertical en px de 1080x1920; + = arranca MÁS ABAJO y sube a su lugar.",
+      "lado_px": "corrimiento inicial horizontal en px de 1080x1920; + = arranca a la DERECHA (T01 = blur + derecha|izquierda, se pide con `desde`).",
+      "escala0": "escala inicial (1 = sin escala); va a 1 con el ease. `escala_claves` [[u, escala], …] la pisa con tramos (resorte con sobrepaso).",
+      "giro0": "giro inicial en grados (− = antihorario); va a 0.",
+      "desde_borde": "null | 'abajo' | 'arriba': el recorrido NO es fijo, sale del BORDE DEL CUADRO (y 1920 / 0): el consumidor calcula la distancia con su geometría y la multiplica por (1 − avance).",
+      "aplica": "a qué elementos sirve: texto (presets_texto `entrada{tipo}` · texto_pantalla `--entrada`) · chip · overlay (los consume P3) · raya (marca_texto, P4: el draw-on de la raya del tachado y del subrayado; sólo usa `cuadros` + `ease`). · tipeo (P12: la letra a letra con cursor de presets_texto `entrada{tipo: tipeo}` y texto_pantalla `--entrada tipeo`; `cuadros` = POR LETRA, ver el tipo) · linea_activa (P12: `linea_activa: true` del spec de presets_texto; el historial se difumina en `cuadros` + flecha)",
+      "medido": "de dónde sale cada número (ficha · plano · cuadros)."
+    },
+    "eases": {
+      "out_quad": "1 − (1 − u)²  — la de la casa (57 % / 84 % a 1/3 y 2/3)",
+      "out_cubic": "1 − (1 − u)³  — A01 (ficha 01: a u = 0,26 midió 64 %, cúbica 60 %, cuadrática 45 %)",
+      "lineal": "u"
+    },
+    "estado_devuelve": "{u, avance, blur_px, alfa, escala, giro, dy, dx}: dy/dx en px de 1080 (dy + = más abajo); con desde_borde dy = 0 y el consumidor usa `avance`.",
+    "unidades": "px de 1080x1920 · ms · cuadros a 30 fps"
+  },
+  "fps": 30,
+  "blur_ass_por_px": 1.2,
+  "_blur_ass_por_px": "MEDIDO 17-11 (P1): libass \\blur con \\bord0 sobre el mismo glifo Anton 220 px contra PIL GaussianBlur(sigma): sigma 8 ↔ \\blur10 · sigma 10 ↔ \\blur12 · sigma 12 ↔ \\blur14 (error medio mínimo). Con \\bord>0 libass desenfoca SÓLO el borde, no el relleno: por eso el blur-in va con el relleno en \\bord0 y el halo en otra capa hueca (\\1a&HFF&).",
+  "tipos": {
+    "blur": {
+      "aplica": ["texto"],
+      "cuadros": 4.5, "ease": "out_quad", "blur_px": 10, "op0": 0.45, "sube_px": 8,
+      "medido": "D01 blur-in: blur 8-12 px, op0 0,40-0,50, 4-5 cuadros (ficha 22·R4 1,32→1,48 s = 5; 41 = 0,13 s = 4; 30 = 4-5; 27 = 4), sube 6-12 px, ease-out sin rebote ni escala. 2.º renglón +0,25-0,3 s (22, 36) → en presets `renglones[].desfase: 300`. T01 (21, 36, 39) = este mismo + `desde: derecha|izquierda` (6-8 cuadros)."
+    },
+    "blur_lento": {
+      "aplica": ["texto"],
+      "cuadros": 15, "ease": "out_quad", "blur_px": 12, "op0": 0.0, "sube_px": 0,
+      "medido": "ficha 36 R1: blur-in + fade desde ≈0 % con desenfoque fuerte, 15 cuadros (0,17→0,67 s en «empezar»); 2.º renglón +0,25 s; sin escala ni rebote. R7: «se afila en ≈15 cuadros»."
+    },
+    "sube_borde": {
+      "aplica": ["texto"],
+      "cuadros": 6, "ease": "out_quad", "desde_borde": "abajo",
+      "medido": "A07, ficha 33: R1 7 cuadros (0,20→0,43 s), R5 5 cuadros (16,33→16,50) → 6; ease-out sin sobrepaso; EMERGE del borde inferior del cuadro (parcialmente cortada). Palabra en y 74-90 %, ancho ≈30 %, cap 10-15 %, 1,5-2 s en pantalla."
+    },
+    "asienta": {
+      "aplica": ["texto"],
+      "cuadros": 13, "ease": "out_quad", "escala0": 1.17,
+      "medido": "A02, ficha 03: ancho 98 → 84 % en 13 cuadros (0,43 s) = 1,17 → 1; ease-out sin rebote; presente desde el cuadro 0 (op0 1). El centro sube 81 → 77 % (no adoptado: la posición la decide la composición). El 2.º renglón entra en pop 1,0 s después. Variante sticker (08): 118 → 100 % con motion blur en 4 cuadros."
+    },
+    "desliza_blur": {
+      "aplica": ["texto"],
+      "cuadros": 17, "ease": "out_cubic", "blur_px": 8, "desde_borde": "arriba",
+      "medido": "A01, ficha 01: baja desde ARRIBA del cuadro con blur de movimiento, ease-out ≈17 cuadros (0,07→0,57 s, máscara azul: borde superior y<0 → 1,1 % (0,17 s) → 3,4 % → 6,6 % → 8,8 % → 10,2 % → 11,7 % → 12,5 % (0,57)); casi la mitad del recorrido en los primeros 0,2 s; sin rebote. El blur direccional se aproxima con gaussiano isotrópico. Salida medida: hacia arriba 9 cuadros con aceleración (no la usa P1)."
+    },
+    "overlay_resorte": {
+      "aplica": ["overlay", "chip"],
+      "cuadros": 9, "ease": "out_quad", "op0": 0.0, "escala0": 0.5, "giro0": -15,
+      "escala_claves": [[0.0, 0.5], [0.75, 1.08], [1.0, 1.0]],
+      "medido": "E01, ficha 41 R2: el icono aparece con fade y escala desde ≈50 %, girado ≈−15° → 0°; llega a ≈108 % en 0,30 s y se asienta en 100 % en 0,33 s (≈9 cuadros, sobrepaso ≈8 %). Lo consume P3."
+    },
+    "chip_crece": {
+      "aplica": ["chip"],
+      "cuadros": 6, "ease": "out_quad", "escala0": 0.25,
+      "medido": "C05 promo: 25 → 100 % en 6 cuadros, ease-out sin sobrepaso. (C05 ubicación: baja con blur en 6 cuadros y sale en fade de 7 — no tabulada acá). Lo consume P3."
+    },
+    "raya": {
+      "aplica": ["raya"],
+      "cuadros": 4, "ease": "out_cubic",
+      "medido": "D06, ficha 33 R5: el subrayado blanco se DIBUJA de izquierda a derecha en 4 cuadros, ease-out sin rebote (= flecha_circulo.ease, 1−(1−u)³; la punta va 58 → 88 → 98 → 100 %). 17-11 Leandro: «el tachado no va en seco, sino como el subrayado» → la raya roja del tachado (D05) usa ESTA misma curva (antes: golpe de 2 cuadros de la ficha 33 R7). Lo lee marca_texto.py (P4) en los dos modos."
+    },
+    "overlay_pop": {
+      "aplica": ["overlay", "chip"],
+      "cuadros": 4, "ease": "out_quad", "op0": 0.0, "escala0": 0.0,
+      "medido": "E01 pop, ficha 33 R10/R12 «pop desde 0 % con fade de ≈4 cuadros; sin rebote» y 37 R10 «pop sin rebote»; = I01 «pop 4 cuadros sin rebote». El default de emoji_sticker.py (P3); el resorte (overlay_resorte) sólo si se pide."
+    },
+    "chip_baja": {
+      "aplica": ["chip"],
+      "cuadros": 6, "ease": "out_quad", "op0": 0.29, "blur_px": 6, "sube_px": -30,
+      "medido": "C05 ubicación, ficha 09 R3: aparece en 0,92 s y baja desde arriba con blur ≈6 cuadros (0,92→1,12 s); MEDIDO píxeles blancos 8,4 k→15 k→22 k→27 k→29 k → op0 = 8,4/29 ≈ 0,29. El blur (6 px) y el recorrido (−30 px = arranca más ARRIBA) NO están medidos; el micro-rebote ≈2 px no se tabula. Salida fade 7 cuadros: la pone chip_pildora.py (stickers.json), no es entrada."
+    },
+    "overlay_sube": {
+      "aplica": ["overlay", "chip"],
+      "cuadros": 8, "ease": "out_quad", "op0": 0.5, "desde_borde": "abajo",
+      "medido": "I03 «sube+opacidad», ficha 27 R6: sube desde abajo (95 % → 52 % del alto) con 40-60 % de opacidad que llega a 100 % en ≈8 cuadros."
+    },
+    "overlay_sube_blur": {
+      "aplica": ["overlay"],
+      "cuadros": 10, "ease": "out_quad", "blur_px": 10, "desde_borde": "abajo",
+      "medido": "I01 «desde abajo con blur», ficha 01 R2: sube desde abajo (empieza cortada por el borde inferior) desenfocada y se afila en ≈10 cuadros (0,75→1,1 s). El sigma 10 NO está medido (= el de `blur` D01); el giro 1-2° final es de P9."
+    },
+    "tipeo": {
+      "aplica": ["tipeo"],
+      "cuadros": 2, "cps_rango": [12, 30], "fraccion_palabra": 0.92, "cursor_ancho_cap": 0.06, "cursor_px_min": 2, "cursor_alto_cap": [1.1, 0.25],
+      "medido": "S09 TIPEO (P12): `cuadros` = cuadros POR LETRA (2 = 15 car/s = el default del catálogo; rango MEDIDO 12-30: ficha 38 R10 ≈12 car/s, ficha 35 R4 ≈30 car/s). Con VOZ (presets_texto) el ritmo NO es este: cada palabra entra cuando se dice y sus letras se reparten en el `fraccion_palabra` de su duración (forma de buscador_tipeado.py, 0,92); el cps vale para el cartel sin voz (texto_pantalla `--entrada tipeo`) o si el texto no coincide con lo dicho. Cursor: barra fija del color de la letra, ancho `cursor_ancho_cap` × mayúscula (mín. `cursor_px_min` px; ficha 38: 2 px con mayúscula 2,2 % = 5 %), alto de ascendente a descendente = `cursor_alto_cap` [arriba, abajo] × mayúscula desde la base (ficha 35 recorte 5: barra blanca fina)."
+    },
+    "linea_activa": {
+      "aplica": ["linea_activa"],
+      "cuadros": 6, "op_historial": 0.30, "blur_ass": 6, "flecha_color": "#4E5FE1", "flecha_largo_cap": 0.8, "flecha_alto_cap": 0.6, "flecha_aire_cap": 0.3, "flecha_centro_cap": 0.35,
+      "medido": "D09 LÍNEA ACTIVA (P12), ficha 17 R4 (recorte 17_4): al entrar el renglón nuevo el anterior se difumina y queda al 30 % (`op_historial`) en `cuadros` (6 = 0,2 s, el mismo fade del renglón nuevo); flecha «→» azul MEDIDA en el recorte (RGB 78,95,225 = #4E5FE1; largo ≈0,8 × mayúscula, alto ≈0,6) a la izquierda del renglón activo. NO medidos: `blur_ass` (\\blur de libass con \\bord0: deja nitidez ≈20 % y tinta ≈30 % en el render de prueba) y `flecha_aire_cap` (en la ficha el aire es ≈1 mayúscula; acá 0,3 porque lista_apilada arranca en el margen de 148 px) y `flecha_centro_cap` (centro de la flecha sobre la base, en mayúsculas). Sólo agrega: los renglones, sus tiempos y su entrada son los del preset."
+    }
+  }
+}

@@ -29,7 +29,10 @@
   const PEGADO_BROLL = 'Nanobanana Pro: Hombre de 60 años en el balcón, mira la ciudad al atardecer, se toca el oído.\nVeo 3.1: Gira la cabeza hacia la cámara con gesto de cansancio. [6s]\n\nNanobanana Pro: Taza de té y frasco Mentra sobre la mesa de luz, lámpara cálida.\nVeo 3.1: Travelling lento hacia el frasco.';
   const PEGADO_UGC = '[UGC, FEMALE, 45, ARGENTINIAN.] Mujer de 45 años a cámara en su cocina. Audioline: "Hace tres meses que escucho un pitido y no me deja dormir."\n\n[UGC, FEMALE, 45, ARGENTINIAN.] Misma mujer, misma cocina. Audioline: "Probé de todo y nada me lo sacaba."';
   const base = (o) => ({ cfg: { aLaVez: 3 }, puente: { ok: true }, opciones: null, resumen: null, frenoCuenta: undefined, log: [], ...o });
+  const C4 = ['leannnroldan@gmail.com', 'leaaroldan@gmail.com', 'lean.rldn@gmail.com', 'kojicobeauty@gmail.com'];   // (0.7.1) orden de §13
   const corrida = { origen: 'pegado', corrida: hora(ahora - 20 * 60000).slice(0, 16).replace(' ', '_').replace(':', '') };
+  // (0.7.2 T1) run.cartel como lo escriben content.js (cartelDe) y background.js (FUERA_DE_FLOW)
+  const cartel = (clave, corto, largo, flow, min, soloPanel) => ({ corto, largo: String(largo || '').slice(0, 400), flow: flow || null, t: hace(min || 0), clave, soloPanel: !!soloPanel });
 
   const ESTADOS = {
     // 1) B-ROLL corriendo con 3 a la vez (+ texto pegado para sumar)
@@ -110,6 +113,169 @@
       resumen: { final: true, listos: BROLL.map((i) => i.id), errores: [], esperan: [], parados: [], dudosos: [], rechazados: [], minutos: 26.4, clips: 15 },
       run: { estado: 'terminado', msg: '5 listos · 0 con error · 0 esperan elección', vivo: ahora - 60000 },
       log: LOG('B04 bajado (3)', 'B05 bajado (3)', 'Terminó: 5 listos · 15 clips · 26.4 min'),
+    }),
+
+    // ---------------------------------------------------------------- (0.7.1, muestras 05-11) cuentas
+    // 7) CORRIENDO en una cuenta: la fila de cada cuenta + «👤» en cada ítem + el registro de la prueba real (§13 pasos 2-4)
+    multicuenta: () => base({
+      cfg: { aLaVez: 3, cuentas: C4, resolucionMinima: '360p', proyectos: { 'leaaroldan@gmail.com': 'p-ejemplo-9f3e21' }, bajarVideos: true },
+      cuentas: {
+        'leaaroldan@gmail.com': { idioma: 'es', saldo: 50, unidad: 'créditos', renueva: '20:42' },
+        'leannnroldan@gmail.com': { idioma: 'es-419', saldo: 14, unidad: 'créditos', renueva: '23:04' },
+      },
+      borrador: { tab: 'broll' },
+      cola: { ...corrida, items: BROLL.slice(0, 2) },
+      prog: {
+        'bf-01-mujer-cocina-oido': { estado: 'en curso', fase: 'vid_enviada', t_img_enviada: hace(6), t_img_listas: hace(5), t_vid_enviada: hace(1), cuenta_imagen: 'leaaroldan@gmail.com', cuenta_video: 'leaaroldan@gmail.com', g_vid: { clic: hace(1), pedidas: 1, llegada: hace(1), nAnclas: 1 } },
+      },
+      run: { estado: 'corriendo', msg: '', vivo: ahora, tabId: 7, cuenta: 'leaaroldan@gmail.com' },
+      log: LOG('👤 Cuenta: leaaroldan (/u/1/) · lang «es-419»', '💳 leaaroldan: 50 créditos · se renuevan 20:42 (al arrancar)',
+        '📁 proyecto de leaaroldan: …9f3e21', '↻ recargo con ?hl=es', '🌐 tras ?hl=es: lang «es»',
+        'Imagen enviada · bf-01-mujer-cocina-oido (Nano Banana Pro · ×3 · 0 créditos)', '▶ GENERANDO · bf-01-mujer-cocina-oido · imagen ×3 · desde ' + hace(6).slice(11, 16),
+        '🎬 video 4 s en leaaroldan: Omni 1.1 Flash 360p · 4 créditos (el más barato)', 'Video enviado · bf-01-mujer-cocina-oido · 4 s · Omni 1.1 Flash 360p · 4 créditos'),
+    }),
+    // 8) ROTA de cuenta por saldo: lean.rldn no alcanza → la imagen baja a disco → pasa a leaaroldan → sube la imagen → video
+    rota: () => base({
+      cfg: { aLaVez: 3, cuentas: C4, resolucionMinima: '360p', proyectos: { 'leaaroldan@gmail.com': 'p-ejemplo-9f3e21', 'lean.rldn@gmail.com': 'p-ejemplo-77ab04' }, bajarVideos: true },
+      cuentas: {
+        'leaaroldan@gmail.com': { idioma: 'es', saldo: 46, unidad: 'créditos', renueva: '20:42', estimado: true },
+        'leannnroldan@gmail.com': { idioma: 'es-419', saldo: 14, unidad: 'créditos', renueva: '23:04' },
+        'lean.rldn@gmail.com': { idioma: 'es', saldo: 2, unidad: 'créditos', renueva: '21:15' },
+      },
+      borrador: { tab: 'broll' },
+      cola: { ...corrida, items: BROLL.slice(0, 2) },
+      prog: {
+        'bf-01-mujer-cocina-oido': { ...listo('bf-01-mujer-cocina-oido', 16), bajados: { 1: 'bf-01-mujer-cocina-oido.mp4' }, cuenta_imagen: 'lean.rldn@gmail.com', cuenta_video: 'lean.rldn@gmail.com' },
+        'bf-02-frasco-mentra-marmol': { estado: 'en curso', fase: 'vid_enviada', t_img_enviada: hace(8), t_img_listas: hace(7), t_vid_enviada: hace(1), cuenta_imagen: 'lean.rldn@gmail.com', cuenta_video: 'leaaroldan@gmail.com', g_vid: { clic: hace(1), pedidas: 1, llegada: hace(1), nAnclas: 1 } },
+      },
+      run: { estado: 'corriendo', msg: '', vivo: ahora, tabId: 7, cuenta: 'leaaroldan@gmail.com' },
+      log: LOG('💳 lean.rldn: 2 créditos y bf-02-frasco-mentra-marmol cuesta 4: cambio de cuenta apenas no quede nada en vuelo',
+        '· bf-02-frasco-mentra-marmol: su imagen bajó a COLA-FLOW/_entre-cuentas/…', '↻ paso a la cuenta leaaroldan (/u/1/)',
+        '👤 Cuenta: leaaroldan (/u/1/) · lang «es»', '💳 leaaroldan: 46 créditos (estimado)',
+        '· bf-02-frasco-mentra-marmol: subí su imagen (generada en lean.rldn) a este proyecto, antes del video',
+        'Video enviado · bf-02-frasco-mentra-marmol · 4 s · Omni 1.1 Flash 360p · 4 créditos'),
+    }),
+    // 9) PAUSA «⏸ DURACIÓN»: el modelo no mostró duraciones → no manda nada (pausa suave: SIN cartel, sólo la línea de estado)
+    duracion: () => {
+      const motivo = 'No encuentro la duración del video: ¿cambió Flow? Veo 3.1 - Fast no muestra ninguna opción de duración en leaaroldan: no mando nada con una duración adivinada (pedí 4 s). Mirá Flow y tocá Seguir';
+      return base({
+        cfg: { aLaVez: 3, cuentas: C4, resolucionMinima: '360p', proyectos: { 'leaaroldan@gmail.com': 'p-ejemplo-9f3e21' }, bajarVideos: true },
+        cuentas: { 'leaaroldan@gmail.com': { idioma: 'es', saldo: 50, unidad: 'créditos', renueva: '20:42' } },
+        borrador: { tab: 'broll' },
+        cola: { ...corrida, items: BROLL.slice(0, 2) },
+        prog: { 'bf-01-mujer-cocina-oido': { estado: 'en curso', fase: 'img_lista', t_img_enviada: hace(5), t_img_listas: hace(4), cuenta_imagen: 'leaaroldan@gmail.com' } },
+        run: { estado: 'pausa', msg: motivo, vivo: ahora, tabId: 7, cuenta: 'leaaroldan@gmail.com' },
+        log: LOG('Imagen enviada · bf-01-mujer-cocina-oido (Nano Banana Pro · ×3 · 0 créditos)', '⏸ DURACIÓN: ' + motivo),
+      });
+    },
+    // 10) FUERA DE FLOW: /u/N/ cayó en una página de Google → pausa sólo-panel (ámbar) + notificación de Chrome
+    fuera: () => {
+      const F = 'La pestaña quedó fuera de Flow (¿una página de Google para iniciar sesión o elegir la cuenta?): no toques nada ahí. Volvé a Flow y seguí vos desde el panel';
+      return base({
+        cfg: { aLaVez: 3, cuentas: C4, resolucionMinima: '360p', bajarVideos: true },
+        cuentas: { 'lean.rldn@gmail.com': { idioma: 'es', saldo: 2, unidad: 'créditos', renueva: '21:15' }, 'kojicobeauty@gmail.com': { no_esta: true } },
+        borrador: { tab: 'broll' },
+        cola: { ...corrida, items: BROLL.slice(0, 2) },
+        prog: { 'bf-01-mujer-cocina-oido': { ...listo('bf-01-mujer-cocina-oido', 12), bajados: { 1: 'bf-01-mujer-cocina-oido.mp4' }, cuenta_imagen: 'lean.rldn@gmail.com', cuenta_video: 'lean.rldn@gmail.com' } },
+        run: { estado: 'pausa', msg: F, soloPanel: F, mano: false, vivo: ahora, tabId: 7, cuenta: 'lean.rldn@gmail.com' },
+        log: LOG('💳 lean.rldn: 2 créditos y bf-02-frasco-mentra-marmol cuesta 4: cambio de cuenta apenas no quede nada en vuelo', '↻ paso a la cuenta kojicobeauty (/u/3/)', '⛔ ' + F),
+      });
+    },
+
+    // ---------------------------------------------------------------- (0.7.2 T1, BRIEF §2.13 y §2.11) run.cartel y la fila con %
+    // 11) «⏸ Sin duración» como la escribe la 0.7.2 (pausarSuave → run.cartel): ámbar, motivo largo VISIBLE, Seguir (K1)
+    duracion072: () => {
+      const d = ESTADOS.duracion();
+      d.run.cartel = cartel('duracion', 'Sin duración', d.run.msg, null, 1);
+      return d;
+    },
+    // 12) FUERA DE FLOW con su cartel (background.js lo escribe: corto «Fuera de Flow», sólo panel) (K2)
+    fuera072: () => {
+      const d = ESTADOS.fuera();
+      d.run.cartel = cartel('fuera', 'Fuera de Flow', d.run.msg, null, 1, true);
+      return d;
+    },
+    // 13) 3 rechazos de 5 con su cartel (el corto «3 rechazos de 5» lo pone content.js) (K3)
+    pausa3c: () => {
+      const d = ESTADOS.pausa3();
+      d.run.cartel = cartel('rechazo', '3 rechazos de 5', d.run.msg, 'no se pudo generar: infringe nuestras políticas', 1, true);
+      return d;
+    },
+    // 14) la pausa que pidió Leandro con el botón (sólo panel, SIN cartel): no lleva cartel (K4)
+    pedida: () => {
+      const d = ESTADOS.broll();
+      d.run = { estado: 'pausa', msg: 'En pausa (pedida): no mando nada nuevo; lo que ya genera termina y se baja', soloPanel: 'Pausaste vos desde el panel: seguí vos (tocá Seguir)', vivo: ahora, tabId: 7 };
+      d.log = d.log.concat(LOG('⏸ Pausa pedida (panel): no mando nada nuevo'));
+      return d;
+    },
+    // 15) tarjeta con un error que ninguna lista conoce: «⏸ Error de Flow que no conozco» + el texto EXACTO de Flow (K5)
+    rara: () => {
+      const FL = 'Procesando en cola prioritaria (código 7): volvé a intentarlo';
+      const motivo = 'B03 (imagen): Flow mostró un error que no conozco: «' + FL + '». No mando nada nuevo; mirá Flow y tocá Seguir';
+      return base({
+        borrador: { tab: 'broll' },
+        cola: { ...corrida, items: BROLL },
+        prog: {
+          'bf-01-mujer-cocina-oido': listo('bf-01-mujer-cocina-oido', 18),
+          'bf-02-frasco-mentra-marmol': listo('bf-02-frasco-mentra-marmol', 14),
+          'bf-03-hombre-cama-insomnio': { estado: 'error', rechazo: true, fase: 'img_rechazada', error: 'Flow mostró un error que no conozco: «' + FL + '»', t_img_enviada: hace(3) },
+        },
+        run: { estado: 'pausa', msg: motivo, vivo: ahora, tabId: 7, cartel: cartel('rara', 'Error de Flow que no conozco', motivo, FL, 1) },
+        log: LOG('B03 imagen enviada', '✗ bf-03-hombre-cama-insomnio: Flow mostró un error que no conozco: «' + FL + '» (no lo reenvío; no cuenta como rechazo) · si es un fallo de Flow que se repite, agregá ese texto a la lista que corresponde de avisos_flow en selectores-v2.json (pasajero, politicas…) y recargá la extensión', 'PAUSA: ' + motivo),
+      });
+    },
+    // 16) BLOQUEO por actividad inusual esperando su 1.er reintento (T3): ámbar con la cuenta y la hora; Seguir = mandá ya (K6)
+    bloqueo: () => {
+      const FL = 'We noticed some unusual activity. Please visit the Help Center for more information.';
+      const ms = ahora + 30000;
+      return base({
+        cfg: { aLaVez: 3, cuentas: C4, resolucionMinima: '360p', proyectos: { 'leaaroldan@gmail.com': 'p-ejemplo-9f3e21' }, bajarVideos: true },
+        cuentas: { 'leaaroldan@gmail.com': { idioma: 'es', saldo: 46, unidad: 'créditos', renueva: '20:42' } },
+        borrador: { tab: 'broll' },
+        cola: { ...corrida, items: BROLL.slice(0, 3) },
+        prog: {
+          'bf-01-mujer-cocina-oido': listo('bf-01-mujer-cocina-oido', 14),
+          'bf-02-frasco-mentra-marmol': { estado: 'pendiente', cuenta_imagen: 'leaaroldan@gmail.com' },
+        },
+        run: { estado: 'espera', msg: '⚠ Flow avisa actividad inusual en leaaroldan: no mando nada más ahí; reintento 1 de 3 a las ' + hora(ms).slice(11, 16), vivo: ahora, tabId: 7, cuenta: 'leaaroldan@gmail.com',
+          bloqueo: { clase: 'inusual', clave: 'inusual', cuenta: 'leaaroldan@gmail.com', fase: 'corto', k: 1, n: 3, ms, flow: FL, t: hace(0) } },
+        log: LOG('Imagen enviada · bf-02-frasco-mentra-marmol (Nano Banana Pro · ×3 · 0 créditos)', '⚠ Flow avisa actividad inusual en leaaroldan: «' + FL + '». No mando nada más ahí; reintento 1 de 3 a las ' + hora(ms).slice(11, 16)),
+      });
+    },
+    // 17) la FILA de cada ítem (BRIEF §2.11 / §2.2): «generándose · 37 % · 12 % · 55 %», «en cola de Flow», el reintento del fallo
+    // pasajero con su hora y el ⚠ del % quieto (K7)
+    fila072: () => base({
+      borrador: { tab: 'broll' },
+      cola: { ...corrida, items: BROLL },
+      prog: {
+        'bf-01-mujer-cocina-oido': { estado: 'en curso', fase: 'img_enviada', t_img_enviada: hace(2), g_img: { clic: hace(2), pedidas: 3, llegada: hace(2), nAnclas: 3, pcts: [37, 12, 55] } },
+        'bf-02-frasco-mentra-marmol': { estado: 'en curso', fase: 'vid_enviada', t_img_enviada: hace(9), t_img_listas: hace(8), t_vid_enviada: hace(1), g_vid: { clic: hace(1), pedidas: 1, llegada: hace(1), nAnclas: 1, pcts: null, cola: true } },
+        'bf-03-hombre-cama-insomnio': { estado: 'pendiente', reintento: { k: 3, n: 10, ms: ahora + 60000, motivo: 'Oops, something went wrong!' } },
+        'bf-04-gotero-bajo-lengua': { estado: 'en curso', fase: 'vid_enviada', t_img_enviada: hace(14), t_img_listas: hace(13), t_vid_enviada: hace(7), g_vid: { clic: hace(7), pedidas: 1, llegada: hace(7), nAnclas: 1, pcts: [37], quieto: { pct: 37, desde: ahora - 5 * 60000 } } },
+      },
+      run: { estado: 'corriendo', msg: '', vivo: ahora, tabId: 7 },
+      log: LOG('B01 imagen enviada', 'B02 video enviado (en cola de Flow)', '↻ bf-03-hombre-cama-insomnio: Flow dijo «Oops, something went wrong!» (fallo pasajero, no se cobró) → lo reenvío a las ' + hora(ahora + 60000).slice(11) + ' (reintento 3 de 10)', '⚠ bf-04-gotero-bajo-lengua: 5 min en 37 % (no pauso)'),
+    }),
+    // 18) (0.7.2 T3 / T3.5) ROTA por LÍMITE: leannnroldan quedó «en límite» de los videos (cuentas[].limite_general) y la corrida
+    // sigue en leaaroldan; la fila de esa cuenta lo dice con su hora (K9) · un ítem listo con 3 clips = «listo 3» (revisión UI 05-11)
+    enlimite072: () => base({
+      cfg: { aLaVez: 3, cuentas: C4, resolucionMinima: '360p', proyectos: { 'leaaroldan@gmail.com': 'p-ejemplo-9f3e21', 'leannnroldan@gmail.com': 'p-ejemplo-31c0aa' }, bajarVideos: true },
+      cuentas: {
+        'leannnroldan@gmail.com': { idioma: 'es-419', saldo: 14, unidad: 'créditos', renueva: '23:04',
+          limite_general: { video: { hasta: ahora + 25 * 60000, t: hace(5), s: 'alcanzaste el límite de uso' }, imagen: { hasta: ahora - 60000, t: hace(40), s: 'alcanzaste el límite de uso' } } },
+        'leaaroldan@gmail.com': { idioma: 'es', saldo: 46, unidad: 'créditos', renueva: '20:42' },
+      },
+      borrador: { tab: 'broll' },
+      cola: { ...corrida, items: BROLL.slice(0, 2) },
+      prog: {
+        'bf-01-mujer-cocina-oido': { ...listo('bf-01-mujer-cocina-oido', 16), cuenta_imagen: 'leannnroldan@gmail.com', cuenta_video: 'leannnroldan@gmail.com' },
+        'bf-02-frasco-mentra-marmol': { estado: 'en curso', fase: 'vid_enviada', t_img_enviada: hace(8), t_img_listas: hace(7), t_vid_enviada: hace(1), cuenta_imagen: 'leannnroldan@gmail.com', cuenta_video: 'leaaroldan@gmail.com', g_vid: { clic: hace(1), pedidas: 1, llegada: hace(1), nAnclas: 1, pcts: [12] } },
+      },
+      resumen: { final: false, listos: ['bf-01-mujer-cocina-oido'], errores: [], esperan: [], parados: [], dudosos: [], rechazados: [], minutos: 9.5, clips: 3 },
+      run: { estado: 'corriendo', msg: '', vivo: ahora, tabId: 7, cuenta: 'leaaroldan@gmail.com' },
+      log: LOG('⏳ Flow dice «alcanzaste el límite de uso» en leannnroldan (videos): reintento 3 de 3', '⏳ leannnroldan en límite de los videos (hasta las ' + hora(ahora + 25 * 60000).slice(11, 16) + '): paso a otra cuenta…',
+        '↻ paso a la cuenta leaaroldan (/u/1/)', '· bf-02-frasco-mentra-marmol: subí su imagen (generada en leannnroldan) a este proyecto, antes del video',
+        'Video enviado · bf-02-frasco-mentra-marmol · 4 s · Omni 1.1 Flash 360p · 4 créditos'),
     }),
   };
 

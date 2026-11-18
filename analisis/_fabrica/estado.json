@@ -1,0 +1,618 @@
+{
+ "visto": {
+  "c:\\users\\user\\downloads\\h66-r1-prompts-flow-hooks.md": "dcf9b4fd186c9ae3215d56b6a7f899323ec75e5d",
+  "c:\\users\\user\\downloads\\h66-r2-prompts-flow-hooks.md": "50ebfa8717a654196f7cc9abc6af873ce4b40e43",
+  "c:\\users\\user\\downloads\\h66-r3-prompts-flow-hooks.md": "6b28f5a81cd9c74fc12bd0127a57810a17309e8b",
+  "c:\\users\\user\\downloads\\h66-r4-prompts-flow-hooks.md": "42ffbfd778ced6901ac259b1aa4f558e800e956b",
+  "c:\\users\\user\\downloads\\h67-r2-prompts-flow-hooks.md": "d854953085de606e9a793e57c3906db4bac9ea1b",
+  "c:\\users\\user\\downloads\\h67-r3-prompts-flow-hooks.md": "f227ce3e35cfc3daf10c8faae59ee1605115f7d1",
+  "c:\\users\\user\\downloads\\h68-r2-prompts-flow-hooks.md": "71f47cac38e86a747ec81b75bffcc116d1563a8d",
+  "c:\\users\\user\\downloads\\h68-r3-prompts-flow-hooks.md": "44ebb62c315d744ba0ac708ebb61b20331e9ef50",
+  "c:\\users\\user\\downloads\\h69-r1-prompts-flow-hooks.md": "6f4154e138f4c7cd193d55105bbfbec11fe255ac",
+  "c:\\users\\user\\downloads\\h69-r2-prompts-flow-hooks.md": "9909116e0d7403f5f4eb79dad200d023b9f0acfc",
+  "c:\\users\\user\\downloads\\h69-r3-prompts-flow-hooks.md": "4479afb4703a32105d8a6ef2b6423887719952cf",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-competencia-2026-08-02.json": "dc6abcb06e9eb550644359898c560aed5b56699a",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v2.json": "d311a861667f1d6e9ac0a3ac23ac7ccebe90259f",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v3.json": "e304ddbb7b71994d78c349f2365230325894fe5f",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v4.json": "b7822b18271003d99cb9c4f22644d65103c3b4fb",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v5-falta.json": "c25db262105d34bb58b2fe98b08dc3804c0faf8a",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v6-falta.json": "a6cd4085dd7b176ddef5361eb0197c2ff2c8b440",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v7-falta.json": "35b70061532e31bf3af8d0665c1e9e5db074f21e",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v8-falta.json": "2f6ec632ded3c2197df4f12067d72e0b05669527",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion.json": "3174642b98912b8ef94e93aed048746ad2765f8a",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h30-rehook-3d.json": "bcd2325a4503f48377e998d4559b466806b4663d",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h35-v2-broll.json": "7051dad3ca536d4c24da6007bed94234b77371fc",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h39-broll.json": "6c28acd41957ad2a4f8594065b104071b4f80f52",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h40-broll-antes-1710.json": "82f04aa881df74321b13a9913383ba0cd4ca8e72",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h40-broll.json": "ef0a61f2b91f6bc5623665145aef5666adc25ed0",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h6-produccion.json": "a2afb3f02b97d1f94e8f641200167bbd291d4f64",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r36-r38-vs-winners.json": "12516057ef86d5fc3927a42d88a4afd550d7dabd",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r64-r65-produccion.json": "62bb4afc1bba24352fc0b0eb417cc158730e21f8",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r64-r65-prompts.json": "8eda219a4897627d5ae882f33026bafc3d8daab2",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r66-r67-produccion.json": "3efe8164d4f3bde3c5849db77d6f1885ea08bfff",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r68-r69-produccion.json": "1d196561fba67c41d0cd9b3142d7ce4c9fbad489",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r70-r71-produccion.json": "e9e9161c11680d678d926045094a426474ab30c9",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r72-produccion.json": "b27a8e0c70749e7151397e93b01886c35e3dc2eb",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r74-10s-faltan.json": "acac77a4f1fade51f3379c9d11eb29169f4d3555",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r74-10s-omni.json": "26db669345c765023304f52b8183e72a9f0b4ee5",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r74-10s-produccion.json": "5f3b48c5f161077f3bf8f4befd42684e06989a15",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r74-ad5-faltan.json": "bbbe860349bc36e782a621bdf8b8c354b3d0d9ed",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r74-c6-faltan.json": "c491f2e812a420455d2c0f43656ce2e013678bf6",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r74-produccion.json": "63a9e6799e6651f9c3e1ad5fdb3b49f93daa581a",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r75-10s-omni.json": "81bcf2ca8ea02eb56238a562b679d69e3f17f108",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r75-10s-produccion.json": "d2d6621f903bd8c4e44fd1ff23b19b720b5d44ec",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-r75-produccion.json": "81796d03465d9e548ffe04427a810a71473713f9",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-recursos-edicion.json": "7214df20f45197b4691bf48ef494336e365e3745",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-winners-dimensiones.json": "e2ec86facd2b6eb5cb88cfcb57f6153b89058444",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\founder-alejo\\_pdf-founder-alejo.json": "98ce307f0ebdb29837781320b6656115e8c9a839",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r27-miercoles\\_pdf-r27-miercoles.json": "b89ddd16b15f596ae3e5c753eef1538997cda2dd",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r28-jueves\\_pdf-r28-jueves-editados.json": "c5a56a9ddd13da7db66f42a00a504b77e3791e47",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r28-jueves\\_pdf-r28-jueves.json": "59b50b1eac543e3efec154d2ce321b462b8de297",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r29-viernes\\_pdf-r29-viernes.json": "4cd2d23eaf4eb653fdbbcdd50f18ba6e21f69ed4",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r30-sabado\\_pdf-r30-sabado.json": "fb60b81ad218e587f0296372aebb74d8fe652394",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r31-domingo\\_pdf-r31-domingo.json": "7d67021482b397395e602a1aa09f5b874c179c9d",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r32-sabado\\_pdf-r32-sabado.json": "d6a640a7ae9b3ae90af49294adbc3cd97ce6bdfb",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r33-domingo\\_pdf-r33-domingo.json": "9d8af50e42d0d0b9ca47e0e06f2336ff6dd149ee",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r33-domingo\\_pdf-r33-editados.json": "82a3939ee5e82ab1da34dec5ba47f7d7f48c4e4e",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r34-lunes\\_pdf-r34-lunes.json": "a845977cf6b874b2dc10682f0c4fb86a03f5152d",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r35-martes\\_pdf-r35-martes.json": "fe169864c3c9ac2e620c7569c1d9ab761ee0dd89",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r36-miercoles\\_pdf-r36-miercoles.json": "3dd1fdb938c949068a8a9d986cb2f5b37e65c649",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r37-jueves\\_pdf-r37-jueves.json": "ffaf0f432d58be0e9c84e593c0a8a68830df166a",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r38-viernes\\_pdf-r38-viernes.json": "70bc388066f5e894661f45e4292287031c725363",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r39-sabado\\_pdf-r39-sabado.json": "e8be1bc1a2f3ed1c625d966d11356e17a8776156",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r40-domingo\\_pdf-r40-domingo.json": "cff605558b78f1ae86e00d8badaf0db2e0a2fc88",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r41-lunes\\_pdf-r41-lunes.json": "4afd0916b3c92d31d3c0c79021a59e55616226fa",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r42-martes\\_pdf-r42-martes.json": "a7708ae6514639d669610605739deab2db2a1f4c",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r43-miercoles\\_pdf-r43-miercoles.json": "56a9eac03a145e832259e1ce65ac09164bd76adf",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r44-jueves\\_pdf-r44-jueves.json": "761763b8821a5876ceb034c540f08a91f834f7fd",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r45-angulos-frio\\_pdf-r45-angulos.json": "24b7f619e790f99abe9bc4a6c793ef1f7bdf6b42",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r46-frio-inconsciente\\_pdf-r46-frio.json": "2836e8e360d243d8bfe6e95ac1a81ecb09d01bed",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r64\\_pdf-r64.json": "d4461f9ea8ed403b9aba84b615884a4f8e2c99d1",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r65\\_pdf-r65.json": "2ce542f8fa6bd9c33a5112ac44f019a52bbdfd3c",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r66\\_pdf-r66.json": "9e911cdba0e5c0fce2ecf6a472724ecf308937f8",
+  "c:\\users\\user\\downloads\\edicionclaude\\guiones\\r67\\_pdf-r67.json": "81dc746ad987b5e4b7548d296f65c537491d3324",
+  "c:\\users\\user\\downloads\\final claude\\founder-cuerpo-h66-fr-v2": "a52cd6bd22068eb803989aa59733318c71219331",
+  "c:\\users\\user\\downloads\\final claude\\founder-cuerpo-renovadas": "aa3954194860ef2abe2d0193e90aa997d27069e0",
+  "c:\\users\\user\\downloads\\final claude\\founder-h49-carrito-objecion": "da5acec618e4f78ab77efddd3512cf58c621bc9f",
+  "c:\\users\\user\\downloads\\final claude\\founder-h60-renovada-7": "90de51c71282d1bf5bce05ce19d43202264f005e",
+  "c:\\users\\user\\downloads\\final claude\\founder-h61-renovada-5": "6ae1d3f26f4756e4b09b33552bd018480224d7f7",
+  "c:\\users\\user\\downloads\\final claude\\founder-h61-renovada-5-v2": "cfa690fc86657eae0b3b0800b7cddf22982dfd07",
+  "c:\\users\\user\\downloads\\final claude\\founder-h61-renovada-5-v3": "d9bd5e3f99e34de4461f15321f267456674f17d0",
+  "c:\\users\\user\\downloads\\final claude\\founder-h63-renovada-8": "cd9cf49f1608a2d02f42f647998b0fcdf679c14f",
+  "c:\\users\\user\\downloads\\final claude\\founder-h63-renovada-8-v2": "44e69638b99b734b4facb2fca6e3f3b989988db0",
+  "c:\\users\\user\\downloads\\final claude\\founder-h64-renovada-9": "c0498aeba193bae1ccfa3a6b5e4074b613f22880",
+  "c:\\users\\user\\downloads\\final claude\\founder-h65-renovada-10": "7abf24bb3687649bcecc476d72c03f9bee7b28cd",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r1-suplemento": "2f7616682b739fa1986afd82ea74a4cfec2a3782",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r1-suplemento-v2": "f7404f4e635947d76b552e12f5c9c0da25be2877",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r2-dos-cosas": "b7867be265eeef37ffa069c9aeff595a276242c5",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r3-frenalo": "6551842a28d64857ff789b0bb9f69ec1e2cd986b",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r4-solo-la-edad": "31dc9f2d1da5a521fae07b4b48ca5a968ceaf891",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r4-solo-la-edad-v2": "c56b7759011f3d59b19dde2f3af251dd73531fb9",
+  "c:\\users\\user\\downloads\\final claude\\founder-h66-r4-solo-la-edad-v3": "52640610777be21977c54298e108e731921382bc",
+  "c:\\users\\user\\downloads\\final claude\\founder-h67-r1-silencio": "1fb66ab168aa26652feb1c9c3fe00d08000e1faa",
+  "c:\\users\\user\\downloads\\final claude\\founder-h67-r2-audio-silencio": "0e469ca5fdefa7f2d2ee5930887e90ae05204f77",
+  "c:\\users\\user\\downloads\\final claude\\founder-h67-r3-dia-a-dia": "367988608c293f83f4fc0896bcd52cbcefbaeb6a",
+  "c:\\users\\user\\downloads\\final claude\\founder-h68-r1-revertir": "821ddd62790d11ee595b65f53c43f2cc4e23c276",
+  "c:\\users\\user\\downloads\\final claude\\founder-h68-r1-revertir-v2": "5c140406e09a9e8afc44ae50786cd0b23ef370e9",
+  "c:\\users\\user\\downloads\\final claude\\founder-h68-r2-nadie-explica": "cef5b5597f46671965eb155c40e21c69456f2086",
+  "c:\\users\\user\\downloads\\final claude\\founder-h68-r3-ginkgo": "c89cfd9f0eb632d2e2e52045d5651d8a33a8bed5",
+  "c:\\users\\user\\downloads\\final claude\\founder-h69-r1-un-mes": "ede5de7bce25807c9a6380d48267df2aca4e27b8",
+  "c:\\users\\user\\downloads\\final claude\\founder-h69-r2-mas-vendido": "897bb604a2b4ab0c3daae2be405bb30a89929f6c",
+  "c:\\users\\user\\downloads\\final claude\\founder-h69-r3-como-dormis": "6686235463a0911d935dbaadf73edc90d3575925",
+  "c:\\users\\user\\downloads\\final claude\\founder-h69-r3-como-dormis-v2": "4a75ee27d933245a4f8287f1737970ad1ecef00a",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v9-falta.json": "b954da4c79c4ece28ff0a83993b432675e5951bf",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v10-falta.json": "6038724af29127238363e5ad410441609634f357",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v11-falta.json": "312ff2f8f9e7de67dd5b45d84ed5af60d7cfd9af",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v12-falta.json": "51e86533ffd1bfaaf620ba69f393d9860963ac43",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v13-falta.json": "17ff519179002071ce9c40106ea382dc4be1f73d",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h29-produccion-v14-falta.json": "5aea5e19dbd7d956f1ae9dd911e3f27f07a8d884",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h70-produccion.json": "4da2e5ffecadc6a2f3545d0c8bb9bec09d74b9e4",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h71-produccion.json": "0342ad173513d67c80fd6585380a080682f72579",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h73-produccion.json": "c458643581e18957e0387cf5f99db81e7b3f77de",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h72-produccion.json": "838f557b5284e3ca6a4f2c20b7532b9a466e1224",
+  "c:\\users\\user\\downloads\\mentra-h70-h73-avatares-estrella.md": "24d835a7acfc99f6592e78cfa9858f8c0c3d4a94",
+  "c:\\users\\user\\downloads\\mentra-h70-h73-aroll.md": "cbac9bc98de11d9c729d5ca76329e16bbce70eac",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h70-h73-falta.json": "f401c8fe09861e9b1c617147812c8b47543f6235",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h70-c2-10s-produccion.json": "11293668a1101a73007fa6c085c573be06841b76",
+  "c:\\users\\user\\downloads\\mentra-h70-h73-aroll-todos.md": "521553781621b04d3ffcdc5dde3b666bf28005fb",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h70-10s-omni.json": "3fd1432fce5ca5e549ff28d207fbba4775bb2a70",
+  "c:\\users\\user\\downloads\\final claude\\_viejos": "bd6a438f71b33fc2805162c86c65562a7801e454",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h74-produccion.json": "f984dc409d9a8e5aee2fb2905557adc0cf0de136",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h75-produccion.json": "c9e8d061f6e54746c94bd8aa1366add0f05c17db",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h76-produccion.json": "b0e49a1a339d6589aa54ff6849237e94d843b47e",
+  "c:\\users\\user\\downloads\\revision-edicion-flowhunt-2026-11-14.md": "01d0d3f1fd63a2ad7d06629cdbc10a982ecd0016",
+  "c:\\users\\user\\downloads\\revision-edicion-real-2026-11-14.md": "c30d55e1358e74898a64f3f7cadce217014a6a4c"
+ },
+ "copias": {},
+ "hechos": [
+  {
+   "t": "06-11 12:36",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70·réplicasdeLean-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 12:38",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 13:01",
+   "receta": "produccion",
+   "fuente": "_pdf-h71-produccion.json",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H71-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 13:46",
+   "receta": "produccion",
+   "fuente": "_pdf-h73-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H73-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 13:50",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 19:00",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 19:13",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 19:27",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 19:58",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 20:15",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 20:24",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AROLL.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AROLL.pdf"
+  },
+  {
+   "t": "06-11 20:24",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 20:40",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
+  },
+  {
+   "t": "06-11 21:46",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "06-11 22:15",
+   "receta": "config",
+   "fuente": "_pdf-h70-c2-10s-produccion.json",
+   "seg": 0,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-C2-PIZARRA-10S-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 22:35",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "06-11 22:55",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "06-11 22:56",
+   "receta": "produccion",
+   "fuente": "_pdf-h71-produccion.json",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H71-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 22:56",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 22:59",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "06-11 22:59",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "06-11 23:04",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 23:04",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "06-11 23:16",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "06-11 23:17",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
+  },
+  {
+   "t": "06-11 23:19",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "06-11 23:22",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "07-11 17:50",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 3,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "07-11 17:50",
+   "receta": "produccion",
+   "fuente": "_pdf-h73-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "07-11 17:51",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 6,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
+  },
+  {
+   "t": "07-11 17:51",
+   "receta": "produccion",
+   "fuente": "_pdf-h71-produccion.json",
+   "seg": 6,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H71-PRODUCCION.pdf"
+  },
+  {
+   "t": "07-11 17:52",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "07-11 17:52",
+   "receta": "produccion",
+   "fuente": "_pdf-h73-produccion.json",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H73-PRODUCCION.pdf"
+  },
+  {
+   "t": "07-11 17:52",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 3,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "07-11 17:52",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 5,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
+  },
+  {
+   "t": "07-11 18:01",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "07-11 18:01",
+   "receta": "produccion",
+   "fuente": "_pdf-h72-produccion.json",
+   "seg": 5,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
+  },
+  {
+   "t": "07-11 18:01",
+   "receta": "produccion",
+   "fuente": "_pdf-h73-produccion.json",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H73-PRODUCCION.pdf"
+  },
+  {
+   "t": "07-11 18:48",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AROLL-TODOS.md",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AROLL-TODOS.pdf"
+  },
+  {
+   "t": "07-11 20:59",
+   "receta": "config",
+   "fuente": "_pdf-h70-10s-omni.json",
+   "seg": 0,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
+  },
+  {
+   "t": "07-11 21:02",
+   "receta": "config",
+   "fuente": "_pdf-h70-10s-omni.json",
+   "seg": 0,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
+  },
+  {
+   "t": "07-11 21:17",
+   "receta": "config",
+   "fuente": "_pdf-h70-10s-omni.json",
+   "seg": 0,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
+  },
+  {
+   "t": "07-11 21:18",
+   "receta": "config",
+   "fuente": "_pdf-h70-10s-omni.json",
+   "seg": 0,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
+  },
+  {
+   "t": "10-11 15:29",
+   "receta": "informe",
+   "fuente": "MENTRA-H70-H73-AROLL.md",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AROLL.pdf"
+  },
+  {
+   "t": "10-11 15:29",
+   "receta": "config",
+   "fuente": "_pdf-h70-h73-falta.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
+  },
+  {
+   "t": "10-11 15:29",
+   "receta": "produccion",
+   "fuente": "_pdf-h70-produccion.json",
+   "seg": 5,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
+  },
+  {
+   "t": "11-11 21:10",
+   "receta": "foco-renovada",
+   "fuente": "_viejos",
+   "seg": 5141,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\_viejos\\FOCO-_viejos.pdf"
+  },
+  {
+   "t": "12-11 13:32",
+   "receta": "produccion",
+   "fuente": "_pdf-h74-produccion.json",
+   "seg": 1,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "12-11 13:33",
+   "receta": "produccion",
+   "fuente": "_pdf-h74-produccion.json",
+   "seg": 1,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "12-11 13:46",
+   "receta": "produccion",
+   "fuente": "_pdf-h74-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H74-PRODUCCION.pdf"
+  },
+  {
+   "t": "12-11 17:12",
+   "receta": "produccion",
+   "fuente": "_pdf-h74-produccion.json",
+   "seg": 1,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "12-11 17:18",
+   "receta": "produccion",
+   "fuente": "_pdf-h75-produccion.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H75-PRODUCCION.pdf"
+  },
+  {
+   "t": "12-11 17:18",
+   "receta": "produccion",
+   "fuente": "_pdf-h75-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H75-PRODUCCION.pdf"
+  },
+  {
+   "t": "13-11 20:34",
+   "receta": "produccion",
+   "fuente": "_pdf-h76-produccion.json",
+   "seg": 19,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H76-PRODUCCION.pdf"
+  },
+  {
+   "t": "14-11 00:42",
+   "receta": "informe",
+   "fuente": "REVISION-EDICION-flowhunt-2026-11-14.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-flowhunt-2026-11-14.pdf"
+  },
+  {
+   "t": "14-11 01:51",
+   "receta": "informe",
+   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
+  },
+  {
+   "t": "14-11 02:54",
+   "receta": "informe",
+   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
+  },
+  {
+   "t": "14-11 03:02",
+   "receta": "informe",
+   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
+  },
+  {
+   "t": "14-11 03:42",
+   "receta": "informe",
+   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
+   "seg": 4,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
+  },
+  {
+   "t": "14-11 04:16",
+   "receta": "informe",
+   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
+  }
+ ],
+ "recetas": [
+  "flow",
+  "produccion",
+  "config",
+  "informe",
+  "foco",
+  "foco-renovada"
+ ],
+ "sembrado": "03-11-2026 05:24"
+}

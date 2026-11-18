@@ -1,0 +1,7 @@
+{
+ "_que_es": "Sólo CASI IDÉNTICOS (misma acción y sujeto): cliente real con lentes mostrando el frasco a cámara en una oficina (c1-P12) y mano girando/sosteniendo el frasco Mentra (c3-P23, c4-P72, c6-P33). El resto cambia acción, sujeto o lugar, o trae canas (c5-P75, c2-P21).",
+ "c1-P12-CLIENTE-OFICINA": "frasco/real/r68-ad3_man-smiling-holding-bottle.mp4",
+ "c3-P23-FRASCO-ETIQUETA-MANOS": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+ "c4-P72-FRASCO-VENTANA": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+ "c6-P33-FRASCO-MENTRA-MANOS": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4"
+}

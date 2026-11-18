@@ -1,8 +1,25 @@
 {
   "_nota": "19-10: lo que Whisper OYE MAL en la voz de Gonza y no es error de edicion. clave = palabra del GUION (sin tilde, minuscula); valor = lo que Whisper suele escribir. Editar a mano: coherencia.py lo lee en cada corrida.",
-  "zumbido": ["video", "vídeo", "zumbidos"],
-  "tenes": ["tienes"],
-  "podes": ["puedes"],
-  "pitio": ["pitido", "pitidos"],
-  "pitido": ["pitio"]
+  "zumbido": [
+    "video",
+    "vídeo",
+    "zumbidos"
+  ],
+  "tenes": [
+    "tienes"
+  ],
+  "podes": [
+    "puedes"
+  ],
+  "pitio": [
+    "pitido",
+    "pitidos"
+  ],
+  "pitido": [
+    "pitio"
+  ],
+  "ginkgo": [
+    "chingo"
+  ],
+  "_nota_ginkgo": "16-11 (H74 ad3): Whisper medium escribe «chingo» por «ginkgo» (8 veces en los crudos) — test_coherencia_fp.py"
 }

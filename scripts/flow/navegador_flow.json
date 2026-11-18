@@ -1,0 +1,7 @@
+{
+  "_leandro": "17-11, opción A: «A- hoy no hay perfiles de Chrome, hoy la que tiene logueado el perfil de leaaroldan (cuenta Ultra) se encuentra en Brave perfil 'Google Chrome Lea'». Fijado A MANO: el lanzador (navegador_flow.py) sólo arma [exe] + args con esto; nunca lee ni lista perfiles (regla 03-11 e, punto 7).",
+  "navegador": "brave",
+  "nombre": "Google Chrome Lea",
+  "exe": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+  "args": ["--profile-directory=Profile 1"]
+}

@@ -8,12 +8,15 @@ escribir); `bordes_broll` · `micro_plano` quedan como ALARMA (miden el render c
 
 Qué hace, en este orden, sobre los planos de `split.json` (y los `inserts` de `compose.json` con `--compose`):
   1. GRILLA: t0/t1 al cuadro exacto de 30 fps (un borde entre cuadros lo redondea cada compositor distinto → 1 cuadro de a-roll).
-  2. BORDE COMPARTIDO: dos b-rolls que se pisan ≤ 2 cuadros o dejan < 0,3 s de a-roll entre ellos comparten UN borde
-     (micro_plano: ningún plano < 0,3 s; el «split t1 6,4333 vs croma t0 6,4» de H67-SI).
+  2. BORDE COMPARTIDO: dos b-rolls que se pisan ≤ 2 cuadros o dejan < 0,45 s de a-roll entre ellos comparten UN borde
+     (17-11 ritmo Magic Clean: `TB.DESTELLO_ENTRE_S`, antes 0,3; el «split t1 6,4333 vs croma t0 6,4» de H67-SI).
+     Si cerrar el hueco pasa a uno de su tope (persona caminando 2,0 s), entra antes el otro.
   3. CORTE: borde a ≤ 0,25 s de un corte del a-roll (fin de toma o RECORTE interno), sin voz en medio → la ventana de
      `cortes_aroll.evaluar` (salida = corte..+3 cuadros, ≤ ataque; entrada = corte−3..corte, ≥ fin de la palabra previa).
-     Dos b-rolls que se tocan quedan exentos (no se ve a-roll). Nunca alarga un b-roll por encima del tope (tope_broll).
-  4. CABEZA/COLA: a-roll < 0,3 s antes del 1.er b-roll o después del último → el b-roll llega al borde del video.
+     Dos b-rolls que se tocan quedan exentos (no se ve a-roll). Sin tope fijo (17-11: el b-roll del a-roll está ANCLADO a sus
+     palabras, `TB.excede(..., anclado=True)`); sólo la persona caminando sigue con 2,0 s.
+  4. CABEZA/COLA: a-roll < 0,35 s antes del 1.er b-roll o después del último → el b-roll llega al borde del video
+     (`TB.DESTELLO_BORDE_S`, 17-11).
   5. MATERIAL: `in`/`src_t0` + duración ≤ largo del clip − 1 cuadro (si no, el clip se termina y asoma el a-roll o se estira);
      en compose, `src_t0` ≥ 2 cuadros (marco_pip toma 2 cuadros de pre-roll: con 0,0 el 1.er cuadro llega tarde).
 """
@@ -28,7 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cortes_aroll as CA  # noqa: E402
 import tope_broll as TB  # noqa: E402
 
-MICRO = 0.3        # s: plano mínimo (micro_plano.PISO)
+MICRO = 0.3        # s: plano mínimo (micro_plano.PISO) — largo mínimo de un plano que queda al mover un borde compartido
+ENTRE = TB.DESTELLO_ENTRE_S   # 17-11: hueco de cara < 0,45 s entre b-rolls → se cubre (antes MICRO)
+BORDE = TB.DESTELLO_BORDE_S   # 17-11: < 0,35 s de cara en la cabeza / cola → el b-roll llega al borde (antes MICRO)
 SOLAPE_F = 2       # cuadros: un solape ≤ 2 cuadros entre b-rolls es un error de redondeo, no una decisión
 EPS = 1e-6
 
@@ -59,7 +64,7 @@ def _es_insert(x):
 
 
 def _excede(x, d):
-    return (not _es_insert(x)) and TB.excede(d, _nombre(x))
+    return (not _es_insert(x)) and TB.excede(d, _nombre(x), anclado=True)   # 17-11: anclado a palabras → sólo caminando
 
 
 def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clave_in="in", pre_f=0):
@@ -87,7 +92,7 @@ def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clav
             continue
         fa1, fb0 = _fr(A["t1"], fps), _fr(B["t0"], fps)
         hueco = fb0 - fa1
-        if hueco == 0 or not (-SOLAPE_F <= hueco < MICRO * fps - EPS):
+        if hueco == 0 or not (-SOLAPE_F <= hueco < ENTRE * fps - EPS):
             continue
         if hueco < 0:                        # se pisan 1-2 cuadros → el que sale, sale donde entra el otro
             if pa:
@@ -96,7 +101,7 @@ def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clav
             elif pb:
                 mover(B, "t0", fa1, "solape con el b-roll anterior")
                 compartido.add((id(B), "t0"))
-        else:                                # a-roll < 0,3 s entre dos b-rolls = micro-plano → se cierra
+        else:                                # a-roll < 0,45 s entre dos b-rolls = destello de cara → se cierra (17-11)
             if pa and not _excede(A, (fb0 - _fr(A["t0"], fps)) / fps):
                 mover(A, "t1", fb0, f"a-roll de {hueco / fps:.3f} s entre b-rolls")
                 compartido.add((id(A), "t1"))
@@ -142,7 +147,7 @@ def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clav
     # 4. cabeza / cola
     if items:
         prim = min(items, key=lambda x: x["t0"])
-        if 0 < prim["t0"] < MICRO - EPS and not any(a < prim["t0"] for a, _b, _m in vecinos) \
+        if 0 < prim["t0"] < BORDE - EPS and not any(a < prim["t0"] for a, _b, _m in vecinos) \
                 and not _excede(prim, prim["t1"]):
             mover(prim, "t0", 0, f"a-roll de {prim['t0']:.3f} s en la cabeza")
         if fin:
@@ -152,7 +157,7 @@ def anclar(items, cs=(), W=(), fps=30, fin=None, vecinos=(), dur_clip=None, clav
                     mover(x, "t1", ff, "pasaba el fin del video")
             ult = max(items, key=lambda x: x["t1"])
             resto = ff - _fr(ult["t1"], fps)
-            if 0 < resto < MICRO * fps - EPS and not any(b > ult["t1"] for _a, b, _m in vecinos) \
+            if 0 < resto < BORDE * fps - EPS and not any(b > ult["t1"] for _a, b, _m in vecinos) \
                     and not _excede(ult, (ff - _fr(ult["t0"], fps)) / fps):
                 mover(ult, "t1", ff, f"a-roll de {resto / fps:.3f} s en la cola")
     # 5. material del clip

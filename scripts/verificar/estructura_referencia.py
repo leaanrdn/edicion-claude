@@ -211,7 +211,7 @@ def estilo_motor(st):
     if st.get("karaoke") or "por_palabra" in e:
         c = {"roja": "rojo", "amarilla": "amarillo"}.get(col, col or "naranja")
         return f'`"estilo": "5"` + `"karaoke_caja": "{c}"` (kbold)'
-    if "caja" in e:
+    if "caja" in e and not re.search(r"sin[_ ]caja", e):     # 06-11: «blanco_sin_caja» contiene «caja» y recomendaba la CAJA
         return '`"estilo": "caja"`' + ("" if col.startswith("blanc") or not col else f" (caja {col}: color más cercano)")
     return "`montserrat2` / `poppins` (blanco sin caja)"
 

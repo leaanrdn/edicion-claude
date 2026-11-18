@@ -76,11 +76,30 @@ def test_compose_pip_pegado_se_mueve_con_el_insert():
     assert abs(C["pips"][0]["src_t0"] - 3.0) < 1e-4, (notas, C)                  # y sigue al a-roll (src_t0 = t0)
 
 
-def test_tope_no_se_pasa():
-    P = [{"t0": 0.8, "t1": 2.95, "modo": "full", "clip": "a.mp4"}]
+def test_sin_tope_fijo_cabeza_035():
+    # 17-11 (ritmo Magic Clean): sin tope fijo de 2,2 s; 0,30 s de cara en la cabeza (< 0,35) → el b-roll arranca en 0
+    P = [{"t0": 0.3, "t1": 2.95, "modo": "full", "clip": "a.mp4"}]
     e = _edit(P)
-    AB.anclar_split(e, P, fin=8.0, dur_clip=lambda x: 10.0)
-    assert P[0]["t1"] - P[0]["t0"] <= 2.2 + 0.2 + 1e-6 or abs(P[0]["t1"] - 2.95) < 0.02
+    notas = AB.anclar_split(e, P, fin=8.0, dur_clip=lambda x: 10.0)
+    assert P[0]["t0"] == 0, notas
+    assert P[0]["t1"] >= 2.95 - 1e-4, notas                  # y cubre el corte de 3,0 aunque pase de 2,2 s
+
+
+def test_destello_entre_brolls_045():
+    # 17-11: un hueco de cara < 0,45 s entre dos b-roll se cubre (comparten borde); con 0,50 s la cara queda
+    P = [{"t0": 5.6, "t1": 6.2, "modo": "full", "clip": "a.mp4"}, {"t0": 6.6, "t1": 7.5, "modo": "full", "clip": "b.mp4"}]
+    notas = AB.anclar_split(_edit(P), P, fin=8.0, dur_clip=lambda x: 10.0)
+    assert abs(P[0]["t1"] - P[1]["t0"]) < 1e-4, notas
+    Q = [{"t0": 5.6, "t1": 6.2, "modo": "full", "clip": "a.mp4"}, {"t0": 6.7, "t1": 7.5, "modo": "full", "clip": "b.mp4"}]
+    notas = AB.anclar_split(_edit(Q), Q, fin=8.0, dur_clip=lambda x: 10.0)
+    assert abs(Q[0]["t1"] - 6.2) < 1e-4 and abs(Q[1]["t0"] - 6.7) < 1e-4, notas
+
+
+def test_caminando_sigue_con_tope():
+    # 17-11: la persona caminando sigue con 2,0 s (Leandro 08-10): cerrar el hueco no la estira por encima
+    P = [{"t0": 4.3, "t1": 6.2, "modo": "full", "clip": "Man_walking.mp4"}, {"t0": 6.6, "t1": 7.5, "modo": "full", "clip": "b.mp4"}]
+    notas = AB.anclar_split(_edit(P), P, fin=8.0, dur_clip=lambda x: 10.0)
+    assert P[0]["t1"] - P[0]["t0"] <= 2.0 + 0.04 + 1e-6 and abs(P[1]["t0"] - P[0]["t1"]) < 1e-4, notas   # el otro entra antes
 
 
 if __name__ == "__main__":

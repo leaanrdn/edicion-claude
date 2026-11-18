@@ -12,6 +12,8 @@ para avisar ids que no son de la cola) y escribe por ítem:
   · imagen (Leandro la eligió en la corrida): `elegido` + copia a `destino` SI ESTÁ LIBRE; si `destino` ya existe,
     queda `bajado` con `favorito_leandro` y se avisa (lo entregado no se pisa).
   · `--elegir-favoritos`: lo mismo para los videos con ❤ (= criterio del piloto H29 c4: elegido = el ❤ de Leandro).
+  · 0.7.1 parte B: video ×1 con `directo_a_destino` en el manifiesto (bajó directo a `destino`, sin `_variantes/`):
+    `elegido` si el archivo es justo `destino`; si llegó con « (1)» u otro nombre, aviso y queda `bajado`.
   · Ítems ya `elegido`: NO se tocan nunca.
 Un archivo con sufijo de Chrome (`__v1 (1).mp4`) no entra: se avisa (la extensión numera __v4… para no chocar).
 Antes de escribir deja `estado.antes-registrar.json`. Salida: 0 ok · 1 hubo avisos ⚠ · 2 uso/carpeta.
@@ -70,10 +72,12 @@ def main(argv):
         return 2
     avisos = []
 
-    # selectores.json de la extensión = copia del vivo
-    a, b = AQUI / "selectores.json", AQUI / "extension" / "selectores.json"
-    if a.exists() and b.exists() and a.read_bytes() != b.read_bytes():
-        avisos.append("⚠ extension/selectores.json ≠ scripts/flow/selectores.json → copiar el vivo a la extensión y recargarla")
+    # selectores.json de la extensión ACTIVA = copia del vivo (0.7.2 H5: era siempre extension/, la v1, que ya no se usa)
+    a = AQUI / "selectores.json"
+    activa = next((AQUI / n for n in ("extension-v2", "extension") if (AQUI / n / "manifest.json").exists()), None)
+    b = activa / "selectores.json" if activa else None
+    if b and a.exists() and b.exists() and a.read_bytes() != b.read_bytes():
+        avisos.append(f"⚠ {activa.name}/selectores.json ≠ scripts/flow/selectores.json → copiar el vivo a la extensión y recargarla")
 
     cola = cargar(raiz / "_flow" / "cola.json", {})
     items = {i["id"]: i for i in cola.get("items", [])}
@@ -122,6 +126,12 @@ def main(argv):
         else:
             vs_real = [f for _, f in sorted(disco.get(id_, {}).items())]
         if not vs_real:
+            if m.get("en_flow"):   # 0.6.1 (v2q): «bajar videos» apagado → quedó en Flow; lo baja Leandro (nada que registrar)
+                ef = m["en_flow"] if isinstance(m["en_flow"], dict) else {}
+                if ef.get("imagen") or tipo == "imagen":   # 0.7.2.13: la imagen elegida queda en Flow (no se baja): no es un faltante
+                    lineas.append(f"· {id_}: imagen elegida en Flow (no se baja)")
+                else:
+                    lineas.append(f"· {id_}: listo en Flow ({ef.get('n') or '?'} videos), sin bajar: los baja Leandro")
             continue
         vs = [rel_dl(v) for v in vs_real]
         intentos = int(e.get("intentos") or 1)
@@ -138,6 +148,17 @@ def main(argv):
             n["imagen_elegida_flow"] = m["imagen_elegida"].get("titulo")
         if m:
             n["fuente"] = "extensión Cola Flow " + str(m.get("extension") or "")
+
+        # (0.7.1 parte B, regla 03-11) video ×1: el único bajó DIRECTO a `destino` con su nombre final → elegido (nada que
+        # elegir). Si Chrome le sumó « (1)» (destino ocupado) o llegó otra cosa: aviso y queda bajado (lo entregado no se pisa)
+        dd = m.get("directo_a_destino")
+        if dd and tipo != "imagen":
+            dd_f = dd if re.search(r"\.[A-Za-z0-9]{2,4}$", dd) else dd + ".mp4"   # = destinoDirecto() de content.js
+            if len(vs_real) == 1 and vs_real[0].resolve() == real(dd_f).resolve():
+                n.update(estado="elegido", elegido=vs_real[0].name, elegido_por="×1 directo a destino (extensión)")
+            else:
+                avisos.append(f"⚠ {id_}: el video ×1 debía bajar directo a {dd_f} y llegó "
+                              f"{', '.join(v.name for v in vs_real)}: queda bajado (¿Chrome le sumó « (1)» porque ya había uno?)")
 
         # imagen (siempre) o video con ❤ (--elegir-favoritos): elegido = el de Leandro, copiado a destino si está libre
         if n.get("favorito_leandro") and (tipo == "imagen" or elegir_fav):

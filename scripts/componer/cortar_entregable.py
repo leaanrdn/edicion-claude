@@ -10,8 +10,8 @@ GOP a GOP (cuadros clave del entregable, ≥ 3 cuadros de solape) que se re-codi
 (`video_au`-style, por paquetes, pts/dts corridos). El audio se decodifica, se quita el tramo en MUESTRAS (fundido de 3 ms a cada lado,
 mismo largo exacto que el video) y se re-codifica AAC 192k UNA vez. Nada se re-renderiza: los subtítulos, carteles, b-roll y capas ya
 están en los cuadros.
---pausa: mide la envolvente (hp 300 Hz, la del motor), toma la pausa que rodea a T, busca el tramo LIMPIO de tipo (0,185/0,080 s) más
-silencioso y quita el resto (basura: click, respiración).
+--pausa: mide la envolvente (hp 300 Hz, la del motor), toma la pausa que rodea a T, busca el tramo LIMPIO de tipo (0,185/0,080 s; el
+punto de una réplica PAUSADA = la pausa de su ref, `comun/costura.py`, 16-11) más silencioso y quita el resto (basura: click, respiración).
 NO SOPORTADO (sale con error ANTES de escribir): el tramo tiene VOZ · una luz del fx o la entrada/salida animada de un cartel cae en la
 costura · GOP irregular · entregable con música sin `--sin-musica`... (el audio se corta igual, la música también se corta: ver LEEME).
 Gates (rojo = no se entrega): q1 largo = viejo − quitado · q2 cuadros decodificados IDÉNTICOS fuera de las ventanas (con el corrimiento) ·
@@ -45,7 +45,7 @@ import parche_integridad as PI  # noqa: E402
 
 VA = PV.VA
 FPS = 30
-OBJ = {"punto": 0.185, "coma": 0.080}
+OBJ = {"punto": 0.185, "coma": 0.080}   # = comun/costura.OBJETIVO; `desde_parche` lo fija POR PIEZA (réplica PAUSADA, 16-11)
 T0 = time.time()
 
 
@@ -365,6 +365,9 @@ def desde_parche(a):
     proy = PV._dlx(a.proy, True).resolve() if not Path(a.proy).is_absolute() else Path(a.proy)
     ad = a.ad
     E = proy / ad / "edit"
+    import costura as COS   # 16-11 (Leandro): «punto» = el aparte de ESTA pieza (0,185 o la pausa de su ref PAUSADA)
+    _o = COS.objetivo(E)
+    OBJ.update({"punto": _o["aparte"], "coma": _o["seguido"]})
     from _ruta import entregable_proy
     final_old = Path(a.final_anterior) if a.final_anterior else entregable_proy(proy, ad)
     if not final_old.exists():

@@ -1,0 +1,20 @@
+{
+  "_nota": "Vara por proceso del medidor de uso (scripts/comun/medidor_uso.py). Unidad: M de EQ_MODELO. Se recalcula con scripts/analisis/vara_actualizar.py (--escribir); lo marcado en _fijo no lo toca. Diseño: Downloads/AUDITORIA-TOKENS-2026-10-28/5-vara-y-medidor.md.",
+  "_actualizado": "2026-10-28",
+  "plan_1pct_eq": 14000000,
+  "_plan_1pct_eq_nota": "ESTIMADO (auditoría 28-10): 1 % del plan semanal ≈ 14 M EQ_MODELO. Cambiarlo acá cuando haya una medida mejor.",
+  "aviso_x": 2.0,
+  "anota_x": 1.5,
+  "dia_umbral_pct": [8, 12],
+  "dia_barra_pct": 4,
+  "_base_renovadas": ["H61", "H63", "H64", "H65", "H66"],
+  "procesos": {
+    "RENOVADA": {"M": 15.6, "_n": 5, "_rango": [8.7, 23.1], "_fuente": "registro-edicion.json total_eq_modelo, mediana H61-H66 (MEDIDO)"},
+    "EDICION-HOOK": {"M": 0.9, "min": 25, "_fijo": ["min"], "_n": 28, "_fuente": "M: mediana de 28 hooks H61-H66 (MEDIDO, informe 5). min: vara de Leandro (25 min, 3 a la vez)"},
+    "EDICION-CUERPO": {"M": 10, "min": 120, "_provisoria": true, "_fuente": "ESTIMADO: H67 11,5 M · H68 9,0 M; el cuerpo separado nace en H66"},
+    "EDICION-COMPLETO": {"M": 2.5, "min": 60, "_provisoria": true, "_fuente": "ESTIMADO (sin datos separados)"},
+    "PREPARACION": {"M": 10, "min": 90, "_provisoria": true, "_fuente": "ESTIMADO sobre una sola renovada (H68 ≈ 46 M / 5,5 h); recalcular tras 3 renovadas"},
+    "CORRECCION": {"min": 10, "aviso_x": 3, "_fuente": "MEDIDO el tiempo (mediana 10 min); aviso a 30 min"},
+    "VERIFICACION": {"M": 0, "max_agentes": 2, "_fuente": "vara 0: el cierre y qa_reno.py verifican; aviso al 3.er agente ANALISIS de la tanda"}
+  }
+}

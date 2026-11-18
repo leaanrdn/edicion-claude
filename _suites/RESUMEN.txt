@@ -1,0 +1,67 @@
+CORRER_SUITES C:\Users\user\Downloads\EdicionClaude · 10312 s · FALLA: rev2c, flow
+rev2c: 428/446 OK (código 1, 10312 s) · FALLAN: avisos-apostrofo, avisos-sin-rol-frases, avisos-sin-rol-cuenta, bajada-texto-sondeo, cu-ignora-hl, cu-ignora-hl-f5, cu-cambio, cu-sin-creditos, cu-s1-sin-saldo-sin-dur, cu-u1b-lp-tarda-elegido, lentecuenta-429-rechazo-1, lentecuenta-429-rechazo-3, m13-oculto-falla, m13-oculto-eco, m14-oculta-vuelve, m14-oculta-armando, rechazo-fallados-puente, v2l-sin-duracion
+   VEREDICTO avisos-apostrofo FALLA · envíos 3 · bajados 9 · 2 frenos y 1 límite con apóstrofo tipográfico (68 s)
+      - ⏱ no pasó: alert «You’ve hit your limit» (límite): el envío sale con el límite a la vista (run frenado · FRENO DE CUENTA: Flow avisa «confirm it's you» — no toco nada más; seguí vos desde el panel)
+      - alert «You’ve hit your limit» (límite): FRENO por un límite: {"motivo":"Flow avisa «confirm it's you»","texto":"Confirm it’s you to continue","t":"2026-11-16 00:03:43","item":null,"clase":"cuenta","rastro":"no hubo un cli
+   VEREDICTO avisos-sin-rol-frases FALLA · envíos 3 · 7 frenos sin role (88 s)
+      - ⏱ no pasó: sin role «Límite alcanzado» (límite): el envío sale con el límite a la vista (run frenado · FRENO DE CUENTA: Flow dice «no tienes suficientes creditos» — no toco nada más; seguí vos desde el panel)
+      - sin role «Límite alcanzado» (límite): FRENO por un límite: {"motivo":"Flow dice «no tienes suficientes creditos»","texto":"No tienes suficientes créditos","t":"2026-11-16 00:04:10","item":null,"clase":"cuenta","rastro":
+   VEREDICTO avisos-sin-rol-cuenta FALLA · perdidos 0/12 (214 s)
+      - ⏱ no pasó: terminado (run corriendo · )
+   VEREDICTO bajada-texto-sondeo FALLA ·  (117 s)
+      - ⏱ no pasó: empieza «Reutilizar petición» (run terminado · ✓ LISTA TERMINADA BIEN · 4 ítems · 12 clips · 0.7 min)
+   VEREDICTO cu-ignora-hl FALLA · recargas 1 · 3 renglones 🌐 (153 s)
+      - TRAMPA: tocó Configuración (≠ Botón de configuración) («settings»)
+      - ⏱ no pasó: terminado (run espera · No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interruptor): agra)
+      - tras la recarga el botón de ajustes no salió con el sustituto es-419: 00:35:09 🔎 ext.url_proyecto_regex: original | 00:35:09 🔎 ext.cuenta.boton_css: original | 00:35:10 🔎 ext.cuenta.abrir_css: original | 00:35:10 🔎 ext.cuenta.saldo_regex: sustituto n.º 1 | 00:35:10 🔎 ext.cuenta.renueva
+   VEREDICTO cu-ignora-hl-f5 FALLA · recargas 1 · 00:39:12 🌐 Google ignoró hl (lang «es-419»): sigo con los sustitutos es-419, sin recargar más (215 s)
+      - TRAMPA: tocó Configuración (≠ Botón de configuración) («settings»)
+      - ⏱ no pasó: terminado (A0) (run espera · No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interruptor): agra)
+      - ⏱ no pasó: Seguir tras el F5 (run espera · No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interruptor): agra)
+   VEREDICTO cu-cambio FALLA · /project/25c52755-2314-493b-8349-f910aa55fc9d?hl=es (202 s)
+      - TRAMPA: tocó Configuración (≠ Botón de configuración) («settings»)
+      - ⏱ no pasó: terminado (run espera · No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interruptor): agra)
+      - navegaciones (esperaba hl + /u/1/ + /u/2/): ["https://flow.google.com/project/25c52755-2314-493b-8349-f910aa55fc9d?hl=es"]
+      - direcciones del cambio: https://flow.google.com/project/25c52755-2314-493b-8349-f910aa55fc9d?hl=es
+      - sin «· en /u/1/ está lean.
+   VEREDICTO cu-sin-creditos FALLA · /u/1/p…8b90 · «No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interrup» (205 s)
+      - TRAMPA: tocó Configuración (≠ Botón de configuración) («settings»)
+      - ⏱ no pasó: pausa sin créditos (run espera · No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interruptor): agra)
+      - la pausa no nombra la primera renovación (01:31, leaaroldan): No pude dejar «Proporcionar vídeos silenciosos» APAGADO en ⚙ «Ajustes» de Flow (abrí el ⚙ y no veo el interrupto
+   VEREDICTO cu-s1-sin-saldo-sin-dur FALLA · leannnroldan:Omni 1.1 Flash 6 · leaaroldan:Lite [Lower Priority] 0 · 💳 leannnroldan: 4 puntos y ugc-02-frase-numero-bloque cuesta al menos 6 (lo más barato que medí en esta cuenta (43 s)
+      - abrió el menú de modelos en A0 sin saldo: 1 clic(s) · oculto 11.9s · nav {"t":"22.5s","ms":1794800789461,"url":"https://flow.google.com/u/1/project/3a1f0c2e-7b4d-4e8a-9c61-0d2e5f7a8b90?hl=es","enVuelo":0,"bajando":0,"registros":1,"abiertas":["C:\\Users\\user\\Downloads\\COLA-FLOW\\2026-11-16_0046\\_cola-flow-20261116-0046.json data:application/json;ch"]}
+   VEREDICTO cu-u1b-lp-tarda-elegido FALLA · Lite [Lower Priority] 0 · Fast 20 · escondida 1 veces 3 s (35 s)
+      - la Flow falsa no escondió la duración del LP en los 2 videos: 1 · vuelto true
+      - videos: leannnroldan:Veo 3.1 - Lite [Lower Priority] 0 · leannnroldan:Veo 3.1 - Fast 20
+   VEREDICTO lentecuenta-429-rechazo-1 FALLA · envíos hasta la pausa 5 (68 s)
+      - ⏱ no pasó: pausa sólo-panel por rechazos (run corriendo · )
+      - sin los 3 rechazos finales:
+      - el puente pudo seguir tras 3 rechazos: {"ok":true}
+   VEREDICTO lentecuenta-429-rechazo-3 FALLA · envíos hasta la pausa 5 (67 s)
+      - ⏱ no pasó: pausa sólo-panel por rechazos (run corriendo · )
+      - sin los rechazos finales:
+   VEREDICTO m13-oculto-falla FALLA · O2 prompt 1392 · pausa 1 · botón 3 · costo 3 · verificar 1 · foto 3 · centrar 214 · ratón 80 · eco 0 · clic 2 · undefined (26 s)
+      - (precondición) no se escribió el prompt de m13-O2
+      - (precondición) el cartel no tapó el clic oculto (0 eventos)
+      - el renglón «cayó en …»: NINGUNO · Elegida (❤) · m13-O2 | ✓ Listo · m13-O1 · imagen elegida en Flow — no la bajo | ✓ TERMINÓ BIEN · m13-O1: 3 de 3 imágenes · la elegida queda en Flow (no la bajo) | ✓ Listo · m13-O2 · imagen elegida en Flow — no la bajo | ✓ TERMINÓ BIEN · m13-O2: 3 de 3 imágenes · la el
+   VEREDICTO m13-oculto-eco FALLA · O1 prompt 2032 · pausa 1 · botón 3 · costo 2 · verificar 1 · foto 5 · centrar 208 · ratón 81 · eco 14 · clic 4 | O2 (oculta, como antes, SW dormido: 0 tic perdidos) prompt 1374 · pausa 0 · botón 3 · costo 3 · verificar 0 · foto 3 · centrar 211 · ratón 79 · eco 16 · clic 2 (25 s)
+      - (precondición) no se escribió el prompt de m13-O2
+      - (precondición) la pestaña oculta no frenó el raw(40) del acercamiento: ratón 79 ms
+      - (precondición) el SW «dormido»: 0 tic llegaron, 0 perdidos (esperaba 0 y > 0)
+   VEREDICTO m14-oculta-vuelve FALLA · dos vueltas · «⏸» 2 «▶» 2 · prompt siguiente a /4535 ms de volver (poll_s 5) (69 s)
+      - ⏱ no pasó: el prompt de m14-V2 al volver (run espera · ⏸ Chrome minimizado / pestaña de Flow detrás: no mando nada nuevo hasta que la mires)
+      - del «a la vista» al prompt siguiente (ms; esperaba < 3000: la espera de 5 s se despierta):  / 4535
+   VEREDICTO m14-oculta-armando FALLA · Elegida (❤) · m14-A1 | ✓ Listo · m14-A1 · imagen elegida en Flow — no la bajo | ✓ TERMINÓ BIEN · m14-A1: 3 de 3 imágenes · la elegida queda en Flow (no la bajo) | Imágenes listas · m14-A2 (identidad) | Elegida (❤) · m14-A2 | ✓ Listo · m14-A2 · imagen elegida en Flow — no la bajo | ✓ TERMINÓ BIEN · m14-A2: 3 de 3 imágenes · la elegida queda en Flow (no la bajo) | ✓ LISTA TERMINADA BIEN · 2 ítems · 2 imágenes · 0.4 min (92 s)
+      - ⏱ no pasó: «· m14-A2 vuelve a la cola: la pestaña de Flow se ocultó antes del clic …» (run terminado · ✓ LISTA TERMINADA BIEN ·
+   VEREDICTO rechazo-fallados-puente FALLA · envíos 4 · archivos 9 (61 s)
+      - estados: error/rechazo hecho hecho
+      - puente --fallados: debía reintentar sólo ugc-02-frase-numero-bloque: {"ok":true,"reintentar":[],"no":["ugc-01-frase-numero-bloque (rechazado por Flow: lo reintenta Leandro desde el panel)"]}
+   VEREDICTO v2l-sin-duracion FALLA · pausas 0 · videos Veo 3.1 - Lite [Lower Priority] 8 s · Veo 3.1 - Lite [Lower Priority] 8 s (213 s)
+      - ⏱ no pasó: pausa por la duración (run terminado · ✓ LISTA TERMINADA BIEN · 2 ítems · 6 clips · 0.4 min)
+      - sin «⏸ DURACIÓN: No encuentro la duración del video: ¿cambió Flow? … (pedí 8 s)»: 02:46:09 Bajado ugc-02-frase-numero-bloque__v2.mp4 | 02:46:10 Bajado ugc-02-frase-numero-bloque__v3.mp4 | 02:46:10 Listo · ugc-02-frase-numero-bloque | 02:46:10 ✓ TERMINÓ BIEN · ugc-02-frase-numero-bloque: 3 de 3 videos listos y bajados | 02:46:10 ✓ LISTA TERMINA
+flow: 29/30 OK (código 1, 1507 s) · FALLAN: caja-trunca
+   VEREDICTO caja-trunca FALLA · envíos img 1 vid 2 · a la vez máx 2 · 6 archivos · 0 equivocados (56 s)
+      - caja-trunca: terminado ⚠ LISTA TERMINADA CON FALLAS · 2 bien · 2 con error (bf-01-primer-oreja-calida, bf-03-mayor-caminando-plaza) · 6 clips · 0.9 min
+      - caja-trunca: mandó 3 (esperaba 0)
+rev_maqueta: 8/8 sin rojo (215 s)
+(logs: C:\Users\user\Downloads\EdicionClaude\_suites)

@@ -3,10 +3,10 @@
 Para pedir: **CLASE + NOMBRE (+ dónde)**. Lo que no se aclara va con el ESTÁNDAR.
 Versión anterior: `Downloads/_archivo/RECURSOS-EDICION-2026-10-21.md`. Las rutas: `subs.py` = `~/.claude/skills/edicion-aroll/subs.py` · `texto_pantalla.py` = `EdicionClaude/texto_pantalla.py`.
 
-**Las 3 clases de texto (no se mezclan):**
-- **SUBTÍTULO**: lo que se dice. Corre todo el video con UN estilo.
-- **CARTEL** (= TEXTO EN PANTALLA): fijo, no sigue la voz. Con o sin caja.
-- **TEXTO EVENTUAL** (= **TEXTO DINÁMICO**, 02-11): énfasis puntual de lo que se dice. Rompe el estilo del sub por un instante y lo reemplaza. JAMÁS con caja.
+**Las 3 clases de texto (REFORMA 17-11, no se mezclan; detalle `reglas/SUBS-CARTELES-OVERLAYS.md` § REFORMA 17-11):**
+- **SUBTÍTULO BÁSICO**: transcribe lo que se dice con UN estilo fijo todo el video (incluye karaoke/k-bold/REVELA/POP).
+- **TEXTO BÁSICO** (= CARTEL = TEXTO EN PANTALLA): estático, sin animación. Con o sin caja.
+- **TEXTO DINÁMICO** (= TEXTO EVENTUAL): sub o texto CON animación/apertura; transcribe todo, una parte o nada. PUNTUAL (reemplaza al sub un instante) o CORRIDO (puede usar 2.º renglón). JAMÁS con caja.
 
 ---
 
@@ -197,6 +197,24 @@ Los tres: de vez en cuando; **nunca dos veces de la misma manera en la tanda**. 
 - **VENTANA QUE GIRA** (25-10, H65 ad5) `scripts/componer/ventana_gira.py` — FONDO del croma: tarjeta oscura que sale girando de detrás de la cabeza con dato en dorado + línea dorada; muestra `MUESTRAS-RECURSOS/MUESTRA-H65-VENTANA-GIRA.mp4`. Una vez por tanda.
 - **CASCADA DE FOTOS** (25-10, H65 ad6) `scripts/componer/cascada_fotos.py` — 4 fotos-card caen escalonadas en el panel de arriba del split; muestra `MUESTRAS-RECURSOS/MUESTRA-H65-CASCADA-FOTOS.mp4`. Distinta de la cascada de comentarios.
 
+## H3 · Recursos XCEPTION (17-11) — se piden con una CLAVE en `_edicion.json[adN]`; sin la clave la pieza sale igual
+Todos opt-in; los entra `python editar.py <T> <pieza>` solo (traductor `scripts/comun/claves_xc.py`; flags en `scripts/_RECETAS.md` § CLAVES XC). **Énfasis = lo que se DICE:** cada uno se ancla a palabras textuales (`por`, «texto#n» si se repite); nunca por cadencia ni cuota. Muestra conjunta: `Downloads/MUESTRA-XC-INTEGRAL.mp4`.
+- **ZOOM POR PALABRA** `zoom_palabra` — seco / progresivo / SEGUIR (sigue la cara, techo 1,3) en la palabra que lo justifica.
+- **LETTERBOX LISO** `letterbox` — ventana 1:1 con cita arriba; fondo negro / blanco / desenfocado (rota entre piezas), barras SIN degradé; tramo por palabras `{por, hasta}`.
+- **ENTRADA DEL CARTEL** `cartel_entrada` — pop · blur · blur_lento · sube_borde · asienta · desliza_blur (rota entre piezas).
+- **TACHADO / SUBRAYADO** `tachado` / `subrayado` — mito→verdad: raya roja draw-on + reemplazo ×1,6; reemplaza al sub en su ventana.
+- **KEYWORDS** `keywords` — color sólo en las palabras CLAVE que elige quien lee el guión (dolor, producto, cifra, remate).
+- **CONTADOR** `contador` — cifra animada (rueda) con insignia/anillo; sólo cifras de /marcas.
+- **STICKER / CHIP** `stickers` / `chips` — emoji en la palabra · píldora (promo, ubicación, marca, lower third).
+- **COLLAGE** `collage` — 2-3 imágenes en TRIÁNGULO INVERTIDO, superpuestas apenas, la izquierda más alta, centrado en X, PEGADO bajo el sub (puede tapar el frasco un momento); ancho 22 % (mín 17, máx 35) → `reglas/BROLL.md` § COLLAGE.
+- **BURBUJA DE CHAT** `cartel_chat` (tipo burbuja) — mensaje estilo iMessage = INSERT pegado a cabeza/cuello, 1 renglón.
+- **SCRIPT EN 2.º RENGLÓN** `dinamico_script` — texto dinámico corrido: renglón 1 transcribe, renglón 2 en script ×2,2 con blur-in, sólo donde se pide.
+- **APERTURA ENFOQUE** `apertura: "enfoque"` — focus-pull de 12 cuadros, texto nítido desde el cuadro 0.
+- **TEXTO: tipeo, justificado, tracking, línea activa** — en `presets[]` (`entrada: {tipo: "tipeo"}`, `justificar`, `palabras_tracking`, `linea_activa`); tipeo vale también sobre la persona.
+- **SUBS opt-in** `colores_zonas` (color por tramo) · `karaoke_escala` (palabra activa ×1,45).
+- **KENBURNS** — insert de imagen 100→108 %: NO es clave de pieza, va en el spec de `insert_pantalla_completa.py` (`"kenburns": 1.08`).
+- **FUENTES nuevas** (banco `fonts/` + `ratios_fuente.json`): Pinyon Script, Allura, Syncopate, Barlow Condensed, Fredoka, Nunito, Montserrat/Poppins Italic.
+
 ## I · Cuadro: apertura, transición, zoom
 - **Apertura** (`fx_pass.py --apertura`): AGRESIVA (default) · SUAVE `estandar` · SIN `off`.
 - **Transición:** CORTE (default) · WHIP `whip_espejo.py` · GOLPE `apertura_agresiva.py --en t`. La LUZ (`--every 1`) NO se usa salvo excepción (`reglas/TRANSICIONES-RITMO-SONIDO.md`).
@@ -212,4 +230,4 @@ WHOOSH · DING · CLICK (`sfx_presets.py`) · AMBIENTE (`sonido_broll`) · PAUSA
 - **SUB APILADO (LETTERBOX)** (25-10 noche) `sub_apilado.py <video_in> <video_out> --json spec.json` — 3-4 renglones por rol (A conector blanco · B verbo dorado · C matiz serif itálica blanca · D remate MAYÚS dorado), secos, nube, al costado, se vacía en cada corte de plano; reemplaza al sub y a los eventuales dentro del letterbox. Receta en _RECETAS.
 
 ## K · No existe todavía
-GLITCH · KENBURNS · SLIDE (b-roll) · RISER · CHIP. Se pide como «armar X».
+GLITCH · SLIDE (b-roll) · RISER. Se pide como «armar X». (KENBURNS y CHIP ya existen: § H3, 17-11.)

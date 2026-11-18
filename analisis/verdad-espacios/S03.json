@@ -1,0 +1,10 @@
+{"ref":"S03","n_planos":16,
+"espacios":[
+{"id":"A","lugar":"mesa con póster tinnitus","elementos":["mesa de madera","póster tinnitus","frasco B12"],"animado":true,"planos":[1,2,15,16]},
+{"id":"B","lugar":"oído claro rosado","elementos":["caracol del oído","nervios dorados","fondo celeste"],"animado":true,"planos":[3,4,7,8]},
+{"id":"C","lugar":"espiral oscura azul","elementos":["espiral de resortes","neuronas","fondo azul noche"],"animado":true,"planos":[5,6,13,14]},
+{"id":"D","lugar":"cerebro azul traslúcido","elementos":["cerebro de líneas azules","vasos rojos"],"animado":true,"planos":[9,10,11,12]}],
+"sin_espacio":[],
+"sin_espacio_clase":{"anatomico":[],"placa":[],"otro":[]},
+"dudosos":[{"plano":7,"razon":"mezcla fondo oscuro de C con cerebro rosado de B"},{"plano":8,"razon":"puede ser C por el fondo oscuro de nervios"},{"plano":13,"razon":"puede ser D, mismo fondo con otro encuadre"},{"plano":15,"razon":"transición con superposición de P14, pero domina la mesa A"}],
+"notas":"Decorados de fantasía con gotitas actuando agrupados por fondo; mesa del frasco aparece al inicio y al final."}

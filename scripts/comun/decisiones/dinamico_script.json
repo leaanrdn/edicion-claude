@@ -1,0 +1,19 @@
+{
+  "_fuente": "XCEPTION 17-11 P13 DINÁMICO-SCRIPT (nota de Leandro en la ficha 41 R1: renglón 1 transcribe, renglón 2 en script ×2,2 con blur-in; reglas/SUBS-CARTELES-OVERLAYS.md § REFORMA DE DEFINICIÓN 17-11 (a) y (c); plan gleaming-wishing-quasar P13). Lo lee scripts/componer/textos_renglones.py --script. Regla 17-11 (Leandro): el 2.º renglón entra SÓLO donde el que lee el guión lo pide (`por` = palabras HABLADAS de timeline.json), nunca por densidad/cadencia/cuota. La CURVA de entrada NO va acá: entradas.json (comun/entradas.py).",
+  "fuentes": {"Allura": "fonts/Allura/Allura-Regular.ttf", "Pinyon Script": "fonts/PinyonScript/PinyonScript-Regular.ttf"},
+  "fuente": "Allura",
+  "_fuente_script": "banco P10 (D17), NUNCA fonts/EventualA (la A del video sigue siendo la del renglón 1). Allura por defecto: alto ascendente/x = 2,0 (Pinyon 2,32), lo más cerca de la brocha gruesa de la ref (41_2/41_3: 1,67); render comparado 17-11 contra el recorte 41_2. Por pedido: \"fuente\": \"Pinyon Script\".",
+  "ratio": 2.2,
+  "_ratio": "tamaño del renglón 2 = ratio × el del 1, medido como TINTA del ascendente «lhk» (la vara de texto_estandar.asc_px y del gate texto_min_vs_sub). Ref 41 medida 17-11 sobre los recortes: ascendente 2,33 (41_2) · 2,37 (41_3), alto de x 1,97 · 1,94; la ficha dice ≈2,2.",
+  "ratio_min": 1.5,
+  "_ratio_min": "el renglón 2 que no entra en el ancho del bloque (texto_pantalla.RG_ANCHO) a ×ratio se achica con AVISO; por debajo de ratio_min = ROJO (deja de leerse como el renglón grande: reescribir más corto). Decisión de herramienta, no medida.",
+  "gap_x1": 1.6,
+  "_gap_x1": "línea base del renglón 1 → tope de la x del renglón 2 = gap_x1 × el alto de x del renglón 1 (las astas del script suben hasta rozar la base del 1, como en la ref). Medido 17-11: 54/34 = 1,59 (41_2) · 55/34 = 1,62 (41_3).",
+  "r1_max_palabras": 3,
+  "_r1": "renglón 1 automático = las palabras HABLADAS justo antes del ancla, hacia atrás, hasta puntuación de cierre de frase/coma, una minipausa real de la voz (pausas_audio), el borde del tramo, otro bloque o r1_max_palabras; minúsculas sin puntuación. Ficha 41: bloques de 2-4 palabras con la clave al final («hay una / función», «que tenés que / asegurarte»). Por pedido: \"r1\" = esas palabras tal cual se dicen (si no son, ERROR) o \"\" = sin renglón 1.",
+  "entrada_r1": "corte",
+  "entrada_r2": "blur",
+  "_entradas": "r1 corte seco (ficha 41); r2 = tipo `blur` de entradas.json: cuadros, blur, ease y subida salen de la tabla (no se copian acá); opacidad sólo con --entrada-opacidad (T4).",
+  "sombra": "fuerte",
+  "_sombra": "nivel de texto_pantalla.RG_SOMBRA, escalado con la letra del renglón 1 (`--fs-ref` = fs1 en los dos: escalada con la del 2, ×2,5 más grande, ensuciaba). `fuerte` como el resto de textos_renglones (la ref 41 tiene sombra suave sobre fondo oscuro; acá el fondo es la toma)."
+}

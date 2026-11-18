@@ -30,6 +30,7 @@ GAP_SUB = 32                            # mv_cara: sub pegado a pelo/cuello
 MARGEN_CARA = 30                        # texto_vs_cara_final (cara) · capa_vs_persona · sub_vs_cabeza_pip
 MARGEN_CUELLO = 5                       # texto_vs_cara_final (cuello)
 MARGEN_CAPA = 30
+MARGEN_CAPA_CUELLO = 20                 # 14-11 (Leandro, Dec 1 B): capa ENTERA debajo de cabeza+cuello → 20 px (zonas.margen_capa)
 MARGEN_PIP = 30
 CARTEL_ANCHO = 0.75                     # el cartel al 75 % del ancho
 PELO_SOBRE_CARA = 0.10                  # pelo ≈ y_cara − 0,10 × alto de cara (YuNet)
@@ -522,6 +523,72 @@ def caras_fondo(edit, video, d0, d1, paso=PERSONA_PASO):
     return out
 
 
+# ── CARA DEL QUE HABLA: UNA geometría para el que UBICA (mv_cara/espacio_insert → texto_pantalla, subs.py) y el que MIDE
+# (texto_vs_cara_final) — 16-11 (HERRAMIENTA E, gate 12,5 % rojo). Antes el placer medía el «cuello» con los HOMBROS de rembg
+# (`cabeza_cuello`) y el gate con la caja YuNet (que baja ~0,2×alto más allá del mentón): el sub quedaba a 32 px del hombro y
+# el gate veía −2…−29 px sobre el «cuello» (H70-LEAN ad6, H71-LEAN ad6…). Y el gate contaba como «cabeza» cualquier componente
+# de rembg ≥ 15000 px² SIN cara (el vaso/la mano que sostiene: H77 ad2 54,6 s, x758-1000 y1254-1526) aunque la persona se viera.
+# Consumidores: texto_vs_cara_final (caja cara/cuello/cabeza), espacio_insert.medir_persona (→ mv_cara y texto_pantalla),
+# qa_caption_face / capa_vs_persona (leen medir_persona/cabezas_de_alfa: heredan por medir_persona).
+CARA_MAX_ANCHO = 0.50                   # texto_vs_cara_final --cara-max: más ancho = falso de YuNet en luces
+CARA_SCORE = 0.7                        # YuNet score_threshold del gate
+CARA_BAJA_MENTON = 0.85                 # la caja YuNet baja ~0,2×alto de MÁS del mentón: «cara» llega hasta 0,85×alto
+CUELLO_ANCHO = 0.70                     # franja del cuello = 0,7×ancho de la cara
+PISO_LECTURA = 0.024                    # tamano_texto --piso: ningún texto de EDICIÓN baja de 0,024×alto (46 px a 1920)
+ALTO_MIN_TEXTO = 50                     # texto_vs_cara_final --alto-min (caja OCR, px de 1920) ≥ piso: más chico = escena, no es rojo
+
+
+def cajas_de_cara(f, cuello_alto=0.0, margen_cara=MARGEN_CARA, margen_cuello=MARGEN_CUELLO):
+    """[(nombre, (x0,y0,x1,y1), margen)] de UNA cara YuNet `f` = (x0,y0,x1,y1) en 1080×1920: «cara» hasta 0,85×alto (+margen_cara)
+    y «cuello» (franja de 0,7×ancho de 0,85×alto a alto×(1+cuello_alto), +margen_cuello). LA definición del gate."""
+    w, h = f[2] - f[0], f[3] - f[1]
+    cx = (f[0] + f[2]) / 2
+    yb = f[1] + h * CARA_BAJA_MENTON
+    return [("cara", (f[0], f[1], f[2], yb), margen_cara),
+            ("cuello", (cx - CUELLO_ANCHO / 2 * w, yb, cx + CUELLO_ANCHO / 2 * w, f[1] + h * (1 + cuello_alto)), margen_cuello)]
+
+
+def cuello_con_cara(cuello, caras):
+    """Fondo del cuello contra el que el que ubica pone el sub/cartel: el MÁS BAJO entre el de rembg (hombros) y el fondo de la
+    caja YuNet de cada cara (`caras` = cajas 1080×1920) — el mismo que mide el gate (`cajas_de_cara`, margen 5 < gap 32)."""
+    return max([int(cuello)] + [int(round(f[3])) for f in caras])
+
+
+def cabeza_es_de_persona(hb, caras, pieza_con_cara=True):
+    """¿el componente de rembg `hb` (x0,y0,x1,y1; 1080×1920) cuenta como CABEZA? Sí si una cara YuNet cae adentro
+    (`dentro`, la misma lectura de siempre), o si en la muestra NO hay ninguna cara pero la PIEZA sí tiene persona con cara en
+    otros cuadros (de perfil/de espaldas un instante: rembg es lo único). No si hay una cara en otro lado (vaso/mano/objeto de la
+    misma persona, H77 ad2 54,6 s), ni si la pieza entera no tiene ninguna cara (pizarra FACELESS, POV de manos: el «muñeco»
+    dibujado o la mano no es una cabeza, H70-LEAN ad2: 8 choques). `caras` = las del que habla en la muestra."""
+    if not caras:
+        return bool(pieza_con_cara)
+    return any(hb[0] - 20 <= (f[0] + f[2]) / 2 <= hb[2] + 20 and hb[1] - 20 <= (f[1] + f[3]) / 2 <= hb[3] for f in caras)
+
+
+def pieza_con_persona(n_con_cara, n_total, minimo=0.10):
+    """¿la pieza tiene una persona con cara? ≥ `minimo` de los cuadros sondeados (1/s) con una cara YuNet grande."""
+    return n_total <= 0 or n_con_cara >= max(1, minimo * n_total)
+
+
+def detector_caras(w=540, h=960):
+    """YuNet con los parámetros del gate (score CARA_SCORE, nms 0,3). None sin cv2/modelo."""
+    try:
+        import cv2
+        return cv2.FaceDetectorYN.create(str(MODELO), "", (w, h), CARA_SCORE, 0.3, 5000) if MODELO.exists() else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def caras_grandes(det, rgb540, min_ancho=CARA_MIN_ANCHO, max_ancho=CARA_MAX_ANCHO):
+    """Caras (x0,y0,x1,y1) en 1080×1920 de un cuadro RGB 540×960: ancho entre min_ancho y max_ancho del cuadro (el gate)."""
+    import cv2
+    if det is None:
+        return []
+    _, cs = det.detect(cv2.cvtColor(rgb540, cv2.COLOR_RGB2BGR))
+    return [(c[0] * 2, c[1] * 2, (c[0] + c[2]) * 2, (c[1] + c[3]) * 2) for c in (cs if cs is not None else [])
+            if min_ancho * W <= c[2] * 2 <= max_ancho * W]
+
+
 def hueco_libre(z0, z1, alto, obst, x0=0, x1=W, margen=MARGEN_CARA):
     """El hueco [z0, z1] MENOS las caras del fondo (`obst`, cajas) que se cruzan en X con la capa [x0, x1], con `margen` de aire →
     el sub-hueco donde se CENTRA la capa: el que contiene el centro del hueco si entra `alto`; si no, el más grande en el que entra.
@@ -547,7 +614,37 @@ def hueco_libre(z0, z1, alto, obst, x0=0, x1=W, margen=MARGEN_CARA):
     return int(a), int(b)
 
 
-def ajuste_cuello(y_top, cuello, margen=MARGEN_CAPA, tol=TOL_CENTRO):
+def hueco_sin_sub(z0, z1, alto, banda, margen=MARGEN_TEXTO, piso=None, capa=None, tol=TOL_CENTRO):
+    """16-11 (HERRAMIENTA A1; 27-09 «los elementos de edición no se tapan entre sí»): el hueco [z0, z1] MENOS la BANDA del sub
+    visible en la ventana (`banda` = (top, bot) de texto_pantalla.subs_reales; None o (H, H) = sin sub) con `margen` de aire
+    (el MARGEN_TEXTO de texto_vs_cara_final). El sub no se mueve (una altura por formato): se corre la capa. Pedazo ARRIBA del
+    sub si entra `alto` («cartel arriba, sub al medio», 18-10); si no, el de ABAJO. Sin cruce → (z0, z1). No entra en ninguno →
+    None (ese lado no sirve). Lo usan texto_pantalla (al armar) y cartel_centro_hueco (al medir). -> (a, b) | None.
+    `piso` (herramienta, lado ABAJO) = cuello + MARGEN_CAPA_CUELLO: el pedazo de arriba sólo gana si la capa centrada en él queda
+    a ≤ tol/2 del piso (lo que ajuste_cuello corre sin descentrar); si no, el de abajo (H70-LEAN ad6: 8 px al cuello · H73-LEAN
+    ad1: −146); si el de abajo no entra, el de arriba igual (texto_pantalla avisa capa_vs_persona).
+    `capa` (control) = (y0, y1) MEDIDOS: el pedazo donde la capa ESTÁ; si pisa la banda, el hueco entero (choque = texto_vs_cara_final)."""
+    if not banda or banda[0] >= H or banda[1] + margen <= z0 or banda[0] - margen >= z1:
+        return z0, z1
+    arr, aba = (int(z0), int(banda[0] - margen)), (int(banda[1] + margen), int(z1))
+    if capa is not None:
+        return arr if capa[1] <= arr[1] else aba if capa[0] >= aba[0] else (z0, z1)
+    entra = [p for p in (arr, aba) if p[1] - p[0] >= alto]
+    if piso is not None and len(entra) == 2 and (arr[0] + arr[1] - alto) / 2 + tol // 2 < piso:
+        return aba
+    return entra[0] if entra else None
+
+
+def margen_capa(cb, ob, et, margen=MARGEN_CAPA):
+    """Aire que pide capa_vs_persona entre la capa `cb` y el obstáculo `ob` (x0, y0, x1, y1) de etiqueta `et`. 14-11 (Leandro,
+    Dec 1 B): la capa ENTERA debajo de cabeza+cuello (su tope ≥ el fondo del cuello) → MARGEN_CAPA_CUELLO; arriba o al costado de
+    la cabeza y la CARA de un b-roll → `margen` (30). Un `--margen` menor manda también abajo."""
+    if et == "cabeza+cuello" and cb[1] >= ob[3]:
+        return min(margen, MARGEN_CAPA_CUELLO)
+    return margen
+
+
+def ajuste_cuello(y_top, cuello, margen=MARGEN_CAPA_CUELLO, tol=TOL_CENTRO):
     """Cartel ABAJO centrado cuyo borde de arriba queda a < `margen` del cuello (capa_vs_persona): se corre hacia abajo lo que
     falta, hasta tol/2 px (Δ = 2·corrimiento ≤ tol: cartel_centro_hueco sigue verde). -> corrimiento en px (0 si no hace falta)."""
     if cuello is None:

@@ -1,0 +1,992 @@
+{
+ "ref": "S05",
+ "n_planos": 184,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "consultorio con pósters de anatomía, ventana y monitor",
+   "elementos": [
+    "pósters de anatomía",
+    "ventana",
+    "monitor sobre escritorio"
+   ],
+   "animado": true,
+   "planos": [
+    4,
+    29,
+    79
+   ],
+   "fuente": "Leandro 07-11: P4 = P29 (mismo clip); P79 Claude 07-11"
+  },
+  {
+   "id": "B",
+   "lugar": "consultorio con pósters de oído",
+   "elementos": [
+    "pósters de oído",
+    "maqueta de oído",
+    "camilla verde"
+   ],
+   "animado": true,
+   "planos": [
+    15,
+    44
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "consultorio neurólogo",
+   "elementos": [
+    "póster cerebro",
+    "escritorio",
+    "PC"
+   ],
+   "animado": true,
+   "planos": [
+    27
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "cocina de madera",
+   "elementos": [
+    "alacenas de madera",
+    "mesada",
+    "galletas"
+   ],
+   "animado": true,
+   "planos": [
+    3,
+    81,
+    158
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "jardín de casa",
+   "elementos": [
+    "casa beige",
+    "plantas",
+    "regadera"
+   ],
+   "animado": true,
+   "planos": [
+    5,
+    182,
+    183,
+    184
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "sala con sillón",
+   "elementos": [
+    "sillón",
+    "lámpara",
+    "estantería"
+   ],
+   "animado": true,
+   "planos": [
+    6,
+    11,
+    17,
+    48,
+    49,
+    70,
+    75,
+    78,
+    88,
+    90,
+    92,
+    98,
+    100,
+    106,
+    107,
+    111,
+    112,
+    145,
+    148,
+    169,
+    171,
+    179
+   ]
+  },
+  {
+   "id": "G",
+   "lugar": "dormitorio floral",
+   "elementos": [
+    "cama de madera",
+    "edredón floral",
+    "cortinas"
+   ],
+   "animado": true,
+   "planos": [
+    7,
+    8,
+    12,
+    26,
+    51,
+    96,
+    146,
+    152,
+    155,
+    156,
+    162,
+    163,
+    174,
+    175,
+    180
+   ]
+  },
+  {
+   "id": "H",
+   "lugar": "dormitorio nocturno",
+   "elementos": [
+    "cortinas oscuras",
+    "mesa de luz con pastillas",
+    "ventana azul"
+   ],
+   "animado": true,
+   "planos": [
+    19,
+    20,
+    63,
+    72,
+    110,
+    141
+   ]
+  },
+  {
+   "id": "I",
+   "lugar": "casa luminosa entrada",
+   "elementos": [
+    "piso de madera",
+    "ventanales",
+    "puerta"
+   ],
+   "animado": true,
+   "planos": [
+    9,
+    10,
+    57,
+    82,
+    151
+   ]
+  },
+  {
+   "id": "J",
+   "lugar": "consultorio terapeuta",
+   "elementos": [
+    "sillones",
+    "estantería",
+    "planta"
+   ],
+   "animado": true,
+   "planos": [
+    13
+   ]
+  },
+  {
+   "id": "K",
+   "lugar": "recepción clínica",
+   "elementos": [
+    "mostrador",
+    "puerta",
+    "sala de espera"
+   ],
+   "animado": true,
+   "planos": [
+    14,
+    104
+   ]
+  },
+  {
+   "id": "L",
+   "lugar": "pasillo de hospital",
+   "elementos": [
+    "pasillo",
+    "carteles",
+    "puertas"
+   ],
+   "animado": true,
+   "planos": [
+    16,
+    103
+   ]
+  },
+  {
+   "id": "M",
+   "lugar": "calle con torre eléctrica",
+   "elementos": [
+    "torre eléctrica",
+    "césped",
+    "vereda"
+   ],
+   "animado": true,
+   "planos": [
+    18
+   ]
+  },
+  {
+   "id": "N",
+   "lugar": "calle de ciudad",
+   "elementos": [
+    "edificios",
+    "poste",
+    "cruce peatonal"
+   ],
+   "animado": true,
+   "planos": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "O",
+   "lugar": "restaurante de ladrillo",
+   "elementos": [
+    "mesa larga",
+    "ladrillo",
+    "ventanal"
+   ],
+   "animado": true,
+   "planos": [
+    24,
+    25,
+    71,
+    76
+   ]
+  },
+  {
+   "id": "P",
+   "lugar": "mesa del comedor",
+   "elementos": [
+    "mesa de madera",
+    "estantería",
+    "pastillas"
+   ],
+   "animado": true,
+   "planos": [
+    28,
+    52,
+    94,
+    95
+   ]
+  },
+  {
+   "id": "Q",
+   "lugar": "sala de acupuntura",
+   "elementos": [
+    "camilla",
+    "lámpara",
+    "toallas"
+   ],
+   "animado": true,
+   "planos": [
+    30
+   ]
+  },
+  {
+   "id": "R",
+   "lugar": "tren",
+   "elementos": [
+    "ventanilla",
+    "asientos",
+    "luces"
+   ],
+   "animado": true,
+   "planos": [
+    32,
+    56,
+    116,
+    117
+   ]
+  },
+  {
+   "id": "S",
+   "lugar": "sala de kinesiología",
+   "elementos": [
+    "pelota azul",
+    "póster oído interno",
+    "discos de equilibrio"
+   ],
+   "animado": true,
+   "planos": [
+    33,
+    39,
+    40,
+    41
+   ]
+  },
+  {
+   "id": "T",
+   "lugar": "sala de tratamiento",
+   "elementos": [
+    "silla azul",
+    "equipos de pared",
+    "enfermera"
+   ],
+   "animado": true,
+   "planos": [
+    35,
+    36,
+    37,
+    38,
+    43,
+    77,
+    178
+   ]
+  },
+  {
+   "id": "U",
+   "lugar": "auto en atasco",
+   "elementos": [
+    "volante",
+    "tráfico",
+    "parabrisas"
+   ],
+   "animado": true,
+   "planos": [
+    45,
+    142
+   ]
+  },
+  {
+   "id": "V",
+   "lugar": "escritorio con laptop",
+   "elementos": [
+    "laptop",
+    "lámpara",
+    "libros"
+   ],
+   "animado": true,
+   "planos": [
+    46,
+    64
+   ]
+  },
+  {
+   "id": "W",
+   "lugar": "parque",
+   "elementos": [
+    "banco",
+    "árboles",
+    "flores"
+   ],
+   "animado": true,
+   "planos": [
+    47
+   ]
+  },
+  {
+   "id": "X",
+   "lugar": "oficina terapia de sonido",
+   "elementos": [
+    "médico con PC",
+    "escritorio de madera"
+   ],
+   "animado": true,
+   "planos": [
+    50,
+    147
+   ]
+  },
+  {
+   "id": "Y",
+   "lugar": "sala de examen",
+   "elementos": [
+    "microscopio",
+    "camilla",
+    "ventanal"
+   ],
+   "animado": true,
+   "planos": [
+    53,
+    173
+   ]
+  },
+  {
+   "id": "Z",
+   "lugar": "patio con plantas",
+   "elementos": [
+    "sillón de madera",
+    "macetas"
+   ],
+   "animado": true,
+   "planos": [
+    54
+   ]
+  },
+  {
+   "id": "AA",
+   "lugar": "cocina moderna mármol",
+   "elementos": [
+    "isla de mármol",
+    "alacenas",
+    "campana"
+   ],
+   "animado": true,
+   "planos": [
+    80,
+    144
+   ]
+  },
+  {
+   "id": "AB",
+   "lugar": "consultorio médico mayor",
+   "elementos": [
+    "cráneo",
+    "escritorio de madera",
+    "cartas anatómicas"
+   ],
+   "animado": true,
+   "planos": [
+    83,
+    121
+   ]
+  },
+  {
+   "id": "AC",
+   "lugar": "gabinete de tracción",
+   "elementos": [
+    "camilla",
+    "bandas elásticas",
+    "modelo de columna"
+   ],
+   "animado": true,
+   "planos": [
+    84,
+    85,
+    93,
+    99,
+    137
+   ]
+  },
+  {
+   "id": "AD",
+   "lugar": "oficina casera con calendario",
+   "elementos": [
+    "calendario",
+    "laptop",
+    "papeles"
+   ],
+   "animado": true,
+   "planos": [
+    101,
+    102
+   ]
+  },
+  {
+   "id": "AE",
+   "lugar": "fachada clínica fisioterapia",
+   "elementos": [
+    "puerta de vidrio",
+    "cartel",
+    "vereda"
+   ],
+   "animado": true,
+   "planos": [
+    34,
+    105
+   ]
+  },
+  {
+   "id": "AF",
+   "lugar": "clínica del doctor scrubs",
+   "elementos": [
+    "pósters de columna",
+    "camilla",
+    "techo de madera"
+   ],
+   "animado": true,
+   "planos": [
+    109,
+    118,
+    119,
+    126,
+    167
+   ]
+  },
+  {
+   "id": "AG",
+   "lugar": "clínica blanca difusa",
+   "elementos": [
+    "fondo blanco",
+    "equipos borrosos"
+   ],
+   "animado": true,
+   "planos": [
+    114,
+    127,
+    176
+   ]
+  },
+  {
+   "id": "AH",
+   "lugar": "sala de hormigón",
+   "elementos": [
+    "pared de hormigón",
+    "reposera",
+    "planta"
+   ],
+   "animado": true,
+   "planos": [
+    122,
+    125
+   ]
+  },
+  {
+   "id": "AI",
+   "lugar": "dormitorio claro",
+   "elementos": [
+    "cama blanca",
+    "ventana",
+    "cómoda de madera"
+   ],
+   "animado": true,
+   "planos": [
+    128,
+    140,
+    177
+   ]
+  },
+  {
+   "id": "AK",
+   "lugar": "terraza con reposera",
+   "elementos": [
+    "reposera",
+    "ventanal",
+    "suculentas"
+   ],
+   "animado": true,
+   "planos": [
+    124
+   ]
+  },
+  {
+   "id": "AL",
+   "lugar": "sala luminosa con plantas",
+   "elementos": [
+    "sofá gris",
+    "piso de madera",
+    "plantas"
+   ],
+   "animado": true,
+   "planos": [
+    115,
+    132,
+    136,
+    138,
+    139,
+    143,
+    149,
+    164,
+    168
+   ]
+  },
+  {
+   "id": "AM",
+   "lugar": "porche con plantas",
+   "elementos": [
+    "sillón cama",
+    "macetas",
+    "piso de madera"
+   ],
+   "animado": true,
+   "planos": [
+    134
+   ]
+  },
+  {
+   "id": "AN",
+   "lugar": "dormitorio hormigón",
+   "elementos": [
+    "pared de hormigón",
+    "cama gris",
+    "veladores"
+   ],
+   "animado": true,
+   "planos": [
+    153,
+    154
+   ]
+  },
+  {
+   "id": "AO",
+   "lugar": "sala con televisor",
+   "elementos": [
+    "TV",
+    "mueble bajo",
+    "luces cálidas"
+   ],
+   "animado": true,
+   "planos": [
+    157
+   ]
+  },
+  {
+   "id": "AP",
+   "lugar": "cocina mesada de hormigón",
+   "elementos": [
+    "cafetera",
+    "mesada de hormigón",
+    "ventana"
+   ],
+   "animado": true,
+   "planos": [
+    159,
+    160,
+    161
+   ]
+  },
+  {
+   "id": "AQ",
+   "lugar": "consultorio modelo espinal",
+   "elementos": [
+    "póster cuello",
+    "modelo de columna",
+    "estantería"
+   ],
+   "animado": true,
+   "planos": [
+    113,
+    165
+   ]
+  },
+  {
+   "id": "AR",
+   "lugar": "jardín florido",
+   "elementos": [
+    "senderos",
+    "flores",
+    "arbustos"
+   ],
+   "animado": true,
+   "planos": [
+    166
+   ]
+  },
+  {
+   "id": "AS",
+   "lugar": "consultorio con monitor arriba y lámpara",
+   "elementos": [
+    "monitor arriba a la izquierda",
+    "herramientas debajo",
+    "lámpara de consultorio arriba a la derecha"
+   ],
+   "animado": true,
+   "planos": [
+    1
+   ],
+   "fuente": "Leandro 07-11: P1, P2 y P4 son consultorios distintos"
+  },
+  {
+   "id": "AT",
+   "lugar": "consultorio con gran ventanal",
+   "elementos": [
+    "ventanal detrás, centro a derecha",
+    "repisa",
+    "balanza al fondo"
+   ],
+   "animado": true,
+   "planos": [
+    2
+   ],
+   "fuente": "Leandro 07-11"
+  },
+  {
+   "id": "AU",
+   "lugar": "consultorio otorrino con lámpara y sillón",
+   "elementos": [
+    "lámpara de examen",
+    "sillón gris",
+    "pantalla detrás"
+   ],
+   "animado": true,
+   "planos": [
+    42,
+    74
+   ],
+   "fuente": "Claude 07-11"
+  },
+  {
+   "id": "AV",
+   "lugar": "consultorio con modelo de oído",
+   "elementos": [
+    "pared blanca",
+    "pósters"
+   ],
+   "animado": true,
+   "planos": [
+    55
+   ],
+   "fuente": "Claude 07-11"
+  },
+  {
+   "id": "AW",
+   "lugar": "consultorio con póster de oído y puerta",
+   "elementos": [
+    "puerta",
+    "póster de oído"
+   ],
+   "animado": true,
+   "planos": [
+    170
+   ],
+   "fuente": "Claude 07-11"
+  },
+  {
+   "id": "AX",
+   "lugar": "escritorio con monitor (tilde)",
+   "elementos": [
+    "ventana con persianas",
+    "monitor"
+   ],
+   "animado": true,
+   "planos": [
+    172
+   ],
+   "fuente": "Claude 07-11"
+  },
+  {
+   "id": "AY",
+   "lugar": "dormitorio del hombre",
+   "elementos": [
+    "cabecera oscura"
+   ],
+   "animado": true,
+   "planos": [
+    123
+   ],
+   "fuente": "Claude 07-11 (sale de AI)"
+  }
+ ],
+ "sin_espacio": [
+  31,
+  58,
+  59,
+  60,
+  61,
+  62,
+  65,
+  66,
+  67,
+  68,
+  69,
+  73,
+  86,
+  87,
+  89,
+  91,
+  97,
+  108,
+  120,
+  129,
+  130,
+  131,
+  133,
+  135,
+  150,
+  181
+ ],
+ "sin_espacio_clase": {
+  "anatomico": [
+   58,
+   60,
+   61,
+   62,
+   65,
+   66,
+   67,
+   68,
+   69,
+   87,
+   89,
+   91,
+   130,
+   131,
+   133,
+   135
+  ],
+  "placa": [],
+  "otro": [
+   31,
+   59,
+   73,
+   86,
+   97,
+   108,
+   120,
+   129,
+   150,
+   181
+  ]
+ },
+ "dudosos": [
+  {
+   "plano": 11,
+   "razon": "sillón con lámpara, podría ser sala distinta de F"
+  },
+  {
+   "plano": 20,
+   "razon": "dormitorio nocturno azul, podría ser G"
+  },
+  {
+   "plano": 34,
+   "razon": "puerta de vidrio, podría ser K"
+  },
+  {
+   "plano": 42,
+   "razon": "consultorio con sillón azul, podría ser T"
+  },
+  {
+   "plano": 44,
+   "razon": "camilla verde con pósters, otro consultorio posible"
+  },
+  {
+   "plano": 49,
+   "razon": "sofá beige luminoso, podría ser AL"
+  },
+  {
+   "plano": 55,
+   "razon": "médico joven con maqueta, fondo de pósters, podría ser A"
+  },
+  {
+   "plano": 57,
+   "razon": "fondo cálido sin lugar claro, tomado como I"
+  },
+  {
+   "plano": 59,
+   "razon": "mujer con overlay anatómico, fondo difuso"
+  },
+  {
+   "plano": 64,
+   "razon": "escritorio con laptop, podría ser V o distinta oficina"
+  },
+  {
+   "plano": 67,
+   "razon": "cabeza transparente con rostro, tomado como anatómico"
+  },
+  {
+   "plano": 81,
+   "razon": "cocina de madera, podría ser D o AA"
+  },
+  {
+   "plano": 83,
+   "razon": "consultorio mayor, podría ser C"
+  },
+  {
+   "plano": 84,
+   "razon": "gabinete cálido, podría ser S"
+  },
+  {
+   "plano": 85,
+   "razon": "gabinete cálido, podría ser S"
+  },
+  {
+   "plano": 86,
+   "razon": "macro de objeto sobre fondo claro, podría ser anatómico"
+  },
+  {
+   "plano": 93,
+   "razon": "gabinete cálido, podría ser S"
+  },
+  {
+   "plano": 95,
+   "razon": "pantalla dividida: mitad izquierda mesa P, derecha oficina X"
+  },
+  {
+   "plano": 97,
+   "razon": "mujer con overlay anatómico, fondo difuso"
+  },
+  {
+   "plano": 106,
+   "razon": "sofá beige luminoso, podría ser AL"
+  },
+  {
+   "plano": 107,
+   "razon": "sofá beige luminoso, podría ser AL"
+  },
+  {
+   "plano": 108,
+   "razon": "vista aérea de edificio, podría ser fachada AE"
+  },
+  {
+   "plano": 113,
+   "razon": "mismo consultorio que 165, podría ser AB"
+  },
+  {
+   "plano": 114,
+   "razon": "clínica blanca borrosa, podría ser A"
+  },
+  {
+   "plano": 120,
+   "razon": "macro de objeto sobre fondo claro"
+  },
+  {
+   "plano": 125,
+   "razon": "cuatro paneles de lugares distintos"
+  },
+  {
+   "plano": 129,
+   "razon": "macro de objeto sobre fondo claro"
+  },
+  {
+   "plano": 131,
+   "razon": "cabeza transparente con rostro, tomado como anatómico"
+  },
+  {
+   "plano": 138,
+   "razon": "cuatro paneles de lugares distintos"
+  },
+  {
+   "plano": 140,
+   "razon": "cama con cabecera de madera, podría ser G"
+  },
+  {
+   "plano": 143,
+   "razon": "sala luminosa, podría ser F"
+  },
+  {
+   "plano": 150,
+   "razon": "mujer con overlay anatómico, fondo difuso"
+  },
+  {
+   "plano": 151,
+   "razon": "fondo cálido sin lugar claro, tomado como I"
+  },
+  {
+   "plano": 152,
+   "razon": "dormitorio nocturno azul, podría ser G o AN"
+  },
+  {
+   "plano": 155,
+   "razon": "dormitorio nocturno, podría ser AN"
+  },
+  {
+   "plano": 156,
+   "razon": "dormitorio nocturno, podría ser AN"
+  },
+  {
+   "plano": 172,
+   "razon": "consultorio con PC, podría ser C o A"
+  },
+  {
+   "plano": 181,
+   "razon": "mujer con overlay anatómico, fondo difuso"
+  },
+  {
+   "plano": 1,
+   "razon": "¿mismo consultorio que AU (42, 74)? lámpara arriba, pero otro tono"
+  },
+  {
+   "plano": 172,
+   "razon": "¿mismo consultorio que A (ventana + monitor)?"
+  },
+  {
+   "plano": 170,
+   "razon": "¿mismo que B (pósters de oído)?"
+  }
+ ],
+ "notas": "Todo animado 3D; muchos decorados repetidos (sala F, dormitorio G, consultorio A); posibles fusiones: F/AL, G/AN, A/AG, B/AQ/AB, S/AC. | 07-11 Leandro corrigió: P1, P2, P4 consultorios DISTINTOS (A era fusión por tema, no por lugar); P4 = P29; confirmó 7=8, 9=10, 22=23, {35,36,38,43}, {33,39,40}; P3 = cocina."
+}

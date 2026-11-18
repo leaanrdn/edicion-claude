@@ -107,6 +107,7 @@ DINAMICAS = [
     ("CONVERGENCIA", ["convergencia", "vox-pop", "voxpop"]),
     # QA-DUALCAST es el nombre del CONCEPTO (2026-08-12): el de atrás de cámara pregunta, el de
     # encuadre responde. «dualcast» a secas es la segunda voz EN UN BLOQUE, no la dinámica.
+    ("COMENTARIO",   ["comentario", "respuesta-a-comentario"]),
     ("QA",           ["qa-dualcast", "qa dualcast", "qa", "q&a", "dualcast", "pregunta"]),
     # EDUCACIONAL (alta 2026-08-14, R42-c6): la autoridad EXPLICA de corrido, a cámara, sin nadie
     # que pregunte — es lo que queda de un QA-DUALCAST cuando se le saca el paciente. Va ANTES de
@@ -134,6 +135,9 @@ DINAMICAS = [
                       "le pasaría al cuerpo"]),
     ("PERSONIFICACION", ["personificacion", "personificación", "en primera persona el activo",
                          "soy el", "activo que habla", "personaje animado"]),
+    # --- H74 c2 (12-11): text-stack mudo de nostalgia — header que abre el loop, lo que se perdió
+    #     apilado, el deseo («quiero volver a escuchar nada»). Empatía, no explicación (formato-faceless B).
+    ("NOSTALGIA",    ["nostalgia", "extrañar el silencio", "lo que se perdio", "lo que se perdió"]),
 ]
 # condimentos: el enfoque del cuerpo y el prop NO cambian la base
 ENFOQUES = ["testimonial", "autoridad", "unboxing", "5 cosas", "listicle", "sinceridad",
@@ -455,7 +459,8 @@ def qa(md_path, verbose=True, usar_registro=False, escribir_registro=False):
         else:
             fallas.append(f"solo {no_th} piezas fuera de talking-head (mínimo {min_no_th})")
     # --- eje DINÁMICA (TAXONOMIA §7) ---
-    if len(cnt_din) < MIN_DINAMICAS:
+    # 06-11 (H70-10S): un doc de UNA pieza rehecha no puede tener 3 dinámicas — el mínimo es el de las piezas que hay
+    if len(cnt_din) < min(MIN_DINAMICAS, N):
         fallas.append(f"solo {len(cnt_din)} dinámicas distintas (mínimo {MIN_DINAMICAS}): "
                       f"{dict(cnt_din)}")
     exc_din = excepcion_declarada(md_path, "dinamica")

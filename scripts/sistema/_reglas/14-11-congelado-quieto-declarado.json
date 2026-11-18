@@ -1,0 +1,19 @@
+{
+ "fecha": "14-11",
+ "quien": "Leandro",
+ "cita": "quiero que lo fixees óptimo y eficiente; sin fallas, huecos, ni errores innecesarios (Ola 1 de la revisión real)",
+ "reglas_archivo": "reglas/EDICION-CORTES-Y-MOTOR.md",
+ "reglas_seccion": "## Congelado: la endcard y el sufijo declarado son quietos A PROPÓSITO (14-11)",
+ "reglas_texto": "⛔ (14-11, Ola 1 ítem 4b/4c) El control de congelado NO mira la ventana de la ENDCARD ni la de las placas del SUFIJO declarado: lo que cae ENTERO adentro es dato («~ quieto a propósito (endcard / sufijo declarado, es dato): …»), lo que empieza o termina afuera sigue rojo 4. Casos: H75 ad2 12-11 `build_av` «!! CONGELADO medido en video_concat: 39.20s (0.10)» = la endcard reciclada (placa de Veo con cuadros repetidos; se «arreglaba» con un zoom 1,0→1,04) · H74 ad4 12-11 cierre «5.77s (1.00s), 6.77s (1.00s), 7.77s (1.80s)» = tarjetas quietas del sufijo (`_cierre_freezedetect` a mano). Ventanas = beats con clip endcard (`tope_broll.es_endcard`) + sufijo de `prefijo_sufijo.py` aplicado ([max(out_end, fin − sufijo_s), fin]); el PREFIJO y una placa que no se llama endcard siguen medidos. Helper `scripts/comun/quieto_declarado.py` (build_av + `cierre_pieza.veredicto_freeze`). Ya no hace falta zoom en la endcard ni declarar el sufijo. Test `scripts/verificar/test_congelado_quieto.py`.",
+ "skills": [
+  "ugc-broll-ad",
+  "edicion-aroll"
+ ],
+ "skill_texto": "(14-11) Congelado dentro de la ENDCARD (beat con clip endcard) o del SUFIJO de prefijo_sufijo = dato, no rojo (`scripts/comun/quieto_declarado.py`, en build_av y en el cierre). Fuera de esas ventanas sigue rc 4. No hace falta zoom en la endcard para «moverla». Detalle `reglas/EDICION-CORTES-Y-MOTOR.md`.",
+ "recordatorio": "Congelado en la endcard o en el sufijo declarado = dato (build_av y cierre); fuera, rojo. Sin zoom «para que se mueva» → reglas/EDICION-CORTES-Y-MOTOR.md § Congelado 14-11.",
+ "imprevisto": {
+  "sintoma": "«!! CONGELADO medido…» sólo dentro de la endcard reciclada o de las placas del sufijo",
+  "causa": "placa quieta a propósito (Veo repite cuadros / tarjetas de texto)",
+  "accion": "14-11: quieto_declarado.py lo deja como dato; si sigue rojo, el congelado toca a-roll/b-roll o la placa no se llama endcard"
+ }
+}

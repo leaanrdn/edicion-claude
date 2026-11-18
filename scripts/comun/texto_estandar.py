@@ -197,16 +197,17 @@ def _pen_renglones(lns):
 
 def partir_renglones(texto, mayusculas=False, max_renglones=MAX_RENGLONES):
     """Texto → (renglones, aviso|None). Cada renglón ≤ 15 (todo MAYÚS) / ≤ 22 (oración) car.; ≤ max_renglones; parejos; ninguno de
-    sólo palabras vacías y, si se puede, ninguno termina en «EN», «DE», «EL»… Respeta los «\n» que traiga.
+    sólo palabras vacías y, si se puede, ninguno termina en «EN», «DE», «EL»… Respeta los «\n» que traiga SI ENTRAN.
     aviso = «reescribir más corto»."""
     import itertools
     pre = [p.strip() for p in texto.split("\n") if p.strip()]
     if len(pre) > 1:
         res = [" ".join(p.split()) for p in pre]
-        av = None
-        if len(res) > max_renglones or any(len(_sin_marcas(r)) > max_chars(r, mayusculas) for r in res):
-            av = "reescribir más corto"
-        return res, av
+        if len(res) <= max_renglones and not any(len(_sin_marcas(r)) > max_chars(r, mayusculas) for r in res):
+            return res, None
+        # (16-11, test_cartel_reflow_caja) los «\n» NO entran (4 renglones H70-LEAN ad3 · 23 car. H71-LEAN ad1): antes se quemaban igual
+        # con el aviso → rojo de cartel_caracteres. Se re-parten LAS MISMAS PALABRAS (mismo orden) con la búsqueda de abajo; el aviso
+        # queda sólo si ni así entra (H70-LEAN ad1 → reescribir).
     pal = texto.split()
     una = " ".join(pal)
     if len(_sin_marcas(una)) <= max_chars(una, mayusculas):
@@ -224,7 +225,7 @@ def partir_renglones(texto, mayusculas=False, max_renglones=MAX_RENGLONES):
         if mejor and mejor[0] < 40:
             break
     if mejor is None:
-        return [una], "reescribir más corto"
+        return (res if len(pre) > 1 else [una]), "reescribir más corto"
     return mejor[1], None
 
 

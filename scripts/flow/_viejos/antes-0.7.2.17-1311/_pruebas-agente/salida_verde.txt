@@ -1,0 +1,8 @@
+VEREDICTO cuenta-fuera OK · envíos img 0 vid 0 · a la vez máx 0 · 0 archivos · 0 equivocados (3 s)
+VEREDICTO panel-abierto OK · envíos img 1 vid 2 · a la vez máx 2 · 6 archivos · 0 equivocados (36 s)
+VEREDICTO sin-4s OK · envíos img 1 vid 2 · a la vez máx 2 · 6 archivos · 0 equivocados (36 s)
+VEREDICTO cu-pr12-marca-espacio OK · tarjeta …1b2c3d · img@leannnroldan…1b2c3d · vid@leannnroldan…1b2c3d (35 s)
+VEREDICTO cu-pr13-sin-marca OK · No encuentro el proyecto «Mentra Labs» en leannnroldan (2 proyectos en la lista): no lo creo. Abrilo vos (o crealo con e (6 s)
+VEREDICTO cu-a3-empezar-limpio OK · run.cuenta tras el Empezar 2: leaaroldan · vid@leannnroldan…55fc9d · vid@leaaroldan…7a8b90 · vid@leaaroldan…7a8b90 (54 s)
+VEREDICTO bl-limite-unica OK · leaaroldan 7 · otras 0 · Flow sigue con «alcanzaste el limite» en leaaroldan tras 3 reintentos y 3 enfriadas (~9 s). Mirá Flow y tocá S (62 s)
+FIN

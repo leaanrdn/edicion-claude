@@ -8,23 +8,32 @@ aprobada por Leandro: «el plan de b-roll lo arma el coordinador; el agente sól
     (<proy> relativo a Downloads, p. ej. FOUNDER/FOUNDER-R4-ANG)
 
 INSERTS (Leandro 01-11, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): un insert (b-roll CHICO con la persona en
-cuadro) NO tiene el tope de 2,2 s ni «nunca cruza un punto». `--ventana-insert` propone su tramo + 1 por default (máximo + 2) sin
-pisar otro b-roll/insert/plano; si el tramo siguiente está ocupado se queda corto y lo dice. Sólo lectura (no toca el plan ni la
-pieza). El gate (`broll_vs_reglas --solo-duracion`) da rojo si un insert abarca > 3 tramos. Los cutaways de este plan siguen con tope.
+cuadro) NO tiene el techo de fin de frase («nunca cruza un punto»). `--ventana-insert` propone su tramo + 1 por default (máximo + 2)
+sin pisar otro b-roll/insert/plano; si el tramo siguiente está ocupado se queda corto y lo dice. Sólo lectura (no toca el plan ni la
+pieza). El gate (`broll_vs_reglas --solo-duracion`) da rojo si un insert abarca > 3 tramos. Los cutaways de este plan van ANCLADOS
+a sus palabras (abajo).
 
 `_PLAN-BROLL.json` (lo escribe Opus; cada cutaway se ANCLA AL TEXTO, no a segundos: si el build cambia, `--aplicar` de nuevo):
     {"cutaways": [
        {"texto": "antes del zumbido en el oído",             # palabras EXACTAS que cubre (contiguas, como en el transcript)
         "clip": "pitido/3d/NEW24_3d_digital_represent_1783833364200.mp4",   # relativo al banco (o absoluto)
-        "in": 0.0, "persona": false, "pos": "INICIO CON DELAY", "por_que": "pitido 1.ª mención"},
+        "in": 0.0, "persona": false, "pos": "INICIO CON DELAY", "por_que": "pitido 1.ª mención",
+        "accion": false},                                      # 17-11: true = muestra un GESTO (piso 2,2 s); sin el campo, la descripción
        ...],
      "declarado": {"ULTIMO_NO_FRASCO": "motivo"}}           # códigos DECLARABLES (ver CODIGOS); los demás no se declaran
+    07-11 (RÉPLICAS «como la ref»): un cutaway puede llevar además `espejo` (true), `mosaico` (4 clips TL, TR, BL, BR; `clip` =
+    el 1.º; `espejo` = lista de 4), `mosaico_in` (4 s) y `reuso_ref` («S05 P26 = P7»: el reuso DECLARADO, que no es REPETIDO).
+    Pasan tal cual al plano de split.json (contrato: ~/.claude/skills/edicion-aroll/broll_fx.py).
 
-Bordes (los mismos que mide `scripts/verificar/tramos_minipausa.py`): TODO borde —un cutaway que aparece o se va sobre
-Gonza Y el cambio de un cutaway a otro (Leandro 08-10: «comparten»)— cae en una minipausa real, un corte de toma o un fin
-de oración. PERO «ante todo, el clip b-roll no debe durar más de 3 segs» (Leandro 08-10; 10-10: tope 2,2 s, promedio
-~1,9): el cambio b-roll→b-roll entre dos palabras se acepta (aviso) SÓLO si lo fuerza el tope — no hay ningún borde
-adentro que deje los dos clips entre 0,8 y 2,2 s —; si lo había, rojo con el borde a usar. Aparecer/irse sobre Gonza en plena voz: siempre rojo.
+Duración y bordes (17-11, Leandro «si, pasalo» — ritmo de MAGIC-CLEAN v6, la regla vive en `comun/tope_broll.py`): cada
+cutaway DURA LO QUE SE TARDA EN DECIR SUS PALABRAS ANCLA — entra 0,04 s antes de la 1.ª y sale 0,10 s después de la última
+(`TB.ventana_ancla`; nunca en mitad de una palabra). SIN TOPE FIJO: el techo es el FIN DE FRASE (tapar habla de dos oraciones =
+rojo CRUZA_FRASE, no declarable) y la entrada del cutaway siguiente. Piso 0,5 s (planos de 0,5-1 s valen); ACCIÓN (`"accion":
+true`, o la descripción: rocía / aplica / gotero…) piso 2,2 s recortado por el fin de frase (si lo corta el cutaway siguiente:
+aviso ACCION_CORTA). Hueco de cara < 0,45 s entre cutaways (< 0,35 s en la cabeza / cola) se cubre (`TB.cubrir_destellos`).
+Persona caminando sigue ≤ 2,0 s. Avisos SIN_CARA (> 80 % del video con b-roll: la cara vuelve en las frases de confesión /
+opinión) y RACHA (> 3 b-roll seguidos). Pisa el «tope 2,2 s / promedio ~1,9 s / borde en minipausa / switch entre palabras
+sólo si lo fuerza el tope» del 08-10 / 10-10 / 20-10.
 Borde en un corte de toma → cubre el corte (entrada ≤ 2 cuadros antes, salida ≤ 2 después).
 Después de `--aplicar` el editor corre `editar.py <proy> <pieza> --desde build` (build + split_aroll) y el cierre.
 """
@@ -63,6 +72,7 @@ import tope_broll as TB  # noqa: E402
 import first_pitido as FP  # noqa: E402
 import cortes_aroll as CA  # noqa: E402
 import anclar_broll as AB  # noqa: E402  (03-11, F2: el borde se ancla al cuadro/corte ACÁ, igual que en split_aroll)
+import tipo_pieza as TPZ  # noqa: E402  (12-11: es_founder = la MISMA condición del cierre; tipo_founder = cuerpo/hook)
 
 
 def _rel_banco(clip):
@@ -72,9 +82,8 @@ def _rel_banco(clip):
     return s[len(b):] if s.lower().startswith(b.lower()) else s
 
 FPS = 30
-TOPE = TB.TOPE_BROLL_S + TB.TOLERANCIA_S   # comun/tope_broll.py: 2,2 s desde el 10-10 (NO declarable; antes 3,0 fijo acá)
-TOPE_AROLL = 2.6           # «~2,5 s sobre a-roll» (aviso)
-PISO = 0.8
+# 17-11 (ritmo Magic Clean): la duración del cutaway sale de sus palabras ancla (`TB.ventana_ancla`), sin tope fijo; el techo es
+# el fin de frase (`TB.cruza_frase`). Antes: tope 2,2 s + tolerancia de estirado 2,6 s (10-10 / 20-10 / 12-11).
 MICRO = 0.3               # ningún plano < 0,3 s (gate micro_plano del cierre)
 GONZA_MAX = 3.0           # 21-10 (Leandro): cada 3 s de a-roll full pasa algo (huecos_broll); antes 5,0 (derogada)
 SIN_PERSONA_MIN = 0.70
@@ -82,10 +91,9 @@ CODIGOS = {  # código → (declarable, texto)
     # 27-10 (Leandro, «solo para h66-h69»): HOOK FOUNDER H66-H69 → ni banco ni nada ya entregado (broll_reuso_founder.main_hook)
     "BANCO_HOOK": (False, "clip del BANCO en un hook H66-H69: FLOW nuevo o STOCK NUEVO"),
     "USADO_ENTREGADO": (False, "clip ya usado en otro entregado (cualquier proyecto de Downloads)"),
-    "TOPE_3S": (False, f"dura más de {TB.TOPE_BROLL_S:.1f} s"),     # (el código conserva el nombre viejo)
+    "CRUZA_FRASE": (False, "tapa habla de DOS oraciones (17-11: el techo del cutaway es el fin de frase)"),
     "TOPE_CAMINANDO": (False, "persona caminando más de 2,0 s (Leandro 08-10: monótono)"),
     "ENDCARD": (False, "endcard / texto de oferta como b-roll"),
-    "BORDE_EN_VOZ": (False, "entra/sale sobre Gonza EN PLENA VOZ (sin minipausa ni corte)"),
     "SOLAPA": (False, "se pisa con el anterior"),
     "NO_EXISTE": (False, "el clip no existe"),
     "TEXTO": (False, "el texto no está en el transcript"),
@@ -98,6 +106,8 @@ CODIGOS = {  # código → (declarable, texto)
     "ULTIMO_NO_FRASCO": (True, "el último b-roll no es frasco REAL"),
     "COLA_AROLL_MICRO": (False, "plano de a-roll < 0,3 s (inicio / entre cutaways / fin del video): flash de 1-8 cuadros"),
     "GONZA_5S": (True, "> 3 s de Gonza solo (sin b-roll; zoom/texto/insert también cuentan, el plan no los ve)"),
+    # 12-11 (H74): GONZA_5S es regla FOUNDER (el cierre corre huecos_broll sólo ahí, `tipo_pieza.es_founder`); fuera de FOUNDER
+    # va como AVISO informativo «⚠ GONZA_5S …» y no hace falta declararlo (antes H29 ad2 / H70 ad4 lo declaraban a mano).
     # 03-11 (F2): el plan mide con la MISMA cuenta del cierre (huecos_broll.medir); en CUERPO sólo cuenta la cobertura (--legacy
     # --max 4.0): ni zoom ni texto lo salvan después → rojo del plan, no declarable (huecos_broll_4s no se declara en el cierre)
     "HUECO_4S_CIERRE": (False, "a-roll sin b-roll > 4 s en un CUERPO: huecos_broll_4s del cierre lo da ROJO no declarable"),
@@ -271,6 +281,37 @@ def fijos(raiz):
     return out
 
 
+def _resolver_clip(k):
+    """07-11: la MISMA resolución del clip de un cutaway (relativo al banco o absoluto; movido a `first pitido`; sin extensión)
+    para los cuadrantes de un `mosaico`."""
+    k = str(k or "").replace("\\", "/")
+    ruta = Path(k) if Path(k).is_absolute() else EB.BANCO / k
+    if not ruta.exists():
+        ruta = FP.resolver(ruta)
+    if not ruta.exists() and not ruta.suffix:
+        ruta = ruta.with_suffix(".mp4")
+    return ruta
+
+
+def repetidos_plan(cut):
+    """⛔ 07-11 (Leandro: en las RÉPLICAS, donde la ref reusa, espeja o arma un mosaico con un clip, la edición hace LO MISMO;
+    excepción a «ningún clip repetido en el video» sólo en esos planos). -> (stems REPETIDOS sin declarar, declarados
+    [«#n stem: reuso_ref»]). Un cutaway con `reuso_ref` (texto no vacío, «S05 P26 = P7») no cuenta para REPETIDO; un `mosaico`
+    [4 clips] es UN uso de cada archivo distinto. Sin la declaración, el repetido se sigue marcando (no declarable)."""
+    from collections import Counter
+    cuenta, decl = Counter(), []
+    for n, c in enumerate(cut, 1):
+        arch = c.get("mosaico") if isinstance(c.get("mosaico"), list) else [c.get("clip", "")]
+        sts = list(dict.fromkeys(Path(str(a)).stem for a in arch if a))
+        r = c.get("reuso_ref")
+        if isinstance(r, str) and r.strip():
+            decl.append(f"#{n} {', '.join(sts)}: {r.strip()}")
+            continue
+        for st in sts:
+            cuenta[st] += 1
+    return sorted(k for k, v in cuenta.items() if v > 1), decl
+
+
 def armar(proy, pieza, plan):
     """→ (planos, problemas[(código, texto)], avisos[str], filas)"""
     T = proy
@@ -285,7 +326,7 @@ def armar(proy, pieza, plan):
     import broll_reuso_founder as BRF
     hk, hk_mot, hk_usados = BRF.prohibidos_hook(str(_dl(proy)), pieza)   # 27-10: HOOK H66-H69 → ni banco ni ya entregado
     cut = plan.get("cutaways") or []
-    prob, avis, planos, filas, docs, switches = [], [], [], [], {}, []
+    prob, avis, planos, docs, meta, dclip = [], [], [], {}, [], []
     desde = 0
     spans = []
     for n, c in enumerate(cut, 1):
@@ -296,50 +337,32 @@ def armar(proy, pieza, plan):
             continue
         spans.append(r)
         desde = r[1] + 1
-    # bordes: entrada antes de i0, salida después de i1
+
+    # 17-11 (Leandro «si, pasalo», ritmo MAGIC-CLEAN v6): cada cutaway DURA LO QUE SE TARDA EN DECIR SUS PALABRAS ANCLA
+    # (`TB.ventana_ancla`: entra −0,04 s / sale +0,10 s; ACCIÓN piso 2,2 s; techo = fin de frase o la entrada del cutaway
+    # siguiente). Sin tope fijo: pisa el 2,2 s / 2,6 s del 10-10 / 20-10 y el «switch entre palabras sólo si lo fuerza el tope»
+    # del 08-10. Un borde en un corte de toma lo CUBRE (entrada ≤ 2 cuadros antes, salida ≤ 2 después).
+    def _corte_tras(i):
+        """corte de toma entre W[i] y W[i+1] → (corte, fin de W[i], inicio de W[i+1]) o None."""
+        if i is None or i < 0 or i >= len(W) - 1:
+            return None
+        a, b = W[i]["e"], W[i + 1]["s"]
+        cc = [x for x in cortes if a - 0.25 <= x <= b + 0.25]
+        return (cc[0], a, b) if cc else None
+
+    def _entrada(i):
+        c_ = _corte_tras(i - 1)
+        return fr(max(c_[1], c_[0] - 2 / FPS)) if c_ else fr(TB.entrada_palabra(W, i))
+
+    def _salida(t):
+        c_ = _corte_tras(max((j for j, w in enumerate(W) if w["s"] < t - 1e-6), default=None))
+        return fr(min(c_[2], c_[0] + 2 / FPS)) if c_ else fr(min(fin, t))
+
     for n, (c, r) in enumerate(zip(cut, spans), 1):
         if not r:
             continue
         i0, i1 = r
-        prev_pegado = n > 1 and spans[n - 2] and spans[n - 2][1] == i0 - 1
-        next_pegado = n < len(cut) and spans[n] and spans[n][0] == i1 + 1
-
-        def lado(i, entrada, pegado):
-            """instante del borde tras la palabra i (entre W[i] y W[i+1]); i = -1 → inicio; i = len-1 → fin."""
-            if i < 0:
-                return 0.0, None
-            if i >= len(W) - 1:
-                return fr(min(fin, W[-1]["e"] + 0.04)), None
-            a, b = W[i]["e"], W[i + 1]["s"]
-            cc = [x for x in cortes if a - 0.25 <= x <= b + 0.25]
-            if cc:  # cubre el corte de toma: entrada ≤ 2 cuadros antes, salida ≤ 2 cuadros después
-                x = cc[0]
-                return (fr(max(a, x - 2 / FPS)) if entrada else fr(min(b, x + 2 / FPS))), None
-            bd = _borde_en(Bs, i)
-            if bd:
-                if entrada:
-                    t = min(max(W[i + 1]["s"] - 0.08, bd["lo"]), bd["hi"])
-                else:
-                    t = max(min(W[i]["e"] + 0.04, bd["hi"]), bd["lo"])
-                return fr(t), None
-            # Leandro 08-10: el cambio b-roll→b-roll COMPARTE la regla de bordes (minipausa o fin de oración), PERO
-            # «ante todo, el clip b-roll no debe durar más de 3 segs»: entre palabras sólo si no había otra forma
-            # (se decide después, con los dos cutaways armados)
-            return fr((a + b) / 2), (("SWITCH", i) if pegado else "BORDE_EN_VOZ")
-
-        t0, e0 = lado(i0 - 1, True, prev_pegado)
-        if prev_pegado and planos:      # borde COMPARTIDO con el anterior: el mismo instante (si no, se pisan)
-            t0, e0 = planos[-1]["t1"], None
-        t1, e1 = lado(i1, False, next_pegado)
-        for e, cual in ((e0, "entra"), (e1, "sale")):
-            if isinstance(e, tuple):
-                switches.append((n, e[1]))
-            elif e == "BORDE_EN_VOZ":
-                i = i0 - 1 if cual == "entra" else i1
-                prob.append(("BORDE_EN_VOZ", f"#{n} {cual} entre «{W[i]['text']}» y «{W[i + 1]['text']}» en plena voz: "
-                                             f"extender «texto» hasta una minipausa (`--tramos`)"))
-            elif e:
-                avis.append(f"#{n} {e}")
+        nxt = spans[n] if n < len(cut) and spans[n] and spans[n][0] > i1 else None
         k = str(c.get("clip", "")).replace("\\", "/")
         ruta = Path(k) if Path(k).is_absolute() else EB.BANCO / k
         if not ruta.exists():
@@ -350,7 +373,34 @@ def armar(proy, pieza, plan):
             k = str(ruta.resolve().relative_to(EB.BANCO.resolve())).replace("\\", "/")
         except ValueError:
             pass
+        g, loc = G.get(k) or {}, L.get(k) or {}
+        texto = " ".join(w["text"] for w in W[i0:i1 + 1])
+        accion = TB.es_accion(k, f"{g.get('descripcion') or ''} {c.get('por_que') or ''}", c.get("accion"))
+        techo_frase = TB.salida_palabra(W, TB.fin_de_frase(W, i1))
+        techo = min(techo_frase, _entrada(nxt[0])) if nxt else techo_frase
+        t0 = _entrada(i0)
+        _oa, ob = TB.ventana_ancla(W, i0, i1, accion=accion, techo=techo)
+        t1 = min(_salida(ob), _entrada(nxt[0])) if nxt else _salida(ob)
+        if accion and t1 - t0 < TB.ACCION_MIN_S - TB.TOLERANCIA_S:
+            if nxt and techo_frase - t0 > t1 - t0 + 0.1:
+                avis.append(f"ACCION_CORTA #{n} «{texto}» acción de {t1 - t0:.2f} s < {TB.ACCION_MIN_S} s: la corta el cutaway "
+                            f"#{n + 1} y la frase daba hasta {techo_frase:.2f} → anclar el siguiente más adelante o sacarlo")
+            else:
+                avis.append(f"#{n} acción «{texto}»: el fin de frase la deja en {t1 - t0:.2f} s (piso {TB.ACCION_MIN_S} s; vale)")
+        elif accion and ob > TB.salida_palabra(W, i1) + 1e-3:
+            avis.append(f"#{n} acción «{texto}»: piso {TB.ACCION_MIN_S} s → {t0:.2f}-{t1:.2f} ({t1 - t0:.2f} s)")
         planos.append({"t0": t0, "t1": t1, "modo": "full", "in": float(c.get("in", 0) or 0), "clip": str(ruta).replace("\\", "/")})
+        # 07-11: espejo / mosaico / reuso_ref «como la ref» pasan al plano de split.json tal cual (split_aroll los dibuja y
+        # los valida con edicion-aroll/broll_fx.py); los cuadrantes del mosaico con la misma resolución que el clip
+        for _k in ("espejo", "mosaico_in", "reuso_ref"):
+            if _k in c:
+                planos[-1][_k] = c[_k]
+        if isinstance(c.get("mosaico"), list):
+            _mq = [_resolver_clip(q) if q else None for q in c["mosaico"]]
+            planos[-1]["mosaico"] = [str(q).replace("\\", "/") if q else q for q in _mq]
+            for _c, _q in zip(("TL", "TR", "BL", "BR"), _mq):
+                if _q is None or not _q.exists():
+                    prob.append(("NO_EXISTE", f"#{n} mosaico cuadrante {_c}: {_q}"))
         if hk:
             _rb = BRF.es_del_banco(str(ruta)) if hk == "sin_banco" else None   # H66 «banco_nunca_usado»: el banco vale
             if _rb and not BRF.stock_nuevo_adoptado(_rb, BRF.regla_hooks().get("stock_adoptado_desde", "9999")):
@@ -358,23 +408,15 @@ def armar(proy, pieza, plan):
             if BRF.stem(str(ruta)) in hk_usados:
                 prob.append(("USADO_ENTREGADO", f"#{n} {k} (`broll_reuso_founder.py --donde {Path(k).stem[:40]}`)"))
         d = round(t1 - t0, 3)
-        texto = " ".join(w["text"] for w in W[i0:i1 + 1])
-        g, loc = G.get(k) or {}, L.get(k) or {}
         docs[n] = (norm(f"{k} {g.get('descripcion') or ''}"), EB.es_3d(k, g, loc))
         if not ruta.exists():
             prob.append(("NO_EXISTE", f"#{n} {k}"))
         else:
-            dc = _dur(ruta)
-            if dc is not None and dc + 0.02 < planos[-1]["in"] + d:
-                avis.append(f"#{n} el clip dura {dc:.2f} s y el tramo pide {planos[-1]['in'] + d:.2f} (desde in): split_aroll lo ESTIRA")
-        if TB.es_caminando(k, g.get("descripcion") or "") and d > TB.TOPE_CAMINANDO_S + TB.TOLERANCIA_S:
+            dclip.append((n, planos[-1], _dur(ruta)))   # el material se mide al final (después de cubrir destellos / la cola)
+        if TB.excede(d, k, g.get("descripcion") or "", anclado=True):   # anclado: sólo queda el tope de persona caminando
             prob.append(("TOPE_CAMINANDO", f"#{n} «{texto}» {d:.2f} s con persona CAMINANDO: máx. 2,0 s → partir en 2 clips"))
-        elif d > TOPE:
-            prob.append(("TOPE_3S", f"#{n} «{texto}» {d:.2f} s: partir en 2 clips (corte entre palabras)"))
-        elif d > TOPE_AROLL:
-            avis.append(f"#{n} {d:.2f} s > ~2,5 s (tope sobre a-roll)")
-        if d < PISO:
-            avis.append(f"#{n} {d:.2f} s < 0,8 s")
+        if d < TB.PISO_BROLL_S - TB.TOLERANCIA_S:
+            avis.append(f"#{n} {d:.2f} s < {TB.PISO_BROLL_S} s")
         if BPD.es_oferta(k, g, loc):
             prob.append(("ENDCARD", f"#{n} {k}"))
         ocr = [(x.get("texto") if isinstance(x, dict) and (x.get("conf") or 0) >= 0.8 else (x if isinstance(x, str) else ""))
@@ -395,32 +437,18 @@ def armar(proy, pieza, plan):
             avis.append(f"#{n} declarado {'CON' if pers else 'SIN'} persona; el índice dice {'SIN' if sinp_idx else 'CON'}")
         if EB.tension(texto):
             avis.append(f"#{n} «{texto}» parece TENSIÓN (va Gonza): confirmar")
-        filas.append(f"| {tag} | {t0:.2f}-{t1:.2f} «{texto}» | {k.rsplit('.', 1)[0]} | full | "
-                     f"{'CON persona' if pers else 'sin persona'}{' · ' + c['por_que'] if c.get('por_que') else ''} |")
+        meta.append((n, planos[-1], texto, k, pers, c))   # la fila de la ficha se escribe al final (con los bordes ya movidos)
         if n > 1 and planos[-2]["t1"] > t0 + 1e-3:
             prob.append(("SOLAPA", f"#{n} entra {t0:.2f} antes de que salga #{n - 1} ({planos[-2]['t1']:.2f})"))
         if n > 1 and spans[n - 2]:
             ka, kb = Path(cut[n - 2].get("clip", "")).parent.as_posix(), Path(k).parent.as_posix()
             if ka == kb or (cut[n - 2].get("persona") and pers):
                 avis.append(f"#{n - 1}→#{n} seguidos de «{kb}»{' y los dos CON persona' if pers else ''}: ¿cuentan cosas DISTINTAS?")
-    # cambio b-roll→b-roll entre dos palabras: vale SÓLO si lo fuerza el tope de 3 s (los dos juntos pasan de 3 s y
-    # no hay ninguna minipausa / fin de oración / corte adentro donde cortar); si no, rojo con el borde a usar
-    for n, i in switches:
-        if n >= len(planos):
-            continue
-        a0, b1 = planos[n - 1]["t0"], planos[n]["t1"]
-        # un borde de adentro sirve sólo si los DOS clips que quedan miden entre 0,8 y 3 s
-        dentro = [b for b in Bs if PISO <= (b["lo"] + b["hi"]) / 2 - a0 <= TOPE and PISO <= b1 - (b["lo"] + b["hi"]) / 2 <= TOPE]
-        par = f"entre «{W[i]['text']}» y «{W[i + 1]['text']}»"
-        if b1 - a0 > TOPE and not dentro:
-            avis.append(f"#{n}→#{n + 1} cambio {par} SIN minipausa: FORZADO por el tope de {TB.TOPE_BROLL_S:.1f} s ({b1 - a0:.2f} s sin borde)")
-        else:
-            alt = ", ".join(f"tras «{W[b['i']]['text']}» ({b['tipo']})" for b in dentro) or "ninguno: cubrir menos texto"
-            prob.append(("BORDE_EN_VOZ", f"#{n}→#{n + 1} cambia {par} en plena voz y no lo fuerza el tope de {TB.TOPE_BROLL_S:.1f} s; "
-                                         f"bordes posibles: {alt}"))
-    claves = [Path(c.get("clip", "")).stem for c in cut]
-    for k in {x for x in claves if claves.count(x) > 1}:
+    _rep, _decl = repetidos_plan(cut)   # 07-11: el reuso DECLARADO «como la ref» (`reuso_ref`) no es REPETIDO
+    for k in _rep:
         prob.append(("REPETIDO", k))
+    for _d in _decl:
+        avis.append(f"reuso como la ref: {_d}")
     if cut:
         sinp = sum(1 for c in cut if not c.get("persona"))
         if sinp / len(cut) < SIN_PERSONA_MIN:
@@ -446,6 +474,9 @@ def armar(proy, pieza, plan):
         if not (re.search(r"frasco/real", du) or (re.search(r"frasco|gotero|mentra", du) and not d3)):
             prob.append(("ULTIMO_NO_FRASCO", Path(str(cut[-1].get("clip", ""))).stem))
     fj = fijos(_dl(proy) / pieza)
+    # 17-11 (ritmo Magic Clean, editar_magic.py L596): hueco de cara < 0,45 s entre dos cutaways (o un cutaway y un FIJO) y
+    # < 0,35 s en la cabeza → se cubren (comparten borde); los FIJOS de split.json no se mueven. La cola va abajo (mide el material).
+    TB.cubrir_destellos(sorted(planos + fj, key=lambda x: x["t0"]), None, fijo=lambda x: bool(x.get("fijo")), W=W)
     for f in fj:
         for n, p in enumerate(planos, 1):
             if f["t0"] < p["t1"] - 1e-3 and p["t0"] < f["t1"] - 1e-3:
@@ -461,10 +492,11 @@ def armar(proy, pieza, plan):
                             f"(a-roll de {p['t0'] - f['t1']:.3f} s = micro-plano)")
                 p["t0"] = f["t1"]
     # 10-10 (H22 ad6 «corte bug»): el último cutaway termina en el borde de la VOZ y el motor termina el video en voz + cola →
-    # quedan 1-4 cuadros de a-roll DESPUÉS (flash). Ningún plano < 0,3 s: al final se ESTIRA el último cutaway hasta el FIN
-    # exacto del video (`out_end` del timeline) si el clip tiene material y no pasa el tope; si no, rojo con las salidas.
+    # quedan 1-4 cuadros de a-roll DESPUÉS (flash). Al final se ESTIRA el último cutaway hasta el FIN exacto del video (`out_end`
+    # del timeline) si quedan < 0,35 s (17-11, `TB.DESTELLO_BORDE_S`), el clip tiene material y no es persona caminando; si no se
+    # puede y quedan < 0,3 s, rojo con las salidas.
     # Lo mismo al principio y entre dos cutaways (ahí sólo rojo: no se mueve un borde que cae en minipausa).
-    sal = ("salidas: (a) correr el INICIO del cutaway a otra minipausa/corte (`--tramos`) para que el clip entre en el tope; "
+    sal = ("salidas: (a) correr el INICIO del cutaway (anclarlo a menos texto) para que el clip alcance / no pase 2,0 s caminando; "
            "(b) recortar la cola de silencio del video (que `out_end` coincida con el fin de la voz); "
            "(c) terminar en a-roll con ≥ 0,3 s (acortar el cutaway)")
     todos = sorted(planos + fj, key=lambda x: x["t0"])
@@ -478,28 +510,47 @@ def armar(proy, pieza, plan):
                                                   f"pegar los bordes o dejar ≥ {MICRO} s"))
         ult = todos[-1]
         cola = fin - ult["t1"]
-        if 0.001 < cola < MICRO:
+        if 0.001 < cola < TB.DESTELLO_BORDE_S:
             if ult.get("fijo"):
-                prob.append(("COLA_AROLL_MICRO", f"quedan {cola:.3f} s de a-roll tras el plano FIJO {Path(ult['clip']).name}; {sal}"))
+                if cola < MICRO:
+                    prob.append(("COLA_AROLL_MICRO", f"quedan {cola:.3f} s de a-roll tras el plano FIJO {Path(ult['clip']).name}; {sal}"))
             else:
                 k_ = _rel_banco(ult["clip"])
                 g_ = G.get(k_) or {}
                 dn = round(fin - ult["t0"], 3)
                 dc = _dur(Path(ult["clip"]))
-                tope_ = TB.TOPE_CAMINANDO_S if TB.es_caminando(k_, g_.get("descripcion") or "") else TB.TOPE_BROLL_S
-                if dn > tope_ + TB.TOLERANCIA_S:
-                    prob.append(("COLA_AROLL_MICRO", f"quedan {cola:.3f} s ({round(cola * FPS)} cuadros) de a-roll tras el último cutaway y estirarlo "
-                                                      f"a {dn:.2f} s pasa el tope de {tope_:.1f} s; {sal}"))
+                if TB.excede(dn, k_, g_.get("descripcion") or "", anclado=True):
+                    if cola < MICRO:
+                        prob.append(("COLA_AROLL_MICRO", f"quedan {cola:.3f} s ({round(cola * FPS)} cuadros) de a-roll tras el último "
+                                                          f"cutaway y estirarlo a {dn:.2f} s pasa el tope de persona caminando "
+                                                          f"({TB.TOPE_CAMINANDO_S:.1f} s); {sal}"))
                 elif dc is not None and dc + 0.02 < ult["in"] + dn:
-                    prob.append(("COLA_AROLL_MICRO", f"quedan {cola:.3f} s de a-roll tras el último cutaway y el clip no tiene material "
-                                                      f"({dc:.2f} s < in {ult['in']:.2f} + {dn:.2f}); {sal}"))
+                    if cola < MICRO:
+                        prob.append(("COLA_AROLL_MICRO", f"quedan {cola:.3f} s de a-roll tras el último cutaway y el clip no tiene "
+                                                          f"material ({dc:.2f} s < in {ult['in']:.2f} + {dn:.2f}); {sal}"))
                 else:
-                    viejo = f"{ult['t0']:.2f}-{ult['t1']:.2f}"
                     ult["t1"] = round(fin, 3)
                     avis.append(f"último cutaway ESTIRADO {cola:.3f} s ({round(cola * FPS)} cuadros) hasta el fin del video ({fin:.3f} s): "
-                                f"sin a-roll de 1-4 cuadros al final")
-                    if filas:
-                        filas[-1] = filas[-1].replace(viejo, f"{ult['t0']:.2f}-{ult['t1']:.2f}", 1)
+                                f"sin a-roll de 1-10 cuadros al final")
+    for n, p, dc in dclip:   # material del clip, con los bordes ya movidos
+        if dc is not None and dc + 0.02 < p["in"] + (p["t1"] - p["t0"]):
+            avis.append(f"#{n} el clip dura {dc:.2f} s y el tramo pide {p['in'] + p['t1'] - p['t0']:.2f} (desde in): split_aroll lo ESTIRA")
+    # 17-11: el techo del cutaway es el FIN DE FRASE — tapar habla de dos oraciones es rojo (no declarable)
+    for n, p, texto, *_r in meta:
+        cf = TB.cruza_frase(p["t0"], p["t1"], W)
+        if cf:
+            prob.append(("CRUZA_FRASE", f"#{n} «{texto}» {p['t0']:.2f}-{p['t1']:.2f} tapa habla de dos oraciones ({cf}): un cutaway "
+                                        f"por oración (o anclarlo a una sola)"))
+    _tod = planos + fj
+    _cub = TB.cobertura(_tod, fin)
+    if _cub > TB.SIN_CARA_MAX:
+        avis.append(f"SIN_CARA b-roll en el {100 * _cub:.0f} % del video (> {100 * TB.SIN_CARA_MAX:.0f} %): la cara vuelve en las frases "
+                    f"de confesión / opinión (Magic Clean v1 dio 87 % y se bajó a 71 %)")
+    _enu = []
+    for a_, b_, k_ in TB.rachas(_tod, W=W, enumeraciones=_enu):
+        avis.append(f"RACHA {k_} b-roll seguidos {a_:.2f}-{b_:.2f} (máx. {TB.RACHA_MAX}): dejar la cara en una frase del medio")
+    for a_, b_, k_ in _enu:  # 17-11 Leandro «se puede»: en una enumeración valen > 3 seguidos (Magic Clean v6: 6)
+        avis.append(f"(info) {k_} b-roll seguidos {a_:.2f}-{b_:.2f} en una ENUMERACIÓN: vale (Leandro 17-11)")
     if fj:
         avis.append(f"{len(fj)} plano(s) FIJO(s) de split.json se conservan: "
                     + ", ".join(f"{Path(f['clip']).name} {f['t0']:.2f}-{f['t1']:.2f}" for f in fj))
@@ -510,7 +561,14 @@ def armar(proy, pieza, plan):
             huecos.append(f"{t:.2f}-{pl['t0']:.2f} ({pl['t0'] - t:.1f} s)")
         t = max(t, pl["t1"])
     if huecos:
-        prob.append(("GONZA_5S", " · ".join(huecos)))
+        if TPZ.es_founder(_dl(proy)):
+            prob.append(("GONZA_5S", " · ".join(huecos)))
+        else:
+            avis.append(f"GONZA_5S {' · '.join(huecos)}: > {GONZA_MAX:.0f} s de a-roll solo — informativo (regla FOUNDER; "
+                        "fuera de FOUNDER el cierre no corre huecos_broll)")
+    filas = [f"| {tag} | {p['t0']:.2f}-{p['t1']:.2f} «{tx}» | {k_.rsplit('.', 1)[0]} | full | "
+             f"{'CON persona' if pe else 'sin persona'}{' · ' + c_['por_que'] if c_.get('por_que') else ''} |"
+             for _n, p, tx, k_, pe, c_ in meta]
     return planos, prob, avis, filas, tag, (sum(1 for c in cut if not c.get("persona")), len(cut))
 
 
@@ -555,7 +613,7 @@ def ventana_insert(proy, pieza, texto, mas):
     o = LT._off(LT._tl(proy, pieza))
     print(f"{proy}/{pieza} · insert que nombra «{texto}» (palabras {r[0]}-{r[1]})")
     print(f"  ventana {v['t0']:.3f}-{v['t1']:.3f} ({v['t1'] - v['t0']:.2f} s, tiempo del entregable) · su tramo + "
-          f"{v['mas_dado']} (pedido + {v['mas_pedido']}, máximo + {TB.TRAMOS_INSERT_MAX - 1}) · fuera del tope {TB.TOPE_BROLL_S} s")
+          f"{v['mas_dado']} (pedido + {v['mas_pedido']}, máximo + {TB.TRAMOS_INSERT_MAX - 1}) · sin techo de fin de frase")
     for k, t in zip(range(v["k0"], v["k1"] + 1), v["tramos"]):
         print(f"    tramo {k}: «{t}»")
     for x in v["avisos"]:
@@ -607,11 +665,12 @@ def main():
         try:
             import huecos_broll as HB
             cand_ = sorted(planos + fj, key=lambda x: x["t0"])
+            fo_ = TPZ.es_founder(_dl(proy))   # 12-11: huecos_broll corre en el cierre SÓLO en FOUNDER
             for x_, y_ in HB.medir(edit_, 3.0, cand_):
-                avis.append(f"HUECO {x_:.2f}-{y_:.2f} s ({y_ - x_:.1f} s de a-roll full sin nada distinto): huecos_broll del cierre "
-                            "lo da ROJO si después no entra un zoom / texto eventual / insert ahí")
-            import tipo_pieza as TPZ
-            if TPZ.tipo_founder(proy) == "cuerpo":
+                avis.append(f"HUECO {x_:.2f}-{y_:.2f} s ({y_ - x_:.1f} s de a-roll full sin nada distinto): "
+                            + ("huecos_broll del cierre lo da ROJO si después no entra un zoom / texto eventual / insert ahí" if fo_
+                               else "informativo (fuera de FOUNDER el cierre no corre huecos_broll)"))
+            if fo_ and TPZ.tipo_founder(proy) == "cuerpo":
                 for x_, y_ in HB.medir(edit_, 4.0, cand_, legacy=True):
                     prob.append(("HUECO_4S_CIERRE", f"{x_:.2f}-{y_:.2f} s ({y_ - x_:.1f} s sin b-roll)"))
         except Exception as ex_:  # noqa: BLE001

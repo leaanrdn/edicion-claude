@@ -1,0 +1,90 @@
+[
+ {
+  "id": "c5-B01-TRES-COSAS",
+  "titulo": "las tres cosas sobre el banco de trabajo",
+  "para": "c5 [HOOK]",
+  "tramo": "Tres cosas que dejé de hacer y el pitido bajó.",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Plano cenital de un banco de taller con tres cosas en fila: el control remoto de una tele, un celular con una aplicación de ruido abierta y varios potes sin etiqueta. nadie en cuadro.",
+  "veo": "Handheld shot. The camera slides slowly along the three objects lined up on the workbench. No dialogue.",
+  "nota": "Plano de las tres cosas (CONTEXTO VISUAL del guión, 0-3 s) bajo el cartel. Sin marcas ni nombres."
+ },
+ {
+  "id": "c5-B02-TELE",
+  "titulo": "la tele al palo",
+  "para": "c5 [DOLOR · UNO]",
+  "tramo": "poner la tele bien al palo hasta no escucharlo",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de una mano de hombre sosteniendo el control remoto y apretando el volumen frente a una tele prendida en un living; sólo la mano en cuadro. no text.",
+  "veo": "Handheld POV. The thumb presses the volume button over and over while the TV image flickers. No dialogue.",
+  "nota": "Sin avatar: sólo la mano."
+ },
+ {
+  "id": "c5-B03-APP-RUIDO",
+  "titulo": "la aplicación de ruido blanco en la cama",
+  "para": "c5 [DOLOR · DOS]",
+  "tramo": "dormir con una aplicación de ruido blanco toda la noche",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de un celular apoyado sobre una almohada, con una aplicación de sonidos y ondas abierta en la pantalla; dormitorio con luz de velador. nadie en cuadro. no text.",
+  "veo": "Handheld POV. A hand sets the phone on the pillow, the sound waves on the screen keep moving. No dialogue.",
+  "nota": "Sin avatar: sólo el celular."
+ },
+ {
+  "id": "c5-B04-FRASCOS",
+  "titulo": "frascos varios en un estante",
+  "para": "c5 [SEMILLA DE CONSECUENCIA]",
+  "tramo": "Gastaba en frascos que no apuntaban al oído",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano detalle de un estante de cocina con una hilera de potes distintos, sin etiquetas legibles ni marcas, de varios tamaños y colores. nadie en cuadro. no text.",
+  "veo": "Tracking shot. The camera glides along the row of pots on the shelf. No dialogue.",
+  "nota": "Sin marcas ni nombres de medicamentos; «pote» (no es Mentra)."
+ },
+ {
+  "id": "c5-B05-GASTO",
+  "titulo": "la billetera casi vacía",
+  "para": "c5 [EL GASTO]",
+  "tramo": "lo que se me iba en frascos, la tele al palo y las noches sin dormir",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de las manos de un hombre abriendo una billetera casi vacía sobre el banco del taller, con un par de billetes arrugados; sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. The hands open the wallet and look inside, then close it slowly. No dialogue.",
+  "nota": "Sin avatar: sólo las manos. Sin números ni precios."
+ },
+ {
+  "id": "c5-B06-OIDO-3D",
+  "titulo": "la circulación del oído interno",
+  "para": "c5 [EL ERROR]",
+  "tramo": "El ruido arranca en las venitas finas del oído",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: un corte del oído interno flotando con una red de venitas finas hasta un sector chico, con una zona apagada en gris de la que sale una onda roja, fondo oscuro. no text.",
+  "veo": "Push in. The camera moves slowly toward the gray zone as the red wave pulses. No dialogue.",
+  "nota": "3D del oído interno del c5."
+ },
+ {
+  "id": "c5-B07-SUBLINGUAL",
+  "titulo": "las gotas debajo de la lengua",
+  "para": "c5 [PRUEBA SOCIAL]",
+  "tramo": "en gotas abajo de la lengua",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: la zona bajo la lengua en corte, con gotas rosas que se disuelven en el tejido y dejan una estela hacia abajo, fondo oscuro. no text.",
+  "veo": "Push in. Pink drops dissolve into the tissue and leave a faint trail. No dialogue.",
+  "nota": "Sublingual 3D del c5 (distinto de c3 y c6)."
+ },
+ {
+  "id": "c5-B08-LABURO",
+  "titulo": "él laburando en el taller sin la radio",
+  "para": "c5 [PRUEBA SOCIAL]",
+  "tramo": "Hoy laburo en el taller sin la radio al palo",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 48 años, sin canas, mameluco gris, de pie en su taller, apoyado en el motor abierto de un auto, radio apagada; mira a cámara, tranquilo.",
+  "veo": "Handheld shot. He tightens a bolt on the open engine, calm, with the radio off on the bench. Mouth closed. No dialogue.",
+  "nota": "MISMO espacio que el a-roll (el taller): ADJUNTAR la madre. Se ve la cabeza."
+ }
+]

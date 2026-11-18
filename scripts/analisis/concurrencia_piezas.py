@@ -14,7 +14,7 @@ Fuentes (sólo lee; corrido desde un worktree lee los datos del VIVO):
   · analisis/_tiempos/maquina.jsonl ← muestreo_maquina.py (commit de RAM y GPU por segundo; es MANUAL: cubre sólo los
     ratos en que alguien lo lanzó).
   · analisis/_tiempos/ram_esperas.jsonl ← cierre_pieza.py (desde 31-10): cada espera ≥ 3 s del cierre porque el commit de
-    RAM estaba ≥ CIERRE_RAM_MAX (85 %). Campo `modo`: «control» (o sin `modo`) = la espera VIEJA, ≤ 300 s por control y, en
+    RAM estaba ≥ CIERRE_RAM_MAX (default = UMBRAL_COMMIT_PCT de scripts/comun/ram_commit.py: 85 % hasta el 10-11, 90 % después). Campo `modo`: «control» (o sin `modo`) = la espera VIEJA, ≤ 300 s por control y, en
     los carriles GPU/visión, en SERIE · «pieza» = la NUEVA (31-10 noche): UNA fila por invocación con la espera compartida
     (≤ CIERRE_ESPERA_RAM_S, 30) · «reintento» = control que murió por falta de RAM y se re-corrió en serie.
     La sección «Antes / después del arreglo» parte en la 1.ª fila «pieza»/«reintento» (o en --arreglo-ram).

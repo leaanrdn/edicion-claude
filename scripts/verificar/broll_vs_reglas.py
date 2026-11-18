@@ -12,13 +12,17 @@ Por b-roll:
       INICIO = entra con la 1.ª palabra · DELAY = entra tras la 1.ª o 2.ª · FINAL = termina con la última (±0,15 s) · MEDIO = ninguna
       (entrar = el borde cae entre fin de la palabra anterior −0,05 y inicio de la siguiente +0,15)
   A MITAD DE PALABRA (B2) ROJO: un borde dentro de [s+0,04, e−0,04] de una palabra (se dice la palabra y los ms al borde más cercano)
-  DURACIÓN (B3) ROJO si > 2,6 s (2,5 + 0,1 de tolerancia) · aviso si < 0,8 s · «>2,5» se cuenta aparte
+  DURACIÓN: ⛔ 17-11 (Leandro «si, pasalo», ritmo Magic Clean v6) SIN TOPE FIJO — el b-roll dura lo que se tarda en decir sus
+  palabras ancla (`tope_broll.ventana_ancla`); B3 (> 2,6 s) ya no existe · aviso si < 0,5 s (`TB.PISO_BROLL_S`)
   HOOK (B10) aviso: primer bloque (con `_lectura.json`: bloque HOOK; sin él: entra antes de 7 s)
   Con `edit/_lectura.json` (esquema del doc): TENSIÓN (B5) ROJO si pisa un tramo `tension` · REMATE (B4) ROJO si es FINAL
   en una oración con `remate_con_cara`.
-  B6 (11-10) aviso: cruza un fin de oración · por pieza (aviso): promedio (~1,9 s) y cuántos < 1,5 s.
-  --solo-duracion (07-10, Leandro; tope 2,2 s desde el 10-10): GATE NO DECLARABLE «ningún b-roll > 2,2 s en pantalla» sobre TODO b-roll (full, cutaway, split,
-  fondo/esquina de pantalla verde; endcard afuera) — `scripts/comun/tope_broll.py`; lo corre `cierre_pieza.py`.
+  B6 ROJO (aviso 11-10 → rojo 17-11): tapa habla de DOS oraciones (`TB.cruza_frase`, el techo del b-roll anclado) · por pieza
+  (aviso): b-roll full > 80 % del video (la cara tiene que volver) y rachas de > 3 b-roll full seguidos (split / verde con la
+  persona no cuentan, 23-10 — `TB.tapa_persona`); el promedio queda informativo.
+  --solo-duracion (07-10, Leandro; 17-11 sin tope fijo): GATE NO DECLARABLE sobre TODO b-roll (full, cutaway, split, fondo/esquina
+  de pantalla verde; endcard afuera): ROJO si cruza el FIN DE FRASE o si una persona CAMINANDO pasa 2,0 s —
+  `scripts/comun/tope_broll.py`; lo corre `cierre_pieza.py`. (Antes: tope 2,2 s del 10-10 + 1 estirado a 2,6 s del 20-10.)
 Los b-roll de formato `pip`/`split` se miden igual y se marcan en su formato. VO/slideshow: «fuera».
 INSERTS (01-11, Leandro; reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): un INSERT = b-roll CHICO sobre el
 a-roll con la persona en cuadro → FUERA del tope 2,2 s, de B3/B6 y de las cuentas (n.º, promedio, cortos, tolerancia de
@@ -224,7 +228,7 @@ def control_inserts(T, p, bs):
                   f"({x['fuente']} · {x['clip'][:40]}) «{txt[:90]}» → cortarlo en el cambio de objeto, entre palabras")
         else:
             print(f"  · {p} {x['t0']:.2f}-{x['t1']:.2f} insert {d:.2f} s · {len(ks)} tramo(s) ({x['fuente']} · {x['clip'][:40]}) "
-                  f"· fuera del tope {TB.TOPE_BROLL_S} s (Leandro 01-11)")
+                  f"· fuera del fin de frase y del tope de caminando (Leandro 01-11)")
         for b in otros:
             if min(b["t1"], x["t1"]) - max(b["t0"], x["t0"]) > 0.1:
                 print(f"  ~ {p} insert {x['t0']:.2f}-{x['t1']:.2f} pisa un b-roll {b['formato']} {b['t0']:.2f}-{b['t1']:.2f} "
@@ -362,15 +366,14 @@ def medir(T, p):
             avisos.append(ex)
         if ins:
             avisos.append(f"insert ({ins}): fuera del tope y puede cruzar el punto (Leandro 01-11)")
-        if d > 2.6 and not ex and not ins:
-            rojos.append(f"B3 dura {d:.2f} s")
-        # (11-10) B6 «nunca cruza un punto» (reglas/BROLL.md): un fin de oración ADENTRO del b-roll. AVISO hasta probarlo.
-        for a0_, a1_ in ors[:-1] if not (ex or ins) else []:
-            fin_ = (w[a1_]["e"] + w[a1_ + 1]["s"]) / 2
-            if t0 + 0.05 < fin_ < t1 - 0.05:
-                avisos.append(f"B6 cruza el punto tras «{w[a1_]['text']}»")
-        if d < 0.8:
-            avisos.append(f"dura {d:.2f} s (<0,8)")
+        # 17-11 (Leandro «si, pasalo», ritmo Magic Clean): B3 (> 2,6 s) ya no existe — sin tope fijo, salvo caminando (2,0 s,
+        # lo mide --solo-duracion). B6 «nunca cruza un punto» pasa de AVISO a ROJO: el fin de frase es el techo del b-roll
+        # (`TB.cruza_frase`, la misma medida que el gate y que plan_broll). Insert / pizarra exenta siguen afuera.
+        cf = None if (ex or ins) else TB.cruza_frase(t0, t1, w)
+        if cf:
+            rojos.append(f"B6 cruza el fin de frase {cf}")
+        if d < TB.PISO_BROLL_S:
+            avisos.append(f"dura {d:.2f} s (< {TB.PISO_BROLL_S})")
         # bloque HOOK / lectura
         hook = False
         lo = next((x for x in lor if x.get("w0", -1) <= a <= x.get("w1", -2)), None)
@@ -416,7 +419,8 @@ def broll_pantalla(T, p):
 
 
 def solo_duracion(args, js=False):
-    """GATE NO DECLARABLE (Leandro 07-10): ningún b-roll > 2,2 s en pantalla (endcard afuera). exit 1 si hay alguno.
+    """GATE NO DECLARABLE (Leandro 07-10; 17-11 sin tope fijo): ningún b-roll que cruce el FIN DE FRASE ni persona caminando
+    > 2,0 s (endcard afuera). exit 1 si hay alguno.
     27-10: la pizarra animada marcada en `split` queda EXENTA (no cuenta, no gasta la tolerancia de estirado) y se informa."""
     T, piezas = args[0], args[1:]
     _dlx(T, True)                                  # 16-10: sin carpeta de tanda NO pasa en verde (corta rc 1)
@@ -440,22 +444,41 @@ def solo_duracion(args, js=False):
             print(f"  ~ {p} {b['t0']:.2f}-{b['t1']:.2f} dura {b['t1'] - b['t0']:.2f} s · {b['exento']} ({b['formato']} · {b['clip'][:40]})")
         n_ex += len(exs)
         n_tot += len(bs)
-        # tramo de `_broll_extra` con N clips: se mide el largo medio por clip (los cortes internos no están anotados)
-        # 20-10 (Leandro): UN b-roll por video puede estirarse hasta 2,6 s si no hay otra (tope_broll.evaluar_estirado); el resto sigue en 2,2 s
-        ev = {i: (e, av) for i, e, av in TB.evaluar_estirado([(i, (b["t1"] - b["t0"]) / b.get("n", 1), b["clip"]) for i, b in enumerate(bs)])}
-        viol = [b for i, b in enumerate(bs) if i in ev and ev[i][0] == "rojo"]
-        for i, (e, av) in ev.items():
-            if e == "tolerancia":
-                print(f"  ~ {p} {bs[i]['t0']:.2f}-{bs[i]['t1']:.2f} {av} (anotar en el informe)")
+        # 17-11 (Leandro «si, pasalo», ritmo Magic Clean v6; pisa el tope 2,2 / 2,6 s del 10-10 y la tolerancia de estirado del
+        # 20-10): el b-roll del a-roll NO tiene tope fijo — dura lo que se tarda en decir sus palabras ancla y su TECHO es el FIN
+        # DE FRASE (`TB.cruza_frase`); la persona caminando sigue con 2,0 s. Un tramo de `_broll_extra` con N clips: caminando
+        # se mide por clip (largo medio) y el fin de frase queda en aviso (sus cortes internos no están anotados).
+        try:
+            W = LT.palabras(T, p)
+        except LT.NoAplica:
+            W = []
+        viol = []
+        for b in bs:
+            n, dur = b.get("n", 1), b["t1"] - b["t0"]
+            if TB.es_endcard(b["clip"]) or TB.es_captura_fondo(b["clip"]):
+                continue
+            if TB.excede(dur / n, b["clip"], anclado=True):
+                viol.append(b)
+                print(f"  !! {p} {b['t0']:.2f}-{b['t1']:.2f} dura {dur / n:.2f} s > {TB.TOPE_CAMINANDO_S} persona caminando "
+                      f"({b['formato']} · {b['clip'][:40]}) → recortarla o 2.º clip")
+                continue
+            cf = TB.cruza_frase(b["t0"], b["t1"], W)
+            if cf and n > 1:
+                print(f"  ~ {p} {b['t0']:.2f}-{b['t1']:.2f} {n} clips: cruza el fin de frase {cf} (cortes internos sin anotar: "
+                      f"el corte tiene que caer en el punto) ({b['formato']} · {b['clip'][:40]})")
+            elif cf:
+                viol.append(b)
+                print(f"  !! {p} {b['t0']:.2f}-{b['t1']:.2f} cruza el fin de frase {cf} ({b['formato']} · {b['clip'][:40]}) "
+                      f"→ cortarlo en el punto (o 2.º clip para la oración siguiente)")
         malos += len(viol)
         salida[p] = viol
-        for b in viol:
-            print(f"  !! {p} {b['t0']:.2f}-{b['t1']:.2f} dura {b['t1'] - b['t0']:.2f} s > {TB.tope_para(b['clip'])} ({b['formato']} · {b['clip'][:40]}) → agregar 2.º clip")
-        print(f"{p}: {len(bs)} b-roll · {len(viol)} > {TB.TOPE_BROLL_S} s" + (f" · {len(exs)} exento(s): pizarra animada en split" if exs else "")
+        print(f"{p}: {len(bs)} b-roll · {len(viol)} rojo(s) (cruza el fin de frase / caminando > {TB.TOPE_CAMINANDO_S} s)"
+              + (f" · {len(exs)} exento(s): pizarra animada en split" if exs else "")
               + (f" · {n_ins} insert(s) fuera del tope · {r_ins} > {TB.TRAMOS_INSERT_MAX} tramos" if n_ins or r_ins else ""))
     if js:
         print(json.dumps(salida, ensure_ascii=False))
-    print(f"b-roll_3s: {n_tot} b-roll · {malos} violan el tope de {TB.TOPE_BROLL_S} s / {TB.TOPE_CAMINANDO_S} s persona caminando (NO declarable)"
+    print(f"b-roll_3s: {n_tot} b-roll · {malos} cruzan el fin de frase o pasan {TB.TOPE_CAMINANDO_S} s persona caminando "
+          f"(NO declarable; sin tope fijo desde el 17-11)"
           + (f" · {n_ex} exento(s): pizarra animada en split (Leandro 27-10)" if n_ex else "")
           + (f" · {n_ins_tot} insert(s) fuera del tope (Leandro 01-11) · {malos_ins} > {TB.TRAMOS_INSERT_MAX} tramos o sin medir"
              if n_ins_tot or malos_ins else ""))
@@ -503,18 +526,25 @@ def main():
         nex = len(todos_) - len(v) - nins
         for x in v:
             c[x["pos"]] += 1
-        gt = sum(1 for x in v if x["dur"] > 2.5)
+        gt = sum(1 for x in v if any(r.startswith("B6") for r in x["rojos"]))
         print(f"   {len(v)} b-roll · INICIO {c['INICIO']} DELAY {c['DELAY']} FINAL {c['FINAL']} MEDIO {c['MEDIO']} · "
-              f"bordes a mitad de palabra {mitad} · >2,5 s {gt} · con rojo {rj}"
+              f"bordes a mitad de palabra {mitad} · cruzan el fin de frase {gt} · con rojo {rj}"
               + (f" · {nex} exento(s): pizarra animada en split" if nex else "")
               + (f" · {nins} insert(s) aparte: fuera del tope (Leandro 01-11)" if nins else ""))
-        # (11-10, Leandro 10-10) promedio ~1,9 s · cortos (< 1,5 s) sólo en enumeraciones o clips sin narrativa — AVISO
+        # 17-11 (Leandro «si, pasalo», ritmo Magic Clean; pisa el promedio ~1,9 s / cortos < 1,5 s del 10-10): la duración la
+        # da el ancla. AVISOS que quedan: la cara tiene que volver (cobertura ≤ 80 %) y ≤ 3 b-roll seguidos sin la persona.
         if v:
             prom = sum(x["dur"] for x in v) / len(v)
-            cortos = sum(1 for x in v if x["dur"] < 1.5)
-            pto = sum(1 for x in v if any(a.startswith("B6") for a in x["avisos"]))
-            marca = "  ← aviso" if (prom < 1.6 or prom > 2.2 or cortos > max(1, 0.3 * len(v)) or pto) else ""
-            print(f"   promedio {prom:.2f} s (~1,9) · < 1,5 s: {cortos} de {len(v)} · cruzan un punto: {pto}{marca}")
+            Wp = LT.palabras(T, p)
+            fin = max([x["e"] for x in Wp[-1:]] + [x["t1"] for x in todos_])
+            cob = TB.cobertura(todos_, fin)
+            enu = []
+            rch = TB.rachas(v, W=Wp, enumeraciones=enu)  # 17-11 Leandro «se puede»: en una enumeración valen > 3 seguidos
+            marca = "  ← aviso" if (cob > TB.SIN_CARA_MAX or rch) else ""
+            print(f"   promedio {prom:.2f} s (informativo) · sin la persona (b-roll full) {cob:.0%} del video (≤ {TB.SIN_CARA_MAX:.0%}) · "
+                  f"rachas > {TB.RACHA_MAX} seguidos: {len(rch)}"
+                  + "".join(f" [{a:.2f}-{b:.2f} ×{n}]" for a, b, n in rch)
+                  + "".join(f" · enumeración {a:.2f}-{b:.2f} ×{n} (vale, 17-11)" for a, b, n in enu) + marca)
         for k in c:
             tot[k] += c[k]
         tot["n"] += len(v)
@@ -525,7 +555,7 @@ def main():
     for f in fuera:
         print(f)
     print(f"== TANDA {T}: {len(todo)} piezas · {tot['n']} b-roll · INICIO {tot['INICIO']} DELAY {tot['DELAY']} "
-          f"FINAL {tot['FINAL']} MEDIO {tot['MEDIO']} · a mitad de palabra {tot['mitad']} · >2,5 s {tot['gt25']} · "
+          f"FINAL {tot['FINAL']} MEDIO {tot['MEDIO']} · a mitad de palabra {tot['mitad']} · cruzan el fin de frase {tot['gt25']} · "
           f"con rojo {tot['rojo']}" + (f" · {tot['ex']} exento(s): pizarra animada en split (Leandro 27-10)" if tot["ex"] else ""))
     return 1 if tot["rojo"] else 0
 

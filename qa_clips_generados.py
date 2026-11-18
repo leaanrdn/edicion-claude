@@ -24,6 +24,10 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+_SCRIPTS = Path(__file__).resolve().parent / "scripts"
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+from comun.ancla import indices_ancla  # noqa: E402  (12-11: UNA regla del ancla, H74 ad3)
 
 # ⚠ Dos acentos equivocados distintos, no uno (2026-08-20). Esta lista sólo tenía el NEUTRO/mexicano
 # (aquí, tú, puedes, sabes) y dejaba pasar el PENINSULAR: el CTA del c3 decía «Volvéis a dormir,
@@ -34,28 +38,21 @@ sys.stdout.reconfigure(encoding="utf-8")
 NEUTRO = (r"\b(aquí|tú|contigo|puedes|tienes|quieres|debes|haces|sabes|vosotros|coge|ahorita"
           r"|ten[eé]is|volv[eé]is|pod[eé]is|quer[eé]is|sab[eé]is|hac[eé]is|vuestr[oa])\b")
 FIXW = {"jingo": "ginkgo", "jinggo": "ginkgo", "gingo": "ginkgo", "guingo": "ginkgo",
-        "mentral": "mentra", "apps": "labs", "mientras": "mentra",
-        "2": "dos", "3": "tres", "4": "cuatro", "15": "quince", "24": "veinticuatro",
-        "11": "once", "38": "treinta y ocho", "40": "cuarenta", "41": "cuarenta y uno",
-        "42": "cuarenta y dos", "43": "cuarenta y tres", "44": "cuarenta y cuatro",
-        "45": "cuarenta y cinco",   # sin estos, "a las 11" y "tengo 45" daban drift falso (R36-c7)
-        "30": "treinta", "48": "cuarenta y ocho", "50": "cincuenta", "60": "sesenta"}
+        "mentral": "mentra", "apps": "labs", "mientras": "mentra"}
+# ⛔ 14-11: los números ya NO van en FIXW (era una lista a mano cifra→palabra: "45": "cuarenta y cinco"… agregada caso
+# por caso desde R36-c7, y cualquier número fuera de la lista daba DRIFT falso). Ahora `norm` pasa los dos lados por
+# `numeros_es.py` (LA regla, la misma de subs.py y subs_vs_guion): «cuarenta y cinco» = «45», «cinco mil» = «5 .000».
+sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "edicion-aroll"))
+import numeros_es as _N  # noqa: E402
 
 
 def norm(s):
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     s = re.sub(r"\b(vo|a|r|e|s)\s*:", " ", s)
+    s = " ".join(_N.comparables(s))           # número en cifra canónica, ANTES de pelar la puntuación («5.000» → «5000»)
     s = re.sub(r"[^\w ]", " ", s)
     return " ".join(w for w in (FIXW.get(x, x) for x in s.split()) if w and w != "corte")
-
-
-def es_ancla(t):
-    # Whisper escribe el ancla de oído: con entonación de pregunta sale "corto?", y a veces
-    # "cortó"/"curte". Sin las variantes, el ancla no se reconoce y queda audible en el corte.
-    t = unicodedata.normalize("NFD", t.lower())
-    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    return re.sub(r"[^\w]", "", t) in ("corte", "corta", "corto", "curte", "korte")
 
 
 def bloques(md, n):
@@ -243,11 +240,14 @@ def main(proyecto, guion, solo=None):
                 problemas += 1
                 print(f"  !! ACENTO {p.stem[:44]} -> {', '.join(hits)}")
 
-        # 4 · ancla
+        # 4 · ancla — 12-11 (H74 ad3): `comun.ancla` = UNA regla. Las variantes que Whisper escribe de oído
+        # («corto?», «cortó», «curte») cuentan sólo como oración suelta, y nunca si el bloque asignado las dice:
+        # «la zona se queda corta y te avisa con ese ruido» daba «!! ANCLA» con la lista vieja.
+        gblo = {st: bls[j][1] for j, (stem, _s) in asig.items() for st in stem.split(" + ")}
         for p in tjs:
             ws = [w for w in json.loads(p.read_text(encoding="utf-8")).get("words", [])
                   if w.get("text", "").strip()]
-            idx = [i for i, w in enumerate(ws) if es_ancla(w["text"])]
+            idx = indices_ancla(ws, guion=gblo.get(p.stem))
             if idx and idx[-1] != len(ws) - 1:
                 problemas += 1
                 cola = " ".join(w["text"] for w in ws[idx[-1] + 1:])

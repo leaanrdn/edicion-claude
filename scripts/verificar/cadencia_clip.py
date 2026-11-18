@@ -20,6 +20,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from fonemas import fonemas  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analisis"))
+from cadencia_ref import silabas_es  # noqa: E402  (16-11: sílabas al lado de fonemas, informativo)
 
 warnings.filterwarnings("ignore")
 
@@ -48,6 +50,8 @@ def main():
         print(f"\n{Path(f).name}  · clip {dur:.2f} s · habla {t0:.2f}-{t1:.2f} ({habla:.2f} s) · "
               f"silencio al final {dur - t1:.2f} s")
         print(f"  «{txt}»")
+        sil = silabas_es(txt)
+        print(f"  {sil} sílabas · {sil / habla:.1f} sil/s (informativo; la unidad es fonemas)")
         print(f"  {fon} fonemas · {fon / habla:.1f} fon/s hablando · {fon / dur:.1f} fon/s sobre el clip")
         if meta:
             print(f"  a {meta} fon/s, llenar {dur:.0f} s (menos 0,5 s de aire) = {meta * (dur - 0.5):.0f} fonemas")

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "c1-P05-SANGRE-AL-OIDO",
+  "titulo": "render 3D de sangre fluyendo por un vaso que llega al oído",
+  "para": "c1 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: interior de un vaso sanguíneo que llega al oído interno, glóbulos rojos fluyendo hacia la cámara por una pared rosada y brillante, tonos rojos y rosados, fondo oscuro, no text.",
+  "veo": "Push in. Red blood cells flow steadily through the vessel toward the camera, the wall pulsing gently. No dialogue.",
+  "nota": "S11 plano 5 · 75,2-76,9 s · pantalla completa · VIDEO. Función en la ref: mecanismo (la sangre que no llega abre las venas) → acá: mecanismo (el ginkgo hace que le llegue más sangre al oído). Es la TOMA del cliente «B-roll 3D de la sangre llegando al oído». El cuadro de la ref lleva el sub amarillo «ESAS VENAS» = subtítulo de la pieza, no cartel aparte."
+ },
+ {
+  "id": "c1-P07-COCLEA-AGITADA",
+  "titulo": "render 3D de la cóclea con ondas azules que se aquietan",
+  "para": "c1 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cóclea del oído interno vista de cerca, con ondas azules luminosas agitadas recorriendo las células ciliadas, tonos azul y violeta, fondo oscuro, no text.",
+  "veo": "Push in. The agitated blue waves slowly settle into a calm smooth glow along the cochlea. No dialogue.",
+  "nota": "S11 plano 7 · 86,8-89,8 s · pantalla completa · VIDEO. Función en la ref: cada ingrediente 'hace lo suyo' (efecto en el cuerpo) → acá: efecto/resultado, el ruido que se va bajando de a poco (Veo: de agitado a calmo). Racha 7+8 = 6 s sin persona: manda la ref. Disolvencia en el corte 7→8 (ver aroll). Ref: esferas luminosas de colores; acá el sistema es el oído (literal, sin símbolo)."
+ },
+ {
+  "id": "c1-P08-NERVIO-ESTABLE",
+  "titulo": "render 3D del nervio auditivo con destellos dorados parejos",
+  "para": "c1 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: fibra del nervio auditivo vista de cerca, con destellos dorados que pulsan de forma pareja, tonos dorado y ámbar, fondo oscuro, no text.",
+  "veo": "Push in. Golden pulses travel smoothly along the nerve fiber, steady and calm. No dialogue.",
+  "nota": "S11 plano 8 · 89,8-92,8 s · pantalla completa · VIDEO. Función en la ref: resultado/beneficio firme (cristal dorado 'flujo para que se te pare firme') → acá: resultado estable, el oído calmado a las dos semanas. 3D distinto al P05 y P07: otro sistema (nervio), otro color (dorado). Transición con disolvencia desde el P07."
+ },
+ {
+  "id": "c1-P12-CLIENTE-OFICINA",
+  "titulo": "cliente real con lentes muestra el frasco a cámara",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Close-up de hombre argentino 55 años sentado en una oficina, pelo castaño oscuro, lentes, barba corta, buzo azul marino; mira a cámara, sereno, el frasco de gotero Mentra llena medio cuadro.",
+  "veo": "Handheld shot. He holds the dropper bottle steady toward the lens and nods once. No dialogue.",
+  "nota": "S11 plano 12 · 131,4-132,4 s · pantalla completa · VIDEO. Función en la ref: prueba social (cliente real con el producto, 'miles de argentinos ya lo eligieron') → acá: cliente real con el frasco Mentra, respaldo de la garantía. Otra persona (no el médico). Ref: pelo gris → acá castaño oscuro. Ráfaga P12-P13-P14 de 1 s cada uno, corte seco, sub «DE ARGENTINOS»."
+ },
+ {
+  "id": "c1-P13-CLIENTE-COCINA",
+  "titulo": "cliente real en la cocina cierra los ojos y asiente con el frasco",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Close-up de hombre argentino 50 años sentado a la mesa de una cocina, pelo castaño oscuro despeinado, barba corta, remera gris oscura; mira a cámara, tranquilo, el frasco de gotero Mentra llena medio cuadro.",
+  "veo": "Handheld shot. He closes his eyes and nods slowly, holding the dropper bottle up. No dialogue.",
+  "nota": "S11 plano 13 · 132,4-133,3 s · pantalla completa · VIDEO. Función en la ref: prueba social (segundo cliente real) → acá: segundo cliente real con el frasco. Otra persona, otro lugar que el P12. Ref: pelo gris → acá castaño oscuro. Sub «YA LO ELIGIERON» se ve en la ref."
+ },
+ {
+  "id": "c1-P14-CLIENTE-GALERIA",
+  "titulo": "cliente real en una galería con pared de ladrillo muestra el frasco",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "SELFIE",
+  "nanobanana": "ugc, iphone selfie shot. Close-up de hombre argentino 48 años de pie en la galería techada de su casa, pared de ladrillo, pelo oscuro, barba candado, polo azul; mira a cámara, tranquilo, el frasco de gotero Mentra llena medio cuadro.",
+  "veo": "Handheld shot. He lifts the dropper bottle beside his face and gives one small firm nod. No dialogue.",
+  "nota": "S11 plano 14 · 133,3-134,0 s · pantalla completa · VIDEO. Función en la ref: prueba social (tercer cliente real, cierra la ráfaga) → acá: tercer cliente real con el frasco. En la ref está al aire libre en un patio con parrilla: acá galería techada de la casa, sin calle. Mismo sub «YA LO ELIGIERON»."
+ }
+]

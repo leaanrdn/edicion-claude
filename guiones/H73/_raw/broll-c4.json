@@ -1,0 +1,78 @@
+[
+ {
+  "id": "c4-P04-GASTOS-PREVIOS",
+  "titulo": "Lo que ya compraste: pastillas, blíster y gotas",
+  "para": "c4 [DOLOR 1/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Vista cenital sobre una mesa de madera: un pote blanco de pastillas para dormir, un blíster de cápsulas y un frasquito de gotas para los oídos, todo sin marca; no text.",
+  "veo": "Handheld shot. Slow drift left over the pill tub, the blister pack and the ear drops. No dialogue.",
+  "nota": "O07 plano 4 · 9,25-11,33 s · pantalla completa · VIDEO. Función en la ref: lo que ya se gastó en otros suplementos que no sirven → acá: lo que ya gastó en consulta, lavado de oídos y pastilla para dormir (los objetos son reales, sin marca; otro producto = pote/blíster, nunca frasco). Sin edición encima salvo subtítulos."
+ },
+ {
+  "id": "c4-P06-RESIGNADA-COCINA",
+  "titulo": "Mujer resignada en la cocina",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 55 años, castaño claro recogido, buzo gris, sentada a la mesa de la cocina de noche, mira el celular, no mira a cámara, resignada; una taza de té sin tocar.",
+  "veo": "Handheld shot. She sighs, lowers the phone slowly and stares at the table. No dialogue.",
+  "nota": "O07 plano 6 · 16,08-18,00 s · pantalla completa · VIDEO. Función en la ref: esfuerzo que no alcanza / resignación (dietas que arranca y deja) → acá: resignación de pensar que va a tirar la plata otra vez. OTRA persona (no es la del a-roll), como en la ref. Sin edición encima salvo subtítulos."
+ },
+ {
+  "id": "c4-P07-FARMACIA-POTES",
+  "titulo": "Manos comparando potes en la farmacia",
+  "para": "c4 [DOLOR 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de mujer sosteniendo un pote blanco de pastillas y un blíster de cápsulas en una farmacia, comparándolos; no mira a cámara, sólo las manos en cuadro. no text. plano muy cercano, like snapshot low-angle.",
+  "veo": "Handheld POV. The hands slowly tilt the pill tub and the blister pack to compare them. No dialogue.",
+  "nota": "O07 plano 7 · 18,00-19,83 s · pantalla completa · VIDEO (el análisis lo marca pip: el cuadro es pantalla completa). Función en la ref: suplementos sueltos que se prueban sin resultado → acá: comprar otra cosa más y tirar la plata otra vez. Estantes de farmacia desenfocados atrás. Sin edición encima salvo subtítulos."
+ },
+ {
+  "id": "c4-P09-FRASCO-EN-MANOS",
+  "titulo": "Manos muestran el frasco Mentra",
+  "para": "c4 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en un dormitorio, sostienen con las dos manos un frasco Mentra frente a cámara, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld shot. The hands turn the bottle slightly toward the camera. No dialogue.",
+  "nota": "O07 plano 9 · 32,42-33,25 s · pantalla completa · VIDEO. Función en la ref: mostrar el producto en manos al pasar a la solución («ahora mirá Lipo») → acá: frasco en mano justo cuando la cuenta da menos de $900 por día. Sin edición encima salvo subtítulos."
+ },
+ {
+  "id": "c4-P11-COCLEA-3D",
+  "titulo": "Células ciliadas de la cóclea recuperan brillo",
+  "para": "c4 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte de la cóclea del oído interno, hileras de células ciliadas curvadas que recuperan un brillo ámbar y se enderezan, fondo oscuro, no text.",
+  "veo": "Push in. The hair cells slowly regain their amber glow and straighten. No dialogue.",
+  "nota": "O07 plano 11 · 43,88-46,17 s · pantalla completa · VIDEO. Función en la ref: mecanismo desde adentro (reactiva el metabolismo) → acá: mecanismo de que el zumbido se puede revertir. Por posición caería en [PRODUCTO 1/2] pero la función es la de [PRODUCTO 2/2] (ahí se dice «revertir»): va en esa frase. Sin edición encima salvo subtítulos."
+ },
+ {
+  "id": "c4-P12-FRASCO-MACRO",
+  "titulo": "Frasco Mentra y gotero en primer plano",
+  "para": "c4 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Primer plano macro de un frasco Mentra de pie sobre una mesa de madera rústica, ventana desenfocada al fondo, con el gotero apoyado al lado y una gota rosa en la punta.",
+  "veo": "Macro static shot. Soft light slides across the amber bottle and the pink drop. No dialogue.",
+  "nota": "O07 plano 12 · 46,17-47,25 s · pantalla completa · VIDEO. Función en la ref: producto / ingrediente en primer plano → acá: el producto que revierte el zumbido, en detalle. Gotero afuera, nunca cerca de la boca. Sin edición encima salvo subtítulos.",
+  "banco": "otros/varios/r67-c6_12asd.mp4",
+  "banco_desc": "Una mano sostiene un gotero y deja caer una gota de líquido transparente sobre una mesa de madera junto a un frasco de Mentra Labs.",
+  "banco_dur": 6.016,
+  "lugar": "sobre una mesa de madera rústica, ventana desenfocada al fondo"
+ },
+ {
+  "id": "c4-P13-ABRIENDO-FRASCO",
+  "titulo": "Manos abren el frasco Mentra",
+  "para": "c4 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sobre una mesa de madera rústica, ventana desenfocada al fondo, una mano sostiene un frasco Mentra cerrado y la otra la tapa; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld shot. One hand unscrews the cap and lifts it off. No dialogue.",
+  "nota": "O07 plano 13 · 47,25-48,42 s · pantalla completa · VIDEO. Función en la ref: segundo ingrediente en detalle (manos) → acá: frasco en uso, empezar a usarlo. Racha P11+P12+P13 ≈ 4,5 s sin la persona (la ref manda). Sin edición encima salvo subtítulos.",
+  "lugar": "sobre una mesa de madera rústica, ventana desenfocada al fondo",
+  "cambia": "una mano sostiene un frasco Mentra cerrado y la otra la tapa; sin gotero ni gota rosa"
+ }
+]

@@ -69,11 +69,21 @@ def main():
     docx = norm(" ".join(d.read_text(encoding="utf-8") for d in docxs))
     if variante != T:
         pdf_md = pdf_md or next(iter(sorted(DL.glob(f"MENTRA-*{variante}-PRODUCCION.md"))), None)
-    else:   # el PDF de la tanda, no el de una variante (`MENTRA-R74-10S-…`)
-        pdf_md = pdf_md or next(iter(p for p in sorted(DL.glob(f"MENTRA-*{T}*-PRODUCCION.md"))
-                                     if not re.search(rf"{T}-[^-]*\d+S-", p.name)), None)
+    else:   # el PDF de la tanda, no el de una variante (`MENTRA-R74-10S-…`, `MENTRA-H70-C2-PIZARRA-10S-…`)
+        # 06-11: el exacto `MENTRA-<T>-PRODUCCION.md` primero; el filtro viejo `<T>-[^-]*\d+S-` dejaba pasar el doc de
+        # UNA pieza rehecha («H70-C2-PIZARRA-10S») y medía las 7 piezas contra él → rojo falso en todas.
+        exacto = DL / f"MENTRA-{T}-PRODUCCION.md"
+        pdf_md = pdf_md or (exacto if exacto.exists() else None) or next(
+            iter(p for p in sorted(DL.glob(f"MENTRA-*{T}*-PRODUCCION.md"))
+                 if not re.search(rf"{T}-.*\d+S-PRODUCCION", p.name)), None)
     pdf = norm(pdf_md.read_text(encoding="utf-8")) if pdf_md and pdf_md.exists() else None
     print(f"cliente: {', '.join(d.name for d in docxs)}\nPDF: {pdf_md.name if pdf is not None else '— no encontrado'}\n")
+    # 06-11 (H70 c4 → ANIMADO): el gemelo ANTERIOR al guión no se mide. La fábrica corre este gate ANTES de rehacer el
+    # PDF, así que un bloque re-partido daba «no aparece igual en el PDF» contra el PDF viejo y la fábrica no lo rehacía
+    # nunca (círculo). El texto contra el docx se sigue midiendo; el PDF se mide en la corrida siguiente, ya rehecho.
+    if pdf is not None and pdf_md.stat().st_mtime < gp.stat().st_mtime:
+        print(f"   (!) {pdf_md.name} es ANTERIOR al guión: lo rehace la fábrica; «fuera del PDF» se mide después\n")
+        pdf = None
     rojo = 0
     for sec in re.finditer(r"^## (\d+) ·.*?$(.*?)(?=^## \d+ ·|\Z)", g, re.S | re.M):
         n, cuerpo = sec.group(1), sec.group(2)

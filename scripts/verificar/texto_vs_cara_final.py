@@ -115,15 +115,17 @@ def motor_ocr():
         return RapidOCR()
 
 
-def lineas_de(motor, fr_rgb, t):
-    res, _ = motor(cv2.cvtColor(fr_rgb, cv2.COLOR_RGB2BGR))
+def lineas_de(motor, fr_rgb, t, banda=None):
+    """Líneas de OCR de un cuadro (cajas normalizadas al CUADRO). `banda` = (y0, y1) en px de 540×960: OCR sólo de esa franja."""
+    oy = banda[0] if banda else 0
+    res, _ = motor(cv2.cvtColor(fr_rgb[banda[0]:banda[1]] if banda else fr_rgb, cv2.COLOR_RGB2BGR))
     out = []
     g = cv2.cvtColor(fr_rgb, cv2.COLOR_RGB2GRAY)
     for box, txt, sc in res or []:
         txt = txt.strip()
         if float(sc) < MIN_CONF or len(txt) < 2:
             continue
-        xs, ys = [p[0] for p in box], [p[1] for p in box]
+        xs, ys = [p[0] for p in box], [p[1] + oy for p in box]
         x0, x1, y0, y1 = min(xs) / W, max(xs) / W, min(ys) / H, max(ys) / H
         reg = g[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]
         con = float(np.percentile(reg, 90) - np.percentile(reg, 10)) if reg.size else 0.0
@@ -258,6 +260,7 @@ def del_hablante(modo, cx, cy, costura):
     return True
 
 
+BANDA_FS = 1.8         # 16-11: el OCR del sub se corre en la caja ASS ± 1,8×fs (la caja ASS estimada difiere del OCR hasta ±1,5×fs, medido)
 UMBRAL_AROLL = 14.0     # mediana |entregable − base a-roll puro| (gris 54×96) bajo la cual una cara es la del que habla
 FPS_B = 30
 UMBRAL_CACHE = 12.0     # 28-10: mediana |cuadro − cuadro de la caché| (gris 108×192) en una cabeza cacheada → la caché vence
@@ -350,6 +353,8 @@ def leer_ass(ruta):
             txt = p[8]
             fs0, mv = estilos.get(p[3], (100.0, 400))
             m = re.search(r"\\pos\((-?[\d.]+),(-?[\d.]+)\)", txt)
+            if not m:   # 14-11: `\move(x1,y1,x2,y2,…)` (animación «sube» de subs.py) → la posición FINAL, no el MarginV
+                m = re.search(r"\\move\(-?[\d.]+,-?[\d.]+,(-?[\d.]+),(-?[\d.]+)", txt)
             cx, yb = (float(m.group(1)), float(m.group(2))) if m else (540.0, 1920 - mv)
             m2 = re.search(r"\\fs(\d+(?:\.\d+)?)", txt)
             fs = float(m2.group(1)) if m2 else fs0
@@ -391,6 +396,47 @@ def es_del_sub(linea, texto, palabras):
             return False
         resto.remove(m)
     return all(len(x) <= 3 and x not in palabras and not any(c.isdigit() for c in x) for x in resto)
+
+
+def en_lugar_del_sub(l, sub):
+    """14-11 (Ola 1 · ítem 4a): ¿la línea de OCR `l` está DONDE el ASS pone el subtítulo de ese instante? Su centro
+    vertical cae en las cajas de los eventos `sub` ± UN renglón (fs × 1,1: la caja es estimada — renglones, zoom del fx).
+    Todos los master.ass de la casa anclan abajo-centro (`\\an2` + `\\pos`/`\\move`), así que el alto es confiable."""
+    cs = [caja_sub(x) for x in sub]
+    if not cs:
+        return True
+    hz = max(x[5] for x in sub) * 1.1
+    yc = (l["y0"] + l["y1"]) / 2 * 1920
+    return min(c[1] for c in cs) - hz <= yc <= max(c[3] for c in cs) + hz
+
+
+def separar_sub(lineas, sub, palabras, sub_palabra=False):
+    """(propias, lejos) de las líneas de OCR de UN instante: `propias` = el SUBTÍTULO (eventos `sub` del ASS activos);
+    `lejos` = las que DICEN lo mismo que el sub pero están lejos de su caja (`en_lugar_del_sub`): una CARD o PLACA que
+    repite la voz (H71-LEAN ad4 «funciona?» 265 px debajo del sub; H72-LEAN ad1 «3x2 / Envío gratis» arriba con el sub en
+    y1274). Antes contaban como «subtítulo» y su renglón vecino de la MISMA card «chocaba» con ellas: TEXTO SOBRE TEXTO
+    falso que sólo salía con `--visto`. Ahora vuelven al resto (se agrupan con su card). El reconocimiento por LUGAR
+    (sub de una palabra que solapa su caja · caja ≥ 90 % adentro) sigue igual. Test: test_texto_sub_propio.py."""
+    sub_txt = " ".join(dict.fromkeys(x[2] for x in sub))
+    cand = [l for l in lineas if sobrante(l["txt"], sub_txt) <= 2 or es_del_sub(l["txt"], sub_txt, palabras)]
+    lejos = [l for l in cand if not en_lugar_del_sub(l, sub)]
+    propias = [l for l in cand if l not in lejos]
+    cajas_ev = [caja_sub(x) for x in sub]
+    if sub_palabra:
+        propias += [l for l in lineas if l not in propias and l not in lejos and not any(c.isdigit() for c in l["txt"])
+                    and any(holgura(caja_px(l), c) < 0 for c in cajas_ev)]
+
+    # 15-10 (H35 ad2, «sou anb» = «que nos» rotado 180°): una caja de OCR que cae ≥ 90 % DENTRO de la caja de un
+    # subtítulo activo en ese instante es el propio sub mal leído, aunque el texto no coincida (sin dígitos)
+    def _dentro(l, c):
+        b = caja_px(l)
+        w = max(0.0, min(b[2], c[2]) - max(b[0], c[0]))
+        h = max(0.0, min(b[3], c[3]) - max(b[1], c[1]))
+        area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+        return w * h >= 0.9 * area
+    propias += [l for l in lineas if l not in propias and l not in lejos and not any(c.isdigit() for c in l["txt"])
+                and any(_dentro(l, c) for c in cajas_ev)]
+    return propias, lejos
 
 
 def sub_encima_de(e):
@@ -577,7 +623,7 @@ def main():
     ap.add_argument("--margen-texto", type=int, default=Z.MARGEN_TEXTO)
     ap.add_argument("--seguidas", type=int, default=2, help="muestras consecutivas para ROJO")
     ap.add_argument("--cara-min", type=float, default=Z.CARA_MIN_ANCHO, help="ancho mínimo de una cara «grande» (fracción)")
-    ap.add_argument("--alto-min", type=int, default=50, help="alto mínimo de letra (px de 1920) para contar como capa")
+    ap.add_argument("--alto-min", type=int, default=Z.ALTO_MIN_TEXTO, help="alto mínimo de letra (px de 1920) para contar como capa")
     ap.add_argument("--rembg-cada", type=int, default=5, help="rembg cada N muestras con texto (caro); en medio se reusa "
                     "SÓLO si el cuadro no cambió (28-10: borde de composición o caché vencida → se recalcula)")
     ap.add_argument("--umbral-cache", type=float, default=UMBRAL_CACHE, help="mediana |cuadro − cuadro de la caché| (gris "
@@ -597,6 +643,8 @@ def main():
                     "no separa el doble real de ad5 del b-roll limpio de SUSC ad3 18-21 s, ambos 0,8-0,88 a d=160)")
     ap.add_argument("--doble-std", type=float, default=20.0, help="desvío mínimo de una franja para compararla")
     ap.add_argument("--verbose-split", action="store_true")
+    ap.add_argument("--todo-ocr", action="store_true", help="16-11: cuenta TODO el OCR como capa (calibración); por defecto sólo el "
+                    "texto NUESTRO (eventos de la edición + ventanas de cartel/insert/pip), lo demás es de la escena")
     ap.add_argument("--hoja", default=None, help="png de contacto con un cuadro del entregable por choque")
     ap.add_argument("--edit", default=None, help="carpeta edit/ (composición) si el entregable se pasa por ruta")
     ap.add_argument("--cara-max", type=float, default=0.50, help="ancho máximo de una cara (fracción): YuNet da «caras» "
@@ -702,6 +750,15 @@ def main():
     # creación de los RapidOCR de los hilos (CUDA nunca arranca en paralelo, igual que antes).
     ses = sesion_en_fondo("isnet-general-use", _lk_ocr)
 
+    # 16-11 (HERRAMIENTA E): ¿la pieza tiene una persona con CARA? (sonda YuNet a 1 cuadro/s). Sin ninguna (pizarra faceless, manos POV)
+    # una componente de rembg sin cara no es una cabeza (zonas.cabeza_es_de_persona)
+    _sond = [(_t, _fr) for _t, _fr in cuadros(base or video, a.desde, 1.0, max(1, int(hasta - a.desde)))]
+    _n_cara = 0
+    for _t, _fr in _sond:
+        _, _cs = yunet.detect(cv2.cvtColor(_fr, cv2.COLOR_RGB2BGR))
+        _n_cara += any(a.cara_min * 1080 <= c[2] * 2 <= a.cara_max * 1080 for c in (_cs if _cs is not None else []))
+    pieza_con_cara = Z.pieza_con_persona(_n_cara, len(_sond))
+    del _sond
     gen_v = cuadros(video, a.desde, a.paso, n)
     gen_b = cuadros(base, a.desde, a.paso, n) if base else None
     rojos = {}
@@ -717,6 +774,24 @@ def main():
     _uniq = list(dict.fromkeys(x[2] for x in ass))
     sub_palabra = len(_uniq) >= 10 and sum(len(u.split()) <= 2 for u in _uniq) >= 0.9 * len(_uniq)
 
+    eventos_ed, ventanas_ed = [], []
+    import tamano_texto as TT
+    if e and e.exists():
+        eventos_ed = TT.eventos_pieza(e)
+        ventanas_ed = [(d_ - 0.3, h_ + 0.3) for d_, h_, _y, _t, _f, _sc in vent_cartel]
+        _c = _json_de(e, "compose.json") or {}
+        for _x in list(_c.get("pips") or []) + list(_c.get("inserts") or []):
+            try:
+                ventanas_ed.append((float(_x["t0"]) - 0.3, float(_x["t1"]) + 0.3))
+            except (KeyError, TypeError, ValueError):
+                pass
+
+    if not eventos_ed and ass:     # sin carpeta edit/ (video por ruta + --ass): al menos los eventos del ASS
+        eventos_ed = [(x[0], x[1], x[2], {"yb": x[4], "fs": x[5]}) for x in ass]
+
+    def es_nuestro(l, t):
+        return any(d_ <= t <= h_ for d_, h_ in ventanas_ed) or TT._casa(l, eventos_ed)
+
     def capas(lineas, t):
         """[(etiqueta, texto, caja px)] — cartel (de `cartel_opts`) + subtítulo (del ASS) + resto de bloques de OCR."""
         lineas = [l for l in lineas if (l["y1"] - l["y0"]) * 1920 >= a.alto_min]
@@ -729,30 +804,25 @@ def main():
         sub_txt = " ".join(dict.fromkeys(x[2] for x in sub))
         resto = lineas
         if sub:
-            propias = [l for l in lineas if sobrante(l["txt"], sub_txt) <= 2 or es_del_sub(l["txt"], sub_txt, palabras_guion)]
-            if sub_palabra:
-                cajas_ev = [caja_sub(x) for x in sub]
-                propias += [l for l in lineas if l not in propias and not any(c.isdigit() for c in l["txt"])
-                            and any(holgura(caja_px(l), c) < 0 for c in cajas_ev)]
-            # 15-10 (H35 ad2, «sou anb» = «que nos» rotado 180°): una caja de OCR que cae ≥ 90 % DENTRO de la caja de un
-            # subtítulo activo en ese instante es el propio sub mal leído, aunque el texto no coincida (sin dígitos)
-            def _dentro(l, c):
-                b = caja_px(l)
-                w = max(0.0, min(b[2], c[2]) - max(b[0], c[0]))
-                h = max(0.0, min(b[3], c[3]) - max(b[1], c[1]))
-                area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
-                return w * h >= 0.9 * area
-            _cs = [caja_sub(x) for x in sub]
-            propias += [l for l in lineas if l not in propias and not any(c.isdigit() for c in l["txt"])
-                        and any(_dentro(l, c) for c in _cs)]
+            # 14-11 (Ola 1 · ítem 4a): el sub propio = texto del sub EN SU LUGAR (`separar_sub`); lo que dice lo mismo lejos
+            # (card/placa que repite la voz) vuelve al resto y se agrupa con su card
+            propias, lejos = separar_sub(lineas, sub, palabras_guion, sub_palabra)
             resto = [l for l in lineas if l not in propias]
             if propias:   # el subtítulo se ve: su caja real es la del OCR
                 bs = a_bloques(propias)
                 out += [("subtítulo", b["txt"], caja_px(b)) for b in bs]
-            else:         # no se lee (¿tapado por otra capa?): la caja esperada sale del ASS
+            elif not lejos:   # no se lee (¿tapado por otra capa?): la caja esperada sale del ASS
                 cs = [caja_sub(x) for x in sub]
                 out.append(("subtítulo(ASS)", sub_txt, (min(c[0] for c in cs), min(c[1] for c in cs),
                                                         max(c[2] for c in cs), max(c[3] for c in cs))))
+            # (si su texto se leyó SÓLO lejos de su lugar —sub oculto bajo una placa—: sin caja ASS, igual que antes,
+            #  cuando esas líneas contaban como «subtítulo»)
+        # 16-11 (HERRAMIENTA E): el resto del OCR (la clase «texto») cuenta SÓLO si es NUESTRO: casa con un evento de la edición
+        # (master.ass, `final_txt*.json`, presets: `tamano_texto.eventos_pieza`, la misma regla que A2 usa para medir el tamaño)
+        # o cae en la ventana de un cartel / insert / pip (cards, placas: imágenes sin evento de texto). Lo demás es de la ESCENA
+        # (rótulo del paquete, pizarra, cartel de la pared) y no es rojo. Sin eventos con qué separar: todo, como antes.
+        if eventos_ed and not a.todo_ocr:
+            resto = [l for l in resto if es_nuestro(l, t)]
         tx = [[b["txt"], list(caja_px(b))] for b in a_bloques(resto)]
         # 07-10: dos renglones de UN MISMO preset («Pero» + «BAJARLO SÍ») = una capa: contiguos en vertical (≤ 40 px)
         # y centrados en x (±60 px) se funden en una caja
@@ -776,13 +846,45 @@ def main():
     # FASE 1 (OCR): líneas por muestra, sin el texto que ya está en la base (etiquetas del b-roll) y sin basura de OCR
     # (20-10, PLAYGROUND velocidad) el OCR (≈85 % del tiempo) corre en N hilos, UN RapidOCR por hilo, con ventana acotada de
     # cuadros en vuelo y resultados en el MISMO orden: salida idéntica a la serie (mismo OCR por cuadro, sin tocar cuál se muestrea).
+    # 16-11 (HERRAMIENTA E, velocidad): el OCR (≈85 % del gate) sólo da la CAJA REAL del sub/cartel; DÓNDE está lo NUESTRO ya se sabe
+    # (master.ass, sidecars, ventanas) y el resto del OCR ya no cuenta (escena). Por eso en el modo normal:
+    #  · muestra SIN nada nuestro (ni sub activo en el ASS, ni ventana de cartel/insert/pip, ni evento no-ASS) → sin OCR;
+    #  · muestra con SÓLO el sub del ASS → OCR de la BANDA del sub (caja ASS ± BANDA_FS×fs: la caja ASS es una estimación, medida
+    #    contra el OCR a ±1,5×fs), no del cuadro entero: el costo del OCR sigue al área; mismas líneas, coordenadas del cuadro;
+    #  · ventana de cartel/insert/pip o evento no-ASS (presets) → cuadro entero, como antes.
+    # `--todo-ocr` = cuadro entero en TODA muestra (calibración).
+    _ass_t = {(x[0], x[1], x[2]) for x in ass}
+    _otros_ed = [ev for ev in eventos_ed if (ev[0], ev[1], ev[2]) not in _ass_t]
+    n_ocr_salteado, n_ocr_banda = [0], [0]
+
+    def _modo_ocr(t):
+        """'no' (nada nuestro) | (y0, y1) banda en px de 540×960 | None (cuadro entero)."""
+        if a.todo_ocr or not eventos_ed or not ass:
+            return None
+        if any(d_ <= t <= h_ for d_, h_ in ventanas_ed) or any(ev[0] - 0.55 <= t < ev[1] + 0.55 for ev in _otros_ed):
+            return None
+        sub_ = [x for x in ass if x[0] - 0.05 <= t < x[1] + 0.05]
+        if not sub_:
+            return "no"
+        cs_ = [caja_sub(x) for x in sub_]
+        fs_ = max(x[5] for x in sub_)
+        y0_ = max(0, int((min(c[1] for c in cs_) - BANDA_FS * fs_) / 2))
+        y1_ = min(H, int((max(c[3] for c in cs_) + BANDA_FS * fs_) / 2) + 1)
+        return (y0_, y1_) if y1_ - y0_ >= 16 else None
+
     def _fase1(t, fr, fb, ocr_):
-        lineas = lineas_de(ocr_, fr, t)
+        modo_o = _modo_ocr(t)
+        if modo_o == "no":
+            n_ocr_salteado[0] += 1
+            return (t, [], [])
+        if modo_o:
+            n_ocr_banda[0] += 1
+        lineas = lineas_de(ocr_, fr, t, modo_o or None)
         # texto que YA está en la base sin subs/carteles = texto de la IMAGEN (etiqueta del frasco, cartel del b-roll),
         # no una capa de edición. 07-10: OCR de la base en TODA muestra con texto (un «ENT» de la etiqueta MENTRA se
         # leía como «subtítulo» y nunca llegaba al filtro) y se compara con la base de ±2 muestras (el OCR no lee la
         # etiqueta en todos los cuadros: SUSC ad4 3,6 s)
-        lb = lineas_de(ocr_, fb, t) if (fb is not None and lineas) else []
+        lb = lineas_de(ocr_, fb, t, modo_o or None) if (fb is not None and lineas) else []
         if fb is not None:
             # y aunque el OCR no lea la etiqueta en la base: si en la CAJA de la línea el entregable ≈ la base (p90 de
             # |diferencia| < 25), esos píxeles son de la imagen, no una capa nuestra (texto nuestro = trazos de alto contraste)
@@ -971,13 +1073,10 @@ def main():
             if cara_min_px <= w * 2 <= a.cara_max * 1080 and del_hablante(modo, (x + w / 2) * 2, (y + h / 2) * 2, costura) \
                     and (modo != "verde" or es_aroll_puro(Vg, Bg, t, (x * 2, y * 2, (x + w) * 2, (y + h) * 2))):
                 caras_g.append((x * 2, y * 2, (x + w) * 2, (y + h) * 2))
-                # la caja YuNet baja ~0,2×alto de MÁS del mentón (medido en un cuadro de zoom): se recorta a 0,85
-                cajas_cara.append(("cara", (x * 2, y * 2, (x + w) * 2, (y + h * 0.85) * 2), a.margen_cara))
-                # 07-10: el CUELLO sale de la CARA (franja ~0,7×ancho, 0,45×alto bajo el mentón), no de rembg: su
-                # «cabeza+cuello» llegaba a los hombros (y~1180) y marcaba subtítulos sobre el pecho (falsos)
-                cx_, cw_ = (x + w / 2) * 2, w * 2
-                cajas_cara.append(("cuello", (cx_ - 0.35 * cw_, (y + h * 0.85) * 2, cx_ + 0.35 * cw_, (y + h * (1 + a.cuello_alto)) * 2),
-                                   a.margen_cuello))
+                # 16-11 (HERRAMIENTA E): la geometría de cara/cuello vive en zonas.cajas_de_cara (la misma que usa el que ubica el sub:
+                # espacio_insert.medir_persona → mv_cara/texto_pantalla). La caja YuNet baja ~0,2×alto de MÁS del mentón: «cara» a 0,85;
+                # 07-10: el CUELLO sale de la CARA (franja ~0,7×ancho), no de rembg (llegaba a los hombros: subs sobre el pecho, falsos)
+                cajas_cara += Z.cajas_de_cara(caras_g[-1], a.cuello_alto, a.margen_cara, a.margen_cuello)
         mini = None
         if lab_res is None:
             mini = _mini(src)
@@ -1002,6 +1101,8 @@ def main():
                     # adentro; sin cara detectada, alto de cabeza ≈ 1,25 × ancho de la parte alta
                     dentro = [f for f in caras_g if hb[0] - 20 <= (f[0] + f[2]) / 2 <= hb[2] + 20
                               and hb[1] - 20 <= (f[1] + f[3]) / 2 <= hb[3]]
+                    if not Z.cabeza_es_de_persona(hb, caras_g, pieza_con_cara):   # 16-11: vaso/mano/objeto de una persona que SÍ tiene cara en la muestra
+                        continue
                     if a.verbose_split:
                         print(f"   cabeza t={t:.1f} hb={[round(v) for v in hb]} caras={[[round(v) for v in f_] for f_ in caras_g]}")
                     if dentro:
@@ -1179,7 +1280,7 @@ def main():
     print(f"===== {video.name} · {a.desde:.1f}-{hasta:.1f} s · paso {a.paso} · {muestras} cuadros "
           f"({con_texto} con texto) · {'ASS ' + str(len(ass)) + ' ev' if ass else 'sin ASS'} · "
           f"{'con base' if base else 'sin base'} · rembg {n_cada + n_borde + n_vencida} (cada {a.rembg_cada}: {n_cada} · "
-          f"bordes: {n_borde} · caché vencida: {n_vencida}) · {time.time() - t_ini:.0f} s")
+          f"bordes: {n_borde} · caché vencida: {n_vencida}) · OCR: sin {n_ocr_salteado[0]} · banda {n_ocr_banda[0]} · de {len(prep)} · {time.time() - t_ini:.0f} s")
     print(_resumen_vision())
     for m_ in visto_msgs:
         print("   " + m_)

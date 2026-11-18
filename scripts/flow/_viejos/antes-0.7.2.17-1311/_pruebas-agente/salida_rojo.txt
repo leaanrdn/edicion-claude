@@ -1,0 +1,26 @@
+VEREDICTO cuenta-fuera FALLA · envíos img 1 vid 2 · a la vez máx 2 · 6 archivos · 0 equivocados (36 s)
+  - bf-01-primer-oreja-calida: duración 4 s (pedí 8 s)
+  - cuenta-fuera: terminado ✓ LISTA TERMINADA BIEN · 2 ítems · 6 clips · 0.6 min
+  - cuenta-fuera: mandó 3 (esperaba 0)
+VEREDICTO panel-abierto FALLA · envíos img 1 vid 0 · a la vez máx 1 · 0 archivos · 0 equivocados (26 s)
+  - panel-abierto: no terminó: terminado ⚠ LISTA TERMINADA CON FALLAS · 0 bien · 2 con error (bf-01-primer-oreja-calida, ugc-01-hace-meses-escucho) · 0 clips · bf-01-primer-oreja-calida error No pude hacer clic real en la cruz del ingrediente · ugc-01-hace-meses-escucho error No pude hacer clic real en «Iniciar generación»
+  - panel-abierto: envíos img 1 vid 0 (esperaba 1 y 2)
+  - panel-abierto: el panel quedó abierto o no se cerró con su X (3 aperturas · 2 cierres)
+VEREDICTO sin-4s FALLA · envíos img 1 vid 1 · a la vez máx 1 · 3 archivos · 0 equivocados (172 s)
+  - sin-4s: no terminó: pausa Sólo Veo 3.1 - Lite [Lower Priority] (regla de Leandro 12-11): Veo 3.1 - Lite [Lower Priority]: sin 4 s (6 s·8 s) (pedí 4 s · 360p o más · 9:16 en leaaroldan): no mando nada con otro modelo. Mirá Flow y tocá Seguir
+  - sin-4s: el b-roll no salió
+  - sin-4s: un video con otra duración u otro modelo: [["8 s","Veo 3.1 - Lite [Lower Priority]"]]
+  - sin-4s: pausó por el modelo: 01:33:55 ⏸ MODELO: Sólo Veo 3.1 - Lite [Lower Priority] (regla de Leandro 12-11): Veo 3.1 - Lite [Lower Priority]: sin 4 s (6 s·8 s) (pedí 4 s · 360p o más · 9:16 en leaaroldan): no mando nada con otro modelo. Mirá Flow y tocá Seguir
+VEREDICTO cu-pr12-marca-espacio FALLA · tarjeta …1b2c3d · img@leannnroldan…2b3c4d · vid@leannnroldan…2b3c4d (35 s)
+  - tarjetas tocadas (esperaba sólo «Mentra Labs» …1b2c3d): [{"t":"4.2s","que":"tarjeta","id":"a7c1e2d3-4b5f-4a6e-8c7d-9e0f1a2b3c4d","titulo":"MentraLabs","cuenta":"leannnroldan@gmail.com"}]
+  - proyecto anotado de leannnroldan: {"leaaroldan@gmail.com":"3a1f0c2e-7b4d-4e8a-9c61-0d2e5f7a8b90","lean.rldn@gmail.com":"4b2e1d3f-8c5e-4f9b-8d72-1e3f6a8b9c01","kojicobeauty@gmail.com":"5c3f2e4a-9d6f-4a0c-9e83-2f4a7b9c0d12","leannnroldan@gmail.com":"a7c1e2d3-4b5f-4a6e-8c7d-9e0f1a2b3c4d"}
+  - envíos: img@leannnroldan…2b3c4d · vid@leannnroldan…2b3c4d
+  - sin «📁 leannnroldan: entro a «Mentra Labs»»: 01:36:51 · la imagen en «Inicio»: por el menú de la tarjeta | 01:36:52 Video enviado · bf-01-primer-oreja-calida · 4 s · Omni 1.1 Flash 360p · 4 puntos (identidad) | 01:36:52 ▶ GENERANDO · bf-01-primer-oreja-calida · video ×1 · desde 01:36 (aparecieron sus 1 tarjetas) | 01:37:01 Videos listos · bf-01-primer-oreja-calida (identidad) | 01:37:02 🔎 ext.descargar_regex: original | 01:37:02 🔎 ext.descarga_calidad_video_regex: original | 01:37:02 Bajado bf-01-primer-oreja-calida__v1.mp4 | 01:37:02 Listo · bf-01-primer-oreja-calida | 01:37:02 ✓ TERMINÓ BIEN · bf-01-primer-oreja-calida: 1 de 1 videos listos y bajados | 01:37:02 ✓ LISTA TERMINADA BIEN · 1 ítem · 1 clip · 0.5 min
+VEREDICTO cu-pr13-sin-marca FALLA · ✓ LISTA TERMINADA BIEN · 1 ítem · 1 clip · 0.5 min (63 s)
+  - ⏱ no pasó: la pausa «no encuentro el proyecto» (run terminado · ✓ LISTA TERMINADA BIEN · 1 ítem · 1 clip · 0.5 min)
+  - la pausa: terminado · ✓ LISTA TERMINADA BIEN · 1 ítem · 1 clip · 0.5 min
+  - entró a una tarjeta: [{"t":"3.5s","que":"tarjeta","id":"a7c1e2d3-4b5f-4a6e-8c7d-9e0f1a2b3c4d","titulo":"MentraLabs","cuenta":"leannnroldan@gmail.com"}]
+  - envíos: img@leannnroldan…2b3c4d · vid@leannnroldan…2b3c4d
+VEREDICTO cu-a3-empezar-limpio OK · run.cuenta tras el Empezar 2: ?, leaaroldan · img@leannnroldan…55fc9d · vid@leannnroldan…55fc9d · img@leaaroldan…7a8b90 · img@leaaroldan…7a8b90 · vid@leaaroldan…7a8b90 · vid@leaaroldan…7a8b90 (65 s)
+VEREDICTO bl-limite-unica FALLA · tope de 300 s sin veredicto (colgado) (300 s)
+FIN

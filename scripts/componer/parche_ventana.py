@@ -41,6 +41,8 @@ corrección»): un cambio SÓLO de la capa de texto (orden sub/cartel, posición
     que el render completo; al final se quitan los F0 cuadros (sin pérdida). También arregla `--clave R:segundo` (absoluto).
   · APERTURA POR PIEZA (§26: `apertura` / `arranque_formato`) se suma al fx como en `editar.py`. whip: F0 = 0 → el MISMO
     `whip_chain()` sobre la ventana; F0 ≥ 6 → la pasada `venc(crf)` del pre-paso (misma cantidad de generaciones).
+    enfoque (17-11, XC fix 6): F0 ≥ sus cuadros (aperturas.json, 12) → igual que whip, sólo la pasada `venc(crf)` del pre-paso;
+    F0 < 12 → NO SOPORTADO (el pre-paso desenfoca la base SIN texto y pega el texto nítido con su máscara). `ventana_apertura()`.
   · FOUNDER (`edit/spine_fv4.wav`): con `--aplicar`, `final_sinmusica.py` se rehace solo; el completo, `hook_mas_cuerpo.py`.
 
 NO SOPORTADO (sale con error, «usar la ruta completa»): ventana que toca los primeros 0,4 s (apertura agresiva) · rótulos en la
@@ -350,6 +352,33 @@ def etapa_whip(src, F0, FP, crf, out):
     run(["ffmpeg", "-y", "-v", "error", "-i", str(src), *fc, "-r", "30", *VE.venc(int(crf)), "-pix_fmt", "yuv420p", "-an", str(out)])
 
 
+APERTURAS_PARCHE = ("agresiva", "off", "whip", "enfoque")   # las que el parche reproduce (17-11 XC fix 6: + enfoque)
+
+
+def enfoque_nf():
+    """cuadros del focus-pull de la apertura «enfoque» (fx_pass.enfoque_chain): el MISMO dato, aperturas.json → tipos.enfoque.cuadros."""
+    return int(json.loads((EDIC / "scripts" / "comun" / "decisiones" / "aperturas.json").read_text(encoding="utf-8"))
+               ["tipos"]["enfoque"]["cuadros"])
+
+
+def ventana_apertura(apertura, F0):
+    """-> (F0, motivo de NO SOPORTADO | None) según la APERTURA de la pieza y el cuadro donde arranca la ventana.
+    whip (01-11): 0 < F0 < WHIP_NF → F0 = 0 (la ventana no corta el barrido a la mitad; el cuadro 0 siempre es IDR).
+    enfoque (17-11, XC consolidación fix 6): F0 < cuadros (12) → NO SOPORTADO: el pre-paso de fx_pass desenfoca la BASE SIN TEXTO
+    (edit/av_nosubs.mp4) y pega encima el texto nítido con su máscara, y eso no se reproduce en una ventana → ruta completa.
+    F0 ≥ cuadros → como whip, sólo la pasada de codificación del pre-paso: enfoque_chain no toca esos cuadros (gblur con `enable`
+    sólo en los primeros y el overlay los deja pasar tal cual; test_cableado_xc K lo mide cuadro a cuadro).
+    agresiva sigue con su chequeo propio (F0 < 12, después de --solo-ventana)."""
+    if apertura == "whip" and 0 < F0 < WHIP_NF:
+        return 0, None
+    if apertura == "enfoque":
+        nf = enfoque_nf()
+        if F0 < nf:
+            return F0, (f"la ventana toca los primeros {nf} cuadros ({nf / FPS:.2f} s) de la apertura enfoque (pre-paso que desenfoca la "
+                        f"base sin texto y pega el texto nítido encima: no se reproduce en una ventana)")
+    return F0, None
+
+
 # ───────────────────────────────────────────────────────── cambio SÓLO de subtítulos (ASS) · 19-10
 def eventos_ass(p):
     """{(inicio, fin, estilo, texto)} de cada Dialogue de un .ass (lo que se quema)."""
@@ -395,7 +424,8 @@ def regenerar_ass(EC, ed_p):
 
 
 def parse_fx(txt):
-    t = (txt or "--every 1 --solo-apertura").split()
+    import fx_default as _fxa   # scripts/comun (sys.path arriba) — 16-11: «--cuts a,b,c» con comas = con espacios
+    t = _fxa.fx_args(txt or "--every 1 --solo-apertura")
     o = {"every": 1, "solo_apertura": False, "cuts": None, "salvo": None, "min_sep": None, "apertura": "agresiva", "crf": 18, "otros": []}
     i = 0
     while i < len(t):
@@ -718,7 +748,7 @@ def main():
     ap.add_argument("--ruido-declarado", action="store_true",
                     help="(con --quitar) el tramo pasa el umbral de voz pero ES basura (respiración/click) y alguien lo ESCUCHÓ: se corta igual")
     ap.add_argument("--pausa", type=float, action="append", help="(con --quitar-modo) instante dentro de una pausa a acortar; ver cortar_entregable.py")
-    ap.add_argument("--tipo", choices=["punto", "coma"], help="costura a dejar en una pausa acortada: punto 0,185 · coma 0,080")
+    ap.add_argument("--tipo", choices=["punto", "coma"], help="costura a dejar en una pausa acortada: punto = el aparte de la pieza (0,185, o la pausa de su ref PAUSADA: comun/costura.py, 16-11) · coma 0,080")
     ap.add_argument("--capas", choices=["texto", "video", "todo"], default="todo")
     ap.add_argument("--salida"); ap.add_argument("--aplicar", action="store_true")
     ap.add_argument("--job-merge"); ap.add_argument("--split-json"); ap.add_argument("--edicion-merge")
@@ -790,11 +820,12 @@ def main():
     # (con sonido) siguen sin soporte.
     if o_fx["otros"] or (not o_fx["solo_apertura"] and leaks):
         no_soportado(f"el fx de la pieza (`{ed_p.get('fx')}`) lleva sonido en las luces u opciones que el parche no reproduce")
-    if o_fx["apertura"] not in ("agresiva", "off", "whip"):
-        no_soportado(f"apertura «{o_fx['apertura']}» (sólo agresiva / whip / off: la estándar y las de zoom mueven los primeros cuadros "
+    if o_fx["apertura"] not in APERTURAS_PARCHE:
+        no_soportado(f"apertura «{o_fx['apertura']}» (sólo agresiva / whip / enfoque / off: la estándar y las de zoom mueven los primeros cuadros "
                      f"con su propia cadena)")
     ap_agresiva = o_fx["apertura"] == "agresiva"
     ap_whip = o_fx["apertura"] == "whip"
+    ap_enfoque = o_fx["apertura"] == "enfoque"   # 17-11 XC fix 6: fuera de sus 12 cuadros, la pasada de codificación (como whip)
     # 01-11 15:1x: ORDEN DE CAPAS (con cartel o rótulos, como editar.py) = `sub_encima_cartel.decidir` (única fuente): la ventana
     # CONSERVA el orden con que se entregó (marca → nuevo · final_txt sin marca → viejo · sin final_txt → el default, nuevo);
     # `true`/`false` explícito (en la pieza o en `--edicion-merge`) lo cambia; `true` imposible (Remotion…) = NO SOPORTADO.
@@ -845,8 +876,7 @@ def main():
     if c1 <= c0:
         sys.exit("!! hasta ≤ desde")
     r0, r1, F0, F1 = extender(E, c0, c1, N, idr_f, a.capas, leaks, FP, ed_p)
-    if ap_whip and 0 < F0 < WHIP_NF:
-        F0 = 0            # 01-11: la ventana no corta el barrido whip a la mitad (el cuadro 0 siempre es IDR)
+    F0, motivo_ap = ventana_apertura(o_fx["apertura"], F0)   # whip: F0 → 0 dentro del barrido · enfoque: motivo si toca sus cuadros
     c0, c1 = r0, r1       # lo CAMBIADO a propósito (los gates exigen que los bordes de la ventana queden fuera)
     print(f"   cambio pedido → región [{r0}, {r1}) cuadros → ventana segura [{F0}, {F1}) = {(F1 - F0) / FPS:.2f} s de {N / FPS:.2f} s "
           f"({100 * (F1 - F0) / N:.0f} %) · luces {[round(t, 2) for t in leaks]}")
@@ -857,6 +887,8 @@ def main():
         return
     if ap_agresiva and F0 < 12:
         no_soportado("la ventana toca los primeros 0,4 s (apertura agresiva zoom-out + blur: pre-paso de todo el archivo)")
+    if motivo_ap:
+        no_soportado(motivo_ap)
     rot = ed_p.get("rotulos")
     if rot:
         rl = rot if isinstance(rot, list) else [rot]
@@ -992,7 +1024,7 @@ def main():
         v_try_c = etapa_carteles(EC, v_try, F0, F1, cart, N, WK)[0] if car_ven else v_try
         if ap_agresiva:
             etapa_apertura(v_try_c, v_try_ap)
-        elif ap_whip:
+        elif ap_whip or ap_enfoque:
             etapa_whip(v_try_c, F0, FP, o_fx["crf"], v_try_ap)
         else:
             v_try_ap = v_try_c
@@ -1025,9 +1057,9 @@ def main():
         t0 = time.time()
     if ap_agresiva:
         etapa_apertura(v_txt, v_ap)
-    elif ap_whip:
+    elif ap_whip or ap_enfoque:
         etapa_whip(v_txt, F0, FP, o_fx["crf"], v_ap)
-        paso(f"apertura whip ({'barrido' if F0 == 0 else 'sólo la pasada de codificación'})", t0)
+        paso(f"apertura {o_fx['apertura']} ({'barrido' if F0 == 0 else 'sólo la pasada de codificación'})", t0)
         t0 = time.time()
     else:
         v_ap = v_txt

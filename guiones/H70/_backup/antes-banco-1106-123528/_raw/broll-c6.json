@@ -1,0 +1,242 @@
+[
+ {
+  "id": "c6-P01-HOMBRE-LIVING-BN",
+  "titulo": "hombre serio en el sillón de su living",
+  "para": "c6 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 70 años sentado en el sillón de su living, mira hacia un costado, no mira a cámara, serio y preocupado. Pelo corto castaño oscuro teñido, buzo negro. no text.",
+  "veo": "Handheld shot. He sits motionless looking aside, then slowly lifts a hand toward his ear. No dialogue.",
+  "nota": "S07 plano 1 · 0,0-1,8 s · pip · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: hook, el que sufre el problema con la médica recortada encima → acá: el hombre que vive el zumbido. NOTA DE EDICIÓN: tratamiento blanco y negro; la médica del a-roll recortada abajo a la izquierda (pip sobre el fondo); cartel rojo con caja arriba = TEXTO HOOK «Te dijeron que el zumbido en el oído es por la edad», 0-2,3 s. En la ref el fondo era un jardín; acá interior (ver CHOQUES)."
+ },
+ {
+  "id": "c6-P02-OIDO-PENUMBRA",
+  "titulo": "primer plano del oído del hombre en penumbra",
+  "para": "c6 [HOOK]",
+  "org": "derivada de c6-P01-HOMBRE-LIVING-BN",
+  "estilo": "ACTING",
+  "nanobanana": "Sobre «c6-P01-HOMBRE-LIVING-BN»: primer plano del oído del hombre de perfil, en penumbra, el resto del cuadro oscuro.",
+  "veo": "Handheld shot. Slow drift closer to the ear in dim light. No dialogue.",
+  "nota": "S07 plano 2 · 1,8-2,3 s · pip · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: del hombre al oído, lleva la mirada a lo que se va a mostrar → acá: igual, el oído de quien sufre. = MISMO HOMBRE del P01. NOTA DE EDICIÓN: mismo cartel rojo del hook y la médica recortada abajo a la izquierda."
+ },
+ {
+  "id": "c6-P06-3D-VASITOS-POCA-SANGRE",
+  "titulo": "3D oído con vasitos finos y poca sangre",
+  "para": "c6 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte del oído interno con vasitos rojos muy finos y angostos por los que pasa apenas un hilo de sangre, tejido beige, fondo oscuro. no text.",
+  "veo": "Push in. Thin red vessels in the inner ear carry only a faint trickle of blood. No dialogue.",
+  "nota": "S07 plano 6 · 8,2-10,5 s · pantalla completa · VIDEO. Función en la ref: mostrar por dentro la zona donde está el problema → acá: los vasitos que le llevan sangre al oído y lo poco que le llega. NOTA DE EDICIÓN: flecha roja señalando los vasitos (toma de Gonza)."
+ },
+ {
+  "id": "c6-P07-HOMBRE-MANO-OREJA",
+  "titulo": "hombre con la mano en la oreja, gesto de dolor",
+  "para": "c6 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 70 años de perfil, sentado, con la mano contra la oreja y los ojos cerrados, molesto, mueca de dolor. Pelo corto castaño oscuro teñido, campera azul. Piel con arrugas. no text.",
+  "veo": "Handheld shot. He presses his hand against his ear and winces. No dialogue.",
+  "nota": "S07 plano 7 · 10,5-12,3 s · pantalla completa · VIDEO. Función en la ref: el momento del dolor → acá: el momento del zumbido que le dijeron que es por la edad. = MISMO HOMBRE del P01 (otra ropa: campera azul, como la ref)."
+ },
+ {
+  "id": "c6-P08-HOMBRE-ALMOHADA",
+  "titulo": "hombre acostado de costado con la oreja en la almohada",
+  "para": "c6 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 70 años acostado de costado en la cama de día, la oreja sobre la almohada, no mira a cámara, resignado y agotado. Remera gris. Piel con arrugas. no text.",
+  "veo": "Handheld shot. He lies still on the pillow, eyes open, then blinks slowly. No dialogue.",
+  "nota": "S07 plano 8 · 12,3-12,9 s · pantalla completa · VIDEO. Función en la ref: cansancio de convivir con el zumbido → acá: la resignación de «te dijeron que te acostumbres». = MISMO HOMBRE del P01."
+ },
+ {
+  "id": "c6-P10-HOMBRE-VENTANA-NOCHE",
+  "titulo": "hombre de noche junto a la ventana con la mano en la oreja",
+  "para": "c6 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 70 años de pie junto a la ventana de su dormitorio de noche, mano en la oreja, no mira a cámara, angustiado; luz de velador. Remera gris. no text.",
+  "veo": "Handheld shot. He stands by the window at night, hand over his ear, shoulders tense. No dialogue.",
+  "nota": "S07 plano 10 · 15,6-16,8 s · pantalla completa · VIDEO. Función en la ref: el zumbido que no se va de noche → acá: «te tenés que acostumbrar» y sigue ahí. = MISMO HOMBRE del P01. En la ref el cuadro muestra la ciudad de noche tras el vidrio; acá sólo interior (ver CHOQUES)."
+ },
+ {
+  "id": "c6-P16-HOMBRE-BANO-CEPILLO",
+  "titulo": "hombre en el baño cepillándose con la mano en la oreja",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 70 años de pie en el baño frente al espejo, se cepilla los dientes con una mano y con la otra se toca la oreja, agobiado, no mira a cámara. Remera gris. no text.",
+  "veo": "Handheld shot. He brushes his teeth, presses his hand against his ear and frowns. No dialogue.",
+  "nota": "S07 plano 16 · 26,0-26,8 s · pantalla completa · VIDEO. Función en la ref: el zumbido en lo cotidiano de todos los días → acá: la edad no lo explica, lo vive igual que cualquiera de setenta. = MISMO HOMBRE del P01 (remera gris igual). El P18 de la ref es la misma escena: no se repite."
+ },
+ {
+  "id": "c6-P45-MANOS-RADIO",
+  "titulo": "manos encienden una radio",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de mujer girando la perilla de una radio portátil apagada sobre la mesa de la cocina; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. A hand turns the knob and the radio lights up. No dialogue.",
+  "nota": "S07 plano 45 · 89,8-90,7 s · pantalla completa · VIDEO. Función en la ref: tapar el zumbido con un sonido (solución que no sirve) → acá: «lo tapás con la radio». Sólo manos, POV, sobre superficie. Plano de otro lugar de la ref reubicado por función."
+ },
+ {
+  "id": "c6-P46-MANOS-VENTILADOR",
+  "titulo": "dedo prende un ventilador en el velador de noche",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en un dormitorio de noche, el dedo sobre el botón de un ventilador de mesa apagado en el velador; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. Her finger presses the button and the fan blades start spinning. No dialogue.",
+  "nota": "S07 plano 46 · 90,7-92,3 s · pantalla completa · VIDEO. Función en la ref: tapar el zumbido de noche con un aparato (presionar el botón en la penumbra) → acá: «o con el ventilador». Sólo manos, de noche, luz de velador. Plano de otro lugar de la ref reubicado por función."
+ },
+ {
+  "id": "c6-P44-HOMBRE-DESPIERTO-CAMA",
+  "titulo": "hombre despierto en la cama de noche",
+  "para": "c6 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 70 años acostado boca arriba en la cama de noche, despierto, tapado hasta el pecho, mira a cámara, agobiado. Pelo corto castaño oscuro teñido, remera gris. no text.",
+  "veo": "Handheld shot. He lies awake in bed, blinks slowly and exhales heavily. No dialogue.",
+  "nota": "S07 plano 44 · 88,9-89,8 s · pip (según análisis; el cuadro se ve lleno: confirmar con caja_sobre_aroll) · VIDEO. Función en la ref: la persona que sigue despierta a pesar de las soluciones → acá: «y el ruido sigue ahí» (señor de 70 despierto = TOMA para Mentra de Gonza). = MISMO HOMBRE del P01."
+ },
+ {
+  "id": "c6-P19-3D-OIDO-SANO-AZUL",
+  "titulo": "3D cóclea con luz azul",
+  "para": "c6 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cóclea en espiral del oído con luz azul eléctrica brillante recorriéndola, tejido azul oscuro alrededor, fondo oscuro. no text.",
+  "veo": "Push in. Blue electric light pulses through the coiled cochlea. No dialogue.",
+  "nota": "S07 plano 19 · 31,4-34,6 s · pantalla completa · VIDEO. Función en la ref: mostrar por dentro el sistema que se explica → acá: el oído por dentro cuando se dice «se puede revertir». Azul, distinto de los 3D rojos."
+ },
+ {
+  "id": "c6-P47-HOJAS-GINKGO",
+  "titulo": "hojas de ginkgo biloba con gotas",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de hojas de ginkgo biloba verdes en forma de abanico con gotas de rocío sobre una rama, luz natural, nadie en cuadro. no text.",
+  "veo": "Macro static shot. Water droplets slide slowly down fan-shaped ginkgo leaves. No dialogue.",
+  "nota": "S07 plano 47 · 92,2-94,2 s · pantalla completa · VIDEO. Función en la ref: mostrar el ingrediente que se nombra → acá: el ginkgo biloba de Mentra («tiene ginkgo biloba»). Misma función, mismo objeto porque nuestro texto nombra el ginkgo."
+ },
+ {
+  "id": "c6-P48-3D-CAPILARES-NARANJA",
+  "titulo": "3D capilares llevando sangre hacia el oído",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: capilares finos y ramificados junto a la cóclea con glóbulos rojos fluyendo hacia el oído interno, tonos anaranjados, fondo oscuro. no text.",
+  "veo": "Push in. Red blood cells flow along the fine capillaries toward the inner ear. No dialogue.",
+  "nota": "S07 plano 48 · 94,2-95,9 s · pantalla completa · VIDEO. Función en la ref: la sangre que llega al oído → acá: «hace que le llegue más sangre al oído» (3D con sangre llegando, toma de Gonza). NOTA DE EDICIÓN: flecha roja en el sentido del flujo."
+ },
+ {
+  "id": "c6-P70-3D-TORRENTE-DORADO",
+  "titulo": "3D torrente de sangre con partículas doradas",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: arteria cortada a lo largo con glóbulos rojos y partículas doradas avanzando en el torrente de sangre, tono rojo y ámbar, fondo oscuro. no text.",
+  "veo": "Push in. Red blood cells and golden particles stream forward through the artery. No dialogue.",
+  "nota": "S07 plano 70 · 133,1-138,1 s · pip (3D con la médica recortada abajo a la derecha) · VIDEO. Función en la ref: la sangre fluye mejor gracias al ingrediente → acá: «y así el zumbido va bajando». NOTA DE EDICIÓN: la médica del a-roll recortada abajo a la derecha. En la ref dura 5 s; acá se usa el tope de edición."
+ },
+ {
+  "id": "c6-P74-3D-CABEZA-RAYOS-X",
+  "titulo": "3D cabeza en rayos X con el oído interno en rojo",
+  "para": "c6 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza humana de perfil en rayos X azul traslúcido con el oído interno resaltado en rojo brillante que se aclara, fondo azul oscuro. no text.",
+  "veo": "Push in. The red glow inside the ear fades gently as the head turns slightly. No dialogue.",
+  "nota": "S07 plano 74 · 142,8-145,5 s · pantalla completa · VIDEO. Función en la ref: el oído por dentro, zona a proteger → acá: el zumbido va bajando, tengas la edad que tengas. Rojo que se apaga, distinto de los otros 3D."
+ },
+ {
+  "id": "c6-P91-MUJER-CAMA-DESCANSADA",
+  "titulo": "mujer durmiendo tranquila en la cama",
+  "para": "c6 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 70 años acostada durmiendo tranquila en la cama de noche, de costado, ojos cerrados, tapada con el acolchado, no mira a cámara, serena. Pelo castaño claro teñido, pijama celeste. no text.",
+  "veo": "Handheld shot. She sleeps peacefully, a slow breath moves the blanket. No dialogue.",
+  "nota": "S07 plano 91 · 175,1-176,2 s · pantalla completa · VIDEO. Función en la ref: alivio, amanecer sin el zumbido (en la ref despierta) → acá: «a las dos semanas dormís mejor» (señora de 70 durmiendo tranquila = TOMA para Mentra de Gonza; la ref la muestra despertando descansada y manda Gonza). = MISMA MUJER del P85."
+ },
+ {
+  "id": "c6-P92-MUJER-PERFIL-SERENA",
+  "titulo": "primer plano de mujer serena de perfil",
+  "para": "c6 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de mujer argentina 70 años de perfil, sentada, ojos hacia abajo, no mira a cámara, serena y tranquila. Pelo castaño claro teñido hasta los hombros, aros. Piel con arrugas. no text.",
+  "veo": "Handheld shot. She breathes out slowly with a calm, peaceful expression. No dialogue.",
+  "nota": "S07 plano 92 · 176,2-177,5 s · pantalla completa · VIDEO. Función en la ref: la calma cuando el pensamiento deja de ser el zumbido → acá: «al mes el zumbido afloja muchísimo». = MISMA MUJER del P85."
+ },
+ {
+  "id": "c6-P89-MUJER-SILLON-MANTA",
+  "titulo": "mujer relajada en el sillón con una manta",
+  "para": "c6 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 70 años sentada en un sillón del living, tapada con una manta, mira hacia un costado, no mira a cámara, relajada y tranquila. Cárdigan beige. no text.",
+  "veo": "Handheld shot. She sits quietly under the blanket, relaxed, her gaze drifting aside. No dialogue.",
+  "nota": "S07 plano 89 · 170,9-172,9 s · pantalla completa · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: quedarse tranquila sin que el tono mande → acá: el zumbido aflojó, vida cotidiana en calma. = MISMA MUJER del P85."
+ },
+ {
+  "id": "c6-P29-HOMBRE-BORDE-CAMA-NOCHE",
+  "titulo": "hombre sentado al borde de la cama de noche con la mano en la oreja",
+  "para": "c6 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 70 años sentado al borde de la cama de noche, mano en la oreja, mira a cámara, angustiado; luz de velador. Remera gris. no text.",
+  "veo": "Handheld shot. He sits on the edge of the bed at night, hand over his ear, sighing. No dialogue.",
+  "nota": "S07 plano 29 · 58,0-59,0 s · pantalla completa · VIDEO (en la ref es foto con zoom: zoom en edición). Función en la ref: la noche con el pitido → acá: «esta noche te vas a acostar con el mismo pitido». = MISMO HOMBRE del P01. El P25 de la ref no se usa (misma función)."
+ },
+ {
+  "id": "c6-P79-MANOS-FRASCO-MENTRA",
+  "titulo": "manos sostienen el frasco Mentra",
+  "para": "c6 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sostienen el frasco de gotero Mentra sobre la mesa de la cocina, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. Hands lift the Mentra bottle toward the camera and turn it slightly. No dialogue.",
+  "nota": "S07 plano 79 · 152,8-155,6 s · pip (el recuadro es el P79b) · VIDEO. Función en la ref: producto en mano en la oferta → acá: frasco Mentra en mano en «probalo». NOTA DE EDICIÓN: recuadro redondo con el 3D (P79b) abajo a la izquierda, sobre el frasco. Manos de la misma mujer del P85."
+ },
+ {
+  "id": "c6-P79b-3D-PIP-ESPIRAL-ROSA",
+  "titulo": "3D cóclea rosa y azul (recuadro del frasco)",
+  "para": "c6 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cóclea en espiral con luz rosa y azul girando suavemente, tejido oscuro alrededor, fondo oscuro. no text.",
+  "veo": "Push in. The cochlea spiral glows pink and blue and turns slowly. No dialogue.",
+  "nota": "S07 plano 79 · 152,8-155,6 s · recuadro circular sobre el P79 · VIDEO. Función en la ref: el 3D del oído dentro de un círculo sobre el producto → acá: lo mismo sobre el frasco Mentra. NOTA DE EDICIÓN: recorte circular abajo a la izquierda del P79. Clip extra: es un insert."
+ },
+ {
+  "id": "c6-P80-MANOS-BILLETES",
+  "titulo": "manos con un fajo de billetes",
+  "para": "c6 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de mujer sostienen un fajo de billetes de pesos argentinos sobre una mesa; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. Hands slowly fan out a stack of banknotes. No dialogue.",
+  "nota": "S07 plano 80 · 155,6-156,1 s · pantalla completa · VIDEO. Función en la ref: la garantía, se devuelve la plata → acá: «te vamos a devolver todo el dinero». Euros de la ref → pesos argentinos. El P81 de la ref (misma escena) no se usa."
+ },
+ {
+  "id": "c6-P82-BILLETES-PILA",
+  "titulo": "billetes apilados y una mano que los acomoda",
+  "para": "c6 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Macro de una pila de billetes de pesos argentinos sobre una mesa de madera, una mano los acomoda; no mira a cámara, sólo la mano en cuadro. no text.",
+  "veo": "Macro static shot. A hand squares a small stack of banknotes on the table. No dialogue.",
+  "nota": "S07 plano 82 · 158,0-158,5 s · pantalla completa · VIDEO. Función en la ref: remate de la garantía → acá: «sin excusas». Otro encuadre y otra acción que el P80."
+ },
+ {
+  "id": "c6-P85-MUJER-FRASCO-MESA",
+  "titulo": "mujer sentada mirando el frasco Mentra",
+  "para": "c6 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 70 años sentada a la mesa, sostiene el frasco de gotero Mentra y lo mira; el frasco llena medio cuadro, no mira a cámara, serena. Cárdigan beige.",
+  "veo": "Handheld shot. She studies the Mentra bottle in her hand, then nods slightly. No dialogue.",
+  "nota": "S07 plano 85 · 162,5-163,8 s · pantalla completa · VIDEO. Función en la ref: la persona con el producto lista para probarlo → acá: frasco Mentra en mano al cierre, «tocá el link». Es la MUJER de referencia de P79, P89, P91 y P92."
+ }
+]

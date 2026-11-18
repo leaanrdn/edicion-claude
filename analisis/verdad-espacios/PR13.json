@@ -1,0 +1,181 @@
+{
+ "ref": "PR13",
+ "n_planos": 47,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "cuarto luminoso presentador",
+   "elementos": [
+    "pilar blanco",
+    "ventana",
+    "pared clara"
+   ],
+   "planos": [
+    1,
+    4,
+    7,
+    8,
+    14,
+    16,
+    17,
+    20,
+    22,
+    24,
+    29,
+    39,
+    45
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "interior gris",
+   "elementos": [
+    "pared gris",
+    "madera"
+   ],
+   "planos": [
+    2
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "mesa junto a ventana",
+   "elementos": [
+    "mesa de madera",
+    "ventana"
+   ],
+   "planos": [
+    5
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "parque con cancha",
+   "elementos": [
+    "valla verde",
+    "árboles",
+    "piso adoquinado"
+   ],
+   "planos": [
+    6
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "cuarto con puerta",
+   "elementos": [
+    "pared beige",
+    "puerta de madera"
+   ],
+   "planos": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "cuarto gris gorra",
+   "elementos": [
+    "pared gris"
+   ],
+   "planos": [
+    13
+   ]
+  },
+  {
+   "id": "G",
+   "lugar": "dormitorio cama blanca",
+   "elementos": [
+    "almohadas",
+    "sábanas blancas"
+   ],
+   "planos": [
+    27,
+    28
+   ]
+  },
+  {
+   "id": "H",
+   "lugar": "cuarto con espejo",
+   "elementos": [
+    "espejo",
+    "cómoda"
+   ],
+   "planos": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "I",
+   "lugar": "calle arbolada",
+   "elementos": [
+    "camino",
+    "árboles"
+   ],
+   "planos": [
+    41
+   ]
+  }
+ ],
+ "sin_espacio": [
+  3,
+  15,
+  18,
+  19,
+  21,
+  23,
+  25,
+  26,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  40,
+  42,
+  43,
+  44,
+  46,
+  47
+ ],
+ "dudosos": [
+  {
+   "plano": 2,
+   "razon": "fondo gris/marrón sin ancla; podría ser E/F"
+  },
+  {
+   "plano": 11,
+   "razon": "mancuernas, puerta; podría ser E"
+  },
+  {
+   "plano": 13,
+   "razon": "cuarto gris, podría ser E"
+  },
+  {
+   "plano": 25,
+   "razon": "mesada blanca borrosa con producto; podría ser A"
+  },
+  {
+   "plano": 30,
+   "razon": "primer plano, fondo borroso; podría ser H o G"
+  },
+  {
+   "plano": 32,
+   "razon": "producto sobre mesa de madera con cuarto borroso"
+  },
+  {
+   "plano": 5,
+   "razon": "mesa+ventana podría ser A"
+  },
+  {
+   "plano": 16,
+   "razon": "insert de producto sobre presentador (fondo A)"
+  }
+ ],
+ "notas": "Presentador en A; muchos testimonios de personas distintas (stock) cada uno en su cuarto."
+}

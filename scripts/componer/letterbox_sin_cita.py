@@ -2,13 +2,18 @@
 """letterbox.py — formato LETTERBOX por tramo (25-10, de analisis/refs-edicion-2026-10-23/fabricado/_scripts/g2_letterbox.py).
 
     python scripts/componer/letterbox.py <edit/> [--tramo T0 T1] [--ventana-y 430] [--ventana-alto 1100] [--crop-y N]
-        [--difuminado 130] --cita "TEXTO" --fuente <ttf> [--cita-renglones auto|1|2|3] [--cita-pct 75]
+        [--difuminado 130|0] --cita "TEXTO" --fuente <ttf> [--cita-renglones auto|1|2|3] [--cita-pct 75]
         [--zoom T0 T1 F [seco|mantener]] ... [--ancla-y 0.70] [--barras blancas|negras]
+        [--formato 1x1] [--fondo negro|blanco|desenfocado]
 
 El cuadro YA COMPUESTO de `edit/av_nosubs.mp4` (a-roll + b-roll puestos) se recorta/encuadra en una VENTANA 1080×<alto> al centro
 (`--ventana-y` = su borde de arriba en el video 1080x1920; `--crop-y` = de qué y del cuadro original sale la ventana, default 330:
 cabeza con aire arriba; a escala 1,0, nunca se achica a la persona → `aroll_escala`), BARRAS arriba y abajo y el borde de la
-ventana DIFUMINADO al color de la barra (`--difuminado` px, rampa^1,5). La CITA queda FIJA en la barra de ARRIBA durante todo el tramo
+ventana DIFUMINADO al color de la barra (`--difuminado` px, rampa^1,5; `0` = BARRAS LISAS, borde recto: 17-11, D10, sólo letterbox;
+la rampa sale de `letterbox.degrade_ventana`, compartida). RECUADRO 1:1 y `--fondo negro|blanco|desenfocado` (17-11 tarde,
+Leandro: «que sea 1x1 el recuadro sin barras» · «Las tres. Cada una es una variante»): MISMOS flags, geometría, crop-y medido,
+columnas negras y fondo que letterbox.py (los importa: `args_ventana`, `resolver_formato`, `preparar_cuadro`, `ventana`,
+`componer`, `brillo_con_contraste`); ver su docstring. La CITA queda FIJA en la barra de ARRIBA durante todo el tramo
 (centro del hueco y=0↔ventana; el renglón más largo al `--cita-pct` % del ancho). `--cita-renglones auto` elige 1-3 renglones para que
 el bloque entre en 60 % de la barra.
 BARRAS (27-10, Leandro, reglas/FOUNDER-GRABACION-REAL.md § Formato LETTERBOX — PISA el «bordes negros» del 23-10): default
@@ -33,6 +38,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from letterbox import (degrade_ventana, args_ventana, resolver_formato, sin_comillas, preparar_cuadro,  # noqa: E402
+                       ventana, componer, brillo_con_contraste, FONDO_BRILLO, FONDO_SIGMA)
+# 17-11: el borde ventana↔barra, el recuadro 1:1 y el fondo son UNO con letterbox.py (forma de cards_detras.py)
 
 sys.stdout.reconfigure(encoding="utf-8")
 W, H = 1080, 1920
@@ -155,21 +165,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("edit")
     ap.add_argument("--tramo", nargs=2, type=float, metavar=("T0", "T1"))
-    ap.add_argument("--ventana-y", type=int, default=430)
-    ap.add_argument("--ventana-alto", type=int, default=1100)
-    ap.add_argument("--crop-y", type=int, default=330)
-    ap.add_argument("--difuminado", type=int, default=130)
+    args_ventana(ap)
     ap.add_argument("--cita", default="")
     ap.add_argument("--fuente", default="")
     ap.add_argument("--cita-renglones", default="auto")
     ap.add_argument("--cita-pct", type=float, default=75.0)
     ap.add_argument("--zoom", nargs="+", action="append", metavar="T0 T1 F [seco|mantener]")
     ap.add_argument("--ancla-y", type=float, default=0.70)
-    ap.add_argument("--barras", choices=("blancas", "negras"), default="blancas",
-                    help="blancas (default, 27-10) = barras blancas + cita negra #1A1A1A sin caja · negras = lo de antes")
-    a = ap.parse_args()
-    blancas = a.barras == "blancas"
-    fondo = 255.0 if blancas else 0.0
+    a = resolver_formato(ap.parse_args())
+    blancas = a.fondo == "blanco"
+    if a.formato and a.cita.strip():
+        a.cita = sin_comillas(a.cita)
     edit = Path(a.edit).resolve()
     av, pre = edit / "av_nosubs.mp4", edit / "av_nosubs_preletterbox.mp4"
     if (edit / "av_nosubs_sin_zoom.mp4").exists() and not pre.exists():
@@ -190,6 +196,8 @@ def main():
     WY, WH, G = a.ventana_y, a.ventana_alto, a.difuminado
     if WY + WH > H:
         sys.exit("ERROR: la ventana se sale del cuadro")
+    if G < 0:
+        sys.exit("ERROR: --difuminado va de 0 (barras lisas, borde recto) para arriba")
     zooms = []
     for z in a.zoom or []:
         modo = z[3] if len(z) > 3 else "prog"
@@ -198,6 +206,8 @@ def main():
     cap = cv2.VideoCapture(str(pre))
     n_tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     t0, t1 = (a.tramo if a.tramo else (0.0, 1e9))
+    # 1:1 / desenfocado: crop-y medido, columnas negras, escala base (sin flags nuevos: 0, 1.0, {})
+    lados, s0, extra = preparar_cuadro(a, edit, pre, t0, min(t1, n_tot / fps))
     # cita
     if a.cita.strip():
         capa, cen_tinta, tam, lineas = cita_capa(a.cita, a.fuente, a.cita_pct, WY, a.cita_renglones, negra=blancas)
@@ -205,12 +215,16 @@ def main():
         capa, cen_tinta, tam, lineas = np.zeros((2, 2, 4), np.uint8), 1.0, 0, [""]
     cx = (W - capa.shape[1]) // 2
     cy = int(round(WY / 2.0 - cen_tinta))  # centro de la tinta = centro del hueco 0 <-> ventana
-    # degradé de la ventana
-    grad = np.ones((WH, 1), np.float32)
-    ramp = np.linspace(0, 1, G) ** 1.5
-    grad[:G, 0] = ramp
-    grad[-G:, 0] = ramp[::-1]
+    # degradé de la ventana (G = 0 → barras lisas)
+    grad = degrade_ventana(WH, G)
     ay = WH * a.ancla_y
+    brillo = FONDO_BRILLO
+    if a.fondo == "desenfocado":
+        c_med = None
+        if tam:   # con cita: el brillo baja hasta que el titular mida ≥ 4,5
+            brillo, c_med = brillo_con_contraste(pre, t0, min(t1, n_tot / fps), capa, cx, cy, WY, WH, grad, ay, a.crop_y, s0, lados)
+        extra.update({"fondo_sigma_px": FONDO_SIGMA, "fondo_brillo": brillo,
+                      "contraste_medido": round(c_med, 2) if c_med is not None else None})
     tmp = av.with_suffix(".tmp_lb.mp4")
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", f"{fps}", "-i", "-",
                             "-i", str(pre), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "14", "-preset", "medium",
@@ -222,16 +236,8 @@ def main():
             break
         t = i / fps
         if t0 <= t < t1:
-            s = escala_en(t, zooms)
-            M = np.float32([[s, 0, W / 2 - s * W / 2], [0, s, ay - s * (a.crop_y + ay)]])
-            win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-            if blancas:      # barra blanca y el borde de la ventana difuminado a BLANCO
-                out = np.full((H, W, 3), 255, np.uint8)
-                g3 = grad[:, :, None]
-                out[WY:WY + WH] = (win.astype(np.float32) * g3 + fondo * (1 - g3)).astype(np.uint8)
-            else:            # lo de antes, cuadro a cuadro
-                out = np.zeros((H, W, 3), np.uint8)
-                out[WY:WY + WH] = (win.astype(np.float32) * grad[:, :, None]).astype(np.uint8)
+            win = ventana(fr, escala_en(t, zooms) * s0, a.crop_y, ay, WH)
+            out = componer(fr, win, WY, WH, grad, a.fondo, brillo, lados)
             pegar(out, capa, cx, cy)
         else:
             out = fr
@@ -248,6 +254,12 @@ def main():
                 ImageFont.truetype(a.fuente, tam).getlength(x) for x in lineas) / W, 1) if tam else 0), "zooms": zooms,
             "barras": a.barras, "cita_color": "#1A1A1A" if blancas else "#FFFFFF",
             "contraste": "17,4:1 (#1A1A1A/blanco)" if blancas else "21:1 (blanco/negro)"}
+    if a.nuevo:   # 17-11: sólo con --formato/--fondo (sin ellos el json queda idéntico a antes)
+        info.update({"formato": a.formato, "fondo": a.fondo, **extra})
+        if a.fondo == "desenfocado":
+            c_med = extra.get("contraste_medido")
+            info["contraste"] = (f"{c_med:.1f}:1 medido (blanco con nube / desenfocado ×{brillo})".replace(".", ",", 1)
+                                 if c_med is not None else ("sin cita" if not tam else "no medible"))
     (edit / "_letterbox.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK -> {av} · {i} cuadros · barras {a.barras} · cita {tam}px {info['cita_color']} {len(lineas)} renglón(es) al "
           f"{info['cita_ancho_pct']} % · centro barra abajo y={info['centro_barra_abajo']}")

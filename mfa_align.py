@@ -141,7 +141,8 @@ def importar(proy):
     print(f"importados: {n} transcripts en {dst}")
 
 # ---------------------------------------------------------------- integrar / revertir
-ANCLA = ("corte", "corté", "córte", "cortá", "corta")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from comun.ancla import es_ancla  # noqa: E402  (12-11: UNA regla del ancla; «…se queda corta» al final no es ancla)
 
 def integrar(proy, tol=0.25):
     """Pisa edit/transcripts/ con los de MFA, dejando SIEMPRE backup en transcripts_whisper/.
@@ -174,7 +175,7 @@ def integrar(proy, tol=0.25):
             continue
         # el ancla viene de Whisper, que la detecta de forma tolerante
         wl = [w for w in W["words"] if w.get("text", "").strip()]
-        if wl and wl[-1]["text"].strip().lower().strip(".,!?¡¿ ") in ANCLA:
+        if wl and es_ancla(wl, len(wl) - 1):
             M["words"] = M["words"] + [wl[-1]]
             M["text"] = M["text"] + " " + wl[-1]["text"]
         orig.write_text(json.dumps(M, ensure_ascii=False, indent=1), encoding="utf-8")

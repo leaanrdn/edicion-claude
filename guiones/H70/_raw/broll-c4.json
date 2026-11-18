@@ -1,0 +1,114 @@
+[
+ {
+  "id": "c4-P04-VENTILADOR-TAPA",
+  "titulo": "el ventilador apagado y el pitido que sigue",
+  "para": "c4 [DOLOR 1/2]",
+  "tramo": "y lo único que hago es taparlo. Cuando me apagás, el pitido sigue ahí",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, el ventilador con cara y aspas paradas, gesto de culpa, junto a una almohada; ondas rojas de pitido flotan sobre ella; dormitorio de noche, fondo oscuro. no text.",
+  "veo": "Push in. The fan's blades slow to a stop while red sound waves keep floating over the pillow. No dialogue.",
+  "nota": "S03 plano 4 · 7,6-14,9 s · insert · VIDEO. Función en la ref: el personaje explica qué hace en el oído → acá: el ventilador explica que sólo tapa el pitido y que al apagarlo sigue ahí. Composición insert como la ref (escena arriba, la mesa del frasco asoma abajo); luz dorada en el corte de salida como la ref. Clip único de ~7 s: se recorta al largo del renglón."
+ },
+ {
+  "id": "c4-P06-NUBE-OIDO",
+  "titulo": "la nube se acomoda junto al oído",
+  "para": "c4 [DOLOR 2/2]",
+  "tramo": "Soy lo que te dijeron todos cuando nada te sirvió",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: oído humano en primer plano, una nube gris animada con cara se acomoda cómoda junto al canal del oído; ondas rojas de pitido a su alrededor, fondo oscuro. no text.",
+  "veo": "Push in. The gray cloud settles comfortably beside the ear canal as red sound waves pulse around it. No dialogue.",
+  "nota": "S03 plano 6 · 15,5-22,1 s · pantalla completa · VIDEO. Función en la ref: el personaje cuenta su función dentro del oído (calma los nervios) → acá: la nube instalada en el oído que te hace creer que el pitido es para siempre. Línea de luz dorada al final como la ref."
+ },
+ {
+  "id": "c4-P07-NUBE-DORMIDA",
+  "titulo": "la nube dormida en el canal del oído",
+  "para": "c4 [DOLOR 2/2]",
+  "tramo": "y te hago creer que es para siempre",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: canal del oído visto por dentro, una nube gris animada con cara dormida flotando, un pulso azul débil y apagado, fondo oscuro. no text.",
+  "veo": "Push in. The sleeping gray cloud drifts inside the ear canal, a faint blue pulse fading. No dialogue.",
+  "nota": "S03 plano 7 · 22,1-22,7 s · pantalla completa · VIDEO. Función en la ref: flash de remate de la escena del personaje (dormido, pulso) → acá: remate de la resignación (la nube se queda dormida). Corte con luz como la ref."
+ },
+ {
+  "id": "c4-P08-GINKGO-EMPUJA",
+  "titulo": "la hoja de ginkgo empuja la nube fuera del oído",
+  "para": "c4 [PRODUCTO 1/2]",
+  "tramo": "Y yo soy el ginkgo biloba, y vengo a decirte que el zumbido en el oído se puede revertir",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, una hoja de ginkgo verde dorado con cara y bracitos empuja a una nube gris fuera de un oído; fondo oscuro. no text.",
+  "veo": "Push in. The ginkgo leaf character pushes the gray cloud out of the ear with determined effort. No dialogue.",
+  "nota": "S03 plano 8 · 22,7-29,6 s · pantalla completa · VIDEO. Función en la ref: nuevo personaje se presenta y dice qué hace → acá: el ginkgo se presenta y viene a revertir el zumbido (toma del cliente). Voz en off del ginkgo. El ícono de silencio sobre el nervio de la ref no se genera."
+ },
+ {
+  "id": "c4-P09-GINKGO-GUINO",
+  "titulo": "primer plano de la hoja de ginkgo guiñando",
+  "para": "c4 [PRODUCTO 1/2]",
+  "tramo": "Hago que le llegue más sangre al oído",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: primer plano de una hoja de ginkgo animada con cara que guiña un ojo, brillo dorado alrededor y bracitos levantados, fondo oscuro. no text.",
+  "veo": "Push in. The ginkgo leaf winks and sparkles of golden light bloom around it. No dialogue.",
+  "nota": "S03 plano 9 · 29,6-30,2 s · pantalla completa · VIDEO. Función en la ref: flash del siguiente personaje antes de explicar («Soy») → acá: el ginkgo anuncia cómo actúa (más sangre al oído)."
+ },
+ {
+  "id": "c4-P10-GINKGO-VASOS",
+  "titulo": "los vasos del oído se llenan de rojo brillante",
+  "para": "c4 [PRODUCTO 1/2]",
+  "tramo": "y así ese ruido se va bajando",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, una hoja de ginkgo con cara junto a una cóclea; los vasos sanguíneos del oído se llenan de sangre roja brillante; fondo oscuro. no text.",
+  "veo": "Push in. Bright red blood fills the tiny vessels around the ginkgo leaf, glowing. No dialogue.",
+  "nota": "S03 plano 10 · 30,2-37,5 s · split horizontal · VIDEO. Función en la ref: el personaje explica su acción (microcirculación, limpia la estática) → acá: el ginkgo hace llegar más sangre al oído y el ruido baja (toma del cliente: vasos rojos brillantes). Split en la ref: arriba el personaje en la cóclea, abajo los vasos, línea dorada en el medio; se arma en edición con este clip. 7 s: se recorta."
+ },
+ {
+  "id": "c4-P11-VASO-FLUJO",
+  "titulo": "la sangre fluye por un vaso del oído",
+  "para": "c4 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: primer plano de un vaso sanguíneo del oído interno por el que fluye sangre roja con destellos dorados y pequeñas partículas de luz, fondo oscuro. no text.",
+  "veo": "Push in. Red blood flows steadily through the vessel with golden sparkles. No dialogue.",
+  "nota": "S03 plano 11 · 37,5-38,0 s · pantalla completa · VIDEO. Función en la ref: flash de remate entre personajes → acá: remate visual de «el ruido se va bajando» antes de la línea de tiempos. Corte con luz como la ref.",
+  "lugar": "oído interno"
+ },
+ {
+  "id": "c4-P12-GINKGO-CALMA",
+  "titulo": "el ginkgo sereno en un oído en calma",
+  "para": "c4 [PRODUCTO 2/2]",
+  "tramo": "A las dos semanas ya dormís mucho mejor. Al mes el zumbido te afloja muchísimo, y a los tres meses la mayoría ya vive con mucho menos zumbido en el oído",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: una hoja de ginkgo animada con cara serena flota dentro del oído interno en calma; las ondas rojas de pitido se desvanecen, vasos rojos tranquilos, fondo oscuro. no text.",
+  "veo": "Push in. The red sound waves fade as the ginkgo leaf smiles calmly inside the ear. No dialogue.",
+  "nota": "S03 plano 12 · 38,0-45,4 s · pantalla completa · VIDEO. Función en la ref: personaje explica la protección y el silencio que vuelve → acá: resultado gradual, oído que se calma. NOTA DE EDICIÓN: barra de progreso con 3 hitos «2 semanas · 1 mes · 3 meses» en el tercio inferior (la ref tiene una barra «biological synergy»). La voz es el Frasco (a-roll), el clip va a pantalla completa. Se recorta a ~8 s.",
+  "lugar": "oído interno",
+  "cambia": "hoja de ginkgo animada con cara serena flota, las ondas rojas de pitido se desvanecen"
+ },
+ {
+  "id": "c4-P13-VENTILADOR-NUBE",
+  "titulo": "el ventilador y la nube resignados juntos",
+  "para": "c4 [OFERTA 1/2]",
+  "tramo": "Si no hacés nada, esta noche vas a tener el mismo pitido de siempre",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personajes animados estilo Pixar, un ventilador y una nube gris con cara, sentados juntos y resignados frente a una almohada; ondas rojas de pitido arriba, fondo oscuro. no text.",
+  "veo": "Push in. The fan and the gray cloud sit together, shoulders slumped, red sound waves still pulsing. No dialogue.",
+  "nota": "S03 plano 13 · 45,4-45,9 s · pantalla completa · VIDEO. Función en la ref: flash donde se juntan los personajes → acá: lo que pasa si no hacés nada, el mismo pitido esta noche (ventilador y nube juntos, nada cambia). Corte corto sobre el Frasco que habla; luz como la ref. OTRO ESPACIO"
+ },
+ {
+  "id": "c4-P14-GINKGO-FESTEJA",
+  "titulo": "el ginkgo festeja con los vasos rojos",
+  "para": "c4 [OFERTA 2/2]",
+  "tramo": "y si vos no notás que baja, te vamos a devolver todo el dinero sin excusas",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, una hoja de ginkgo con cara feliz abre los brazos junto a vasos rojos brillantes y un oído en silencio, destellos dorados, fondo oscuro. no text.",
+  "veo": "Push in. The ginkgo leaf opens its arms happily as golden sparkles drift around the ear. No dialogue.",
+  "nota": "S03 plano 14 · 45,9-51,0 s · pantalla completa · VIDEO. Función en la ref: los personajes juntos traen el silencio de vuelta (cierre feliz) → acá: alivio si tocás el link (te devolvemos la plata si no baja). Sólo el ginkgo (único activo nombrado). La voz es el Frasco."
+ }
+]

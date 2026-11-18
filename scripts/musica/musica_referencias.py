@@ -12,8 +12,11 @@ Hace, por cada video de `<tanda>/_referencias/`:
   1. separa la voz (Mel-RoFormer `voz`, el de `aislar_voz.py`);
   2. clasifica la pista sin voz por tramos de 10 s con AST (AudioSet, clase «Music» ≥ 0,30). ⛔ NO por volumen:
      jj1 sin voz da −26 LUFS y es ruido de ambiente (medido R68: con música 0,42-0,87 · sin 0,01-0,13);
-  3. con música → `MUSIC/referencias/<RNN>-<ref>.wav`; si la música ocupa < 50 % de los tramos sale
-     «⚠ PARCIAL» (R68-jj6: sólo 0-10 s; el resto es hum/rumble que quedaría bajo toda la pieza) → decidir con Leandro;
+  3. con música → `MUSIC/referencias/<RNN>-<ref>.wav`; si la música ocupa < 50 % de los tramos es «⚠ PARCIAL»
+     (R68-jj6: sólo 0-10 s; el resto es hum/rumble que quedaría bajo toda la pieza) → 16-11 (Leandro, H77 ad1/ad5
+     «quitalo»): la pieza va SIN música de fondo (`piezas[p] = ""`). La regla vive UNA vez en
+     `scripts/comun/musica_ref_pendiente.pista_de_ref` (umbral: `scripts/comun/decisiones/musica_ref.json`);
+     test `scripts/verificar/test_musica_ref_parcial.py`;
   4. --identificar → además qué canción es (Shazam, 45 s, `identificar_musica.py`).
 Escribe `<tanda>/_referencias/_musica.json` con referencias y PIEZAS: el número de la referencia = el de la
 pieza (jj3 → ad3), salvo `--mapa`. `editar.py` lo LEE: sin `"music"` propio de la pieza, usa ése, y avisa
@@ -58,6 +61,8 @@ def main():
     # caché GLOBAL por contenido (05-10): una referencia ya medida en otra renovada trae su entrada y su pista
     sys.path.insert(0, str(RAIZ / "scripts" / "comun"))
     import ref_cache
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from comun import musica_ref_pendiente as MRP  # 16-11: qué música le toca a cada pieza (parcial → "")
     if not a.rehacer:
         try:
             ref_cache.restaurar_tanda(refs_dir, [p for p in refs if p.suffix.lower() in ref_cache.VIDEOS])
@@ -113,8 +118,8 @@ def main():
         res[ref.stem] = r
         txt = "SIN MÚSICA (ruido/ambiente)" if not con else (
             f"MÚSICA {r['archivo']} en {len(con_t)}/{len(tramos)} tramos"
-            + (f" ⚠ PARCIAL: sólo {', '.join(f'{x:.0f}-{y:.0f}s' for x, y in con_t)} — el resto es ruido; "
-               "decidir con Leandro" if r["parcial"] else ""))
+            + (f" ⚠ PARCIAL: sólo {', '.join(f'{x:.0f}-{y:.0f}s' for x, y in con_t)} — el resto es ruido → "
+               "la pieza va SIN música de fondo (Leandro 16-11)" if r["parcial"] else ""))
         print(f"   → {txt}" + (f" · {r.get('cancion')}" if r.get("cancion") else ""))
 
     if a.mapa:
@@ -125,17 +130,19 @@ def main():
             m = re.search(r"(\d+)$", stem)
             if m:
                 mapa[f"ad{int(m.group(1))}"] = stem
-    piezas = {p: res[r]["archivo"] for p, r in mapa.items() if r in res and res[r]["musica"]}
+    # 16-11: la ref PARCIAL ya no pone su pista entera de cama: piezas[p] = "" = sin música de fondo (Leandro H77)
+    piezas = MRP.piezas_musica({"referencias": res, "mapa": mapa})
     sin = sorted(p for p, r in mapa.items() if r in res and not res[r]["musica"])
 
     salida.write_text(json.dumps({
         "_comentario": "musica_referencias.py — pieza → música de SU referencia sin voz (Leandro 30-09). "
-                       "Lo lee editar.py. Piezas sin música: monton/ por tono.",
+                       "Lo lee editar.py. Piezas sin música: monton/ por tono. Ref PARCIAL → \"\" = sin música "
+                       "de fondo (Leandro 16-11; comun/musica_ref_pendiente.pista_de_ref).",
         "tanda": nombre, "referencias": res, "mapa": mapa, "piezas": piezas, "sin_musica": sin,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{salida}")
     for p, f in sorted(piezas.items()):
-        print(f"   {p} ← {f}")
+        print(f"   {p} ← {f or 'SIN música de fondo (ref parcial, Leandro 16-11)'}")
     if sin:
         print(f"   {', '.join(sin)}: referencia SIN música → monton/ por tono")
     try:

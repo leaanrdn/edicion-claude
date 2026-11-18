@@ -70,7 +70,9 @@ TOPE_COBERTURA = 0.35            # v3 = 31 %
 # El ancla de recorte de la casa y cómo la oye Whisper. NO es contenido: es un marcador de fin
 # ([[corte-ancla-recorte]]). Sin sacarla, el selector la propone DENTRO de un combo y la palabra
 # «Corte» termina impresa en el cuadro — que es peor que un subtítulo mal, porque el combo es grande.
-ANCLA = {"corte", "corté", "córte", "cortó", "curte", "korte", "courting", "cording", "quarting"}
+# 12-11: QUÉ es ancla = `scripts/comun/ancla.py` (UNA regla; «courting/cording/quarting» viven ahí).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from comun.ancla import es_ancla  # noqa: E402
 
 def load(p):
     j = json.load(open(p, encoding="utf-8"))
@@ -82,7 +84,7 @@ def load(p):
                           "e": float(w.get("e", w.get("end", 0)))})
     # se saca sólo si está en las DOS últimas palabras: «courting» es una palabra real del inglés
     # y en el medio de una frase puede ser contenido de verdad.
-    while out and re.sub(r"[^\w]", "", norm(out[-1]["t"])) in ANCLA and len(out) > 2:
+    while out and len(out) > 2 and es_ancla(out, len(out) - 1):
         out.pop()
     return out
 

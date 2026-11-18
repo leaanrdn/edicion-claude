@@ -30,6 +30,13 @@ VERDE = "#2E7D32"     # ■ PRODUCTO MENTRA (13-10)
 MARCA_RE = re.compile(r"<br/><font size=[67] color='(?:" + "|".join((VIOLETA, NARANJA, VERDE)) + r")'>.*?</font>")
 PERSONA_RE = re.compile(r"\b(hombre|mujer|m[eé]dico|m[eé]dica|doctor|doctora|var[oó]n|se[nñ]ora|se[nñ]or)\b[^.;]{0,40}?\b(\d{2})\s*a[nñ]os",
                         re.I)
+# ⛔⛔ Leandro 06-11: «al entender que una persona es la misma en un clip b-roll, debe por lo menos verse la cabeza. he
+# visto veces que promptear 'misma persona' para un clip que es solo close-up manos producto». Un B-ROLL sin cabeza en
+# cuadro (manos, oído, POV, «sólo la mano en cuadro») NO lleva ■ MISMA PERSONA (ni entra en «vuelve en»): sin esa marca
+# `avatar_a_adjuntar.py` tampoco le pega el avatar. Los BLOQUES A-ROLL (POV) siguen como estaban (13-10).
+SIN_CABEZA_RE = re.compile(r"\bPOV\b|s[oó]lo (?:la |las |su |sus )?(?:mano|manos|oreja|o[ií]do|pies?)\b|"
+                           r"close-?up (?:de )?(?:la |las |su |sus )?manos?\b|no se ve la cara|\bsin (?:la )?cara\b|"
+                           r"primer plano (?:de|del) (?:la |las |el |su |sus )?(?:manos?|o[ií]do|oreja|pies?|boca)\b", re.I)
 SEXO = {"hombre": "H", "medico": "H", "médico": "H", "doctor": "H", "varon": "H", "varón": "H", "señor": "H", "senor": "H",
         "mujer": "M", "medica": "M", "médica": "M", "doctora": "M", "señora": "M", "senora": "M"}
 
@@ -71,16 +78,31 @@ def _avatar(v):
     return av[0] if av else (None, None)
 
 
+def _foto_frasco(tanda):
+    """07-11: ¿la tanda va con la etiqueta dictada + foto adjunta (H74+)? Sin dato o sin el módulo → no."""
+    if not tanda:
+        return False
+    try:
+        sys.path.append(str(Path(__file__).resolve().parents[1] / "comun"))
+        import etiqueta_mentra
+        return etiqueta_mentra.aplica(tanda)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _marca(color, texto):
     return f"<br/><font size=7 color='{color}'><b>■ {texto}</b></font>"
 
 
-def marcar_video(v):
+def marcar_video(v, tanda=None):
     """Marca las filas de b-roll (y de BLOQUES A-ROLL POV) de UNA pieza. -> lista de ids marcados.
     13-10 (Leandro: «sin tener nada más en cuenta que no sea una misma particular persona, producto Mentra, derivada»):
-    tres marcas y nada más — ■ DERIVADA (violeta) · ■ MISMA PERSONA (naranja) · ■ PRODUCTO MENTRA (verde)."""
+    tres marcas y nada más — ■ DERIVADA (violeta) · ■ MISMA PERSONA (naranja) · ■ PRODUCTO MENTRA (verde).
+    07-11 (H74+, `tanda`): la verde suma «· adjuntá la foto del frasco» — la etiqueta va dictada en el prompt
+    y la foto oficial adjunta (scripts/comun/etiqueta_mentra.py)."""
+    foto = _foto_frasco(tanda)
     avs = _avatares(v)        # 12-10: sin a-roll (POV de R75 c3-c4) igual se marcan las DERIVADAS
-    filas = []
+    filas, previas = [], {}
     for s in v["secciones"]:
         # 12-10 (Leandro, R75 c3/c4): «marca el plano con indicaciones de 'derivada' con color» — los BLOQUES A-ROLL POV
         # (madre + derivadas con audioline) también llevan la marca; antes sólo la tenía el b-roll.
@@ -88,26 +110,35 @@ def marcar_video(v):
         if not s.get("tabla") or not (t_sec.startswith("B-ROLL") or t_sec.startswith("BLOQUES A-ROLL (POV")):
             continue
         for fila in s["tabla"]["rows"]:
+            # 03-11: pieza SIN prompt de avatar (doc de LO QUE FALTA con el a-roll ya generado: su «PROMPT DE IMAGEN»
+            # no está) → no hay contra qué comparar: la marca MISMA PERSONA que ya traía la fila se conserva
+            if not avs:
+                previas[id(fila)] = "".join(m.group(0) for m in MARCA_RE.finditer(fila[0]) if "MISMA PERSONA" in m.group(0))
             fila[0] = MARCA_RE.sub("", fila[0])
             # el id es la 1.ª negrita que no es el número «BLOQUE 3» / «B-ROLL 5» (13-10)
             ident = next((x for x in re.findall(r"<b>([^<]+)</b>", fila[0])
                           if not re.match(r"(BLOQUE|B-ROLL) \d+$", x)), "")
-            nb = re.search(r"Nanobanana:</b>\s*(.*?)(?:<br/>|$)", fila[1])
+            # 03-11: el doc de LO QUE FALTA (v8+) tiene 3 columnas «plano · oración · prompts» y la nota en la casilla
+            # plano; leer fila[1] (= la oración) dejaba nb vacío y BORRABA todas las marcas → se busca la celda.
+            celda_nb = next((c for c in fila[1:] if "Nanobanana:" in c), fila[1])
+            nb = re.search(r"Nanobanana:</b>\s*(.*?)(?:<br/>|$)", celda_nb)
             nb = nb.group(1) if nb else ""
-            nota = _txt(fila[1].rsplit("<i>", 1)[1]) if "<i>" in fila[1] else ""
+            celda_i = next((c for c in fila[1:] if "<i>" in c), fila[0] if "<i>" in fila[0] else "")
+            nota = _txt(celda_i.rsplit("<i>", 1)[1]) if celda_i else ""
             filas.append((t_sec, fila, ident, _txt(nb), nota))
     # 13-10: la madre de un POV (a-roll sin «Sobre») es una persona más contra la que se compara (R75-c3 P04b = P01)
     for t_sec, _, ident, nb, _ in filas:
         if t_sec.startswith("BLOQUES A-ROLL (POV") and not nb.startswith("Sobre «") and persona(nb):
             avs.append((persona(nb), ident))
     ids = [f[2] for f in filas]
+    sin_cab = {ident for t_sec, _, ident, nb, _ in filas if t_sec.startswith("B-ROLL") and SIN_CABEZA_RE.search(nb)}
     # misma persona DECLARADA en la nota del plano: «Misma mujer que P07 (misma ropa)» · «= misma mujer de P07»
     de = {}
     for _, _, ident, nb, nota in filas:
         m = re.search(r"\bmism[oa]s?\s+(?:mujer|hombre|persona|manos|señora|señor|chica|chico)\b[^.]{0,40}?"
                       r"\b(?:c\d+-)?(P\d+[a-z]?)\b", nota, re.I)
         org = m and next((x for x in ids if x != ident and x.split("-")[1:2] == [m.group(1)]), None)
-        if org and not nb.startswith("Sobre «"):
+        if org and not nb.startswith("Sobre «") and ident not in sin_cab and org not in sin_cab:
             de[ident] = org
     vuelve = {}
     for a, org in de.items():
@@ -124,8 +155,12 @@ def marcar_video(v):
         else:
             p = persona(nb)
             hit = next(((sx, nm) for (sx, ed), nm in avs if p and nm != ident and p[0] == sx and abs(p[1] - ed) <= 2), None)
-            if ident in de:
+            if ident in sin_cab:
+                pass      # 06-11: sin cabeza en cuadro no hay «misma persona» (ver SIN_CABEZA_RE)
+            elif ident in de:
                 fila[0] += _marca(NARANJA, f"MISMA PERSONA que «{de[ident]}»")
+            elif previas.get(id(fila)):
+                fila[0] += previas[id(fila)]
             elif hit:
                 fila[0] += _marca(NARANJA, f"MISMA PERSONA que «{hit[1]}»" if hit[1] in ids else
                                   "MISMA PERSONA que el a-roll")
@@ -133,14 +168,14 @@ def marcar_video(v):
                 fila[0] += _marca(NARANJA, "MISMA PERSONA: vuelve en " + ", ".join(f"«{x}»" for x in vuelve[ident]))
         titulo = _txt(antes.split("<font", 1)[0])      # no cortar en «entra en»: «frasco Mentra en la mesada» lo contiene
         if re.search(r"\bMentra\b", nb + " " + titulo) or nb.startswith("ENDCARD"):
-            fila[0] += _marca(VERDE, "PRODUCTO MENTRA")
+            fila[0] += _marca(VERDE, "PRODUCTO MENTRA" + (" · adjuntá la foto del frasco" if foto else ""))
         if fila[0] != antes:
             marcados.append(ident)
     return marcados
 
 
 def marcar(cfg):
-    return {v["n"]: marcar_video(v) for v in cfg["videos"]}
+    return {v["n"]: marcar_video(v, cfg.get("out") or cfg.get("titulo")) for v in cfg["videos"]}
 
 
 def main(argv):

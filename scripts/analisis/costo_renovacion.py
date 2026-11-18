@@ -78,9 +78,9 @@ MARCAS = [(k, re.compile(rx, re.I)) for k, rx in [
     ("GUION",       r"partir_10s|guiones/R\d{2}[^/\"]*/mentra-r\d+|banco-hooks|_RENOVACIONES"),
 ]]
 # (16-10) R<NN> viejo y H<NN> nuevo (un H pegado a «R<NN>-» o «FOUNDER-» es etiqueta, no tanda); se cuenta por nombre canon
-TANDA = re.compile(r"(?<![A-Za-z0-9])(?:R(\d{2})|(?<!R\d\d-)(?<!FOUNDER-)H(\d{2}))(?![0-9])", re.I)
+from tema_sesion import TANDA  # noqa: E402  — 18-11: fuente única (scripts/comun/tema_sesion.py), no una copia
 # Un pedido que habla de OTRA cosa sin nombrar tanda corta la herencia (si no, FOUNDER heredaba la última reno).
-OTRA_COSA = re.compile(r"\bFOUNDER\b|\blejo\d|\badh\d|\bGONZA\b|\bALEJO\b|videomm|zilvora|mimopet", re.I)
+from tema_sesion import OTRA_COSA  # noqa: E402  — 18-11: + HERRAMIENTA / XC / Cola Flow (la misma de costo_total_renovada y candados)
 AVISO = re.compile(r"^\s*(<task-notification|<agent-message|\[SYSTEM NOTIFICATION|Subagent hand-back|<system-reminder|<local-command|<command-)", re.I)
 
 

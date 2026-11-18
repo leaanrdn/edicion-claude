@@ -82,8 +82,7 @@ def modo_ocr(spec_path):
         import tamano_texto as tt
         TT_CACHE.mkdir(parents=True, exist_ok=True)
         ref = Path(spec["ref"])
-        ls = tt.lineas(str(ref), spec["fps"], TT_CACHE / f"{ref.stem}_{int(spec['ref_hasta'])}.ocr.json",
-                       spec["ref_hasta"])
+        ls = tt.lineas_ref(ref, spec["fps"], TT_CACHE, spec["ref_hasta"])   # 16-11: sólo su texto de edición, la caché del gate
         out["ref"] = tt.resumen(ls)
     if spec.get("pngs"):
         from rapidocr_onnxruntime import RapidOCR
@@ -418,6 +417,18 @@ def _es_con_cartel(p):
     return n.startswith(("final_txt", "final_rot", "final_fx")) or "FINAL CLAUDE" in str(p).replace("\\", "/")
 
 
+def _o_resuelta(o, edit):
+    """18-11 (HERRAMIENTA «sin rojo», H77 `--hasta HOOK_FIN`): `<SECCIÓN>_INI|_FIN` → segundos del armado con la MISMA función
+    que `editar.py` (`scripts/comun/marcadores_tiempo.py`); lo que no se puede resolver frena acá, no en un float()."""
+    if str(EDIC / "scripts") not in sys.path:
+        sys.path.insert(0, str(EDIC / "scripts"))
+    from comun import marcadores_tiempo as MT
+    r, faltan = MT.resolver(o, edit)
+    if faltan:
+        sys.exit(f"!! marcador de tiempo sin resolver en el cartel → {'; '.join(faltan)}")
+    return r
+
+
 # ─────────────────────────────────────────────────────────────── principal
 def resolver(a):
     tdir = tanda_dir(a.tanda)
@@ -440,11 +451,11 @@ def resolver(a):
         cv = pc.get("cartel")
         if isinstance(cv, list):
             for i, c in enumerate(cv):
-                o = str(c.get("opts", ""))
+                o = _o_resuelta(str(c.get("opts", "")), edit)
                 carteles.append({"texto": c["texto"], "desde": opt(o, "--desde", 0.0, float),
                                  "hasta": opt(o, "--hasta", 3.0, float), "opts": o, "idx": i})
         elif cv:
-            o = str(pc.get("cartel_opts", ""))
+            o = _o_resuelta(str(pc.get("cartel_opts", "")), edit)
             carteles.append({"texto": cv, "desde": opt(o, "--desde", 0.0, float),
                              "hasta": opt(o, "--hasta", 3.0, float), "opts": o, "idx": None})
     if a.texto:

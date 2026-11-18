@@ -79,7 +79,7 @@ const E = {
     await cargar({ ugc: 2, aLaVez: 1 });
     let a = null;
     let n0 = 0;
-    FLOW.alMenu = (t, n) => { if (n === 1) { n0 = TECLAS.length; a = aviso('status', 'Has alcanzado el límite de uso diario. Vuelve mañana.'); } };
+    FLOW.alMenu = (t, n) => { if (n === 1) { n0 = TECLAS.length; a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } };
     await panel('empezar');
     await hasta(() => a, 40e3, 'aviso puesto');
     if (!a) return '';
@@ -101,7 +101,13 @@ const E = {
     const exec = d.execCommand;
     d.execCommand = (cmd, ui, val) => { if (a) TEXTOS.push(cmd + ':' + String(val || '').slice(0, 20)); return exec(cmd, ui, val); };
     // el aviso sale con el último clic antes de escribir (cerrar los ajustes): el vigía apagado no lo ve, sólo un chequeo sincrónico
-    $('[aria-label="Activador de ajustes"]').addEventListener('click', () => { if (!a && $('#aj').hasAttribute('hidden')) { n0 = TECLAS.length; a = aviso('status', 'Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.'); } });
+    const alCerrar = () => { if (!a && $('#aj').hasAttribute('hidden')) { n0 = TECLAS.length; a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } };
+    if (!L.nueva) $('[aria-label="' + L.ajustes + '"]').addEventListener('click', alCerrar);
+    else {   // (0.7.0) es-419: el botón sólo ABRE y lo que cierra el panel es el clic en el FONDO de la capa → el aviso sale con ESE clic
+      let abierto = false;
+      d.addEventListener('click', () => { abierto = !$('#aj').hasAttribute('hidden'); }, true);
+      $('.cdk-overlay-backdrop').addEventListener('click', () => { if (abierto) alCerrar(); });
+    }
     await panel('empezar');
     await hasta(() => a, 40e3, 'aviso puesto');
     if (!a) return '';
@@ -131,11 +137,13 @@ const E = {
     const TEXTOS = [];
     const exec = d.execCommand;
     d.execCommand = (cmd, ui, val) => { if (a) TEXTOS.push(cmd + ':' + String(val || '').slice(0, 20)); return exec(cmd, ui, val); };
+    // (0.7.0) sondear busca el botón con buscarCss (querySelectorAll: el original «Reutilizar petición» primero y, si no está,
+    // el sustituto) en vez de querySelector: se vigilan los dos; el original va siempre primero, así que es el MISMO momento
     const qs = W.Element.prototype.querySelector;
-    W.Element.prototype.querySelector = function (s) {
-      if (!a && /Reutilizar/.test(String(s))) { n0 = TECLAS.length; a = aviso('status', 'Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.'); }
-      return qs.apply(this, arguments);
-    };
+    const qsa = W.Element.prototype.querySelectorAll;
+    const vigia = (s) => { if (!a && /Reutilizar/.test(String(s))) { n0 = TECLAS.length; a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } };
+    W.Element.prototype.querySelector = function (s) { vigia(s); return qs.apply(this, arguments); };
+    W.Element.prototype.querySelectorAll = function (s) { vigia(s); return qsa.apply(this, arguments); };
     await panel('seguir');
     await hasta(() => a, 90e3, 'empieza «Reutilizar petición»');
     if (!a) return '';
@@ -155,7 +163,7 @@ const E = {
     const TEXTOS = [];
     const exec = d.execCommand;
     d.execCommand = (cmd, ui, val) => { if (a) TEXTOS.push(cmd + ':' + String(val || '').slice(0, 20)); return exec(cmd, ui, val); };
-    $('[aria-label="Añadir ingredientes a ventana para peticiones"]').addEventListener('click', (e) => { if (e.__cdp && !a) { n0 = TECLAS.length; a = aviso('status', 'Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.'); } });
+    $('[aria-label="' + L.ingrediente + '"]').addEventListener('click', (e) => { if (e.__cdp && !a) { n0 = TECLAS.length; a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); } });
     await panel('empezar');
     await hasta(() => a, 60e3, 'aviso puesto al abrir la lista');
     if (!a) return '';

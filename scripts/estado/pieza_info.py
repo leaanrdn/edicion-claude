@@ -96,7 +96,11 @@ class Pieza:
             sys.exit(f"!! no existe {self.d}")
         self.cfg = leer(self.tanda / "_edicion.json")
         self.mapa = leer(self.tanda / "_mapa.json")
-        self.mref = leer(self.tanda / "_referencias" / "_musica.json").get("piezas", {})
+        # 16-11: misma regla que editar.Cfg (ref PARCIAL → "" = sin música de fondo; comun/musica_ref_pendiente)
+        if str(Path(__file__).resolve().parents[1]) not in sys.path:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/
+        from comun import musica_ref_pendiente as MRP
+        self.mref = MRP.piezas_musica(leer(self.tanda / "_referencias" / "_musica.json"))
         self.job = leer(self.ed / "job.json")
         self.sb = leer(self.d / "storyboard.json")
         self.split = leer(self.ed / "split.json")

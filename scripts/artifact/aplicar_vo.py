@@ -176,7 +176,10 @@ def traducir(T, p, C, D, sb, cfg, tl, avisos):
             else:
                 sb2["beats"][i]["clip"] = _clip_abs(rel)
                 sb2["beats"][i].pop("in", None)
-                res.append(f"beat {i}: clip {o['clip']} → {n['clip']} (sin `in`: el motor elige la entrada)")
+                # 07-11: espejo / mosaico / reuso_ref «como la ref» eran del clip VIEJO → con otro clip no se heredan
+                _fx = [k for k in ("espejo", "mosaico", "mosaico_in", "reuso_ref") if sb2["beats"][i].pop(k, None) is not None]
+                res.append(f"beat {i}: clip {o['clip']} → {n['clip']} (sin `in`: el motor elige la entrada)"
+                           + (f" · sin {', '.join(_fx)} (eran del clip anterior, «como la ref»)" if _fx else ""))
         elif n.get("in") is not None and o.get("in") is not None and abs(float(n["in"]) - float(o["in"])) > 0.005:
             sb2["beats"][i]["in"] = round(float(n["in"]), 3)
             res.append(f"beat {i}: entrada del clip {o['in']} → {n['in']}")

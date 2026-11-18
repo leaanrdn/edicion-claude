@@ -36,7 +36,8 @@ LOS PASOS (ámbito entre paréntesis):
     listar      (tanda)  el listado RECURSIVO: a-roll 8 s vs. b-roll 4 s
     transcribir (tanda)  Whisper medium
     anclar      (tanda)  normaliza el ancla «Corte» — PASO FIJO desde el relleno
-    qa_clips    (tanda)  guiones DISTINTOS vs. bloques
+    qa_clips    (tanda)  guiones DISTINTOS vs. bloques — UNA vez por set de clips; sus rojos (del clip/doc) van a
+                         <T>/_CLIPS-A-DECIDIR.md y NO frenan la pieza (14-11, scripts/comun/qa_clips_tanda.py)
     job         (pieza)  arma edit/job.json          [protegido: ver --rehacer-job]
     build       (pieza)  spine -> av_nosubs.mp4 + timeline.json
     cortes      (pieza)  qa_cortes hasta 0 muerde · 0 chasquido
@@ -134,6 +135,8 @@ _SV = _ksv()
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 from comun import fx_default as _fxd  # noqa: E402
 from comun import apertura_fx as _apf  # noqa: E402
+# 17-11 (XC consolidación): claves XCEPTION de `_edicion.json[adN]` → comandos de sus herramientas en cada paso (sin claves = nada)
+from comun import claves_xc as _xc  # noqa: E402
 
 # Sin esto el padre bufferea y el log sale DESORDENADO: la salida del subproceso aparece
 # antes del encabezado que la anuncia, y un rojo parece pertenecer al paso equivocado.
@@ -149,7 +152,9 @@ except Exception:
 # el entregable) y, si el paso falla, la cola del log. `--verbose` devuelve el volcado entero.
 VERBOSE = False
 LOGDIR = None
-IMPORTA = re.compile(r"!!|⚠|⛔|Traceback|Error|ERROR|FAIL|ROJO|MUERDE|muerde|chasquido|COLA CERO|"
+# 14-11: sin «COLA CERO» — build.py la juzga con qa_cortes y sólo la que muerde sale con «!!»;
+# la que midió 0 mordidas es dato (antes subía siempre y el agente re-corría build/anclar).
+IMPORTA = re.compile(r"!!|⚠|⛔|Traceback|Error|ERROR|FAIL|ROJO|MUERDE|muerde|chasquido|"
                      r"LEAK|ancla reubicada|entregable|estilo:|OK —|en rojo|verde")
 
 # ⛔ El orden NO es libre: `anclar` va DESPUÉS de `job` (necesita el `g` de cada take, que el
@@ -164,8 +169,8 @@ ALIAS = {"cortes": "qa_build", "contraste": "qa_subs"}
 DESC = {
     "listar":      "listado recursivo · a-roll 8 s vs. b-roll 4 s",
     "transcribir": "Whisper medium  (re-corrido da «0 clips»: SALTA los .json que ya existen)",
-    "qa_clips":    "guiones DISTINTOS vs. bloques",
-    "job":         "arma edit/job.json",
+    "qa_clips":    "guiones DISTINTOS vs. bloques (una vez por set de clips → _CLIPS-A-DECIDIR.md, no frena)",
+    "job":        "arma edit/job.json",
     "anclar":      "corrige el transcript con el doc y deja las anclas (PASO FIJO)",
     "build":       "spine -> av_nosubs.mp4 + timeline.json",
     "qa_build":    "cortes + costura (aire_bloques) + orden_bloques + subs_guion",
@@ -207,9 +212,11 @@ def test_cortes_al_dia():
     return rc == 0
 
 
-def tiempo_paso(tanda, pieza, paso, t0, rc, dry):
+def tiempo_paso(tanda, pieza, paso, t0, rc, dry, extra=None):
     """⛔ 20-10 (Leandro: «SI O SI se registren los tiempos de CADA PROCESO»): una línea por paso en
-    `<tanda>/_logs/_tiempos_pasos.jsonl`. Sólo escribe; nunca frena la edición."""
+    `<tanda>/_logs/_tiempos_pasos.jsonl`. Sólo escribe; nunca frena la edición. `extra` (18-11): campos de más
+    ({"repetido": true, "firma": …} = un rebuild/etapa que NO se corrió por tener las mismas entradas —
+    `scripts/analisis/tasa_rojos_gates.py` sección PASOS lo cuenta como «no re-corrida»)."""
     if dry:
         return
     try:
@@ -219,9 +226,81 @@ def tiempo_paso(tanda, pieza, paso, t0, rc, dry):
             fh.write(json.dumps({"pieza": pieza, "paso": paso, "rc": rc,
                                  "ini": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t0)),
                                  "fin": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t1)),
-                                 "seg": round(t1 - t0, 1)}, ensure_ascii=False) + "\n")
+                                 "seg": round(t1 - t0, 1), **(extra or {})}, ensure_ascii=False) + "\n")
     except Exception:
         pass
+
+
+BUILD_FIRMA = "_build_firma.json"     # en <pieza>/edit/: {"firma", "cuando"} del último build VERDE
+
+
+def firma_build(tanda, pieza):
+    """⛔ 18-11 (HERRAMIENTA «sin rojo», H77: 21 rebuilds IDÉNTICOS = 19,9 min + 164 controles repetidos con la misma
+    salida): huella de lo que lee el paso `build` — job.json y split.json (contenido), cada archivo que el job nombra
+    (tamaño+mtime: clips, b-roll, música, transcripts), edit/transcripts y anclas, la config de la pieza en
+    `_edicion.json`, y el CÓDIGO (build.py, split_aroll.py, aire_bloques.py, scripts/comun). Misma huella = mismo
+    av_nosubs: el rebuild no cambia nada. Copié la forma de `cierre_pieza.firma_etapa` (tamaño+mtime → md5[:16])."""
+    import hashlib
+    e = tanda / pieza / "edit"
+    partes = []
+    for f in (e / "job.json", e / "split.json"):
+        try:
+            partes.append(hashlib.md5(f.read_bytes()).hexdigest())
+        except OSError:
+            partes.append(f"{f.name}:-")
+    rutas = set()
+
+    def juntar(v):
+        if isinstance(v, dict):
+            for x in v.values():
+                juntar(x)
+        elif isinstance(v, list):
+            for x in v:
+                juntar(x)
+        elif isinstance(v, str) and ("\\" in v or "/" in v) and len(v) < 400:
+            rutas.add(v)
+    try:
+        juntar(json.loads((e / "job.json").read_text(encoding="utf-8")))
+    except Exception:
+        pass
+    fs = [Path(r) for r in sorted(rutas)]
+    fs += sorted((e / "transcripts").glob("*")) + sorted(e.glob("anclas*")) + sorted((tanda / pieza).glob("*.mp4"))
+    fs += [Path.home() / ".claude" / "skills" / "edicion-aroll" / "build.py",
+           EDIC / "scripts" / "componer" / "split_aroll.py", EDIC / "scripts" / "verificar" / "aire_bloques.py"]
+    fs += sorted((EDIC / "scripts" / "comun").glob("*.py"))
+    for f in fs:
+        try:
+            st = f.stat()
+            partes.append(f"{f}:{st.st_size}:{st.st_mtime_ns}")
+        except OSError:
+            partes.append(f"{f}:-")
+    try:
+        ed = json.loads((tanda / "_edicion.json").read_text(encoding="utf-8"))
+        partes.append(json.dumps([ed.get(pieza), ed.get("_default")], sort_keys=True, ensure_ascii=False))
+    except Exception:
+        partes.append("ed:-")
+    return hashlib.md5("|".join(partes).encode("utf-8")).hexdigest()[:16]
+
+
+def sellar_build(tanda, pieza, dry=False):
+    """Anota la huella del build recién hecho (VERDE) en `edit/_build_firma.json`. Nunca frena."""
+    if dry:
+        return
+    try:
+        (tanda / pieza / "edit" / BUILD_FIRMA).write_text(json.dumps(
+            {"firma": firma_build(tanda, pieza), "cuando": time.strftime("%Y-%m-%d %H:%M:%S")}), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def build_igual(tanda, pieza):
+    """(True, huella) si el último build verde se hizo con ESTAS MISMAS entradas → rebuild inútil (misma salida)."""
+    f = firma_build(tanda, pieza)
+    try:
+        prev = json.loads((tanda / pieza / "edit" / BUILD_FIRMA).read_text(encoding="utf-8")).get("firma")
+    except Exception:
+        prev = None
+    return prev == f, f
 
 
 def volcar_gates(tanda, pieza, etapa, rc, dry):
@@ -267,25 +346,34 @@ def correr_gate(argv, dry, cwd=None):
     return rc
 
 
-def correr(argv, dry, cwd=None):
-    """Devuelve el exit code. Imprime SIEMPRE el comando: nada corre a escondidas."""
+def correr(argv, dry, cwd=None, salida=None):
+    """Devuelve el exit code. Imprime SIEMPRE el comando: nada corre a escondidas.
+    `salida` (lista, 14-11): el que llama se queda con la salida y decide qué mostrar (qa_clips → la lista de la tanda);
+    el log queda igual que siempre."""
     print(f"   $ {linea(argv)}")
     if dry:
         return 0
-    if VERBOSE or LOGDIR is None:
+    if salida is None and (VERBOSE or LOGDIR is None):
         r = subprocess.run([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC), **_SV)
         return r.returncode
     t_ini = time.time()
     r = subprocess.run([str(a) for a in argv], env=ENV, cwd=str(cwd or EDIC),
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        text=True, encoding="utf-8", errors="replace", **_SV)
-    LOGDIR.mkdir(exist_ok=True)
-    nombre = re.sub(r"[^\w.-]+", "_", Path(str(argv[1] if len(argv) > 1 else argv[0])).stem)
-    log = LOGDIR / f"{nombre}.log"
-    with open(log, "a", encoding="utf-8") as fh:
-        # 24-10 (auditoría): fecha de inicio, rc y duración en el renglón del comando (lo demás, igual)
-        fh.write(f"\n$ [{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_ini))} rc={r.returncode} "
-                 f"dur={time.time() - t_ini:.1f}] {linea(argv)}\n{r.stdout}")
+    log = None
+    if LOGDIR is not None:
+        LOGDIR.mkdir(exist_ok=True)
+        nombre = re.sub(r"[^\w.-]+", "_", Path(str(argv[1] if len(argv) > 1 else argv[0])).stem)
+        log = LOGDIR / f"{nombre}.log"
+        with open(log, "a", encoding="utf-8") as fh:
+            # 24-10 (auditoría): fecha de inicio, rc y duración en el renglón del comando (lo demás, igual)
+            fh.write(f"\n$ [{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_ini))} rc={r.returncode} "
+                     f"dur={time.time() - t_ini:.1f}] {linea(argv)}\n{r.stdout}")
+    if salida is not None:
+        salida.append(r.stdout)
+        if VERBOSE:
+            print(r.stdout)
+        return r.returncode
     lineas = r.stdout.splitlines()
     clave = [l for l in lineas if IMPORTA.search(l)]
     for l in clave[-15:]:
@@ -428,6 +516,7 @@ def _py_con_cv2():
 
 
 PY_PASOS = _py_con_cv2()
+_xc.PY_PASOS = PY_PASOS
 
 
 def py(script, *args):
@@ -441,7 +530,9 @@ class Cfg:
         self.ed = self._leer(tanda / "_edicion.json")
         self.mapa = self._leer(tanda / "_mapa.json")
         # renovada réplica: pieza → música de SU referencia sin voz (scripts/musica/musica_referencias.py)
-        self.musica_ref = self._leer(tanda / "_referencias" / "_musica.json").get("piezas", {})
+        # 16-11 (Leandro, H77 ad1/ad5 «quitalo»): ref PARCIAL → "" = SIN música de fondo, nunca su pista entera de cama
+        from comun import musica_ref_pendiente as _mrp
+        self.musica_ref = _mrp.piezas_musica(self._leer(tanda / "_referencias" / "_musica.json"))
         # carpetas cN (R66/R67/R69 c2) = adN del mapa de música (IMPREVISTOS: «c2 sin la música de su ref»)
         self.musica_ref.update({re.sub(r"^ad", "c", k): v for k, v in list(self.musica_ref.items()) if k.startswith("ad")})
         # 28-10 (Leandro, PERMANENTE; H66: cuerpo + hooks ad1/ad3 salieron con «Corporate Inspirational» del armar_job):
@@ -470,6 +561,8 @@ class Cfg:
             return self.musica_ref[pieza]   # la de su referencia le gana al _default (Leandro 30-09)
         for d in (self.ed.get(pieza, {}), self.ed.get("_default", {})):
             if clave in d:
+                if clave == "fx" and d[clave]:      # 16-11: «--cuts 1,2,3» (comas, a mano) = «--cuts 1 2 3» (fx_default.fx_args)
+                    return " ".join(_fxd.fx_args(d[clave]))
                 # (07-10, Leandro) el estilo `palabra` también se pide `single` o `1palabra`
                 return ALIAS_ESTILO.get(d[clave], d[clave]) if clave == "estilo" else d[clave]
         return default
@@ -482,6 +575,12 @@ class Cfg:
         m = self.mapa.get(folder)
         return m[0] if isinstance(m, list) and m else folder
 
+    def sin_voz(self, folder):
+        """12-11 (H74 ad2): pieza SIN VOZ = `comun/tipo_pieza.sin_voz` (declarado → si no, la regla del guión de
+        `prellenar_edicion.es_sin_voz`). UNA condición: la leen `_cmds_pieza` (gates de voz/sub) y `estado_reno`."""
+        from comun import tipo_pieza as _tp
+        return _tp.sin_voz(self.ed, folder)
+
     def karaoke(self, folder):
         v = self.get(folder, "karaoke")
         if v is not None:
@@ -493,21 +592,26 @@ class Cfg:
 def aviso_musica_referencias(tanda, cfg, piezas):
     """Renovada réplica: la música es la de SU referencia sin voz (Leandro 30-09).
     Avisa si hay referencias sin medir, o si la pieza / su job.json usan otra música."""
-    refs = tanda / "_referencias"
-    vids = [p for p in refs.glob("*") if p.suffix.lower() in (".mp4", ".mov", ".webm", ".mkv")] if refs.is_dir() else []
-    if vids and not (refs / "_musica.json").exists():
-        print(f"!! MÚSICA: {len(vids)} referencias sin medir → .venv-voz/Scripts/python "
-              f"scripts/musica/musica_referencias.py {tanda}   (cada pieza va con la música de SU referencia)")
+    # 14-11 (revisión real B.7): «referencias sin medir» SÓLO si la medición le cambia la música a una pieza de
+    # ESTA corrida (sin "music" propia; la propia gana siempre). En H74 salía en cada corrida con las 6 piezas con
+    # su "music": ruido que la corrida no podía resolver. Una sola regla: `comun/musica_ref_pendiente.py`.
+    from comun import musica_ref_pendiente as _mrp
+    if _mrp.sin_medir(tanda):
+        af = [] if getattr(cfg, "tipo_founder", None) else _mrp.afectadas(cfg.ed, piezas)
+        if af:
+            print("!! " + _mrp.linea(tanda, af))
         return
     for p in piezas:
         quiere = cfg.musica_ref.get(p)
         # `"music_pedido": "<qué y quién>"` en la pieza = Leandro trajo OTRA música (R68-ad2 04-10, «Raw Vibrations»):
         # el aviso era un falso positivo que invitaba a deshacer su pedido.
-        if not quiere or cfg.ed.get(p, {}).get("music_pedido"):
+        if quiere is None or cfg.ed.get(p, {}).get("music_pedido"):
             continue
+        # 16-11: quiere "" = ref PARCIAL → SIN música de fondo; un job.json viejo con la pista parcial también avisa
+        trae = repr(quiere) if quiere else "SIN música (ref parcial, Leandro 16-11)"
         propia = cfg.ed.get(p, {}).get("music")
         if propia and propia != quiere:
-            print(f"!! MÚSICA {p}: _edicion.json dice {propia!r} pero su referencia trae {quiere!r} — "
+            print(f"!! MÚSICA {p}: _edicion.json dice {propia!r} pero su referencia trae {trae} — "
                   "sacar el \"music\" de la pieza salvo pedido de Leandro")
         job = tanda / p / "edit" / "job.json"
         try:
@@ -515,7 +619,7 @@ def aviso_musica_referencias(tanda, cfg, piezas):
         except Exception:
             en_job = None
         if en_job and en_job != quiere:
-            print(f"!! MÚSICA {p}: el job.json tiene {en_job!r}, su referencia trae {quiere!r} — "
+            print(f"!! MÚSICA {p}: el job.json tiene {en_job!r}, su referencia trae {trae} — "
                   "parchear \"music\" en el job (NO --rehacer-job) y rehacer desde la capa de música")
 
 
@@ -659,24 +763,69 @@ def duracion(f):
         return None
 
 
+def grupos_qa_clips(tanda, cfg, piezas):
+    """{guion: [piezas]} para `qa_clips_generados` (las declaradas `_cierre_clips` afuera, avisado en una línea)."""
+    # ⛔ 12-10: el guión es el de CADA PIEZA (campo `guion` de su entrada en _edicion.json; cae al `_default`).
+    por_guion = {}
+    for p in piezas:
+        g = cfg.get(p, "guion")
+        if g and cierre_declarado(cfg, p, "clips"):
+            print(f"   – qa_clips de {p} declarado en _edicion.json (_cierre_clips) — se saltea")
+            continue
+        if g:
+            por_guion.setdefault(str(ruta(g, EDIC)), []).append(p)
+    if not por_guion:
+        print("   – sin `guion` en _edicion.json (ni por pieza ni en `_default`): qa_clips se saltea")
+    return por_guion
+
+
 def cmds_tanda(paso, tanda, cfg, piezas):
     if paso == "transcribir":
         return [py(EDIC / "transcribir.py", str(tanda), *piezas)]
     if paso == "qa_clips":
-        # ⛔ 12-10: el guión es el de CADA PIEZA (campo `guion` de su entrada en _edicion.json; cae al `_default`).
-        por_guion = {}
-        for p in piezas:
-            g = cfg.get(p, "guion")
-            if g and cierre_declarado(cfg, p, "clips"):
-                print(f"   – qa_clips de {p} declarado en _edicion.json (_cierre_clips) — se saltea")
-                continue
-            if g:
-                por_guion.setdefault(str(ruta(g, EDIC)), []).append(p)
-        if not por_guion:
-            print("   – sin `guion` en _edicion.json (ni por pieza ni en `_default`): qa_clips se saltea")
-            return []
-        return [py(EDIC / "qa_clips_generados.py", str(tanda), g, ",".join(ps)) for g, ps in por_guion.items()]
+        return [py(EDIC / "qa_clips_generados.py", str(tanda), g, ",".join(ps))
+                for g, ps in grupos_qa_clips(tanda, cfg, piezas).items()]
     return []
+
+
+def qa_clips_una_vez(tanda, cfg, piezas, dry):
+    """⛔ 14-11 (revisión real B.5, Ola 1 · ítem 3): `qa_clips` SALE DEL CAMINO DE LA PIEZA. Frenó 16 piezas («se para»)
+    por cosas del CLIP o del DOC (FALTAN/BLOQUES SIN CLIP de la endcard reciclada, DRIFT, ACENTO, EDICIÓN MANUAL) y las
+    16 siguieron con `--saltear qa_clips`/`--seguir`. Ahora: cada pieza se juzga UNA vez por set de clips (firma de lo que
+    el control lee, `<T>/_logs/_qa_clips.json`), sus rojos van a `<T>/_CLIPS-A-DECIDIR.md` (regenerar o declarar
+    `_cierre_clips`; `estado_reno.py` se los muestra al coordinador) y la pieza sigue. Sólo un control ROTO (rc ≠ 0/1,
+    p. ej. Traceback) devuelve ≠ 0 y frena como antes. Módulo: `scripts/comun/qa_clips_tanda.py`."""
+    from comun import qa_clips_tanda as _QT
+    grupos = grupos_qa_clips(tanda, cfg, piezas)
+    if dry:
+        for g, ps in grupos.items():
+            correr(py(EDIC / "qa_clips_generados.py", str(tanda), g, ",".join(ps)), dry)
+        return 0
+    cache, roto = _QT.leer(tanda), 0
+    for g, ps in grupos.items():
+        nuevas = [p for p in ps if (cache.get(p) or {}).get("firma") != _QT.firma(tanda, p, g)]
+        if ps != nuevas:
+            print(f"   – qa_clips: {', '.join(p for p in ps if p not in nuevas)} ya juzgada(s) con este set de clips "
+                  f"(vuelve a correr sola si cambia un clip, el guión o el control)")
+        if not nuevas:
+            continue
+        out = []
+        rc = correr(py(EDIC / "qa_clips_generados.py", str(tanda), g, ",".join(nuevas)), dry, salida=out)
+        if rc not in (0, 1):                     # el CONTROL se rompió: eso sí es rojo de la edición
+            print(f"   !! qa_clips_generados rc={rc} · últimas líneas:")
+            for ln in "".join(out).splitlines()[-20:]:
+                print(f"     {ln}")
+            roto = roto or rc
+            continue
+        _QT.anotar(cache, tanda, nuevas, g, "".join(out))
+    _QT.guardar(tanda, cache)
+    abiertas = _QT.escribir_lista(tanda, lambda p: bool(cierre_declarado(cfg, p, "clips")))
+    mias = {p: r for p, r in abiertas.items() if p in piezas}
+    if mias:
+        n = sum(1 for r in mias.values() for x in r if x.startswith("!!"))
+        print(f"   ~ qa_clips: {n} cosa(s) del CLIP o del DOC en {', '.join(mias)} → {tanda / _QT.LISTA} — la edición "
+              f"SIGUE (no es de la edición); regenerar o declarar `_cierre_clips` lo decide el coordinador")
+    return roto
 
 
 # ─────────────────────────────────────────────────────────── pasos de pieza
@@ -706,29 +855,160 @@ def silueta_normal(v, folder=""):
     return f
 
 
-def propagar_silueta(job, cfg, folder):
-    """✅ 04-10 (R68-ad4): `"silueta_fuerza"` de la PIEZA en `_edicion.json` sólo llegaba al job al CREARLO; con
-    `edit/job.json` ya existente `qa_contraste_render` seguía rojo. Antes de `subs` se copia al job (normalizada a
-    0-1). Si el job ya trae el MISMO valor crudo (p. ej. 80 en los dos, R68 ad3), no se toca: sólo se avisa."""
-    v = cfg.ed.get(folder, {}).get("silueta_fuerza")
-    if v is None or not job.exists():
-        return
+# ⛔ 11-11 (H29 diversif.: 4 de 6 correcciones necesitaron arreglar `job.json` A MANO — ad3 karaoke, ad5 estilo/karaoke_caja/
+# sub_entrada, ad7 karaoke_caja/mayus — y ad1/ad7 salieron con 0 eventos `KCaja` por un `karaoke: false` en k-bold).
+# SYNC GENÉRICO job ← `_edicion.json` antes de quemar los subs: TODA clave que `subs.py` lee del job y es del SUBTÍTULO
+# (grep de `cfg("…")`/`J.get("…")` en ~/.claude/skills/edicion-aroll/subs.py). Manda `_edicion.json` (pieza > `_default`);
+# si no trae la clave, el job queda como está. Reemplaza los parches sueltos de 07-10 (estilo), 21-10/28-10/11-11 (karaoke),
+# 24-10/28-10 (sub/revela/maxw/mv…) y 04-10 (`propagar_silueta`). Backup: `_viejos/editar.antes-sync-sub-1111.py`.
+CLAVES_SUB_JOB = (
+    # tamaño y renglón
+    "sub", "sub_tamano", "maxw", "subw", "subcap", "una_palabra", "palabra_min", "palabra_min_s", "palabra_pausa",
+    # posición (las `mv_zonas` FIJAS van por `reaplicar_mv_zonas`: se MEZCLAN con las de split_aroll)
+    "mv", "mv_hook", "mv_hookonly", "sub_x",
+    # letra y contraste (`font`/`peso`, `tracking_pct` y `silueta_fuerza` tienen regla propia, abajo)
+    "mayus", "keep_commas", "sub_bord", "sub_shadow", "shadow_style", "shadow_blur", "shadow_alpha", "silueta_crece",
+    # karaoke y k-bold (k-bold: ver KBOLD abajo)
+    "karaoke", "karaoke_color", "karaoke_caja", "karaoke_caja_pad", "kbold_anim", "kbold_pop_ms", "kbold_pop_accel",
+    # animación de entrada / salida
+    "revela", "revela_seco", "revela_ms", "sub_entrada", "sub_entrada_zonas", "sub_salida", "sub_salida_zonas",
+    # por palabra / renglón extra (editor de retoques)
+    "colores", "palabras_estilo", "sub_renglones",
+    # XC P2b (17-11, opt-in): color por tramo [[t0,t1,color]] · palabra activa del karaoke ×1,45 (true | 1,05-2)
+    "colores_zonas", "karaoke_escala",
+)
+# NO se sincronizan (a propósito): `caja`/`caja_color`/`fondo_ok_pre1111` (sub con fondo, prohibido 11-11; subs.py los ignora) ·
+# `fix`/`fix_seq`/`proper`/`concepts` (parches de texto que VIVEN en el job: armar_job + subs_vs_guion) · `rotulos` (en
+# `_edicion.json` son los rótulos del CARTEL; en el job, las etiquetas «Mito:» del sub) · `presets` (ugc_dinamico.py) ·
+# `mv_zonas` (reaplicar_mv_zonas) · `music` (sincronizar_musica) · cortes/takes/b-roll/crf. El cartel no pasa por el job.
+KBOLD_ESTILOS = ("4", "5")
+# estilos cuyo PRESET de subs.py prende el karaoke (sin la clave en el job): la caja k-bold necesita karaoke prendido
+KARAOKE_PRESET = ("montserrat", "1", "2", "3", "4", "5")
+SACADA = "(sacada)"       # `después` de una clave que el sync BORRA del job
+
+
+def es_kbold(jj):
+    """k-bold = estilo «4»/«5»/«*bold*» o `karaoke_caja` en el job (misma vara que `karaoke_vs_kbold.py`)."""
+    est = str(jj.get("estilo"))
+    return est in KBOLD_ESTILOS or "bold" in est.lower() or bool(jj.get("karaoke_caja"))
+
+
+def sync_sub_job(jj, cfg, folder):
+    """Función PURA (no lee ni escribe disco): devuelve `(nuevo, cambios, avisos)`.
+    `nuevo` = el job con las claves de sub de `_edicion.json`; `cambios` = [(clave, antes, después, motivo)], uno por clave
+    (`después` = `SACADA` si la clave se borra); `avisos` = líneas sueltas (no cambian el job).
+    · claves de `CLAVES_SUB_JOB`: `cfg.get` (pieza > `_default`; `karaoke` cae al `_mapa.json` como `cfg.karaoke`).
+    · `estilo`: el de `_edicion.json` (con su alias); ugc-dinámico/robles no son estilos de subs.py → sólo silueta.
+    · `tracking_pct`: 0 salvo uno explícito en `_edicion.json` (24-10: sin espaciado negativo por default).
+    · `font`/`peso`: los de la PIEZA pisan; los del `_default` sólo si el job no trae (28-10). «Fjalla One» = «Fjalla_One».
+    · `silueta_fuerza`: sólo la de la PIEZA, normalizada a 0-1 (`silueta_normal`, 04-10).
+    · `ocultar_sub`: se SUMAN las ventanas de `_edicion.json` a las del job (24-10).
+    · KBOLD (11-11): k-bold NUNCA lleva `karaoke` ni `karaoke_color` en el job — `karaoke: false` apaga la capa `KCaja`
+      (0 eventos, H29 ad1/ad7) y `karaoke: true`/color dan ROJO en `karaoke_vs_kbold`; la caja la prende el preset 4/5.
+      Sin `karaoke_caja` → aviso (sale el color del preset)."""
+    nuevo = dict(jj)
+    cambios, avisos = [], []
+    pz = cfg.ed.get(folder, {}) or {}
+
+    def poner(k, v):
+        if k not in nuevo or nuevo[k] != v:
+            nuevo[k] = v
+
+    def valor(k):
+        v = cfg.get(folder, k)
+        if v is None and k == "karaoke":          # `_mapa.json` completa (columna 4), como `cfg.karaoke`
+            m = cfg.mapa.get(folder)
+            if isinstance(m, list) and len(m) > 3:
+                v = bool(m[3])
+        return v
+
+    # silueta_fuerza (vale también para ugc-dinámico/robles, como el viejo `propagar_silueta`)
+    v = pz.get("silueta_fuerza")
+    if v is not None and nuevo.get("silueta_fuerza") != v:
+        n = silueta_normal(v, folder)
+        if nuevo.get("silueta_fuerza") != n:
+            poner("silueta_fuerza", n)
+    elif v is not None and isinstance(v, (int, float)) and v > 1:
+        avisos.append(f"\"silueta_fuerza\": {v} en job y _edicion.json = silueta COMPLETA (subs.py va en 0-1); "
+                      f"si se quería {v} %, poner {v / 100:g} en _edicion.json")
+
+    est = cfg.get(folder, "estilo")
+    if est and est not in (UGC_DINAMICO, ROBLES):
+        if str(nuevo.get("estilo")) != str(est):
+            poner("estilo", est)
+        poner("tracking_pct", cfg.get(folder, "tracking_pct", 0))
+        for k in CLAVES_SUB_JOB:
+            v = valor(k)
+            if v is not None:
+                poner(k, v)
+        _nf = lambda s: re.sub(r"[\s_-]", "", str(s or "")).lower()   # noqa: E731
+        for k in ("font", "peso"):
+            v = cfg.get(folder, k)
+            if v is None:
+                continue
+            if k in pz:
+                if _nf(nuevo.get(k)) != _nf(v):
+                    poner(k, v)
+            elif not nuevo.get(k):
+                poner(k, v)
+        ya = [[float(a_), float(b_)] for a_, b_ in (nuevo.get("ocultar_sub") or [])]
+        faltan = [[float(a_), float(b_)] for a_, b_ in (cfg.get(folder, "ocultar_sub") or []) if [float(a_), float(b_)] not in ya]
+        if faltan:
+            poner("ocultar_sub", sorted(ya + faltan))
+        if cfg.get(folder, "sub_tamano") and cfg.get(folder, "sub") is None and "sub" in nuevo:
+            avisos.append(f"`sub_tamano` de _edicion.json NO actúa: el job trae \"sub\": {nuevo['sub']} y subs.py usa sub_tamano "
+                          f"sólo sin `sub` → declarar `sub` en _edicion.json o sacarlo del job")
+        # KBOLD
+        if es_kbold(nuevo):
+            for k in ("karaoke", "karaoke_color"):
+                if k in nuevo:
+                    del nuevo[k]
+            e = str(nuevo.get("estilo"))
+            if not nuevo.get("karaoke_caja"):
+                avisos.append(f"k-bold (estilo {e}) SIN `karaoke_caja`: sale el color del preset — declararlo en _edicion.json")
+            if e not in KBOLD_ESTILOS and "bold" not in e.lower():
+                avisos.append(f"`karaoke_caja` con estilo {e}: la caja k-bold es de los estilos 4/5 — "
+                              + ("sin karaoke en el preset NO sale la caja (0 KCaja)" if e not in KARAOKE_PRESET
+                                 else "con el karaoke de este preset la palabra activa va en color") + " → estilo 4/5")
+    for k in sorted(set(jj) | set(nuevo)):
+        if k not in nuevo:
+            cambios.append((k, jj[k], SACADA, "k-bold: la caja la prende el preset 4/5; false = 0 KCaja, true/color = "
+                                                "rojo en karaoke_vs_kbold"))
+        elif k not in jj or jj[k] != nuevo[k]:
+            cambios.append((k, jj.get(k), nuevo[k], "_edicion.json"))
+    return nuevo, cambios, avisos
+
+
+def sincronizar_sub_job(job, cfg, folder, dry=False):
+    """Antes de `subs`: aplica `sync_sub_job` al `edit/job.json` — 1 línea por clave cambiada, backup del job en
+    `edit/_viejos/job.antes-sync-sub-<fecha>.json` antes de escribir. Con `-n` (dry) dice qué cambiaría y no escribe.
+    Devuelve la lista de cambios."""
+    if not job.exists():
+        return []
     try:
-        J = json.loads(job.read_text(encoding="utf-8"))
+        jj = json.loads(job.read_text(encoding="utf-8"))
     except Exception as ex:  # noqa: BLE001
-        print(f"   !! {folder}: no pude leer {job} para propagar silueta_fuerza ({ex})")
-        return
-    if J.get("silueta_fuerza") == v:
-        if isinstance(v, (int, float)) and v > 1:
-            print(f"   ⚠ {folder}: \"silueta_fuerza\": {v} en job y _edicion.json = silueta COMPLETA (subs.py va en 0-1); "
-                  f"si se quería {v} %, poner {v / 100:g} en _edicion.json")
-        return
-    nuevo = silueta_normal(v, folder)
-    if J.get("silueta_fuerza") == nuevo:
-        return
-    print(f"   + {folder}: silueta_fuerza del job {J.get('silueta_fuerza')} → {nuevo} (de _edicion.json)")
-    J["silueta_fuerza"] = nuevo
-    job.write_text(json.dumps(J, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"   !! {folder}: no pude leer {job} para sincronizar el sub ({ex})")
+        return []
+    nuevo, cambios, avisos = sync_sub_job(jj, cfg, folder)
+    for a in avisos:
+        print(f"   ⚠ {folder}: {a}")
+    if not cambios:
+        return []
+    for k, a, d, motivo in cambios:
+        print(f"   sub del job: {k} {a!r} → {d if d is SACADA else repr(d)} ({motivo})" + ("   [DRY: no se escribe]" if dry else ""))
+    if dry:
+        return cambios
+    bak = job.parent / "_viejos" / f"job.antes-sync-sub-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    try:
+        bak.parent.mkdir(parents=True, exist_ok=True)
+        bak.write_bytes(job.read_bytes())
+    except OSError as ex:
+        print(f"   !! {folder}: no pude hacer el backup del job ({ex}) — el job NO se toca")
+        return []
+    job.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"   (backup del job: {bak})")
+    return cambios
 
 
 def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
@@ -741,9 +1021,21 @@ def cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
     if cs is None:
         return cs
     d = tanda / folder
+    # 17-11 (XC consolidación): `zoom_palabra` escribe edit/zooms.json ANTES de reaplicar_tras_build (que lo aplica con zoom_tramos);
+    # `letterbox` (1:1, sin degradé, variante que rota) va ÚLTIMO, sobre el build ya re-aplicado. Sin las claves: [] (golden igual).
+    zp, lb = [], []
+    if paso == "build":
+        try:
+            _p = _xc.pc(cfg, folder)
+            zp, lb = _xc.zoom_palabra(d / "edit", _p), _xc.letterbox(d / "edit", _p, folder)
+        except _xc.ErrorClave as ex:
+            print(f"   !! {folder}: {ex}")
+            return None
     if paso == "build" and ((d / "cards" / "cards.json").exists() or (d / "edit" / "zooms.json").exists()
-                            or (d / "edit" / "inserts_detras.json").exists()):
-        cs = list(cs) + [py(EDIC / "scripts" / "componer" / "reaplicar_tras_build.py", str(tanda), folder)]
+                            or (d / "edit" / "inserts_detras.json").exists() or zp):
+        cs = list(cs) + zp + [py(EDIC / "scripts" / "componer" / "reaplicar_tras_build.py", str(tanda), folder)]
+    if lb:
+        cs = list(cs) + lb
     if paso == "cartel" and (d / "edit" / "iconos_tachados.json").exists():
         cs = list(cs) + [py(EDIC / "scripts" / "componer" / "iconos_aplicar.py", str(tanda), folder)]
     # 01-11 15:1x (DEFAULT: «primero cartel, luego subs»): en el orden NUEVO el sub se quema AL FINAL del paso, encima de cartel +
@@ -919,6 +1211,13 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         cs.append(py(EDIC / "scripts" / "verificar" / "verdes_tras_build.py", str(tanda), folder))
         return cs
 
+    # 12-11 (H74 ad2 `!! no existe master.ass` en subs_vs_guion; R70/R71 con `_cierre_*` ACEPTADO a mano): pieza SIN VOZ
+    # (slideshow / text-stack mudo, `cfg.sin_voz` = comun/tipo_pieza) → no hay takes, bloques hablados ni subtítulo: qa_build
+    # (qa_cortes/orden/subs_guion/aire) y qa_subs (contraste del SUB + subs_vs_guion) NO APLICAN; el cierre los reusa de acá.
+    if paso in ("qa_build", "qa_subs") and cfg.sin_voz(folder):
+        print(f"   – {folder}: pieza SIN VOZ (`sin_voz`) — {paso} no aplica (sin takes, bloques hablados ni master.ass)")
+        return []
+
     if paso == "qa_build":
         # ⛔ Los TRES no se saltean: los tres se arreglan con un re-build, y correrlos
         # después de entregar obliga a rehacer subs, cartel y fx (RUNBOOK, encabezado).
@@ -985,76 +1284,45 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         if not job.exists():
             print(f"   !! {folder}: falta {job}")
             return None
+        # ⛔ 11-11 (H29 diversif.) TODAS las claves de sub de `_edicion.json` → job (`sync_sub_job`: estilo, tamaño, mv, letra,
+        # mayus, karaoke/k-bold, revela, sub_entrada/salida, silueta, ocultar_sub…), 1 línea por clave, backup del job.
+        # Historia que absorbe: 07-10 estilo (R4-ANG) · 21-10/28-10/11-11 karaoke (H36 ad2, H66/H67, H29 ad3) · 24-10/28-10
+        # sub/revela/maxw/font (H61, H63, #71) · 24-10 ocultar_sub (H60 ad5) · 11-11 mv (H72 ad4) · 04-10 silueta (R68 ad4).
+        # k-bold NUNCA lleva `karaoke`/`karaoke_color` en el job (false = 0 KCaja en H29 ad1/ad7). Con `-n` sólo dice qué cambiaría.
+        sincronizar_sub_job(job, cfg, folder, dry=dry)
         if not dry:
-            propagar_silueta(job, cfg, folder)
-            # (07-10, R4-ANG ad3/ad4) el job armado ANTES de cambiar el estilo en _edicion.json se quedaba con el
-            # viejo (montserrat2) y subs.py quemaba ése: el estilo de _edicion.json manda y se copia al job.
-            est = cfg.get(folder, "estilo")
-            if est and est not in (UGC_DINAMICO, ROBLES):
-                jj = json.loads(job.read_text(encoding="utf-8"))
-                if str(jj.get("estilo")) != str(est):
-                    print(f"   estilo del job: {jj.get('estilo')} → {est} (manda _edicion.json)")
-                    jj["estilo"] = est
-                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
-            # (21-10, H36 ad2 salió k-bold + karaoke amarillo) karaoke HEREDADO del job viejo: el job manda lo de
-            # `_edicion.json` (cfg.karaoke); k-bold (estilo 4/5 o karaoke_caja) JAMÁS lleva karaoke.
-            if est and est not in (UGC_DINAMICO, ROBLES):
-                jj = json.loads(job.read_text(encoding="utf-8"))
-                kb = str(jj.get("estilo")) in ("4", "5") or "bold" in str(jj.get("estilo")).lower() or bool(jj.get("karaoke_caja"))
-                if jj.get("karaoke") and (kb or not cfg.karaoke(folder)):
-                    print(f"   karaoke heredado del job descartado (estilo {jj.get('estilo')}; karaoke en _edicion.json: {cfg.karaoke(folder)})")
-                    jj["karaoke"] = False
-                    jj.pop("karaoke_color", None)
-                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
-                elif "karaoke" not in jj and cfg.get(folder, "karaoke") is False:
-                    # 28-10 (H66/H67, #71): sin la clave en el job, subs.py toma el karaoke del PRESET del estilo (1/2/3 = sí)
-                    print(f"   karaoke: false de _edicion.json escrito en el job (el estilo {jj.get('estilo')} lo traería prendido)")
-                    jj["karaoke"] = False
-                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
-            # (24-10, H61 ad1/ad2/ad4/ad6 y H63 ad3 salieron con `\fsp-`) los estilos palabra/montserrat2 traen
-            # tracking −12 % y la regla 21-10 («sin espaciado negativo») dependía de poner `tracking_pct: 0` a mano.
-            # Ahora el default es 0; sólo un `tracking_pct` explícito en `_edicion.json` de la pieza lo cambia.
-            # (24-10, H61 ad2 salió GRANDE y sin revela seco, ad3 sin revela; H63 ad1/ad2 los parchearon a mano en el job)
-            # tamaño y animación del sub de `_edicion.json` no llegaban a un job ya armado: se copian acá. `font`/`peso`
-            # sólo si el job no trae (el job puede tener el nombre de archivo ya resuelto: «Fjalla_One», «RedHatDisplay»).
-            if est and est not in (UGC_DINAMICO, ROBLES):
-                jj = json.loads(job.read_text(encoding="utf-8"))
-                antes = dict(jj)
-                jj["tracking_pct"] = cfg.get(folder, "tracking_pct", 0)
-                # 28-10 (#71): + `maxw` (palabras por renglón; antes nunca llegaba y se cargaba a mano en el job)
-                for k in ("sub", "revela", "revela_seco", "una_palabra", "mayus", "sub_entrada", "sub_entrada_zonas", "maxw"):
-                    v = cfg.get(folder, k)
-                    if v is not None:
-                        jj[k] = v
-                # 28-10 (#71: letra cargada dos veces a mano): `font`/`peso` de la PIEZA pisan al job; los del `_default`
-                # sólo si el job no trae. Mismo nombre escrito distinto («Fjalla One» = «Fjalla_One») no se toca.
-                _pz = cfg.ed.get(folder, {}) or {}
-                _nf = lambda s: re.sub(r"[\s_-]", "", str(s or "")).lower()   # noqa: E731
-                for k in ("font", "peso"):
-                    v = cfg.get(folder, k)
-                    if v is None:
-                        continue
-                    if k in _pz:
-                        if _nf(jj.get(k)) != _nf(v):
-                            jj[k] = v
-                    elif not jj.get(k):
-                        jj[k] = v
-                # (24-10, H60 ad5) `ocultar_sub` de `_edicion.json` (eventual / palabra delante) no llegaba: el sub se quemó
-                # debajo de «¿TE DIO BIEN?». Se suma a lo que ya trae el job.
-                ya = [[float(a_), float(b_)] for a_, b_ in (jj.get("ocultar_sub") or [])]
-                faltan = [[float(a_), float(b_)] for a_, b_ in (cfg.get(folder, "ocultar_sub") or []) if [float(a_), float(b_)] not in ya]
-                if faltan:
-                    jj["ocultar_sub"] = sorted(ya + faltan)
-                cambios ={k: (antes.get(k), jj.get(k)) for k in jj if antes.get(k) != jj.get(k)}
-                if cambios:
-                    print(f"   sub del job ← _edicion.json: {cambios}")
-                    job.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
             # (08-10, R4-ANG ad4 «tarea» volvió a pisar la cabeza) `split_aroll --job` REHACE `mv_zonas` en cada build y
             # se perdían las zonas puestas a mano. Las FIJAS van en `_edicion.json` de la pieza: `"mv_zonas":
             # [[t0, t1, mv], …]` y se copian acá; donde se superponen con las del job, mandan ellas.
-            reaplicar_mv_zonas(job, cfg, folder)
+            reaplicar_mv_zonas(job, cfg, folder, _xc.mv_letterbox(edit, _xc.pc(cfg, folder)))   # 17-11 XC: + sub del letterbox
             ocultar_sub_carteles(job, cfg, folder)     # 22-10 noche: cartel sin fondo / en split = sin sub mientras está
+            if ocultar_sub_marcas(job, edit, _xc.pc(cfg, folder)) is None:   # 17-11 XC: tachado/subrayado/contador reemplazan al sub
+                return None
+        # 12-11 (H74 ad4/ad5, HERRAMIENTA ítem 10): sin altura del sub (ni `mv` ni `mv_zonas`) subs.py da ROJO «sin altura medida»
+        # y `mv_cara` pedía un master.ass que sólo sale de subs (huevo-gallina; los editores: `mv` 470 provisorio → subs → mv_cara
+        # --ass → sacar el `mv`). Ahora el paso MIDE primero: `mv_cara.py` (con su propia sonda si no hay master.ass) guarda
+        # `mv_zonas` en `_edicion.json`, se RE-LEE y se copian al job — como `cartel_auto` en el paso cartel. Rojo/FRENAR → el ROJO
+        # de subs.py, como antes. Test: scripts/verificar/test_mv_cara_sonda.py.
+        if falta_altura_sub(job, cfg, folder):
+            mc = EDIC / "scripts" / "componer" / "mv_cara.py"
+            print(f"   {folder}: el sub no tiene altura (`mv`/`mv_zonas`) → se mide con mv_cara.py antes de subs.py")
+            if correr(py(mc, str(tanda), folder), dry) != 0:
+                print(f"   !! {folder}: mv_cara.py no guardó la altura (FRENAR = sin lugar para el sub, o rojo) — subs.py da su ROJO")
+            elif not dry:
+                cfg.ed = cfg._leer(tanda / "_edicion.json")
+                reaplicar_mv_zonas(job, cfg, folder, _xc.mv_letterbox(edit, _xc.pc(cfg, folder)))
         cs = [py(SKILL / "subs.py", str(job)) + o.get("subs", [])]
+        # 17-11 (XC consolidación): `dinamico_script` (textos_renglones --script --aplicar) y `keywords` (keywords_auto) van ANTES
+        # del subs.py del paso (sólo motor ASS: Remotion no lee palabras_estilo ni ocultar_sub de textos). Sin las claves: nada.
+        try:
+            _pre = _xc.antes_de_subs(tanda, folder, edit, _xc.pc(cfg, folder), job, cs[0])
+        except _xc.ErrorClave as ex:
+            print(f"   !! {folder}: {ex}")
+            return None
+        if _pre and cfg.get(folder, "estilo") in (UGC_DINAMICO, ROBLES):
+            print(f"   ⚠ {folder}: dinamico_script/keywords son del motor ASS (subs.py); con estilo {cfg.get(folder, 'estilo')} NO se corren")
+            _pre = []
+        cs = _pre + cs
         if cfg.get(folder, "estilo") == UGC_DINAMICO:
             # ⛔ UGC-DINÁMICO (Leandro 28-09): toda la pieza con presets. Antes de quemar, el gate: el job
             # tiene que traer "presets" que cubran y MUESTREN el 100 % de las palabras, sin repetidos
@@ -1076,6 +1344,15 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         # 26-10: `"leyenda_legal": {desde, hasta, texto?, x?, y?, sombra?}` → se quema en av_nosubs ANTES de subs (idempotente).
         if cfg.get(folder, "leyenda_legal"):
             cs.insert(0, py(EDIC / "scripts" / "componer" / "leyenda_legal_aplicar.py", str(tanda), folder))
+        # ⛔ 18-11 (HERRAMIENTA «sin rojo», H77 ad2: 3 rojos IGUALES de qa_subs «silueta 60 %» hasta escribirla a mano). El
+        # contraste se MIDE justo antes del subs.py final, con el job ya tocado por keywords/dinamico_script/leyenda, por el
+        # MISMO gate (`qa_contraste_render --aplicar`: sus escaleras, sin quemar final.mp4): lo que pide va a `_edicion.json`
+        # + job y el sub sale bien de entrada; verde → sello `_contraste_verde.json` y el qa_subs de después no re-mide. No
+        # alcanza / SIN MEDIR → rc 0 y aviso: el rojo lo da qa_subs. Test: scripts/verificar/test_sin_rojo_1811.py contraste.
+        est_c = str(cfg.get(folder, "estilo", "montserrat2"))
+        if est_c not in (UGC_DINAMICO, ROBLES):
+            i_sub = max(i for i, c in enumerate(cs) if any(Path(str(x)).name == "subs.py" for x in c))
+            cs.insert(i_sub, py(EDIC / "qa_contraste_render.py", str(tanda), folder, "--estilo", est_c, "--aplicar"))
         return cs
 
     if paso == "cartel":
@@ -1092,13 +1369,32 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                     print(f"   !! {folder}: cartel_auto.py en rojo — no se pone un cartel que no se armó")
                     return None
                 cfg.ed = cfg._leer(tanda / "_edicion.json")
+        # 17-11 (XC consolidación): `dinamico_script` reescribió `cartel` en el paso subs (textos_renglones --aplicar) → se RE-LEE.
+        if _xc.pc(cfg, folder).get("dinamico_script"):
+            cfg.ed = cfg._leer(tanda / "_edicion.json")
         txt = cfg.get(folder, "cartel")
+        try:
+            _ent = _xc.entrada_cartel(cfg, folder)                    # `cartel_entrada`: la entrada del cartel (rota entre piezas)
+            _chat = _xc.items_chat(edit, _xc.pc(cfg, folder))         # `cartel_chat`: burbujas (INSERT de mensaje) al final
+        except _xc.ErrorClave as ex:
+            print(f"   !! {folder}: {ex}")
+            return None
+        # 18-11 (HERRAMIENTA «sin rojo», H77 ad1/ad4: 3 rc=2 de texto_pantalla «--hasta HOOK_FIN»): `<SECCIÓN>_INI|_FIN` en las
+        # opts se resuelven con el armado (`scripts/comun/marcadores_tiempo.py`); lo que no se puede FRENA ACÁ, antes de texto_pantalla.
+        from comun import marcadores_tiempo as _MT
+        _ops = ([str(c.get("opts", "")) for c in txt] if isinstance(txt, list) else [str(cfg.get(folder, "cartel_opts", ""))]) if txt else []
+        _falt = [f for s in _ops for f in _MT.resolver(s, edit)[1]]
+        if _falt:
+            print(f"   !! {folder}: marcador de tiempo sin resolver en el cartel → {'; '.join(_falt)}. "
+                  f"Poné los segundos en `_edicion.json` o corré antes el build (`--desde build`)")
+            return None
+        _op = lambda s: _MT.resolver(str(s), edit)[0].split()   # noqa: E731
         # ⭐ 01-11 15:1x (Leandro: «primero cartel, luego subs» = DEFAULT; nació en H66-R4 ad2): orden NUEVO → la cadena parte de
         # la base SIN subtítulos y `cmds_pieza` cierra el paso con `sub_encima_cartel.py` (master.ass encima). Orden VIEJO (`false`
         # explícito, Remotion, pieza entregada así…) → `base` = final.mp4 como siempre. La decisión SE DICE en el log y queda en la
         # marca ANTES de la cadena (un corte a mitad no cambia el orden de la pieza).
         base = edit / "final.mp4"
-        if txt or cfg.get(folder, "rotulos"):
+        if txt or cfg.get(folder, "rotulos") or _chat:
             base, dec = base_cartel(cfg, folder, edit)
             if dec["rojo"]:
                 print(f"   !! {folder}: `\"sub_encima_cartel\": true` NO SOPORTADO — {dec['motivo']}")
@@ -1125,15 +1421,34 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
                                "--hasta", str(r["hasta"]), "--out-video", str(dst)))
                 cur = dst
             if not txt:
-                return cmds
+                return _xc_chat(cmds, edit, _chat, dry, base)
             if isinstance(txt, list):
                 print(f"   !! {folder}: `rotulos` + lista de carteles no está soportado — un solo cartel o ninguno")
                 return None
-            extra = str(cfg.get(folder, "cartel_opts", "--banda arriba")).split()
-            return cmds + [py(EDIC / "texto_pantalla.py", txt, "--video", str(cur),
-                              "--out-video", str(edit / "final_txt.mp4")) + extra + o.get("cartel", [])]
+            extra = _op(cfg.get(folder, "cartel_opts", "--banda arriba"))
+            return _xc_chat(cmds + [_xc.con_entrada(py(EDIC / "texto_pantalla.py", txt, "--video", str(cur),
+                                                       "--out-video", str(edit / "final_txt.mp4")) + extra + o.get("cartel", []), _ent)],
+                            edit, _chat, dry, base)
+        if not txt and _chat:
+            # 17-11 (XC): sólo burbujas → final_txt.mp4 = la base + burbujas (los renders de texto viejos se apartan, con su sidecar)
+            print(f"   {folder}: sin cartel; {len(_chat)} burbuja(s) de cartel_chat sobre {base.name}")
+            for f in sorted(edit.glob("final_txt*.mp4")) + sorted(edit.glob("final_rot_*.mp4")) + sorted(edit.glob("final_txt*.json")):
+                if dry:
+                    print(f"   $ apartar {f.name} (render de texto viejo)   [DRY]")
+                else:
+                    f.replace(edit / f"_viejo_{f.name}")
+            return _xc_chat([], edit, _chat, dry, base)
         if not txt:
             print(f"   – {folder}: sin cartel declarado")
+            # ⛔ 15-11 (H77 ad4, Leandro «si la ref no tiene cartel, no le pones cartel»): un final_txt*.mp4 de una
+            # corrida ANTERIOR con cartel quedaba vivo y `fx` (y los gates sobre final_txt) lo tomaban → se entregó
+            # CON el cartel que se había sacado. Sin cartel ni rótulos, los renders de texto viejos se apartan.
+            for f in sorted(edit.glob("final_txt*.mp4")) + sorted(edit.glob("final_rot_*.mp4")):
+                if dry:
+                    print(f"   $ apartar {f.name} (render de texto viejo)   [DRY]")
+                else:
+                    f.replace(edit / f"_viejo_{f.name}")
+                    print(f"   – {folder}: {f.name} era de una corrida con cartel → apartado como _viejo_{f.name}")
             return []
         src, out = base, edit / "final_txt.mp4"
         if isinstance(txt, list):
@@ -1143,20 +1458,26 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
             cmds, cur = [], src
             for i, c in enumerate(txt):
                 dst = out if i == len(txt) - 1 else edit / f"final_txt_{i + 1}.mp4"
-                cmds.append(py(EDIC / "texto_pantalla.py", c["texto"], "--video", str(cur),
-                               "--out-video", str(dst)) + str(c.get("opts", "--banda arriba")).split()
-                            + o.get("cartel", []))
+                cm = py(EDIC / "texto_pantalla.py", c["texto"], "--video", str(cur),
+                        "--out-video", str(dst)) + _op(c.get("opts", "--banda arriba")) + o.get("cartel", [])
+                # 17-11 XC: `cartel_entrada` a los carteles de la pieza; los de dinamico_script (`_por`) traen su apertura propia
+                cmds.append(cm if c.get("_por") else _xc.con_entrada(cm, _ent))
                 cur = dst
-            return cmds
-        extra = str(cfg.get(folder, "cartel_opts", "--banda arriba")).split()
-        return [py(EDIC / "texto_pantalla.py", txt, "--video", str(src),
-                   "--out-video", str(out)) + extra + o.get("cartel", [])]
+            return _xc_chat(cmds, edit, _chat, dry, base)
+        extra = _op(cfg.get(folder, "cartel_opts", "--banda arriba"))
+        return _xc_chat([_xc.con_entrada(py(EDIC / "texto_pantalla.py", txt, "--video", str(src),
+                                             "--out-video", str(out)) + extra + o.get("cartel", []), _ent)], edit, _chat, dry, base)
 
     if paso == "fx":
         # ⚠ Si la pieza lleva cartel, el fx parte de final_txt.mp4: partir del archivo
         # equivocado entrega la pieza SIN el cartel y nada avisa (RUNBOOK PASO 6).
         txt_mp4 = edit / "final_txt.mp4"
-        src = txt_mp4 if txt_mp4.exists() else edit / "final.mp4"
+        # 15-11 (H77 ad1/ad4): final_txt.mp4 sólo si la pieza DECLARA cartel o rótulos; uno viejo de una corrida
+        # anterior (cartel ya sacado, `--desde fx` saltea el paso cartel) entregaba el cartel que se había sacado.
+        lleva_texto = bool(cfg.get(folder, "cartel") or cfg.get(folder, "rotulos") or cfg.get(folder, "cartel_chat"))
+        src = txt_mp4 if (lleva_texto and txt_mp4.exists()) else edit / "final.mp4"
+        if txt_mp4.exists() and not lleva_texto:
+            print(f"   – {folder}: final_txt.mp4 viejo (la pieza no declara cartel ni rótulos) → fx parte de final.mp4")
         out, faltan, _ = entregable(tanda, folder, cfg)
         if faltan:
             print(f"   ⛔ RÉPLICA SIN TODO EL MATERIAL → PROVISORIO, NO va a FINAL CLAUDE: {out}")
@@ -1189,7 +1510,19 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         if _ap_av:
             print(f"   ⚠ {_ap_av}")
         extra = extra + _ap          # argparse: el último --apertura gana
+        # 17-11 (Leandro, MUESTRA P5b «arreglá el defecto»): apertura «enfoque» → el TEXTO nítido desde el cuadro 0: fx_pass
+        # desenfoca sólo la base SIN subs/cartel (av_nosubs.mp4) y pega el texto encima. Sin la base, avisa y desenfoca todo.
+        if "enfoque" in (extra + o.get("fx", [])) and (edit / "av_nosubs.mp4").exists():
+            extra = extra + ["--base-sin-texto", str(edit / "av_nosubs.mp4")]
         cs = [py(SKILL / "scripts" / "fx_pass.py", str(src), str(out)) + tl + extra + o.get("fx", [])]
+        # 17-11 (XC consolidación): stickers/chips/collage/tachado/subrayado/contador → sus .mov ANTES de fx_pass (miden sobre `src`,
+        # el video que entra a fx); `post_fx --sincronizar-overlays` los deja como overlay_card y `--aplicar` los pega al final.
+        _p = _xc.pc(cfg, folder)
+        try:
+            cs = _xc.overlays(tanda, folder, edit, _p, src) + cs
+        except _xc.ErrorClave as ex:
+            print(f"   !! {folder}: {ex}")
+            return None
         # 15-10 (H35 ad2: el re-render por fx borró la card del comentario REAL y ningún gate lo vio): si la pieza declara
         # `<pieza>/cards/cards.json`, las cards se aplican SIEMPRE acá, sobre el entregable recién hecho (antes del audio de
         # sonido_broll, que sólo toca audio). Gate: `cards_presentes` en el cierre.
@@ -1212,7 +1545,9 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
         # 24-10 (§ G, MAPA-PASOS-FUERA-DE-RUTA): los pasos que los editores corrían a mano DESPUÉS de fx (insert_recuadro, insert_oido,
         # tono de tinnitus) se declaran en `_edicion.json[<pieza>].post_fx` (scripts/componer/post_fx.py --agregar …) y se repiten
         # acá, siempre al final: un `--desde subs|cartel|fx` ya no los borra. Sin la clave NO se agrega nada (neutro). Gate: `presencia_capas`.
-        if cfg.get(folder, "post_fx"):
+        if _xc.hay_overlays(_p) or _xc.con_origen(cfg.get(folder, "post_fx")):
+            cs.append(py(EDIC / "scripts" / "componer" / "post_fx.py", str(tanda), folder, "--sincronizar-overlays"))
+        if cfg.get(folder, "post_fx") or _xc.hay_overlays(_p):
             cs.append(py(EDIC / "scripts" / "componer" / "post_fx.py", str(tanda), folder, "--aplicar", "--out", str(out)))
         # 01-11 (H66 R4 ad2): FOUNDER (hay edit/spine_fv4.wav) → `final_sinmusica` TAMBIÉN acá, último (remux de segundos,
         # idempotente; el `cierre` lo vuelve a correr y queda «al día»). Con `--hasta fx` el cierre no corre: el remux quedaba más
@@ -1227,6 +1562,9 @@ def _cmds_pieza(paso, tanda, folder, cfg, o, rehacer_job, dry=False):
             print(f"   !! no existe el entregable {out} — corré `fx` antes")
             return None
         cs = [py(WATCH / "qa_final_video.py", str(out))]
+        if cfg.sin_voz(folder):   # 12-11: Whisper sobre la música sola alucina («amara.org», «suscríbete»: R70 ad3/ad6, R71 ad4)
+            print(f"   – {folder}: pieza SIN VOZ — qa_final_video (Corte audible/relleno/duplicadas) no aplica")
+            cs = []
         av = edit / "av_nosubs.mp4"
         if av.exists():
             cs.append(py(WATCH / "qa_caption_face.py", str(edit / "final.mp4"), str(av)))
@@ -1374,27 +1712,57 @@ def cierre_declarado(cfg, folder, clave):
     return None
 
 
-def reaplicar_mv_zonas(job, cfg, folder):
+def _restar_zonas(zonas, fijas):
+    """Las `zonas` [[t0, t1, …]] sin los tramos que tapan las `fijas` (pedazos > 0,05 s, redondeados a ms)."""
+    quedan = []
+    # zona = [t0, t1, mv] o [t0, t1, mv, x] (x = centro X del sub, subs.py; 17-11 XC P2b: antes la 4.ª rompía el desempaque)
+    for z in zonas or []:
+        a_, b_, resto = z[0], z[1], list(z[2:])
+        trozos = [(a_, b_)]
+        for f in fijas:
+            fa, fb = f[0], f[1]
+            trozos = [p for x0, x1 in trozos for p in ((x0, min(x1, fa)), (max(x0, fb), x1)) if p[1] - p[0] > 0.05]
+        quedan += [[round(x0, 3), round(x1, 3), *resto] for x0, x1 in trozos]
+    return quedan
+
+
+def reaplicar_mv_zonas(job, cfg, folder, de_claves=()):
     """⛔ 12-10: las `mv_zonas` FIJAS de la pieza (`_edicion.json[<pieza>]["mv_zonas"] = [[t0, t1, mv], …]`) se re-aplican
     al job después de CADA build (que las rehace con split_aroll) y antes de subs. Donde se superponen con las del job
-    mandan ellas; las que el job ya trae y no se superponen se CONSERVAN. Se guardan con `--guardar-mv`."""
-    fijas = (cfg.ed.get(folder) or {}).get("mv_zonas") or []
+    mandan ellas; las que el job ya trae y no se superponen se CONSERVAN. Se guardan con `--guardar-mv`.
+    17-11 (XC, prueba integral H77): `de_claves` = zonas que trae una clave (letterbox: `claves_xc.mv_letterbox`, el sub arriba
+    del borde de abajo de la ventana); en SU tramo mandan sobre todo — también sobre las fijas, que mv_cara guarda medidas en cuadro
+    completo y cubren la pieza entera (H77 ad1: el sub quedaba sobre la cara). Sin claves: lo de antes, byte-igual."""
+    fijas = [[float(x[0]), float(x[1]), *x[2:]] for x in ((cfg.ed.get(folder) or {}).get("mv_zonas") or [])]
+    if de_claves:
+        fijas = _restar_zonas(fijas, de_claves) + [[float(z[0]), float(z[1]), *z[2:]] for z in de_claves]
     if not fijas or not Path(job).exists():
         return False
     jj = json.loads(Path(job).read_text(encoding="utf-8"))
-    quedan = []
-    for a_, b_, mv_ in jj.get("mv_zonas") or []:
-        trozos = [(a_, b_)]
-        for fa, fb, _m in fijas:
-            trozos = [p for x0, x1 in trozos for p in ((x0, min(x1, fa)), (max(x0, fb), x1)) if p[1] - p[0] > 0.05]
-        quedan += [[round(x0, 3), round(x1, 3), mv_] for x0, x1 in trozos]
-    nuevo = sorted(quedan + [[float(x[0]), float(x[1]), x[2]] for x in fijas])
+    quedan = _restar_zonas(jj.get("mv_zonas"), fijas)
+    nuevo = sorted(quedan + fijas)
     if nuevo == jj.get("mv_zonas"):
         return False
-    print(f"   mv_zonas: {len(fijas)} fija(s) de _edicion.json copiadas al job (mandan sobre las de split_aroll)")
+    print(f"   mv_zonas: {len(fijas)} fija(s) de _edicion.json copiadas al job (mandan sobre las de split_aroll)" if not de_claves else
+          f"   mv_zonas: {len(fijas) - len(de_claves)} fija(s) de _edicion.json + {len(de_claves)} del letterbox (sub arriba del borde "
+          "de la ventana; manda en su tramo) al job")
     jj["mv_zonas"] = nuevo
     Path(job).write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
     return True
+
+
+def falta_altura_sub(job, cfg, folder):
+    """12-11 (H74 ad4/ad5, ítem 10): True = subs.py daría ROJO «sin altura medida»: ni `mv` ni `mv_zonas` en el job ni en
+    `_edicion.json` (pieza o `_default`). Sólo el motor ASS (ugc-dinámico/robles queman con Remotion) y piezas con voz."""
+    if cfg.sin_voz(folder) or cfg.get(folder, "estilo") in (UGC_DINAMICO, ROBLES):
+        return False
+    try:
+        jj = json.loads(Path(job).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if jj.get("mv") is not None or jj.get("mv_zonas"):
+        return False
+    return cfg.get(folder, "mv") is None and not cfg.get(folder, "mv_zonas")
 
 
 def _margen_ocultar_sub():
@@ -1467,6 +1835,43 @@ def ocultar_sub_carteles(job, cfg, folder):
           + ", ".join(f"{a_:g}-{b_:g} s" for a_, b_ in faltan))
     Path(job).write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
     return True
+
+
+def ocultar_sub_marcas(job, edit, p):
+    """17-11 (XC consolidación): tachado/subrayado/contador = TEXTO DINÁMICO que REEMPLAZA al sub (una lectura por tramo; el contador
+    desde el 17-11, coordinador) → su ventana va a `job.ocultar_sub` con la
+    MISMA fórmula de `ocultar_sub_carteles` (`_inicio_oculto` + margen; = marca_texto.ventana_sub). No quita ventanas que el job ya
+    trae. → True (escribió) · False (nada) · None (clave inválida: el paso no sigue)."""
+    try:
+        vent = _xc.ventanas_marca(edit, p, _inicio_oculto, MARGEN_OCULTAR_SUB)
+    except _xc.ErrorClave as ex:
+        print(f"   !! {Path(edit).parent.name}: {ex}")
+        return None
+    if not vent or not Path(job).exists():
+        return False
+    jj = json.loads(Path(job).read_text(encoding="utf-8"))
+    ya = [[float(a_), float(b_)] for a_, b_ in (jj.get("ocultar_sub") or [])]
+    faltan = [v for v in vent if not any(a_ <= v[0] + 0.01 and b_ >= v[1] - 0.01 for a_, b_ in ya)]
+    if not faltan:
+        return False
+    jj["ocultar_sub"] = sorted(ya + faltan)
+    print(f"   ocultar_sub: {len(faltan)} tachado/subrayado/contador (texto dinámico: reemplaza al sub mientras está): "
+          + ", ".join(f"{a_:g}-{b_:g} s" for a_, b_ in faltan))
+    Path(job).write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True
+
+
+def _xc_chat(cmds, edit, chat, dry, base=None):
+    """17-11 (XC consolidación): `cartel_chat` = último eslabón del texto. Con carteles/rótulos, EN SITIO sobre final_txt.mp4 (el
+    sidecar final_txt.json del cartel sigue siendo el de ese archivo: lo leen texto_vs_cara_final, cartel_contraste, insert_cerca);
+    sin ellos, de la base a final_txt.mp4. La burbuja se coloca con la regla de INSERT (cartel_chat.y_de_burbuja). Sin la clave: cmds."""
+    if not chat:
+        return cmds
+    items = edit / "_cartel_chat.json"
+    if not dry:
+        items.write_text(json.dumps(chat, ensure_ascii=False, indent=1), encoding="utf-8")
+    ft = edit / "final_txt.mp4"
+    return list(cmds) + [_xc.cmd_chat(ft if cmds else (base or edit / "final.mp4"), ft, items)]
 
 
 def guardar_mv_zonas(tanda, folder):
@@ -1738,6 +2143,13 @@ def main(argv):
         if p == "listar":
             paso_listar(tanda, dry)
             continue
+        if p == "qa_clips":                       # 14-11: una vez por set de clips, rojos → lista de la tanda, no frena
+            if qa_clips_una_vez(tanda, cfg, piezas, dry):
+                fallos.append(f"{p} (tanda)")
+                if not seguir:
+                    print(f"!! {p}: el CONTROL se rompió (no es un rojo de clip) — se para. `--seguir` para no parar.")
+                    return 1
+            continue
         for c in cmds_tanda(p, tanda, cfg, piezas):
             if correr(c, dry) != 0:
                 fallos.append(f"{p} (tanda)")
@@ -1810,16 +2222,28 @@ def main(argv):
             if rc == 0 and p == "build" and not dry:
                 registrar_musica_mezclada(tanda, pieza)
                 reaplicar_mv_zonas(tanda / pieza / "edit" / "job.json", cfg, pieza)   # 12-10: no se pierden en --desde build
+                sellar_build(tanda, pieza, dry)        # 18-11: huella de las entradas (el rebuild idéntico no se repite)
 
             # ⛔ El bucle build→qa_build: el gate que las sesiones se saltean.
             if p == "qa_build" and rc != 0 and not dry:
                 for v in range(vueltas):
+                    # ⛔ 18-11 (H77: 21 rebuilds idénticos, 19,9 min): con las MISMAS entradas el build da el MISMO
+                    # av_nosubs y qa_build el mismo rojo — no se repite. Se rehace sólo si algo cambió (job parchado,
+                    # clip rehecho, autocorregir, código del motor). `firma_build`.
+                    igual, fb = build_igual(tanda, pieza)
+                    if igual:
+                        print(f"   ↻ qa_build en rojo · rebuild NO: mismas entradas que el último build (huella {fb}) "
+                              f"= mismo resultado. Cambiá el JOB (tail/start/head_pad por take) o el clip y re-corré "
+                              f"`python editar.py {tanda.name} {pieza} --desde build`")
+                        tiempo_paso(tanda, pieza, "build", time.time(), 0, dry, {"repetido": True, "firma": fb})
+                        break
                     print(f"   ↻ qa_build en rojo · rebuild {v + 1}/{vueltas}")
                     b = cmds_pieza("build", tanda, pieza, cfg, o, rehacer_job, dry)
                     # ✅ 04-10 (R68-ad6): corría sólo b[0] (build.py) y pisaba el compuesto de `edit/split.json`
                     # (av_nosubs SIN split). El rebuild es el paso `build` ENTERO: build.py + split_aroll si toca.
                     if not b or any(correr(x, dry) != 0 for x in b):
                         break
+                    sellar_build(tanda, pieza, dry)
                     rc = 0
                     for c in cs:
                         rc = correr(c, dry) or rc

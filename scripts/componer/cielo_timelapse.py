@@ -660,7 +660,7 @@ def medir_parpadeo(chicos, split, fps):
         import cuadro_intruso as CI
         for nombre, arr in (("clip", chicos), ("split", split)):
             c = arr.reshape(-1, 3, 32, 3, 18).mean(axis=(2, 4)).reshape(len(arr), 9)
-            hs = CI.intrusos(c)
+            hs = CI.intrusos(c, arr)   # 16-11: con los píxeles = el mismo criterio que el gate (confirma por píxel)
             dif = np.abs(np.diff(c, axis=0)) if len(c) > 1 else np.zeros((1, 9))
             i, k = np.unravel_index(int(np.argmax(dif)), dif.shape)
             res[nombre] = {"intrusos": [round(h[0] / fps, 3) for h in hs], "salto_celda_max": round(float(dif[i, k]), 1),

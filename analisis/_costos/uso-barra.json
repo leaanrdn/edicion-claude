@@ -1,0 +1,113 @@
+{
+ "_nota": "Lecturas de la barra semanal (calibrar_uso.py). pct/relleno_px/riel_px MEDIDOS en píxeles; ventana = reset − 7 d.",
+ "lecturas": [
+  {
+   "n": 1,
+   "hora": "2026-11-12T18:24:10",
+   "hora_de": "mtime del PNG",
+   "reset": "2026-11-14T16:00",
+   "reset_de": "--reset",
+   "ventana_desde": "2026-11-07T16:00",
+   "pct": 35.979,
+   "relleno_px": 143.864,
+   "riel_px": 399.859,
+   "res_pct_px": 0.2501,
+   "filas_centrales": [
+    56,
+    57
+   ],
+   "lector": {
+    "filas": [
+     54,
+     59
+    ],
+    "x": [
+     6,
+     405
+    ],
+    "tema": "oscuro",
+    "niveles": {
+     "fondo": [
+      25.0,
+      26.0,
+      27.0
+     ],
+     "riel": [
+      42.0,
+      43.0,
+      44.0
+     ],
+     "relleno": [
+      135.0,
+      136.0,
+      137.0
+     ]
+    },
+    "barra": 1,
+    "barras": 1,
+    "tam": [
+     414,
+     86
+    ]
+   },
+   "png": "uso-barra/2026-11-12-1824.png",
+   "png_origen": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\ec29f026d20d029c\\f20411a1-4f26-4d93-9ae3-0598c8d475b6\\images\\4.png",
+   "sha1": "a352cd1315ae8cdef47aee0c888eca7cc77b7d5a",
+   "registrada": "2026-11-12T18:55:11"
+  },
+  {
+   "n": 2,
+   "hora": "2026-11-13T18:25:15",
+   "hora_de": "mtime del PNG",
+   "reset": "2026-11-14T16:00",
+   "reset_de": "heredado de la lectura anterior",
+   "ventana_desde": "2026-11-07T16:00",
+   "pct": 42.981,
+   "relleno_px": 171.864,
+   "riel_px": 399.859,
+   "res_pct_px": 0.2501,
+   "filas_centrales": [
+    53,
+    54
+   ],
+   "lector": {
+    "filas": [
+     51,
+     56
+    ],
+    "x": [
+     8,
+     407
+    ],
+    "tema": "oscuro",
+    "niveles": {
+     "fondo": [
+      25.0,
+      26.0,
+      27.0
+     ],
+     "riel": [
+      42.0,
+      43.0,
+      44.0
+     ],
+     "relleno": [
+      135.0,
+      136.0,
+      137.0
+     ]
+    },
+    "barra": 1,
+    "barras": 1,
+    "tam": [
+     414,
+     75
+    ]
+   },
+   "png": "uso-barra/2026-11-13-1825.png",
+   "png_origen": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\ec29f026d20d029c\\2d6bdebc-34ac-48ae-bdae-e3881c22f09e\\images\\2.png",
+   "sha1": "b90a42d7f73bb06de5d31488a83ed6807fe949ae",
+   "registrada": "2026-11-13T18:25:25"
+  }
+ ]
+}

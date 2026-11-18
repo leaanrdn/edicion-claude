@@ -14,6 +14,11 @@ Config: `<pieza>/edit/prefijo_sufijo.json`
   → el sufijo lleva la MISMA pista que sigue donde la dejó el a-roll (offset D + a-roll) con degradé final
   (`post.fade`, 1,5 s); sin eso el sufijo va en silencio (R69-ad4). Un sufijo de VARIOS planos (planos mudos +
   endcard, con carteles) se arma antes con `slideshow_sin_voz.py` sin música y se pasa como un solo `post.clip`.
+  12-11 (H74 ad1/ad5: `--musica` → KeyError 'musica_post' con el JSON mínimo de la ficha): BASTA `pre`/`post`. Lo que falta
+  de la música sale del JOB (`completar_musica`, en memoria, el JSON no se reescribe): `musica` = `job.json` `music`
+  (relativa a `MUSIC/`) · `musica_lufs` = `job.json` `music_lufs` · `musica_post` = `edit/_musica_post.wav`. Sin `pre` y
+  con sufijo mudo no hace falta música (ad4: ya no hay que poner `"musica": spine.wav` para que no falle). Test:
+  scripts/verificar/test_prefijo_sufijo_musica.py.
 
 Uso (orden):
   1. python scripts/componer/prefijo_sufijo.py <T> <p> --musica   # crea musica_post = musica[dur_pre:]  -> ponerla en job.json "music"
@@ -38,6 +43,9 @@ import json, os, re, subprocess, sys, shutil, time
 from pathlib import Path
 
 DL = Path.home() / "Downloads"
+EDIC = Path(__file__).resolve().parents[2]
+MUSIC = EDIC / "MUSIC"
+MUSICA_POST = "_musica_post.wav"   # 12-11: el nombre que ya usaban los editores (H74 ad1/ad3/ad5/ad6)
 TOL = 0.1   # s: «dura lo mismo» (un par de cuadros + el redondeo del contenedor)
 FUENTES = ("av_nosubs.mp4", "video_concat.mp4")      # siempre (como antes del 28-10)
 BASES = ("av_nosubs_prebroll.mp4", "av_nosubs_prebroll_enc.mp4", "_compose/av_nosubs_ORIGINAL.mp4")   # 28-10: si existen
@@ -67,8 +75,39 @@ def lufs(path):
     return float(m[-1])
 
 
+def completar_musica(cfg, edit):
+    """12-11 (H74 ad1/ad5): completa EN MEMORIA lo que el JSON no trae de la música, desde `edit/job.json`; lo escrito a
+    mano manda. `musica` = `music` del job (relativa a `MUSIC/`, como la lee el motor), `musica_lufs` = `music_lufs` del job,
+    `musica_post` = `edit/_musica_post.wav`. -> [claves completadas]."""
+    edit = Path(edit)
+    try:
+        job = json.loads((edit / "job.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        job = {}
+    hecho = []
+    m = str(job.get("music") or "").strip()
+    if not cfg.get("musica") and m:
+        p = Path(m) if Path(m).is_absolute() else MUSIC / m
+        if p.name == MUSICA_POST and (cfg.get("pre") or {}).get("dur"):
+            # el job ya apunta al RECORTE: sirve de original sólo si no hay prefijo (musica[0:] = la misma)
+            raise SystemExit(f"!! {edit}: el job ya usa el recorte `{m}`; poné en prefijo_sufijo.json `musica` = la pista ORIGINAL")
+        cfg["musica"] = str(p)
+        hecho.append("musica")
+    if "musica_lufs" not in cfg and job.get("music_lufs") is not None:
+        cfg["musica_lufs"] = job["music_lufs"]
+        hecho.append("musica_lufs")
+    if not cfg.get("musica_post"):
+        cfg["musica_post"] = str(edit / MUSICA_POST)
+        hecho.append("musica_post")
+    return hecho
+
+
 def ganancias(cfg, pre, post):
     """dB a aplicar a la musica del prefijo y del sufijo, y al sfx (05-10: cada tramo mudo con su propio nivel)."""
+    if not pre and not (post and post.get("musica")):
+        return 0.0, 0.0, 0.0   # 12-11 (H74 ad4): ningún tramo lleva música (sufijo mudo) → no se mide ninguna pista
+    if not cfg.get("musica") and not Path(cfg.get("musica_post", "")).is_file():
+        raise SystemExit("!! prefijo/sufijo con música y sin pista: falta `music` en job.json o `musica` en prefijo_sufijo.json")
     ref = cfg["musica_post"] if Path(cfg.get("musica_post", "")).is_file() else cfg["musica"]
     l_mus = lufs(ref)
     base = float(cfg.get("musica_lufs", -32))
@@ -228,11 +267,17 @@ def main():
     pre, post = cfg.get("pre") or None, cfg.get("post") or None
     D = float(pre["dur"]) if pre else 0.0
     E = float(post["dur"]) if post else 0.0
+    _compl = completar_musica(cfg, edit)   # 12-11: el JSON mínimo `{"post": {…}}` alcanza (lo demás sale del job)
+    if _compl:
+        print(f"   (del job.json: {', '.join(f'{k}={cfg[k]}' for k in _compl)})")
 
     if "--musica" in flags:
+        if not cfg.get("musica"):
+            sys.exit("!! --musica: sin pista (ni `musica` en prefijo_sufijo.json ni `music` en job.json)")
         out = Path(cfg["musica_post"])
         sh(["ffmpeg", "-y", "-v", "error", "-ss", str(D), "-i", cfg["musica"], "-c:a", "pcm_s16le", str(out)])
-        print(f"musica_post -> {out} ({lufs(out):.1f} LUFS)  -> job.json \"music\": ruta de este archivo")
+        print(f"musica_post -> {out} ({lufs(out):.1f} LUFS)  -> job.json \"music\": ruta de este archivo"
+              + ("" if D else " (sin prefijo: es la misma pista; el job puede seguir con la original)"))
         return
 
     tl_p = edit / "timeline.json"

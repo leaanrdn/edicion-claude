@@ -497,7 +497,15 @@ def descripcion(p):
     """Frase corta DERIVADA de las medidas (no es una lectura del plano: `desc` libre sólo la daba Gemini)."""
     pe = p.get("persona") or {}
     partes = []
-    if p.get("quien") == "aroll":
+    hc = p.get("habla_camara") or {}
+    # 07-11: «habla a cámara» MEDIDO (habla_camara.py: boca + mirada/yaw), ya no supuesto por `quien == "aroll"`
+    frase_hc = {"habla_a_camara": "persona habla a cámara", "habla_sin_mirar": "persona habla sin mirar a cámara",
+                "mira_sin_hablar": "persona mira a cámara SIN hablar"}.get(hc.get("modo"))
+    if frase_hc:
+        partes.append(frase_hc + ("" if hc.get("seguro") else " (dudoso)"))
+    elif hc and p.get("quien") == "aroll":
+        partes.append("persona en cuadro (no se mide que hable)")
+    elif p.get("quien") == "aroll":
         partes.append("persona habla a cámara")
     elif p.get("quien") == "placa":
         partes.append("placa gráfica")
@@ -506,9 +514,9 @@ def descripcion(p):
     for k in ("postura", "orient"):
         if pe.get(k):
             partes.append(str(pe[k]).replace("_", " "))
-    if pe.get("mirada") is True:
+    if not frase_hc and pe.get("mirada") is True:
         partes.append("mira a cámara")
-    elif pe.get("mirada") is False:
+    elif not frase_hc and pe.get("mirada") is False:
         partes.append("no mira a cámara")
     if pe.get("sexo"):
         partes.append(pe["sexo"])
@@ -533,7 +541,9 @@ def armar(ref, dur, cz, clasif, medios, amb, bn, movs, gm, sub, overlays, estilo
         if g.get("persona") is not None:
             p["persona"] = g["persona"]
         p["desc"] = g.get("desc") or descripcion(dict(p))
+        p["_desc_derivada"] = not g.get("desc")         # 07-11: se rehace con `habla_camara` (analizar_referencias)
         p["_hablando"] = bool(c.get("_hablando"))
+        p["_combo"] = c.get("_combo")                   # puntaje de la boca: la zona de duda de `habla_camara`
         p["_razon"] = c.get("_razon")
         p["_mov"] = movs[i]
         p["_medio_ambiguo"] = bool(amb[i])
@@ -590,6 +600,16 @@ def dudosos(d, gm_meta=None):
         dur = sum(p["t1"] - p["t0"] for p in hb)
         out.append(f"b-roll con la BOCA hablando en sincronía en {len(hb)} planos ({dur:.0f} s: {ts(hb)}) — "
                    "probable A-ROLL de entrevista/perfil: verificar HABLA antes del guión")
+    # 07-11: «habla a cámara» medido (habla_camara.py) con señales que chocan → el agente mira ESOS cuadros
+    hd = [(k, p) for k, p in enumerate(pl, 1) if p.get("habla_camara") and not p["habla_camara"]["seguro"]]
+    if hd:
+        out.append(f"habla a cámara DUDOSO en {len(hd)} planos (mirar el cuadro: "
+                   + ", ".join(f"P{k} {p['habla_camara']['modo'].replace('_', ' ')}" for k, p in hd[:5])
+                   + (" …" if len(hd) > 5 else "") + ")")
+    ed = (d.get("espacios") or {}).get("dudosos") or []
+    if ed:
+        out.append(f"mismo espacio DUDOSO en {len(ed)} pares de planos (mirar: "
+                   + ", ".join(f"P{x['planos'][0]}~P{x['planos'][1]}" for x in ed[:5]) + (" …" if len(ed) > 5 else "") + ")")
     if (d.get("subtitulo") or {}).get("hay") and not (d["subtitulo"].get("estilo")):
         out.append("subtítulo visto pero sin estilo medido (pocas ventanas de OCR)")
     return out

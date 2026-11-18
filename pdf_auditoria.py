@@ -31,6 +31,26 @@ pdfmetrics.registerFont(TTFont("Pop",   str(FONTS / "Poppins-Regular.ttf")))
 pdfmetrics.registerFont(TTFont("PopB",  str(FONTS / "Poppins-Bold.ttf")))
 pdfmetrics.registerFont(TTFont("PopSB", str(FONTS / "Poppins-SemiBold.ttf")))
 pdfmetrics.registerFont(TTFont("PopI",  str(FONTS / "Poppins-Italic.ttf")))
+# 03-11 (H29 v11): Poppins no trae «→» ni «■» → se dibujaban EN BLANCO («X  acá: Y», «  MISMA PERSONA»). Todo carácter
+# que Poppins no tiene va en Segoe UI Symbol; el .md no cambia (`_md` quita las etiquetas).
+SYM = Path(r"C:\Windows\Fonts\seguisym.ttf")
+if SYM.exists():
+    pdfmetrics.registerFont(TTFont("Sym", str(SYM)))
+_POP_CMAP = pdfmetrics.getFont("Pop").face.charToGlyph
+_SYM_CMAP = pdfmetrics.getFont("Sym").face.charToGlyph if SYM.exists() else {}
+_Paragraph = Paragraph
+
+
+def _glifos(t):
+    """caracteres fuera de Poppins (fuera de las etiquetas) → <font name='Sym'>."""
+    return re.sub(r"(<[^>]*>)|([^\x00-\x7f])",
+                  lambda m: m.group(1) or (f"<font name='Sym'>{m.group(2)}</font>"
+                                           if ord(m.group(2)) not in _POP_CMAP and ord(m.group(2)) in _SYM_CMAP
+                                           else m.group(2)), t)
+
+
+def Paragraph(text, *a, **k):      # noqa: N802 — reemplaza al de reportlab en todo el módulo
+    return _Paragraph(_glifos(text) if isinstance(text, str) else text, *a, **k)
 
 INK  = colors.HexColor("#1a1a1a"); MUT = colors.HexColor("#6b6b6b")
 ACC  = colors.HexColor("#0F6E56")                 # verde estudio
@@ -91,7 +111,7 @@ def tbl(data, widths, head_bg=ACC):
 def img(path, w_mm=W / mm, cap=None):
     p = Path(path)
     if not p.exists():
-        return Spacer(1, 1)
+        return [Spacer(1, 1)]         # 07-11: lista (los que llaman hacen «[...] + img(...)»; un Spacer suelto rompía)
     iw, ih = ImageReader(str(p)).getSize()
     w = w_mm * mm
     out = [Image(str(p), width=w, height=w * ih / iw)]
@@ -124,9 +144,36 @@ def _plano(t):
     return re.sub(r"\s+", " ", _md(t).replace("**", "").replace("`", "")).strip()
 
 
-def copias(txt, ancho, color):
+def texto_copiable(txt):
+    """07-11 (Leandro: «lo mismo que los pdf, pero sin los renglones coloreados para copiar y un botón para copiar cada
+    prompt»): EL texto que se copia de un prompt o de un bloque. Una sola fuente para los 4 renglones del PDF (`copias`)
+    y el botón Copiar del .html gemelo (`scripts/pdf/html_produccion.py`): si cambia acá, cambian los dos juntos.
+    "" = no se copia (endcard reciclada, clip del banco)."""
     t = _plano(txt)
     if not t or t.upper().startswith(("ENDCARD RECICLADA", "DEL BANCO")):
+        return ""
+    return t
+
+
+def partes_celda(x):
+    """07-11: la casilla partida en lo que se VE y lo que se COPIA → [(trozo, rótulo, texto_copiable)]. rótulo =
+    «Nanobanana» / «Veo» (b-roll y bloques POV) / «Omni» (prompt Omni, 07-11) / «Audioline» (bloque de producción) / None (trozo sin prompt).
+    None = la casilla no trae nada para copiar. La usan `_celda` (PDF) y `html_produccion.py` (botones)."""
+    s = str(x)
+    if "<b>Nanobanana:</b>" in s or "<b>Veo:</b>" in s or "<b>Omni:</b>" in s:
+        out = []
+        for trozo in re.split(r"(?:<br/>)+(?=<b>(?:Nanobanana|Veo|Omni):</b>)", s):
+            m = re.match(r"<b>(Nanobanana|Veo|Omni):</b>(?:<br/>)?\s*(.*)$", trozo, re.S)
+            out.append((trozo, m.group(1), texto_copiable(m.group(2))) if m else (trozo, None, ""))
+        return out
+    if "Audioline" in s:
+        return [(s, "Audioline", texto_copiable(s))]
+    return None
+
+
+def _renglones(t, ancho, color):
+    """Los 4 renglones de color del PDF con el texto `t` (ya pasado por `texto_copiable`)."""
+    if not t:
         return []
     fs = min(7.0, 0.97 * ancho / max(pdfmetrics.stringWidth(t, "Pop", 1), 1))
     st = ParagraphStyle("una", fontName="Pop", fontSize=fs, leading=fs * 1.2 + 0.6, textColor=color)
@@ -134,20 +181,21 @@ def copias(txt, ancho, color):
     return [Spacer(1, 1.2)] + [Paragraph(esc, st) for _ in range(4)]
 
 
+def copias(txt, ancho, color):
+    return _renglones(texto_copiable(txt), ancho, color)
+
+
 def _celda(x, ancho):
     """Casilla de una tabla: si trae prompts (b-roll Nanobanana + Veo) o un bloque (Audioline), suma sus 4 copias."""
-    s = str(x)
-    if "<b>Nanobanana:</b>" in s or "<b>Veo:</b>" in s:
-        out = []
-        for trozo in re.split(r"(?:<br/>)+(?=<b>(?:Nanobanana|Veo):</b>)", s):
-            out.append(C(trozo))
-            m = re.match(r"<b>(Nanobanana|Veo):</b>(?:<br/>)?\s*(.*)$", trozo, re.S)
-            if m:
-                out += copias(m.group(2), ancho, NARANJA if m.group(1) == "Nanobanana" else MORADO)
-        return out
-    if "Audioline" in s:
-        return [C(s)] + copias(s, ancho, MORADO)
-    return C(x)
+    partes = partes_celda(x)
+    if partes is None:
+        return C(x)
+    out = []
+    for trozo, rotulo, txt in partes:
+        out.append(C(trozo))
+        if rotulo:
+            out += _renglones(txt, ancho, NARANJA if rotulo == "Nanobanana" else MORADO)
+    return out
 
 
 def normalizar_cierre(cierre):
@@ -173,12 +221,38 @@ def normalizar_cierre(cierre):
     return out
 
 
+def _piezas_flujo(cfg, avisar=True):
+    """07-11 (Leandro aprobó el rediseño del doc de producción): las piezas que salen con el LAYOUT NUEVO (orden del
+    flujo de trabajo, riel de pasos, íconos de madre/derivada) → {id(video): pieza de `flujo_produccion`}. Entra toda
+    pieza con PROMPT DE IMAGEN + BLOQUES DE PRODUCCIÓN (o `"omni"`); si no cierra (`pieza` levanta ValueError), avisa
+    y esa pieza sale con el layout de siempre. Sin ninguna pieza nueva el doc sale EXACTAMENTE como antes."""
+    d = str(Path(__file__).resolve().parent / "scripts" / "pdf")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import flujo_produccion as FP
+    out = {}
+    for v in cfg.get("videos") or []:
+        if not FP.usa_flujo(v):
+            continue
+        try:
+            out[id(v)] = FP.pieza(v)
+        except ValueError as e:
+            if avisar:
+                print(f"~~ flujo: {v.get('n')} va con el layout viejo ({e})", file=sys.stderr)
+    return out
+
+
 def build(cfg):
     cfg = {**cfg, "cierre": normalizar_cierre(cfg.get("cierre"))}
     # 13-10: doc de producción → versión PARA LEER (números en vez de ids, sin notas de la ref; los prompts tal cual)
     sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts" / "pdf"))
     from legible import legible
+    crudo = cfg                       # 07-11: el .html gemelo lee las notas de la ref (tiempos) que legible borra
     cfg = legible(cfg)
+    piezas = _piezas_flujo(cfg)
+    if piezas:
+        import pdf_flujo as PF
+    WF = W - 12                       # 07-11: el ancho ÚTIL del Frame (padding 6+6) = el de la spec; el flujo viejo sigue con W
     out = Path(cfg["out"])
     doc = SimpleDocTemplate(str(out), pagesize=A4,
                             leftMargin=17 * mm, rightMargin=17 * mm,
@@ -186,8 +260,51 @@ def build(cfg):
                             title=cfg["titulo"], author="EdicionClaude")
     F = []
     # ---- portada -------------------------------------------------------------
-    F += [P(cfg["titulo"], st_t), Spacer(1, 2 * mm), P(cfg["subtitulo"], st_sub),
-          Spacer(1, 5 * mm), rule(ACC, 1.6), Spacer(1, 6 * mm)]
+    if piezas:                        # 07-11: h1 · índice con cuadritos · leyenda · resumen (pdf_flujo)
+        F += PF.portada(cfg, piezas, WF)
+    else:
+        F += _portada_vieja(cfg)
+
+    # ---- una card por anuncio ------------------------------------------------
+    for v in cfg["videos"]:
+        p = piezas.get(id(v))
+        if p is not None:             # 07-11: layout nuevo (las Omni siguen en la misma página)
+            F += PF.pieza(v, p, WF) + ([Spacer(1, 42)] if p["omni"] else [PageBreak()])
+            continue
+        F += _card_vieja(v)
+
+    # ---- secciones finales ---------------------------------------------------
+    F += _cierre(cfg)
+
+    def deco(canv, d):
+        canv.saveState()
+        canv.setFont("Pop", 7.2); canv.setFillColor(MUT)
+        canv.drawString(17 * mm, 8 * mm, cfg["pie"])
+        canv.drawRightString(A4[0] - 17 * mm, 8 * mm, str(canv.getPageNumber()))
+        canv.restoreState()
+
+    doc.build(F, onFirstPage=deco, onLaterPages=deco)
+    print("OK ->", out)
+    print("OK ->", a_md(cfg, out, piezas))
+    # 07-11 (Leandro: «lo mismo que los pdf, pero sin los renglones coloreados para copiar y un botón para copiar cada
+    # prompt + las referencias visuales posibles, y de guión»; «que sea un sistema, que no requiera de mucho uso de
+    # claude»): todo doc de PRODUCCIÓN sale también como .html al lado del PDF. NO fatal: si falla, el PDF y el .md ya
+    # están; avisa y sigue. `"html": false` en el config lo apaga; `"html_cache": "<carpeta>"` manda los JPG a otro lado
+    # (las pruebas: `scripts/verificar/test_html_produccion.py`, para no escribir en analisis/_img-<t>/clips/).
+    if crudo.get("html", True):
+        try:
+            from html_produccion import escribir_html
+            h = escribir_html(crudo, out.with_suffix(".html"), cache=crudo.get("html_cache"))
+            if h:
+                print("OK ->", h)
+        except Exception as e:  # noqa: BLE001
+            print(f"~~ html_produccion: no salió el .html ({type(e).__name__}: {e}) — el PDF y el .md están bien",
+                  file=sys.stderr)
+
+
+def _portada_vieja(cfg):
+    F = [P(cfg["titulo"], st_t), Spacer(1, 2 * mm), P(cfg["subtitulo"], st_sub),
+         Spacer(1, 5 * mm), rule(ACC, 1.6), Spacer(1, 6 * mm)]
 
     if cfg.get("resumen"):
         F += [P("RESUMEN EJECUTIVO", st_h1)]
@@ -212,49 +329,53 @@ def build(cfg):
     for t, b in cfg.get("lectura", []):
         F += [P(t, st_h2), P(b, st_b)]
 
-    F += [PageBreak()]
+    return F + [PageBreak()]
 
-    # ---- una card por anuncio ------------------------------------------------
-    for v in cfg["videos"]:
-        blk = [P(f"{v['n']} · {v['archivo']}", st_h1),
-               P(v["meta"], st_note), Spacer(1, 2 * mm),
-               badge(v["veredicto_badge"], WARN if v.get("mal") else GOOD),
-               Spacer(1, 3 * mm)]
-        if v.get("metricas_img"):
-            blk += img(v["metricas_img"], cap=v.get("metricas_cap"))
-            blk += [Spacer(1, 3 * mm)]
-        F += [KeepTogether(blk)]
-        for sec in v["secciones"]:
-            s = [P(sec["t"], st_h2w if sec.get("warn") else st_h2)]
-            if sec.get("cita"):
-                s += [quote(sec["cita"])]
-                if sec["t"].startswith("PROMPT DE IMAGEN"):
-                    s += copias(sec["cita"], W - 16, NARANJA)
-                s += [Spacer(1, 2 * mm)]
-            if sec.get("texto"):
-                s += [P(sec["texto"], st_b)]
-            if sec.get("bullets"):
-                s += bullets(sec["bullets"])
-            if sec.get("img"):
-                s += [Spacer(1, 2 * mm)] + img(sec["img"], w_mm=sec.get("img_w", W / mm),
-                                               cap=sec.get("img_cap"))
-            if sec.get("imgs"):   # varias en FILA, cada una con su leyenda (05-10: clips superimportantes del hook)
-                ims = sec["imgs"]
-                wmm = sec.get("img_w", min(44, (W / mm - 4 * (len(ims) - 1)) / len(ims)))
-                fila = [[img(x["img"], w_mm=wmm, cap=x.get("cap")) for x in ims]]
-                t = Table(fila, colWidths=[(wmm + 4) * mm] * len(ims), hAlign="LEFT")
-                t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                       ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm)]))
-                s += [Spacer(1, 2 * mm), t]
-            if sec.get("tabla"):
-                tb = sec["tabla"]
-                rr = [[CH(h) for h in tb["cols"]]] + [[_celda(x, tb["widths"][j] - 8) for j, x in enumerate(r)]
-                                                      for r in tb["rows"]]
-                s += [Spacer(1, 2 * mm), tbl(rr, tb["widths"], WARN if sec.get("warn") else ACC)]
-            F += [KeepTogether(s)] if len(s) < 6 else s
-        F += [Spacer(1, 4 * mm), rule(), PageBreak()]
 
-    # ---- secciones finales ---------------------------------------------------
+def _card_vieja(v):
+    F = []
+    blk = [P(f"{v['n']} · {v['archivo']}", st_h1),
+           P(v["meta"], st_note), Spacer(1, 2 * mm),
+           badge(v["veredicto_badge"], WARN if v.get("mal") else GOOD),
+           Spacer(1, 3 * mm)]
+    if v.get("metricas_img"):
+        blk += img(v["metricas_img"], cap=v.get("metricas_cap"))
+        blk += [Spacer(1, 3 * mm)]
+    F += [KeepTogether(blk)]
+    for sec in v["secciones"]:
+        s = [P(sec["t"], st_h2w if sec.get("warn") else st_h2)]
+        if sec.get("cita"):
+            s += [quote(sec["cita"])]
+            if sec["t"].startswith("PROMPT DE IMAGEN"):
+                s += copias(sec["cita"], W - 16, NARANJA)
+            s += [Spacer(1, 2 * mm)]
+        if sec.get("texto"):
+            s += [P(sec["texto"], st_b)]
+        if sec.get("bullets"):
+            s += bullets(sec["bullets"])
+        if sec.get("img"):
+            s += [Spacer(1, 2 * mm)] + img(sec["img"], w_mm=sec.get("img_w", W / mm),
+                                           cap=sec.get("img_cap"))
+        if sec.get("imgs"):   # varias en FILA, cada una con su leyenda (05-10: clips superimportantes del hook)
+            ims = sec["imgs"]
+            wmm = sec.get("img_w", min(44, (W / mm - 4 * (len(ims) - 1)) / len(ims)))
+            fila = [[img(x["img"], w_mm=wmm, cap=x.get("cap")) for x in ims]]
+            t = Table(fila, colWidths=[(wmm + 4) * mm] * len(ims), hAlign="LEFT")
+            t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                   ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm)]))
+            s += [Spacer(1, 2 * mm), t]
+        if sec.get("tabla"):
+            tb = sec["tabla"]
+            rr = [[CH(h) for h in tb["cols"]]] + [[_celda(x, tb["widths"][j] - 8) for j, x in enumerate(r)]
+                                                  for r in tb["rows"]]
+            s += [Spacer(1, 2 * mm), tbl(rr, tb["widths"], WARN if sec.get("warn") else ACC)]
+        F += [KeepTogether(s)] if len(s) < 6 else s
+    F += [Spacer(1, 4 * mm), rule(), PageBreak()]
+    return F
+
+
+def _cierre(cfg):
+    F = []
     for blkcfg in cfg["cierre"]:
         F += [P(blkcfg["t"], st_h1), Spacer(1, 2 * mm)]
         for sec in blkcfg["secciones"]:
@@ -272,17 +393,7 @@ def build(cfg):
                 F += [Spacer(1, 2 * mm), tbl(rr, tb["widths"])]
         if blkcfg is not cfg["cierre"][-1]:
             F += [PageBreak()]
-
-    def deco(canv, d):
-        canv.saveState()
-        canv.setFont("Pop", 7.2); canv.setFillColor(MUT)
-        canv.drawString(17 * mm, 8 * mm, cfg["pie"])
-        canv.drawRightString(A4[0] - 17 * mm, 8 * mm, str(canv.getPageNumber()))
-        canv.restoreState()
-
-    doc.build(F, onFirstPage=deco, onLaterPages=deco)
-    print("OK ->", out)
-    print("OK ->", a_md(cfg, out))
+    return F
 
 
 # ⛔ EL PDF LLEVA SU GEMELO .md (Leandro, 2026-09-23): el PDF es para mandar afuera; para
@@ -301,12 +412,13 @@ def _md(t):
 def _md_tabla(tb):
     rows = tb["rows"]
     # 13-10: b-roll y bloques POV (Nanobanana + Veo): cada prompt en SU bloque de código, el rótulo afuera
-    if rows and len(rows[0]) == 2 and any("<b>Nanobanana:</b>" in str(r[1]) for r in rows):
+    if rows and len(rows[0]) == 2 and any(("<b>Nanobanana:</b>" in str(r[1]) or "<b>Omni:</b>" in str(r[1]))
+                                          for r in rows):
         out = []
         for r in rows:
             out += [f"**{' · '.join(x.strip('* ') for x in _md(r[0]).split(chr(10)) if x.strip())}**", ""]
-            for trozo in re.split(r"<br/>(?:<br/>)?(?=<b>(?:Nanobanana|Veo):</b>)", str(r[1])):
-                m = re.match(r"<b>(Nanobanana|Veo):</b>(?:<br/>)?\s*(.*)$", trozo, re.S)
+            for trozo in re.split(r"<br/>(?:<br/>)?(?=<b>(?:Nanobanana|Veo|Omni):</b>)", str(r[1])):
+                m = re.match(r"<b>(Nanobanana|Veo|Omni):</b>(?:<br/>)?\s*(.*)$", trozo, re.S)
                 if m:
                     out += [f"{m.group(1)}:", "```", _md(m.group(2)).replace("\n", " ").strip(), "```"]
                 else:
@@ -348,7 +460,10 @@ def _md_sec(sec, nivel="###"):
     return L
 
 
-def a_md(cfg, out):
+def a_md(cfg, out, piezas=None):
+    """`piezas` = las de `_piezas_flujo` (07-11): esas salen en el MISMO orden del PDF nuevo (`pdf_flujo.md_pieza`)."""
+    if piezas is None:
+        piezas = _piezas_flujo(cfg, avisar=False)
     cfg = {**cfg, "cierre": normalizar_cierre(cfg.get("cierre"))}
     L = [f"# {_md(cfg['titulo'])}", "", _md(cfg["subtitulo"]), "",
          f"> Gemelo del PDF `{out.name}`, generado por `pdf_auditoria.py` desde el mismo config. "
@@ -362,6 +477,10 @@ def a_md(cfg, out):
     for t, b in cfg.get("lectura", []):
         L += [f"**{_md(t)}** — {_md(b)}", ""]
     for v in cfg["videos"]:
+        if id(v) in piezas:
+            import pdf_flujo as PF
+            L += PF.md_pieza(v, piezas[id(v)], _md, _md_sec)
+            continue
         L += ["---", "", f"## {_md(v['n'])} · {_md(v['archivo'])}", "",
               _md(v["meta"]) + f" · **{_md(v['veredicto_badge'])}**", ""]
         for sec in v["secciones"]:

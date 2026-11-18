@@ -223,6 +223,43 @@ def firma_etapa(tanda, folder, etapa, vid):
     return hashlib.md5("|".join(partes).encode("utf-8")).hexdigest()[:16]
 
 
+ROJO_ETAPA = "_etapas_rojo.json"   # en <pieza>/edit/: {etapa: {firma, rojos, cuando}} de la última corrida en ROJO
+
+
+def rojo_previo(edit, etapa, firma):
+    """⛔ 18-11 (HERRAMIENTA «sin rojo», H77): la última corrida ROJA de esta etapa con la MISMA huella (`firma_etapa`), o
+    None. Sólo las etapas de `ETAPA_SALTEABLE` (la `av` lee estado de otras renovadas que la huella no ve, ver arriba).
+    Mismas entradas = mismo rojo: se imprime el anterior y qué cambiar, sin re-correr. Forma copiada del sello VERDE
+    (`_etapas.json`, más abajo en `_main`)."""
+    if etapa not in ETAPA_SALTEABLE or not firma:
+        return None
+    try:
+        d = json.loads((edit / ROJO_ETAPA).read_text(encoding="utf-8")).get(etapa) or {}
+    except Exception:
+        return None
+    return d if d.get("firma") == firma else None
+
+
+def sellar_rojo(edit, etapa, firma, rojos):
+    """Anota (rojos ≠ []) o borra (verde) el rojo de la etapa con su huella. Nunca frena."""
+    if etapa not in ETAPA_SALTEABLE or not firma:
+        return
+    f = edit / ROJO_ETAPA
+    try:
+        d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except Exception:
+        d = {}
+    if rojos:
+        import time as _t
+        d[etapa] = {"firma": firma, "rojos": rojos, "cuando": _t.strftime("%Y-%m-%d %H:%M:%S")}
+    else:
+        d.pop(etapa, None)
+    try:
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def ref_de_pieza(tanda, folder, ref_winner=None):
     """El video de la REFERENCIA de la pieza, como lo resuelve `cartel_auto.py` (se importa su función:
     `_referencias/_musica.json` `mapa` → `estructura_referencia.winner_de`). Sin referencia → None."""
@@ -255,6 +292,8 @@ def control_tamano(tanda, folder, pieza_nombre, ent, logdir, ref_winner=None, ig
         return R(label, "SIN DATOS", f"falta {VENV_VOZ} (OCR RapidOCR)")
     print(f"\n-- {label}  (contra {ref.name}, OCR local)")
     c = [VENV_VOZ, EDIC / "scripts" / "verificar" / "tamano_texto.py", ent, ref]
+    if (Path(tanda) / folder / "edit").is_dir():   # 16-11: sólo el texto de EDICIÓN (master.ass + carteles), no el rótulo del frasco
+        c += ["--edit-dir", Path(tanda) / folder / "edit"]
     if ignorar:
         c += ["--ignorar", str(ignorar)]
     c += list(extra or [])
@@ -442,6 +481,10 @@ PALABRAS_DECLARADO = 4
 IDENT_GATE = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)+")
 COORDINA = {"y", "e", "o", "and"}
 PIEZA_ID = re.compile(r"\b(ad[a-z]*\d+|adh\d+|lejo\d+|c\d+)\b")
+# 18-11 (HERRAMIENTA «sin rojo», H77: 6 piezas con `"_cierre_tamano"`): la clave que DOCUMENTA `control_tamano` no era el slug
+# (`_cierre_tamano_texto`) y sólo valía si el texto nombraba «adN tamano_texto». Sola en la pieza, ahora declara. Etapa y cierre
+# la leen con esta misma `buscar_declarado`. Test: scripts/verificar/test_sin_rojo_1811.py tamano.
+ALIAS_CIERRE = {"tamano_texto": ("_cierre_tamano",)}
 
 
 def _nombra_control(pre, label, kws):
@@ -481,9 +524,11 @@ def buscar_declarado(tanda_dir, folder, pieza_nombre, label):
     slug = "_cierre_" + label.replace("(", "_").replace(")", "")
     try:
         _ed = json.loads((tanda_dir / "_edicion.json").read_text(encoding="utf-8"))
-        _v = (_ed.get(folder) or {}).get(slug) if isinstance(_ed.get(folder), dict) else None
-        if isinstance(_v, str) and DISPARADOR.search(_v):
-            return "_edicion.json", f"{folder}.{slug}: {_v.strip()}"
+        _p = _ed.get(folder) if isinstance(_ed.get(folder), dict) else {}
+        for _k in (slug, *ALIAS_CIERRE.get(label, ())):   # 18-11: + la clave que documenta el control (`_cierre_tamano`)
+            _v = _p.get(_k)
+            if isinstance(_v, str) and DISPARADOR.search(_v):
+                return "_edicion.json", f"{folder}.{_k}: {_v.strip()}"
     except Exception:
         pass
     kws = KEYWORDS.get(label, [])
@@ -944,17 +989,24 @@ def correr(argv, label, cwd=None, logdir=None):
     return rc_, texto
 
 
+_RAM = []
+
+
+def _ram():
+    """12-11: tope y medición del commit ÚNICOS = `scripts/comun/ram_commit.py` (antes: struct propio acá + «90» a mano
+    en CIERRE_RAM_MAX; noche.py mezclaba 85/90). Mismo patrón de import que `comun.fx_default` más abajo."""
+    if not _RAM:
+        _s = str(EDIC / "scripts")
+        if _s not in sys.path:
+            sys.path.insert(0, _s)
+        from comun import ram_commit  # noqa: E402
+        _RAM.append(ram_commit)
+    return _RAM[0]
+
+
 def _commit_pct():
     try:
-        import ctypes
-
-        class MS(ctypes.Structure):
-            _fields_ = [("l", ctypes.c_ulong), ("m", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in
-                                                                          ("tf", "af", "tp", "ap", "tv", "av", "ae")]
-        m = MS()
-        m.l = ctypes.sizeof(MS)
-        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
-        return 100.0 * (m.tp - m.ap) / m.tp if m.tp else 0.0
+        return _ram().commit_pct() or 0.0
     except Exception:
         return 0.0
 
@@ -1056,7 +1108,7 @@ def _ejecutar_paralelo(n):
     import threading
     import time
     from concurrent.futures import ThreadPoolExecutor
-    tope_ram = float(os.environ.get("CIERRE_RAM_MAX", "85"))
+    tope_ram = float(os.environ.get("CIERRE_RAM_MAX") or _ram().UMBRAL_COMMIT_PCT)  # 12-11: default = comun/ram_commit
     por_control = os.environ.get("CIERRE_ESPERA_RAM_POR_CONTROL") == "1"
     presupuesto = _presupuesto_ram()
     esperas = []                     # modo pieza: (ini, fin, label, commit_ini) de cada control que esperó
@@ -1189,6 +1241,30 @@ def label_de(argv):
     return Path(str(argv[1])).stem
 
 
+def veredicto_freeze(stderr, tl, fin):
+    """14-11 (Ola 1 · 4c, H74 ad4: «!! CONGELADO medido: 5.77s (1.00s), 6.77s (1.00s), 7.77s (1.80s)» = las tarjetas
+    quietas del SUFIJO de prefijo_sufijo.py, declaradas a mano). (rc, texto) del freezedetect: lo que cae ENTERO en la
+    endcard o en el sufijo declarado (`timeline.json` `tl`, video de `fin` s) es dato; lo demás, rc 4 como siempre.
+    Helper compartido con build_av: `scripts/comun/quieto_declarado.py`. Sin el helper → todo congelado es rojo."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+        import quieto_declarado as QD
+    except Exception:  # noqa: BLE001
+        QD = None
+    if QD is None:
+        fs = re.findall(r"freeze_start: ([\d.]+)", stderr or "")
+        fd = re.findall(r"freeze_duration: ([\d.]+)", stderr or "")
+        if fs:
+            return 4, "!! CONGELADO medido: " + ", ".join(f"{float(s):.2f}s ({float(dd):.2f}s)" for s, dd in zip(fs, fd))
+        return 0, "congelados (freezedetect −60dB, d=1.0): 0"
+    rojos, quietos = QD.separar(QD.congelados(stderr, fin=fin), QD.ventanas(tl, fin=fin))
+    dato = QD.linea_quietos(quietos, "s")
+    if rojos:
+        # el dato ANTES: `resumen_de` toma la última línea de problema → la «!!» (y el dato no trae palabras de rojo)
+        return 4, (f"{dato}\n" if dato else "") + "!! CONGELADO medido: " + ", ".join(QD.fmt(a, b, "s") for a, b in rojos)
+    return 0, "congelados (freezedetect −60dB, d=1.0): 0" + (f" · {dato}" if dato else "")
+
+
 def ffprobe_dur(v):
     try:
         r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -1301,6 +1377,15 @@ def pip_box_de_compose(compose_path):
         return []
 
 
+class _StdoutTragado(__import__("io").StringIO):
+    """12-11: el stdout de la pasada «colectar». Acepta `reconfigure` (no-op): `fx_pass` (skill) y `prellenar_edicion` hacen
+    `sys.stdout.reconfigure(...)` al IMPORTARSE; con un StringIO pelado reventaban → `luces_reales` daba [] → la pasada colectar
+    programaba cuadro_intruso SIN `--luz`, la real CON `--luz` → no coincidía la clave y corría 2 veces (test_cierre_colectar.py)."""
+
+    def reconfigure(self, *_a, **_k):
+        pass
+
+
 def main(argv):
     """Cierre con los controles en paralelo (ver `_MODO`). `CIERRE_SERIE=1` = serie como antes; `CIERRE_PAR=N` = hilos
     del pool (default 6; el carril GPU/Whisper/OCR es aparte y serie)."""
@@ -1315,7 +1400,7 @@ def main(argv):
     _CACHE_RES.clear()
     _CLAVES_PRE.clear()
     try:
-        with contextlib.redirect_stdout(io.StringIO()):
+        with contextlib.redirect_stdout(_StdoutTragado()):
             _main(list(argv))
         ok = bool(_TRABAJOS)
     except KeyboardInterrupt:
@@ -1391,6 +1476,15 @@ def _main(argv):
         if etapa in ETAPA_SALTEABLE and prev.get(etapa) == firma:
             print(f"   ✓ etapa {etapa}: nada cambió desde la última corrida VERDE (huella {firma}) — no se repite")
             return 0
+        rp = rojo_previo(edit, etapa, firma)
+        if rp and "--forzar" not in argv:
+            print(f"   !! etapa {etapa}: MISMAS entradas que la corrida en ROJO de {rp.get('cuando', '?')} (huella {firma}) "
+                  f"— no se repite (daría el mismo rojo). Lo que dio:")
+            for x in rp.get("rojos", []):
+                print(f"   !! {x}")
+            print(f"   → cambiá lo que lee ese control (job/subs/cartel/`_cierre_tamano`/declaración en el doc) y re-corré; "
+                  f"forzar igual: etapa_pieza.py … {etapa} --forzar")
+            return 1
         _REUSO_CTX[0] = (tanda, folder)          # 31-10: reuso POR CONTROL (ver CACHE_CONTROLES)
         print(f"   mide: {ent}")
         if logdir.is_dir():          # sólo los logs de ESTA corrida (diagnostico_rojo los lee como verdad de la etapa)
@@ -1442,13 +1536,15 @@ def _main(argv):
         print(f"\n-- {label}  (−60dB, d=1.0, sobre {'el entregable' if not etapa else ent.name})")
         argv_fz = ["ffmpeg", "-v", "info", "-i", str(ent), "-vf", "freezedetect=n=-60dB:d=1.0", "-f", "null", "-"]
         _rc_fz, stderr = correr(argv_fz, "freezedetect")
-        fs = re.findall(r"freeze_start: ([\d.]+)", stderr)
-        fd = re.findall(r"freeze_duration: ([\d.]+)", stderr)
-        if fs:
-            texto = "!! CONGELADO medido: " + ", ".join(f"{float(s):.2f}s ({float(dd):.2f}s)" for s, dd in zip(fs, fd))
-            resultados.append(evaluar(tanda, folder, pieza_nombre, label, 4, texto, logdir))
+        try:      # 14-11: la endcard y el sufijo declarado son quietos A PROPÓSITO (`veredicto_freeze`)
+            _tl_fz = json.loads((edit / "timeline.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _tl_fz = {}
+        rc_fz, texto = veredicto_freeze(stderr, _tl_fz, ffprobe_dur(ent) if "freeze_start" in (stderr or "") else None)
+        if rc_fz:
+            resultados.append(evaluar(tanda, folder, pieza_nombre, label, rc_fz, texto, logdir))
         else:
-            resultados.append(R(label, "OK", "congelados (freezedetect −60dB, d=1.0): 0"))
+            resultados.append(R(label, "OK", texto))
     tl_path = edit / "timeline.json"
     tl = None
     if tl_path.exists():
@@ -1517,6 +1613,9 @@ def _main(argv):
     # ⛔ 28-09 (Leandro: «esa regla de la casa eliminala. el cartel va solo cuando el documento o yo lo
     # diga»): ya NO es rojo que una pieza no tenga cartel. Sigue siendo rojo el cartel DECLARADO y no
     # aplicado (arriba). Antes (R67-c5, 27-09) todo talking-head sin `cartel`/`_cartel`/`sin_cartel` era rojo.
+    # 12-11: la regla de 28-09 está PISADA por SUBS-CARTELES-OVERLAYS § 29-10 20:2x (cartel en TODOS los videos). No vuelve
+    # como gate del cierre (controles bien de entrada, 02-11): el texto lo asegura ANTES el coordinador, con la línea
+    # «CARTEL OBLIGATORIO» de la ficha y el aviso de prellenar_edicion (`scripts/comun/cartel_obligatorio.py`).
 
     # ── 8: capa_vs_persona — INSERTS (av_nosubs.mp4 vs av_nosubs_preinsert.mp4, si existe) ───────
     pre = edit / "av_nosubs_preinsert.mp4"
@@ -1694,7 +1793,9 @@ def _main(argv):
     if esr_.exists():
         nuevos.append(("eventual_serif_un_renglon", esr_))
     # 11-10 (H21/H22: 18 b-rolls ya usados en otras renovadas FOUNDER, ningun gate lo medía): NO declarable.
-    if "FOUNDER" in Path(str(tanda)).parts:
+    sys.path.insert(0, str(EDIC / "scripts"))
+    from comun import tipo_pieza as _tpz  # noqa: E402  12-11: la condición FOUNDER es UNA (plan_broll usa la misma)
+    if _tpz.es_founder(tanda):
         brf = EDIC / "scripts" / "banco" / "broll_reuso_founder.py"
         if brf.exists():
             nuevos.append(("broll_reuso_founder", brf))
@@ -1765,7 +1866,8 @@ def _main(argv):
             resultados.append(R("sub_vs_cabeza_pip", "ROJO", resumen_de(texto, rc) + "  (NO declarable: mover el sub con mv_zonas, nunca achicar el pip)",
                                 rojas_de(texto)))
 
-    # ── 13b-d (07-10, Leandro): (1) NINGÚN b-roll > 3,0 s en pantalla (todo clip full/cutaway/split/verde; endcard afuera) y
+    # ── 13b-d (07-10, Leandro): (1) NINGÚN b-roll > 3,0 s en pantalla (todo clip full/cutaway/split/verde; endcard afuera;
+    #    17-11 «si, pasalo»: sin tope fijo → ningún b-roll cruza el FIN DE FRASE, caminando ≤ 2,0 s) y
     #    (2) renglón de abajo de un preset de dos renglones en MAYÚSCULAS — NO declarables · (3) TRAMOS POR MINIPAUSA: AVISO
     #    (no corta) hasta probarlo sobre las piezas entregadas ─────────────────────────────────────────────────────────────
     if (edir / "timeline.json").exists() and quiere("broll_3s"):
@@ -1779,7 +1881,7 @@ def _main(argv):
                 print(f"   ~~ rojo aceptado en la entrega (igual): broll_3s ×{n_ac}")
                 resultados.append(R("broll_3s", "ACEPTADO", f"rojo aceptado en la entrega (igual): broll_3s ×{n_ac}"))
             else:
-                resultados.append(R("broll_3s", "ROJO", resumen_de(texto, rc) + "  (NO declarable: ningún b-roll > 2,2 s → agregar un 2.º clip · "
+                resultados.append(R("broll_3s", "ROJO", resumen_de(texto, rc) + "  (NO declarable, 17-11: ningún b-roll cruza el fin de frase · caminando ≤ 2,0 s → cortarlo en el punto o 2.º clip · "
                                     "01-11: un INSERT no tiene tope pero abarca ≤ 3 tramos → cortarlo en el cambio de objeto)",
                                     [l.strip() for l in texto.splitlines() if "!!" in l][:25] or rojas_de(texto)))
     # props.json = lo QUEMADO (SUSC ad4 07-10 no tenía presets_meta.json y el gate se salteaba)
@@ -1926,6 +2028,7 @@ def _main(argv):
                 encoding="utf-8")
         except OSError:
             pass
+        sellar_rojo(edit, etapa, firma, [f"{r.label}: {r.resumen}"[:300] for r in rojos_reales])   # 18-11
         if rojos_reales:
             print(f"\n!! etapa {etapa}: {len(rojos_reales)} control(es) en ROJO — se arregla ACÁ, antes de renderizar "
                   f"{'subs' if etapa == 'av' else 'fx'} (después el cierre daría el mismo rojo).")

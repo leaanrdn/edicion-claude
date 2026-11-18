@@ -1,0 +1,149 @@
+{
+  "_leeme": "CATALOGO del PLAN-EDICION (20-10; limpiado 24-10 para el gate de variedad, scripts/plan/variedad_tanda.py). Todo son DATOS: agregar un recurso/formato/animacion/tipografia = agregar UNA entrada; la ULTIMA decision es el default (Leandro 24-10). Nombres = vocabulario de Downloads/RECURSOS-EDICION.md. 'edicion' = claves de <T>/_edicion.json que el motor ya lee; 'job' = claves de <pieza>/edit/job.json que subs.py/build.py ya leen; 'paso' = desde que paso de editar.py hay que re-correr. 'modos' = en que MODO de subtitulo vale la animacion (2r = 2 renglones, 1r = 1 renglon, palabra = palabra por encuadre; SUBS-CARTELES-OVERLAYS l.781, 22-10 noche). 'founder': false = no vale en FOUNDER.",
+
+  "recetas": {
+    "A": {"aplica": ["GENERICO"], "requiere": ["broll"], "arranca_en_aroll": true, "hook_grande": true, "texto_eventual": false, "cartel": "nunca", "sub": "apertura",
+          "texto": "a-roll con palabras a la vez (HOOK) -> b-roll con subs -> a-roll con subs. Nunca cartel."},
+    "B": {"aplica": ["GENERICO"], "requiere": ["pip"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "3s", "sub": "libre",
+          "texto": "solo PIP hasta el cuerpo; cartel los primeros 3 s."},
+    "C": {"aplica": ["GENERICO"], "requiere": ["pip", "croma"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "nunca", "sub": "libre",
+          "texto": "alterna PIP y CROMA: como maximo 2 cambios en 8 s (si el primer fragmento dura menos, 1); sin cartel."},
+    "D": {"aplica": ["GENERICO"], "requiere": ["split"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "nunca", "sub": "libre",
+          "texto": "arranca en pantalla dividida y despues a-roll; sin cartel, solo subs."},
+    "E": {"aplica": ["GENERICO", "FOUNDER"], "requiere": ["broll"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": true, "cartel": "libre", "sub": "apertura",
+          "texto": "a-roll con PLACAS ANIMADAS (Placas.tsx) + b-roll(s); subs palabra a la vez (no HOOK). FOUNDER: arranca con su b-roll."},
+    "FA": {"aplica": ["FOUNDER"], "requiere": [], "arranca_en_aroll": true, "hook_grande": true, "texto_eventual": false, "cartel": "nunca", "sub": "apertura",
+           "texto": "FOUNDER: a-roll SOLO el primer plano con texto estilo HOOK (palabra a la vez, GRANDE) en Montserrat."},
+    "FB": {"aplica": ["FOUNDER"], "requiere": [], "arranca_en_aroll": true, "hook_grande": false, "texto_eventual": false, "cartel": "mayuscula_sin_sub", "sub": "libre",
+           "texto": "FOUNDER: arranca con CARTEL en MAYUSCULA y SIN subtitulo; cuando el cartel se va entra el subtitulo."},
+    "FC": {"aplica": ["FOUNDER"], "requiere": [], "arranca_en_aroll": true, "hook_grande": false, "texto_eventual": true, "cartel": "libre", "sub": "apertura",
+           "texto": "FOUNDER: subtitulos + DESTACADOS (texto eventual) de vez en cuando, donde lo amerite."},
+    "FD": {"aplica": ["FOUNDER"], "requiere": ["broll"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "libre", "sub": "libre",
+           "texto": "FOUNDER: arranque con B-ROLL FULLSCREEN (0 s -> 1.a minipausa), despues Gonza."},
+    "FE": {"aplica": ["FOUNDER"], "requiere": ["broll", "split"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "libre", "sub": "libre",
+           "texto": "FOUNDER: arranque en PANTALLA DIVIDIDA (b-roll arriba, Gonza abajo), despues Gonza full."},
+    "FF": {"aplica": ["FOUNDER"], "requiere": ["broll", "croma"], "arranca_en_aroll": false, "hook_grande": false, "texto_eventual": false, "cartel": "libre", "sub": "libre",
+           "texto": "FOUNDER: arranque con PIP CROMA (centro o esquina 45 %) sobre b-roll, despues Gonza full."}
+  },
+
+  "animaciones": {
+    "REVELA":           {"familia": "revela",  "modos": ["2r", "1r"], "founder": true,  "edicion": {"estilo": "montserrat2", "karaoke": false}, "job": {"karaoke": false, "revela": true, "revela_ms": 120}, "paso": "subs",
+                         "alias": ["REVELA"]},
+    "REVELA-SECO":      {"familia": "revela",  "modos": ["2r", "1r"], "founder": true,  "edicion": {"estilo": "montserrat2", "karaoke": false}, "job": {"karaoke": false, "revela_seco": true}, "paso": "subs",
+                         "alias": ["REVELA SECO", "REVELA-SECO"]},
+    "POP":              {"familia": "palabra", "modos": ["palabra"],  "founder": true,  "edicion": {"estilo": "palabra", "karaoke": false}, "job": {"karaoke": false, "sub_entrada": {"tipo": "pop", "ms": 120}}, "paso": "subs",
+                         "alias": ["POP"]},
+    "SECO":             {"familia": "palabra", "modos": ["palabra"],  "founder": true,  "edicion": {"estilo": "palabra", "karaoke": false}, "job": {"karaoke": false}, "paso": "subs",
+                         "alias": ["SECO", "PALABRA SECO", "SIN ANIMACION"]},
+    "SUBE":             {"familia": "palabra", "modos": ["palabra"],  "founder": true,  "edicion": {"estilo": "palabra", "karaoke": false}, "job": {"karaoke": false, "sub_entrada": {"tipo": "sube", "ms": 120}}, "paso": "subs",
+                         "alias": ["SUBE", "APERTURA QUE SUBE", "APERTURA SUBE", "DE ABAJO HACIA ARRIBA"]},
+    "KARAOKE-LIMON":    {"familia": "karaoke", "modos": ["1r"], "founder": false, "edicion": {"estilo": "1", "karaoke": true}, "job": {}, "paso": "subs", "alias": ["KARAOKE"]},
+    "KARAOKE-MANDARINA":{"familia": "karaoke", "modos": ["1r"], "founder": false, "edicion": {"estilo": "2", "karaoke": true}, "job": {}, "paso": "subs", "alias": []},
+    "KARAOKE-GRITO":    {"familia": "karaoke", "modos": ["1r"], "founder": false, "edicion": {"estilo": "3", "karaoke": true}, "job": {}, "paso": "subs", "alias": []},
+    "KBOLD-ROJO":       {"familia": "kbold",   "modos": ["1r"], "founder": false, "edicion": {"estilo": "4", "karaoke": true}, "job": {}, "paso": "subs", "alias": ["K-BOLD", "KBOLD"]},
+    "KBOLD-NARANJA":    {"familia": "kbold",   "modos": ["1r"], "founder": false, "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "naranja"}, "paso": "subs", "alias": []},
+    "KBOLD-AZUL":       {"familia": "kbold",   "modos": ["1r"], "founder": false, "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "azul"}, "paso": "subs", "alias": []},
+    "KBOLD-AMARILLO":   {"familia": "kbold",   "modos": ["1r"], "founder": false, "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "amarillo"}, "paso": "subs", "alias": []},
+    "KBOLD-ROSA":       {"familia": "kbold",   "modos": ["1r"], "founder": false, "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "rosa"}, "paso": "subs", "alias": []},
+    "KBOLD-VERDE":      {"familia": "kbold",   "modos": ["1r"], "founder": false, "edicion": {"estilo": "5", "karaoke": true}, "job": {"karaoke_caja": "verde"}, "paso": "subs", "alias": []}
+  },
+  "animaciones_retiradas": {
+    "APERTURA-FUNDIDO": "entrada FUNDIDO eliminada (Leandro 22-10 noche)",
+    "APERTURA-SUBE": "la apertura como animacion de FRASE (sube/baja/pop/fundido/derecha/izquierda sobre 1-2 renglones) esta pisada: vive solo en palabra por encuadre y solo subiendo (SUBE)",
+    "APERTURA-POP": "POP vale solo en palabra por encuadre (entrada POP)"
+  },
+
+  "tipografias": {
+    "MONTSERRAT": {"familia": "Montserrat",    "texto": "fonts/Montserrat/static/Montserrat-ExtraBold.ttf", "alias": ["montserrat"]},
+    "POPPINS":    {"familia": "Poppins",       "texto": "fonts/Poppins/Poppins-ExtraBold.ttf", "alias": ["poppins"]},
+    "ANTON":      {"familia": "Anton",         "texto": "fonts/Anton/Anton-Regular.ttf", "alias": ["anton"]},
+    "BEBAS":      {"familia": "BebasNeue",     "texto": "fonts/BebasNeue/BebasNeue-Regular.ttf", "alias": ["bebas", "bebasneue"]},
+    "INTER":      {"familia": "Inter",         "texto": "fonts/Inter/static/Inter_24pt-ExtraBold.ttf", "alias": ["inter"]},
+    "SERIF":      {"familia": "InstrumentSerif", "texto": "fonts/InstrumentSerif/InstrumentSerif-Italic.ttf", "alias": ["instrumentserif", "serif"]},
+    "ROBOTO":     {"familia": "Roboto",        "texto": "fonts/Roboto/static", "alias": ["roboto"]},
+    "MONO":       {"familia": "RobotoMono",    "texto": "fonts/RobotoMono/static", "alias": ["robotomono"]},
+    "APRETADA":   {"familia": null, "texto": "fonts/Montserrat/MontserratApretada-ExtraBold.ttf", "alias": ["montserratapretada", "apretada"]},
+    "REDHAT":     {"familia": "RedHatDisplay", "texto": "fonts/RedHatDisplay/RedHatDisplay-ExtraBold.ttf", "alias": ["redhat", "redhatdisplay"]},
+    "GOTHAM":     {"familia": "Gotham",        "texto": "fonts/Gotham/static/Gotham-Bold.ttf", "alias": ["gotham"]},
+    "HELVETICA":  {"familia": "Helvetica",     "texto": "fonts/helvetica-255/Helvetica-Bold.ttf", "alias": ["helvetica"]},
+    "FJALLA":     {"familia": "Fjalla_One",    "texto": "fonts/Fjalla_One/FjallaOne-Regular.ttf", "alias": ["fjalla", "fjallaone"]},
+    "PASSION":    {"familia": "PassionOne",    "texto": "fonts/PassionOne/PassionOne-Bold.ttf", "alias": ["passion", "passionone"]},
+    "ESTANDAR":   {"familia": null, "texto": null, "alias": ["estandar"], "_nota": "ESTANDAR = lo que hoy hace el motor (sub montserrat2; cartel texto_estandar.py sin --fuente)"}
+  },
+
+  "carteles": {
+    "SIN": {"estilo": null},
+    "NEGRA": {"estilo": "negra", "caja": true}, "AMARILLA": {"estilo": "amarilla", "caja": true}, "BLANCA": {"estilo": "blanca", "caja": true}, "ROJA": {"estilo": "roja", "caja": true},
+    "INVERTIDA": {"estilo": "invertida", "caja": true}, "LAVANDA": {"estilo": "tintada", "caja": true}, "ALERTA": {"estilo": "amarillo", "caja": true}, "VERDE": {"estilo": "verde", "caja": true},
+    "CONTORNO": {"estilo": "contorno", "caja": false}, "MAYUSCULA": {"estilo": "mayuscula", "caja": false}
+  },
+  "no_se_sortean": {
+    "caja": "la caja del cartel la decide el espacio (variantes A/B de SUBS-CARTELES-OVERLAYS) y cartel_contraste; el texto EVENTUAL nunca lleva caja",
+    "sombreado": "el sombreado (nube/suave/C/D) lo decide cartel_contraste (WCAG >= 4,5), no el sorteo"
+  },
+  "sombras": {
+    "nube": {"sin_entrada": true, "fuente": "texto_pantalla.py:938-939 (con --sombra nube la apertura queda seca: --entrada se ignora)"}
+  },
+  "tamanos": ["GRANDE", "CHICO"],
+
+  "formatos_arranque": {
+    "_leeme": "Menu de arranque (FILOSOFIA §2, Leandro 24-10): UN formato por renovada, una vez. 'regex' se busca (sin tildes, minusculas) en el TITULO en negrita de la celda ARRANQUE del plan; el primero que coincide gana, asi que lo especifico va antes. 'propio': el arranque trae su formato y NO lleva apertura (aperturas.json arranques_propios, CHOQUES §26).",
+    "_base": "24-10 noche (Leandro, H61-V2 «HICISTE TODO A-ROLL»): 'base' = el FORMATO VISUAL de debajo, el diferenciador principal (aroll · split · pip_esquina · pip_centro · croma · broll_full · letterbox). Los recursos (insert, cifra, desenfoque, iconos, zoom, cartel, textos) van ENCIMA del a-roll = base 'aroll' (segunda linea). variedad_tanda: base 'aroll' en 2+ piezas = ROJO (decisiones/variedad.json 'arranque_aroll').",
+    "pip_esquina":       {"regex": "pip croma (de )?esquina|pip (de )?esquina|pip croma abajo", "grupo": "croma", "propio": false, "base": "pip_esquina"},
+    "pip_centro":        {"regex": "pip croma (al )?centro|pip (al )?centro|pip centrado", "grupo": "croma", "propio": false, "base": "pip_centro"},
+    "letterbox":         {"regex": "letterbox|bordes negros", "grupo": "letterbox", "propio": false, "base": "letterbox"},
+    "insert_comentario": {"regex": "insert de comentario|cards? de comentario|cards? real", "grupo": "inserts", "propio": true, "base": "aroll"},
+    "inserts_imagenes":  {"regex": "inserts? de imagen", "grupo": "inserts", "propio": true, "base": "aroll"},
+    "rafaga_broll":      {"regex": "rafaga", "grupo": "broll_full", "propio": true, "base": "broll_full"},
+    "broll_full":        {"regex": "b-?roll full|b-?roll fullscreen|b-?roll a pantalla", "grupo": "broll_full", "propio": true, "base": "broll_full"},
+    "split":             {"regex": "pantalla dividida|split|triple-?split", "grupo": "split", "propio": true, "base": "split"},
+    "texto_detras":      {"regex": "detras de la cabeza|texto[_ ]detras|palabra detras|cifra detras", "grupo": "texto_detras", "propio": true, "base": "aroll"},
+    "texto_delante":     {"regex": "delante de la cabeza|texto[_ ]delante", "grupo": "texto_delante", "propio": false, "base": "aroll"},
+    "desenfoque":        {"regex": "desenfoque", "grupo": "desenfoque", "propio": false, "base": "aroll"},
+    "iconos_tachados":   {"regex": "iconos? tachado", "grupo": "iconos", "propio": false, "base": "aroll"},
+    "byn":               {"regex": "blanco y negro|byn", "grupo": "byn", "propio": false, "base": "aroll"},
+    "croma":             {"regex": "croma|pip", "grupo": "croma", "propio": false, "base": "croma"},
+    "cambio_de_plano":   {"regex": "cambio de plano|punch-?in", "grupo": "cambio_plano", "propio": false, "base": "aroll"},
+    "zoom":              {"regex": "zoom", "grupo": "zoom", "propio": false, "base": "aroll"},
+    "aroll_eventual":    {"regex": "a-?roll \\+ texto eventual|a-?roll \\+ eventual|texto eventual", "grupo": "aroll_eventual", "propio": false, "base": "aroll"},
+    "aroll_cartel":      {"regex": "a-?roll \\+ cartel|cartel", "grupo": "aroll_cartel", "propio": false, "base": "aroll"},
+    "texto_hook":        {"regex": "texto estilo hook|estilo hook|hook", "grupo": "texto_hook", "propio": false, "base": "aroll"}
+  },
+
+  "recursos_especiales": {
+    "_leeme": "Recursos llamativos: DE VEZ EN CUANDO y cada uso de OTRA manera (FILOSOFIA 23-10 noche). 'regex' se busca en la fila del plan (sin tildes, minusculas); una negacion ('sin <recurso>') no cuenta. El 'como' = momento (arranque | resto) + el motivo; mismo momento repetido en la tanda = ROJO declarable.",
+    "byn":        {"nombre": "BLANCO Y NEGRO", "regex": "blanco y negro|byn_tramo|\\bbyn\\b"},
+    "desenfoque": {"nombre": "DESENFOQUE", "regex": "desenfoque"},
+    "detras":     {"nombre": "TEXTO DETRAS de la cabeza", "regex": "detras de la cabeza|texto_detras|cifra detras|palabra detras"},
+    "delante":    {"nombre": "TEXTO DELANTE de la cabeza", "regex": "delante de la cabeza|texto_delante"},
+    "iconos":     {"nombre": "ICONOS TACHADOS", "regex": "iconos? tachado"},
+    "rafaga":     {"nombre": "RAFAGA de b-roll", "regex": "rafaga"}
+  },
+
+  "acentos": {
+    "_leeme": "Un hex se clasifica por tono (grados HSV) en una familia; 'sin' = sin acento (permitido, no cuenta como repeticion). Hasta 2 acentos por video si UNO domina (Leandro 24-10, SUBS § PALETA).",
+    "familias": {"rojo": [345, 15], "naranja": [15, 40], "amarillo": [40, 70], "verde": [70, 170], "celeste": [170, 215], "azul": [215, 252], "violeta": [252, 300], "rosa": [300, 345]},
+    "palabras": {"rojo": "rojo", "rosa": "rosa", "naranja": "naranja", "dorado": "amarillo", "amarillo": "amarillo", "verde": "verde", "celeste": "celeste", "azul": "azul", "violeta": "violeta", "lavanda": "violeta", "morado": "violeta"}
+  },
+
+  "aperturas_minimas": {
+    "_leeme": "Respaldo SOLO si no existe scripts/comun/decisiones/aperturas.json (otra rama, CHOQUES §26). Mismos tipos que ese archivo, 24-10.",
+    "tipos": ["zoom_out", "zoom_out_borroso", "zoom_in_borroso", "corte_seco", "whip", "sin"],
+    "alias": {"zoom-in": "zoom_in_borroso", "zoom-out": "zoom_out", "estandar": "zoom_out", "agresiva": "zoom_out_borroso", "seco": "corte_seco", "corte-seco": "corte_seco", "ninguna": "sin", "off": "sin", "none": "sin"},
+    "default": "zoom_out_borroso",
+    "arranques_propios_grupos": ["split", "texto_detras", "inserts", "broll_full"]
+  },
+
+  "rotacion_cartel": ["NEGRA", "AMARILLA", "BLANCA", "ROJA"],
+  "rotacion_animacion_apertura": ["POP", "SECO", "REVELA", "REVELA-SECO"],
+  "rotacion_animacion_libre": ["KARAOKE-LIMON", "REVELA", "KBOLD-NARANJA", "POP", "REVELA-SECO", "KARAOKE-MANDARINA", "KBOLD-AZUL", "SECO", "KBOLD-ROJO", "KARAOKE-GRITO", "KBOLD-ROSA"],
+  "rotacion_animacion_founder": ["REVELA", "REVELA-SECO", "POP", "SECO"],
+  "rotacion_tipografia_sub": ["MONTSERRAT", "POPPINS", "INTER"],
+  "rotacion_tipografia_texto": ["POPPINS", "MONTSERRAT", "ANTON", "BEBAS"],
+
+  "destacados": {"NINGUNO": {}, "CURADO": {"_nota": "modo ~2 cada 10-12 s"}, "PREGUNTA": {}, "REPITEN": {}, "KEYWORD": {}, "ATRIBUTO": {}, "FANTASMA": {}, "CIFRA": {}, "ESCALONADO": {}, "ITEMS": {}, "ESCALERA": {}, "CORO": {}, "APILADA": {}, "DETRAS": {}},
+
+  "musica": {"SERIA": {"tono": "seria"}, "CALIDA": {"tono": "calida"}, "EMOTIVA": {"tono": "emotiva"}, "ALEGRE": {"tono": "alegre"}, "ENERGICA": {"tono": "energica"}, "HUMOR": {"tono": "humor"}},
+
+  "prompts_broll": {"ACTING": {}, "3D": {}, "PRODUCT": {}, "SELFIE": {}, "GOLDEN": {}, "R74": {"_nota": "formato lista cerrada 25-35 palabras, 1 accion (19-10)"}}
+}

@@ -88,10 +88,11 @@ def buscar_video(stem, carpetas):
     return None
 
 
-def frame(video, t, out):
+def frame(video, t, out, ancho=540, calidad=3):
+    """`ancho`/`calidad` (07-11): el .html de producción (`html_produccion.py`) los pide de 360 px y más livianos."""
     out.parent.mkdir(parents=True, exist_ok=True)
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, t):.2f}", "-i", str(video), "-frames:v", "1",
-                        "-vf", "scale=540:-2", "-q:v", "3", str(out)], capture_output=True)
+                        "-vf", f"scale={ancho}:-2", "-q:v", str(calidad), str(out)], capture_output=True)
     return r.returncode == 0 and out.exists()
 
 

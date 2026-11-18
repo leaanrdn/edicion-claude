@@ -35,12 +35,30 @@ def id_aroll(n, etiqueta):
     return f"c{int(n)}-{slug(etiqueta)}"
 
 
+def ids_bloques(n, etiquetas):
+    """Un id por bloque, en orden. 11-11 (H72 ad7: 4 testimonios «PRUEBA SOCIAL» seguidos): si una etiqueta se
+    repite, cada aparición lleva `-B<nº de bloque>` (`c7-PRUEBA-SOCIAL-B3`); si no, queda `id_aroll` tal cual."""
+    base = [id_aroll(n, e) for e in etiquetas]
+    return [b + (f"-B{k}" if base.count(b) > 1 else "") for k, b in enumerate(base, 1)]
+
+
 def id_faceless(n, num):
     return f"c{int(n)}-{str(num).strip()}"
 
 
 def id_imagen(n, nombre):
     return f"c{int(n)}-IMG-{slug(nombre, mayus=False)}"
+
+
+def id_bloque(n, k):
+    """(13-11, Cola Flow 0.7.2.18) el a-roll del doc por su bloque: `c3-aroll-b2` (la cola desde el doc, `cola.py --doc`)."""
+    return f"c{int(n)}-aroll-b{int(k)}"
+
+
+def id_broll(n, k):
+    """(13-11) el b-roll del doc por su número: `c3-broll-B2`. «aroll»/«broll» en el id: `c3-b2` y `c3-B2` serían la MISMA
+    carpeta `_variantes/` en Windows."""
+    return f"c{int(n)}-broll-B{int(k)}"
 
 
 def separar_variante(stem):

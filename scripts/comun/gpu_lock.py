@@ -18,6 +18,7 @@ import atexit
 import os
 import sys
 import tempfile
+import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -198,7 +199,25 @@ def _tomar(lock, quien, max_s, espera=0.5, limite=None, aviso=None):
             _marcar_espera(lock, False)
 
 
+# 06-11 (PR13): HILOS del mismo proceso (analizar_por_tandas --hilos 2). El candado es POR PROCESO: un hilo que entra
+# a `with gpu()` mientras otro hilo lo tiene pasa como reentrante, y cuando el dueño lo soltaba (fin de Whisper) el
+# segundo seguía en la GPU sin candado → `exigir` rojo «inexistente» a mitad del banco B. Ahora se cuentan los hilos
+# reentrantes y la suelta del candado de GPU se DIFIERE hasta que salga el último.
+_REENTRANTES = {"n": 0, "pendiente": False}
+_REENTRANTES_LK = threading.Lock()
+
+
 def _soltar(lock):
+    if lock == LOCK:
+        with _REENTRANTES_LK:
+            if _REENTRANTES["n"] > 0:
+                _REENTRANTES["pendiente"] = True
+                return
+            _REENTRANTES["pendiente"] = False
+    _soltar_ya(lock)
+
+
+def _soltar_ya(lock):
     # 03-10: sólo se borra si el candado sigue siendo de ESTE proceso. Antes se borraba siempre: si otro proceso
     # lo había tomado (por huérfano, > MAX_S) al salir se le borraba el suyo y dos trabajos usaban la GPU a la vez.
     try:
@@ -213,8 +232,21 @@ def _soltar(lock):
 @contextmanager
 def gpu(quien="", espera=0.5):
     t0 = time.time()
-    if _es_mio(LOCK):  # reentrante: ya es nuestro (o de quien nos lanzó)
-        yield 0.0
+    with _REENTRANTES_LK:  # chequeo y cuenta juntos: ningún otro hilo lo suelta en el medio
+        reentrante = _es_mio(LOCK)  # ya es nuestro (otro hilo de este proceso, o quien nos lanzó)
+        if reentrante:
+            _REENTRANTES["n"] += 1
+    if reentrante:
+        try:
+            yield 0.0
+        finally:
+            with _REENTRANTES_LK:
+                _REENTRANTES["n"] -= 1
+                soltar = _REENTRANTES["n"] == 0 and _REENTRANTES["pendiente"]
+                if soltar:
+                    _REENTRANTES["pendiente"] = False
+            if soltar:
+                _soltar_ya(LOCK)
         return
     _tomar(LOCK, quien, MAX_S, espera)
     if time.time() - t0 > 2:

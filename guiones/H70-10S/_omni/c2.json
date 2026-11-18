@@ -1,0 +1,11 @@
+{
+ "_nota": "Leandro 07-11: UNA sola imagen (pizarra en blanco con el marcador en la mano); el marcador dibuja en cada clip.",
+ "imagenes_en": {},
+ "broll": {},
+ "prompts_imagen": [
+  {
+   "t": "PROMPT DE IMAGEN (Nanobanana) — PIZARRA EN BLANCO · la única imagen",
+   "cita": "Plano frontal cerrado de una pizarra blanca de pared, ocupando todo el cuadro, COMPLETAMENTE EN BLANCO: sin ningún dibujo, letra, número ni marca. Desde abajo a la derecha entra SOLO una mano de hombre de unos 50 años, con anillo de casamiento plateado y el puño de una camisa celeste, sosteniendo un marcador negro destapado con la punta apoyada en la pizarra, lista para dibujar; nadie en cuadro salvo la mano. En la bandeja de abajo, un marcador rojo y uno verde. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja. no ui. no blur."
+  }
+ ]
+}

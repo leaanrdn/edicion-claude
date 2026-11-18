@@ -1,0 +1,56 @@
+{
+ "origen": "H77/ad5/_orig/c5-PRUEBA-SOCIAL__v1.mp4 (crudo, primeros 3 s, 16 kHz mono) — Whisper medium",
+ "caso": "16-11: hielo+sorbete 0,04–0,30 s contado como voz; «A» estirada 0,00–1,14; la voz arranca ~1,10",
+ "timeline_malo": [
+  [
+   0,
+   0.015
+  ],
+  [
+   0.35,
+   0.77
+  ]
+ ],
+ "words": [
+  {
+   "text": "A",
+   "start": 0.0,
+   "end": 1.14
+  },
+  {
+   "text": "mí",
+   "start": 1.14,
+   "end": 1.26
+  },
+  {
+   "text": "me",
+   "start": 1.26,
+   "end": 1.42
+  },
+  {
+   "text": "gusta",
+   "start": 1.42,
+   "end": 1.58
+  },
+  {
+   "text": "ponerle",
+   "start": 1.58,
+   "end": 1.96
+  },
+  {
+   "text": "un",
+   "start": 1.96,
+   "end": 2.06
+  },
+  {
+   "text": "poquito",
+   "start": 2.06,
+   "end": 2.28
+  },
+  {
+   "text": "de",
+   "start": 2.28,
+   "end": 2.52
+  }
+ ]
+}

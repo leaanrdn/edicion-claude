@@ -1,0 +1,92 @@
+[
+ {
+  "id": "c4-B01-MANOS-VOLANTE",
+  "titulo": "sus manos sobre el volante de la camioneta, de noche",
+  "para": "c4 [HOOK]",
+  "tramo": "esperar a que se vaya solo",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de manos apoyadas sobre el volante de una camioneta de noche, con la luz del techo prendida y un tablero apagado detrás; sólo las manos en cuadro. no text.",
+  "veo": "Handheld shot. His fingers tap slowly on the steering wheel, then stop. No dialogue.",
+  "nota": "MISMO espacio que el a-roll (la camioneta): ADJUNTAR la madre. Sólo las manos.",
+  "adjuntar": "madre"
+ },
+ {
+  "id": "c4-B02-VENITAS-3D",
+  "titulo": "las venitas del oído interno con poca sangre",
+  "para": "c4 [HOOK]",
+  "tramo": "Por el oído interno pasa poca sangre",
+  "org": "madre",
+  "estilo": "3D GOLDEN",
+  "nanobanana": "Render 3d cinematográfico, fondo en penumbra y dorado: un manojo flotando de venitas finísimas que se angostan hacia un sector diminuto del oído interno, con esa zona apagada en gris. plano cerrado. nadie en cuadro. Sin texto.",
+  "veo": "Push in. The camera moves slowly toward the dim gray zone while the golden particles thin out. No dialogue.",
+  "nota": "3D del oído interno del c4."
+ },
+ {
+  "id": "c4-B03-OBRA-OREJA",
+  "titulo": "él en la obra con el casco, tocándose la oreja",
+  "para": "c4 [DOLOR]",
+  "tramo": "Pasaba el día en las obras con el pitido",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 50 años, sin canas, casco blanco y chaleco naranja, de pie en una obra de día, tocándose la oreja con un dedo; mira a cámara, incómodo.",
+  "veo": "Handheld shot. He touches his ear with two fingers and winces slightly, standing on the building site. Mouth closed. No dialogue.",
+  "nota": "OTRO espacio que la camioneta: ADJUNTAR la foto de REFERENCIA del avatar (nunca la madre ni un frame). Se ve la cabeza."
+ },
+ {
+  "id": "c4-B04-CELULAS-3D",
+  "titulo": "las células del oído interno, algunas apagadas",
+  "para": "c4 [SEMILLA DE CONSECUENCIA]",
+  "tramo": "las células del oído interno",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: un campo de células ciliadas del oído interno, la mayoría encendidas en un tono suave y un grupo en el centro apagado en gris, fondo oscuro. no text.",
+  "veo": "Push in. The camera approaches the dim gray cells as the lit ones flicker around them. No dialogue.",
+  "nota": "3D de las células del c4."
+ },
+ {
+  "id": "c4-B05-FRASCO-MANO",
+  "titulo": "el frasco Mentra en su mano",
+  "para": "c4 [PRODUCTO]",
+  "tramo": "Mentra lleva Ginkgo biloba",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de la mano de un hombre sosteniendo un frasco de gotero Mentra a la altura del pecho, llenando medio cuadro; detrás, una camioneta de noche desenfocada. sólo la mano en cuadro.",
+  "veo": "Handheld shot. The hand turns the Mentra bottle slowly toward the camera. No dialogue.",
+  "nota": "PRODUCT del c4: ADJUNTAR productoMentra.png (sólo la mano, sin cabeza)."
+ },
+ {
+  "id": "c4-B06-SUBLINGUAL-3D",
+  "titulo": "las gotas bajo la lengua",
+  "para": "c4 [PRODUCTO]",
+  "tramo": "gotero abajo de la lengua",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte de la boca con la lengua levantada y gotas rosas que se absorben bajo la lengua y se meten en una venita fina que sigue hacia arriba, fondo oscuro. no text.",
+  "veo": "Push in. Pink drops sink under the tongue and travel up a thin vessel. No dialogue.",
+  "nota": "Sublingual 3D del c4 (distinto del de c2 y c3; la pipeta nunca entra a la boca)."
+ },
+ {
+  "id": "c4-B07-CIERRA-FRASCO",
+  "titulo": "él cierra el frasco y lo guarda en la campera",
+  "para": "c4 [PRODUCTO]",
+  "tramo": "unos segundos y a seguir",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de manos apoyadas sobre un frasco de gotero Mentra, enroscándole la tapa, dentro de una camioneta de noche con la luz del techo prendida; sólo las manos en cuadro.",
+  "veo": "Handheld shot. His hands screw the cap on the dropper bottle and slip it into the jacket pocket. No dialogue.",
+  "nota": "MISMO espacio que el a-roll (la camioneta): ADJUNTAR la madre y productoMentra.png. Sólo las manos; el gotero nunca entra a la boca.",
+  "adjuntar": "madre + producto"
+ },
+ {
+  "id": "c4-B08-OBRA-MANANA",
+  "titulo": "él camina por la obra de mañana, aliviado",
+  "para": "c4 [PRUEBA SOCIAL]",
+  "tramo": "En las obras ya lo usan varios compañeros",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 50 años, sin canas, casco blanco en la mano y chaleco naranja, caminando por una obra en construcción de mañana, con el sol de frente; mira a cámara, aliviado.",
+  "veo": "Handheld shot. He walks across the building site with the helmet in his hand and nods at the camera. Mouth closed. No dialogue.",
+  "nota": "OTRO espacio que la camioneta: ADJUNTAR la foto de REFERENCIA del avatar (nunca la madre ni un frame). Se ve la cabeza."
+ }
+]

@@ -87,6 +87,15 @@ def _cfg(proy, ad):
     return d
 
 
+def _sin_voz(proy, ad):
+    """12-11: UNA condición = scripts/comun/tipo_pieza.sin_voz (la misma de editar.py y el cierre)."""
+    try:
+        from scripts.comun.tipo_pieza import sin_voz
+        return sin_voz(json.loads((proy / "_edicion.json").read_text(encoding="utf-8")), ad)
+    except Exception:  # noqa: BLE001
+        return bool(_cfg(proy, ad).get("sin_voz"))
+
+
 # (09-10) Pieza PEGADA = hook propio + CUERPO ya editado (FOUNDER R2-LEJO: `<ad>/_pegado/`, lo arma `pegar_hook_solovoz.py`).
 # El guión de la pieza (`_edicion.json` guion/n) cubre SÓLO el hook; el del cuerpo vive aparte. Registro del cuerpo:
 #   `_edicion.json` → "cuerpo": ruta del mp4 pegado (default de pegar_hook_solovoz: <proy>/../ALEJO-EDIT/CUERPO-CTA-ALEJO-split.mp4)
@@ -176,8 +185,8 @@ def revisar(proy, ad, video=None, timeline=None, vistos=True, m=None, guion=None
     """→ (rc, líneas, info)."""
     t_ini = time.time()
     e = proy / ad / "edit"
-    if _cfg(proy, ad).get("sin_voz"):
-        return 0, ["OK — voz_escondida: no aplica — pieza sin voz (`sin_voz: true` declarado en _edicion.json)"], {"sin_voz": True}
+    if _sin_voz(proy, ad):
+        return 0, ["OK — voz_escondida: no aplica — pieza sin voz (`sin_voz` en _edicion.json o guión «MUDO»/«(sin voz»)"], {"sin_voz": True}
     if video is None:
         sys.path.insert(0, str(AQUI))
         from _ruta import entregable_proy

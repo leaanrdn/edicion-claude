@@ -34,6 +34,7 @@ GAP_ABAJO = Z.INSERT_GAP_ABAJO      # pegado al cuello / sub
 GAP_ARRIBA = Z.INSERT_GAP_ARRIBA    # pegado al pelo (MARGEN de insert_recuadro)
 GAP_CARTEL = Z.INSERT_GAP_CARTEL
 NOMBRE_CACHE = "_cabeza_cuello.json"
+CACHE_V = 2                         # 16-11: v2 = cuello con la caja YuNet (zonas.cuello_con_cara); las medidas viejas (sin «v») no se reusan
 
 
 def _cache_leer(edit, desde, hasta):
@@ -45,7 +46,7 @@ def _cache_leer(edit, desde, hasta):
     except Exception:  # noqa: BLE001
         return None
     for r in d.get("tramos", []):
-        if r["desde"] <= desde + 1e-6 and hasta <= r["hasta"] + 1e-6:
+        if r.get("v", 1) >= CACHE_V and r["desde"] <= desde + 1e-6 and hasta <= r["hasta"] + 1e-6:
             return r
     return None
 
@@ -81,8 +82,10 @@ def medir_persona(base, desde, hasta, edit=None, paso=0.25, usar_cache=True):
     ses = new_session("isnet-general-use")
     n = max(1, int(round((hasta - desde) / paso)))
     V = leer_video(str(base), W, H, desde, paso, n)
+    det = Z.detector_caras()      # 16-11 (HERRAMIENTA E): el fondo del cuello = el MÁS BAJO entre los hombros de rembg y la caja YuNet (zonas.cuello_con_cara)
     tops, cuellos, x0s, x1s = [], [], [], []
     for fr in V:
+        fr540 = np.array(Image.fromarray(fr).resize((540, 960)))
         alfa = np.array(remove(Image.fromarray(fr).resize((540, 960)), session=ses, only_mask=True))
         nlab, lab, st, _ = cv2.connectedComponentsWithStats((alfa > 128).astype(np.uint8))
         if nlab < 2:
@@ -94,20 +97,24 @@ def medir_persona(base, desde, hasta, edit=None, paso=0.25, usar_cache=True):
         if cc is None:
             continue
         x0, y0, x1, y1 = (int(v) * 2 for v in cc)
+        caras = [f for f in Z.caras_grandes(det, fr540) if x0 - 20 <= (f[0] + f[2]) / 2 <= x1 + 20 and y0 - 20 <= (f[1] + f[3]) / 2 <= y1]
+        y1 = Z.cuello_con_cara(y1, caras)
         tops.append(y0); cuellos.append(y1); x0s.append(x0); x1s.append(x1)
     if not tops:
         return None
     rec = {"desde": desde, "hasta": hasta, "top": int(min(tops)), "cuello": int(max(cuellos)), "x0": int(min(x0s)),
-           "x1": int(max(x1s)), "muestras": len(tops)}
+           "x1": int(max(x1s)), "muestras": len(tops), "v": CACHE_V}
     _cache_guardar(edit, rec)
     return rec
 
 
 def sub_en_tramo(base, desde, hasta):
-    """(top, bottom) del sub en la mitad de abajo, o None (sin ASS, sub arriba u oculto)."""
+    """(top, bottom) del sub en el tramo, o None (sin ASS u oculto). 17-11 (XC prueba integral, H77 ad1 30,3 s): también el sub PEGADO
+    a la cabeza con el tope sobre la mitad (`mitad_abajo=False`): antes daba None y la burbuja de cartel_chat quedó debajo del sub;
+    zonas.insert_pegado sólo lo usa si su fondo pasa el cuello (un sub arriba de la cabeza no cambia nada)."""
     try:
         from texto_pantalla import subs_reales
-        r = subs_reales(str(base), None, desde, hasta)
+        r = subs_reales(str(base), None, desde, hasta, mitad_abajo=False)
     except Exception:  # noqa: BLE001
         return None
     if not r or r[0] >= H:

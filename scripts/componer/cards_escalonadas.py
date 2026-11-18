@@ -6,16 +6,22 @@ tiempo (entran escalonadas, quedan hasta t1). Corte seco, esquinas redondeadas y
     python scripts/componer/cards_escalonadas.py <entregable.mp4> <cards.json> [--out salida.mp4]
 
 cards.json: {"cards":[{"fuente":"ruta.png","crop":[x,y,w,h]|null,"ancho":580,"x":60,"y":1300,"t0":5.6,"t1":8.47,"radio":18}]}
+  17-11 (XC P9, delta A06; sin estas claves la salida es byte-igual a la de antes):
+  · por card "rot": G  = la card girada G° alrededor de su centro (+ = HORARIO, la convención `giro0` de entradas.json; la ficha 06
+    R1 «≈ −4°» se ve horario = "rot": 4). x,y siguen siendo la esquina de la card SIN girar (el centro no se corre); la sombra cae
+    derecha (se arma sobre la card ya girada). Giro: card_redonda.rotar.
+  · arriba "empuje": PX = cada card que ENTRA sube PX a las que ya están en pantalla (ficha 27 R11 «≈ 14 px»), seco como la entrada.
 Hace copia previa `<carpeta del json>/../edit/_pre_cards.mp4` (si no existe) y escribe sobre el mismo archivo si no hay --out.
 Correrlo DESPUÉS del último render (fx) y volver a correr `editar.py <T> <p> --solo cierre`.
 """
 import json
+import math
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -30,19 +36,32 @@ def render(c, cache):
     im = im.resize((W, H), Image.LANCZOS)
     r = c.get("radio", 18)
     pad = 24
-    canvas = Image.new("RGBA", (W + 2 * pad, H + 2 * pad), (0, 0, 0, 0))
+    rot = float(c.get("rot") or 0)          # 17-11 XC P9 (A06): + = horario
     m = Image.new("L", (W, H), 0)
     if limpia:
         m = im.getchannel("A")
     else:
         ImageDraw.Draw(m).rounded_rectangle((0, 0, W - 1, H - 1), r, fill=255)
+    e = 0
+    if rot:     # la card (con su forma en el alfa) girada sobre un lienzo que crece IGUAL por lado: x−pad, y−pad siguen valiendo
+        from card_redonda import rotar
+        th = math.radians(rot)
+        e = int(math.ceil(max(abs(W * math.cos(th)) + abs(H * math.sin(th)) - W, abs(W * math.sin(th)) + abs(H * math.cos(th)) - H) / 2))
+        im = im.copy()
+        im.putalpha(ImageChops.multiply(im.getchannel("A"), m))
+        im = rotar(im, rot, (W + 2 * e, H + 2 * e))
+        m = im.getchannel("A")
+    canvas = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
     sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     sh.paste((0, 0, 0, 150), (pad, pad + 6), m)
     canvas = Image.alpha_composite(canvas, sh.filter(ImageFilter.GaussianBlur(9)))
-    canvas.paste(im, (pad, pad), m)
-    out = cache / (Path(c["fuente"]).stem + f"_{W}.png")
+    if rot:
+        canvas.alpha_composite(im, (pad, pad))
+    else:
+        canvas.paste(im, (pad, pad), m)
+    out = cache / (Path(c["fuente"]).stem + f"_{W}" + (f"_r{rot:g}" if rot else "") + ".png")
     canvas.save(out)
-    return out, pad, H
+    return out, pad + e, H
 
 
 def main():
@@ -70,8 +89,13 @@ def main():
     for r, _, _ in rs:
         cmd += ["-i", str(r)]
     fc, lab = [], "0:v"
+    emp = float(S.get("empuje") or 0)       # 17-11 XC P9 (A06, ficha 27 R11): las que ya están suben `emp` px por cada una que entra
     for i, (c, (r, pad, H)) in enumerate(zip(S["cards"], rs), 1):
-        fc.append(f"[{lab}][{i}:v]overlay={c['x'] - pad}:{c['y'] - pad}:enable='between(t,{c['t0']},{c['t1']})'[v{i}]")
+        y = c['y'] - pad
+        entran = [o["t0"] for o in S["cards"] if float(c["t0"]) < float(o["t0"]) < float(c["t1"])] if emp else []
+        if entran:
+            y = f"'{y}-{emp:g}*(" + "+".join(f"gte(t,{t})" for t in entran) + ")'"
+        fc.append(f"[{lab}][{i}:v]overlay={c['x'] - pad}:{y}:enable='between(t,{c['t0']},{c['t1']})'[v{i}]")
         lab = f"v{i}"
         print(f"card {i}: x{c['x']}-{c['x'] + c['ancho']} y{c['y']}-{c['y'] + H} t{c['t0']}-{c['t1']}")
     tmp = out.with_suffix(".tmp_cards.mp4")

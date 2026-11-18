@@ -40,18 +40,20 @@ const E = {
     NOTAS.push(seg() + ' run tras la recarga en otra ruta: ' + estado() + ' · soloPanel ' + JSON.stringify(run().soloPanel));
     W.history.pushState({}, '', url0);   // Leandro (o un redirect) entra al proyecto SIN recargar
     await esperar(300);
-    const n0 = ENVIOS.length;
+    // (27-10 v2p) antes (H3): el PUENTE rechazado. Regla 27-10 13:40: tras una recarga / cambio de página el puente SIGUE.
+    // Lo que no se afloja: con 2 en vuelo en el F5 nada sale dos veces (ambiguo → frena, no adivina) y ningún archivo cruzado.
     for (const acc of ['seguir', 'empezar']) {
       const r = await puente(acc);
-      chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'tras la recarga en otra ruta y volver al proyecto, el PUENTE pudo ' + acc + ': ' + JSON.stringify(r));
+      chequeo(r && r.ok, 'tras la recarga en otra ruta y volver al proyecto, el PUENTE no pudo ' + acc + ' (regla 13:40: sigue): ' + JSON.stringify(r));
     }
     await esperar(12000);
     NOTAS.push(seg() + ' tras el puente: estado ' + estado() + ' · log ' + (store.log || []).slice(-6).join(' // '));
-    chequeo(ENVIOS.length === n0, 'el puente reanudó la corrida solo: envíos ' + n0 + '→' + ENVIOS.length + ' · estado ' + estado());
-    return 'envíos ' + ENVIOS.length;
+    verdadOk();   // REENVÍO / ARCHIVO EQUIVOCADO
+    return 'envíos ' + ENVIOS.length + ' · estado ' + estado();
   },
 
-  // H4: un error de la LISTA (puente sigue) y después uno DESCONOCIDO con otro texto → la pausa pasa a sólo panel; y al revés queda sólo panel
+  // H4 → (27-10 v2p) regla 27-10 13:40: un error de la LISTA y después uno DESCONOCIDO (modal) → la pausa sigue NORMAL (sin sólo
+  // panel: el desconocido ya no la sube), 0 envíos mientras están a la vista, y al sacarlos el PUENTE sigue. Al revés, igual.
   async 'frenoadv-upgrade-error'() {
     await cargar({ ugc: 6 });
     await panel('empezar');
@@ -59,35 +61,30 @@ const E = {
     const a1 = aviso('status', 'Función no disponible por ahora.');
     await hasta(() => estado() === 'pausa', 15e3, 'pausa por error de la lista');
     chequeo(!run().soloPanel, 'error de la lista: soloPanel ' + JSON.stringify(run().soloPanel));
+    const n0 = ENVIOS.length;
     await esperar(2500);   // (juntos en el mismo vistazo del vigía: otro escenario)
-    const a2 = aviso('dialog', '', { html: '<h2>Mantenimiento</h2><p>Flow se reinicia a las 3 de la mañana.</p><button>Entendido</button>', attrs: { 'aria-modal': 'true' } });
-    await hasta(() => run().soloPanel, 15e3, 'el desconocido sube la pausa a sólo panel');
+    const a2 = aviso('dialog', '', { html: '<h2>Mantenimiento</h2><p>Flow se reinicia a las 3 AM.</p><button>Entendido</button>', attrs: { 'aria-modal': 'true' } });   // (0.6.1 F3) sin «mañana»: raíz de cuenta_sospecha
+    await esperar(3000);
+    chequeo(estado() === 'pausa' && !run().soloPanel && !store.frenoCuenta, 'el desconocido encima del de la lista (esperaba pausa normal): ' + JSON.stringify([estado(), run().soloPanel, store.frenoCuenta]));
+    chequeo(ENVIOS.length === n0, 'mandó con los dos errores a la vista: +' + (ENVIOS.length - n0));
     a1.el.remove();
     a2.el.remove();
-    const n0 = ENVIOS.length;
     const rp = await puente('seguir');
-    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente levantó una pausa con un error desconocido encima: ' + JSON.stringify(rp));
-    await esperar(1500);
-    chequeo(ENVIOS.length === n0 && estado() === 'pausa', 'tras el puente: ' + estado() + ' · +' + (ENVIOS.length - n0));
-    // al revés: desconocido primero, después uno de la lista → sigue sólo panel
-    const r = await panel('seguir');
-    chequeo(r && r.ok, 'seguir del panel: ' + JSON.stringify(r));
-    await hasta(() => ENVIOS.length > n0, 30e3, 'sigue');
+    chequeo(rp && rp.ok, 'el PUENTE no pudo seguir la pausa por errores (regla 13:40: sigue): ' + JSON.stringify(rp));
+    await hasta(() => ENVIOS.length > n0, 30e3, 'el puente retoma');
+    // al revés: desconocido primero, después uno de la lista → pausa normal, el puente sigue
     await esperar(300);
-    const b1 = aviso('dialog', '', { html: '<h2>Aviso</h2><p>Flow cambia mañana.</p><button>Entendido</button>', attrs: { 'aria-modal': 'true' } });
-    await hasta(() => estado() === 'pausa' && run().soloPanel, 15e3, 'pausa sólo panel por el modal');
+    const b1 = aviso('dialog', '', { html: '<h2>Aviso</h2><p>Flow cambia de versión.</p><button>Entendido</button>', attrs: { 'aria-modal': 'true' } });
+    await hasta(() => estado() === 'pausa', 15e3, 'pausa por el modal');
+    const n1 = ENVIOS.length;
     const b2 = aviso('status', 'Uy, hubo un problema al procesar tu solicitud.');
     await esperar(3000);
-    chequeo(!!run().soloPanel, 'el error de la lista bajó la pausa de sólo panel: ' + JSON.stringify(run().soloPanel));
+    chequeo(estado() === 'pausa' && !run().soloPanel && !store.frenoCuenta, 'modal + error de la lista (esperaba pausa normal): ' + JSON.stringify([estado(), run().soloPanel, store.frenoCuenta]));
+    chequeo(ENVIOS.length === n1, 'mandó con los dos errores a la vista: +' + (ENVIOS.length - n1));
     b1.el.remove();
     b2.el.remove();
-    const n1 = ENVIOS.length;
     const rq = await puente('seguir');
-    chequeo(rq && !rq.ok, 'el puente levantó la pausa sólo-panel por un error de la lista encima: ' + JSON.stringify(rq));
-    await esperar(1000);
-    chequeo(ENVIOS.length === n1, 'mandó con la pausa sólo-panel: +' + (ENVIOS.length - n1));
-    const r2 = await panel('seguir');
-    chequeo(r2 && r2.ok, 'seguir del panel (2): ' + JSON.stringify(r2));
+    chequeo(rq && rq.ok, 'el PUENTE no pudo seguir (2): ' + JSON.stringify(rq));
     await hasta(() => estado() === 'terminado', 120e3, 'terminado');
     verdadOk();
     return 'envíos ' + ENVIOS.length;
@@ -100,15 +97,19 @@ const E = {
     await hasta(() => ENVIOS.length === 1, 30e3, '1 envío');
     await esperar(300);
     const a1 = aviso('status', 'Función no disponible por ahora.');
-    const a2 = aviso('dialog', '', { html: '<h2>Mantenimiento</h2><p>Flow se reinicia a las 3 de la mañana.</p><button>Entendido</button>', attrs: { 'aria-modal': 'true' } });
+    const a2 = aviso('dialog', '', { html: '<h2>Mantenimiento</h2><p>Flow se reinicia a las 3 AM.</p><button>Entendido</button>', attrs: { 'aria-modal': 'true' } });
     await hasta(() => estado() === 'pausa', 15e3, 'pausa');
+    const n0 = ENVIOS.length;
     await esperar(1500);
-    chequeo(!!run().soloPanel, 'con un modal DESCONOCIDO a la vista (junto a un error de la lista) la pausa quedó levantable por el puente: soloPanel ' + JSON.stringify(run().soloPanel));
+    // (27-10 v2p) antes: el desconocido → sólo panel. Regla 27-10 13:40: error nuevo = pausa normal, el puente sigue; 0 envíos en la pausa
+    chequeo(!run().soloPanel && !store.frenoCuenta, 'modal DESCONOCIDO + error de la lista en el mismo vistazo (esperaba pausa normal): ' + JSON.stringify([run().soloPanel, store.frenoCuenta]));
+    chequeo(estado() === 'pausa' && ENVIOS.length === n0, 'con los dos a la vista: ' + estado() + ' · +' + (ENVIOS.length - n0));
     a1.el.remove();
     a2.el.remove();
     const rp = await puente('seguir');
-    chequeo(rp && !rp.ok && /Leandro/.test(rp.error || ''), 'el puente levantó la pausa: ' + JSON.stringify(rp));
-    return 'soloPanel ' + JSON.stringify(run().soloPanel);
+    chequeo(rp && rp.ok, 'el PUENTE no pudo seguir la pausa (regla 13:40: sigue): ' + JSON.stringify(rp));
+    await hasta(() => ENVIOS.length > n0, 30e3, 'el puente retoma');
+    return 'soloPanel ' + JSON.stringify(run().soloPanel) + ' · envíos ' + ENVIOS.length;
   },
 
   // H3 (carrera): entre que el content script de la pestaña nueva ya contesta órdenes (SEL cargado) y iniciar() marca la pausa sólo-panel,
@@ -148,17 +149,26 @@ const E = {
     await cargar({ broll: 1 });
     const b = $('[aria-label="Iniciar generación"]');
     let tocado = false;
-    b.addEventListener('mousemove', (e) => {
-      if (!e.__cdp || tocado || !marcado('Vídeo')) return;
-      tocado = true;
-      $('#costo').textContent = 'La generación consumirá 20 puntos';
-      NOTAS.push(seg() + ' el costo pasó a 20 puntos (fase video)');
-    });
+    const subir = (por) => { tocado = true; $('#costo').textContent = L.costo(20); NOTAS.push(seg() + ' el costo pasó a 20 ' + L.unidad + ' (fase video' + por + ')'); };
+    // (0.7.1 parte B) es-419: ídem freno-costo (el costo sólo se ve con el panel abierto). Con la petición del video ya escrita,
+    // CADA apertura del panel muestra 20: la 0.7.1 vuelve a elegir UNA vez (Reevaluar) y la 2.ª frena con los dos números. La
+    // vara es la misma: ningún video sale con el costo en 20, frena la cuenta y el puente no puede seguir. En es, como siempre
+    if (L.nueva) {
+      const [it] = items();
+      $('[aria-label="' + L.ajustes + '"]').addEventListener('click', () => {
+        if (marcado(L.video) && conPrompt(it.prompt_video)) setTimeout(() => subir(', al abrir el panel con la petición escrita'), 0);
+      });
+    } else {
+      b.addEventListener('mousemove', (e) => {
+        if (!e.__cdp || tocado || !marcado(L.video)) return;
+        subir('');
+      });
+    }
     await panel('empezar');
     await hasta(() => tocado, 90e3, 'costo cambiado en la fase de video');
     await hasta(() => estado() === 'frenado' && store.frenoCuenta, 15e3, 'freno de cuenta por el costo');
     await esperar(1500);
-    chequeo(/20 puntos/.test((store.frenoCuenta || {}).motivo || ''), 'motivo: ' + (store.frenoCuenta || {}).motivo);
+    chequeo(new RegExp('20 ' + L.unidad).test((store.frenoCuenta || {}).motivo || ''), 'motivo: ' + (store.frenoCuenta || {}).motivo);   // (0.7.0) puntos / créditos
     chequeo(ENVIOS.length === 1 && !ENVIOS.some((e) => e.video), 'salió un video con el costo en 20: ' + JSON.stringify(ENVIOS.map((e) => e.video)));
     const r = await puente('seguir');
     chequeo(r && !r.ok && /Leandro/.test(r.error || ''), 'el PUENTE pudo seguir: ' + JSON.stringify(r));

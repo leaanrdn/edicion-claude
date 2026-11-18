@@ -1,0 +1,233 @@
+[
+ {
+  "id": "c1-P01-CAMA-PITIDO",
+  "titulo": "el esqueleto despierto en la cama de noche",
+  "para": "c1 [HOOK]",
+  "tramo": "¿Por qué a la noche el pitido suena más fuerte",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, un esqueleto humano acostado boca arriba en la cama de noche, ojos abiertos, manos a los costados del cráneo, agobiado; dormitorio a oscuras, luz azul de luna. no text.",
+  "veo": "Slow push in. The skeleton lies awake in bed and presses its hands to both sides of its skull, frustrated. No dialogue.",
+  "nota": "ANIMADO2 plano 1 · 0,0-6,2 s · pantalla completa · VIDEO. Función en la ref: el esqueleto agotado en el sillón abre la pregunta del hook → acá: el esqueleto despierto en la cama, agobiado por el pitido de noche. MADRE del personaje: los demás planos del esqueleto son derivadas de esta imagen."
+ },
+ {
+  "id": "c1-P02-SIEN",
+  "titulo": "el esqueleto se frota la sien",
+  "para": "c1 [DOLOR 1/2]",
+  "tramo": "No es que estés exagerando ni que te tengas que acostumbrar",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora sentado en el borde de la misma cama, primer plano, se frota la sien con una mano, cansado; la misma luz azul de luna. no text.",
+  "veo": "Static close-up. The skeleton slowly rubs its temple with one hand, tired. No dialogue.",
+  "nota": "ANIMADO2 plano 2 · 6,2-11,2 s · pantalla completa · VIDEO. Función en la ref: primer plano del cansancio (se frota los ojos) → acá: se frota la sien, mismo dormitorio."
+ },
+ {
+  "id": "c1-P03-OFICINA-COMPU",
+  "titulo": "el esqueleto encorvado en la oficina",
+  "para": "c1 [DOLOR 2/2]",
+  "tramo": "A tu oído interno le está llegando poca sangre",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora en una oficina de día, sentado encorvado frente a la computadora, con una mano en el costado del cráneo; escritorio con papeles y una taza, luz fría de tubo. no text.",
+  "veo": "Static shot. The hunched skeleton types slowly, then rubs the side of its skull. No dialogue.",
+  "nota": "ANIMADO2 plano 3 · 11,2-17,0 s · pantalla completa · VIDEO. Función en la ref: el día sentado en la misma posición (la causa) → acá: el estrés del día en la oficina, la mano en el costado del cráneo. Apertura en el corte de entrada como la ref (11,3 s)."
+ },
+ {
+  "id": "c1-P04-AUTO-TRAFICO",
+  "titulo": "el esqueleto al volante en el tráfico",
+  "para": "c1 [DOLOR 2/2]",
+  "tramo": "Y eso, con el tiempo, se escucha como un pitido constante",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora sentado al volante de un auto parado en el tráfico de la tarde, tocándose el costado del cráneo con una mano; luces rojas de los autos de adelante por el parabrisas. no text.",
+  "veo": "Static shot from the passenger seat. The skeleton sighs at the wheel, touching the side of its skull, cars stuck ahead. No dialogue.",
+  "nota": "ANIMADO2 plano 4 · 17,0-21,0 s · pantalla completa · VIDEO. Función en la ref: el cansancio que se vuelve constante, en el auto → acá: el pitido constante, en el auto. Apertura en el corte de entrada como la ref (17,0 s)."
+ },
+ {
+  "id": "c1-P05-ESCRITORIO-TARDE",
+  "titulo": "el esqueleto se tapa un costado de la cabeza a la tarde",
+  "para": "c1 [DOLOR 2/2]",
+  "tramo": "Ese ruido que ya está ahí incluso antes de que termine la tarde",
+  "org": "derivada de c1-P03-OFICINA-COMPU",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P03-OFICINA-COMPU»: el mismo esqueleto en la misma oficina, ahora con luz naranja de la tarde por la ventana, se tapa un costado del cráneo con la mano y cierra los ojos, cansado. no text.",
+  "veo": "Slow push in. The skeleton covers one side of its skull with its hand and closes its eyes, weary. No dialogue.",
+  "nota": "ANIMADO2 plano 5 · 21,0-25,5 s · pantalla completa · VIDEO. Función en la ref: el bajón antes de que termine la tarde (bosteza en el escritorio) → acá: el ruido que ya está a la tarde, misma oficina con luz de tarde."
+ },
+ {
+  "id": "c1-P06-COCLEA-VENITAS",
+  "titulo": "3D: cóclea con venitas finitas y poco flujo",
+  "para": "c1 [PRODUCTO 1/6]",
+  "tramo": "Cuando el Ginkgo biloba llega a la sangre",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, perfil del cráneo del esqueleto en primer plano; adentro, la cóclea en espiral con venitas rojas finitas y cerradas, poco flujo de sangre; fondo azul oscuro. no text.",
+  "veo": "Slow push in. Thin red vessels around the cochlea carry a weak, faint flow. No dialogue.",
+  "nota": "ANIMADO2 plano 6 · 25,5-28,8 s · pantalla completa · VIDEO. Función en la ref: el mecanismo entra en el cuerpo (pulsos EMS en el abdomen) → acá: el oído interno con las venitas finitas, antes de que llegue el Ginkgo. Es también la mitad de ARRIBA del split del plano 8 (ver c1-P07)."
+ },
+ {
+  "id": "c1-P07-VENITAS-ABREN",
+  "titulo": "3D: las venitas se abren y llega el flujo",
+  "para": "c1 [PRODUCTO 1/6]",
+  "tramo": "las venitas que van al oído interno se abren",
+  "org": "derivada de c1-P06-COCLEA-VENITAS",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P06-COCLEA-VENITAS»: el mismo render 3D, el mismo cráneo y la misma cóclea, ahora las venitas rojas se ensanchan y llevan un flujo brillante de sangre hacia el oído interno. no text.",
+  "veo": "Slow push in. The thin vessels widen and a bright red flow rushes toward the cochlea. No dialogue.",
+  "nota": "ANIMADO2 plano 7 · 28,8-31,6 s · pantalla completa · VIDEO. Función en la ref: las fibras se contraen (el mecanismo actúa) → acá: las venitas se abren. ANIMADO2 plano 8 · 31,6-35,2 s · pantalla dividida vertical · se ARMA EN EDICIÓN, no se genera: arriba c1-P06 (poco flujo) y abajo c1-P07 (flujo abierto), bajo «mucho más de lo que se abren solas durante el día» (en la ref: esqueleto cansado vs activado)."
+ },
+ {
+  "id": "c1-P09-CRANEO-CIRCULACION",
+  "titulo": "3D: la circulación del cuello al oído se ilumina",
+  "para": "c1 [PRODUCTO 2/6]",
+  "tramo": "Esa apertura constante",
+  "org": "derivada de c1-P06-COCLEA-VENITAS",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P06-COCLEA-VENITAS»: el mismo cráneo visto más de lejos, cabeza y cuello del esqueleto de perfil, con las arterias que suben del cuello al oído iluminadas en rojo brillante. no text.",
+  "veo": "Slow pull-back. Red light pulses up the neck arteries into the ear. No dialogue.",
+  "nota": "ANIMADO2 plano 9 · 35,2-37,0 s · pantalla completa · VIDEO. Función en la ref: el torso con la circulación encendida → acá: cuello y cráneo con la circulación hacia el oído encendida."
+ },
+ {
+  "id": "c1-P10-VASO-GLOBULOS",
+  "titulo": "3D: glóbulos rojos que aceleran dentro de un vaso",
+  "para": "c1 [PRODUCTO 2/6]",
+  "tramo": "activa la circulación en todo el oído interno",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, interior de un vaso sanguíneo, glóbulos rojos que avanzan rápido en un flujo brillante, paredes rosadas, fondo rojo y azul oscuro. no text.",
+  "veo": "Tracking shot forward inside the vessel. Red blood cells accelerate past the camera. No dialogue.",
+  "nota": "ANIMADO2 plano 10 · 37,0-40,2 s · pantalla completa · VIDEO. Función en la ref: el interior del vaso con flujo acelerado → igual acá (calce 1 a 1)."
+ },
+ {
+  "id": "c1-P11-DE-PIE-FLUJO",
+  "titulo": "el esqueleto de pie iluminado por el flujo",
+  "para": "c1 [PRODUCTO 2/6]",
+  "tramo": "y el nervio auditivo empieza a responder distinto",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora de pie en el medio de un living, iluminado por un flujo de luz roja y dorada que le recorre el cuerpo y sube hasta el oído, gesto aliviado. no text.",
+  "veo": "Slow push in. A warm glow flows up through the standing skeleton to its ear; it relaxes its shoulders. No dialogue.",
+  "nota": "ANIMADO2 plano 11 · 40,2-45,5 s · pantalla completa · VIDEO. Función en la ref: el esqueleto de pie iluminado por el flujo → igual acá; el flujo termina en el oído."
+ },
+ {
+  "id": "c1-P12-DUERME-TRANQUILO",
+  "titulo": "el esqueleto duerme tranquilo",
+  "para": "c1 [PRODUCTO 3/6]",
+  "tramo": "Menos pitido de noche, menos tensión, más facilidad para dormir enseguida",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado en la misma cama de noche, ahora dormido tranquilo de costado, con una sonrisa; la misma luz azul de luna. no text.",
+  "veo": "Static shot. The skeleton sleeps peacefully on its side, breathing slowly. No dialogue.",
+  "nota": "ANIMADO2 plano 12 · 45,5-52,3 s · pantalla completa · VIDEO. Función en la ref: el beneficio general (salta con energía en el living) → acá: el beneficio nuestro, dormir tranquilo, en la misma cama del hook. Cubre todo [PRODUCTO 3/6]."
+ },
+ {
+  "id": "c1-P13-MIRA-FRASCO",
+  "titulo": "el esqueleto mira el frasco Mentra",
+  "para": "c1 [PRODUCTO 4/6]",
+  "tramo": "Mentra junta esos siete activos en gotitas abajo de la lengua",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora sentado en el sillón de un living de día, mira con curiosidad el frasco de gotero Mentra que sostiene en la mano.",
+  "veo": "Slow push in. The skeleton turns the Mentra bottle in its hand, curious. No dialogue.",
+  "nota": "ANIMADO2 plano 13 · 52,3-58,5 s · pantalla completa · VIDEO. Función en la ref: aparece el producto (ajusta el cinturón) → acá: el frasco de gotero Mentra en la mano del esqueleto. Apertura en el corte de entrada como la ref (52,3 s). Madre de los planos del living con frasco."
+ },
+ {
+  "id": "c1-P14-GOTERO-MANDIBULA",
+  "titulo": "el esqueleto acerca el gotero a la mandíbula",
+  "para": "c1 [PRODUCTO 4/6]",
+  "tramo": "y el cuerpo lo absorbe yendo por la sangre sin pasar por el estómago",
+  "org": "derivada de c1-P13-MIRA-FRASCO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P13-MIRA-FRASCO»: el mismo esqueleto en el mismo sillón, acerca el gotero del frasco Mentra a la mandíbula, cabeza derecha, boca apenas abierta, cero gotas a la vista.",
+  "veo": "Static shot. The skeleton brings the dropper to its jaw, head straight, with no visible drops. No dialogue.",
+  "nota": "ANIMADO2 plano 14 · 58,5-64,1 s · pantalla completa · VIDEO. Función en la ref: se pone el producto (se coloca el cinturón) → acá: la toma, cabeza derecha y cero gotas (un esqueleto no tiene lengua; lo sublingual lo explica la voz)."
+ },
+ {
+  "id": "c1-P15-ABRE-GOTERO",
+  "titulo": "primer plano: la mano abre el gotero",
+  "para": "c1 [PRODUCTO 5/6]",
+  "tramo": "Abrís el gotero, te ponés las gotitas abajo de la lengua y listo",
+  "org": "derivada de c1-P13-MIRA-FRASCO",
+  "estilo": "PRODUCT",
+  "nanobanana": "Sobre «c1-P13-MIRA-FRASCO»: primer plano de la mano huesuda del mismo esqueleto que abre el gotero del frasco Mentra sobre una mesa de madera, el frasco llena medio cuadro.",
+  "veo": "Static close-up. The bony hand unscrews the dropper cap of the Mentra bottle. No dialogue.",
+  "nota": "ANIMADO2 plano 15 · 64,1-72,0 s · pantalla completa · VIDEO. Función en la ref: el detalle de uso (panel digital, elige modos) → acá: el detalle de uso, abre el gotero."
+ },
+ {
+  "id": "c1-P16-SOFA-TELE",
+  "titulo": "el esqueleto mira la tele con el frasco",
+  "para": "c1 [PRODUCTO 5/6]",
+  "tramo": "Mirando algo",
+  "org": "derivada de c1-P13-MIRA-FRASCO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P13-MIRA-FRASCO»: el mismo esqueleto, ahora recostado en el sofá del mismo living de noche mirando la tele, con el frasco de gotero Mentra en la mano y la luz de la tele en la cara.",
+  "veo": "Static shot. The skeleton watches TV on the sofa, the Mentra bottle in hand, TV light flickering. No dialogue.",
+  "nota": "ANIMADO2 plano 16 · 72,0-75,0 s · pantalla completa · VIDEO. Función en la ref: «mirando algo» (sofá con pochoclos) → igual acá, con el frasco."
+ },
+ {
+  "id": "c1-P17-NOTEBOOK",
+  "titulo": "el esqueleto en la notebook con el frasco al lado",
+  "para": "c1 [PRODUCTO 5/6]",
+  "tramo": "trabajando",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora sentado frente a una notebook en la mesa del comedor de día, escribiendo, con el frasco de gotero Mentra al lado de la notebook.",
+  "veo": "Static shot. The skeleton types on the laptop, the Mentra bottle beside it. No dialogue.",
+  "nota": "ANIMADO2 plano 17 · 75,0-75,8 s · pantalla completa · VIDEO. Función en la ref: «trabajando» (0,8 s, enumeración) → igual acá; se usa un pedazo corto del clip."
+ },
+ {
+  "id": "c1-P18-COCINA",
+  "titulo": "el esqueleto cocina con el frasco en la mesada",
+  "para": "c1 [PRODUCTO 5/6]",
+  "tramo": "cocinando",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora en la cocina revolviendo una olla con una cuchara de madera, con el frasco de gotero Mentra sobre la mesada.",
+  "veo": "Static shot. The skeleton stirs a pot on the stove, the Mentra bottle on the counter. No dialogue.",
+  "nota": "ANIMADO2 plano 18 · 75,8-82,1 s · pantalla completa · VIDEO. Función en la ref: «cocinando» → igual acá; sigue bajo «Es un tratamiento progresivo…» como en la ref."
+ },
+ {
+  "id": "c1-P19-BALCON-MATE",
+  "titulo": "el esqueleto toma mate en el balcón",
+  "para": "c1 [PRODUCTO 6/6]",
+  "tramo": "Es un hábito simple que sumás a tu rutina",
+  "org": "derivada de c1-P01-CAMA-PITIDO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P01-CAMA-PITIDO»: el mismo esqueleto animado, ahora en el balcón de un departamento a la mañana, tomando mate, relajado, con el frasco de gotero Mentra sobre la baranda; plantas y la ciudad de fondo.",
+  "veo": "Static shot. The skeleton sips mate on the balcony, relaxed, in the morning light. No dialogue.",
+  "nota": "ANIMADO2 plano 19 · 82,1-86,2 s · pantalla completa · VIDEO. Función en la ref: el hábito simple (balcón con una taza) → acá: balcón con mate."
+ },
+ {
+  "id": "c1-P20-TECLEA-TRANQUILO",
+  "titulo": "el esqueleto teclea derecho y tranquilo",
+  "para": "c1 [PRODUCTO 6/6]",
+  "tramo": "No es solo algo para el oído",
+  "org": "derivada de c1-P03-OFICINA-COMPU",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P03-OFICINA-COMPU»: el mismo esqueleto en la misma oficina, ahora sentado derecho y tranquilo, tecleando con ganas en la computadora, con una sonrisa. no text.",
+  "veo": "Static shot. The skeleton types energetically at the computer, upright and calm. No dialogue.",
+  "nota": "ANIMADO2 plano 20 · 86,2-93,0 s · pantalla completa · VIDEO. Función en la ref: el cuerpo entero reactivado, aun sentado horas → acá: el mismo escritorio del dolor, ahora tranquilo (cierra el arco del plano 3)."
+ },
+ {
+  "id": "c1-P21-FRASCO-MESA",
+  "titulo": "el frasco Mentra en la mesa del living",
+  "para": "c1 [OFERTA 1/2]",
+  "tramo": "Hoy Mentra está en tres por dos",
+  "org": "derivada de c1-P13-MIRA-FRASCO",
+  "estilo": "PRODUCT",
+  "nanobanana": "Sobre «c1-P13-MIRA-FRASCO»: sin el esqueleto, sólo el frasco de gotero Mentra parado sobre la mesa ratona del mismo living, el frasco llena medio cuadro, luz cálida de tarde.",
+  "veo": "Slow push in on the Mentra bottle on the coffee table. No dialogue.",
+  "nota": "ANIMADO2 plano 21 · 93,0-98,0 s · pantalla completa · VIDEO. Función en la ref: el producto solo en la mesa con el cartel de oferta → igual acá. CARTEL DE EDICIÓN (no se genera) 93,2-98,2 s arriba-centro: «3x2 SOLO POR HOY / 60 DÍAS DE GARANTÍA», estilo ROTADO (el de la ref va en ≤1 pieza)."
+ },
+ {
+  "id": "c1-P22-PULGAR-FRASCO",
+  "titulo": "el esqueleto hace pulgar arriba con el frasco",
+  "para": "c1 [OFERTA 1/2]",
+  "tramo": "Si en ese tiempo no ves el cambio, te devolvemos cada peso",
+  "org": "derivada de c1-P11-DE-PIE-FLUJO",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Sobre «c1-P11-DE-PIE-FLUJO»: el mismo esqueleto de pie en el mismo living, sin el flujo de luz, sonríe y hace pulgar arriba a cámara con una mano, con el frasco de gotero Mentra en la otra.",
+  "veo": "Static shot. The skeleton smiles and gives a thumbs up, holding the Mentra bottle. No dialogue.",
+  "nota": "ANIMADO2 plano 22 · 98,0-103,2 s · pantalla completa · VIDEO. Función en la ref: cierre con pulgar arriba y el producto (bajo la garantía y el CTA) → igual acá; sigue hasta el final bajo «Tocá el link de abajo para conocer más». Apertura en el corte de entrada como la ref (98,0 s)."
+ }
+]

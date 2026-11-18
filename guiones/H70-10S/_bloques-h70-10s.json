@@ -1,0 +1,80 @@
+{
+ "notas": [
+  "Doc de bloques de **H70-10S** — H70 c2 (réplica de P03) rehecho como PIZARRA FACELESS en bloques de 10 s (Leandro 06-11). TEXTO DEL CLIENTE verbatim.",
+  "Reemplaza la versión VO sobre 19 b-roll de `guiones/H70/` § 2: esos b-roll quedan sin uso."
+ ],
+ "broll": [],
+ "creativos": {
+  "2": {
+   "titulo": "2 · de P03 — Cinco efectos dibujados en pizarra · NIVEL PROBLEMA (PIZARRA FACELESS: sólo la mano que señala + voz en off masculina)",
+   "generacion": "silencio",
+   "clip_s": 10,
+   "genero": "MALE",
+   "edad": 50,
+   "imagenes": [
+    [
+     "Pizarra en blanco",
+     "madre",
+     "Plano frontal cerrado de una pizarra blanca de pared, ocupando todo el cuadro, COMPLETAMENTE EN BLANCO: sin ningún dibujo, letra, número ni marca. Desde abajo a la derecha entra SOLO una mano de hombre de unos 50 años con el dedo índice señalando, sin marcador ni nada en la mano; nadie en cuadro salvo la mano. Plano cerrado, frontal y perpendicular de la pizarra llenando el cuadro, luz pareja. no ui. no blur."
+    ],
+    [
+     "Muñeco y 5",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Se suma SOLO un dibujo: muñeco de palo al centro, rayitas en zigzag en MARCADOR ROJO saliendo de su oreja y un 5 grande arriba. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Efectos 1-3",
+     "derivada",
+     "Sobre «Muñeco y 5»: misma pizarra, encuadre, luz y mano. NADA SE REDIBUJA. Se suman SOLO tres óvalos alrededor del muñeco, numerados 1, 2 y 3: cama con luna, carita enojada, mesa con tres personitas. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Efectos 4-5",
+     "derivada",
+     "Sobre «Efectos 1-3»: misma pizarra, encuadre, luz y mano. NADA SE REDIBUJA. Se suman SOLO dos óvalos que cierran la ronda: el 4, una tele prendida; el 5, una carita resignada con ACOSTUMBRATE debajo. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Círculo",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Pizarra borrada, con un DIBUJO nuevo a marcador negro: en fila, una cama con luna, una carita enojada, una mesa con personitas, una tele y una carita resignada, unidas por flechas curvas, y una flecha en MARCADOR ROJO que vuelve de la última a la primera. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Cinco tildes",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Pizarra borrada, con un DIBUJO nuevo a marcador negro: cinco muñequitos de palo en columna, cada uno con una tilde en MARCADOR VERDE, el rótulo +5.000 arriba y, chiquito al costado, un frasco gotero dibujado sin ninguna letra. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ],
+    [
+     "Flecha abajo",
+     "derivada",
+     "Sobre «Pizarra en blanco»: misma pizarra, encuadre, luz y mano. Pizarra borrada, con un DIBUJO nuevo a marcador negro: el rótulo ACOSTUMBRATE tachado con una cruz en MARCADOR ROJO, debajo una flecha grande hacia abajo y, chiquito al costado, un frasco gotero dibujado sin ninguna letra. Rótulos exactos, sin comillas ni sinónimos. No escribir riego, tinnitus, curar ni revertir. texto solo en español, nunca traducir al inglés. no ui. no blur."
+    ]
+   ],
+   "mapa": {
+    "HOOK": 1,
+    "DOLOR 1/2": 2,
+    "DOLOR 2/2": 3,
+    "SEMILLA DE CONSECUENCIA": 4,
+    "PRUEBA SOCIAL + OFERTA": 5,
+    "OFERTA": 6
+   },
+   "senala": {
+    "HOOK": "el muñeco con las rayitas rojas y después el 5",
+    "DOLOR 1/2": "el óvalo 1, después el 2 y después el 3",
+    "DOLOR 2/2": "el óvalo 4 y después el 5 con ACOSTUMBRATE",
+    "SEMILLA DE CONSECUENCIA": "la cama, después la carita enojada y después la flecha roja que vuelve al principio",
+    "PRUEBA SOCIAL + OFERTA": "las tildes verdes, de arriba abajo, y después el +5.000",
+    "OFERTA": "ACOSTUMBRATE tachado y después la flecha que baja"
+   },
+   "winner": "P03",
+   "nota": "Referencia `P03` (90 s): voz en off de hombre sobre pizarra blanca con una mano. **PIZARRA FACELESS = A-ROLL (Leandro 06-11):** bloques de a-roll con la voz de Veo (hombre 50, no-lipsync), nadie en cuadro salvo la mano que SEÑALA (sin marcador), cámara estática, SIN b-roll. Imagen MADRE = la pizarra EN BLANCO (no va en ningún bloque: es la base) + 6 derivadas con el dibujo ya hecho (1 por bloque). **Bloques de 10 s SÓLO para este doc** (Leandro 06-11). Al generar: los rótulos tienen que decir EXACTO 5 / ACOSTUMBRATE / +5.000 (Nanobanana usa sinónimos). La etiqueta roja «LO QUE EL ZUMBIDO EN EL OÍDO / LE HACE A TU CUERPO» (texto del cliente) va en EDICIÓN como cartel. Subtítulo: el de la ref (caja blanca, texto negro). Cortes secos, sin luz; música suave de fondo. Endcard = RECICLADA.",
+   "relleno": {
+    "DOLOR 1/2": "Esto lo tendría que saber todo el mundo.",
+    "DOLOR 2/2": "Lo repito porque importa mucho.",
+    "PRUEBA SOCIAL + OFERTA": "Es una de esas cosas que conviene saber.",
+    "OFERTA": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Es así, de verdad."
+   }
+  }
+ },
+ "notas_final": [
+  "Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas."
+ ]
+}

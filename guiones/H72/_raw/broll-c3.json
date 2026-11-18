@@ -1,0 +1,351 @@
+[
+ {
+  "id": "c3-P01-ELSA-HOOK-SILLON",
+  "titulo": "Elsa seria en el living (hook)",
+  "para": "c3 [HOOK + PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en el sillón del living, mira a cámara, seria y expectante, manos juntas sobre las rodillas. no text.",
+  "veo": "Handheld shot. She takes a slow breath, eyes on the camera. No dialogue.",
+  "nota": "PR05 plano 1 · 0,0-4,7 s · pantalla completa · VIDEO. Función en la ref: abrir con la persona de 55+ real en su casa bajo la placa del hook → acá: Elsa en su living (TOMA del cliente: señora de 63 en su casa). NOTA DE EDICIÓN: PLACA roja con letras blancas y amarillas arriba (el 40 % superior del cuadro) con la frase del hook; la ref la pone entre el 3D y la persona (split horizontal), acá va sobre Elsa. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista)."
+ },
+ {
+  "id": "c3-P01b-SUBLINGUAL-3D",
+  "titulo": "3D bajo la lengua, gotas que se absorben",
+  "para": "c3 [HOOK + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte de la boca con la lengua levantada, gotas rosas que se absorben bajo la lengua y la zona brilla en dorado suave, fondo oscuro, no text.",
+  "veo": "Push in. Pink drops sink under the tongue and the area glows warm gold. No dialogue.",
+  "nota": "PR05 plano 1 (mitad superior 3D) · 0,0-4,7 s · pantalla completa · VIDEO. Función en la ref: el 3D del momento en que el dispositivo toca el cuello (cabeza brillante) → acá: el 3D sublingual del banco, «el momento en que Mentra toca la lengua» (nunca pipeta en la boca)."
+ },
+ {
+  "id": "c3-P02-FRASCO-MANOS-MESADA",
+  "titulo": "manos con el frasco Mentra",
+  "para": "c3 [HOOK + PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer mayor sosteniendo un frasco de gotero Mentra sobre la mesada de la cocina, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hands turn the Mentra bottle slowly toward the light. No dialogue.",
+  "nota": "PR05 plano 2 · 4,7-7,8 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: el producto actuando con suavidad sobre la persona → acá: el frasco Mentra en las manos de Elsa, primer contacto con el producto. OTRO ESPACIO"
+ },
+ {
+  "id": "c3-P03-3D-NERVIO-IRRITADO",
+  "titulo": "3D nervio auditivo irritado",
+  "para": "c3 [HOOK + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo enredado que vibra con pulsos irregulares y chispas amarillas, fondo oscuro, no text.",
+  "veo": "Push in. The tangled nerve pulses with irregular yellow sparks. No dialogue.",
+  "nota": "PR05 plano 3 · 7,8-10,0 s · pantalla completa · VIDEO. Función en la ref: lo que lleva años pasando por dentro (nervios apretados) → acá: el zumbido de años que le dijeron que aguantara («durante años»). Amarillo."
+ },
+ {
+  "id": "c3-P04-ELSA-VENTANA-TAZA",
+  "titulo": "Elsa mira por la ventana, resignada",
+  "para": "c3 [HOOK + PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, de pie en el living, junto a la ventana grande, con una taza en las manos, de perfil, no mira a cámara, resignada. no text.",
+  "veo": "Handheld shot. She stares through the window and lets out a tired sigh, holding the cup. No dialogue.",
+  "nota": "PR05 plano 4 · 10,0-12,1 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: cotidiano de la persona mirando por la ventana con la taza → acá: Elsa resignada tras años de «acostumbrate, es la edad». = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, junto a la ventana grande"
+ },
+ {
+  "id": "c3-P05-ELSA-OIDO-NOCHE",
+  "titulo": "Elsa se tapa el oído, de noche",
+  "para": "c3 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, pijama celeste, sentada al borde de la cama de noche con la luz del velador, se tapa un oído con la mano, no mira a cámara, molesta. no text.",
+  "veo": "Handheld shot. She presses a hand to her ear and winces. No dialogue.",
+  "nota": "PR05 plano 5 · 12,1-12,8 s · pantalla completa · VIDEO. Función en la ref: la persona en el momento en que algo empieza a sentirse → acá: el momento del pitido, Elsa de noche (la noche vale). Plano de 0,7 s en la ref. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista). OTRO ESPACIO"
+ },
+ {
+  "id": "c3-P15-ELSA-CAMA-GRILLOS",
+  "titulo": "Elsa en la cama con el celular, frasco en la mesita",
+  "para": "c3 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano cercano de mujer argentina 63 años, pelo castaño teñido, pijama celeste, semisentada en el living, sillón gris con almohadones, con el celular en las manos mirando un video de grillos; frasco Mentra en la mesita lateral.",
+  "veo": "Handheld shot. She watches the phone screen in the dark, eyelids heavy. No dialogue.",
+  "nota": "PR05 plano 15 · 31,2-33,4 s · pantalla completa · VIDEO. Función en la ref: la persona recostada, cotidiano con objeto en la mano (control remoto) → acá: TOMA del cliente, Elsa en la cama con el celular y el video de grillos y el frasco en la mesita. Plano medio abierto. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, sillón gris con almohadones"
+ },
+ {
+  "id": "c3-P16-ELSA-CARA-CELULAR",
+  "titulo": "cara de Elsa iluminada por el celular",
+  "para": "c3 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 63 años, pelo castaño teñido, recostada de noche en el living, sillón gris con almohadones, el celular ilumina su cara, mira la pantalla, no mira a cámara, cansada. no text.",
+  "veo": "Handheld shot. Her eyes follow the screen as she exhales tiredly. No dialogue.",
+  "nota": "PR05 plano 16 · 33,4-35,3 s · pantalla completa · VIDEO. Función en la ref: primer plano de la cara de la persona en su cotidiano → acá: el cansancio de dormirse con grillos para no escuchar el pitido. Primer plano, otro encuadre que P15. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, sillón gris con almohadones",
+  "cambia": "close-up de la cara iluminada por el celular, sin frasco en cuadro"
+ },
+ {
+  "id": "c3-P06-3D-OIDO-ONDAS",
+  "titulo": "3D oído con ondas del pitido",
+  "para": "c3 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: caracol del oído en corte con ondas rojas que se repiten sin parar dentro, fondo oscuro, no text.",
+  "veo": "Push in. Red waves keep repeating inside the cochlea. No dialogue.",
+  "nota": "PR05 plano 6 · 12,8-16,3 s · pantalla completa · VIDEO. Función en la ref: mecanismo, lo que pasa dentro (nudo en la base del cráneo) → acá: el pitido adentro del oído que ella tapa con los grillos. Rojo. La ref dura 3,5 s, acá ≤ 2,2."
+ },
+ {
+  "id": "c3-P07-3D-CILIOS-COCLEA",
+  "titulo": "3D cilios de la cóclea",
+  "para": "c3 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: macro de las células ciliadas de la cóclea, cilios blancos que se enderezan con luz azul suave, fondo oscuro, no text.",
+  "veo": "Push in. White hair cells straighten slowly under soft blue light. No dialogue.",
+  "nota": "PR05 plano 7 · 16,3-19,0 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: macro de algo que suelta su agarre → acá: lo que se va ordenando adentro del oído («se puede revertir»). Azul."
+ },
+ {
+  "id": "c3-P09-MANO-TOMA-FRASCO",
+  "titulo": "mano toma el frasco de la mesita",
+  "para": "c3 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer mayor junto a una mesita de luz, la mano apoyada en la mesita apenas toca un frasco de gotero Mentra, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hand lifts the Mentra bottle off the nightstand. No dialogue.",
+  "nota": "PR05 plano 9 · 20,2-22,4 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: el producto empieza a actuar sobre la persona (calor) → acá: «empieza con Mentra». Manos, sin cara, frasco en la mesita (cuadro 0) como en P15. OTRO ESPACIO"
+ },
+ {
+  "id": "c3-P10-3D-CABEZA-OIDO",
+  "titulo": "3D cabeza con el oído que se ilumina",
+  "para": "c3 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza de perfil en líneas finas translúcidas, la zona del oído se ilumina de a poco en naranja cálido, fondo oscuro, no text.",
+  "veo": "Push in. The ear area slowly lights up in warm orange. No dialogue.",
+  "nota": "PR05 plano 10 · 22,4-24,4 s · pantalla completa · VIDEO. Función en la ref: ubicar en el cuerpo dónde actúa el producto (cuerpo en líneas) → acá: dónde actúa Mentra, el oído. Naranja."
+ },
+ {
+  "id": "c3-P12-3D-CIRCULACION",
+  "titulo": "3D capilar con sangre que fluye",
+  "para": "c3 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: capilar del oído interno con glóbulos rojos que fluyen cada vez más rápido y luz turquesa alrededor, fondo oscuro, no text.",
+  "veo": "Push in. Red cells flow faster through the capillary. No dialogue.",
+  "nota": "PR05 plano 12 · 26,2-27,5 s · pantalla completa · VIDEO. Función en la ref: la circulación que mejora (vaso con glóbulos) → acá: Mentra no tapa el ruido, trabaja por dentro. Rojo y turquesa."
+ },
+ {
+  "id": "c3-P17-3D-CEREBRO-AUDITIVO",
+  "titulo": "3D cerebro zona auditiva se calma",
+  "para": "c3 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cerebro de perfil con la zona auditiva que parpadea en rojo y se va apagando a verde suave, fondo oscuro, no text.",
+  "veo": "Push in. The flickering red zone fades into calm green light. No dialogue.",
+  "nota": "PR05 plano 17 · 35,3-37,3 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: las señales de los nervios que se calman → acá: «lo va bajando». Verde. Racha de 3 render 3D seguidos (P10, P12, P17): manda la ref (la ref encadena 9)."
+ },
+ {
+  "id": "c3-P24-ELSA-DUERME-SONRIE",
+  "titulo": "Elsa duerme serena",
+  "para": "c3 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 63 años, pelo castaño teñido, acostada de costado y dormida en la cama con el velador tenue, ojos cerrados, no mira a cámara, serena y sonriente. no text.",
+  "veo": "Handheld shot. She breathes deeply in her sleep with a faint smile. No dialogue.",
+  "nota": "PR05 plano 24 · 49,8-52,8 s · pantalla completa · VIDEO. Función en la ref: la persona durmiendo en paz con el producto puesto → acá: «a las dos semanas ya duerme mucho mejor». Sin frasco en cuadro. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista). OTRO ESPACIO"
+ },
+ {
+  "id": "c3-P25-ELSA-DESPIERTA-MANANA",
+  "titulo": "Elsa despierta descansada",
+  "para": "c3 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, pijama celeste, sentada en la cama por la mañana estirando los brazos, mira al frente, no mira a cámara, descansada y contenta. no text.",
+  "veo": "Handheld shot. She stretches her arms and smiles softly at the morning. No dialogue.",
+  "nota": "PR05 plano 25 · 52,8-55,7 s · pantalla completa · VIDEO. Función en la ref: «en 24 horas ya despierta distinto», despertar sin esfuerzo → acá: el despertar tras dormir mejor, más liviana. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista). OTRO ESPACIO"
+ },
+ {
+  "id": "c3-P29-3D-HUESECILLOS",
+  "titulo": "3D oído medio que vibra más suave",
+  "para": "c3 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: tímpano y huesecillos del oído medio que vibran cada vez más suave con destellos violeta, fondo oscuro, no text.",
+  "veo": "Push in. The tiny ear bones vibrate more gently with violet glow. No dialogue.",
+  "nota": "PR05 plano 29 · 61,9-65,3 s · pantalla completa · VIDEO. Función en la ref: el sistema que antes estaba agotado y ahora recibe lo que necesita (cuerpo con luz) → acá: «al mes el zumbido ya está muchísimo más bajo». Violeta."
+ },
+ {
+  "id": "c3-P32-ELSA-SILLON-MANTA",
+  "titulo": "Elsa relajada en el sillón",
+  "para": "c3 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, recostada en el living, sillón gris con almohadones, bajo una manta, de día, no mira a cámara, tranquila y relajada. no text.",
+  "veo": "Handheld shot. She sinks into the sofa and lets her shoulders drop. No dialogue.",
+  "nota": "PR05 plano 32 · 69,9-71,4 s · pantalla completa · VIDEO. Función en la ref: «a los 5 días», la persona recostada, el cambio empieza → acá: el paso de las semanas, ella más tranquila en casa. La ref lleva un 3D azul sobre el cuello; acá sin overlay. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, sillón gris con almohadones",
+  "cambia": "de día, cárdigan verde oliva, recostada bajo una manta, relajada, sin celular ni frasco"
+ },
+ {
+  "id": "c3-P40-ELSA-COCINA-SONRIE",
+  "titulo": "Elsa sonríe a cámara en la cocina",
+  "para": "c3 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, de pie en la cocina, mira a cámara, sonriente y aliviada. no text.",
+  "veo": "Handheld shot. She gives a small relieved smile to the camera. No dialogue.",
+  "nota": "PR05 plano 40 · 86,0-89,4 s · pantalla completa · VIDEO. Función en la ref: la persona mira a cámara tras dos semanas, resultado → acá: «al mes el zumbido ya está muchísimo más bajo»: alivio en su cara. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista)."
+ },
+ {
+  "id": "c3-P43-ELSA-CELU-NOCHE",
+  "titulo": "Elsa con el celular antes de apagarlo",
+  "para": "c3 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de mujer argentina 63 años, pelo castaño teñido, pijama celeste, acostada en la cama, de noche, almohadas y sábanas, sostiene el celular con grillos, el pulgar sobre el botón lateral, mirando la pantalla. no text.",
+  "veo": "Handheld shot. Her thumb presses the side button and the screen goes dark. No dialogue.",
+  "nota": "PR05 plano 43 · 94,3-95,5 s · pantalla completa · VIDEO. Función en la ref: la persona en la cama con el celular y los grillos (el hábito que deja) → acá: TOMA del cliente, ella apaga el celular y se acuesta tranquila. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en la cama, de noche, almohadas y sábanas"
+ },
+ {
+  "id": "c3-P44-CELU-GRILLOS-INSERT",
+  "titulo": "insert: celular con video de grillos",
+  "para": "c3 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer mayor acostada en la cama, de noche, almohadas y sábanas, sosteniendo un celular que muestra un video de grillos, el pulgar sobre el botón de apagado; sin cara, sólo las manos. no text.",
+  "veo": "Handheld POV. The thumb presses the button and the crickets screen turns black. No dialogue.",
+  "nota": "PR05 plano 44 · 95,5-98,2 s · insert (recuadro del video de grillos sobre el plano 43) · VIDEO. Función en la ref: mostrar el video de grillos de YouTube → acá: el celular con grillos que ella apaga. NOTA DE EDICIÓN: va como recuadro abajo sobre P43; el rótulo del video de la ref no se copia.",
+  "lugar": "en la cama, de noche, almohadas y sábanas",
+  "cambia": "close-up de las manos con el celular y los grillos en pantalla, sin cara, el pulgar sobre el botón de apagado"
+ },
+ {
+  "id": "c3-P45-ELSA-DORMITORIO-APAGA",
+  "titulo": "Elsa apaga la luz, serena",
+  "para": "c3 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, pijama celeste y bata, de pie en el living, junto a la ventana grande, la mano en el interruptor de la luz, no mira a cámara, serena. no text.",
+  "veo": "Handheld shot. She switches off the light and stands calmly in the quiet room. No dialogue.",
+  "nota": "PR05 plano 45 · 98,2-101,8 s · pantalla completa · VIDEO. Función en la ref: de pie junto a la ventana, la casa en silencio ya no incomoda → acá: «el silencio de la pieza ya no le da miedo». Interior, sin calle. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, junto a la ventana grande",
+  "cambia": "pijama celeste y bata, de pie con la mano en el interruptor de la luz, serena, sin taza"
+ },
+ {
+  "id": "c3-P48-ANTES-OIDO-BN",
+  "titulo": "antes: Elsa con la mano en el oído",
+  "para": "c3 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en el sillón del living con un diario en el regazo, la mano en el oído, ojos cerrados, no mira a cámara, agobiada. no text.",
+  "veo": "Handheld shot. She presses her hand against her ear and grimaces. No dialogue.",
+  "nota": "PR05 plano 48 (mitad izquierda) · 104,8-108,0 s · mitad izquierda de un split vertical · VIDEO. Función en la ref: el ANTES (mano en el oído, blanco y negro) frente al DESPUÉS → acá: el silencio de antes, cuando daba miedo. NOTA DE EDICIÓN: split vertical 50/50 con P48b; esta mitad en blanco y negro; el clip se recorta a una columna. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista)."
+ },
+ {
+  "id": "c3-P48b-DESPUES-TERRAZA-MATE",
+  "titulo": "después: Elsa toma mate tranquila",
+  "para": "c3 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en la terraza de su casa con un mate en la mano, de perfil, no mira a cámara, tranquila y serena. no text.",
+  "veo": "Handheld shot. She sips her mate and breathes out with a calm smile. No dialogue.",
+  "nota": "PR05 plano 48 (mitad derecha) · 104,8-108,0 s · mitad derecha del split vertical · VIDEO. Función en la ref: el DESPUÉS (el silencio ya no es el enemigo, taza en el jardín) → acá: Elsa en calma con el silencio. NOTA DE EDICIÓN: mitad derecha en color. La ref está afuera con calle; acá terraza de la casa sin calle. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista)."
+ },
+ {
+  "id": "c3-P46-ELSA-TERRAZA-PLANTAS",
+  "titulo": "Elsa cuida las plantas",
+  "para": "c3 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, de pie en la terraza, macetas con plantas verdes, regando con una regadera, no mira a cámara, contenta. no text.",
+  "veo": "Handheld shot. She gently tends the plants, smiling to herself. No dialogue.",
+  "nota": "PR05 plano 46 · 101,8-103,3 s · pantalla completa · VIDEO. Función en la ref: la persona haciendo vida normal y suelta (huerta) → acá: «como ella, más de cinco mil personas», una usuaria feliz. NOTA DE EDICIÓN: PLACA «+5.000 en Argentina» (cliente) sobre este clip y P47; la ref no tiene placa acá. Jardín con calle → terraza sin calle. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en la terraza, macetas con plantas verdes"
+ },
+ {
+  "id": "c3-P47-ELSA-COCINA-MATE",
+  "titulo": "Elsa en la cocina de mañana",
+  "para": "c3 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en un banquito en la terraza, macetas con plantas verdes, cebando un mate, de perfil, mirando el mate, descansada. no text.",
+  "veo": "Handheld shot. She pours water into the mate and smiles softly. No dialogue.",
+  "nota": "PR05 plano 47 · 103,3-104,8 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: «sus mañanas se sienten distintas», cotidiano mejor → acá: otra usuaria-tipo con su día normal, prueba social. Cocina. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en la terraza, macetas con plantas verdes",
+  "cambia": "primer plano, sentada en un banquito, de perfil, cebando un mate en lugar de regar"
+ },
+ {
+  "id": "c3-P49-ELSA-FRASCO-SILLON",
+  "titulo": "Elsa muestra el frasco a cámara",
+  "para": "c3 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en el living, sillón y biblioteca con libros de colores, mira a cámara, sonriente, levanta un frasco Mentra, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She raises the Mentra bottle toward the camera with both hands, smiling. No dialogue.",
+  "nota": "PR05 plano 49 · 108,0-109,7 s · pantalla completa · VIDEO. Función en la ref: la persona muestra el producto a cámara en la oferta → acá: «hasta hoy tenés el tres por dos», Elsa con el frasco en mano. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, sillón y biblioteca con libros de colores"
+ },
+ {
+  "id": "c3-P50-ELSA-FRASCO-COMEDOR",
+  "titulo": "Elsa con el frasco en el comedor",
+  "para": "c3 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en el living, sillón y biblioteca con libros de colores, mira a cámara, contenta, sostiene un frasco de gotero Mentra junto a su cara, plano medio.",
+  "veo": "Handheld shot. She tilts the Mentra bottle toward the camera with a bright smile. No dialogue.",
+  "nota": "PR05 plano 50 · 109,7-111,6 s · pantalla completa · VIDEO. Función en la ref: el producto en alto con el cartel de la oferta encima → acá: 3x2 con envío gratis y cuotas. NOTA DE EDICIÓN: cartel «HASTA HOY» amarillo grande y «3x2» rojo grande (en la ref «LIMITED TIME» amarillo y «50% OFF» rojo pegado a la izquierda del producto). = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, sillón y biblioteca con libros de colores",
+  "cambia": "plano medio, sostiene el frasco de gotero Mentra junto a su cara en lugar de levantarlo con las dos manos"
+ },
+ {
+  "id": "c3-P53-ELSA-COME-SONRIE",
+  "titulo": "Elsa come en paz en la cocina",
+  "para": "c3 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada a la mesa de la cocina con un plato, sonríe con los ojos cerrados, no mira a cámara, aliviada. no text.",
+  "veo": "Handheld shot. She lifts the fork and smiles with her eyes closed. No dialogue.",
+  "nota": "PR05 plano 53 · 114,7-118,1 s · pantalla completa · VIDEO. Función en la ref: «envialo de vuelta», tranquilidad sin riesgo (hombre comiendo contento, halo verde) → acá: «te devolvemos todo el dinero sin excusas»: sin riesgo, vida normal. El halo verde de la ref no se copia. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista)."
+ },
+ {
+  "id": "c3-P55-ELSA-VENTANA-MATE",
+  "titulo": "Elsa serena con mate junto a la ventana",
+  "para": "c3 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, sentada en un sillón en el living, junto a la ventana grande, con un mate, de tres cuartos, no mira a cámara, serena y aliviada. no text.",
+  "veo": "Handheld shot. She sips her mate by the window and relaxes her shoulders. No dialogue.",
+  "nota": "PR05 plano 55 · 119,5-120,6 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: la persona toma de la taza junto a la ventana, aliviada → acá: alivio mientras se cierra la garantía. Otro encuadre que P04 (sentada, tres cuartos). = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista).",
+  "lugar": "en el living, junto a la ventana grande",
+  "cambia": "sentada en un sillón con un mate, de tres cuartos, serena y aliviada"
+ },
+ {
+  "id": "c3-P54-ELSA-MANOS-OIDOS",
+  "titulo": "Elsa se tapa los oídos, de noche",
+  "para": "c3 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, pijama celeste, sentada en el sillón de noche con las dos manos tapando los oídos, ojos cerrados, no mira a cámara, angustiada; un celular sobre la mesa. no text.",
+  "veo": "Handheld shot. She presses both hands over her ears and clenches her eyes. No dialogue.",
+  "nota": "PR05 plano 54 · 118,1-119,5 s · insert en el análisis, el cuadro se ve a pantalla completa · VIDEO. Función en la ref: la persona con las manos en los oídos y ondas rojas, el dolor de no hacer nada → acá: «si no hacés nada, esta noche vas a volver a buscar los grillos». NOTA DE EDICIÓN: ondas rojas del pitido a los costados de la cabeza (en la ref). Spray y campana de la ref: no se copian. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista)."
+ },
+ {
+  "id": "c3-P56-ELSA-ESPALDAS-VENTANA",
+  "titulo": "Elsa de espaldas junto a la ventana",
+  "para": "c3 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 63 años, pelo castaño teñido, cárdigan verde oliva, de pie y de espaldas junto a la ventana del living con cortinas claras, no mira a cámara, tranquila. no text.",
+  "veo": "Handheld shot. She stands still with her back to the camera, looking out the window. No dialogue.",
+  "nota": "PR05 plano 56 · 120,6-122,9 s · pantalla completa · VIDEO. Función en la ref: cierre con la persona de espaldas, calma → acá: TOMA del cliente, ella de espaldas en la ventana, sin calle visible. = MISMA PERSONA DEL A-ROLL (Elsa, la protagonista). OTRO ESPACIO"
+ },
+ {
+  "id": "c3-P57-ENDCARD",
+  "titulo": "endcard reciclada",
+  "para": "c3 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "PR05 plano 57 · 122,9-126,3 s · pantalla completa · ENDCARD (placa con producto, «TAP BELOW»). Función en la ref: cierre con el botón → acá: endcard reciclada de la casa; se RECICLA al editar."
+ }
+]

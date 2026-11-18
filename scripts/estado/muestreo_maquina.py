@@ -36,27 +36,23 @@ except Exception:
 
 
 def _memoria():
-    """(commit_pct, ram_pct): commit = (limite - disponible)/limite [igual que cierre_pieza._commit_pct];
-    ram = memoria fisica en uso. Copiado de ahi para no arrastrar sus imports."""
+    """(commit_pct, ram_pct) = `scripts/comun/ram_commit.memoria()` (12-11: medicion UNICA; antes copiada aca de
+    cierre_pieza). Sin esa medicion -> psutil para la RAM fisica."""
+    commit = ram = None
     try:
-        import ctypes
-
-        class MS(ctypes.Structure):
-            _fields_ = [("l", ctypes.c_ulong), ("m", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in
-                                                                          ("tf", "af", "tp", "ap", "tv", "av", "ae")]
-        m = MS()
-        m.l = ctypes.sizeof(MS)
-        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
-        commit = 100.0 * (m.tp - m.ap) / m.tp if m.tp else None
-        ram = 100.0 * (m.tf - m.af) / m.tf if m.tf else None
-        return commit, ram
+        _s = os.path.join(RAIZ, "scripts")
+        if _s not in sys.path:
+            sys.path.insert(0, _s)
+        from comun.ram_commit import memoria
+        commit, ram = memoria()
     except Exception:
-        if psutil:
-            try:
-                return None, psutil.virtual_memory().percent
-            except Exception:
-                pass
-        return None, None
+        pass
+    if ram is None and psutil:
+        try:
+            ram = psutil.virtual_memory().percent
+        except Exception:
+            pass
+    return commit, ram
 
 
 class Gpu:

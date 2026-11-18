@@ -20,23 +20,45 @@ async function frenaYSigue(a, que, completo) {
   a.el.remove();
   const r = await panel('seguir');
   chequeo(r && r.ok, que + ': Seguir del panel: ' + JSON.stringify(r));
-  await hasta(() => ['corriendo', 'terminado'].includes(estado()) && !store.frenoCuenta, 20e3, que + ': corriendo tras Seguir');
+  await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, que + ': corriendo tras Seguir');   // espera (v2o): un límite anterior sigue abierto
+}
+
+// (0.7.2 T5, BRIEF C7) un aviso de LÍMITE solo (cuota, «hit your limit», «demasiadas solicitudes»…) NO hace nada: las tarjetas
+// salen igual → ni freno de cuenta, ni espera, ni bloqueo, ni cupos; el envío sale con el aviso a la vista (limiteSigue). El límite
+// de verdad es el RECHAZO (no salió nada / tarjetas de error): cupos o bloqueo (escenarios_cupos.js, _bloqueo.js, _v2j.js).
+// Antes (27-10 v2o) esperaba con 0 envíos hasta el Seguir del panel. Los créditos («no tienes suficientes créditos», «out of
+// credits») siguen siendo FRENO (costo = sólo Leandro)
+const LIMITES = new Set(['You’ve hit your limit', 'Límite alcanzado', 'Rate limit exceeded', 'You have reached your limit', 'You’ve hit your limit for today',
+  'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta', 'Se ha alcanzado el límite de peticiones']);
+async function limiteSigue(a, que) {
+  const nAv = AVISOS.length;   // AVISOS es acumulado: el aviso de cuenta de un freno ANTERIOR no cuenta
+  await hasta(() => ENVIOS.length > a.nEnvio, 20e3, que + ': el envío sale con el límite a la vista');
+  chequeo(!store.frenoCuenta && estado() !== 'frenado' && !AVISOS.slice(nAv).some((x) => x.id === 'colaflow-cuenta'), que + ': FRENO por un límite: ' + JSON.stringify(store.frenoCuenta || null).slice(0, 160));
+  const r = run();
+  chequeo(!['espera', 'pausa'].includes(estado()) && !r.bloqueo && !r.cupos, que + ': la corrida se frenó por el aviso solo (' + estado() + ' · ' + String(r.msg || '').slice(0, 140) + ')');
+  const raros = (store.log || []).filter((l) => /⏳|vuelve a la cola|no salió nada|▦ cupos/.test(l));
+  chequeo(!raros.length, que + ': el registro reaccionó al aviso solo: ' + raros.join(' | ').slice(0, 300));
+  a.el.remove();
 }
 
 // La foto del sujeto subida en el panel (UGC IA) + una Flow falsa que la recibe: el drop agrega una imagen nueva
 // (up1, con el nombre del archivo) ~1 s después, como maqueta_flow_v2.js. → {subidas: [{t, nombre}]}
-async function prepararSubida(n) {
+// der (0.7.2 hotfix H1) = un derechosFalso(): el drop abre el aviso de derechos y la imagen aparece sólo después de aceptarlo
+async function prepararSubida(n, der) {
   const subidas = [];
   d.addEventListener('drop', (e) => {
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    subidas.push({ t: seg(), nombre: f && f.name });
-    NOTAS.push(seg() + ' DROP ' + (f && f.name));
-    setTimeout(() => {
+    const tapa = tapado();   // (0.7.2 hotfix H4) el drop cae adentro de lo que tapa el centro: no llega a la página
+    subidas.push({ t: seg(), nombre: f && f.name, tapa });
+    NOTAS.push(seg() + ' DROP ' + (f && f.name) + (tapa ? ' TAPADO por ' + tapa : ''));
+    if (tapa) return;
+    const aparecer = () => setTimeout(() => {
       const t = d.createElement('div');
       t.className = 'tile';
       t.innerHTML = `<img data-media-id="up1" src="https://flow.google.com/asb/up1=s512" alt="${String(f && f.name).replace(/\.[^.]+$/, '')}"><button aria-label="Marcar como favorito">favorite_border</button><button aria-label="Más opciones">more</button>`;
       $('#grilla').prepend(t);
     }, 900);
+    if (der) der.alSoltar(aparecer); else aparecer();
   });
   store.ugcImagen = { nombre: 'foto-sujeto.png', mime: 'image/png', data: 'data:image/png;base64,' + PNG, t: 1111 };
   const r = await CF.cargarPegado(S, { tipo: 'ugc', texto: UGC(n), subida: true });
@@ -61,12 +83,17 @@ async function probarSinRolLista(frases) {
     const cur = a;
     if (!cur) return '';
     FLOW.alEscribir = null;
+    if (LIMITES.has(frases[i])) {   // (0.7.2 T5) un límite solo: el envío sale igual
+      await limiteSigue(cur, 'sin role «' + frases[i] + '» (límite)');
+      if (i + 1 < frases.length) armar();
+      continue;
+    }
     let frenado = false;
     for (let k = 0; k < 22 && !frenado; k++) { await esperar(200); frenado = estado() === 'frenado' && !!store.frenoCuenta; }
     if (frenado) await esperar(1500);   // que la corrida termine de desarmarse (si no, un Seguir muy pegado se pierde: ver «dudas»)
     cur.el.remove();
     if (!frenado) perdidos.push(frases[i]);
-    else { const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }
+    else { const r = await panel('seguir'); chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r)); await hasta(() => ['corriendo', 'terminado', 'espera'].includes(estado()) && !store.frenoCuenta, 20e3, 'corriendo tras Seguir'); }   // espera: un límite anterior sigue abierto
     if (i + 1 < frases.length) armar();
   }
   FLOW.alEscribir = null;
@@ -76,7 +103,7 @@ async function probarSinRolLista(frases) {
 }
 
 const E = {
-  async 'avisos-sin-rol-cuenta'() {   // H5 (repar.): las frases fuertes de `cuenta` que faltaban en cuenta_pagina, sin role
+  async 'avisos-sin-rol-cuenta'() {   // H5 (repar.): las frases fuertes de `cuenta` que faltaban en cuenta_pagina, sin role (v2o: las 4 de LÍMITE esperan, 0 envíos)
     return probarSinRolLista(['Confirma que eres tú para continuar', 'Confirm it’s you to continue', 'Verify it is you', 'No eres un robot', 'Confirma tu identidad para seguir',
       'Tu cuenta ha sido suspendida', 'Your account has been suspended', 'You’ve hit your limit for today', 'Se ha superado el límite de solicitudes', 'Has llegado al límite de uso de tu cuenta',
       'Se ha alcanzado el límite de peticiones', 'Tu cuenta está restringida']);
@@ -131,7 +158,7 @@ const E = {
     chequeo(estado() === 'pausa', 'no quedó en pausa: ' + estado());
     await panel('seguir');
     await hasta(() => ENVIOS.length === 1, 60e3, 'primer envío tras la pausa');
-    a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.');
+    a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.');
     await hasta(() => estado() === 'frenado' && store.frenoCuenta, 15e3, 'freno de cuenta');
     a.el.remove();
     await panel('seguir');
@@ -162,7 +189,8 @@ const E = {
   // Los avisos de los escenarios con freno aparecen al ESCRIBIR el prompt del próximo envío (FLOW.alEscribir): siempre
   // ANTES del clic, con nada en el aire que quede «clic sin llegada» (= dudoso al seguir). Entre un caso y el otro el ítem
   // se vuelve a preparar (el prompt se reescribe) y salta el siguiente aviso; al último, la corrida sigue y termina.
-  async 'avisos-apostrofo'() {   // H8: diálogo/alerta/status CON role y apóstrofo tipográfico → freno de cuenta con el texto EXACTO
+  // (0.7.2 T5) el de LÍMITE («You’ve hit your limit») solo no hace nada: el envío sale (limiteSigue); el apóstrofo se pliega igual
+  async 'avisos-apostrofo'() {   // H8: diálogo/alerta/status CON role y apóstrofo tipográfico → freno de cuenta con el texto EXACTO (el límite: el envío sale)
     await cargar({ ugc: 3 });
     const casos = [['dialog', 'Verify it’s you'], ['alert', 'You’ve hit your limit'], ['status', 'Confirm it’s you to continue']];
     let a = null;
@@ -174,17 +202,19 @@ const E = {
       const cur = a;
       if (!cur) return '';
       if (i + 1 < casos.length) armar(i + 1); else FLOW.alEscribir = null;
-      await frenaYSigue(cur, casos[i][0] + ' «' + casos[i][1] + '»', i === 0);
+      if (LIMITES.has(casos[i][1])) await limiteSigue(cur, casos[i][0] + ' «' + casos[i][1] + '» (límite)');
+      else await frenaYSigue(cur, casos[i][0] + ' «' + casos[i][1] + '»', i === 0);
     }
     await hasta(() => estado() === 'terminado', 150e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'tras seguir: envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length + ' (3 y 9)');
     verdadOk();
-    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length + ' · ' + casos.length + ' frenos con apóstrofo tipográfico';
+    return 'envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length + ' · 2 frenos y 1 límite con apóstrofo tipográfico';
   },
-  async 'avisos-sin-rol-frases'() {   // H5: las 7 frases FUERTES, cada una en un <div class="toast"> SIN role/aria-live → freno de cuenta
+  async 'avisos-sin-rol-frases'() {   // H5: las 7 frases FUERTES, cada una en un <div class="toast"> SIN role/aria-live → freno de cuenta (T5: las 3 de LÍMITE no frenan: el envío sale)
     await cargar({ ugc: 3 });
     const fuertes = ['Límite alcanzado', 'No tienes suficientes créditos', 'Not enough credits', 'Insufficient credits', 'Out of credits', 'Rate limit exceeded', 'You have reached your limit'];
     let a = null;
+    let completo = true;   // el 1.er FRENO pasa por todas las rutas del arnés (antes era el i = 0; ahora el 0 es un límite)
     const armar = (i) => { a = null; FLOW.alEscribir = () => { if (!a) a = aviso('', fuertes[i], { attrs: { class: 'toast' } }); }; };
     armar(0);
     await panel('empezar');
@@ -193,7 +223,8 @@ const E = {
       const cur = a;
       if (!cur) return '';
       if (i + 1 < fuertes.length) armar(i + 1); else FLOW.alEscribir = null;
-      await frenaYSigue(cur, 'sin role «' + fuertes[i] + '»', i === 0);
+      if (LIMITES.has(fuertes[i])) await limiteSigue(cur, 'sin role «' + fuertes[i] + '» (límite)');
+      else { await frenaYSigue(cur, 'sin role «' + fuertes[i] + '»', completo); completo = false; }
     }
     await hasta(() => estado() === 'terminado', 180e3, 'terminado');
     chequeo(ENVIOS.length === 3 && BAJADO.length === 9, 'tras seguir: envíos ' + ENVIOS.length + ' bajados ' + BAJADO.length + ' (3 y 9)');
@@ -227,7 +258,7 @@ const E = {
   async 'avisos-subida'() {   // H12: el aviso de cuenta aparece JUSTO al leer la foto (antes del drop) → ni un drop; al seguir sube UNA vez
     const { subidas } = await prepararSubida(2);
     let a = null;
-    FLOW.alLeer = (k) => { if (!a && leyendoLaFoto(k)) a = aviso('status', 'Límite de uso alcanzado. Vuelve a intentarlo más tarde.'); };
+    FLOW.alLeer = (k) => { if (!a && leyendoLaFoto(k)) a = aviso('status', 'Detectamos actividad inusual en tu cuenta. Verifica que eres tú.'); };
     await panel('empezar');
     await hasta(() => a, 30e3, 'aviso puesto al leer la foto');
     if (!a) return '';
@@ -240,6 +271,67 @@ const E = {
     chequeo(BAJADO.length === 6, 'bajados ' + BAJADO.length + ' (6)');
     verdadOk();
     return 'drops ' + subidas.length + ' · envíos ' + ENVIOS.length + ' · bajados ' + BAJADO.length;
+  },
+  // (0.7.2 hotfix H1) la foto del SUJETO (subirSujeto): Flow abre el aviso de derechos al soltarla → «Aceptar» (clic real) y sube.
+  // Antes: 90 s esperando y «No aparece la imagen subida en el proyecto»
+  async 'avisos-subida-derechos'() {
+    const der = derechosFalso();
+    const { subidas } = await prepararSubida(2, der);
+    await panel('empezar');
+    await hasta(() => estado() === 'terminado' || estado() === 'frenado' || run().mano, 150e3, 'terminado');
+    chequeo(estado() === 'terminado', 'no terminó: ' + estado() + ' · «' + String(run().msg || '').slice(0, 160) + '»');
+    const dt = 'abiertos ' + der.abiertos + ' · aceptados ' + der.aceptados + ' · cancelados ' + der.cancelados + ' · no reales ' + der.noReal;
+    chequeo(der.abiertos === 1 && der.aceptados === 1 && !der.cancelados && !der.noReal, 'aviso de derechos: ' + dt);
+    chequeo((store.log || []).some((l) => /✓ acepté el aviso de derechos de Flow \(subida\)/.test(l)), 'el registro no dice «✓ acepté el aviso de derechos de Flow (subida)»');
+    chequeo(subidas.length === 1, 'drops ' + subidas.length + ' (1)');
+    chequeo(ENVIOS.length === 2 && ENVIOS.every((e) => e.video && e.chips.length === 1 && e.chips[0] === 'up1'), 'envíos ' + ENVIOS.length + ' · chips ' + JSON.stringify(ENVIOS.map((e) => e.chips)));
+    verdadOk();
+    return dt + ' · envíos ' + ENVIOS.length;
+  },
+  // (0.7.2 hotfix H4) la foto del SUJETO (subirSujeto) con el cartel de NOVEDADES abierto desde antes (tapa el centro): «Empezar»
+  // (clic real) ANTES de soltar y sube. Antes: el drop caía en el cartel y 90 s → «No aparece la imagen subida en el proyecto»
+  // (0.7.2.13 BAJA 7) uno abierto ANTES de Empezar ahora se cierra al arrancar: éste sale cuando subirSujeto lee la foto (ya en la subida)
+  async 'avisos-subida-novedades'() {
+    const nov = cartelFalso({ titulo: 'Novedades de Flow', texto: 'Conocé lo nuevo de Flow. Ver todos los registros de cambios', boton: 'Empezar', tapa: true });
+    let ab = false;
+    FLOW.alLeer = (k) => { if (!ab && leyendoLaFoto(k)) { ab = true; nov.abrir(); } };
+    const { subidas } = await prepararSubida(2);
+    await panel('empezar');
+    await hasta(() => estado() === 'terminado' || estado() === 'frenado' || run().mano, 150e3, 'terminado');
+    FLOW.alLeer = null;
+    chequeo(estado() === 'terminado', 'no terminó: ' + estado() + ' · «' + String(run().msg || '').slice(0, 160) + '»');
+    chequeo(nov.abiertos === 1 && nov.cerrados === 1 && !nov.noReal && !nov.abierto(), 'cartel de novedades: ' + cartelTxt(nov));
+    chequeo((store.log || []).some((l) => /✓ cerré el cartel de novedades de Flow \(subida\)/.test(l)), 'el registro no dice «✓ cerré el cartel de novedades de Flow (subida)»');
+    chequeo(subidas.length === 1 && !subidas[0].tapa, 'drops ' + JSON.stringify(subidas.map((x) => x.tapa || 'ok')) + ' (1, sin tapar)');
+    chequeo(ENVIOS.length === 2 && ENVIOS.every((x) => x.video && x.chips.length === 1 && x.chips[0] === 'up1'), 'envíos ' + ENVIOS.length + ' · chips ' + JSON.stringify(ENVIOS.map((x) => x.chips)));
+    verdadOk();
+    return cartelTxt(nov) + ' · envíos ' + ENVIOS.length;
+  },
+  // (0.7.2 hotfix H4) la foto del SUJETO con un cartel DESCONOCIDO al soltarla: la mano enseguida nombrándolo; cerrado → sube
+  // (0.7.2 hotfix H4) el cartel desconocido sale A MITAD de la espera de subirSujeto (3 s después del drop): lo ve el chequeo de
+  // adentro de esperar (el de antes de cada vuelta ya pasó; H1-M4 quedó verde porque el de derechos salía junto con el drop)
+  async 'avisos-subida-desconocido'() {
+    const des = cartelFalso({ titulo: 'Probá Escenas', texto: 'Ahora podés armar escenas con tus clips.', boton: 'Más tarde', tarde: 3000 });
+    const { subidas } = await prepararSubida(2, des);
+    await panel('empezar');
+    await hasta(() => des.abiertos > 0, 60e3, 'el cartel desconocido abierto');
+    const t0 = Date.now();
+    await hasta(() => run().mano && estado() === 'espera', 25e3, 'la mano por el cartel desconocido');
+    const tarde = Math.round((Date.now() - t0) / 1000);
+    chequeo(tarde <= 15, 'la mano tardó ' + tarde + ' s (≤ 15)');
+    chequeo(/^Flow muestra un cartel «Probá Escenas.*»: cerralo y tocá Seguir/.test(run().msg || ''), 'el pedido de mano dice «' + run().msg + '»');
+    chequeo(!des.cerrados && !des.noReal && !des.tocados.length, 'tocó algo del cartel: ' + cartelTxt(des));
+    await esperar(2000);   // (suites 0.7.2.12) Leandro tarda en cerrarlo: el vigía también lo ve (antes, a los ~100 ms, no llegaba)
+    chequeo((store.log || []).some((l) => /· aviso de Flow: «Probá Escenas/.test(l)), '(precondición) el vigía no anotó el cartel mientras esperaba la mano');
+    des.cerrarMano();
+    const r = await panel('seguir');
+    chequeo(r && r.ok, 'Seguir del panel: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'terminado' || estado() === 'frenado' || (run().mano && !/cartel/.test(run().msg || '')), 150e3, 'terminado');
+    chequeo(estado() === 'terminado', 'no terminó: ' + estado() + ' · «' + String(run().msg || '').slice(0, 160) + '»');
+    chequeo(subidas.length === 1, 'drops ' + subidas.length + ' (1)');
+    chequeo(ENVIOS.length === 2 && ENVIOS.every((x) => x.video && x.chips.length === 1 && x.chips[0] === 'up1'), 'envíos ' + ENVIOS.length + ' · chips ' + JSON.stringify(ENVIOS.map((x) => x.chips)));
+    verdadOk();
+    return cartelTxt(des) + ' · mano a los ' + tarde + ' s · envíos ' + ENVIOS.length;
   },
   async 'avisos-subida-pagina'() {   // H12 (la mitad del gate): la pestaña cambia de URL justo al leer la foto → frena y NO suelta la foto
     const { subidas } = await prepararSubida(2);

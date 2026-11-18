@@ -4,5 +4,17 @@
   "carpetas_nunca": ["FINAL CLAUDE", "_PREVIEW", "BANCO CLIPS MENTRA LABS"],
   "protegidos_extra": ["R68/ad7/animar_endcard_*.mp4", "R68/ad4/Placa_publicitaria_*.mp4"],
   "_protegidos_extra_nota": "globs relativos a Downloads (valores fijos editables); además se protege solo todo medio citado en scripts/**/*.py, reglas/*.md, RECURSOS-EDICION.md, agents, skills y en los _edicion/cards/job/compose.json de OTRAS tandas",
-  "patron_tanda": "^(FOUNDER-)?[RH]\\d"
+  "patron_tanda": "^(FOUNDER-)?[RH]\\d",
+  "archivar": {
+    "_fuente": "Leandro 03-11 (ESTRATEGIA chat 13): de 8 días o más, los ENTREGADOS se eliminan; lo REPETIDO se elimina (crudo cuyos recortes están en la tanda, renders/intermedios de edit/, backups, duplicados); el resto IMPORTANTE va al Drive de 100 GB; acá queda lo liviano y útil (guiones, docs, plan de edición = texto). Menos de 8 días: no se toca. Lo que no va a Drive pasa a la PAPELERA (la vacía Leandro).",
+    "dias": 8,
+    "carpeta_repetida_re": "^(edit|edit_v\\d+|_bak.*|_backup.*|_bk.*|_pegado.*|_muestra.*|_old.*|old|_preview|_respaldo.*|respaldo.*|_final)$",
+    "archivo_entregado_re": "entregado",
+    "tope_papelera_gb": 45,
+    "margen_papelera_gb": 2,
+    "parte_zip_gb": 1.9,
+    "drive_cuenta": "leaaroldan@gmail.com = drive/u/1/ en «leo» (100 GB; el conector Drive es esta misma cuenta: Leandro lo cambió 04-11, verificado con owner = 'me')",
+    "drive_carpeta": "ARCHIVO-TANDAS",
+    "drive_carpeta_id": "1xept7soK0ne00XDY2AX4RlJ8Gl3s8aiD"
+  }
 }

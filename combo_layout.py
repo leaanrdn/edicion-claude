@@ -18,6 +18,9 @@ lo quema. Las tres decisiones salen del catálogo, no de mi gusto:
 import argparse, json, re, sys
 from pathlib import Path
 from PIL import ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from comun.ancla import es_ancla  # noqa: E402  (12-11: UNA regla del ancla, H74 ad3)
 sys.stdout.reconfigure(encoding="utf-8")
 
 SANS = r"C:\Users\user\Downloads\EdicionClaude\fonts\Montserrat\static\Montserrat-Bold.ttf"
@@ -118,9 +121,9 @@ def main():
     # …y el ancla `Corte` NO cuenta como palabra siguiente: es un marcador de fin, no contenido
     # ([[corte-ancla-recorte]]). Si lo único que viene después es el ancla, no hay nada que
     # dejar limpio y el combo llega al final del fragmento.
-    ANCLA = {"corte", "corté", "cortó", "curte", "courting"}
-    sig = next((w for w in Wds if w["s"] > ws[-1]["s"] + 0.01
-                and re.sub(r"[^\w]", "", w["t"].lower()) not in ANCLA), None)
+    # 12-11: QUÉ es ancla = `scripts/comun/ancla.py` (antes un set propio: «cortó» contaba en cualquier lado).
+    sig = next((w for k, w in enumerate(Wds) if w["s"] > ws[-1]["s"] + 0.01
+                and not es_ancla(Wds, k)), None)
     hasta = round(sig["s"] - GUARD_SIG, 2) if sig else None
     # ⛔ EL BARRIDO ATERRIZA CUANDO LA PALABRA TERMINA DE DECIRSE (Leandro, 2026-08-25:
     # *«la última palabra tiene una animación muy larga, al llegar ya terminó la palabra»*).

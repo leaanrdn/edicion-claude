@@ -1,0 +1,16 @@
+{
+ "fecha": "06-11",
+ "quien": "Leandro",
+ "cita": "quiero que al entender que una persona es la misma en un clip b-roll, debe por lo menos verse la cabeza. he visto veces que promptear 'misma persona' para un clip que es solo close-up manos producto, para darte un ejemplo.",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔ «Misma persona» en un b-roll = se le ve POR LO MENOS LA CABEZA (06-11)",
+ "reglas_texto": "Un b-roll es «la misma persona» (■ MISMA PERSONA en el doc, avatar adjunto en Flow, avatar ESTRELLA con su nombre en la Fábrica de Clips) SÓLO si en el cuadro se ve por lo menos su cabeza (de frente, perfil, espaldas o cerrado sobre la cara). Manos, mano con el frasco, POV, oído/oreja, pies, «sólo las manos en cuadro», «no se ve la cara» → SIN marca, SIN avatar adjunto y SIN nombre de estrella: no hay cara que sostener y el avatar adjunto sólo ensucia (Leandro lo vio en clips de close-up de manos con el producto). La continuidad de ropa/manga, si hace falta, se escribe en el prompt. Una derivada de un plano con persona que pasa a sólo manos tampoco la lleva; si el plano sí muestra la cabeza, el prompt lo dice explícito («cabeza y hombros en cuadro»). Herramienta: `scripts/pdf/marcar_mismo_avatar.py` (`SIN_CABEZA_RE`, sólo filas B-ROLL; los BLOQUES A-ROLL POV siguen como el 13-10). Medido 06-11 contra todos los configs: la regla vieja había marcado 18 b-roll de sólo manos (H29 ×4, R67 ×1, R75 ×13); ninguno con cabeza perdió la marca.",
+ "skills": ["prompteo"],
+ "skill_texto": "⛔⛔ (06-11, Leandro) «Misma persona» / avatar adjunto / avatar estrella en un b-roll SÓLO si se ve por lo menos la cabeza. Sólo manos, mano con producto, POV, oído → sin marca, sin avatar, sin nombre (la ropa se describe en el texto). Si el plano muestra la cabeza, el prompt lo dice («cabeza y hombros en cuadro»). Detalle `reglas/PROMPTS-E-IMAGENES.md`.",
+ "recordatorio": "06-11 · «Misma persona» en un b-roll (■ MISMA PERSONA, avatar adjunto, estrella de la Fábrica) SÓLO si se ve por lo menos la CABEZA; manos/POV/oído van sin marca ni avatar → reglas/PROMPTS-E-IMAGENES.md",
+ "imprevisto": {
+  "sintoma": "b-roll de sólo manos con el producto (close-up/POV) marcado ■ MISMA PERSONA o con el avatar adjunto / nombre de estrella",
+  "causa": "marcar_mismo_avatar.py comparaba sólo sexo+edad del prompt («manos de hombre argentino 45 años»), sin mirar si la cabeza está en cuadro",
+  "accion": "SIN_CABEZA_RE en marcar_mismo_avatar.py (filas B-ROLL): manos/POV/oído → sin marca; prompt con persona repetida pide la cabeza explícita (reglas/PROMPTS-E-IMAGENES.md 06-11)"
+ }
+}

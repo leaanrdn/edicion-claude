@@ -6,7 +6,7 @@ one uniform font size per video. Usage: python subs.py edit/job.json
 Estilos «4»/«5» = KARAOKE-BOLD (caja de color detrás de la palabra activa). Reformado 2026-09-25
 con la mini-animación de pop (la caja crece, no aparece de golpe) — ver la nota junto a KCAJA_PAD.
 """
-import json, subprocess, sys
+import json, math, subprocess, sys
 from pathlib import Path
 from PIL import ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,6 +44,28 @@ if _FSEQ:
             _nw.append(words[_i]); _i+=1
     words=_nw; tl["words"]=words
     print(f"fix_seq: {_n_seq} secuencia(s) fundida(s)")
+# ⛔ NÚMEROS DE VARIAS PALABRAS → UNA palabra en cifra (14-11, revisión real H70–H75). La tabla NUM convertía palabra por
+# palabra: «treinta y cuatro» salía «30 y 4», «cinco mil» «5 mil», y el «77» + «.990» que escribe Whisper se quemaba
+# «77 990 pesos» (H73-LEAN ad4). La regla vive en `numeros_es.py` (la misma que usan los controles `subs_vs_guion`,
+# `qa_subs_guion`, `qa_clips_generados` y el buscador de presets). Se funde COMO `fix_seq` (copiado de arriba): s del
+# primero, e del último, take del primero; «¿» y la puntuación final quedan. Nunca cruza takes ni una corrida colapsada
+# por un `removed` (palabras de duración cero en el mismo instante: el audio no las dice).
+import numeros_es as _NUMES
+_nw,_n_num=_NUMES.fundir_palabras(words)   # = ugc_dinamico.cargar (los desde/hasta de los presets se buscan acá)
+if _n_num:
+    words=_nw; tl["words"]=words
+    print(f"números: {_n_num} en cifra ({', '.join(w['text'] for w in words if any(c.isdigit() for c in w['text']))[:120]})")
+# ⛔ PALABRA DE DURACIÓN CERO (18-11, HERRAMIENTA «sin rojo»; H77 ad4/ad1 «Mmm,» 44,875–44,875): sola salía en un cartel de
+# 0,00 s (subs_vs_guion INVISIBLE + EXTRA) y el editor la pegaba a mano con `fix_seq`. Se funde con su vecina del mismo take
+# (`presets_texto.fundir_ceros`, junto a `cortada`: una corrida ≥ 3 de un `removed` no se toca). Sin palabras de duración
+# cero no se importa nada y master.ass queda igual. Test: EdicionClaude/scripts/verificar/test_sin_rojo_1811.py subs.
+if any(w["e"]-w["s"]<=0.001 for w in words):
+    sys.path.insert(0, r"C:\Users\user\Downloads\EdicionClaude\scripts\presets")
+    import presets_texto as _PT0
+    _nw,_n0=_PT0.fundir_ceros(words)
+    if _n0:
+        words=_nw; tl["words"]=words
+        print(f"duración cero: {_n0} palabra(s) fundida(s) con su vecina")
 # ⚠ 2026-08-20: la fuente estaba FIJA en Poppins en cuatro lugares (el Style del ASS, la
 # auto-provisión de EDIT/fonts y las dos mediciones de PIL). Pedir otra obligaba a parchear el
 # script, así que ahora sale del job (`"font": "Montserrat"`). El default no cambia.
@@ -142,6 +164,20 @@ _PEDIDO_PALABRA=(_EST=="palabra")   # sobrevive al forzado a `presets` de abajo 
 if J.get("presets") and _EST!="presets":
     print(f"estilo: '{_EST}' → 'presets' (la pieza lleva presets de texto: el subtítulo va con su tipografía, 29-09)")
     _EST="presets"
+# ⛔ (11-11, Leandro) «de ahora en adelante no nos manejamos más con subtítulos con fondo»: NINGÚN sub con caja de
+# FRASE — ni el estilo `caja` (caja blanca detrás del subtítulo) ni las claves sueltas `caja`/`caja_color` del job
+# (las pone el editor del artifact). Se pidan como se pidan, salen sin fondo.
+# ✓ El KARAOKE BOLD «4»/«5» (`karaoke_caja`: caja de color detrás de la palabra activa) SÍ se puede (Leandro 11-11).
+# Re-render TAL CUAL de algo entregado antes del 11-11 y SÓLO si Leandro lo pide: `"fondo_ok_pre1111": true` en el job.
+SUB_CON_FONDO = ("caja",)
+if not J.get("fondo_ok_pre1111"):
+    if _EST in SUB_CON_FONDO:
+        print(f"!! estilo '{_EST}' lleva FONDO detrás del sub → 'montserrat2' (Leandro 11-11: sin subtítulos con fondo)")
+        _EST = "montserrat2"
+    for _k in ("caja", "caja_color"):
+        if J.get(_k):
+            print(f"!! `{_k}` en el job = fondo detrás del sub → se ignora (Leandro 11-11: sin subtítulos con fondo)")
+            J.pop(_k)
 if _EST not in ESTILOS: sys.exit(f"!! estilo '{_EST}' no existe. Los cuatro son: {', '.join(ESTILOS)}")
 _P=ESTILOS[_EST]
 def cfg(k,default):
@@ -220,9 +256,10 @@ KAR=cfg("karaoke",False); KCOL=cfg("karaoke_color","&H00FFFF")   # palabra activ
 # 2026-08-16: *«el karaoke amarillo siempre debe ser amarillo no suave, chillante»*. En un feed
 # el pastel se lava contra la piel y la ropa clara y deja de marcar la palabra, que es lo único
 # que el karaoke tiene que hacer. Amarillo puro = &H00FFFF (B=00 G=FF R=FF).
-NUM={"dos":"2","tres":"3","cuatro":"4","cinco":"5","seis":"6","siete":"7","ocho":"8","nueve":"9","diez":"10",
-     "once":"11","doce":"12","trece":"13","catorce":"14","quince":"15","dieciseis":"16","dieciséis":"16",
-     "veinte":"20","treinta":"30","cuarenta":"40","cincuenta":"50","sesenta":"60","setenta":"70","ochenta":"80","noventa":"90"}
+# La palabra SUELTA en cifra («sesenta» → 60, «ochocientos» → 800, Leandro 11-11). 14-11: la tabla vive en numeros_es.py
+# (antes era un literal acá que tres controles LEÍAN con regex: se desincronizaba). Los números de varias palabras ya
+# vienen fundidos de arriba. ⚠ Respaldo del literal viejo: EdicionClaude/_backup-motor/2026-11-14-numeros/subs.py.
+NUM=_NUMES.NUM
 MARK={**NUM,"uno":"1","primero":"1","segundo":"2","tercero":"3","cuarto":"4","quinto":"5"}   # list markers only
 
 # casing: lowercase default; capitalize proper nouns / concepts / first word of a clip. numbers -> digits. lists -> "N)"
@@ -254,7 +291,9 @@ for idx,w in enumerate(words):
     if key in ROTULOS and raw.rstrip().endswith((',',':')) and (newclip or prev.endswith(('.','?','!'))):
         disp.append(key[:1].upper()+key[1:]+":"); continue
     if key in NUM: disp.append(NUM[key]+cierre); continue
-    d=FIX.get(key,key); parts=d.split()
+    # (14-11) la SALIDA de un `fix` / `fix_seq` también va en cifra: jobs viejos pasaban la cifra a palabras para callar
+    # al control (12× "2x1": "dos por uno", H70-LEAN ad5 "34": "treinta y cuatro") → se queman «2x1» / «34» sin tocar los jobs.
+    d=_NUMES.a_cifras(FIX.get(key,key),sueltas=True); parts=d.split()
     if any(p in PROPER for p in parts): d=" ".join(p.capitalize() if p in PROPER else p for p in parts)
     # ⚠ `if`, no `elif` (2026-09-27, R66-c5): un `fix` que PARTE una palabra en dos con un nombre
     # propio adentro («provémentra» → «probé mentra») entraba por la rama de PROPER y se salteaba
@@ -373,9 +412,12 @@ _FSUB=ImageFont.truetype(_MF,SUB)
 # `\fscx\fscy`, en la capa nítida Y en las de sombra (la sombra tiene que seguir la forma); color sólo en la nítida (se une a
 # `colores`). Después de la palabra se restaura el estilo base. El ancho que usa el chunker/`fit_fs` se mide con ESA fuente
 # y ESA escala. Sin la clave, master.ass byte a byte igual.
+# (17-11, XC P2b) + `"tracking_pct"?: -20..150` por palabra = la interletra de ESA palabra con la convención de P12
+# (`presets_texto._px_trk`: % del em de SU fuente a \fs; el \fsp vuelve al del estilo ANTES de la última letra). Manda sobre el
+# `tracking_pct` del estilo sólo en esa palabra; entra en la medida (chunker, fit_fs, libass) como la fuente y la escala.
 _PE={}; _PEF={}
 def _fuente_palabra(nombre):
-    """«Anton» · «Montserrat SemiBold» · «Poppins» → (ruta TTF en EDIT/fonts, familia interna, bold?) o None."""
+    """«Anton» · «Montserrat SemiBold» · «Poppins» → (ruta TTF en EDIT/fonts, familia interna, bold?, itálica?) o None."""
     if nombre in _PEF: return _PEF[nombre]
     BANCO_=Path(r"C:\Users\user\Downloads\EdicionClaude\fonts"); toks=str(nombre).split(); res=None
     dirs={d.name.lower().replace("_","").replace(" ",""):d for d in BANCO_.iterdir() if d.is_dir()} if BANCO_.exists() else {}
@@ -396,8 +438,10 @@ def _fuente_palabra(nombre):
         import shutil; shutil.copy(res, EDIT/"fonts"/res.name)
     from fontTools.ttLib import TTFont as _TTf
     _t=_TTf(str(res)); _n1=_t["name"].getName(1,3,1,0x409); _n2=_t["name"].getName(2,3,1,0x409)
+    # (17-11, XC P2b) 4.º elemento = ITÁLICA (nombre 2 con «italic»): sin `\i1` libass elige la DERECHA de la misma familia cuando
+    # las dos están en edit/fonts («Poppins BoldItalic» + el Poppins-Bold del sub salía derecha). Lo usa `_fse`.
     _PEF[nombre]=(str(EDIT/"fonts"/res.name), str(_n1) if _n1 else ImageFont.truetype(str(res),64).getname()[0],
-                  str(_n2 or "").lower().startswith("bold"))
+                  str(_n2 or "").lower().startswith("bold"), "italic" in str(_n2 or "").lower())
     return _PEF[nombre]
 for _p in (J.get("palabras_estilo") or []):
     if not words or "s" not in _p: continue
@@ -410,16 +454,46 @@ for _p in (J.get("palabras_estilo") or []):
         _ff=_fuente_palabra(_p["font"])
         if _ff: _d["font"]=_ff
     if _p.get("escala") and abs(float(_p["escala"])-1)>1e-6: _d["escala"]=max(0.3,min(3.0,float(_p["escala"])))
+    if _p.get("tracking_pct") is not None:   # (17-11, XC P2b) igual al del estilo = no cambia nada (no se guarda)
+        _tp=max(-20.0,min(150.0,float(_p["tracking_pct"])))
+        if abs(_tp-float(cfg("tracking_pct",0) or 0))>1e-9: _d["trk"]=_tp
 _PE={j:d for j,d in _PE.items() if d}
+# (17-11, XC P2b) KARAOKE_ESCALA: `"karaoke_escala": true | 1.05-2.0` — la palabra ACTIVA del karaoke crece ×k (true = 1,45, la de los
+# recortes 11_1/11_5: activa de color y más grande, misma línea base) SIN REFLOW: cada palabra RESERVA el ancho que tiene activa (dos
+# clones invisibles a los lados cuando no lo está, `_kesc_pal`), así las demás no se mueven y el cartel sigue en UN renglón (el ancho
+# reservado entra en toda la medida: `_ancho_pal`/`_ink_pal`/`_real_pal`/`_txt_ass` → `_parte_un_renglon`). La base del renglón queda
+# donde la del sub estándar (`_kdy`). Sólo karaoke de renglón (no k-bold, no palabra por encuadre). Regla 17-11: crece la palabra que
+# se DICE (la activa), sin parámetro de densidad ni cadencia. Sin la clave, KESC=1 y master.ass byte a byte igual.
+_KE=J.get("karaoke_escala"); KESC=1.0
+if _KE is True or (_KE not in (None,False) and not isinstance(_KE,bool) and abs(float(_KE)-1)>1e-9):
+    _kv=1.45 if _KE is True else max(1.05,min(2.0,float(_KE)))
+    if not KAR or KCAJA or PAL or CAJA:
+        print(f"  ⚠ karaoke_escala se ignora: va sólo con karaoke de renglón (karaoke={bool(KAR)} · k-bold={bool(KCAJA)} · palabra={bool(PAL)} · caja={bool(CAJA)})")
+    else: KESC=_kv
+_KM=KESC   # factor de MEDIDA de toda la cadena de anchos (= KESC; vale 1 sólo mientras se calcula el tamaño uniforme GFS)
+def _propio(j):
+    """la palabra j lleva fuente/escala/tracking propios (se mide palabra por palabra)."""
+    return j in _PE and ("font" in _PE[j] or "escala" in _PE[j] or "trk" in _PE[j])
+_EMR={}
+def _em_ratio(path):
+    """UPM/(winAscent+winDescent) de la fuente = su em a \\fs 1 (la convención de `presets_texto._px_trk`, P12)."""
+    if path not in _EMR:
+        from fontTools.ttLib import TTFont as _TTe
+        _o=_TTe(str(path)); _EMR[path]=_o["head"].unitsPerEm/float(_o["OS/2"].usWinAscent+_o["OS/2"].usWinDescent)
+    return _EMR[path]
+def _px_trk_pal(j,fs):
+    """(XC P2b) px de pantalla del `tracking_pct` PROPIO de la palabra j a \\fs fs (P12 `_px_trk`: fs × em × pct/100)."""
+    return fs*_em_ratio(_PE[j]["font"][0] if "font" in _PE[j] else _MF)*_PE[j]["trk"]/100.0
 _FPIL={}
 def _pil_palabra(j):
     d=_PE.get(j,{}); path=d["font"][0] if "font" in d else _MF
     if path not in _FPIL: _FPIL[path]=ImageFont.truetype(path,SUB)
     return _FPIL[path]
 def _ancho_pal(j,txt):
-    """ancho PIL de la palabra j a fs SUB con SU fuente y SU escala (más el tracking del estilo)."""
+    """ancho PIL de la palabra j a fs SUB con SU fuente y SU escala (más el tracking del estilo, o el SUYO); ×KESC = lo que reserva."""
     b=_pil_palabra(j).getbbox(txt) if txt else (0,0,0,0)
-    return ((b[2]-b[0])*_PE.get(j,{}).get("escala",1.0)) + (_fsp(SUB)*max(0,len(txt)-1) if txt else 0)
+    _tk=SUB*_PE[j]["trk"]/100.0*_PE[j].get("escala",1.0) if "trk" in _PE.get(j,{}) else _fsp(SUB)
+    return (((b[2]-b[0])*_PE.get(j,{}).get("escala",1.0)) + (_tk*max(0,len(txt)-1) if txt else 0))*_KM
 # ⛔ CAJA DEL KBOLD = RECTÁNGULO CON ESQUINAS REDONDEADAS (Leandro 28-09, captura del «NO» rosa: «el
 # recuadro debe tener bordeado, esquinas redondas»). Ni el contorno del glifo (sigue las letras) ni
 # BorderStyle 3 (esquinas en punta). Truco para no medir la posición de cada palabra: una COPIA de la
@@ -546,7 +620,10 @@ while i<len(words):
 # SIEMPRE dentro de la misma oracion y del mismo take, asi la regla del punto queda intacta:
 #   1) absorberla en el cartel ANTERIOR si entran juntos (<=MAXW palabras y una sola linea);
 #   2) si no, robarle una palabra al anterior (3+1 se vuelve 2+2);
-#   3) si no, fusionarla hacia ADELANTE.
+#   3) si no, fusionarla hacia ADELANTE;
+#   4) (14-11) si no, REPARTIR con el ante-anterior: 3+2+1 → 2+2+2, o 2+2+1 → 3+2 (H73-LEAN ad5: al fundir
+#      «tres por dos» en «3x2» quedó «el 3x2 es | solamente hasta | hoy»). Sólo corre si 1-3 no la resolvieron,
+#      así un video sin huérfanas sale igual byte a byte. Test: EdicionClaude/scripts/verificar/test_huerfana_subs.py.
 # El tope de ancho NO es SUBCAP (que son caracteres y se queda corto): es el ancho PIL real contra
 # `subw`, el mismo criterio con el que se elige el cuerpo — asi el cartel nunca salta a dos lineas.
 def _pegable(a,b):
@@ -557,10 +634,11 @@ def _pegable(a,b):
             and b not in FORZ               # ni a través de un cambio de encuadre (cortes_forzados)
             and _PID.get(a)==_PID.get(b)    # ni a través del borde de un tramo de PRESET (28-09)
             and words[b]["s"]-words[a]["e"]<=0.5)
+def _marca_lista(j): return bool(disp[j]) and disp[j][0].isdigit() and disp[j].endswith(")")   # «1)» arranca cartel (= chunker)
 def _txt(c): return " ".join(x for x in (disp[j] for j in c) if x)
 def _anc_c(c):
     """ancho PIL del cartel c: igual que `ancho(_txt(c))`, salvo si alguna palabra lleva fuente/escala propia (V4)."""
-    if not any(j in _PE and ("font" in _PE[j] or "escala" in _PE[j]) for j in c): return ancho(_txt(c))
+    if _KM==1.0 and not any(_propio(j) for j in c): return ancho(_txt(c))
     ws=[j for j in c if disp[j]]
     return sum(_ancho_pal(j,disp[j]) for j in ws) + _FSUB.getlength(" ")*max(0,len(ws)-1)
 k=0
@@ -576,6 +654,14 @@ while k<len(chunks):
             chunks[k]=[prev[-1]]+cur; chunks[k-1]=prev[:-1]
         elif nxt and len(nxt)<MAXW and _pegable(cur[0],nxt[0]) and _anc_c(cur+nxt)<=_USABLE:
             chunks[k+1]=cur+nxt; chunks.pop(k); continue
+        elif k>1 and len(prev)==2 and _pegable(chunks[k-2][-1],prev[0]) and _pegable(prev[-1],cur[0]) \
+                and not _glue(prev[0]) and not _marca_lista(prev[0]) and not _marca_lista(cur[0]) \
+                and _anc_c([prev[1]]+cur)<=_USABLE:
+            pp=chunks[k-2]
+            if len(pp)>=3 and not _glue(pp[-2]) and _anc_c([pp[-1],prev[0]])<=_USABLE:       # 3+2+1 → 2+2+2
+                chunks[k-2]=pp[:-1]; chunks[k-1]=[pp[-1],prev[0]]; chunks[k]=[prev[1]]+cur
+            elif len(pp)+1<=MAXW and _anc_c(pp+[prev[0]])<=_USABLE:                          # 2+2+1 → 3+2
+                chunks[k-2]=pp+[prev[0]]; chunks[k-1]=[prev[1]]+cur; chunks.pop(k); continue
     k+=1
 # (11-10, V11b) ⛔ UN SUBTÍTULO NUNCA TIENE 2 RENGLONES (Leandro: «recordá que los subtítulos NO deben tener 2 renglones; en ese
 # caso se organizan UNO A LA VEZ»). Con el cuerpo grande (editor: sub al 150 %, otra fuente, más ancha) un cartel de 2-3 palabras
@@ -603,25 +689,40 @@ _BUDG=(1080-2*60)*0.985     # 946 px de pantalla: cuadro − MarginL/R con 1,5 %
 def _ink_pal(j,txt):
     """ancho PIL (tinta, sin tracking) de la palabra j a fs SUB, con SU fuente y SU escala."""
     b=_pil_palabra(j).getbbox(txt) if txt else (0,0,0,0)
-    return (b[2]-b[0])*_PE.get(j,{}).get("escala",1.0)
+    return (b[2]-b[0])*_PE.get(j,{}).get("escala",1.0)*_KM
 def _real_pal(j,txt,fs):
-    """ancho de PANTALLA (px) de la palabra j dibujada a `fs`: tinta × ratio de libass de SU fuente + el \\fsp del estilo."""
-    return _ink_pal(j,txt)*_rat_path(_PE.get(j,{}).get("font",(_MF,))[0])*fs/SUB + (_fsp_ass(fs)*max(0,len(txt)-1) if txt else 0)
+    """ancho de PANTALLA (px) de la palabra j dibujada a `fs`: tinta × ratio de libass de SU fuente + el \\fsp del estilo (o el SUYO,
+    que libass escala con \\fscx); ×KESC con karaoke_escala."""
+    _tk=_px_trk_pal(j,fs)*_PE[j].get("escala",1.0) if "trk" in _PE.get(j,{}) else _fsp_ass(fs)
+    return _ink_pal(j,txt)*_rat_path(_PE.get(j,{}).get("font",(_MF,))[0])*fs/SUB + (_tk*_KM*max(0,len(txt)-1) if txt else 0)
 def _anc_real(c):
     """ancho de PANTALLA (px) del cartel c al tamaño que se QUEMA (GFS): tinta × ratio de libass de cada fuente + los \\fsp (que no escalan)."""
-    if not any(j in _PE and ("font" in _PE[j] or "escala" in _PE[j]) for j in c):
+    if _KM==1.0 and not any(_propio(j) for j in c):
         t=_txt(c); b=_FSUB.getbbox(t) if t else (0,0,0,0)
         return (b[2]-b[0])*_RB*GFS/SUB + _fsp_ass(GFS)*_huecos(t)
     ws=[j for j in c if disp[j]]; esp=_FSUB.getlength(" ")*_RB*GFS/SUB*max(0,len(ws)-1)
     return sum(_real_pal(j,disp[j],GFS) for j in ws) + esp
-def _fse(j):
-    """(abre, cierra) los tags de fuente/escala de la palabra j; ("","") si no lleva (⇒ salida idéntica a la de antes)."""
+def _num(v): return ("%.2f"%v).rstrip("0").rstrip(".")
+def _fse(j,kx=1.0,ky=None,fx=False):
+    """(abre, cierra) los tags de fuente/escala de la palabra j; ("","") si no lleva (⇒ salida idéntica a la de antes).
+    (XC P2b) itálica → \\i1/\\i0 · `kx`/`ky` = factor extra de escala (activa/clones de karaoke_escala; `fx` la escribe aunque sea 1)
+    · tracking propio → \\fsp al abrir (`_w` lo devuelve al del estilo antes de la última letra)."""
+    ky=kx if ky is None else ky
     d=_PE.get(j) or {}; a=b=""
     if "font" in d:
-        a+=f"\\fn{d['font'][1]}\\b{1 if d['font'][2] else 0}"; b+=f"\\fn{FONT}\\b{1 if PESO=='Bold' else 0}"
-    if "escala" in d:
-        e=int(round(d["escala"]*100)); a+=f"\\fscx{e}\\fscy{e}"; b+="\\fscx100\\fscy100"
+        _it=len(d["font"])>3 and d["font"][3]
+        a+=f"\\fn{d['font'][1]}\\b{1 if d['font'][2] else 0}"+("\\i1" if _it else ""); b+=f"\\fn{FONT}\\b{1 if PESO=='Bold' else 0}"+("\\i0" if _it else "")
+    if "escala" in d or kx!=1.0 or ky!=1.0 or fx:
+        e=d.get("escala",1.0)
+        if kx==1.0 and ky==1.0 and not fx: e=int(round(e*100)); a+=f"\\fscx{e}\\fscy{e}"
+        else: a+=f"\\fscx{_num(e*kx*100)}\\fscy{_num(e*ky*100)}"
+        b+="\\fscx100\\fscy100"
+    if "trk" in d and len(disp[j])>1: a+=f"\\fsp{_px_trk_pal(j,GFS):.1f}"
     return a,b
+def _w(j,w):
+    """(XC P2b) la palabra j con su tracking propio: el \\fsp vuelve al del estilo ANTES de la última letra (P12 `_pintar`)."""
+    if "trk" not in _PE.get(j,{}) or len(w)<2: return w
+    return w[:-1]+"{\\fsp"+(f"{_fsp_ass(GFS):.1f}" if TRACK_PCT else "0")+"}"+w[-1]
 MF=_MF; USABLE=J.get("subw",1400)   # PIL-width budget for the uniform fit; libass renders ~0.564x this. Standard 1400 lets the fs-134 size through
 def _tope_real(real):
     """(V11 c1) nunca más ancho que el cuadro útil con la fuente REAL: `real` = ancho de pantalla a fs SUB."""
@@ -635,11 +736,13 @@ def fit_fs(txt):
     return min(r,_tope_real(ink*_RB+_fsp_ass(SUB)*_huecos(txt)))
 def _fit_fs_j(j):
     if not disp[j]: return SUB
-    if j not in _PE or not ("font" in _PE[j] or "escala" in _PE[j]): return fit_fs(disp[j])
+    if _KM==1.0 and not _propio(j): return fit_fs(disp[j])
     wpx=_ancho_pal(j,disp[j])
     r=SUB if wpx<=USABLE else max(56,int(SUB*USABLE/wpx))
     return min(r,_tope_real(_real_pal(j,disp[j],SUB)))
+_KM=1.0   # (XC P2b) el tamaño uniforme es el del sub estándar: karaoke_escala no achica la pieza (el cartel que no entra crece menos, `_kc`)
 GFS=min([_fit_fs_j(j) for j,w in enumerate(disp) if w]+[SUB])            # uniform size (fits the longest single word)
+_KM=KESC
 sz=f"\\fs{GFS}" if GFS<SUB else ""
 _MIN_T=float(J.get("palabra_min",0.14))
 def _dur_p(p): return words[p[-1]]["e"]-words[p[0]]["s"]
@@ -650,7 +753,7 @@ _REAL={}
 _TOPE_M=959       # px de tinta medidos con libass que todavía entran en una línea (probado: 959 no envuelve, 963 sí)
 def _txt_ass(c):
     sep=" " if not TRACK_PCT else f"{{\\fsp0}} {{\\fsp{_fsp_ass(GFS):.1f}}}"
-    return sep.join((f"{{{_fse(j)[0]}}}{disp[j]}{{{_fse(j)[1]}}}" if _fse(j)[0] else disp[j]) for j in c if disp[j])
+    return sep.join((f"{{{_fse(j,_KM)[0]}}}{_w(j,disp[j])}{{{_fse(j,_KM)[1]}}}" if _fse(j,_KM)[0] else disp[j]) for j in c if disp[j])
 def _medir_libass(tx):
     """{texto_ass: px de tinta} de cada texto, dibujado con el estilo real a GFS; {} si ffmpeg falla (se usa la estimación)."""
     import numpy as _np
@@ -772,6 +875,8 @@ for ci,c in enumerate(chunks):
     st,en=_SE[ci]
     events.append((st,en," ".join(x for x in (disp[j] for j in c) if x)))
 
+# (16-11, test_sub_estilo_real) el Style Sub/KCaja lleva el tamaño QUEMADO (GFS), no el pedido: cada evento ya trae `\fs{GFS}`, así que el
+# quemado no cambia, pero texto_min_vs_sub / sub_tinta_px / aplicar_zonas_pip leían un sub de 134 que no existía (ROJO falso «\fs112 < sub»).
 HDR=f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -781,8 +886,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{FONT},{SUB},{CAJA_TXT if CAJA else '&H00FFFFFF'},&H000000FF,{('&H00'+CAJA_COL[2:].zfill(6)) if CAJA else '&H00000000'},&H80000000,{1 if PESO=='Bold' else 0},0,0,0,100,100,0,0,{3 if CAJA else 1},{CAJA_PAD if CAJA else SBORD},{SSHADOW},2,60,60,{_MVS},1
-{f"Style: KCaja,{KFONT},{SUB},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,{KCAJA_PAD},0,2,60,60,{_MVS},1" if KCAJA else ""}
+Style: Sub,{FONT},{GFS},{CAJA_TXT if CAJA else '&H00FFFFFF'},&H000000FF,{('&H00'+CAJA_COL[2:].zfill(6)) if CAJA else '&H00000000'},&H80000000,{1 if PESO=='Bold' else 0},0,0,0,100,100,0,0,{3 if CAJA else 1},{CAJA_PAD if CAJA else SBORD},{SSHADOW},2,60,60,{_MVS},1
+{f"Style: KCaja,{KFONT},{GFS},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,{KCAJA_PAD},0,2,60,60,{_MVS},1" if KCAJA else ""}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, Effect, Text
@@ -941,13 +1046,19 @@ def _mv_en(t):
                 print(f"  ⚠ subs.py: subtítulo en t={t:.2f}s después del fin de mv_zonas ({_ult[1]:.2f}s): hereda la última altura medida (mv={_ult[2]})")
             return _ult[2],_ult[3]
     return mvv,None
-def postag(t):
+def postag(t,ancho=None):
+    """(XC consolidación 17-11, fix 8) `ancho` = ancho REAL del renglón (px a GFS, `_anc_real`): la x (de la zona de 4 o `sub_x`) se
+    limita para que el renglón entre entero en 0–1080 (una zona con x=1060 cortaba media frase). x=540 y renglón ≤1080 → sin cambio."""
     mvv,_zx=_mv_en(_t_antes_full(t))
     if mvv is None:   # (22-10 noche, T6) ya no hay y≈1450 por defecto: sin cara/altura medida es ROJO, no un valor inventado
         sys.exit(f"!! ROJO subs.py: el subtítulo en t={t:.2f}s no tiene altura medida (job sin `mv`, `mv_hook` ni `mv_zonas` para ese tramo). "
                  "Se mide la cara (split_aroll --job / ugc_dinamico --curado / `_edicion.json` mv_zonas) o se pide explícito `\"mv\": 470` en el job. "
                  "No se inventa una altura por defecto.")
-    return f"\\an2\\pos({_zx if _zx is not None else _SX},{1920-mvv})" + (f"\\fsp{_fsp_ass(GFS):.1f}" if TRACK_PCT else "")
+    _x=_zx if _zx is not None else _SX
+    if ancho:
+        _h=math.ceil(float(ancho)/2+(CAJA_PAD if CAJA else 0))
+        _x=540 if 2*_h>=1080 else min(max(_x,_h),1080-_h)
+    return f"\\an2\\pos({_x},{1920-mvv})" + (f"\\fsp{_fsp_ass(GFS):.1f}" if TRACK_PCT else "")
 POSTAG=postag(_BODY0)   # (cuerpo) fallback por compatibilidad
 # El separador de palabras apaga el tracking SOLO en la barra espaciadora y lo restaura después:
 # sin esto, apretar la letra junta también las palabras y el renglón se lee como una sola.
@@ -979,17 +1090,77 @@ for _j,_d in _PE.items():
     if "color" in _d:
         _cc=_acol(_d["color"])
         if _cc: _COLW[_j]=str(_cc).rstrip("&")
+# (17-11, XC P2b) `"colores_zonas": [[t0, t1, color]]` — color del sub por TRAMO, mismo mecanismo que `mv_zonas` (la 1.ª zona que
+# contiene el ARRANQUE de la palabra manda; color = nombre de la paleta, «&HBBGGRR» o «#RRGGBB»). Sólo llena las palabras sin color
+# propio: manda `palabras_estilo` > `colores` > zona, y la activa del karaoke sigue en el suyo. Regla 17-11: el tramo lo marca quien
+# edita por lo que se DICE (quién habla, la frase que se remarca); no hay parámetro de densidad ni cadencia. Sin la clave, igual.
+_COZ=[]
+for _z in (J.get("colores_zonas") or []):
+    _cc=_acol(_z[2]) if len(_z)>2 and _z[2] else None
+    if _cc and str(_cc).upper().startswith("&H"): _COZ.append((float(_z[0]),float(_z[1]),str(_cc).rstrip("&")))
+    else: print(f"  ⚠ colores_zonas: {_z} sin color válido (paleta {sorted(_CPAL)}, &HBBGGRR o #RRGGBB): se ignora")
+for _j,_wz in (enumerate(words) if _COZ else ()):
+    _cz=next((c_ for a_,b_,c_ in _COZ if a_<=_wz["s"]<b_), None)
+    if _cz and _j not in _COLW: _COLW[_j]=_cz
 _PEFS=any(_fse(j)[0] for j in _PE)
-def _pint(j,w,kcol=None):
-    """palabra j en la capa NÍTIDA: color de `colores`/`palabras_estilo` (o el activo del karaoke `kcol`) + fuente/escala."""
-    a,b=_fse(j); col=kcol or (_COLW.get(j) if j in _COLW else None)
+def _pint(j,w,kcol=None,k=1.0):
+    """palabra j en la capa NÍTIDA: color de `colores`/`palabras_estilo`/`colores_zonas` (o el activo del karaoke `kcol`) + fuente/escala
+    (`k` = la activa de karaoke_escala)."""
+    a,b=_fse(j,k); col=kcol or (_COLW.get(j) if j in _COLW else None)
     if col is None and not a: return w
     _o=("\\1c"+col+"&" if col else "")+a; _c2=("\\1c&HFFFFFF&" if col else "")+b
-    return "{"+_o+"}"+w+"{"+_c2+"}"
-def _psh(j,w):
+    return "{"+_o+"}"+_w(j,w)+"{"+_c2+"}"
+def _psh(j,w,k=1.0):
     """palabra j en las capas de SOMBRA: sólo fuente/escala (el color sigue negro)."""
-    a,b=_fse(j)
-    return f"{{{a}}}{w}{{{b}}}" if a else w
+    a,b=_fse(j,k)
+    return f"{{{a}}}{_w(j,w)}{{{b}}}" if a else w
+def _kesc_pal(j,w,activa,al,col=None,k=None):
+    """(XC P2b) karaoke_escala: palabra j en un evento del karaoke (`al` = alfa de la capa, `col` = color en la nítida, None en sombra).
+    Activa = ×KESC. Las demás RESERVAN el mismo ancho: clon invisible + palabra a su tamaño + clon invisible, los clones a
+    \\fscx e·(k−1)/2 (los dos suman lo que crece) y \\fscy e·k (el alto del renglón no cambia con la activa) → nada se mueve."""
+    k=KESC if k is None else k; a,b=_fse(j,k)
+    if activa: return "{"+("\\1c"+col+"&" if col else "")+a+"}"+_w(j,w)+"{"+("\\1c&HFFFFFF&" if col else "")+b+"}"
+    cl="{\\1a&HFF&\\3a&HFF&"+_fse(j,(k-1)/2.0,k)[0]+"}"+_w(j,w)
+    return (cl+"{"+f"\\1a&H{al}&\\3a&H{al}&"+("\\1c"+col+"&" if col else "")+_fse(j,1.0,1.0,True)[0]+"}"+_w(j,w)+cl
+            +"{"+f"\\1a&H{al}&\\3a&H{al}&"+("\\1c&HFFFFFF&" if col else "")+b+"}")
+_DSR={}
+def _kdy(pt,c,k=None):
+    """(XC P2b) los clones (×k de alto) agrandan el descendente del renglón y \\an2 lo sube: el \\pos baja eso (la base del renglón
+    queda donde la del sub estándar; la activa crece hacia arriba). libass: descendente = \\fs·winDescent/(winAscent+winDescent)·\\fscy."""
+    def dr(p):
+        if p not in _DSR:
+            from fontTools.ttLib import TTFont as _TTd
+            _o=_TTd(str(p))["OS/2"]; _DSR[p]=_o.usWinDescent/float(_o.usWinAscent+_o.usWinDescent)
+        return _DSR[p]
+    ws=[j for j in c if disp[j]]; sp=[GFS*dr(_MF)] if len(ws)>1 else []
+    dj=[GFS*_PE.get(j,{}).get("escala",1.0)*dr(_PE[j]["font"][0] if "font" in _PE.get(j,{}) else _MF) for j in ws]
+    dy=int(round(max(sp+[(KESC if k is None else k)*x for x in dj])-max(sp+dj)))
+    if not dy: return pt
+    def _y(m_):
+        y=m_.group(2); y=(int(y)+dy) if "." not in y else f"{float(y)+dy:.1f}"
+        return f"\\pos({m_.group(1)},{y})"
+    return _re.sub(r"\\pos\((-?[\d.]+),(-?[\d.]+)\)",_y,pt,count=1)
+_KC=None
+def _kc(c):
+    """(XC P2b) cuánto crece la activa en el cartel c: KESC, o lo que entra en el cuadro cuando a ×KESC no entra (una palabra larga
+    sola o un par pegado que no se parte; el tamaño uniforme GFS no se toca). Los carteles que rozan el ancho útil se miden con
+    libass a ×1 (exacto; a ×KESC una palabra larga no cabe en el lienzo de 1080 de la medida) en UNA corrida para toda la pieza."""
+    global _KC,_KM
+    if _KC is None:
+        _KC={}; _nec=[]
+        for _c in chunks:
+            _m=_REAL.get(_txt_ass(_c))
+            if (_m is not None and _m<=_TOPE_M) or (_m is None and _anc_real(_c)<0.9*_BUDG): continue
+            _KM,_k0=1.0,_KM; _t1=_txt_ass(_c); _KM=_k0
+            _nec.append((tuple(_c),_t1))
+        _m1=_medir_libass([t_ for _,t_ in _nec]) if _nec else {}
+        for _c,_t1 in _nec:
+            _esp=_FSUB.getlength(" ")*_RB*GFS/SUB*max(0,len([j for j in _c if disp[j]])-1)
+            _W,_tope=((_m1[_t1]-_esp),_TOPE_M) if _m1.get(_t1) else ((_anc_real(list(_c))-_esp)/KESC,_BUDG)
+            if _W<=0 or KESC*_W+_esp<=_tope: continue
+            _KC[_c]=max(1.0,int((_tope-_esp)/_W*100)/100.0)
+            print(f"  · karaoke_escala: «{_txt(list(_c))}» no entra a ×{KESC:g}: la activa crece ×{_KC[_c]:g}")
+    return _KC.get(tuple(c),KESC)
 # (11-10, editor de retoques V9c) ENTRADA del subtítulo: cómo aparece cada frase. `"sub_entrada": {"tipo": "fundido"|"sube"|"pop",
 # "ms": 30-600}` para toda la pieza y `"sub_entrada_zonas": [[t0, t1, tipo|"corte", ms]]` por tramo (la primera zona que contiene
 # el inicio de la frase manda; "corte" = de golpe). Sólo toca los eventos que EMPIEZAN con la frase (sombras + texto + caja de la
@@ -1118,7 +1289,9 @@ for ci,c in enumerate(chunks):
     _dj=[j for j in c if disp[j]]
     fullc=SEP.join(_pint(j,w) for j,(w,_) in zip(_dj,dw)) if (_COLW or _PEFS) else full
     fulls=SEP.join(_psh(j,w) for j,(w,_) in zip(_dj,dw)) if _PEFS else full   # sombras: misma fuente/escala, color negro
-    PT=postag(st)
+    PT=postag(st,_anc_real(c))
+    _K=_kc(c) if KESC!=1.0 else 1.0
+    if KESC!=1.0: PT=_kdy(PT,c,_K)   # (XC P2b) karaoke_escala: la base del renglón donde la del sub estándar
     PTE=_con_ent(PT,_ent(st,((dw[1][1] if (KAR and len(dw)>1) else en)-st)*1000))   # V9c: PT + la entrada de la frase (= PT sin la clave)
     _n0=len(lines)   # V10a: dónde empiezan los eventos de ESTA frase (para su salida)
     # (29-09, Leandro, FOUNDER GON) «REVELA»: sin karaoke, un solo renglón y cada palabra se «revela» (opacidad 0→1 en
@@ -1130,15 +1303,20 @@ for ci,c in enumerate(chunks):
         (f"{{\\1a&HFF&\\3a&HFF&\\t({max(0,int((ws_-st)*1000))},{max(0,int((ws_-st)*1000))+REVELA_MS},"
          f"\\1a&H{a_fin}&\\3a&H{a_fin}&)}}{_pw(k_,w_)}") if k_>0 else f"{{\\1a&H{a_fin}&\\3a&H{a_fin}&}}{_pw(k_,w_)}"
         for k_,(w_,ws_) in enumerate(dw))) if REVELA and not KAR else None
-    for _b,_bl,_al in SHADOW_LAYERS:   # capas de sombra nube (negro difuso, de atras hacia el nucleo)
-        _txt=_rev(_al,lambda k_,w_: _psh(_dj[k_],w_)) if _rev else fulls
-        lines.append(f"Dialogue: 0,{cs(st)},{cs(en)},Sub,,0,0,,{{{sz}{_shp(PTE)}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_txt}")
+    for _b,_bl,_al in (SHADOW_LAYERS if KESC==1.0 else ()):   # capas de sombra nube (negro difuso, de atras hacia el nucleo); karaoke_escala: por palabra (abajo)
+        _tl=_rev(_al,lambda k_,w_: _psh(_dj[k_],w_)) if _rev else fulls   # (XC 17-11) `_tl`, no `_txt`: pisaba la función _txt() que usa _anc_real
+        lines.append(f"Dialogue: 0,{cs(st)},{cs(en)},Sub,,0,0,,{{{sz}{_shp(PTE)}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_tl}")
     if KAR:   # layer 1 = crisp text, active word soft yellow, one event per word
         for m,(wm,wsm) in enumerate(dw):
             ws=wsm if m>0 else st
             we=dw[m+1][1] if m+1<len(dw) else en
             if we<=ws: we=ws+0.05
             txt=SEP.join((_pint(_dj[k],wk,KCOL) if k==m else _pint(_dj[k],wk)) for k,(wk,_) in enumerate(dw))
+            if KESC!=1.0:   # (XC P2b) la sombra sigue a la activa agrandada → una por palabra activa, con los mismos clones
+                for _b,_bl,_al in SHADOW_LAYERS:
+                    _stx=SEP.join(_kesc_pal(_dj[k],wk,k==m,_al,k=_K) for k,(wk,_) in enumerate(dw))
+                    lines.append(f"Dialogue: 0,{cs(ws)},{cs(we)},Sub,,0,0,,{{{sz}{_shp(PTE if m==0 else PT)}\\bord{_b}\\shad0\\blur{_bl}\\1c&H000000&\\3c&H000000&\\1a&H{_al}&\\3a&H{_al}&}}{_stx}")
+                txt=SEP.join(_kesc_pal(_dj[k],wk,k==m,"00",KCOL if k==m else _COLW.get(_dj[k]),k=_K) for k,(wk,_) in enumerate(dw))
             if KCAJA:
                 # ⛔ KARAOKE DE CAJA (estilos «4»/«5», 2026-09-23): una capa DEBAJO del texto con la
                 # misma línea, todas las palabras transparentes salvo la activa, que lleva la caja.
@@ -1159,7 +1337,7 @@ for ci,c in enumerate(chunks):
                           f"\\t(0,{_pop},{KBOLD_POP_ACCEL},\\bord{KCAJA_PAD})")
                 else:
                     _box=f"\\1a&H00&\\1c{KCAJA}&\\3a&H00&\\3c{KCAJA}&\\bord{KCAJA_PAD}\\blur0"
-                btxt=SEP.join(f"{{{_box if k==m else _inv}{_fse(_dj[k])[0]}}}{wk}{{{_inv}{_fse(_dj[k])[1]}}}" for k,(wk,_) in enumerate(dw))
+                btxt=SEP.join(f"{{{_box if k==m else _inv}{_fse(_dj[k])[0]}}}{_w(_dj[k],wk)}{{{_inv}{_fse(_dj[k])[1]}}}" for k,(wk,_) in enumerate(dw))
                 lines.append(f"Dialogue: 1,{cs(ws)},{cs(we)},KCaja,,0,0,,{{{sz}{PTE if m==0 else PT}\\shad0}}{btxt}")
             # ⛔ kbold (Leandro 28-09, captura «TAMBIÉN»): la letra lleva contorno negro MÁS sombra negra
             # sólida corrida abajo-derecha — `\bord4\shad5`, sombra opaca.
@@ -1360,6 +1538,6 @@ if r.returncode!=0: print("BURN ERR:\n",r.stderr[-1400:]); sys.exit(1)
 _TR=f"tracking {TRACK_PCT:+g} % (\\fsp {_fsp_ass(GFS):.1f}) · " if TRACK_PCT else ""
 _KB=f" · caja {'ANIMADA' if KBOLD_ANIM else 'estática'} ({KBOLD_POP_MS}ms accel{KBOLD_POP_ACCEL})" if KCAJA else ""
 print(f"estilo: {_EST} · {FONT} fs{GFS}{'' if GFS==SUB else f' (pedido {SUB})'} · bord {SBORD} · "
-      f"{'UNA PALABRA en seco · ' if PAL else ''}sombra {SSTYLE or 'off'} · karaoke {'sí' if KAR else 'no'} · "
+      f"{'UNA PALABRA en seco · ' if PAL else ''}sombra {SSTYLE or 'off'} · karaoke {'sí' if KAR else 'no'}{f' ×{KESC:g}' if KESC!=1.0 else ''} · "
       f"{'MAYÚSCULAS' if MAYUS else 'sentence-case'} · {_TR}mv {MV if MV is not None else 'zonas'}{_KB}")
 print("OK ->",out)

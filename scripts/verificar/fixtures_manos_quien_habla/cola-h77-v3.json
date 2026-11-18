@@ -1,0 +1,146 @@
+{
+ "tanda": "H77",
+ "generado": "2026-11-16T01:00:00",
+ "faltantes": false,
+ "origen": "h77-velia-v3",
+ "docs": [
+  "C:\\Users\\user\\Downloads\\H77\\_ref"
+ ],
+ "piezas": {
+  "ref2": "ref2",
+  "ref6": "ref6"
+ },
+ "banco": [],
+ "avisos": [],
+ "bajarVideos": true,
+ "items": [
+  {
+   "id": "ref2-aroll-T4r",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás. MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) agarra firme el paquete grande VELIA abierto por el borde de arriba, inclinado sobre el vaso; su mano izquierda (la del reloj negro) sostiene el vaso de vidrio por abajo. Son los dos únicos objetos. Cada uno queda en SU mano todo el clip: ninguno se suelta, cambia de mano, se apoya ni flota; los dedos se ven apretando el paquete y rodeando el vaso. Acción: termina de verter un poco de polvo rosa del paquete al vaso y el agua queda roja intensa; después baja apenas el paquete, siempre agarrado con la mano derecha, y sigue hablando mirando al lente. El polvo sale directo del paquete grande VELIA; no hay sobres chicos, sachets, sticks ni mezcladores. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y encima tiene un gusto buenísimo. Es VELIA, el activador del metabolismo. Mirá el color que tiene. En serio, probalo.\" Expresiones: tono tranquilo, habla de corrido, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "ref2-aroll-T4r",
+   "etiqueta": "T4r",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T4r-{j}.mp4",
+   "fonemas": 92,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T4 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": "VL ref2 T4 MADRE",
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Y encima tiene un gusto buenísimo. Es VELIA, el activador del metabolismo.",
+   "relleno_txt": "Mirá el color que tiene. En serio, probalo.",
+   "ref": 2
+  },
+  {
+   "id": "ref2-aroll-T5r",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás. MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el vaso de vidrio con la bebida VELIA roja intensa a la altura del pecho, los dedos rodeando el vaso; su mano izquierda (a la derecha del cuadro) sostiene el paquete grande VELIA desde abajo, de frente a cámara. Son los dos únicos objetos: no hay mezclador, cuchara, sorbete ni nada más. Cada uno queda en SU mano todo el clip: ninguno se suelta, cambia de mano, se apoya ni flota. Acción: habla mirando al lente y acerca un poco el vaso a cámara sin soltarlo; el paquete se queda quieto en la otra mano. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Sabe a jugo, sin azúcar agregada, nada que ver con esos polvos que parecen tiza y te tenés que tomar a la fuerza. Posta. Probalo y me contás.\" Expresiones: tono tranquilo, habla de corrido, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "ref2-aroll-T5r",
+   "etiqueta": "T5r",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T5r-{j}.mp4",
+   "fonemas": 106,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T5 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": "VL ref2 T5 MADRE",
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Sabe a jugo, sin azúcar agregada, nada que ver con esos polvos que parecen tiza y te tenés que tomar a la fuerza.",
+   "relleno_txt": "Posta. Probalo y me contás.",
+   "ref": 2
+  },
+  {
+   "id": "ref6-IMG-J",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "imagen",
+   "prompt_imagen": "Usá la imagen adjunta como referencia de la sala, la luz, el estilo de animación 3D tipo Pixar y de la jueza: la MISMA jueza (misma cara, mismo pelo, misma edad, misma toga negra). Cambio: ahora es un PRIMER PLANO (close-up) de la jueza sola en el cuadro, sentada detrás del estrado de madera, de frente a cámara, encuadrada del pecho para arriba, la cara grande en la mitad de arriba del cuadro; detrás, la pared clara y parte del ventanal alto en arco con rayos de sol. Los demás personajes y el público, off-screen: en el cuadro sólo está ella. Boca cerrada, mirada atenta a cámara, sin nada en las manos. Sin escudo con letras, sin carteles, sin subtítulos, no text. NO BLUR, 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref6 J CERCA",
+   "etiqueta": "J",
+   "destino": "Downloads/H77/ref6/ref6-IMG-J.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref6 J CERCA",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref6 A MADRE"
+   ]
+  },
+  {
+   "id": "ref6-aroll-J1r",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: la sala de juzgado animada en 3D estilo Pixar de la imagen adjunta: pared clara y ventanal alto en arco con rayos de sol detrás. Primer plano fijo de la jueza de toga negra, sola en el cuadro, detrás del estrado de madera, de frente a cámara, del pecho para arriba. Los demás personajes y el público, off-screen todo el clip: en el cuadro sólo está ella y nadie entra. Habla SOLO la jueza, con voz de mujer adulta, grave, mirando a cámara; al preguntar levanta apenas una ceja; sin nada en las manos. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"¿En serio?… A ver, a ver. Este tribunal quiere escuchar todo, con muchísima atención.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-J"
+   ],
+   "titulo": "ref6-aroll-J1r",
+   "etiqueta": "J1r",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-J1r-{j}.mp4",
+   "fonemas": 62,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [],
+   "ingredientes": [
+    "VL ref6 J CERCA"
+   ],
+   "iniciar": "VL ref6 J CERCA",
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "¿En serio?…",
+   "relleno_txt": "A ver, a ver. Este tribunal quiere escuchar todo, con muchísima atención.",
+   "ref": 6,
+   "voz": [
+    "JUEZA",
+    "voz de mujer adulta, grave"
+   ]
+  }
+ ],
+ "_fixture": "copia (16-11, HERRAMIENTA C) de Downloads/H77/_flow/cola-h77-v3.json: T4r/T5r/IMG-J/J1r corregidos a mano (el ejemplo bien escrito)"
+}

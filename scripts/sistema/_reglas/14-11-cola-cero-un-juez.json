@@ -1,0 +1,18 @@
+{
+ "fecha": "14-11",
+ "quien": "Leandro",
+ "cita": "quiero que lo fixees óptimo y eficiente; sin fallas, huecos, ni errores innecesarios (Ola 1 de la revisión real)",
+ "reglas_archivo": "reglas/EDICION-CORTES-Y-MOTOR.md",
+ "reglas_seccion": "## COLA CERO: un solo juez, qa_cortes (14-11)",
+ "reglas_texto": "⛔ (14-11, revisión real B.3, Ola 1 ítem 2) «COLA CERO» (el corte pegado al fin de la palabra) ya NO es una alarma propia de `build.py`: al cerrar, `build.py` juzga esos takes con `qa_cortes.resumen_cola_cero` = el MISMO juez (`juzgar`) que corre `qa_build`. Sólo el que MUERDE la última palabra sale con «!!» (corregir el corte o cambiar de take); uno sin mordida es DATO («cola cero en N take(s), medida con qa_cortes: 0 mordidas») y no se escucha ni se re-corre build/anclar (antes: «!! COLA CERO … ESCUCHAR», 33 vueltas en 14 piezas). Un take que no se pudo medir sigue «!!». `editar.py` ya no muestra «COLA CERO» en IMPORTA. Pisa lo de arriba «`!! COLA CERO` + resumen al cerrar». Test `scripts/verificar/test_cola_cero.py`.",
+ "skills": [
+  "edicion-aroll"
+ ],
+ "skill_texto": "(14-11) COLA CERO = dato si `qa_cortes` mide 0 mordidas (build.py la juzga con `qa_cortes.resumen_cola_cero`, el mismo juez de qa_build); «!!» sólo si MUERDE o no se pudo medir. No se escucha ni se re-corre build por una cola cero sin mordida. Detalle `reglas/EDICION-CORTES-Y-MOTOR.md`.",
+ "recordatorio": "COLA CERO sin mordida medida por qa_cortes = dato, no alarma (no re-correr build/anclar) → reglas/EDICION-CORTES-Y-MOTOR.md § COLA CERO 14-11.",
+ "imprevisto": {
+  "sintoma": "«!! COLA CERO … ESCUCHAR» en build.py y el editor re-corre build/anclar",
+  "causa": "2.º juez sin medición: qa_cortes ya decía 0 mordidas",
+  "accion": "14-11: build.py juzga la cola cero con qa_cortes.resumen_cola_cero; «!!» sólo si muerde o sin medir; si no, dato"
+ }
+}

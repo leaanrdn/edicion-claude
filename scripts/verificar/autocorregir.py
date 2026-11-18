@@ -71,10 +71,13 @@ TOPE_S, PREF_S, PISO_S = 3.0, 2.5, 0.8
 
 
 def _tope_clip(plano):
-    """Tope del clip de ese plano: 2,0 s si es persona caminando (Leandro 08-10), si no TOPE_S — comun/tope_broll.py."""
+    """Tope del clip de ese plano: 2,0 s si es persona caminando (Leandro 08-10), si no TOPE_S — comun/tope_broll.py.
+    17-11 (ritmo Magic Clean): el plano del a-roll va ANCLADO a palabras → sin tope fijo de 2,2 s (`tope_para(..., anclado=True)`
+    = None); queda TOPE_S como techo propio del autocorrector y el fin de frase lo mide el gate (`broll_vs_reglas`)."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
     import tope_broll as TB  # noqa: E402
-    return min(TOPE_S, TB.tope_para(str(plano.get("clip") or plano.get("src") or "")))
+    t = TB.tope_para(str(plano.get("clip") or plano.get("src") or ""), anclado=True)
+    return TOPE_S if t is None else min(TOPE_S, t)
 VALLE_DB = 4.0           # profundidad mínima del valle de energía para partir una palabra de 0 s
 PASOS = ["listar", "transcribir", "qa_clips", "job", "anclar", "build", "qa_build", "subs", "qa_subs", "cartel", "fx",
          "qa_final", "cierre"]
@@ -1227,7 +1230,7 @@ def h_fin_de_toma(ctx, rojo_txt):
 NUNCA = {"bordes_broll": "elegir/cambiar b-roll: criterio", "costura_degrade": "pantalla dividida con corte recto: criterio",
          "micro_plano": "plano < 0,3 s: estirar el último cutaway al fin / mover el borde (plan_broll, criterio)",
          "sub_vs_cabeza_pip": "sub sobre cabeza/cuello del pip: mover el sub con mv_zonas (11-10; nunca achicar el pip)",
-         "tamano_texto": "tamaño de texto vs la referencia: criterio", "broll_3s": "tope 2,2 s (insert: > 3 tramos): agregar un 2.º clip (criterio de b-roll)"}
+         "tamano_texto": "tamaño de texto vs la referencia: criterio", "broll_3s": "cruza el fin de frase / caminando > 2,0 s (insert: > 3 tramos): cortar en el punto o 2.º clip (criterio de b-roll)"}
 
 
 def despachar(ctx, rojos, extra_tramos):

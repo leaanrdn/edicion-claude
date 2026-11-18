@@ -24,6 +24,9 @@ Lee `<edit>/split.json`:
                 empuja ADENTRO de la caja), mv: MarginV del subtítulo en ese tramo (con --job; si falta, avisa)}.
                 Deja además `_split_aroll/pNN_fondo.mp4` (el fondo ampliado SIN la imagen) para medir la capa con
                 `capa_vs_persona.py _split_aroll/pNN.mp4 _split_aroll/pNN_fondo.mp4`.
+  07-11 (RÉPLICAS «como la ref»): `espejo: true` (hflip, cualquier modo) · `mosaico: [4 clips TL, TR, BL, BR]` (sólo modo
+                full; 2×2 pegado; `clip` = el 1.º; `espejo` = lista de 4; `mosaico_in`: 4 s) · `reuso_ref: "S05 P26 = P7"`
+                (el reuso DECLARADO: sin él, el clip repetido se avisa). Contrato: ~/.claude/skills/edicion-aroll/broll_fx.py.
 Tiempos = segundos de SALIDA en av_nosubs, a la grilla de 30 cuadros. Fuera de los planos, la doctora tal cual.
 Escribe `av_nosubs.mp4` nuevo (el anterior queda en `av_nosubs_prebroll.mp4`; si el build lo rehízo después, se
 toma el nuevo como base) y `split_modos.json`. Con `--job` parchea `job.json`: `mv_zonas` (sub sobre la costura en
@@ -95,12 +98,42 @@ def fr(t): return round(t * FPS)
 # filtros de cada plano dejan los pts EXACTOS (`setpts=N/(30*TB)` / `fps=30`), así que passthrough da los mismos cuadros que antes.
 ENC = ["-c:v", "libx264", "-crf", "16", "-preset", "fast", "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-an"]
 GRIS = ",format=gray,format=yuv420p"
+# ⛔ 07-11 (Leandro: en las RÉPLICAS, donde la referencia reusa, espeja o arma un mosaico con un clip, la edición hace LO
+# MISMO — excepción a «ningún clip repetido en el video» sólo en esos planos). Claves OPCIONALES del plano:
+#   espejo: true      → hflip del clip (en todos los modos: full, split, clip_arriba, insert)
+#   mosaico: [4 clips] → sólo modo full: 4 cuadrantes W/2×H/2 PEGADOS, orden TL, TR, BL, BR (la geometría medida en la ref
+#                        S05 P125/P138: sin líneas ni márgenes). `clip` = el 1.er cuadrante; `espejo` pasa a ser una lista
+#                        de 4 true/false; `mosaico_in` = 4 segundos (default: el `in` del plano para TL y 0 para el resto).
+#   reuso_ref: "S05 P26 = P7" → la DECLARACIÓN: sin ella, el clip repetido se avisa como repetido.
+# Validación, cover + xstack y conteo de cuadros: el MISMO helper que build.py (`edicion-aroll/broll_fx.py`). Un plano sin
+# estas claves sale byte a byte igual que antes.
+try:
+    sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "edicion-aroll"))
+    import broll_fx as BFX
+except Exception as _ex_bfx:
+    BFX = None
+_FXK = ("espejo", "mosaico", "mosaico_in", "reuso_ref")
+_efx = []
+for _k, _p in enumerate(S.get("planos", [])):
+    if not any(c in _p for c in _FXK):
+        continue
+    if BFX is None:
+        sys.exit(f"!! plano {_k} pide espejo/mosaico/reuso_ref y no pude importar edicion-aroll/broll_fx.py")
+    _efx += BFX.validar_plano(_p, f"plano {_k} ({_p.get('t0')}-{_p.get('t1')} s)")
+    if _p.get("mosaico") and _p.get("modo") != "full":
+        _efx.append(f"plano {_k}: `mosaico` va sólo en modo full (es {_p.get('modo')!r})")
+if _efx:
+    print("!! split.json: espejo / mosaico / reuso_ref mal declarados (contrato en edicion-aroll/broll_fx.py):")
+    for _x in _efx:
+        print(f"   - {_x}")
+    sys.exit(1)
 
 
 def clip_vf(p, w, h, n, tag):
     """filtro que lleva el clip/foto del plano a w×h (cover), n cuadros, B&N si pide; devuelve (inputs, vf)"""
     f = src(p["clip"]); foto = f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
     bn = GRIS if p.get("bn") else ""
+    bn += ",hflip" if p.get("espejo") is True else ""   # 07-11: espejo «como la ref» (va al final: no cambia el cover)
     if foto:
         # push-in lento repartido en TODO el tramo (zoompan con d=1 sobre entrada en bucle: sin cuadros repetidos)
         vf = (f"scale={w*2}:{h*2}:force_original_aspect_ratio=increase,crop={w*2}:{h*2},"
@@ -137,6 +170,8 @@ def insert_plano(p, a, b, n, k, o):
     else:
         inp = ["-ss", f"{p.get('in', 0):.3f}", "-t", f"{n / FPS + 0.2:.3f}", "-i", str(f)]
         img = f"[1:v]setpts=PTS-STARTPTS,fps={FPS},{cover}{bn},setsar=1"
+    if p.get("espejo") is True:   # 07-11: espejo «como la ref» también en el insert
+        img += ",hflip"
     ap_n = max(1, round(float(p.get("apertura", 0.2)) * FPS)); e = float(p.get("apertura_escala", 1.10)) - 1
     s = f"(1+{e:.4f}*max(0,1-n/{ap_n}))"
     # ⚠ el desenfoque va ANTES de la escala animada: `gblur` DESPUÉS de un `scale … eval=frame` (tamaño que cambia
@@ -250,6 +285,21 @@ for k, p in enumerate(planos):
     caja_px = None
     if p["modo"] == "insert":
         caja_px = insert_plano(p, a, b, n, k, o)
+    elif p["modo"] == "full" and p.get("mosaico"):
+        # 07-11: MOSAICO 2×2 «como la ref» — cada cuadrante es un plano full en chico (el MISMO clip_vf: cover, estirado si el
+        # clip no alcanza, foto con push-in, B&N del plano), su hflip SÓLO de la lista `espejo`, y xstack pegado (broll_fx.py).
+        _mi = p.get("mosaico_in") or [None] * 4
+        _inp, _cad = [], []
+        for _q, _cq in enumerate(p["mosaico"]):
+            _in = _mi[_q] if _mi[_q] is not None else (p.get("in", 0) if _q == 0 else 0)
+            _i, _v = clip_vf({"clip": _cq, "in": _in, "bn": p.get("bn")}, W // 2, H // 2, n,
+                             f"plano {k} cuadrante {BFX.CUADRANTES[_q]}")
+            _inp += _i; _cad.append(_v)
+        run(["ffmpeg", "-v", "error", "-y", *_inp, "-filter_complex",
+             BFX.unir_mosaico(_cad, BFX.espejos_mosaico(p), "format=yuv420p"), "-map", "[v]",
+             "-frames:v", str(n), *ENC, str(o)])
+        print(f"  plano {k}: MOSAICO 2×2 " + " · ".join(f"{c} {Path(q).name[:28]}{' (espejo)' if e else ''}" for c, q, e in
+                                               zip(BFX.CUADRANTES, p["mosaico"], BFX.espejos_mosaico(p))))
     elif p["modo"] == "full":
         inp, vf = clip_vf(p, W, H, n, f"plano {k}")
         run(["ffmpeg", "-v", "error", "-y", *inp, "-vf", vf, "-frames:v", str(n), *ENC, str(o)])
@@ -270,7 +320,8 @@ for k, p in enumerate(planos):
         inp = ["-ss", f"{p.get('in', 0):.3f}", "-t", f"{n / FPS / fac + 0.2:.3f}", "-i", str(src(p["clip"]))]
         cl = (f"setpts={fac:.5f}*(PTS-STARTPTS),fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
               f"crop={W}:{CY + F2}:0:{fy},trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1"
-              + (GRIS if p.get("bn") else "") + f",pad={W}:{H}:0:0")
+              + (GRIS if p.get("bn") else "") + (",hflip" if p.get("espejo") is True else "")   # 07-11: espejo «como la ref»
+              + f",pad={W}:{H}:0:0")
         fc = (f"[1:v]{cl}[c];"
               f"[0:v]trim=start_frame={a}:end_frame={b},setpts=N/({FPS}*TB),crop={W}:{zona_h}:0:{CY - F2 - dl},setsar=1,format=rgba[t];"
               f"[2:v]format=gray,scale={W}:{zona_h}[m];[t][m]alphamerge[tm];"
@@ -293,8 +344,16 @@ for k, p in enumerate(planos):
               f"[t][bm]overlay=0:{CY - F2}:shortest=1,format=yuv420p[v]")
         run(["ffmpeg", "-v", "error", "-y", "-i", str(BASE), *inp, "-loop", "1", "-i", str(MASCARA),
              "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n), *ENC, str(o)])
+    if BFX is not None and BFX.tiene_fx(p) and BFX.contar_cuadros(o) != n:
+        # 07-11: un plano espejado o en mosaico tiene que dar EXACTO sus cuadros (si no, la unión corre todo lo de después)
+        sys.exit(f"!! plano {k} ({'mosaico' if p.get('mosaico') else 'espejo'}): dio {BFX.contar_cuadros(o)} cuadros y "
+                 f"deben ser {n} — no sigue")
     m = {"t0": a / FPS, "t1": b / FPS, "modo": p["modo"], "clip": Path(p["clip"]).name, "bn": bool(p.get("bn"))}
     if caja_px: m.update(caja=caja_px, mv=p.get("mv"))
+    # 07-11: lo que pidió la ref queda registrado (los gates y el editor lo ven sin abrir split.json)
+    if p.get("espejo") is not None: m["espejo"] = p["espejo"]
+    if p.get("mosaico"): m["mosaico"] = [Path(q).name for q in p["mosaico"]]
+    if p.get("reuso_ref"): m["reuso_ref"] = p["reuso_ref"]
     modos.append(m)
     cur = b
 if cur < total:
@@ -342,6 +401,17 @@ shutil.copy2(OUT, AV)
 import os as _os
 _os.utime(BASE, None)
 json.dump(modos, open(EDIT / "split_modos.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+if BFX is not None:
+    # 07-11: el mismo control que build.py — un clip repetido en el video SIN `reuso_ref` se avisa; con la declaración
+    # pasa y se lista («como la ref»). Un mosaico es un uso de cada archivo distinto que tiene.
+    _decl, _sin = BFX.reporte_reuso([(p.get("mosaico") or [p["clip"]], p.get("reuso_ref"),
+                                      f"plano {k} {p['t0']:.2f}-{p['t1']:.2f}s {p['modo']}")
+                                     for k, p in enumerate(planos) if p.get("modo") in ("full", "split", "insert")])
+    for _d in _decl:
+        print(f"   reuso como la ref: {_d}")
+    if _sin:
+        print(f"!! mismo clip repetido en el video SIN `reuso_ref` ({len(_sin)}): "
+              + " · ".join(f"{a} ({', '.join(e)})" for a, e in _sin.items()))
 print(f"OK -> {AV} · {len(planos)} planos ({sum(1 for p in planos if p['modo'] == 'split')} split) · "
       f"{len(S.get('placas', []))} placas · {dur(AV):.3f}s (base {dur(BASE):.3f}s)")
 

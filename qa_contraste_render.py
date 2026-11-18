@@ -2,6 +2,8 @@
 r"""¿CUÁNTA SOMBRA HACE FALTA? — se mide sobre el RENDER y se escala hasta que pasa (2026-08-28).
 
     python qa_contraste_render.py "<proyecto>" [adN ...] --estilo montserrat2
+        [--aplicar]   (18-11) lo que pide la escalera → _edicion.json + job (editar.py lo corre ANTES de quemar el sub)
+        [--forzar]    (18-11) mide aunque haya sello verde con la misma huella (`<pieza>/edit/_contraste_verde.json`)
 
 Hermano de `qa_contraste_subs.py`, que mide el FONDO. Este mide **el frame ya quemado**, que es la
 única forma de decidir una sombra: la sombra no cambia el fondo, cambia lo que rodea a la letra.
@@ -357,7 +359,84 @@ def peores_momentos(ad, n):
     return elegidos
 
 
-def main(proj, ads, estilo, tmpbase):
+# ⛔ 18-11 (HERRAMIENTA «sin rojo», H77 ad2: 3 corridas IGUALES en rojo «silueta 60 %» hasta que el editor la escribió a
+# mano). `editar.py` (paso `subs`) corre esto con `--aplicar` ANTES de quemar: lo que pide la escalera va a
+# `_edicion.json[<pieza>]` y al job, y el sub sale bien de entrada. Y una medición VERDE deja sello con su huella: el
+# `qa_subs` que sigue (o un subs re-corrido sin cambios) no vuelve a quemar 5 instantes para dar lo mismo. Forma del sello
+# copiada de `editar.firma_build` / `cierre_pieza.rojo_previo`. Test: scripts/verificar/test_sin_rojo_1811.py subs.
+SELLO = "_contraste_verde.json"   # en <pieza>/edit/: {"huella", "cuando"} de la última medición VERDE
+
+
+def huella(ad, estilo):
+    """Lo que lee la medición: job.json y timeline.json (contenido), av_nosubs.mp4 (tamaño+mtime), el estilo pedido,
+    N_INSTANTES y el código que mide y quema (este archivo, qa_contraste_subs, subs.py, presets_texto). Misma huella =
+    misma medida (el quemado de `probar` es determinista)."""
+    import hashlib
+    e = ad / "edit"
+    partes = [str(estilo), str(N_INSTANTES)]
+    for f in (e / "job.json", e / "timeline.json"):
+        try:
+            partes.append(hashlib.md5(f.read_bytes()).hexdigest())
+        except OSError:
+            partes.append(f.name + ":-")
+    aqui = Path(__file__).resolve().parent
+    for f in (e / "av_nosubs.mp4", aqui / "qa_contraste_render.py", aqui / "qa_contraste_subs.py", SKILL / "subs.py",
+              aqui / "scripts" / "presets" / "presets_texto.py"):
+        try:
+            st = f.stat()
+            partes.append("%s:%d:%d" % (f.name, st.st_size, st.st_mtime_ns))
+        except OSError:
+            partes.append(f.name + ":-")
+    return hashlib.md5("|".join(partes).encode("utf-8")).hexdigest()[:16]
+
+
+def verde_previo(ad, estilo):
+    """Cuándo dio VERDE la última medición con ESTA MISMA huella, o None."""
+    try:
+        d = json.loads((ad / "edit" / SELLO).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return d.get("cuando") if d.get("huella") == huella(ad, estilo) else None
+
+
+def sellar_verde(ad, estilo):
+    import time
+    try:
+        (ad / "edit" / SELLO).write_text(json.dumps({"huella": huella(ad, estilo),
+                                                     "cuando": time.strftime("%Y-%m-%d %H:%M:%S")}), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def claves_pedido(niv):
+    """Lo que pide el rojo, como claves del job: «silueta 60 %» → {"shadow_style": "silueta", "silueta_fuerza": 0.6} ·
+    «fuerza 0.80» (estilo presets) → {"silueta_fuerza": 0.8} · «SIN MEDIR» → None. UNA cuenta para lo que se imprime y lo
+    que escribe `--aplicar` (el «60/100» → 60 de R68 no vuelve)."""
+    if niv.startswith("fuerza "):
+        return {"silueta_fuerza": float(niv.split()[1])}
+    if "%" in niv:
+        try:
+            return {"shadow_style": "silueta",
+                    "silueta_fuerza": float("%g" % (float(niv.split()[-2].replace(",", ".")) / 100))}
+        except ValueError:
+            return None
+    return None
+
+
+def aplicar_claves(proj, pieza, claves):
+    """`_edicion.json[<pieza>]` (atómico + candado, `comun/edicion_json`, como `mv_cara.py`) y el job de la pieza."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts" / "comun"))
+    import edicion_json as EJ
+    if (proj / "_edicion.json").exists():
+        for k, v in claves.items():
+            EJ.poner(proj, pieza, k, v)
+    jp = proj / pieza / "edit" / "job.json"
+    j = json.loads(jp.read_text(encoding="utf-8"))
+    if any(j.get(k) != v for k, v in claves.items()):
+        jp.write_text(json.dumps({**j, **claves}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def main(proj, ads, estilo, tmpbase, aplicar=False, forzar=False):
     proj = Path(proj)
     carpetas = [proj / a for a in ads] if ads else sorted(
         d for d in proj.iterdir() if d.is_dir() and d.name.lower().startswith("ad"))
@@ -366,8 +445,14 @@ def main(proj, ads, estilo, tmpbase):
     faltan = []
     saltadas = []
     pares = []
+    no_alcanza, medidas = set(), {}
     for ad in carpetas:
         if not (ad / "edit" / "av_nosubs.mp4").exists():
+            continue
+        cuando = None if forzar else verde_previo(ad, estilo)
+        if cuando:
+            print("  %-6s verde el %s con ESTE mismo job, timeline y base → no se re-mide (`--forzar` mide igual)"
+                  % (ad.name, cuando))
             continue
         ts = peores_momentos(ad, N_INSTANTES)
         if not ts:
@@ -395,6 +480,7 @@ def main(proj, ads, estilo, tmpbase):
         if r[0][0] == "SALTEADO":   # (11-10) el motivo ya se imprimió; no cuenta como medido
             saltadas.append((ad.name, t))
             continue
+        medidas[ad.name] = ad
         # el ELEGIDO es el último de la lista: `probar` corta en el primero que pasa y agrega
         # uno más (el margen que pidió Leandro). Si ninguno pasó, la lista está entera.
         paso = [x for x in r if x[1] and x[1][0] >= MINIMO_DE.get(est, MINIMO)]
@@ -426,6 +512,7 @@ def main(proj, ads, estilo, tmpbase):
             print("  %-6s %-12s t=%5.2f s   ni la silueta completa alcanza (mejor %.1f:1)"
                   % (ad.name, est, t, max(medidos)))
             faltan.append((ad.name, "silueta 100 %"))
+            no_alcanza.add(ad.name)   # 18-11: `--aplicar` no lo «arregla»: sombreado fuerte o caja es criterio
         elif gana is r[0]:
             print("  %-6s %-12s t=%5.2f s   %5.1f:1  ok tal cual" % (ad.name, est, t, prim[0]))
         else:
@@ -444,6 +531,19 @@ def main(proj, ads, estilo, tmpbase):
         if n_ not in mejor or _rango(niv_) > _rango(mejor[n_]):
             mejor[n_] = niv_
     faltan = list(mejor.items())
+    for n_, ad_ in medidas.items():
+        if n_ not in mejor:
+            sellar_verde(ad_, estilo)
+    if aplicar:   # 18-11: lo que pide la escalera va a _edicion.json + job ANTES de quemar (editar.py, paso subs)
+        hechos = []
+        for n_, niv_ in faltan:
+            c = None if n_ in no_alcanza else claves_pedido(niv_)
+            if c and n_ in medidas:
+                aplicar_claves(proj, n_, c)
+                hechos.append(n_)
+                print("  %-6s APLICADO antes de quemar (%s): %s → _edicion.json[%s] y job"
+                      % (n_, niv_, ", ".join('"%s": %s' % (k, json.dumps(v)) for k, v in c.items()), n_))
+        faltan = [(n_, niv_) for n_, niv_ in faltan if n_ not in hechos]
     if faltan:
         print("  %d pieza(s) piden más sombra (o, en estilo presets, fijar en el job la fuerza que eligió el umbral):"
               % len(faltan))
@@ -453,16 +553,17 @@ def main(proj, ads, estilo, tmpbase):
                 continue
             # ✅ 04-10: imprimía «60/100» y se escribía `60` en el job (subs.py va en 0-1: 60 = silueta COMPLETA,
             # R68 ad3/ad4). Ahora el valor listo para pegar: 0.6.
-            try:
-                val = "%g" % (float(niv.split()[-2].replace(",", ".")) / 100) if "%" in niv else niv
-            except ValueError:
-                val = niv
+            c = claves_pedido(niv)   # 18-11: la misma cuenta que escribe `--aplicar`
+            val = "%g" % c["silueta_fuerza"] if c else niv
             print("     %-6s -> \"shadow_style\": \"silueta\", \"silueta_fuerza\": %s" % (n, val))
     else:
         print("  TODO EN ORDEN")
     if saltadas:
         print("  (%d instante(s) SALTADO(S) por estar en una transición sin instante estable: %s)"
               % (len(saltadas), ", ".join("%s %.2f s" % x for x in saltadas)))
+    if faltan and aplicar:   # 18-11: la herramienta hizo lo que pudo; el rojo de lo que queda lo da el qa_subs (alarma)
+        print("  ⚠ --aplicar: lo de arriba NO se eligió solo (SIN MEDIR / ni la silueta completa) — qa_subs da el rojo")
+        return 0
     return 1 if faltan else 0
 
 if __name__ == "__main__":
@@ -475,8 +576,12 @@ if __name__ == "__main__":
             N_INSTANTES = int(a[i + 1]); i += 2
         elif a[i] == "--tmp":
             tmp = Path(a[i + 1]); i += 2
+        elif a[i] in ("--aplicar", "--forzar"):   # 18-11: elegir y escribir la sombra antes de quemar · medir aunque haya sello
+            pos.append(a[i]); i += 1
         else:
             pos.append(a[i]); i += 1
+    flags = {x for x in pos if x.startswith("--")}
+    pos = [x for x in pos if not x.startswith("--")]
     if not pos:
         sys.exit(__doc__)
-    sys.exit(main(pos[0], pos[1:], est, tmp) or 0)
+    sys.exit(main(pos[0], pos[1:], est, tmp, aplicar="--aplicar" in flags, forzar="--forzar" in flags) or 0)

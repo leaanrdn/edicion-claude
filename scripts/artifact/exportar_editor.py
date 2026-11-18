@@ -750,7 +750,7 @@ def exportar_pieza(T, p, out, banco_idx, args, cache):
         clave = banco_idx.get(b["clip"].lower())
         x = {"id": f"b{k}", "t0": b["t0"], "t1": b["t1"], "modo": b["formato"], "clip": b["clip"],
              "banco": clave, "fuente": b["fuente"], "orig": True,
-             "caminando": TB.es_caminando(b["clip"]), "tope": TB.tope_para(b["clip"])}
+             "caminando": TB.es_caminando(b["clip"]), "tope": TB.tope_para(b["clip"], anclado=True)}
         ap_ = 0.2
         if b["formato"] == "insert":      # (V5) caja del insert en split.json ([x0,y0,x1,y1] 0-1) para que la página la dibuje y la mueva
             pl = [q for q in planos_split if Path(str(q.get("clip", ""))).name.lower() == b["clip"].lower()]

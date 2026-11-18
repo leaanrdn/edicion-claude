@@ -41,7 +41,7 @@ def habla(s):
     s = re.sub(r"(?:^|[\"/])\s*[A-Za-zÁÉÍÓÚÑáéíóúñ0-9, \-]{1,50}\s*:(?=\s*\")", " ", s)
     # etiqueta de rol del GUIÓN: `VO:` o una sola mayúscula, al principio o después de `/`.
     # Estaba con la lista fija `VO|A|B|C|R` y el c9 de R33 estrenó `E:`/`S:` — tres falsos positivos.
-    s = re.sub(r"(?:^|/)\s*(?:VO|[A-ZÁÉÍÓÚÑ])\s*:", " ", s)
+    s = re.sub(r"(?:^|/|\")\s*(?:VO|[A-ZÁÉÍÓÚÑ])\s*:", " ", s)   # 06-11 H70: el bloque abre `Audioline: \"VO: …`
     # el ancla `Corte.` es del motor, no del guión. En un bloque de un solo clip queda fuera de la
     # captura, pero en uno de VARIOS clips los `Corte.` intermedios caen adentro y ensucian la
     # comparación.

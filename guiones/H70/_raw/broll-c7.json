@@ -1,0 +1,234 @@
+[
+ {
+  "id": "c7-P01-OIDO-ROJO",
+  "titulo": "3D del oído con el zumbido en rojo",
+  "para": "c7 [HOOK]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: oído humano translúcido en corte con ondas rojas pulsando dentro del conducto, fondo oscuro, no text.",
+  "veo": "Push in. Red pulses ripple inside the ear canal. No dialogue.",
+  "nota": "S09 plano 1 · 0,0-1,1 s · pantalla completa · VIDEO. Función en la ref: abre el video mostrando dónde está el problema (el oído con ruido) → acá: el zumbido en el oído que nombra el hook. En la ref el cuadro lleva la caja blanca del hook: acá NO (el titular del cliente dice «No lleva»)."
+ },
+ {
+  "id": "c7-P02-CAMA-TELE-NOCHE",
+  "titulo": "mujer en la cama de noche con la tele prendida",
+  "para": "c7 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 50 años acostada de lado en la cama de noche, la luz azul de la tele prendida sobre su cara, no mira a cámara, agobiada. no text.",
+  "veo": "Handheld shot. She lies awake, eyes open, TV light flickering on her face. No dialogue.",
+  "nota": "S09 plano 2 · 1,1-2,2 s · pantalla completa · VIDEO. Función en la ref: momento del dolor: noche en vela con el aparato de ruido prendido → acá: noche en vela con la tele prendida para tapar el zumbido. Otra persona (no la del a-roll).",
+  "lugar": "en la cama de noche"
+ },
+ {
+  "id": "c7-P05-TAPARSE-OREJAS",
+  "titulo": "mujer sentada se tapa las orejas con las manos",
+  "para": "c7 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 48 años sentada en un sillón del living, tele prendida detrás, se tapa las dos orejas con las manos, ojos cerrados, no mira a cámara, agobiada. no text.",
+  "veo": "Handheld shot. She presses her hands over both ears, frowns and exhales tensely. No dialogue.",
+  "nota": "S09 plano 5 · 5,1-8,1 s · pantalla completa · VIDEO. Función en la ref: esfuerzo por taparlo con ruido blanco (auriculares) → acá: taparlo con la tele; mismo encuadre medio, manos a los lados de la cabeza.",
+  "lugar": "sillón del living"
+ },
+ {
+  "id": "c7-P17-PRENDE-VENTILADOR",
+  "titulo": "hombre al borde de la cama prende el ventilador",
+  "para": "c7 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 58 años sentado al borde de la cama de noche, prende con la mano un ventilador sobre la mesita, no mira a cámara, resignado. Suéter azul de lana. no text.",
+  "veo": "Handheld shot. He presses the fan button on the nightstand, then sits motionless. No dialogue.",
+  "nota": "S09 plano 17 · 28,0-29,8 s · pantalla completa · VIDEO. Función en la ref: cotidiano: prende el aparato de ruido para tapar → acá: prende el ventilador para tapar el zumbido. = MISMA PERSONA DEL A-ROLL (mismo suéter azul, otro cuarto, de noche).",
+  "lugar": "al borde de la cama de noche"
+ },
+ {
+  "id": "c7-P06-MANOS-QUIETAS",
+  "titulo": "manos quietas colgando entre las rodillas",
+  "para": "c7 [DOLOR 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de hombre sentado al borde de la cama, manos juntas colgando entre las rodillas, quietas; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. The hands stay still, thumbs rub slowly together, nothing changes. No dialogue.",
+  "nota": "S09 plano 6 · 8,1-10,8 s · pip sobre el a-roll · VIDEO. Función en la ref: segundo error (la hoja de ginkgo sola en la mano: «sólo eso no alcanza») → acá: segundo error = esperar que se vaya solo: manos quietas, sin hacer nada. Pip de manos sobre el a-roll, como en la ref; no repite el objeto (la hoja de ginkgo va en [PRODUCTO]).",
+  "lugar": "al borde de la cama"
+ },
+ {
+  "id": "c7-P08-MEDICA-CONSULTA",
+  "titulo": "consulta con la médica, paciente de espaldas",
+  "para": "c7 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Consultorio: médica argentina 45 años con guardapolvo blanco muestra una hoja a un paciente de espaldas, pelo castaño, sentados frente al escritorio; ella mira al paciente, seria. Plano medio. no text.",
+  "veo": "Handheld shot. The doctor shakes her head slowly while holding the sheet toward the patient. No dialogue.",
+  "nota": "S09 plano 8 · 11,3-14,0 s · insert sobre el a-roll · VIDEO. Función en la ref: «si el médico no encuentra nada» → acá: el que te dijo que te tenés que acostumbrar; médica sigue médica; insert sobre el a-roll.",
+  "lugar": "consultorio"
+ },
+ {
+  "id": "c7-P18-RESIGNADO-CAMA",
+  "titulo": "primer plano del hombre mirando hacia abajo",
+  "para": "c7 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 58 años sentado al borde de la cama de noche, luz del velador, mira hacia abajo, no mira a cámara, resignado. Suéter azul de lana. no text.",
+  "veo": "Handheld shot. He lowers his gaze, presses his lips together and breathes out slowly. No dialogue.",
+  "nota": "S09 plano 18 · 29,8-31,0 s · pantalla completa · VIDEO. Función en la ref: resignación: vuelve a oír el pitido apenas se apaga el aparato → acá: resignación de vivir con esto toda la vida. = MISMA PERSONA DEL A-ROLL (mismo suéter azul, mismo cuarto que P17).",
+  "lugar": "al borde de la cama de noche",
+  "cambia": "primer plano, luz del velador, mira hacia abajo, no mira a cámara, resignado"
+ },
+ {
+  "id": "c7-P30-PACIENTE-ESCUCHA",
+  "titulo": "paciente mira hacia abajo frente a la médica",
+  "para": "c7 [DOLOR 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Consultorio: hombre argentino 58 años de camisa azul oscura, pelo castaño, sentado frente a la médica de espaldas con guardapolvo, mira hacia abajo, resignado. Plano medio. no text.",
+  "veo": "Handheld shot. He looks down, nods slightly and sinks his shoulders. No dialogue.",
+  "nota": "S09 plano 30 · 50,1-51,5 s · pantalla completa · VIDEO. Función en la ref: «con esto tenés que vivir»: el paciente recibe el veredicto → acá: te dijeron que te acostumbres. Otro hombre (no el del a-roll)."
+ },
+ {
+  "id": "c7-P13-COCLEA-VERDE",
+  "titulo": "3D de la cóclea con ondas que se calman",
+  "para": "c7 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cóclea en espiral con ondas verde agua que se vuelven suaves y lentas, fondo oscuro, no text.",
+  "veo": "Push in. The green waves inside the cochlea slow down and soften. No dialogue.",
+  "nota": "S09 plano 13 · 21,5-23,0 s · pantalla completa · VIDEO. Función en la ref: causa/mecanismo del pitido en el oído → acá: «se puede revertir», el zumbido que baja; otra parte del oído y otro color que el P01."
+ },
+ {
+  "id": "c7-P47-FRASCO-MESA",
+  "titulo": "frasco Mentra sobre la mesa",
+  "para": "c7 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra solo sobre una mesa de madera en el living, close-up, el frasco llena medio cuadro, de frente, con una biblioteca desenfocada detrás.",
+  "veo": "Macro static shot. Soft daylight, the bottle stays still. No dialogue.",
+  "nota": "S09 plano 47 · 81,5-84,8 s · pantalla completa · VIDEO. Función en la ref: presenta el producto en su lugar de uso → acá: «para eso está Mentra»; frasco en pantalla completa."
+ },
+ {
+  "id": "c7-P19-HOJA-GINKGO",
+  "titulo": "mano sostiene una hoja de ginkgo",
+  "para": "c7 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de hombre sosteniendo una hoja de ginkgo amarilla entre los dedos; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. The fingers turn the yellow ginkgo leaf slowly. No dialogue.",
+  "nota": "S09 plano 19 · 31,0-33,0 s · pip sobre el a-roll · VIDEO. Función en la ref: ingrediente nombrado («el ginkgo no es inútil») → acá: «tiene ginkgo biloba» (toma sugerida por Gonza: hoja en la mano). Pip sobre el a-roll como en la ref. OTRO ESPACIO"
+ },
+ {
+  "id": "c7-P22-CAPILARES-ROSA",
+  "titulo": "3D de capilares con sangre fluyendo",
+  "para": "c7 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: capilares del oído interno rosa claro con glóbulos rojos fluyendo hacia una zona de tejido apagado que se enciende, fondo oscuro, no text.",
+  "veo": "Push in. Red blood cells flow through the capillaries and the tissue brightens. No dialogue.",
+  "nota": "S09 plano 22 · 34,5-36,8 s · pantalla completa · VIDEO. Función en la ref: mecanismo de la circulación («apoya la circulación») → acá: «le llegue más sangre al oído»."
+ },
+ {
+  "id": "c7-P14-NERVIO-AZUL",
+  "titulo": "3D del nervio auditivo que se apaga",
+  "para": "c7 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo con destellos azul eléctrico que se debilitan camino al cerebro, fondo oscuro, no text.",
+  "veo": "Push in. The electric blue sparks along the nerve fade out gradually. No dialogue.",
+  "nota": "S09 plano 14 · 23,0-25,5 s · pantalla completa · VIDEO. Función en la ref: la señal que el cerebro toma como ruido real → acá: «ese ruido molesto va bajando»; otro sistema (nervio) y otro color."
+ },
+ {
+  "id": "c7-P59-DURMIENDO",
+  "titulo": "mujer durmiendo tranquila",
+  "para": "c7 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 50 años acostada de lado en la cama de día, ojos cerrados, abrazada a la almohada, tranquila, no mira a cámara. no text.",
+  "veo": "Handheld shot. She sleeps peacefully and breathes slowly. No dialogue.",
+  "nota": "S09 plano 59 · 105,2-107,9 s · pantalla completa · VIDEO. Función en la ref: alivio: ya no presta atención al ruido → acá: «a las dos semanas dormís mejor»."
+ },
+ {
+  "id": "c7-P60-SENORA-LEYENDO",
+  "titulo": "señora leyendo tranquila en el sillón",
+  "para": "c7 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 62 años sentada en un sillón del living leyendo un libro, pelo castaño, no mira a cámara, tranquila. no text.",
+  "veo": "Handheld shot. She turns a page and smiles calmly. No dialogue.",
+  "nota": "S09 plano 60 · 107,9-112,8 s · insert sobre el a-roll · VIDEO. Función en la ref: alivio: mira tele sin chequear el oído → acá: «al mes el zumbido afloja muchísimo» (toma de Gonza: señora leyendo tranquila en el sillón). Insert sobre el a-roll."
+ },
+ {
+  "id": "c7-P81-CAMA-TELE-HOMBRE",
+  "titulo": "hombre acostado de noche con la tele prendida",
+  "para": "c7 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 58 años acostado en la cama de noche, la luz de la tele prendida sobre su cara, no mira a cámara, resignado. Suéter azul de lana. no text.",
+  "veo": "Handheld shot. He lies awake, TV light flickering on his face, then closes his eyes. No dialogue.",
+  "nota": "S09 plano 81 · 144,4-145,1 s · pantalla completa · VIDEO. Función en la ref: noche con el aparato prendido para taparlo → acá: «esta noche vas a volver a prender la tele». = MISMA PERSONA DEL A-ROLL (mismo suéter azul). En la ref es una mujer; acá el hombre del a-roll (toma de Gonza: hombre resignado en la cama).",
+  "lugar": "en la cama de noche",
+  "cambia": "hombre argentino 58 años acostado, la luz de la tele prendida sobre su cara, resignado, suéter azul de lana"
+ },
+ {
+  "id": "c7-P82-CONTROL-REMOTO",
+  "titulo": "mano toma el control remoto de noche",
+  "para": "c7 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de hombre acostado de noche tomando el control remoto de la mesita, luz tenue de velador; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. The hand picks up the remote and presses the power button. No dialogue.",
+  "nota": "S09 plano 82 · 145,1-146,4 s · pantalla completa · VIDEO. Función en la ref: el aparato de ruido en primer plano, prendido → acá: la tele que se vuelve a prender (en el a-roll dice «prender la tele»)."
+ },
+ {
+  "id": "c7-P72-MANOS-FRASCO",
+  "titulo": "manos sostienen el frasco Mentra",
+  "para": "c7 [OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de hombre sentado en la cocina sosteniendo el frasco de gotero Mentra frente a una taza de café, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hands tilt the Mentra bottle toward the camera. No dialogue.",
+  "nota": "S09 plano 72 · 131,5-133,9 s · pantalla completa · VIDEO. Función en la ref: producto en las manos del que lo prueba («90 días de prueba») → acá: «así que probalo».",
+  "banco": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+  "banco_desc": "una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c7-P74-DEVUELVE-PAQUETE",
+  "titulo": "persona entrega un paquete al repartidor en el hall",
+  "para": "c7 [OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 55 años de pie en el hall de un edificio entrega un paquete de cartón a un repartidor con gorra; no mira a cámara, tranquilo. no text.",
+  "veo": "Handheld shot. He hands the cardboard box to the courier, who takes it. No dialogue.",
+  "nota": "S09 plano 74 · 135,5-136,4 s · pantalla completa · VIDEO. Función en la ref: devolución del producto («lo mandás de vuelta») → acá: «te vamos a devolver todo el dinero»; puerta de calle de la ref → hall de edificio. Otra persona (no el del a-roll)."
+ },
+ {
+  "id": "c7-P75-BILLETES",
+  "titulo": "manos devuelven billetes sobre fondo negro",
+  "para": "c7 [OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de una persona de pie recibiendo billetes en pesos argentinos que otra mano le entrega, fondo negro; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. One hand passes a few banknotes into the other. No dialogue.",
+  "nota": "S09 plano 75 · 136,4-137,8 s · pantalla completa · VIDEO. Función en la ref: «te devuelven el dinero» → acá: «te vamos a devolver todo el dinero sin excusas»."
+ },
+ {
+  "id": "c7-P87-MUJER-CON-FRASCO",
+  "titulo": "mujer sonriente con el frasco Mentra",
+  "para": "c7 [OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 55 años de pie en la cocina sonriendo con el frasco de gotero Mentra en la mano, el frasco llena medio cuadro, mira a cámara, contenta.",
+  "veo": "Handheld shot. She smiles and lifts the Mentra bottle toward the camera. No dialogue.",
+  "nota": "S09 plano 87 · 150,8-153,6 s · pantalla completa · VIDEO. Función en la ref: cierre con el beneficio del producto (neurona 3D dorada) → acá: persona feliz con el frasco en mano antes del link. El 3D golden se cambia por escena real (no se mezcla con 3D DIGITAL). Cierre antes de la placa."
+ },
+ {
+  "id": "c7-P88-ENDCARD",
+  "titulo": "endcard reciclada",
+  "para": "c7 [OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "S09 plano 88 · 153,6-160,9 s · placa final · ENDCARD RECICLADA. Función en la ref: placa de oferta con producto y botón → acá: la endcard reciclada de Mentra."
+ }
+]

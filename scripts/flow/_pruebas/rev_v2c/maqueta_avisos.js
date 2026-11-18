@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-process.env.MAQ_ESCS = 'avisos-benignos,avisos-apostrofo,avisos-sin-rol-frases,avisos-sorry-iframe,avisos-subida,avisos-subida-pagina,avisos-sin-rol-cuenta,avisos-benignos-limite,avisos-subida-esperando,avisos-listas';   // la lista de «todos» (la lee el arnés)
+process.env.MAQ_ESCS = 'avisos-benignos,avisos-apostrofo,avisos-sin-rol-frases,avisos-sorry-iframe,avisos-subida,avisos-subida-pagina,avisos-sin-rol-cuenta,avisos-benignos-limite,avisos-subida-esperando,avisos-listas,avisos-subida-derechos,avisos-subida-novedades,avisos-subida-desconocido';   // la lista de «todos» (la lee el arnés)
 const src = fs.readFileSync(path.join(__dirname, 'arnes_v2c.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'escenarios_avisos.js'), 'utf8');
 // eslint-disable-next-line no-new-func
 new Function('require', '__filename', '__dirname', 'process', 'module', src)(require, __filename, __dirname, process, module);

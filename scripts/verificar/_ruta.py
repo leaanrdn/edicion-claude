@@ -20,7 +20,18 @@ RAIZ = Path.home() / "Downloads"
 def tanda(nombre):
     """`R64` -> C:/Users/user/Downloads/R64 · una ruta absoluta se respeta tal cual."""
     p = Path(nombre)
-    return p if p.is_absolute() else RAIZ / nombre
+    if p.is_absolute() or (RAIZ / nombre).is_dir():
+        return p if p.is_absolute() else RAIZ / nombre
+    # 07-11: `mapear_pieza.py H70` cortaba «no existe la tanda» con la carpeta real en `H70-LEAN` → el resolvedor común.
+    try:
+        import sys
+        _c = str(Path(__file__).resolve().parents[1] / "comun")
+        if _c not in sys.path:
+            sys.path.insert(0, _c)
+        import tanda_nombre
+        return tanda_nombre.dl_o(nombre)
+    except Exception:
+        return RAIZ / nombre
 
 
 def edit(nom_tanda, pieza):

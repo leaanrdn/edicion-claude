@@ -1573,7 +1573,7 @@
    }
   }
  },
- "FOUNDER-H69-R2-MAS-VENDIDO": {
+ "FOUNDER-H69": {
   "SISTEMA": {
    "hilo": {
     "pasos": 5.9,
@@ -1694,6 +1694,844 @@
     "crudo": 23460091,
     "eq": 3581958,
     "eq_modelo": 3581958
+   }
+  }
+ },
+ "H70": {
+  "EDICION": {
+   "hilo": {
+    "pasos": 2.2,
+    "tokens": 416148.5,
+    "eq": 53833.5,
+    "eq_modelo": 98265.7,
+    "min": 0.2,
+    "directo": 0.4
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 14.5,
+    "tokens": 2146689.0,
+    "eq": 331169.2,
+    "eq_modelo": 606072.4,
+    "min": 3.9,
+    "directo": 6.2
+   },
+   "agentes": {
+    "pasos": 20.3,
+    "tokens": 3036911.2,
+    "eq": 672230.1,
+    "eq_modelo": 672230.1,
+    "min": 6.3,
+    "directo": 10.0
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 37.6,
+    "tokens": 5739368.8,
+    "eq": 912940.6,
+    "eq_modelo": 1720188.1,
+    "min": 6.3,
+    "directo": 18.4
+   },
+   "agentes": {
+    "pasos": 45.2,
+    "tokens": 3841033.4,
+    "eq": 1341477.3,
+    "eq_modelo": 1341477.3,
+    "min": 9.7,
+    "directo": 26.3
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 9.7,
+    "tokens": 1518232.7,
+    "eq": 197304.7,
+    "eq_modelo": 346037.8,
+    "min": 1.3,
+    "directo": 3.9
+   },
+   "agentes": {
+    "pasos": 49.1,
+    "tokens": 6150465.4,
+    "eq": 1577694.0,
+    "eq_modelo": 1577694.0,
+    "min": 13.3,
+    "directo": 32.4
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 10.6,
+    "tokens": 1724348.2,
+    "eq": 262499.6,
+    "eq_modelo": 465286.1,
+    "min": 2.3,
+    "directo": 6.5
+   },
+   "agentes": {
+    "pasos": 86.2,
+    "tokens": 14062762.0,
+    "eq": 1859795.1,
+    "eq_modelo": 1859795.1,
+    "min": 10.9,
+    "directo": 54.8
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 3.1,
+    "tokens": 404181.2,
+    "eq": 54340.0,
+    "eq_modelo": 101431.0,
+    "min": 0.2,
+    "directo": 2.3
+   },
+   "agentes": {
+    "pasos": 11.7,
+    "tokens": 1885847.0,
+    "eq": 333410.5,
+    "eq_modelo": 333410.5,
+    "min": 1.4,
+    "directo": 7.8
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 16.3,
+    "tokens": 2931837.3,
+    "eq": 342052.0,
+    "eq_modelo": 586944.2,
+    "min": 1.6,
+    "directo": 4.3
+   },
+   "agentes": {
+    "pasos": 13.0,
+    "tokens": 2904526.2,
+    "eq": 339197.4,
+    "eq_modelo": 339197.4,
+    "min": 1.6,
+    "directo": 3.8
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 7.0,
+    "tokens": 1185584.5,
+    "eq": 159947.5,
+    "eq_modelo": 283059.8,
+    "min": 1.0,
+    "directo": 1.2
+   }
+  },
+  "_t0": "2026-10-21T12:21",
+  "_t1": "2026-11-06T13:50",
+  "_totales": {
+   "hilo": {
+    "pasos": 101,
+    "crudo": 16066390,
+    "eq": 2314087,
+    "eq_modelo": 4207285
+   },
+   "agentes": {
+    "pasos": 226,
+    "crudo": 31881545,
+    "eq": 6123804,
+    "eq_modelo": 6123804
+   }
+  },
+  "_por_modelo": {
+   "claude-opus-5-5": {
+    "pasos": 101,
+    "crudo": 16066390,
+    "eq": 2314087,
+    "eq_modelo": 4207285
+   },
+   "claude-sonnet-5-5": {
+    "pasos": 226,
+    "crudo": 31881545,
+    "eq": 6123804,
+    "eq_modelo": 6123804
+   }
+  }
+ },
+ "H71": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 48.3,
+    "tokens": 7506151.9,
+    "eq": 1185881.8,
+    "eq_modelo": 2236357.3,
+    "min": 7.3,
+    "directo": 16.4
+   },
+   "agentes": {
+    "pasos": 65.9,
+    "tokens": 5256552.6,
+    "eq": 2158700.8,
+    "eq_modelo": 2158700.8,
+    "min": 19.2,
+    "directo": 42.5
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 5.2,
+    "tokens": 886096.1,
+    "eq": 110432.6,
+    "eq_modelo": 192155.2,
+    "min": 0.7,
+    "directo": 2.9
+   },
+   "agentes": {
+    "pasos": 46.1,
+    "tokens": 5725926.9,
+    "eq": 1879754.6,
+    "eq_modelo": 1879754.6,
+    "min": 20.0,
+    "directo": 23.1
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 0.6,
+    "tokens": 63227.2,
+    "eq": 7822.6,
+    "eq_modelo": 13648.1,
+    "min": 0.0,
+    "directo": 0.3
+   },
+   "agentes": {
+    "pasos": 4.7,
+    "tokens": 552626.0,
+    "eq": 155162.4,
+    "eq_modelo": 155162.4,
+    "min": 0.6,
+    "directo": 2.8
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 10.4,
+    "tokens": 1567094.2,
+    "eq": 232248.5,
+    "eq_modelo": 433715.4,
+    "min": 1.3,
+    "directo": 1.4
+   },
+   "agentes": {
+    "pasos": 19.3,
+    "tokens": 2986350.2,
+    "eq": 687932.6,
+    "eq_modelo": 687932.6,
+    "min": 5.9,
+    "directo": 9.0
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 8.8,
+    "tokens": 1504129.9,
+    "eq": 223933.3,
+    "eq_modelo": 399003.8,
+    "min": 1.7,
+    "directo": 4.3
+   },
+   "agentes": {
+    "pasos": 39.3,
+    "tokens": 6125903.0,
+    "eq": 815887.5,
+    "eq_modelo": 815887.5,
+    "min": 5.5,
+    "directo": 27.7
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 1.5,
+    "tokens": 261616.0,
+    "eq": 44884.6,
+    "eq_modelo": 79847.7,
+    "min": 0.4,
+    "directo": 0.5
+   },
+   "agentes": {
+    "pasos": 8.0,
+    "tokens": 1568094.7,
+    "eq": 213951.7,
+    "eq_modelo": 213951.7,
+    "min": 1.0,
+    "directo": 2.3
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 5.0,
+    "tokens": 931130.5,
+    "eq": 114084.0,
+    "eq_modelo": 199403.1,
+    "min": 0.5,
+    "directo": 4.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 1.1,
+    "tokens": 193611.9,
+    "eq": 23047.1,
+    "eq_modelo": 40047.4,
+    "min": 0.1,
+    "directo": 0.4
+   }
+  },
+  "_t0": "2026-11-06T11:12",
+  "_t1": "2026-11-06T13:50",
+  "_totales": {
+   "hilo": {
+    "pasos": 81,
+    "crudo": 12913058,
+    "eq": 1942334,
+    "eq_modelo": 3594178
+   },
+   "agentes": {
+    "pasos": 183,
+    "crudo": 22215453,
+    "eq": 5911390,
+    "eq_modelo": 5911390
+   }
+  },
+  "_por_modelo": {
+   "claude-sonnet-5-5": {
+    "pasos": 183,
+    "crudo": 22215453,
+    "eq": 5911390,
+    "eq_modelo": 5911390
+   },
+   "claude-opus-5-5": {
+    "pasos": 81,
+    "crudo": 12913058,
+    "eq": 1942334,
+    "eq_modelo": 3594178
+   }
+  }
+ },
+ "H72": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 21.3,
+    "tokens": 3419717.4,
+    "eq": 529059.3,
+    "eq_modelo": 1005766.9,
+    "min": 3.0,
+    "directo": 8.9
+   },
+   "agentes": {
+    "pasos": 28.4,
+    "tokens": 2303842.1,
+    "eq": 884815.1,
+    "eq_modelo": 884815.1,
+    "min": 6.5,
+    "directo": 17.0
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 15.7,
+    "tokens": 2620812.0,
+    "eq": 359154.4,
+    "eq_modelo": 631972.7,
+    "min": 2.6,
+    "directo": 6.4
+   },
+   "agentes": {
+    "pasos": 23.6,
+    "tokens": 2877593.9,
+    "eq": 1107120.0,
+    "eq_modelo": 1107120.0,
+    "min": 13.1,
+    "directo": 13.6
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 15.8,
+    "tokens": 2854549.9,
+    "eq": 375443.9,
+    "eq_modelo": 653890.3,
+    "min": 2.3,
+    "directo": 2.8
+   },
+   "agentes": {
+    "pasos": 23.7,
+    "tokens": 3711838.5,
+    "eq": 478043.3,
+    "eq_modelo": 478043.3,
+    "min": 3.3,
+    "directo": 16.3
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 4.4,
+    "tokens": 677102.2,
+    "eq": 137905.3,
+    "eq_modelo": 269283.5,
+    "min": 1.2,
+    "directo": 1.9
+   },
+   "agentes": {
+    "pasos": 10.3,
+    "tokens": 1416313.7,
+    "eq": 345079.9,
+    "eq_modelo": 345079.9,
+    "min": 3.0,
+    "directo": 4.0
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 8.5,
+    "tokens": 1514701.0,
+    "eq": 188023.8,
+    "eq_modelo": 326591.7,
+    "min": 0.9,
+    "directo": 0.5
+   },
+   "agentes": {
+    "pasos": 4.0,
+    "tokens": 652711.2,
+    "eq": 101187.3,
+    "eq_modelo": 101187.3,
+    "min": 0.4,
+    "directo": 1.3
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 1.2,
+    "tokens": 121088.5,
+    "eq": 83756.4,
+    "eq_modelo": 214661.3,
+    "min": 0.1,
+    "directo": 0.0
+   },
+   "agentes": {
+    "pasos": 1.7,
+    "tokens": 260154.0,
+    "eq": 94132.9,
+    "eq_modelo": 94132.9,
+    "min": 0.1,
+    "directo": 1.3
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 1.0,
+    "tokens": 159426.5,
+    "eq": 21956.2,
+    "eq_modelo": 38634.3,
+    "min": 0.2,
+    "directo": 0.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 1.1,
+    "tokens": 193611.9,
+    "eq": 23047.1,
+    "eq_modelo": 40047.4,
+    "min": 0.1,
+    "directo": 0.4
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 3.0,
+    "tokens": 354811.0,
+    "eq": 47404.0,
+    "eq_modelo": 83863.0,
+    "min": 0.3,
+    "directo": 0.0
+   }
+  },
+  "_t0": "2026-11-06T11:12",
+  "_t1": "2026-11-06T13:51",
+  "_totales": {
+   "hilo": {
+    "pasos": 72,
+    "crudo": 11915820,
+    "eq": 1765750,
+    "eq_modelo": 3264711
+   },
+   "agentes": {
+    "pasos": 92,
+    "crudo": 11222453,
+    "eq": 3010378,
+    "eq_modelo": 3010378
+   }
+  },
+  "_por_modelo": {
+   "claude-sonnet-5-5": {
+    "pasos": 92,
+    "crudo": 11222453,
+    "eq": 3010378,
+    "eq_modelo": 3010378
+   },
+   "claude-opus-5-5": {
+    "pasos": 72,
+    "crudo": 11915820,
+    "eq": 1765750,
+    "eq_modelo": 3264711
+   }
+  }
+ },
+ "H73": {
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 33.8,
+    "tokens": 5037892.4,
+    "eq": 835380.0,
+    "eq_modelo": 1606822.9,
+    "min": 5.2,
+    "directo": 12.5
+   },
+   "agentes": {
+    "pasos": 14.4,
+    "tokens": 1160443.9,
+    "eq": 479387.5,
+    "eq_modelo": 479387.5,
+    "min": 4.0,
+    "directo": 8.2
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 12.7,
+    "tokens": 1861819.7,
+    "eq": 256167.1,
+    "eq_modelo": 449953.7,
+    "min": 1.9,
+    "directo": 6.9
+   },
+   "agentes": {
+    "pasos": 11.3,
+    "tokens": 1224806.8,
+    "eq": 397136.3,
+    "eq_modelo": 397136.3,
+    "min": 3.9,
+    "directo": 4.9
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 10.3,
+    "tokens": 1783448.2,
+    "eq": 270828.7,
+    "eq_modelo": 479908.2,
+    "min": 2.4,
+    "directo": 1.9
+   },
+   "agentes": {
+    "pasos": 5.8,
+    "tokens": 851436.5,
+    "eq": 114048.1,
+    "eq_modelo": 114048.1,
+    "min": 0.8,
+    "directo": 4.2
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 7.9,
+    "tokens": 1188070.4,
+    "eq": 221100.2,
+    "eq_modelo": 414805.2,
+    "min": 2.1,
+    "directo": 3.4
+   },
+   "agentes": {
+    "pasos": 1.0,
+    "tokens": 169238.0,
+    "eq": 38987.2,
+    "eq_modelo": 38987.2,
+    "min": 0.3,
+    "directo": 1.0
+   }
+  },
+  "PDF": {
+   "agentes": {
+    "pasos": 2.0,
+    "tokens": 382729.0,
+    "eq": 46172.4,
+    "eq_modelo": 46172.4,
+    "min": 0.2,
+    "directo": 0.5
+   }
+  },
+  "GUION": {
+   "hilo": {
+    "pasos": 1.0,
+    "tokens": 159426.5,
+    "eq": 21956.2,
+    "eq_modelo": 38634.3,
+    "min": 0.2,
+    "directo": 0.2
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 1.1,
+    "tokens": 193611.9,
+    "eq": 23047.1,
+    "eq_modelo": 40047.4,
+    "min": 0.1,
+    "directo": 0.4
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 1.0,
+    "tokens": 205255.0,
+    "eq": 25684.6,
+    "eq_modelo": 44981.3,
+    "min": 0.1,
+    "directo": 0.0
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 1.1,
+    "tokens": 116854.2,
+    "eq": 21904.5,
+    "eq_modelo": 45305.5,
+    "min": 0.1,
+    "directo": 0.3
+   }
+  },
+  "_t0": "2026-11-06T11:12",
+  "_t1": "2026-11-06T13:49",
+  "_totales": {
+   "hilo": {
+    "pasos": 69,
+    "crudo": 10546378,
+    "eq": 1676068,
+    "eq_modelo": 3120459
+   },
+   "agentes": {
+    "pasos": 34,
+    "crudo": 3788654,
+    "eq": 1075731,
+    "eq_modelo": 1075731
+   }
+  },
+  "_por_modelo": {
+   "claude-sonnet-5-5": {
+    "pasos": 34,
+    "crudo": 3788654,
+    "eq": 1075731,
+    "eq_modelo": 1075731
+   },
+   "claude-opus-5-5": {
+    "pasos": 69,
+    "crudo": 10546378,
+    "eq": 1676068,
+    "eq_modelo": 3120459
+   }
+  }
+ },
+ "H74": {
+  "GUION": {
+   "hilo": {
+    "pasos": 2.5,
+    "tokens": 370797.0,
+    "eq": 62735.3,
+    "eq_modelo": 108097.6,
+    "min": 0.8,
+    "directo": 1.0
+   },
+   "agentes": {
+    "pasos": 5.0,
+    "tokens": 527049.0,
+    "eq": 131331.4,
+    "eq_modelo": 165772.5,
+    "min": 1.0,
+    "directo": 2.5
+   }
+  },
+  "GATES": {
+   "hilo": {
+    "pasos": 57.3,
+    "tokens": 8813457.4,
+    "eq": 1441246.0,
+    "eq_modelo": 2737928.0,
+    "min": 14.3,
+    "directo": 17.8
+   },
+   "agentes": {
+    "pasos": 105.0,
+    "tokens": 15906474.3,
+    "eq": 2592394.9,
+    "eq_modelo": 3981053.6,
+    "min": 22.6,
+    "directo": 73.9
+   }
+  },
+  "BLOQUES": {
+   "hilo": {
+    "pasos": 17.5,
+    "tokens": 2503902.5,
+    "eq": 353153.2,
+    "eq_modelo": 623644.3,
+    "min": 2.8,
+    "directo": 12.5
+   },
+   "agentes": {
+    "pasos": 95.5,
+    "tokens": 13266878.2,
+    "eq": 2337330.9,
+    "eq_modelo": 3643209.7,
+    "min": 20.2,
+    "directo": 56.0
+   }
+  },
+  "PDF": {
+   "hilo": {
+    "pasos": 23.5,
+    "tokens": 4190394.5,
+    "eq": 579093.8,
+    "eq_modelo": 1014929.5,
+    "min": 4.7,
+    "directo": 10.0
+   },
+   "agentes": {
+    "pasos": 116.9,
+    "tokens": 17030716.5,
+    "eq": 2791032.2,
+    "eq_modelo": 4367246.4,
+    "min": 19.6,
+    "directo": 65.9
+   }
+  },
+  "DESCARGA": {
+   "hilo": {
+    "pasos": 4.3,
+    "tokens": 687027.0,
+    "eq": 95553.3,
+    "eq_modelo": 172788.1,
+    "min": 0.6,
+    "directo": 1.3
+   },
+   "agentes": {
+    "pasos": 26.4,
+    "tokens": 3377913.0,
+    "eq": 597710.0,
+    "eq_modelo": 920661.0,
+    "min": 5.7,
+    "directo": 10.3
+   }
+  },
+  "SISTEMA": {
+   "hilo": {
+    "pasos": 161.1,
+    "tokens": 25543778.6,
+    "eq": 4442057.4,
+    "eq_modelo": 8381048.4,
+    "min": 39.6,
+    "directo": 35.1
+   },
+   "agentes": {
+    "pasos": 314.0,
+    "tokens": 56429105.3,
+    "eq": 7874800.4,
+    "eq_modelo": 10252105.2,
+    "min": 70.8,
+    "directo": 59.9
+   }
+  },
+  "OTRO": {
+   "hilo": {
+    "pasos": 63.7,
+    "tokens": 9156789.6,
+    "eq": 1816804.4,
+    "eq_modelo": 3390410.1,
+    "min": 20.9,
+    "directo": 0.0
+   },
+   "agentes": {
+    "pasos": 849.0,
+    "tokens": 161782591.0,
+    "eq": 19674353.9,
+    "eq_modelo": 19693199.3,
+    "min": 134.1,
+    "directo": 0.0
+   }
+  },
+  "EDICION": {
+   "hilo": {
+    "pasos": 290.7,
+    "tokens": 45289562.3,
+    "eq": 6879344.3,
+    "eq_modelo": 12653989.2,
+    "min": 63.7,
+    "directo": 85.7
+   },
+   "agentes": {
+    "pasos": 605.0,
+    "tokens": 73380014.5,
+    "eq": 11423037.0,
+    "eq_modelo": 15965444.9,
+    "min": 143.9,
+    "directo": 419.0
+   }
+  },
+  "REFERENCIAS": {
+   "hilo": {
+    "pasos": 57.5,
+    "tokens": 9457104.0,
+    "eq": 1330685.6,
+    "eq_modelo": 2424119.9,
+    "min": 17.5,
+    "directo": 13.5
+   },
+   "agentes": {
+    "pasos": 11.3,
+    "tokens": 1538618.8,
+    "eq": 231309.4,
+    "eq_modelo": 375903.6,
+    "min": 2.2,
+    "directo": 5.2
+   }
+  },
+  "_t0": "2026-11-07T19:47",
+  "_t1": "2026-11-12T18:18",
+  "_totales": {
+   "hilo": {
+    "pasos": 678,
+    "crudo": 106012813,
+    "eq": 17000673,
+    "eq_modelo": 31506955
+   },
+   "agentes": {
+    "pasos": 2128,
+    "crudo": 343239361,
+    "eq": 47653300,
+    "eq_modelo": 59364596
+   }
+  },
+  "_por_modelo": {
+   "claude-sonnet-5-5": {
+    "pasos": 1355,
+    "crudo": 235305581,
+    "eq": 30086356,
+    "eq_modelo": 30086356
+   },
+   "claude-opus-5-5": {
+    "pasos": 1451,
+    "crudo": 213946592,
+    "eq": 34567617,
+    "eq_modelo": 60785195
    }
   }
  }

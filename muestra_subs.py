@@ -107,8 +107,9 @@ def main(proj, seg, desde, out, negro=False, estilos=None):
         j = {**base, "estilo": est, "root": str(tmp), "broll": {}, "inserts": {}, "title": None}
         for k in ("font", "sub_bord", "sub_shadow", "shadow_style", "karaoke", "karaoke_color", "karaoke_caja"):
             j.pop(k, None)          # el preset manda: si el job viejo traía el campo, pisaba al estilo
-        for k in ("cortes_forzados", "mv_zonas"):
+        for k in ("cortes_forzados", "mv_zonas", "ocultar_sub"):
             j.pop(k, None)          # (07-10) tiempos de la pieza ENTERA: en un tramo recortado apuntan a palabras que no están
+                                    # (05-11) + ocultar_sub: con el tramo corrido a 0 escondía subs que sí van (y la muestra no trae carteles)
         j.pop("presets", None)     # (07-10) con presets subs.py fuerza el estilo `presets`: la muestra compara ESTILOS, no la pieza
         if est.startswith("kbold"):  # kbold = estilo «5» + color de caja de la paleta (nunca "estilo": "kbold")
             j["estilo"] = "5"; j["karaoke_caja"] = est.split("-", 1)[1] if "-" in est else "naranja"

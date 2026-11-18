@@ -448,7 +448,7 @@ const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const fmt = t => { t = Math.max(0, t || 0); const m = Math.floor(t / 60); return m + ":" + (t - m * 60).toFixed(1).padStart(4, "0"); };
 const norm = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, " ");
-const TOPE = 2.2, TOPE_CAM = 2.0, TOL = 0.04, REEL_SEG = 1.5;
+const TOPE = null /* 17-11 (Leandro «si, pasalo», ritmo Magic Clean): sin tope fijo — el techo es el fin de frase */, TOPE_CAM = 2.0, TOL = 0.04, REEL_SEG = 1.5;
 const COLORES = ["blanco", "amarillo", "dorado"];
 const HEX = { blanco: "#FFFFFF", amarillo: "#FFFF00", dorado: "#E09C24" };
 const ALIAS = { u7: "poppins", single: "palabra", "1palabra": "palabra" };
@@ -855,7 +855,7 @@ function avisos() {
   const camina = b => { const x = b.banco && BIDX[b.banco]; return x ? x.cam : /walk|camin|strol/i.test(b.clip); };
   br.forEach(b => {
     const tope = camina(b) ? TOPE_CAM : TOPE;
-    if (dur(b) > tope + TOL) L.push({ id: b.id, t: b.t0, txt: `B-roll de ${dur(b).toFixed(2)} s: pasa el tope de ${tope.toFixed(1)} s${camina(b) ? " (persona caminando)" : ""}` });
+    if (tope != null && dur(b) > tope + TOL) L.push({ id: b.id, t: b.t0, txt: `B-roll de ${dur(b).toFixed(2)} s: pasa el tope de ${tope.toFixed(1)} s${camina(b) ? " (persona caminando)" : ""}` });
     const pto = tramos.find((tr, k) => tr.oracion && tr.finBorde != null && tr.finBorde > b.t0 + 0.05 && tr.finBorde < b.t1 - 0.05);
     if (pto) L.push({ id: b.id, t: b.t0, txt: `B-roll cruza un punto («${pto.texto.split(" ").slice(-3).join(" ")}»)` });
   });
@@ -1647,7 +1647,7 @@ function renderPanel() {
     const b = o.banco && BIDX[o.banco];
     const dur = o.t1 - o.t0, tope = (b ? b.cam : /walk|camin/i.test(o.clip)) ? TOPE_CAM : TOPE;
     const hb = cabecera(P, "broll", "B-roll", `${fmt(o.t0)} – ${fmt(o.t1)} · ${dur.toFixed(2)} s`, o.orig ? (o.cambiado ? "cambiado" : "original") : "nuevo", b ? b.d : o.clip);
-    hb.title = `Tope ${tope.toFixed(1)} s · sobre «${texto}»`;
+    hb.title = (tope != null ? `Tope ${tope.toFixed(1)} s (persona caminando)` : "Sin tope fijo: dura lo que se tarda en decir sus palabras; techo = fin de frase (17-11)") + ` · sobre «${texto}»`;
     if (!b && !o.banco) { const fb = el("span", "cmb", "fuera del banco"); fb.title = "Clip generado para esta pieza: si lo movés, la vista previa muestra su imagen original corrida."; hb.querySelector(".cab-m").prepend(fb); }
     const G = grid(P);
     campo(G, "Se ve como", seg([["full", "Completa"], ["split", "Dividida"], ["insert", "Recuadro"]], o.modo, v => { empujar(); o.modo = v; o.cambiado = true; if (v !== "insert" && o.entrada && o.entrada.tipo === "asienta") o.entrada = { tipo: "corte" }; cambio(); }), { id: "broll-modo", tip: "Pantalla completa · Pantalla dividida · Recuadro" });

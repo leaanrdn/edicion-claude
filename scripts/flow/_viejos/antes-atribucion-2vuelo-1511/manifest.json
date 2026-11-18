@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Cola Flow v2",
+  "description": "B-ROLL FACTORY y UGC IA en Google Flow: el video sólo con Veo 3.1 - Lite [Lower Priority] (×1), las cuentas del perfil con su saldo, ?hl=es, varios a la vez, con puente local. Flow en «es» y en «es-419».",
+  "version": "0.7.2.20",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+y0w1Ne7UqCSrf39KHu92wWO/VuLfqs+DOmtyDTE87iPoq5wE5AzVQ5cuZgranj7QTthIAxWi8BPKzzhHEnS+BvqvlM8xIkSiOD9dS3W99d1MyZt0fRChjeu+Ojwrr+tmg4AFzMzFZxIlc5jnoLpuXaeLn4e2yyN17yygtdh2BK94Z8bYHHiFjOI/xrEf73Eiz/+cW3IK5HYfDBYxGkRqw+J9D3mV1Zx9o8vHCztz7tuoqZKonxxJelkiwlf8xlrznfE5HCVPHMM1B7fwV7Zi/vnXtiu0KxMK5tBE2vuGKOyIDgrczL7pGvFF0N9JBpDGxw6e8TZvF240Fb/Ry9uQIDAQAB",
+  "permissions": ["debugger", "downloads", "storage", "unlimitedStorage", "sidePanel", "notifications", "alarms"],
+  "host_permissions": ["https://flow.google.com/*", "https://flow-content.google/*", "http://127.0.0.1:8790/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://flow.google.com/*"],
+      "js": ["comun.js", "content.js", "mirar.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Cola Flow v2" }
+}

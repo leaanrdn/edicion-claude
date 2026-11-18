@@ -13,7 +13,10 @@ Cómo mide (en texto, sin mirar frames): una pasada de ffmpeg a 54×96 en gris, 
 media por celda. Un cuadro i (o un par i,i+1) es intruso si en alguna celda se aleja de AMBOS
 vecinos (antes y después del hueco) más de SALTO, y en ESA celda los vecinos se parecen (< SALTO/2).
 Un corte de plano normal es un escalón (cambia y se queda): no dispara. La luz de transición es
-una rampa de varios cuadros: tampoco.
+una rampa de varios cuadros: tampoco. (16-11) La celda marcada se confirma POR PÍXEL: si el tramo se
+parece a uno de sus vecinos más que los vecinos entre sí (/PARECIDO), las medias coincidían por
+casualidad (gesto antes de una costura a otra escena, b-roll y sub que cambian a 1 cuadro) → no
+dispara. `test_cuadro_intruso_fp.py`.
 
 ⚠ La LUZ RÁPIDA (`fx_pass`, leak a 2,4×) parpadea SOLA: el asset medido con este mismo script da
 2 «intrusos» en 0,27-0,40 s. Por eso `--luz t1,t2,…` (los tiempos de corte donde `fx_pass` puso
@@ -37,18 +40,42 @@ SALTO = 15.0          # luma 0-255 en la celda; el caso real de lejo1 saltaba ~2
 ESTABLE = SALTO * 0.4  # (17-10) máx. cambio entre los 2 cuadros de cada lado para que el desvío sea «de golpe» (si no, es movimiento)
 CORTE = 40.0           # escalón de luma entre cuadros vecinos que ya es un corte de plano (no rampa de movimiento)
 MAX_LARGO = 2     # cuadros sueltos que cuentan como intruso (más largo ya es un plano)
+# (16-11, HERRAMIENTA B) la media de la celda puede coincidir por casualidad (H72-LEAN ad7: hombre 102 / cocina 105).
+# POR PÍXEL: si el tramo se parece a UNO de sus vecinos más que los vecinos entre sí / PARECIDO → movimiento o dos
+# pasos legítimos pegados, no un intruso. Medido: falsos 1,81 y 3,26 · intrusos reales y fabricados ≤ 1,09.
+PARECIDO = 1.4
 
 
-def cuadros(video):
+def grises(video):
+    """(n, H, W) gris float32 a 54×96."""
     cmd = ["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"fps={FPS},scale={W}:{H},format=gray",
            "-f", "rawvideo", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
-    f = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
-    # 3×3 celdas → (n, 9)
-    return f.reshape(-1, 3, H // 3, 3, W // 3).mean(axis=(2, 4)).reshape(len(f), 9)
+    return np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
 
 
-def intrusos(c):
+def celdas(f):
+    """3×3 celdas → (n, 9) luma media."""
+    return f.reshape(-1, 3, f.shape[1] // 3, 3, f.shape[2] // 3).mean(axis=(2, 4)).reshape(len(f), 9)
+
+
+def cuadros(video):
+    return celdas(grises(video))
+
+
+def _movimiento(px, i, largo, k):
+    """Celda k por píxel: ¿el tramo i…i+largo-1 se parece a un vecino más que los vecinos entre sí / PARECIDO?"""
+    alto, ancho = px.shape[1] // 3, px.shape[2] // 3
+    f, col = divmod(k, 3)
+    cel = lambda j: np.asarray(px[j][f * alto:(f + 1) * alto, col * ancho:(col + 1) * ancho], np.float32)  # noqa: E731
+    a, d = cel(i - 1), cel(i + largo)
+    ta = max(float(np.abs(cel(j) - a).mean()) for j in range(i, i + largo))
+    td = max(float(np.abs(cel(j) - d).mean()) for j in range(i, i + largo))
+    return float(np.abs(a - d).mean()) >= PARECIDO * min(ta, td)
+
+
+def intrusos(c, px=None):
+    """c = (n, 9) de `celdas`; px = los cuadros (n, H, W) para confirmar POR PÍXEL (sin px: criterio viejo, sólo medias)."""
     hall = []
     n = len(c)
     for largo in range(1, MAX_LARGO + 1):
@@ -70,6 +97,10 @@ def intrusos(c):
             if i + largo + 1 < n:
                 s = np.abs(despues - c[i + largo + 1])
                 d[(s > ESTABLE) & (s < CORTE)] = 0
+            if px is not None:
+                for kk in np.flatnonzero(d > SALTO):
+                    if _movimiento(px, i, largo, int(kk)):
+                        d[kk] = 0
             k = int(np.argmax(d))
             if d[k] > SALTO:
                 hall.append((i, largo, k, antes[k], tramo[0][k], despues[k]))
@@ -93,7 +124,8 @@ def main():
     videos = [v for a in args for v in (sorted(a.glob("*.mp4")) if a.is_dir() else [a])]
     malos = 0
     for v in videos:
-        hs = [h for h in intrusos(cuadros(v))
+        px = grises(v)
+        hs = [h for h in intrusos(celdas(px), px)
               if not any(t - 0.3 <= h[0] / FPS <= t + 0.8 for t in luz)]
         print(f"{'!!' if hs else 'OK'} {v.name}: {len(hs)} intruso(s)")
         for i, largo, k, a, x, d in hs:

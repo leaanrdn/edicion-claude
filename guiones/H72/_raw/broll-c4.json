@@ -1,0 +1,82 @@
+[
+ {
+  "id": "c4-P02-3D-NERVIO-AUDITIVO",
+  "titulo": "3D del nervio auditivo con impulsos celestes que se aquietan",
+  "para": "c4 [PRODUCTO 1/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo con impulsos eléctricos celestes viajando fuerte hacia el cerebro, fondo oscuro. no text.",
+  "veo": "Push in. Light-blue electric pulses race along the auditory nerve, then slow down and fade out. No dialogue.",
+  "nota": "PR07 plano 2 · 15,9-19,7 s · pantalla completa · VIDEO. Función en la ref: mecanismo 3D que explica qué hace el activo en el cuerpo (entra con fundido, tras la primera explicación del médico) → acá: el zumbido que se puede revertir (el nervio auditivo dispara sin parar y se aquieta). La ref dura 3,75 s: en edición se corta al tope (≤ 2,2 s). Sin texto: el subtítulo va en edición.",
+  "banco": "oido/cerebro-nervio/r66-c3_blue-glow-travels-along-nerve.mp4",
+  "banco_desc": "Una animación médica en 3D muestra impulsos eléctricos azules viajando a través del nervio auditivo desde la cóclea hacia el tronco encefálico.",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c4-P04-3D-SUBLINGUAL",
+  "titulo": "3D sublingual, las gotas rosas bajo la lengua",
+  "para": "c4 [PRODUCTO 2/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte lateral de la lengua con gotas rosas que se absorben en el tejido de abajo, fondo oscuro. no text.",
+  "veo": "Push in. Pink droplets slowly spread and soak into the tissue under the tongue. No dialogue.",
+  "nota": "PR07 plano 4 · 25,8-29,8 s · pantalla completa · VIDEO. Función en la ref: segundo 3D del mecanismo, cómo actúa el activo (entra seco, entre dos tramos del médico) → acá: cómo actúa Mentra, «no lo tapa, lo va bajando» (sublingual; la pipeta no entra a la boca; gotas rosas). 3D distinto del P02 (otra parte, otro color). La ref dura 4 s: en edición se corta al tope (≤ 2,2 s). Sin texto.",
+  "banco": "sublingual/3d/r64-c4_viaje-lengua-vaso-coclea.mp4",
+  "banco_desc": "Se observa una sección transversal macroscópica de tejido bajo la lengua.",
+  "banco_dur": 5.0
+ },
+ {
+  "id": "c4-P06-DESPERTADOR-0315",
+  "titulo": "despertador digital sobre la mesa de luz marcando 03:15",
+  "para": "c4 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de un despertador digital sobre la mesa de luz, en el dormitorio de noche, cama de sábanas blancas y mesa de luz, el visor rojo marca 03:15, un vaso de agua al lado. no text.",
+  "veo": "Macro static shot. The red digits glow steady in the dark while a hand slowly reaches toward the clock. No dialogue.",
+  "nota": "PR07 plano 6 · 35,3-37,0 s · pantalla completa · VIDEO. TOMA del cliente: «despertador 03:15». Función en la ref: momento del dolor nocturno (hombre acostado despierto en la madrugada, 1,75 s) → acá: lo primero que te falta es el sueño, despertarte de madrugada. Choque: la ref es una persona acostada, el cliente pide el despertador: manda el cliente (la persona acostada va en P07). Los números 03:15 son del visor del objeto, no un cartel (ver TEXTO EN B-ROLL DECLARADO en aroll-c4.md).",
+  "lugar": "en el dormitorio de noche, cama de sábanas blancas y mesa de luz"
+ },
+ {
+  "id": "c4-P07-HOMBRE-NOCHE-OREJA",
+  "titulo": "hombre acostado de perfil despierto con las manos en la oreja",
+  "para": "c4 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de hombre argentino 52 años acostado de perfil, en el dormitorio de noche, cama de sábanas blancas y mesa de luz, las manos junto a la oreja; no mira a cámara, agobiado. no text.",
+  "veo": "Handheld shot. He presses both hands against his ear, winces and turns his head on the pillow. No dialogue.",
+  "nota": "PR07 plano 7 · 37,0-39,9 s · pantalla completa · VIDEO. Función en la ref: la persona que sufre de noche, acostado de perfil, manos en la cabeza (sueño que no llega) → acá: el pitido que no te deja dormir, «lo primero que te falta es el sueño». Mismo encuadre de la ref (persona, cara, perfil, luz cálida tenue). Es otro hombre que el médico.",
+  "lugar": "en el dormitorio de noche, cama de sábanas blancas y mesa de luz",
+  "cambia": "hombre acostado de perfil con las manos junto a la oreja, agobiado, sin despertador a la vista"
+ },
+ {
+  "id": "c4-P11-3D-CEREBRO-ZUMBIDO",
+  "titulo": "3D del cerebro con la zona auditiva verde que se apaga de a poco",
+  "para": "c4 [PRODUCTO 3/4]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cerebro translúcido dentro de una cabeza de perfil, con la zona auditiva brillando verde intenso, fondo oscuro. no text.",
+  "veo": "Push in. The green glow over the auditory area slowly dims until the brain looks calm. No dialogue.",
+  "nota": "PR07 plano 11 · 56,4-57,5 s · pantalla completa · VIDEO. Función en la ref: 3D de cabeza y cerebro con luces (el activo llega al cerebro; 1,2 s) → acá: el silencio, «al mes el zumbido afloja muchísimo» (la zona que suena se apaga). 3D distinto de P02 y P04 (otra parte, color verde). Sin texto."
+ },
+ {
+  "id": "c4-P09-3D-PERSONA-ALIVIADA",
+  "titulo": "personaje 3D animado sentado en una silla que suelta los hombros aliviado",
+  "para": "c4 [PRODUCTO 4/4]",
+  "tramo": "es la calma, que vuelve",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d estilo Pixar: hombre animado de 55 años, pelo castaño y barba corta, sentado en una silla de madera con hombros tensos y ceño fruncido, mira a cámara; fondo gris claro liso. no text.",
+  "veo": "Push in. He exhales, his shoulders drop and a relieved smile appears. No dialogue.",
+  "nota": "PR07 plano 9 · 44,3-50,5 s · pantalla completa · VIDEO. TOMA del cliente: «persona 3D aliviada». Función en la ref: personaje Pixar sentado de frente que encarna el miedo/tensión que cuenta el médico → acá: la calma que vuelve (el mismo personaje pasa de tenso a aliviado). Mismo encuadre de la ref: plano entero sentado en silla, fondo liso claro, piso de madera. La ref dura 6,25 s: en edición se corta al tope (≤ 2,2 s) tomando el tramo de alivio. En la ref el personaje tiene canas: acá castaño."
+ },
+ {
+  "id": "c4-P15-PAREJA-65-DURMIENDO",
+  "titulo": "pareja de 65 durmiendo abrazados en la cama",
+  "para": "c4 [PRODUCTO 4/4]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio: hombre y mujer argentinos de 65 años acostados durmiendo abrazados en su cama de noche; no miran a cámara, serenos. Los dos con pelo castaño. Luz de velador. no text.",
+  "veo": "Handheld shot. They breathe slowly asleep, her head resting on his shoulder. No dialogue.",
+  "nota": "PR07 plano 15 · 81,3-86,3 s · pantalla completa · VIDEO. TOMA del cliente: «pareja de 65 durmiendo». Función en la ref: resultado de quien lo toma, la pareja tranquila y cercana en la cama, de noche (5 s) → acá: la calma que vuelve, dormir de corrido al lado de tu pareja. Mismo encuadre (dos personas en cama, cámara a un costado, luz cálida de velador). La ref dura 5 s: en edición se corta al tope (≤ 2,2 s). Sin canas: castaño."
+ }
+]

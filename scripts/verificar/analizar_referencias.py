@@ -64,18 +64,21 @@ def _dlx(n, estricto=False):
     return _TN.dl_o(n, estricto)
 
 
+# (15-11 H77) TODO lo que el pipeline importa, también lo que se importa tarde: transnetv2_pytorch (limites_plano, etapa
+# «cortes»). Con sólo cv2/truststore/whisper, Python312 pasaba el chequeo y las refs caían todas en cortes (IMPREVISTOS 24-10).
+REQUISITOS = ("cv2", "truststore", "whisper", "transnetv2_pytorch")
+
+
 def _reejecutar_si_falta():
-    try:
-        import cv2, truststore, whisper  # noqa: F401,E401
+    import importlib.util
+    if all(importlib.util.find_spec(m) is not None for m in REQUISITOS):
         return
-    except ImportError:
-        pass
     for py in (RAIZ / ".venv-voz" / "Scripts" / "python.exe", Path(r"C:\Program Files\Python312\python.exe")):
         if py.exists() and str(py).lower() != str(Path(sys.executable)).lower():
             r = subprocess.run([str(py), str(Path(__file__).resolve()), *sys.argv[1:]],
                                env={**os.environ, "PYTHONUTF8": "1"})
             sys.exit(r.returncode)
-    sys.exit("ningún Python con cv2 + whisper + truststore (usar .venv-voz/Scripts/python.exe)")
+    sys.exit(f"ningún Python con {' + '.join(REQUISITOS)} (usar .venv-voz/Scripts/python.exe)")
 
 
 if __name__ == "__main__":
@@ -461,11 +464,23 @@ def tramos_de(planos):
     return out
 
 
+def _analisis_mod(nombre):
+    """`scripts/analisis/<nombre>.py` (habla_camara, espacios) sin depender del orden de sys.path."""
+    p = str(RAIZ / "scripts" / "analisis")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    return __import__(nombre)
+
+
 def formato_de(d):
     pl, dur = d["planos"], max(d["dur_s"], 0.1)
     tt = lambda f: sum(p["t1"] - p["t0"] for p in pl if f(p))  # noqa: E731
     aroll = tt(lambda p: p["quien"] == "aroll") / dur
-    habla = tt(lambda p: p["quien"] == "aroll" or p.get("tipo_imagen") == "habla_a_camara") / dur
+    hc = d.get("habla_camara")
+    if hc:   # 07-11: MEDIDO (boca + mirada/yaw, habla_camara.py); «quien == aroll» perdía 189 de 298 planos que hablan
+        habla = hc["pct"]["habla_a_camara"] + hc["pct"]["habla_sin_mirar"]
+    else:
+        habla = tt(lambda p: p["quien"] == "aroll" or p.get("tipo_imagen") == "habla_a_camara") / dur
     comp = {c: tt(lambda p, c=c: p["composicion"] == c) / dur for c in ("split_h", "split_v", "insert", "pip", "apilado")}
     tipos = {}
     for p in pl:
@@ -483,6 +498,8 @@ def formato_de(d):
     else:
         f = f"VO sobre b-roll ({top})"
     hv = "HABLA en cuadro" if habla >= 0.5 else (f"habla {habla:.0%} / resto VO" if habla >= 0.1 else "VO (no habla en cuadro)")
+    if hc:
+        hv = _analisis_mod("habla_camara").formato(hc)
     return f, hv, aroll
 
 
@@ -595,6 +612,10 @@ def escribir_md(r, d, piloto, ocr_txt, words, dud=None):
                     txt.append(e["texto"])
             otros.append(f"endcard {p['t0']:.1f}-{p['t1']:.1f}: {p.get('desc', '')[:60]}" + (f" · textos «{' / '.join(txt)[:90]}»" if txt else ""))
             break
+    if d.get("habla_camara"):          # 07-11: habla a cámara MEDIDO + mismo espacio entre planos
+        otros.append(_analisis_mod("habla_camara").linea_md(d["habla_camara"]))
+    if d.get("espacios") is not None:
+        otros.append(_analisis_mod("espacios").linea_md(d["espacios"]))
     mu = d.get("_musica") or {}
     otros.append("música: " + ("SÍ" if d.get("musica") else "no" if d.get("musica") is False else "sin medir")
                  + (" (PARCIAL)" if mu.get("parcial") else "") + (f" · {mu['cancion']}" if mu.get("cancion") else ""))
@@ -620,8 +641,11 @@ def escribir_md(r, d, piloto, ocr_txt, words, dud=None):
     L.append("planos (t · quien·composición·imagen·medio · frase):")
     cupo = max(MD_MAX - len(L) - len(otros) - len(cola) - 1, 3)
     for t0, t1, p, n in filas[:cupo]:
+        sig = {"habla_a_camara": "HC", "habla_sin_mirar": "HP", "mira_sin_hablar": "MC"}.get(
+            (p.get("habla_camara") or {}).get("modo")) if n == 1 else None
         L.append(f"{t0:6.1f}-{t1:6.1f} {p['quien']}·{p['composicion']}·{p.get('tipo_imagen')}·{p.get('medio') or '?'}"
                  + (f" ×{n}" if n > 1 else "") + (" B/N" if p.get("bn") else "")
+                 + (f" ·{sig}" if sig else "") + (f" ·{p['espacio']}" if n == 1 and p.get("espacio") else "")
                  + f" «{dicho(words, t0, t1, 60)}»")
     if len(filas) > cupo:
         L[-1] += f"   (+{len(filas) - cupo} filas más en el .json)"
@@ -713,6 +737,41 @@ def construir_subtitulo(s, est, dur):
             "y_centro": s.get("y_centro"), "altura_fija": s.get("altura_fija"), "h_letra": s.get("h_letra"),
             "fuente_pos": "eventos_video", "n_obs": s.get("n_obs"),
             "tramos": [{"t0": 0.0, "t1": round(dur, 2), "y": s.get("y_centro")}]}
+
+
+def planos_para_espacios(SG, d):
+    """Planos de `b_clasif.json` con el `tipo_imagen` de Gemma (`espacios.sin_lugar()`: placa fuera; 3D/ilustración
+    fuera sólo si son anatómicos — 07-11 v2, una escena animada con lugar se compara)."""
+    clasif = SG.jload(d / "b_clasif.json")["clasif"]
+    gp = (SG.jload(d / "gemma.json").get("planos") or []) if (d / "gemma.json").exists() else []
+    return [dict(t0=round(c["t0"], 3), t1=round(c["t1"], 3), quien=c["quien"],
+                 tipo_imagen=(gp[i] if i < len(gp) else {}).get("tipo_imagen")) for i, c in enumerate(clasif)]
+
+
+def aplicar_habla_y_espacios(SG, dd, d, video, dur, words, log, ref=""):
+    """07-11 (Leandro: «que el sistema identifique cuando la persona hable a cámara» + «misma escenografía entre
+    planos»): `habla_camara` por plano + resumen (`habla_camara.py`, CPU, caché b_boca/b_clasif) y `espacio` por plano
+    + `espacios` (`espacios.py`, de la caché de la etapa E). Sin caché → sin el campo (el .md no lo inventa)."""
+    try:
+        HC = _analisis_mod("habla_camara")
+        cuadros, combos = HC.cargar_cache(d)
+        if cuadros is not None:
+            HC.aplicar(dd["planos"], cuadros, words, combos if combos and len(combos) == len(dd["planos"]) else None)
+            dd["habla_camara"] = HC.resumen(dd["planos"], dd["dur_s"])
+            for p in dd["planos"]:
+                if p.get("_desc_derivada"):
+                    p["desc"] = SG.descripcion(p)
+    except Exception as e:  # noqa: BLE001
+        log(f"[{ref}] habla_camara FALLO: {str(e)[:200]}")
+    try:
+        ES = _analisis_mod("espacios")
+        res = ES.calcular(video, d / "ocr_denso.json", dd["planos"], dur, d)
+        if res is not None:
+            ES.aplicar(dd["planos"], res)
+            dd["espacios"] = res
+    except Exception as e:  # noqa: BLE001
+        log(f"[{ref}] espacios FALLO: {str(e)[:200]}")
+    return dd
 
 
 def run_sin_gemini(a, tanda, refs_dir, an, refs, log, t_ini):
@@ -864,6 +923,36 @@ def run_sin_gemini(a, tanda, refs_dir, an, refs, log, t_ini):
             if any(x["ref"] == r.stem for x in entradas) and not r.error:
                 r.t["V"], r.estado["V"] = round(SG.jload(w / r.stem / "gemma.json")["_meta_banco_c"]["segundos_total_ref"], 1), "ok"
 
+    # E — ESPACIOS (07-11): el FONDO de cada par de planos (sin persona ni textos) → mismo lugar. GPU (YOLO + SigLIP),
+    # UNA carga para las refs sin caché. Una falla NO tira la ref: sigue sin `espacios` (el .md no lo inventa).
+    t_e = time.time()
+    try:
+        ES = _analisis_mod("espacios")
+        pend = []
+        for r in refs:
+            if r.error:
+                continue
+            d = w / r.stem
+            if forzar:
+                (d / "espacios_pares.npz").unlink(missing_ok=True)
+            if ES.calcular(r.video, d / "ocr_denso.json", planos_para_espacios(SG, d), r.dur, d) is None:
+                pend.append(r)
+        if pend:
+            from scripts.comun.gpu_lock import gpu
+            with gpu("espacios " + ",".join(r.stem for r in pend)):
+                modelos = ES.cargar_modelos()
+                for r in pend:
+                    t1 = time.time()
+                    d = w / r.stem
+                    ES.calcular(r.video, d / "ocr_denso.json", planos_para_espacios(SG, d), r.dur, d, modelos, r.stem)
+                    r.t["E"], r.estado["E"] = round(time.time() - t1, 1), "ok"
+                del modelos
+                import torch
+                torch.cuda.empty_cache()
+        log(f"[E] espacios: {len(pend)} refs calculadas en {time.time() - t_e:.0f}s")
+    except Exception as e:  # noqa: BLE001
+        log(f"[E] FALLO (sigue sin espacios): {str(e)[:200]}\n{traceback.format_exc()[-600:]}")
+
     for r in refs:                 # los .md necesitan la transcripción (T corre en su hilo)
         sems["tr_evt"][r.stem].wait()
     t_m, nota_m, medidas = hacer_musica(a, tanda, refs_dir, refs, log)
@@ -896,6 +985,7 @@ def run_sin_gemini(a, tanda, refs_dir, an, refs, log, t_ini):
         dd["musica"] = bool(mu["musica"]) if mu else None
         if mu:
             dd["_musica"] = {k: mu.get(k) for k in ("parcial", "cancion", "fraccion_con_musica") if k in mu}
+        aplicar_habla_y_espacios(SG, dd, d, r.video, r.dur, palabras_de(r), log, r.stem)
         dud = SG.dudosos(dd)
         dd["_meta"]["n_dudosos"], dd["_meta"]["dudosos"] = len(dud), dud
         dd["_meta"]["gemini"] = {"llamadas_video": 0, "llamadas_imagenes": 0}

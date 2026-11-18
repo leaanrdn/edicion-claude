@@ -17,14 +17,22 @@ explícito (`--modo placa` o `"modo": "placa"` en el spec), y sólo tiene sentid
 NO son 9:16 (si se pide `placa` con una fuente de video, se corta con error: soportar el blur de
 fondo por-frame no está implementado y no hace falta — un video ya recortado a 9:16 no lo necesita).
 
-    python scripts/componer/insert_pantalla_completa.py <edit/> <specs.json> [--aplicar] [--modo placa]
+    python scripts/componer/insert_pantalla_completa.py <edit/> <specs.json> [--aplicar] [--modo placa] [--kenburns 1.08]
 
-specs.json: [{"src": "ruta/imagen_o_video.png|mp4", "t0": 2.34, "t1": 6.98, "modo": "cover"}, ...]
+specs.json: [{"src": "ruta/imagen_o_video.png|mp4", "t0": 2.34, "t1": 6.98, "modo": "cover", "kenburns": 1.08}, ...]
 - `src` puede ser imagen (.png/.jpg/.jpeg/.webp) o video (.mp4/.mov/.webm/.m4v); se detecta por
   extensión. Un video de `src` se toma TAL CUAL desde su propio inicio (frame 0) — si hace falta
   otro tramo del video fuente, recortarlo antes con ffmpeg y pasar ya el clip final.
 - `t0`/`t1`: dónde vive el insert en el TIMELINE DE `edit/av_nosubs.mp4` (no en la fuente).
 - `modo` por spec pisa el `--modo` global; default `cover` para ambos tipos.
+- `kenburns` (17-11, XCEPTION «edicion» P5a, técnica I05 — fichas 20 R7/R8, 25 R4): SÓLO IMAGEN. Zoom lento centrado: entra en
+  corte seco a 1,00 (el cuadro de siempre) y crece LINEAL hasta la escala FINAL pedida, que se alcanza EXACTA en el último
+  cuadro del insert (medido en las refs: 100→108 % en 3 s, 5–10 % por plano de 3–5 s, «lento y continuo» = sin ease).
+  `1.08` = escala final (>1, ≤ 1,3) · `true` = 1.08 (el default medido) · `false`/`0`/sin clave = imagen FIJA (byte-igual a
+  antes). `--kenburns F` = para todas las imágenes sin clave propia (la del spec manda, como `modo`). Sobre un VIDEO corta con
+  error (como `placa`). Va sobre la placa ya armada (cover o placa). El sub no se mueve: este paso es ANTES de subs.
+  Forma copiada del zoom lento de `insert_oido.py::hacer_mp4` (zoompan al doble de resolución). Test:
+  `scripts/verificar/test_kenburns_insert.py` (escala medida sobre los cuadros + golden framemd5 sin la clave).
 Rutas de `src` relativas se resuelven contra la carpeta pasada como primer argumento (o su padre).
 
 Sin --aplicar: escribe `edit/av_nosubs_coninsert.mp4` para revisar. Con --aplicar: además dejá el
@@ -32,6 +40,7 @@ original en `edit/av_nosubs_preinsert.mp4` (si no existía ya — no lo pisa en 
 pone el resultado en `edit/av_nosubs.mp4`, listo para `editar.py --desde subs`.
 """
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -40,6 +49,9 @@ from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
 VIDEO_EXT = {".mp4", ".mov", ".webm", ".m4v", ".avi", ".mkv"}
+KENBURNS_DEFAULT = 1.08   # I05 medido (20 R7/R8: 100→108 % en 3 s; 25 R4: ≈5 % en 4 s) — `"kenburns": true`
+KENBURNS_MAX = 1.3        # techo de cordura: la regla medida es 5–10 % por plano
+KENBURNS_COLA = 6         # cuadros de más (no se ven: el enable corta en t1), como el `+0.2` del loop de la imagen fija
 
 
 def run(cmd):
@@ -103,6 +115,41 @@ def cover_image(src_path, out_path):
     im.save(out_path)
 
 
+def kenburns_valor(v):
+    """`kenburns` del spec/CLI → escala final (float) o None (= imagen fija, lo de siempre). Valor inválido → sys.exit."""
+    if v is None or v is False or v == 0:
+        return None
+    if v is True:
+        return KENBURNS_DEFAULT
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        sys.exit(f"!! kenburns = {v!r}: tiene que ser la escala FINAL (p. ej. 1.08), true o false")
+    if not 1.0 < f <= KENBURNS_MAX:
+        sys.exit(f"!! kenburns = {f}: tiene que ser la escala FINAL, > 1 y ≤ {KENBURNS_MAX} (I05: 1.05–1.10; default "
+                 f"{KENBURNS_DEFAULT})")
+    return f
+
+
+def cuadros_ventana(t0, t1):
+    """Primer y último cuadro (30 fps) que muestra `enable='between(t,t0,t1)'` con los t0/t1 tal como se escriben (.4f)."""
+    a, b = round(t0, 4) * FPS, round(t1, 4) * FPS
+    return math.ceil(a - 1e-6), math.floor(b + 1e-6)
+
+
+def kenburns_mp4(png, out_mp4, n, escala_final):
+    """Ken Burns de la placa 1080x1920 ya armada (cover o placa) → mp4 de n + KENBURNS_COLA cuadros a 30 fps: zoom centrado
+    LINEAL, cuadro 0 = 1,00 y cuadro n-1 = `escala_final` EXACTA. Forma copiada de `insert_oido.py::hacer_mp4` (zoompan sobre
+    la imagen al doble de resolución, centrado), salvo la recta: allá `on/n` termina en 1+0,08·(n-1)/n; acá `on/(n-1)`.
+    Medido (test_kenburns_insert): error ≤ 0,3 px de ancho por cuadro, centro ±0,5 px."""
+    m = n + KENBURNS_COLA
+    vf = (f"scale={2 * W}:{2 * H},"
+          f"zoompan=z='1+{escala_final - 1:.6f}*on/{max(1, n - 1)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          f":d={m}:s={W}x{H}:fps={FPS},format=yuv420p")
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(png), "-vf", vf, "-frames:v", str(m),
+         "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-an", str(out_mp4)])
+
+
 def main():
     a = sys.argv[1:]
     aplicar = "--aplicar" in a
@@ -112,6 +159,11 @@ def main():
     if "--modo" in a:
         i = a.index("--modo")
         modo_global = a[i + 1]
+        del a[i:i + 2]
+    kb_global = None
+    if "--kenburns" in a:
+        i = a.index("--kenburns")
+        kb_global = a[i + 1]
         del a[i:i + 2]
     edit = Path(a[0]).resolve()
     specs = json.loads(Path(a[1]).read_text(encoding="utf-8"))
@@ -156,9 +208,13 @@ def main():
             sys.exit(f"!! no existe la fuente del insert: {src}")
         t0, t1 = float(sp["t0"]), float(sp["t1"])
         modo = sp.get("modo", modo_global)
+        kb = kenburns_valor(sp.get("kenburns", kb_global))
         idx = 1 + k
 
         if es_video(src):
+            if "kenburns" in sp and kb:
+                sys.exit(f"!! insert {k}: kenburns es SÓLO para imágenes ({src.name} es VIDEO): sacá la clave o pasá "
+                          f"una imagen (I05 = foto fija con zoom lento)")
             if modo == "placa":
                 sys.exit(f"!! insert {k}: modo 'placa' no está soportado para fuente de VIDEO "
                           f"({src.name}) — un video ya viene recortado a 9:16, no hace falta "
@@ -186,6 +242,21 @@ def main():
                 placa(src, png)
             else:
                 cover_image(src, png)
+            if kb:
+                # Ken Burns: el cuadro i del mp4 cae en el cuadro k0+i del timeline (itsoffset = k0/30, redondeado HACIA
+                # ABAJO al µs: nunca después del cuadro k0) → 1,00 en el 1.er cuadro visible y `kb` en el último (k1).
+                k0, k1 = cuadros_ventana(t0, t1)
+                n = max(1, k1 - k0 + 1)
+                mp4 = tmp / f"kenburns{k}.mp4"
+                kenburns_mp4(png, mp4, n, kb)
+                ins += ["-itsoffset", f"{math.floor(k0 * 1e6 / FPS) / 1e6:.6f}", "-an", "-i", str(mp4)]
+                fc.append(f"[{idx}:v]format=yuv420p,setsar=1[im{k}]")
+                fc.append(f"[{cur}][im{k}]overlay=0:0:eof_action=pass:"
+                           f"enable='between(t,{t0:.4f},{t1:.4f})'[o{k}]")
+                cur = f"o{k}"
+                print(f"  insert {k}: {src.name} (imagen, {modo}, Ken Burns 1,00→{kb:.3f} lineal en {n} cuadros "
+                      f"{k0}..{k1}) -> pantalla completa {t0:.2f}-{t1:.2f}s ({t1 - t0:.2f}s) · {mp4}")
+                continue
             ins += ["-itsoffset", f"{t0:.3f}", "-loop", "1", "-framerate", str(FPS),
                     "-t", f"{t1 - t0 + 0.2:.3f}", "-i", str(png)]
             fc.append(f"[{idx}:v]format=yuv420p,setsar=1[im{k}]")

@@ -1,0 +1,16 @@
+{
+  "fecha": "07-11",
+  "quien": "Leandro",
+  "cita": "si existen diferencias entre planos de un mismo espacio, debes promptear también esas diferencias, como por ejemplo personas, objetos, objetos en el fondo/espacio, etc. · si la persona u objeto está en otro lugar, mirando/perfilado en otra dirección, etc. (ej. S05 P88 y P90, E5)",
+  "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+  "reglas_seccion": "## ⛔⛔ Réplica: HABLA A CÁMARA medido + MISMO ESPACIO entre planos → mismo lugar en los prompts (07-11)",
+  "reglas_texto": "(07-11, Leandro) **Mismo espacio NO es misma imagen: lo que CAMBIA entre planos también se promptea.** Cada prompt de un espacio repite el lugar con las mismas palabras y además dice lo que ESE plano tiene distinto: quién está (personas, cuántas), DÓNDE está dentro del lugar (sentada en el sofá / recostada / de pie junto a la ventana), hacia dónde mira o si está de perfil/de espaldas, la postura, los objetos en mano o sobre el cuerpo y los objetos del fondo que aparecen, faltan o cambian. Los elementos fijos del fondo se nombran sólo si SE VEN en ese plano (un primer plano no arrastra el monitor del plano general); todo dentro del tope de 40 palabras. La entrada de b-roll suma `\"cambia\"` (lo distinto del 1.er plano del espacio, con las MISMAS palabras que su `nanobanana`; «nada» si de verdad no cambia); el 1.er plano del espacio no lo lleva. Ejemplo S05 E5 (living): P88 «sentada derecha, de frente, sosteniendo con las dos manos una almohadilla térmica naranja en el cuello» · P90 «recostada hacia atrás en el sofá, cabeza inclinada, ojos cerrados, masajeador cervical gris en el cuello». Para comparar: `scripts/verificar/hoja_espacios_todos.py <Downloads/X> <ref> --por-espacio` (una imagen por espacio, sus planos uno al lado del otro). Gate `planos_vs_prompts.py` (en qa_reno): aviso si falta `cambia`, si el prompt no dice lo declarado en `cambia`, o si dos prompts de planos distintos del mismo espacio son casi iguales sin el lugar (≥ 0,90).",
+  "skills": ["prompteo", "renovacion"],
+  "skill_texto": "Mismo espacio en la ref ≠ misma imagen: cada prompt repite el lugar con las mismas palabras Y dice lo que ESE plano cambia (quién está, dónde está dentro del lugar, hacia dónde mira/de perfil, postura, objetos en mano y del fondo que aparecen/faltan); la entrada declara `\"cambia\"` → reglas/PROMPTS-E-IMAGENES.md § MISMO ESPACIO.",
+  "recordatorio": "07-11 réplica: mismo espacio ≠ misma imagen → cada prompt dice lo que su plano CAMBIA (quién, dónde está en el lugar, hacia dónde mira/de perfil, objetos en mano y del fondo); entrada con `\"cambia\"`; comparar con `hoja_espacios_todos.py --por-espacio` → reglas/PROMPTS-E-IMAGENES.md § MISMO ESPACIO.",
+  "imprevisto": {
+    "sintoma": "(COORDINADOR) Réplica: planos del MISMO espacio con persona en otra postura/lugar, mirando a otro lado u otro objeto (S05 P88 almohadilla térmica sentada · P90 masajeador recostada) podían salir con prompts que sólo repiten el lugar",
+    "causa": "la regla 07-11 pedía las mismas palabras de lugar y los mismos elementos del fondo, nada sobre lo que cambia",
+    "accion": "regla + campo `cambia` en la entrada; `planos_vs_prompts` avisa si falta, si el prompt no lo dice o si 2 prompts del espacio son casi iguales; hoja `--por-espacio` para comparar"
+  }
+}

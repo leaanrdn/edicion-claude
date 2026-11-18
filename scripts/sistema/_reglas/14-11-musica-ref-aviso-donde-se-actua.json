@@ -1,0 +1,13 @@
+{
+ "fecha": "14-11",
+ "quien": "Leandro",
+ "cita": "quiero que lo fixees óptimo y eficiente; sin fallas, huecos, ni errores innecesarios (Ola 1 de la revisión real)",
+ "reglas_archivo": "reglas/TRANSICIONES-RITMO-SONIDO.md",
+ "reglas_seccion": "## Música de referencias sin medir: el aviso sólo donde se puede actuar (14-11)",
+ "reglas_texto": "⛔ (14-11, revisión real B.7, Ola 1 ítem 5) «!! MÚSICA: N referencias sin medir» salía en CADA corrida de H74 con todas las piezas con su \"music\" propia: ruido que nadie resolvía (la música escrita en `_edicion.json`, también \"\" = sin música, gana siempre). Ahora (`scripts/comun/musica_ref_pendiente.py`) el aviso sale sólo donde cambia algo: en `prellenar_edicion.py` al DECIDIR la música (si las refs no están medidas no pone una del montón a ciegas: «⛔» con el comando `scripts/musica/musica_referencias.py`) y en `editar.py` sólo si alguna pieza de esa corrida NO tiene \"music\". Se mide UNA vez por tanda (`_referencias/_musica.json`; H74 medida el 14-11: sin música). Test `scripts/verificar/test_musica_ref_pendiente.py`.",
+ "skills": [
+  "renovacion"
+ ],
+ "skill_texto": "(14-11) Referencias sin medir: se miden UNA vez por tanda (`scripts/musica/musica_referencias.py` → `_referencias/_musica.json`); el aviso sale sólo en prellenar (al decidir la música) o en editar si una pieza no tiene \"music\". Detalle `reglas/TRANSICIONES-RITMO-SONIDO.md`.",
+ "recordatorio": "«MÚSICA: referencias sin medir» sólo avisa donde cambia algo (prellenar, o pieza sin \"music\"); se mide una vez por tanda → reglas/TRANSICIONES-RITMO-SONIDO.md § 14-11."
+}

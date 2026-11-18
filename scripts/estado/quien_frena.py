@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """quien_frena.py — «¿por qué está lenta la máquina?» en ≤15 líneas (12-10, R74: 5 editores lentos).
 
-    python scripts/estado/quien_frena.py          (sin argumentos; salida 1 si el commit de RAM ≥ 85 %)
+    python scripts/estado/quien_frena.py          (sin argumentos; salida 1 si el commit de RAM ≥ UMBRAL_COMMIT_PCT = 90 %)
+    (sólo el sí/no para lanzar otro editor: `python scripts/comun/ram_commit.py`, una línea, sin PowerShell)
 
 Muestra: % de commit de RAM · los 6 procesos con más memoria privada (pid, GB, línea de comando) · quién tiene los
 turnos de GPU y Whisper (`comun/gpu_lock`) · y marca «OTRA SESIÓN» si un proceso trae el scratchpad de otra sesión.
@@ -26,7 +27,8 @@ except Exception:  # noqa: BLE001
     def kwargs_sin_ventana(**_):
         return {"creationflags": 0x08000000} if sys.platform == "win32" else {}
 
-TOPE = 85
+from comun.ram_commit import UMBRAL_COMMIT_PCT, commit_pct  # noqa: E402,F401  12-11: tope y medición ÚNICOS (ctypes)
+TOPE = UMBRAL_COMMIT_PCT   # lo lee también scripts/componer/fab_motor.esperar_ram (por el rc de este script)
 SCRATCH = re.compile(r"claude[\\/]+([^\\/\s\"']+)[\\/]+([0-9a-f]{8}-[0-9a-f-]{27,})[\\/]+scratchpad", re.I)
 
 
@@ -34,14 +36,6 @@ def _ps(cmd):
     r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd], capture_output=True,
                        text=True, encoding="utf-8", errors="replace", timeout=60, **kwargs_sin_ventana())
     return r.stdout.strip()
-
-
-def commit_pct():
-    s = _ps("(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).PercentCommittedBytesInUse")
-    try:
-        return float(s.replace(",", "."))
-    except ValueError:
-        return None
 
 
 def procesos(n=6):

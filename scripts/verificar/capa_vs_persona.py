@@ -10,6 +10,8 @@ TODAS las personas en cuadro (a-roll, PIP, b-roll de fondo), cuadro a cuadro, en
 `sin_capa`, separadas por componente conexo; de cada una se mide cabeza+cuello como en
 `sub_vs_cabeza_pip.py` (del tope del alfa hasta la fila de los hombros). Choque = la caja de la capa y
 alguna cabeza+cuello a < `--margen` px. Sale 1 si hay choque.
+14-11 (Leandro, Dec 1 B): capa ENTERA debajo de cabeza+cuello → alcanzan `zonas.MARGEN_CAPA_CUELLO` (20) px; arriba/al costado de
+la cabeza y la cara de un b-roll siguen con `--margen` (30). Una sola regla: `zonas.margen_capa` (la usa texto_pantalla al ubicar).
 `--por-franja 160` (30-10, H68-R2 ad4): capas SEPARADAS (cartel arriba + texto eventual abajo, a >= 160 px) se miden cada
 una sola; sin el flag, una sola caja con todo lo que difiere (como siempre).
 
@@ -313,7 +315,7 @@ def main():
                 hol = holgura(cb, ob)
                 if peor is None or hol < peor[0]:
                     peor = (hol, t, ob, cb, et)
-                if hol < a.margen:
+                if hol < Z.margen_capa(cb, ob, et, a.margen):     # 14-11 Dec 1 B: debajo del cuello 20, cabeza/cara 30
                     choques += 1
                     # números SIN reformatear (como antes): `rojos_entrega.json` acepta la línea exacta a ±0,034
                     print(f"   !! {t:5.2f}s capa y {cb[1]}-{cb[3]} x {cb[0]}-{cb[2]} · {et} y {ob[1]}-{ob[3]}"
@@ -330,7 +332,8 @@ def main():
         hol, t, ob, cb, et = peor
         print(f"   peor holgura {hol:.0f}px @ {t:.2f}s (capa y {cb[1]}-{cb[3]} · {et} y {ob[1]}-{ob[3]})")
     if choques:
-        print(f"   ROJO — {choques} cuadro(s) con la capa sobre cabeza/cuello o una cara del b-roll (o a <{a.margen}px)")
+        print(f"   ROJO — {choques} cuadro(s) con la capa sobre cabeza/cuello o una cara del b-roll (o a <{a.margen}px; "
+              f"<{min(a.margen, Z.MARGEN_CAPA_CUELLO)}px si va entera debajo del cuello)")
         return 1
     print("   verde — la capa no toca ninguna cabeza ni cuello" + (" ni cara del b-roll" if fondos else ""))
     return 0

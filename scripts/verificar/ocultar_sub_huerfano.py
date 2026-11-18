@@ -10,6 +10,8 @@ desaparece SIN motivo y tapó el CTA: `subs_vs_guion` no lo ve (el guión se cum
   · `cartel[]` de `_edicion.json[adN]` (`--desde/--hasta` en opts, o `desde/hasta`) y `rotulos[]`
   · presets (`edit/_remotion/presets_meta.json`) y eventos del `master.ass` que NO son subtítulo (estilos Preset/Cartel…)
   · cards (`<pieza>/cards/cards.json`: t0/t1 o desde/hasta) e inserts (`edit/_insert_oido.json`, `edit/split.json` con clip arriba)
+  · pasos VISUALES de `post_fx` (presencia «video» del registro: overlay_card de las claves XC, insert_recuadro…; 17-11) y, antes
+    de fx, las claves XC de texto dinámico (tachado/subrayado/contador: `claves_xc.ventanas_marca`)
 Excepción explícita (intervalo que debe ocultarse sin texto): `_edicion.json[adN]["ocultar_sub_ok"] = [[t0, t1], ...]`.
 Pieza sin `ocultar_sub` = no aplica (rc 0).
 """
@@ -106,6 +108,32 @@ def ventanas(tanda, ad):
             v.append((float(j["desde"]), float(j["hasta"]), "insert oído"))
         except Exception:  # noqa: BLE001
             pass
+    # 17-11 (XC consolidación, fix 4): los pasos VISUALES de `post_fx` (presencia «video» del registro: overlay_card de tachado/
+    # subrayado/stickers/contador, insert_recuadro, insert_oido) también son dueños; los de sonido (tinnitus) no tapan el sub.
+    pf = pieza.get("post_fx") or []
+    if pf:
+        try:
+            F = json.loads((Path(__file__).resolve().parents[1] / "comun" / "decisiones" / "post_fx.json").read_text(encoding="utf-8"))["post_fx"]
+            for p in pf:
+                spec = F["pasos"].get(p.get("paso")) if isinstance(p, dict) else None
+                ks = (spec or {}).get("ventana") or []
+                if (spec or {}).get("presencia", {}).get("tipo") == "video" and len(ks) == 2 and all(k in p for k in ks):
+                    v.append((float(p[ks[0]]), float(p[ks[1]]), f"post_fx {p['paso']}" + (f" ({p['_de']})" if p.get("_de") else "")))
+        except Exception as e:  # noqa: BLE001
+            print(f"ocultar_sub_huerfano {ad}: ⚠ post_fx ilegible ({e}): sus pasos no cuentan como dueños")
+    # 17-11 (prueba integral XC): las claves `tachado`/`subrayado`/`contador` (texto dinámico) escriben su ocultar_sub en el paso subs
+    # y su overlay_card recién se sincroniza en fx → en la etapa texto la CLAVE es la dueña. Ventana = la de editar
+    # (claves_xc.ventanas_marca), sin margen.
+    if pieza.get("tachado") or pieza.get("subrayado") or pieza.get("contador"):
+        try:
+            _c = Path(__file__).resolve().parents[1] / "comun"
+            if str(_c) not in sys.path:
+                sys.path.append(str(_c))
+            import claves_xc as _XC
+            for a_, b_ in _XC.ventanas_marca(edit, pieza, lambda d: d, (0.0, 0.0, "s")):
+                v.append((float(a_), float(b_), "tachado/subrayado/contador (clave XC)"))
+        except Exception as e:  # noqa: BLE001
+            print(f"ocultar_sub_huerfano {ad}: ⚠ tachado/subrayado/contador ilegible ({e}): no cuentan como dueños")
     _oks = pieza.get("ocultar_sub_ok") or []
     if not (isinstance(_oks, list) and all(isinstance(o_, (list, tuple)) and len(o_) == 2 and _num(o_[0]) is not None
                                            and _num(o_[1]) is not None for o_ in _oks)):

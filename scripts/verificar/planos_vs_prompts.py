@@ -16,6 +16,18 @@ Lo que se deja afuera a propósito se declara en la sección de la pieza del gui
 (jj1, 5 min) se replican en su primer minuto; el resto es un plano largo del que habla.
 Sale 1 si falta alguno. Nació el 01-10: R68-c1 llegó a edición sin los 4 planos del hook (3 splits +
 1 insert) porque el doc decía «los genera Leandro» y ningún control contaba planos contra prompts.
+
+07-11 (Leandro: «habla a cámara» + «misma escenografía entre planos»), sólo si el análisis trae lo medido
+(`_analisis/<ref>_PLANOS.json` o `<ref>.json` con `habla_camara` / `espacio` por plano; tandas viejas → se saltea):
+  · ROJO: dos entradas de b-roll cuyo plano es del MISMO espacio (E2) declaran `"lugar"` distinto (mismo lugar =
+    mismas palabras en todos sus prompts). Si el detector se equivocó y son lugares distintos: «OTRO ESPACIO» en la nota.
+  · aviso: entrada con `lugar` cuyo prompt de imagen no lo nombra · entrada de un espacio sin `lugar`.
+  · aviso (07-11, Leandro: «si existen diferencias entre planos de un mismo espacio, debes promptear también esas
+    diferencias»): dos entradas del mismo espacio, de planos DISTINTOS, con prompts casi iguales sin el lugar
+    (≥ U_IGUALES) → no escribieron lo que cambia (quién, dónde está, hacia dónde mira/de perfil, objetos).
+  · aviso: PLANO FUERA con un plano medido MUDO seguro (mira sin hablar / persona muda / sin cara) en una ref que habla
+    A CÁMARA (en entrevistas el que escucha también es a-roll: no se mira). Medido sobre H70–H73: 51 de 306 planos
+    FUERA saltaban (la mitad, PR03/S13 = entrevista) → aviso «mirá el cuadro», no rojo.
 """
 import json
 import re
@@ -46,8 +58,41 @@ def _id(s):
 
 
 def _ids(s):
-    """Todos los números de plano citados en un texto («plano 3b, 4 y 7» → {"3b", 4, 7})."""
-    return {_id(z) for z in re.findall(r"\d+[a-z]?(?![a-z])", s.lower())}
+    """Todos los números de plano citados en un texto («plano 3b, 4 y 7» → {"3b", 4, 7}; «1-5» → 1..5).
+    06-11 (SPEC H70): el rango «1-5» se leía como 1 y 5 → el agente tuvo que escribir 69 planos uno por uno."""
+    s = s.lower()
+    out = set()
+    for a, b in re.findall(r"(?<![\d.,])(\d+)\s*[-–]\s*(\d+)(?!\d|[.,]\d|[a-z])", s):
+        if int(a) < int(b) <= int(a) + 200:
+            out |= set(range(int(a), int(b) + 1))
+    return out | {_id(z) for z in re.findall(r"\d+[a-z]?(?![a-z])", s)}
+
+
+AROLL_RE = re.compile(r"nuestro a-?roll", re.I)
+
+
+def fuera_de(seccion):
+    """Planos de las líneas `PLANO FUERA:` de UNA pieza → (todos, sólo los de «es nuestro a-roll»).
+    07-11: las líneas mezclan a-roll y «sin equivalente en nuestro texto» (b-roll que sobra): el aviso de a-roll mudo
+    y la marca «MISMO ESPACIO que el A-ROLL» miran SÓLO las de a-roll."""
+    todos, aroll = set(), set()
+    for l in re.findall(r"^PLANO FUERA:(.*)$", seccion or "", re.M):
+        ids = _ids(l.split("—")[0].split("plano", 1)[-1])
+        todos |= ids
+        if AROLL_RE.search(l):
+            aroll |= ids
+    return todos, aroll
+
+
+def guion_de(T):
+    gdir = TN.guiones_dir(T)
+    return next((p.read_text(encoding="utf-8") for p in sorted(gdir.glob("mentra-*.md"))
+                 if "avatar-bloques" not in p.name and "PARTE 1" in p.read_text(encoding="utf-8")), "")
+
+
+def seccion_de(guion, n):
+    sec = re.search(rf"^## {n} ·.*?$(.*?)(?=^## \d+ ·|\Z)", guion, re.S | re.M)
+    return sec.group(1) if sec else ""
 
 
 def _orden(z):
@@ -98,6 +143,162 @@ def planos_de(T, ref):
 
 
 PALABRA = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+")
+MUDOS = {"mira_sin_hablar": "mira sin hablar", "persona_muda": "persona muda", "sin_cara": "sin cara"}
+U_IGUALES = 0.90   # parecido (difflib) de 2 prompts del mismo espacio, sin el lugar, desde el que «no dice qué cambia»
+
+
+def planos_de_nota(nota, planos, ref):
+    """Planos de la ref que cubre UNA entrada: por TIEMPO («a-b s» → el que más solapa) o, sin tiempo, los citados."""
+    t = re.search(r"([\d]+(?:,\d+)?)\s*-\s*([\d]+(?:,\d+)?)\s*s\b", nota)
+    if t:
+        x, y = num(t.group(1)), num(t.group(2))
+        mejor = max(planos, key=lambda p: min(p[2], y) - max(p[1], x))
+        if min(mejor[2], y) - max(mejor[1], x) > 0:
+            return {mejor[0]}
+    out = set()
+    for m in re.finditer(rf"{ref}\s+planos?\s+((?:\d+[a-z]?(?![a-z])|[,\s-]|\by\b)+)", nota):
+        out |= _ids(m.group(1))
+    return out
+
+
+def reuso_ref(T, ref, planos):
+    """07-11 noche (Leandro «como la referencia»): grupos de planos que en la ref son el MISMO clip (igual o espejado)
+    y mosaicos 2×2, mapeados a los `planos` del gate por TIEMPO (la auditoría numera distinto que el análisis).
+    -> [(tipo, ids, fuentes)]: «mismo clip» (fuentes = ids) o «mosaico» (ids = [el mosaico], fuentes = sus cuartos).
+    [] si el `_PLANOS.json` no trae `repetidos` (anterior a espacios v4)."""
+    pj = _dl(T) / "_referencias" / "_analisis" / f"{ref}_PLANOS.json"
+    if not pj.exists() or not planos:
+        return []
+    d = json.loads(pj.read_text(encoding="utf-8"))
+    if "repetidos" not in d:
+        return []
+    tt = {p["plano"]: (float(p["t0"]), float(p["t1"])) for p in d.get("planos", [])}
+
+    def mapa(k):
+        if k not in tt:
+            return None
+        x, y = tt[k]
+        mejor = max(planos, key=lambda p: min(p[2], y) - max(p[1], x))
+        return mejor[0] if min(mejor[2], y) - max(mejor[1], x) > 0 else None
+    out = []
+    for g in d["repetidos"]:
+        ids = [i for i in map(mapa, g["planos"]) if i is not None]
+        out.append(("mismo clip", ids, ids))
+    for m in d.get("mosaicos") or []:
+        a = mapa(m["plano"])
+        if a is not None:
+            out.append(("mosaico", [a], [i for i in map(mapa, m["de"]) if i is not None]))
+    return out
+
+
+def medido(T, ref):
+    """[(t0, t1, habla_camara|None, espacio|None)] del análisis (07-11) o [] si no trae nada medido."""
+    an = _dl(T) / "_referencias" / "_analisis"
+    for js in (an / f"{ref}_PLANOS.json", an / f"{ref}.json"):
+        if js.exists():
+            d = json.loads(js.read_text(encoding="utf-8"))
+            pl = d.get("planos") or []
+            if any(p.get("habla_camara") or p.get("espacio") for p in pl):
+                return [(float(p["t0"]), float(p["t1"]), p.get("habla_camara"), p.get("espacio")) for p in pl], \
+                    d.get("habla_camara")
+    return [], None
+
+
+def _sin_tildes(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+
+
+def control_medido(T, ref, n, planos, fuera, entradas):
+    """07-11: espacios + habla a cámara contra lo que escribió el agente → (rojos, avisos, líneas).
+    `fuera` = sólo los planos de las líneas PLANO FUERA «es nuestro a-roll» (`fuera_de(...)[1]`)."""
+    M, res_hc = medido(T, ref)
+    if not M:
+        return 0, 0, []
+    por_n = {p[0]: p for p in planos}
+
+    def en(p):   # plano de `planos_de` (auditoría o análisis) → fila medida que más solapa por tiempo
+        best = max(M, key=lambda m: min(m[1], p[2]) - max(m[0], p[1]))
+        return best if min(best[1], p[2]) - max(best[0], p[1]) > 0 else None
+    rojos = avisos = 0
+    L = []
+    # habla: PLANO FUERA con un plano medido mudo (sólo si la ref habla A CÁMARA, no entrevista)
+    pc = (res_hc or {}).get("pct") or {}
+    entrevista = pc.get("habla_sin_mirar", 0) >= 0.15 and pc.get("habla_sin_mirar", 0) >= pc.get("habla_a_camara", 0)
+    if not entrevista:
+        mudos = []
+        for k in sorted(fuera, key=_orden):
+            m = en(por_n[k]) if k in por_n else None
+            h = (m[2] if m else None) or {}
+            if h.get("modo") in MUDOS and h.get("seguro"):
+                mudos.append(f"{k} ({MUDOS[h['modo']]})")
+        if mudos:
+            avisos += 1
+            L.append(f"   ⚠ PLANO FUERA con planos medidos MUDOS: {', '.join(mudos[:8])}{' …' if len(mudos) > 8 else ''} — "
+                     "mirá el cuadro: si no habla a cámara es b-roll (selfie muda = VO), no a-roll")
+    # espacios: mismo espacio → mismo `lugar`
+    grupos, difs = {}, {}
+    for b in entradas:
+        nota = b.get("nota", "")
+        esp = {m[3] for k in planos_de_nota(nota, planos, ref) if k in por_n
+               for m in [en(por_n[k])] if m and m[3]}
+        if len(esp) != 1 or "otro espacio" in nota.lower():
+            continue
+        e = esp.pop()
+        lug = (b.get("lugar") or "").strip()
+        nb = b.get("nanobanana") or ""
+        grupos.setdefault(e, []).append((b.get("id", "?"), lug))
+        if nb and not nb.startswith("Sobre «") and "ENDCARD" not in nb:
+            difs.setdefault(e, []).append((b.get("id", "?"), frozenset(planos_de_nota(nota, planos, ref)), lug, nb,
+                                           (b.get("cambia") or "").strip()))
+        if not lug:
+            avisos += 1
+            L.append(f"   ⚠ {b.get('id')}: su plano es del espacio {e} (lugar repetido en la ref) y la entrada no declara \"lugar\"")
+        elif not nb.startswith("Sobre «") and "ENDCARD" not in nb and _sin_tildes(lug) not in _sin_tildes(nb):
+            avisos += 1
+            L.append(f"   ⚠ {b.get('id')}: espacio {e} · el prompt de imagen no dice su lugar «{lug}»")
+    for e, xs in sorted(grupos.items()):
+        distintos = {lug for _, lug in xs if lug}
+        if len(distintos) > 1:
+            rojos += 1
+            L.append(f"   ⛔ espacio {e}: {len(distintos)} lugares distintos en el mismo espacio ("
+                     + " · ".join(f"{i} «{lug}»" for i, lug in xs if lug)[:300]
+                     + ") → las MISMAS palabras en todas (o «OTRO ESPACIO» en la nota si de verdad son lugares distintos)")
+    # 07-11 (Leandro): mismo espacio, OTRO plano → el prompt escribe lo que CAMBIA (quién está, dónde está dentro del
+    # lugar, hacia dónde mira / de perfil, objetos en mano o del fondo que aparecen/faltan, encuadre). Dos prompts de
+    # planos distintos casi iguales sin el lugar = no se escribieron las diferencias → aviso (puede que no haya ninguna).
+    # Cada entrada que NO es el 1.er plano del espacio declara `"cambia"` (lo distinto, con las mismas palabras que su
+    # nanobanana; «nada» si de verdad no cambia nada); el prompt tiene que contener esas palabras.
+    from difflib import SequenceMatcher
+    for e, xs in sorted(difs.items()):
+        if len({p for x in xs for p in x[1]}) < 2:
+            continue
+        xs = sorted(xs, key=lambda x: min((_orden(p) for p in x[1]), default=(9e9,)))
+        sin = [x[0] for x in xs[1:] if not x[4]]
+        if sin:
+            avisos += 1
+            L.append(f"   ⚠ espacio {e}: {', '.join(sin[:6])}{' …' if len(sin) > 6 else ''} sin \"cambia\" — qué tiene ese "
+                     f"plano distinto del 1.º del espacio ({xs[0][0]}): quién está, dónde está en el lugar, hacia dónde "
+                     "mira/de perfil, objetos en mano o del fondo")
+        for ia, _, _, na, cam in xs[1:]:
+            if not cam or _sin_tildes(cam) in ("nada", "ninguno", "ninguna"):
+                continue
+            pal = [w for w in PALABRA.findall(_sin_tildes(cam)) if len(w) >= 4]
+            if pal and sum(w in _sin_tildes(na) for w in pal) < len(pal) / 2:
+                avisos += 1
+                L.append(f"   ⚠ {ia}: declara \"cambia\" «{cam[:80]}» pero su prompt de imagen no lo dice")
+        for i in range(len(xs)):
+            for j in range(i + 1, len(xs)):
+                (ia, pa, la, na, _), (ib, pb, lb, nb_, _) = xs[i], xs[j]
+                if not pa or not pb or pa == pb:
+                    continue
+                sa, sb = (_sin_tildes(x).replace(_sin_tildes(lg), " ") if lg else _sin_tildes(x)
+                          for x, lg in ((na, la), (nb_, lb)))
+                if SequenceMatcher(None, sa, sb).ratio() >= U_IGUALES:
+                    avisos += 1
+                    L.append(f"   ⚠ espacio {e}: {ia} y {ib} son planos distintos con prompts casi iguales — escribí lo "
+                             "que CAMBIA (quién está, dónde está en el lugar, hacia dónde mira/de perfil, objetos)")
+    return rojos, avisos, L
 
 
 def clips_para_cubrir(T, ref, planos, seccion):
@@ -126,6 +327,40 @@ def clips_para_cubrir(T, ref, planos, seccion):
     return math.ceil(vo / medio), nuestras, len(w), vo, medio
 
 
+def control_off_screen(sj, md, broll=None):
+    """12-11 (Leandro, H74 c4: «en los planos del video de referencia, no se ven ojos… 'super close-up en la boca, ojos
+    off-screen'»): lo que el spec declara FUERA DE CUADRO (`off_screen`, scripts/comun/off_screen.py) contra el doc de
+    bloques. ⛔ madre o bloque que nombra la mirada/«ojos» con ojos o cara fuera · «gesticula … manos» con las manos
+    fuera · falta la frase. No usa la referencia: corre aunque la tanda no tenga planos medidos. → (rojos, líneas)"""
+    broll = [b for b in (sj.get("broll", []) if broll is None else broll) if b.get("off_screen")]
+    cre = {n: c for n, c in (sj.get("creativos") or {}).items() if c.get("off_screen")}
+    if not (cre or broll):
+        return 0, []                                # sin off_screen: ni importa el parser (la tanda sale igual que antes)
+    import off_screen as OS
+    sys.path.insert(0, str(EDIC / "scripts" / "pdf"))
+    import pdf_produccion_desde_bloques as PB      # el parser del doc: madres, bloques y b-roll por pieza
+    if not md or not Path(md).exists():
+        return 1, ["   ⛔ off-screen: el spec declara `off_screen` y no está el doc `*-avatar-bloques.md`"]
+    doc, L = PB.piezas_del_doc(md), []
+    ok = lambda oc: oc and not OS.validar(oc)      # noqa: E731  (mal declarado → lo dice armar_bloques)
+    for n, c in sorted(cre.items(), key=lambda kv: int(kv[0])):
+        pz = doc.get(int(n)) or {"imagenes": [], "bloques": []}
+        vistas = {nom for nom, _, _ in pz["imagenes"]}
+        L += [f"   ⛔ off-screen c{n}: «{nom}» declarada y no está en el doc" for nom in c["off_screen"] if nom not in vistas]
+        for nom, _, pr in pz["imagenes"]:
+            oc = OS.de_imagen(c, nom)
+            L += [f"   ⛔ off-screen c{n} madre «{nom}»: {p}" for p in (OS.revisar(pr or "", oc, nom in c["off_screen"])
+                                                                    if ok(oc) else [])]
+        for img, et, bl in pz["bloques"]:
+            oc = OS.de_imagen(c, img)
+            L += [f"   ⛔ off-screen c{n} [{et}] «{img}»: {p}" for p in (OS.revisar(bl, oc) if ok(oc) else [])]
+    nb = {b["id"]: b.get("nanobanana") or "" for p in doc.values() for b in p["broll"]}
+    for b in broll:
+        L += [f"   ⛔ off-screen b-roll {b.get('id')}: {p}" for p in
+              (OS.revisar(nb.get(b.get("id"), ""), b["off_screen"]) if ok(b["off_screen"]) else [])]
+    return len(L), L
+
+
 def main():
     a = sys.argv[1:]
     hasta = 70.0
@@ -149,9 +384,11 @@ def main():
     for bf in sj.get("broll_files", []):
         if (spec.parent / bf).exists():
             todos += json.loads((spec.parent / bf).read_text(encoding="utf-8"))
-    guion = next((p.read_text(encoding="utf-8") for p in sorted(gdir.glob("mentra-*.md"))
-                  if "avatar-bloques" not in p.name and "PARTE 1" in p.read_text(encoding="utf-8")), "")
-    faltan = avisos = cortos = 0
+    guion = guion_de(T)
+    faltan = avisos = cortos = espacio_rojo = 0
+    off_rojo, lineas = control_off_screen(sj, next(iter(sorted(gdir.glob("*-avatar-bloques.md"))), None), todos)
+    for ln in lineas:
+        print(ln)
     for n, cr in sorted((sj.get("creativos") or {}).items(), key=lambda kv: int(kv[0])):
         ref = cr.get("winner")
         planos = planos_de(T, ref) if ref else []
@@ -160,9 +397,7 @@ def main():
             avisos += 1
             continue
         sec = re.search(rf"^## {n} ·.*?$(.*?)(?=^## \d+ ·|\Z)", guion, re.S | re.M)
-        fuera = set()
-        for l in re.findall(r"^PLANO FUERA:(.*)$", sec.group(1) if sec else "", re.M):
-            fuera |= _ids(l.split("—")[0].split("plano", 1)[-1])
+        fuera, fuera_aroll = fuera_de(sec.group(1) if sec else "")
         raw = gdir / "_raw" / f"c{n}-planos.md"
         if raw.exists():   # VO sobre b-roll: todo plano pide clip, se cruza por el tramo «ref a-b s»
             tramos = [(num(x), num(y)) for x, y in re.findall(r"ref\s+([\d,.]+)\s*-\s*([\d,.]+)\s*s", raw.read_text(encoding="utf-8"))]
@@ -191,32 +426,44 @@ def main():
             for b in todos:
                 if not (b.get("id", "").startswith(f"c{n}-") or f"c{n} " in b.get("para", "")):
                     continue
-                nota = b.get("nota", "")
-                t = re.search(r"([\d]+(?:,\d+)?)\s*-\s*([\d]+(?:,\d+)?)\s*s\b", nota)
-                if t:
-                    x, y = num(t.group(1)), num(t.group(2))
-                    mejor = max(planos, key=lambda p: min(p[2], y) - max(p[1], x))
-                    if min(mejor[2], y) - max(mejor[1], x) > 0:
-                        citados.add(mejor[0])
-                        continue
-                for m in re.finditer(rf"{ref}\s+planos?\s+((?:\d+[a-z]?(?![a-z])|[,\s-]|\by\b)+)", nota):
-                    citados |= _ids(m.group(1))
+                citados |= planos_de_nota(b.get("nota", ""), planos, ref)
             cubre = lambda p: p[0] in citados
             tipo = f"a-roll · planos cubiertos por las entradas (por tiempo): {sorted(citados, key=_orden) or '—'}"
-        sin = [p for p in piden if not cubre(p) and p[0] not in fuera]
+        # 07-11 noche (Leandro «como la referencia»): el plano que en la ref REUSA un clip (igual/espejado) o es un
+        # MOSAICO de otros NO pide otro prompt si su clip fuente ya tiene entrada → se reusa en edición
+        con = {p[0] for p in planos if cubre(p)}
+        reus = set()
+        for _t, ids, fuentes in reuso_ref(T, ref, planos):
+            if con & set(fuentes):
+                reus |= set(ids) - con
+        sin = [p for p in piden if not cubre(p) and p[0] not in fuera and p[0] not in reus]
         print(f"c{n} ({ref}): {len(planos)} planos · piden material {len(piden)} · declarados fuera {len(fuera & {p[0] for p in piden})} · "
               f"SIN prompt {len(sin)}   [{tipo}]")
+        r_piden = sorted((reus & {p[0] for p in piden}) - set(fuera), key=_orden)   # FUERA (condensado) no se reusa
+        if r_piden:
+            print(f"   reusa como la ref (07-11): plano(s) {', '.join(map(str, r_piden))} = mismo clip / mosaico de un plano "
+                  "con prompt → sin prompt propio (se reusa en edición; lo lista la ficha)")
         for p in sin[:8]:
             print(f"   falta: plano {p[0]} · {p[1]:.1f}-{p[2]:.1f} s · {p[3]} · {' '.join(p[4].split())[:120]}")
         if len(sin) > 8:
             print(f"   … y {len(sin) - 8} más")
         faltan += len(sin)
+        entradas = [b for b in todos if b.get("id", "").startswith(f"c{n}-") or f"c{n} " in b.get("para", "")]
+        r_, a_, lineas = control_medido(T, ref, n, planos, fuera_aroll, entradas)
+        for ln in lineas:
+            print(ln)
+        espacio_rojo += r_
+        avisos += a_
     print("\n" + ("OK — cada plano de las referencias tiene su prompt o está declarado fuera" if not faltan else
                   f"{faltan} plano(s) sin prompt: agregar la entrada (citando «<ref> plano N» en la `nota`) o declarar "
                   "`PLANO FUERA: <ref> plano N — motivo` en la sección de la pieza"))
     if cortos:
         print(f"{cortos} pieza(s) VO con el guión más largo que la referencia y menos clips de los que lo cubren")
-    return 1 if faltan or cortos else 0
+    if espacio_rojo:
+        print(f"{espacio_rojo} espacio(s) con lugares distintos entre sus prompts (mismo lugar = mismas palabras)")
+    if off_rojo:
+        print(f"{off_rojo} prompt(s) que contradicen su `off_screen` (nombran lo que queda fuera de cuadro)")
+    return 1 if faltan or cortos or espacio_rojo or off_rojo else 0
 
 
 if __name__ == "__main__":

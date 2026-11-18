@@ -1318,5 +1318,470 @@
  },
  "H62-HOOK1": {
   "inicio": "2026-11-02 21:11:09"
+ },
+ "H70-LEAN": {
+  "inicio": "2026-11-06 22:00:24"
+ },
+ "H70": {
+  "cierre": "2026-11-10 21:10:16",
+  "total_M": 295.4,
+  "agentes_M": 52.3,
+  "coordinador_M": 243.1,
+  "ventana": [
+   "2026-11-06 18:59",
+   "2026-11-10 21:10"
+  ],
+  "agentes_u": {
+   "crudo": 52263820,
+   "eq": 8220462,
+   "eq_modelo": 8220462,
+   "pasos": 427,
+   "in": 880,
+   "cw": 1642118,
+   "cr": 50395342,
+   "out": 225480,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 427,
+     "crudo": 52263820,
+     "eq": 8220462,
+     "eq_modelo": 8220462
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 243131417,
+   "eq": 38522761,
+   "eq_modelo": 70987337,
+   "pasos": 1634,
+   "in": 3562,
+   "cw": 5426188,
+   "cr": 236075892,
+   "out": 1625775,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 1634,
+     "crudo": 243131417,
+     "eq": 38522761,
+     "eq_modelo": 70987337
+    }
+   }
+  },
+  "piezas_n": 7,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6",
+   "ad7"
+  ],
+  "total_crudo": 295395237,
+  "total_eq": 46743223,
+  "total_eq_modelo": 79207799,
+  "total_pasos": 2061,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 151.5,
+  "fuera": {
+   "OTRA": {
+    "M": 151.5,
+    "n": 5
+   }
+  }
+ },
+ "H71-LEAN": {
+  "inicio": "2026-11-10 21:28:26"
+ },
+ "H72-LEAN": {
+  "inicio": "2026-11-11 03:35:30",
+  "cierre": "2026-11-11 08:05:19",
+  "total_M": 27.9,
+  "agentes_M": 27.9,
+  "coordinador_M": 0.0,
+  "ventana": [
+   "2026-11-11 00:35",
+   "2026-11-11 08:05"
+  ],
+  "agentes_u": {
+   "crudo": 27949253,
+   "eq": 4288762,
+   "eq_modelo": 4288762,
+   "pasos": 190,
+   "in": 390,
+   "cw": 959058,
+   "cr": 26910097,
+   "out": 79708,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 190,
+     "crudo": 27949253,
+     "eq": 4288762,
+     "eq_modelo": 4288762
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 0,
+   "eq": 0,
+   "eq_modelo": 0,
+   "pasos": 0,
+   "in": 0,
+   "cw": 0,
+   "cr": 0,
+   "out": 0,
+   "por_modelo": {}
+  },
+  "piezas_n": 2,
+  "piezas": [
+   "ad1",
+   "ad7"
+  ],
+  "total_crudo": 27949253,
+  "total_eq": 4288762,
+  "total_eq_modelo": 4288762,
+  "total_pasos": 190,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 0.0,
+  "fuera": {}
+ },
+ "H73-LEAN": {
+  "inicio": "2026-11-11 09:10:40"
+ },
+ "H73": {
+  "cierre": "2026-11-11 11:00:09",
+  "total_M": 72.1,
+  "agentes_M": 32.7,
+  "coordinador_M": 39.4,
+  "ventana": [
+   "2026-11-11 06:10",
+   "2026-11-11 11:00"
+  ],
+  "agentes_u": {
+   "crudo": 32715847,
+   "eq": 4872969,
+   "eq_modelo": 4872969,
+   "pasos": 299,
+   "in": 638,
+   "cw": 872451,
+   "cr": 31720821,
+   "out": 121937,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 299,
+     "crudo": 32715847,
+     "eq": 4872969,
+     "eq_modelo": 4872969
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 39381275,
+   "eq": 5581032,
+   "eq_modelo": 10072737,
+   "pasos": 250,
+   "in": 558,
+   "cw": 616813,
+   "cr": 38573482,
+   "out": 190422,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 250,
+     "crudo": 39381275,
+     "eq": 5581032,
+     "eq_modelo": 10072737
+    }
+   }
+  },
+  "piezas_n": 5,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5"
+  ],
+  "total_crudo": 72097122,
+  "total_eq": 10454001,
+  "total_eq_modelo": 14945706,
+  "total_pasos": 549,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 21.4,
+  "fuera": {
+   "OTRA": {
+    "M": 21.4,
+    "n": 1
+   }
+  }
+ },
+ "H29": {
+  "inicio": "2026-11-11 13:04:31",
+  "cierre": "2026-11-11 21:01:04",
+  "total_M": 174.4,
+  "agentes_M": 49.2,
+  "coordinador_M": 125.2,
+  "ventana": [
+   "2026-11-11 10:04",
+   "2026-11-11 21:01"
+  ],
+  "agentes_u": {
+   "crudo": 49166828,
+   "eq": 6817782,
+   "eq_modelo": 6817782,
+   "pasos": 537,
+   "in": 1116,
+   "cw": 963359,
+   "cr": 48040673,
+   "out": 161680,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 537,
+     "crudo": 49166828,
+     "eq": 6817782,
+     "eq_modelo": 6817782
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 125247160,
+   "eq": 18767426,
+   "eq_modelo": 34498931,
+   "pasos": 835,
+   "in": 1852,
+   "cw": 2575910,
+   "cr": 122000266,
+   "out": 669132,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 835,
+     "crudo": 125247160,
+     "eq": 18767426,
+     "eq_modelo": 34498931
+    }
+   }
+  },
+  "piezas_n": 7,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6",
+   "ad7"
+  ],
+  "total_crudo": 174413988,
+  "total_eq": 25585208,
+  "total_eq_modelo": 41316713,
+  "total_pasos": 1372,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 30.6,
+  "fuera": {
+   "OTRA": {
+    "M": 30.6,
+    "n": 2
+   }
+  }
+ },
+ "H74": {
+  "inicio": "2026-11-12 15:27:39",
+  "cierre": "2026-11-12 18:16:02",
+  "total_M": 112.5,
+  "agentes_M": 30.2,
+  "coordinador_M": 82.3,
+  "ventana": [
+   "2026-11-12 12:27",
+   "2026-11-12 18:16"
+  ],
+  "agentes_u": {
+   "crudo": 30174693,
+   "eq": 4916890,
+   "eq_modelo": 4916890,
+   "pasos": 300,
+   "in": 630,
+   "cw": 1216142,
+   "cr": 28855821,
+   "out": 102100,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 300,
+     "crudo": 30174693,
+     "eq": 4916890,
+     "eq_modelo": 4916890
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 82311886,
+   "eq": 13550030,
+   "eq_modelo": 25271984,
+   "pasos": 532,
+   "in": 1168,
+   "cw": 2150880,
+   "cr": 79579373,
+   "out": 580465,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 532,
+     "crudo": 82311886,
+     "eq": 13550030,
+     "eq_modelo": 25271984
+    }
+   }
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 112486579,
+  "total_eq": 18466920,
+  "total_eq_modelo": 30188873,
+  "total_pasos": 832,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 228.5,
+  "fuera": {
+   "HERRAMIENTA": {
+    "M": 15.8,
+    "n": 1
+   },
+   "OTRA": {
+    "M": 212.8,
+    "n": 6
+   }
+  }
+ },
+ "H75": {
+  "inicio": "2026-11-12 17:59:48",
+  "cierre": "2026-11-12 20:00:00",
+  "total_M": 27.6,
+  "agentes_M": 27.6,
+  "coordinador_M": 0.0,
+  "ventana": [
+   "2026-11-12 14:59",
+   "2026-11-12 20:00"
+  ],
+  "agentes_u": {
+   "crudo": 27641291,
+   "eq": 3854902,
+   "eq_modelo": 3854902,
+   "pasos": 234,
+   "in": 474,
+   "cw": 516322,
+   "cr": 27023153,
+   "out": 101342,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 234,
+     "crudo": 27641291,
+     "eq": 3854902,
+     "eq_modelo": 3854902
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 0,
+   "eq": 0,
+   "eq_modelo": 0,
+   "pasos": 0,
+   "in": 0,
+   "cw": 0,
+   "cr": 0,
+   "out": 0,
+   "por_modelo": {}
+  },
+  "piezas_n": 4,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4"
+  ],
+  "total_crudo": 27641291,
+  "total_eq": 3854902,
+  "total_eq_modelo": 3854902,
+  "total_pasos": 234,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 71.1,
+  "fuera": {
+   "OTRA": {
+    "M": 71.1,
+    "n": 6
+   }
+  }
+ },
+ "H77": {
+  "inicio": "2026-11-15 20:26:07",
+  "cierre": "2026-11-16 01:20:58",
+  "total_M": 90.2,
+  "agentes_M": 45.0,
+  "coordinador_M": 45.3,
+  "ventana": [
+   "2026-11-15 17:26",
+   "2026-11-16 01:20"
+  ],
+  "agentes_u": {
+   "crudo": 44968023,
+   "eq": 6299835,
+   "eq_modelo": 6299835,
+   "pasos": 403,
+   "in": 824,
+   "cw": 891261,
+   "cr": 43917297,
+   "out": 158641,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 403,
+     "crudo": 44968023,
+     "eq": 6299835,
+     "eq_modelo": 6299835
+    }
+   }
+  },
+  "coordinador_u": {
+   "crudo": 45254555,
+   "eq": 6071593,
+   "eq_modelo": 10923100,
+   "pasos": 287,
+   "in": 728,
+   "cw": 643023,
+   "cr": 44446313,
+   "out": 164491,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 287,
+     "crudo": 45254555,
+     "eq": 6071593,
+     "eq_modelo": 10923100
+    }
+   }
+  },
+  "piezas_n": 6,
+  "piezas": [
+   "ad1",
+   "ad2",
+   "ad3",
+   "ad4",
+   "ad5",
+   "ad6"
+  ],
+  "total_crudo": 90222578,
+  "total_eq": 12371428,
+  "total_eq_modelo": 17222935,
+  "total_pasos": 690,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 0.0,
+  "fuera": {}
  }
 }

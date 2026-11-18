@@ -34,7 +34,10 @@ RAIZ = Path(__file__).resolve().parents[2]
 DL = RAIZ.parent
 MUSICA = RAIZ / "MUSIC"
 WHOOSH = RAIZ / "SONIDOS" / "Fast Whoosh 10.WAV"
-GAP = 0.185
+if str(RAIZ / "scripts" / "comun") not in sys.path:
+    sys.path.append(str(RAIZ / "scripts" / "comun"))   # al final: no tapa a nadie
+from costura import OBJETIVO as _COSTURA  # noqa: E402
+GAP = _COSTURA["aparte"]   # 0,185 · 16-11: hook → cuerpo COMPARTIDO no es una réplica (la pausa de una ref PAUSADA no aplica)
 FPS = 30
 FADE_HOOK = 0.2         # --musica-cuerpo: fundido de salida del hook / de entrada de la música del cuerpo (s)
 SIN_INSERT = False      # 19-10: --sin-insert = no re-pegar adN/edit/_insert_oido.json sobre el completo
@@ -606,6 +609,12 @@ def broll_repetido(proy, ad, cuerpo, cuerpo_pieza=None):
 
     ch, cc = clips(proy, ad.lower()), clips(pc[0], pc[1])
     rep = sorted(set(ch) & set(cc))
+    # 07-11 (Leandro: en las RÉPLICAS, donde la ref reusa/espeja/arma un mosaico con un clip, la edición hace lo mismo): un
+    # clip que el hook o el cuerpo DECLARA con `reuso_ref` pasa y se lista; sin la declaración se sigue marcando.
+    dec = (BRF.declarados_pieza(proy, ad.lower()) | BRF.declarados_pieza(pc[0], pc[1])) if hasattr(BRF, "declarados_pieza") else set()
+    for st in [s for s in rep if s in dec]:
+        print(f"  reuso como la ref: {st} (hook {ad} · cuerpo {pc[0].name} {pc[1]}; `reuso_ref` declarado)")
+    rep = [s for s in rep if s not in dec]
     for st in rep:
         print(f"  !! B-ROLL REPETIDO {st}  (hook {ad}: {sorted(ch[st])[0]} · cuerpo {pc[0].name} {pc[1]}: "
               f"{sorted(cc[st])[0]}) — el completo muestra el mismo clip dos veces; NO entregar (cambiar el del hook)")

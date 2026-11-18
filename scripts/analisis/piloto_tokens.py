@@ -69,13 +69,42 @@ def leer_costo(t):
     return d
 
 
+def calidad_estado(t):
+    """(11-11, COORDINADOR H29) La fase de cada pieza sale de `estado_reno.py <t> --json` (fuente vigente).
+    El `_INFORME.json` ya no trae `veredicto_cierre` y vive en `<pieza>/edit/`, y las piezas verdes a veces
+    no lo escriben: con la lectura vieja H29 (7/7 entregadas) daba «⛔ revertir». «sin material» no cuenta."""
+    import subprocess
+    try:
+        out = subprocess.run([sys.executable, "-P", str(RAIZ / "scripts/estado/estado_reno.py"), t, "--json"],
+                             capture_output=True, text=True, encoding="utf-8", timeout=120,
+                             env={**os.environ, "PYTHONIOENCODING": "utf-8"}, cwd=str(RAIZ)).stdout
+        filas = json.loads(out[out.index("{"):])["piezas"]
+    except Exception:
+        return None
+    piezas = ok = 0
+    mal = []
+    for r in filas:
+        fase = str(r.get("fase", ""))
+        if fase == "sin material":
+            continue
+        piezas += 1
+        if fase.startswith("entregada") and "ROJO" not in fase:
+            ok += 1
+        else:
+            mal.append(f"{r.get('pieza')}:{fase or 'SIN FASE'}")
+    return piezas, ok, mal
+
+
 def calidad(t):
-    """(piezas, ok, rojas_o_sin_cierre, nombres) leyendo Downloads/<t>/<pieza>/_INFORME.json."""
+    """(piezas, ok, rojas_o_sin_cierre, nombres): por estado_reno; si falla, lo viejo por _INFORME.json."""
+    est = calidad_estado(t)
+    if est is not None:
+        return est
     base = tn.dl_dir(t)
     piezas = ok = 0
     mal = []
     if base.exists():
-        for inf in sorted(base.glob("*/_INFORME.json")):
+        for inf in sorted(list(base.glob("*/_INFORME.json")) + list(base.glob("*/edit/_INFORME.json"))):
             piezas += 1
             try:
                 v = str(json.loads(inf.read_text(encoding="utf-8")).get("veredicto_cierre", "")).upper()
@@ -84,10 +113,10 @@ def calidad(t):
             if v.startswith("OK") or v.startswith("VERDE"):
                 ok += 1
             else:
-                mal.append(f"{inf.parent.name}:{v or 'SIN CIERRE'}")
+                mal.append(f"{(inf.parent.parent if inf.parent.name == 'edit' else inf.parent).name}:{v or 'SIN CIERRE'}")
         # piezas con carpeta pero sin informe = sin cierre
         for p in sorted(base.glob("ad*")):
-            if p.is_dir() and not (p / "_INFORME.json").exists():
+            if p.is_dir() and not ((p / "_INFORME.json").exists() or (p / "edit" / "_INFORME.json").exists()):
                 piezas += 1
                 mal.append(f"{p.name}:SIN INFORME")
     return piezas, ok, mal

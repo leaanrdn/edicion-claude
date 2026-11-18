@@ -59,7 +59,11 @@ RACHA = 2              # faltan / sobran MÁS de esto seguidas → aviso
 MAX_LINEAS = 10
 CACHE = Path(tempfile.gettempdir()) / "edicionclaude_coherencia"
 ALUCINA = ("suscribete", "suscribirte", "suscribe", "amara", "gracias por ver", "subtitulos realizados",
-           "subtitulado por", "comunidad de amara")
+           "subtitulado por", "comunidad de amara",
+           # 16-11 (H70-LEAN ad5): la frase ENTERA; con sólo los trozos de arriba quedaban «por la .org» = «sobran 3»
+           "subtitulos realizados por la comunidad de amara org", "subtitulos por la comunidad de amara org",
+           "por la comunidad de amara org", "amara org")
+CONTEXTO_MIN = 2.0     # 16-11 (H77 ad6): la re-transcripción AISLADA dura ≥ esto (0,64 s de hueco → Whisper devolvía «»)
 FIN = re.compile(r"[.?!…][\"'”’»)]*$")
 
 
@@ -429,17 +433,21 @@ def ventana(gm, oi, i_desde, i_hasta, dur):
 
 
 def dicho_aislado(src, ini, fin, buscadas):
-    """Re-transcribe [ini-0,25, fin+0,25] AISLADO; ¿aparecen ≥ 70 % de las palabras buscadas?"""
+    """Re-transcribe el tramo AISLADO (±0,25 s y, desde 16-11, ≥ CONTEXTO_MIN de audio); ¿aparecen ≥ 70 % de las buscadas?"""
     if fin - ini < 0.12:
         return False                                          # no hay lugar en el audio para esas palabras
+    # 16-11 (H77 ad6): el hueco ±0,25 s eran 0,64 s y Whisper devolvió «» con «lado» dicho → ≥ CONTEXTO_MIN de audio
+    pad = max(0.25, (CONTEXTO_MIN - (fin - ini)) / 2)
+    ini, fin = max(0.0, ini - pad), fin + pad
+    fin = max(fin, ini + CONTEXTO_MIN)
     # 24-10 (O2): la misma ventana del mismo audio se re-transcribía en cada re-cierre (cargando Whisper y pidiendo el turno)
     ha = _hash(src)
-    cf = CACHE / f"ventana-{hashlib.md5(f'{ha}|{ini:.3f}|{fin:.3f}|{CACHE_VER}'.encode()).hexdigest()[:20]}.json" if ha else None
+    cf = CACHE / f"ventana-{hashlib.md5(f'{ha}|{ini:.3f}|{fin:.3f}|ctx|{CACHE_VER}'.encode()).hexdigest()[:20]}.json" if ha else None
     if cf and cf.exists():
         texto = json.loads(cf.read_text(encoding="utf-8"))["text"]
     else:
         m, dev = modelo()
-        wav = a_wav(src, ini - 0.25, fin + 0.25)
+        wav = a_wav(src, ini, fin)
         try:
             try:
                 r = m.transcribe(wav, language="es", fp16=False, condition_on_previous_text=False)
@@ -471,7 +479,8 @@ def revisar(T, p, video=None):
     if (Tdir / "_edicion.json").exists():
         cfg = json.loads((Tdir / "_edicion.json").read_text(encoding="utf-8"))
     c = cfg.get(p, {})
-    if c.get("sin_voz"):
+    from scripts.comun.tipo_pieza import sin_voz as _sin_voz   # 12-11: UNA condición (declarado → si no, guión MUDO)
+    if _sin_voz(cfg, p):
         return 2, [f"coherencia NO APLICA {T} {p}: pieza `sin_voz`"], {}
     # (07-10) el nombre del entregable sale de "pieza" (lo que usa editar.py, p. ej. "ad3-single"); "nombre" = alias viejo
     nom = c.get("pieza") or c.get("nombre")

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "c5-P03-MUJER-NOCHE-OREJA",
+  "titulo": "mujer despierta de noche en el living con la mano en la oreja",
+  "para": "c5 [HOOK + DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años sentada de noche en el dormitorio, cama con acolchado beige y cabecera de madera, mano en la oreja y gesto de molestia; no mira a cámara, agobiada. Pelo castaño. no text.",
+  "veo": "Handheld shot. She presses her palm against her ear and winces, then lowers her gaze. No dialogue.",
+  "nota": "PR09 plano 3 · 9,8-12,2 s · pantalla completa · VIDEO. Función en la ref: la escena cotidiana de la pregunta que la médica acaba de leer (pareja en la cama, el problema en el momento en que pasa) → acá: el zumbido que te agarra de noche, que es la primera pregunta («¿me tengo que acostumbrar?»). NOTA DE EDICIÓN: la placa «PREGUNTA 1 · ¿Me tengo que acostumbrar?» entra en el plano 2 (médica) y SIGUE encima de este b-roll (como en la ref).",
+  "lugar": "en el dormitorio, cama con acolchado beige y cabecera de madera"
+ },
+ {
+  "id": "c5-P05-3D-OIDO-ZUMBIDO",
+  "titulo": "3D del oído con ondas de zumbido que se van apagando",
+  "para": "c5 [DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: oído humano en corte transversal con ondas de sonido naranjas intensas dentro del canal, fondo oscuro. no text.",
+  "veo": "Push in. The orange sound waves pulse strongly, then slowly fade and calm down. No dialogue.",
+  "nota": "PR09 plano 5 · 17,7-19,1 s · pantalla completa · VIDEO. Función en la ref: mecanismo de qué le pasa al cuerpo (cuerpo 3D con el cortisol) mientras la médica explica la causa → acá: lo que pasa en el oído y cómo Mentra «te lo va bajando de a poco» (las ondas se apagan). Sin texto: los subtítulos van en edición."
+ },
+ {
+  "id": "c5-P06-3D-SUBLINGUAL",
+  "titulo": "3D sublingual, las gotas rosas bajo la lengua",
+  "para": "c5 [DOLOR]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte de la boca abierta con la lengua levantada y gotas rosas que se absorben debajo de la lengua, fondo oscuro. no text.",
+  "veo": "Push in. Pink droplets slowly spread and soak into the tissue under the tongue. No dialogue.",
+  "nota": "PR09 plano 6 · 19,1-20,0 s · pantalla completa · VIDEO. Función en la ref: segundo 3D del mecanismo (riñones, flujo) → acá: cómo actúa Mentra (el sublingual; la pipeta no entra a la boca; gotas rosas absorbiéndose). 3D distinto del P05 (otra parte, otro color)."
+ },
+ {
+  "id": "c5-P09-SENORA-DURMIENDO",
+  "titulo": "señora durmiendo de corrido boca arriba",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 58 años acostada boca arriba en su cama, durmiendo profundo; no mira a cámara, serena. Pelo castaño claro. Luz tenue de velador. no text.",
+  "veo": "Handheld shot. She breathes slowly asleep and shifts a little on the pillow. No dialogue.",
+  "nota": "PR09 plano 9 · 29,0-31,2 s · pantalla completa · VIDEO. TOMA del cliente: «B-roll de una señora durmiendo de corrido». Función en la ref: persona en la cama que vive el problema de la pregunta → acá: el resultado que promete la pregunta dos, dormir de corrido (alivio). La placa «PREGUNTA 2» ya entró en el a-roll antes (ver aroll-c5.md)."
+ },
+ {
+  "id": "c5-P49-MUJER-CORTINAS",
+  "titulo": "mujer descansada abre las cortinas a la mañana",
+  "para": "c5 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 55 años de pie en el dormitorio abriendo las cortinas por la mañana, de espaldas, no mira a cámara, descansada y tranquila. Pelo castaño. Luz de mañana. no text.",
+  "veo": "Handheld shot. She pulls the curtains wide open and stretches her arms in the morning light. No dialogue.",
+  "nota": "PR09 planos 49, 50 (de 144,7 a 147,0) · pantalla completa · VIDEO (ráfaga del mismo sujeto: hombre que abre cortinas). Función en la ref: resultado, despertar con energía → acá: «a las dos semanas ya estás durmiendo mucho mejor», la mañana de la que durmió bien. Otra persona que P09 (de espaldas).",
+  "lugar": "en el dormitorio"
+ },
+ {
+  "id": "c5-P13-3D-NERVIO",
+  "titulo": "3D del nervio auditivo, los impulsos violetas se calman",
+  "para": "c5 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo con impulsos eléctricos violetas muy agitados que se van apagando, fondo oscuro. no text.",
+  "veo": "Push in. The violet impulses along the nerve flicker wildly, then settle into a slow calm glow. No dialogue.",
+  "nota": "PR09 plano 13 · 40,8-43,2 s · pantalla completa · VIDEO. Función en la ref: mecanismo del efecto (flujo que se abre) mientras responde la pregunta tres → acá: «al mes ese ruido ya afloja muchísimo» (impulsos que se calman). 3D distinto de P05 y P06 (nervio, violeta)."
+ },
+ {
+  "id": "c5-P15-PERSONA-FRASCO-COCINA",
+  "titulo": "mujer en la cocina con el frasco en la mano, tranquila",
+  "para": "c5 [PRODUCTO + PRUEBA SOCIAL]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 60 años, blusa blanca, sentada en la cocina, mesa de madera y ventana con plantas, con un frasco de gotero Mentra en la mano, mira a cámara, sonriente. Close-up, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She turns the bottle in her hand and gives a small calm smile at the camera. No dialogue.",
+  "nota": "PR09 plano 15 · 51,0-52,0 s · pantalla completa · VIDEO. Función en la ref: persona común que se reconoce en el síntoma (hombre en la cocina con la taza), con la placa de la pregunta encima → acá: otra persona que ya lo usa, para «¿lo usa alguien más?». NOTA DE EDICIÓN: la placa «PREGUNTA 4 · ¿Lo usa alguien más?» entra encima de este plano. Con frasco Mentra: el prompt NO termina en «no text.» (declarado).",
+  "lugar": "en la cocina, mesa de madera y ventana con plantas"
+ },
+ {
+  "id": "c5-P16-PERSONA2-FRASCO-LIVING",
+  "titulo": "hombre en el living con el frasco en la mano, aliviado",
+  "para": "c5 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 62 años, camisa celeste, sentado en la cocina, mesa de madera y ventana con plantas, levanta el frasco Mentra hacia la cámara, mira a cámara, aliviado y sonriente. Primer plano, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. He lifts the bottle toward the camera and nods with a relieved smile. No dialogue.",
+  "nota": "PR09 plano 16 · 52,0-53,2 s · pantalla completa · VIDEO. Función en la ref: primer plano de la persona que carga con el problema → acá: la prueba social («más de cinco mil personas»): otro usuario distinto del P15 (en la ref es la misma persona más cerca; acá es otra para sumar a «más de cinco mil»). Con frasco Mentra: sin «no text.».",
+  "lugar": "en la cocina, mesa de madera y ventana con plantas",
+  "cambia": "otro usuario: hombre de 62 años, camisa celeste, levanta el frasco hacia la cámara, aliviado y sonriente"
+ },
+ {
+  "id": "c5-P22-PERSONA-CELULAR-SILLON",
+  "titulo": "mujer en el sillón mirando el celular para pedirlo",
+  "para": "c5 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 50 años sentada de día en el dormitorio, cama con acolchado beige y cabecera de madera, con el celular en las manos mirando la pantalla; no mira a cámara, atenta. Pelo castaño. no text.",
+  "veo": "Handheld shot. She scrolls on her phone and taps the screen with her thumb. No dialogue.",
+  "nota": "PR09 plano 22 · 69,3-71,5 s · pantalla completa · VIDEO. Función en la ref: la escena de la pregunta (pareja en la cama, «no rindo») con la placa encima → acá: la persona que está por pedirlo («¿cómo lo pedís?»). NOTA DE EDICIÓN: la placa «PREGUNTA 5 · ¿Cómo lo pedís?» entra en el a-roll y sigue encima de este plano.",
+  "lugar": "en el dormitorio, cama con acolchado beige y cabecera de madera",
+  "cambia": "otra mujer, de día, sentada con el celular en las manos mirando la pantalla, sin mano en la oreja"
+ },
+ {
+  "id": "c5-P65-FRASCO-MESADA-CARTEL",
+  "titulo": "frasco Mentra sobre la mesada con el cartel escrito a mano",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Plano detalle: frasco de gotero Mentra sobre la mesada de la cocina, apoyado contra un cartel de cartulina blanca escrito a mano con marcador negro: «3x2 · ENVÍO GRATIS · 3 CUOTAS». TEXTO SIEMPRE EN ESPAÑOL.",
+  "veo": "Handheld shot. The camera pushes in slowly toward the bottle and the handwritten sign. No dialogue.",
+  "nota": "PR09 plano 65 · 191,3-196,8 s · pantalla completa (placa) · VIDEO. TOMA/EN PANTALLA del cliente: «frasco sobre la mesada con el cartel escrito a mano». Función en la ref: la oferta (frasco + cartel a mano «gratis · 50% · 3 cuotas») → acá: la oferta [OFERTA 1/2]: 3x2, envío gratis, cuotas. El texto a mano es parte de la ESCENA, por eso va en el prompt de imagen (excepción a «ningún prompt pide texto»); con frasco Mentra no termina en «no text.» (declarado). En la ref dura 5,4 s: ver CHOQUES."
+ },
+ {
+  "id": "c5-P63-MANOS-FRASCO",
+  "titulo": "manos sostienen el frasco Mentra frente a la cámara",
+  "para": "c5 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer sosteniendo un frasco de gotero Mentra con las dos manos frente a cámara, sobre la mesada de la cocina; no mira a cámara, sólo las manos en cuadro. Close-up, el frasco llena medio cuadro.",
+  "veo": "Handheld POV. The hands raise the bottle slightly toward the camera and hold it steady. No dialogue.",
+  "nota": "PR09 plano 63 · 180,0-182,3 s · pantalla completa · VIDEO. Función en la ref: el producto en mano al hablar de la garantía → acá: el frasco en mano en «sesenta días de garantía». Con frasco Mentra: sin «no text.».",
+  "banco": "frasco/real/r69-ad1_hand-turning-dropper-bottle.mp4",
+  "banco_desc": "una mano sostiene un frasco ámbar de suplemento Mentra Labs frente a un fondo de plantas en una cocina",
+  "banco_dur": 6.0
+ },
+ {
+  "id": "c5-P29-HOMBRE-3AM-OREJA",
+  "titulo": "hombre despierto de madrugada en la cama, mano en la oreja",
+  "para": "c5 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de hombre argentino 58 años sentado de madrugada, en el dormitorio, cama con acolchado beige y cabecera de madera, con la mano sobre la oreja, no mira a cámara, agobiado. Pelo castaño oscuro. no text.",
+  "veo": "Handheld shot. He rubs his ear, shakes his head and sighs in the dark room. No dialogue.",
+  "nota": "PR09 plano 29 · 92,8-95,2 s · pantalla completa · VIDEO. Función en la ref: la consecuencia de no hacer nada (insomnio que se vuelve crónico) → acá: «si no hacés nada, esta noche te vas a despertar a las tres con el pitido». Otra persona que P03.",
+  "lugar": "en el dormitorio, cama con acolchado beige y cabecera de madera",
+  "cambia": "hombre sentado de madrugada con la mano sobre la oreja, agobiado"
+ }
+]

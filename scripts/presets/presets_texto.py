@@ -21,9 +21,13 @@ Métricas de fuente: libass dimensiona `\\fs` con winAscent+winDescent (ass_font
 así que la mayúscula mide fs·capHeight/(winA+winD) px. Verificado en números por
 `verificar_presets.py` (alto de mayúscula medido sobre el render).
 """
-import json, math, re, shutil, unicodedata
+import json, math, re, shutil, sys, unicodedata
 from pathlib import Path
 from PIL import ImageFont
+sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "edicion-aroll"))
+import numeros_es as _NUMES  # noqa: E402  (14-11: LA regla de números, la misma que quema subs.py)
+sys.path.append(str(Path(__file__).resolve().parent.parent))   # scripts/ (al FINAL del path: no tapa módulos de la skill)
+from comun import entradas as _EN  # noqa: E402  (XCEPTION 17-11, P1: curvas de entrada MEDIDAS = scripts/comun/decisiones/entradas.json)
 
 AQUI = Path(__file__).resolve().parent
 BANCO = AQUI.parent.parent / "fonts"
@@ -74,13 +78,50 @@ def fs_de_cap(fuente, cap720):
 
 
 _PIL = {}
-def ancho(texto, fuente, fs):
-    """ancho de avance (px de pantalla) del texto a \\fs fs — el que usa libass para alinear."""
+def _ancho_pil(texto, fuente, fs):
+    """ancho de avance (px de pantalla) del texto a \\fs fs, SIN el interletrado/espaciado del tramo (el `ancho` de antes de P12)."""
     fam, rel, cap, wa, wd, upem = FUENTES[fuente]
     size = max(1, int(round(fs * upem / (wa + wd) * 4)))  # x4 para medir fino
     key = (fuente, size)
     if key not in _PIL: _PIL[key] = ImageFont.truetype(str(BANCO / rel), size)
     return _PIL[key].getlength(texto) / 4.0
+
+
+def ancho(texto, fuente, fs):
+    """ancho de avance (px de pantalla) del texto a \\fs fs — el que usa libass para alinear. P12 (XCEPTION 17-11): dentro de un
+    tramo con `palabras_tracking` / `espaciado_palabras` suma lo que agregan los \\fsp de `_pintar` (así parten y centran bien);
+    sin esas claves = `_ancho_pil` (el de siempre)."""
+    w = _ancho_pil(texto, fuente, fs)
+    return w + _extra_layout(texto, fuente, fs) if (_PTRK[0] or _ESP[0]) else w
+
+
+# ── P12 TEXTO-LAYOUT (XCEPTION 17-11): claves OPCIONALES del spec; sin ellas nada cambia (golden: test_texto_layout.py) ──
+_PTRK = [None]   # "palabras_tracking": [{"w", "pct"?}] → {norm(palabra): pct} — interletra de ESA palabra (D11), por ancla textual
+_ESP = [None]    # "espaciado_palabras": k → cada espacio mide ×k (S10; 1 < k ≤ ESPACIADO_MAX)
+_JUST = [None]   # "justificar": true | fracción → el renglón se estira a ese ancho repartiendo en los espacios (S10)
+_PAL = [None]    # palabras dichas del tramo (las mismas que recibe el preset): el TIPEO las sigue
+_LA = [None]     # "linea_activa": estado del 2.º pase de `correr` (t0 del renglón siguiente por elemento + la curva)
+TRACKING_PCT = 60       # D11 (fichas 38 R2/R6/R8): interletra +40-80 % del em → el medio; mismo % que `tracking_pct` de subs.py
+ESPACIADO_MAX = 4       # S10 (fichas 33/21/37/32): espacio entre palabras ×3 hasta ×4
+JUSTIFICA_ANCHO = 0.90  # S10 (ficha 37 R1/R3): renglones justificados al 90 % del ancho
+OCULTO = "{\\1a&HFF&\\3a&HFF&\\4a&HFF&}"   # TIPEO: lo que falta tipear va invisible (el renglón no se mueve: misma caja que el quieto)
+
+
+def _px_trk(pct, fuente, fs):
+    """% de tracking → px (convención `tracking_pct` de subs.py: % del tamaño PIL = el em de la fuente a \\fs fs)."""
+    _, _, _, wa, wd, upem = FUENTES[fuente]
+    return fs * upem / (wa + wd) * float(pct) / 100.0
+
+
+def _extra_layout(texto, fuente, fs):
+    """px que suman al renglón el tracking por palabra ((letras−1)·px: el \\fsp vuelve a 0 antes de la última) y el espaciado."""
+    ex = 0.0
+    if _PTRK[0]:
+        for w in texto.split():
+            p = _PTRK[0].get(norm(w))
+            if p and len(w) > 1: ex += (len(w) - 1) * _px_trk(p, fuente, fs)
+    if _ESP[0]: ex += texto.count(" ") * (_ESP[0] - 1) * _ancho_pil(" ", fuente, fs)
+    return ex
 
 
 _TOPE = [None]  # 28-09 (ugc-dinámico): "ancho_max" del spec = tope de ancho de TODO renglón del tramo (fracción de 1080)
@@ -260,13 +301,32 @@ def _mapa_pcol(lista):
     return m or None
 
 
-def _pintar(texto, base):
-    if not _PCOL[0]:
+def _mapa_trk(lista):
+    """P12 (D11): [{"w": "silencio", "pct": 60}] → {norm(w): pct} (forma copiada de `_mapa_pcol`: la palabra la NOMBRA el spec, ancla
+    textual — nunca por densidad). Sin "pct" = TRACKING_PCT; se recorta a 0-150 %."""
+    m = {}
+    for e in (lista or []):
+        if isinstance(e, dict) and e.get("w"):
+            p = max(0.0, min(150.0, float(e.get("pct") if e.get("pct") is not None else TRACKING_PCT)))
+            if p: m[norm(e["w"])] = p
+    return m or None
+
+
+def _pintar(texto, base, fuente=None, fs=None, just_px=0.0):
+    """(V6) color por palabra + (P12) \\fsp por palabra (tracking) y en los espacios (espaciado ×k + justificado `just_px`).
+    Sin ninguna de esas claves = el mismo texto; sólo color = el ASS de siempre."""
+    if not (_PCOL[0] or _PTRK[0] or _ESP[0] or just_px):
         return texto
     def f(mo):
-        c = _PCOL[0].get(norm(mo.group(0)))
-        return mo.group(0) if not c else "{\\1c" + c + "}" + mo.group(0) + "{\\1c" + base + "}"
-    return re.sub(r"\S+", f, texto)
+        w = mo.group(0)
+        p = _PTRK[0].get(norm(w)) if (_PTRK[0] and fuente) else None
+        if p and len(w) > 1:   # D11: la interletra vuelve a 0 ANTES de la última letra (no ensancha el espacio de después)
+            w = "{\\fsp%.1f}" % _px_trk(p, fuente, fs) + w[:-1] + "{\\fsp0}" + w[-1]
+        c = _PCOL[0].get(norm(mo.group(0))) if _PCOL[0] else None
+        return w if not c else "{\\1c" + c + "}" + w + "{\\1c" + base + "}"
+    t = re.sub(r"\S+", f, texto)
+    sp = ((_ESP[0] - 1) * _ancho_pil(" ", fuente, fs) if (_ESP[0] and fuente) else 0.0) + (just_px or 0.0)
+    return t.replace(" ", "{\\fsp%.1f} {\\fsp0}" % sp) if sp > 0.05 else t
 
 
 _FZA = [None]   # 29-09: silueta_fuerza del job (subs.py la fija con fijar_fuerza); None = fuerza_default
@@ -291,6 +351,9 @@ def lectura(txt, piso=None):
 
 
 ENTRADAS = ("corte", "fundido", "sube", "baja", "pop", "revela", "derecha", "izquierda")   # V9c (+V11a lados, +V21 «baja»): vocabulario de la ENTRADA de un texto (editor de retoques)
+ENTRADAS = ENTRADAS + _EN.tipos("texto")   # XCEPTION 17-11 (P1): + las curvas MEDIDAS de entradas.json (blur, blur_lento, sube_borde, asienta, desliza_blur)
+ENTRADAS = ENTRADAS + ("tipeo",)   # XCEPTION 17-11 (P12, S09): letra a letra con cursor (`_anim_tipeo`; números en entradas.json «tipeo»)
+ALTO_CUADRO = 1920   # P1: borde de abajo del cuadro (px) para `desde_borde` (sube_borde / desliza_blur arrancan enteros afuera)
 SALIDAS = ("fundido", "baja", "sube", "derecha", "izquierda")   # V10a (+V11a lados, +V21 «sube»)
 LADO_PX = 160   # V11a: recorrido lateral (px de 1080) de la entrada/salida «derecha»/«izquierda»
 # 21-10 (Leandro): apertura POR RENGLÓN y DIRECCIONAL (barrido = clip rectangular que avanza). Sólo si el spec trae
@@ -332,7 +395,113 @@ def _anim_entrada(e):
     if k in ("derecha", "izquierda"): return {"fade_ms": ms, "op0": 0.0, "mov_ms": ms, "sube": 0, "lado": 1 if k == "derecha" else -1}   # V11a
     if k == "pop": return {"fade_ms": min(ms, 120), "op0": 0.0, "pop_ms": ms, "pop_de": 0.6}
     if k == "revela": return {"revela_ms": ms}
+    if k == "tipeo": return _anim_tipeo(e)   # XCEPTION 17-11 (P12): letra a letra + cursor
+    if k in _EN.tipos("texto"): return _anim_curva(e)   # XCEPTION 17-11 (P1): curva medida (blur, blur_lento, sube_borde, asienta, desliza_blur)
     return {"fade_ms": 0, "op0": 1.0, "mov_ms": 0, "sube": 0}
+
+
+def _anim_tipeo(e):
+    """XCEPTION 17-11 (P12 TEXTO-LAYOUT, S09): {"tipo": "tipeo", "cps"?, "cursor"?} → {"tipeo": {...}} para `elemento` (forma copiada de
+    `_anim_curva`: los números los da `_EN.curva("tipeo")` = entradas.json, acá no hay ninguno). Con VOZ (`_PAL` del tramo) cada palabra
+    entra cuando se dice y sus letras se reparten en `fraccion_palabra` de su duración (forma de scripts/plan/buscador_tipeado.py);
+    sin voz que coincida, o con `cps` pedido, ritmo fijo = cps (tabla: fps/cuadros = 15 car/s, recortado a `cps_rango` 12-30).
+    `cursor: false` = sin la barra."""
+    c = _EN.curva("tipeo")
+    lo, hi = c["cps_rango"]
+    pedido = e.get("cps")
+    cps = max(float(lo), min(float(hi), float(pedido))) if pedido else c["fps"] / float(c["cuadros"])
+    return {"tipeo": {"cps": cps, "forzar_cps": bool(pedido), "cursor": e.get("cursor") is not False,
+                      "fraccion": float(c["fraccion_palabra"]), "cursor_ancho_cap": float(c["cursor_ancho_cap"]),
+                      "cursor_px_min": float(c["cursor_px_min"]), "cursor_alto_cap": [float(v) for v in c["cursor_alto_cap"]]}}
+
+
+def _tiempos_voz(texto, frac, ref):
+    """TIPEO con voz: instante de cada CARÁCTER de `texto` siguiendo a las palabras dichas del tramo (`_PAL`). Forma de
+    buscador_tipeado.py: letra k de una palabra de n en s + (e − s)·(k/n)·frac; el espacio entra al terminar la palabra (o cuando
+    empieza la siguiente, si es antes). La 1.ª palabra se busca por texto (norm) con el inicio más cerca de `ref` (±1,5 s); las otras
+    hacia adelante (hasta 3 palabras). Una palabra que no coincide → None (el que llama usa el cps)."""
+    pal = _PAL[0]
+    toks = texto.split(" "); js = []; prev = None
+    for tok in toks:
+        nt = norm(tok)
+        if not nt: js.append(None); continue
+        cand = [j for j, p in enumerate(pal) if nt in (norm(p["t"]), norm(p["raw"]))]
+        cand = ([j for j in cand if abs(pal[j]["s"] - ref) <= 1.5] if prev is None else [j for j in cand if prev < j <= prev + 3])
+        if not cand: return None
+        j = min(cand, key=lambda j: abs(pal[j]["s"] - ref)) if prev is None else cand[0]
+        js.append(j); prev = j
+    if prev is None: return None
+    tt = []
+    for i, (tok, j) in enumerate(zip(toks, js)):
+        w = pal[j] if j is not None else None
+        tt += [w["s"] + (w["e"] - w["s"]) * (k / len(tok)) * frac if w else None for k in range(len(tok))]
+        if i + 1 < len(toks):
+            sig = next((pal[x]["s"] for x in js[i + 1:] if x is not None), None)
+            tt.append((min(w["e"], sig) if sig is not None else w["e"]) if w else None)
+    pri = next(v for v in tt if v is not None)
+    for k in range(len(tt)):   # signos sueltos («—», «+»): con lo anterior (al principio, con la 1.ª palabra)
+        if tt[k] is None: tt[k] = tt[k - 1] if k else pri
+    return tt
+
+
+def _tiempos_tipeo(texto, t0, t1, tip, ref):
+    """→ (instante de cada carácter, "audio"|"cps"). Nunca antes de t0 ni después de t1 − 0,05 (queda el renglón quieto).
+    cps: carácter c en t0 + c/cps; si no entra, se comprime al 60 % de la ventana (o hasta 0,3 s antes del fin)."""
+    n = len(texto)
+    tt = None if (tip.get("forzar_cps") or not _PAL[0]) else _tiempos_voz(texto, tip["fraccion"], ref)
+    if tt and tt[0] < t1 - 0.1:
+        tt = [min(max(v, t0), t1 - 0.05) for v in tt]
+        for k in range(1, n): tt[k] = max(tt[k], tt[k - 1])
+        return tt, "audio"
+    paso = 1.0 / tip["cps"]; tope = max(t1 - t0 - 0.3, 0.6 * (t1 - t0))
+    if n > 1 and (n - 1) * paso > tope: paso = tope / (n - 1)
+    return [t0 + k * paso for k in range(n)], "cps"
+
+
+def _partir_visible(texto_ass, c):
+    """texto con tags → (lo que contiene los primeros `c` caracteres visibles, el resto). Los {tags} no cuentan."""
+    i = n = 0
+    while i < len(texto_ass) and n < c:
+        if texto_ass[i] == "{":
+            i = texto_ass.index("}", i) + 1; continue
+        n += 1; i += 1
+    return texto_ass[:i], texto_ass[i:]
+
+
+def _avance(texto_ass, c, fuente, fs):
+    """px de avance de los primeros `c` caracteres visibles como los pone libass: PIL + el \\fsp vigente después de cada letra."""
+    pre = _partir_visible(texto_ass, c)[0]; fsp = 0.0; extra = 0.0; i = 0; vis = []
+    while i < len(pre):
+        if pre[i] == "{":
+            j = pre.index("}", i)
+            for v in re.findall(r"\\fsp(-?[\d.]+)", pre[i:j]): fsp = float(v)
+            i = j + 1; continue
+        vis.append(pre[i]); extra += fsp; i += 1
+    return _ancho_pil("".join(vis), fuente, fs) + extra
+
+
+def _anim_curva(e):
+    """XCEPTION 17-11 (P1 ENTRADAS-TEXTO): {"tipo": <tipo de entradas.json>, "ms"?, "desde"?} → el MISMO dict `anim` que las ramas
+    `sube` y `pop` de `_anim_entrada` (forma copiada de ellas; los números NO van acá: `scripts/comun/entradas.py` los lee de
+    `scripts/comun/decisiones/entradas.json`). Claves de siempre: fade_ms/op0 (opacidad), mov_ms/sube (px@720)/lado, pop_ms/pop_de
+    (escala desde el centro: «asienta» 1,17 → 1). Claves NUEVAS (sólo existen con estas entradas; sin ellas `elemento` = el de hoy):
+      blur0 + blur_ms  desenfoque del GLIFO (sigma px 1080) que va a 0 → en el ASS, relleno \\bord0\\blur + halo en capa hueca
+      desde_borde      'abajo'|'arriba': el recorrido sale del BORDE del cuadro (`elemento` mide la distancia; arranca entero afuera)
+      ease             la curva medida (out_quad = `_ease` de la casa · out_cubic = A01); sin la clave, `_ease`
+    `desde` (opcional): 'derecha'|'izquierda' = T01 (+ recorrido lateral LADO_PX) · 'abajo'|'arriba' = el borde de sube_borde/desliza_blur."""
+    ms = e.get("ms")
+    c = _EN.curva(e["tipo"], int(max(30, min(1500, float(ms)))) if ms else None)
+    ms = c["ms"]
+    a = {"ease": c["ease"]}
+    if c["op0"] < 1: a.update(fade_ms=ms, op0=c["op0"])
+    if c["sube_px"]: a.update(mov_ms=ms, sube=c["sube_px"] / K)
+    if c["escala0"] != 1: a.update(pop_ms=ms, pop_de=c["escala0"])
+    if c["blur_px"]: a.update(blur0=c["blur_px"], blur_ms=ms)
+    d = e.get("desde")
+    if d in ("derecha", "izquierda"): a.update(mov_ms=ms, lado=1 if d == "derecha" else -1); a.setdefault("sube", 0)
+    borde = (d if d in ("abajo", "arriba") else c["desde_borde"]) if c["desde_borde"] else None
+    if borde: a.update(mov_ms=ms, desde_borde=borde); a.setdefault("sube", 0)
+    return a
 
 
 def elemento(texto, fuente, fs, x, base, an, t0, t1, col, anim, capa, op_final=1.0, luego=None, meta=None, rol="", ancla=None,
@@ -371,6 +540,24 @@ def elemento(texto, fuente, fs, x, base, an, t0, t1, col, anim, capa, op_final=1
         elif ent.get("tipo") in ENTRADAS: anim = _anim_entrada(ent)
     x = x + _DX[0]        # 07-10: "dx" del spec corre TODO el tramo en horizontal (px 1080)
     base = base + _DY[0]   # 28-09 (ugc-dinámico): "dy" del spec corre TODO el tramo en vertical (0 = medida de la ref)
+    jpx = wx = 0.0   # P12 (S10) JUSTIFICADO: px de más en cada espacio (renglón de ≥ 2 palabras), márgenes simétricos según el anclaje
+    if _JUST[0] and texto.count(" "):
+        lim = 1080 * _JUST[0]
+        lim = min(lim, 2 * min(x, 1080 - x) if an in (2, 5) else (1080 - 2 * x if an == 1 else 2 * x - 1080))
+        w_nat = ancho(texto, fuente, fs)
+        if lim > w_nat: jpx = (lim - w_nat) / texto.count(" "); wx = jpx * texto.count(" ")
+    tip = anim.get("tipeo")   # P12 (S09) TIPEO: instante de cada letra (con voz = la voz; sin = cps de la tabla)
+    if tip:
+        tt, modo_tip = _tiempos_tipeo(texto, t0, t1, tip, ancla if ancla is not None else t0_voz)
+        t0 = tt[0]
+    dim = None   # P12 (D09) LÍNEA ACTIVA: cuando entra el renglón siguiente, éste pasa a historial (difuminado, 30 %)
+    if _LA[0] is not None and meta is not None:
+        k_la = _LA[0]["k"]; _LA[0]["k"] += 1
+        nt = _LA[0]["sig"][k_la] if k_la < len(_LA[0]["sig"]) else None
+        if nt is not None and nt < t1 - 0.05:
+            c_la = _LA[0]["curva"]
+            dim = (nt, f"\\bord0\\blur{c_la['blur_ass']:g}\\1a{_alfa(c_la['op_historial'] * op_final)}\\3a&HFF&\\4a&HFF&")
+            luego = list(luego or []) + [(nt, nt + c_la["ms"] / 1000.0, dim[1])]
     fam, _, cap, wa, wd, _ = FUENTES[fuente]
     ypos = base + fs * wd / (wa + wd)
     sh = sombra()   # 29-09: escalado por la fuerza de la pieza (umbral de contraste)
@@ -380,36 +567,44 @@ def elemento(texto, fuente, fs, x, base, an, t0, t1, col, anim, capa, op_final=1
     rev = max(0, anim.get("revela_ms", 0))   # 29-09: revelado de ARRIBA hacia ABAJO (recorte \clip que baja)
     lado = anim.get("lado", 0) * LADO_PX if mov > 0 else 0   # V11a: entrada desde la derecha (+) / izquierda (−)
     bar_ms = barrido[1] if barrido else 0   # 21-10: barrido direccional (clip rectangular que avanza)
-    T = max(fade if op0 < 1 else 0, mov if (sube or lado) else 0, popms if pop0 != 1 else 0, rev, bar_ms) / 1000.0
     hcap = fs * cap / (wa + wd)
     rv_y0 = base - 1.24 * hcap - 14; rv_y1 = base + 0.32 * hcap + 14   # tilde + descendentes + halo
+    # XCEPTION 17-11 (P1): claves que sólo traen las entradas de `_anim_curva` (sin ellas: ease de siempre, sin blur, sin borde)
+    ez = (lambda u, _n=anim["ease"]: _EN.ease(_n, u)) if anim.get("ease") else _ease
+    blur0 = float(anim.get("blur0") or 0); bms = max(0, anim.get("blur_ms", 0)) if blur0 else 0
+    if mov and anim.get("desde_borde"):   # A07/A01: arranca ENTERO fuera del cuadro (caja con tilde+halo) y entra a su lugar
+        sube = (ALTO_CUADRO - rv_y0) if anim["desde_borde"] == "abajo" else -rv_y1
+    T = max(fade if op0 < 1 else 0, mov if (sube or lado) else 0, popms if pop0 != 1 else 0, rev, bar_ms, bms) / 1000.0
     if barrido:   # caja del renglón (px 1080) + 14 de halo, ANTES de que el pop mueva el ancla
-        _w = ancho(texto, fuente, fs); _x0 = x if an == 1 else (x - _w / 2 if an in (2, 5) else x - _w)
+        _w = ancho(texto, fuente, fs) + wx; _x0 = x if an == 1 else (x - _w / 2 if an in (2, 5) else x - _w)
         bx0, bx1 = _x0 - 14, _x0 + _w + 14
     if pop0 != 1:
         # el POP de la referencia crece desde el CENTRO del renglón (sin desplazamiento vertical, P2-P5);
         # libass escala desde el punto de alineación → se pasa a \an5 con el centro calculado.
-        w = ancho(texto, fuente, fs)
+        w = ancho(texto, fuente, fs) + wx
         x = x + w / 2 if an == 1 else (x - w / 2 if an == 3 else x)
         an = 5; ypos = base + fs / 2 - fs * wa / (wa + wd)
     # 29-09 (Leandro: más contraste texto/a-roll): halo negro denso + sombra negra corrida (\shad, color \4c)
-    texto_ass = _pintar(texto, col)   # (V6) sin "palabras_color" = el mismo texto
+    texto_ass = _pintar(texto, col, fuente, fs, jpx)   # (V6) sin "palabras_color" (ni las claves de P12) = el mismo texto
     base_tags = (f"\\an{an}\\fn{fam}\\fs{fs:.1f}\\b0\\fsp0\\shad{sh.get('shad', 0)}\\4c&H000000&"
                  f"\\bord{sh['bord']}\\blur{sh['blur']}"
                  f"\\1c{col}\\3c&H000000&")
 
     def estado(ms):
-        op = (op0 + (1 - op0) * _ease(ms / fade)) if (fade and op0 < 1) else 1.0
-        dy = sube * (1 - _ease(ms / mov)) if (mov and sube) else 0.0
-        sc = (pop0 + (1 - pop0) * _ease(ms / popms)) if (popms and pop0 != 1) else 1.0
+        op = (op0 + (1 - op0) * ez(ms / fade)) if (fade and op0 < 1) else 1.0
+        dy = sube * (1 - ez(ms / mov)) if (mov and sube) else 0.0
+        sc = (pop0 + (1 - pop0) * ez(ms / popms)) if (popms and pop0 != 1) else 1.0
         op *= op_final
         return op, dy, sc * 100
 
     def dxe(ms):   # V11a: desplazamiento lateral de la entrada (0 sin «lado»)
-        return lado * (1 - _ease(ms / mov)) if (mov and lado) else 0.0
+        return lado * (1 - ez(ms / mov)) if (mov and lado) else 0.0
 
     def alf(op):
         return f"\\1a{_alfa(op)}\\3a{_alfa(op * sh['op'])}\\4a{_alfa(op * sh.get('shad_op', 0))}"
+
+    def alf_halo(op, k):   # P1: capa del HALO durante el blur-in — relleno invisible (\1a&HFF&), halo/sombra aparecen con el avance k
+        return f"\\1a&HFF&\\3a{_alfa(op * sh['op'] * k)}\\4a{_alfa(op * sh.get('shad_op', 0) * k)}"
 
     def clip(ms):
         if barrido:   # 21-10: el borde de entrada avanza (ease-out) por la caja; nunca queda un rectángulo vacío (mín. 1 px)
@@ -435,10 +630,33 @@ def elemento(texto, fuente, fs, x, base, an, t0, t1, col, anim, capa, op_final=1
             dxa, dxb = dxe((a - t0) * 1000), dxe((b - t0) * 1000)
             pos = (f"\\move({x + dxa:.1f},{ypos + dya:.1f},{x + dxb:.1f},{ypos + dyb:.1f},0,{dur})" if (abs(dya - dyb) > 0.05 or abs(dxa - dxb) > 0.05)
                    else f"\\pos({x + dxa:.1f},{ypos + dya:.1f})")
+            if blur0:
+                # P1 (XCEPTION 17-11) blur-in del GLIFO. libass con \bord>0 desenfoca SÓLO el borde (medido): mientras entra van 2 líneas
+                # en la misma capa — el halo HUECO (aparece con el avance) y encima el relleno en \bord0\shad0 con \blur → 0
+                # (`_EN.blur_ass`: sigma px 1080 × 1,2 medido). Halo hueco + relleno \bord0 nítido = la línea normal: el tramo
+                # estático de abajo es el de siempre.
+                ka, kb = ez((a - t0) * 1000 / bms), ez((b - t0) * 1000 / bms)
+                bla, blb = _EN.blur_ass(blur0 * (1 - ka)), _EN.blur_ass(blur0 * (1 - kb))
+                esc_a, esc_b = f"\\fscx{sca:.1f}\\fscy{sca:.1f}{clip((a - t0) * 1000)}", f"\\fscx{scb:.1f}\\fscy{scb:.1f}{clip((b - t0) * 1000)}"
+                out.append(f"Dialogue: {capa},{cs(a)},{cs(b)},Preset,,0,0,,{{{base_tags}{pos}{alf_halo(opa, ka)}{esc_a}"
+                           f"\\t(0,{dur},{alf_halo(opb, kb)}{esc_b})}}{texto_ass}")
+                out.append(f"Dialogue: {capa},{cs(a)},{cs(b)},Preset,,0,0,,{{{base_tags}\\bord0\\shad0\\blur{bla:g}{pos}\\1a{_alfa(opa)}{esc_a}"
+                           f"\\t(0,{dur},\\blur{blb:g}\\1a{_alfa(opb)}{esc_b})}}{texto_ass}")
+                continue
             tr = f"\\t(0,{dur},{alf(opb)}\\fscx{scb:.1f}\\fscy{scb:.1f}{clip((b - t0) * 1000)})"
             out.append(f"Dialogue: {capa},{cs(a)},{cs(b)},Preset,,0,0,,{{{base_tags}{pos}{alf(opa)}"
                        f"\\fscx{sca:.1f}\\fscy{sca:.1f}{clip((a - t0) * 1000)}{tr}}}{texto_ass}")
         t = bnd[-1]
+    if tip:   # P12 TIPEO: un evento por estado — lo tipeado visible + el resto OCULTO (misma caja: el renglón no se mueve); el último = el quieto
+        est = []
+        for c in range(1, len(texto) + 1):
+            a = _r2(tt[c - 1])
+            if est and est[-1][0] == a: est[-1] = (a, c)
+            else: est.append((a, c))
+        for (a, c), (b, _) in zip(est[:-1], est[1:]):
+            pre, resto = _partir_visible(texto_ass, c)
+            out.append(f"Dialogue: {capa},{cs(a)},{cs(b)},Preset,,0,0,,{{{base_tags}\\pos({x:.1f},{ypos:.1f}){alf(op_final)}}}{pre}{OCULTO}{resto}")
+        t = est[-1][0]
     extra = ""
     for (la, lb, tags) in (luego or []):
         ra = max(0, int(round((la - t) * 1000))); rb = max(ra + 1, int(round((lb - t) * 1000)))
@@ -455,12 +673,26 @@ def elemento(texto, fuente, fs, x, base, an, t0, t1, col, anim, capa, op_final=1
             dy_s = 30 * K if _SAL[0].get("tipo") == "baja" else (-30 * K if _SAL[0].get("tipo") == "sube" else 0.0)   # V21: «sube» sale hacia arriba
             dx_s = LADO_PX if _SAL[0].get("tipo") == "derecha" else (-LADO_PX if _SAL[0].get("tipo") == "izquierda" else 0.0)   # V11a
             pos_s = (f"\\move({x:.1f},{ypos:.1f},{x + dx_s:.1f},{ypos + dy_s:.1f},0,{dur})" if (dy_s or dx_s) else f"\\pos({x:.1f},{ypos:.1f})")
-            out.append(f"Dialogue: {capa},{cs(t_fin_est)},{cs(t1)},Preset,,0,0,,{{{base_tags}{pos_s}{alf(op_final)}"
+            hist = dim[1] if (dim and dim[0] < t_fin_est) else ""   # P12 línea activa: sale desde el historial (no vuelve a 100 %)
+            out.append(f"Dialogue: {capa},{cs(t_fin_est)},{cs(t1)},Preset,,0,0,,{{{base_tags}{pos_s}{alf(op_final)}{hist}"
                        f"\\t(0,{dur},2,\\1a&HFF&\\3a&HFF&\\4a&HFF&)}}{texto_ass}")
     out.append(f"Dialogue: {capa},{cs(t)},{cs(t_fin_est)},Preset,,0,0,,{{{base_tags}\\pos({x:.1f},{ypos:.1f})"
                f"{alf(op_final)}{extra}}}{texto_ass}")
+    if tip and tip["cursor"]:
+        # P12 CURSOR: barra del color de la letra (con el halo del texto) pegada a la última letra tipeada; dibujo SUELTO (Name
+        # «cursor_tipeo», \p1 → los gates de sub lo saltan), un evento por estado; queda quieta hasta el fin del renglón.
+        W = ancho(texto, fuente, fs) + wx; xl = x if an == 1 else (x - W / 2 if an in (2, 5) else x - W)
+        cw = max(tip["cursor_px_min"], round(tip["cursor_ancho_cap"] * hcap)); arr, aba = tip["cursor_alto_cap"]
+        ch = round((arr + aba) * hcap); aire = max(2.0, 0.05 * hcap)
+        for i, (a, c) in enumerate(est):
+            b = est[i + 1][0] if i + 1 < len(est) else t_fin_est
+            if b - a < 0.005: continue
+            xc = xl + _avance(texto_ass, c, fuente, fs) + aire
+            out.append(f"Dialogue: {capa},{cs(a)},{cs(b)},Preset,cursor_tipeo,0,0,,{{\\an7\\pos({xc:.1f},{base - arr * hcap:.1f})"
+                       f"\\bord{sh['bord']}\\blur{sh['blur']}\\shad0\\1c{col}\\3c&H000000&{alf(op_final)}\\p1}}"
+                       f"m 0 0 l {cw:g} 0 {cw:g} {ch} 0 {ch}{{\\p0}}")
     if meta is not None:
-        w = ancho(texto, fuente, fs); h = fs * cap / (wa + wd)
+        w = ancho(texto, fuente, fs) + wx; h = fs * cap / (wa + wd)
         x0 = x if an == 1 else (x - w / 2 if an in (2, 5) else x - w)
         meta.append({"texto": texto, "rol": rol, "ancla": ancla, "t0": round(t0, 3), "t1": round(t1, 3), "fuente": fuente,
                      "fs": round(fs, 1), "caja1080": [round(x0), round(base - h), round(x0 + w), round(base)],
@@ -471,6 +703,7 @@ def elemento(texto, fuente, fs, x, base, an, t0, t1, col, anim, capa, op_final=1
                      # 02-10 (motor Remotion, scripts/remotion/render_ugc.py): ancla real del renglón y los tags de
                      # `luego`, para dibujarlo igual fuera de libass. Sólo meta: el ASS no cambia.
                      "an": an, "x": round(x, 1), "base": round(base, 1), "luego_tags": [g for _, _, g in (luego or [])]})
+        if tip: meta[-1]["tipeo"] = {"modo": modo_tip, "cps": round(tip["cps"], 2), "fin": round(tt[-1], 3)}   # P12: sólo con tipeo
     return out
 
 
@@ -939,21 +1172,56 @@ def cortada(words, i):
     return b - a + 1 >= 3
 
 
+def fundir_ceros(words):
+    """18-11 (HERRAMIENTA «sin rojo», H77 ad4/ad1 «Mmm,» 44,875–44,875): la palabra de DURACIÓN CERO que el audio SÍ dice
+    (no `cortada`) se funde con su vecina del MISMO take → (words nuevas, cuántas fundió). Sola, subs.py le daba un cartel de
+    0,00 s: `subs_vs_guion` INVISIBLE + EXTRA (2 rojos en H77) y el editor la pegaba a mano con `fix_seq` {"mmm está": "Mmm,
+    está"}. Hace lo mismo que ese parche (forma copiada de `fix_seq` de subs.py: s del primero, e del último, take del
+    primero): va con la SIGUIENTE; si cierra oración («dinero.») o no hay siguiente con duración en su take, con la ANTERIOR.
+    Una corrida ≥ 3 en el mismo instante (`cortada`, un `removed`) no se toca. La usan subs.py y ugc_dinamico.cargar."""
+    dur0 = lambda j: words[j].get("e", 1) - words[j].get("s", 0) <= 0.001 and not cortada(words, j)   # noqa: E731
+    tk = lambda w: w.get("take", 0)   # noqa: E731
+    out, i, n = [], 0, 0
+    while i < len(words):
+        w = words[i]
+        if not dur0(i):
+            out.append(w); i += 1; continue
+        j = i
+        while j + 1 < len(words) and dur0(j + 1) and tk(words[j + 1]) == tk(w):
+            j += 1
+        txt = " ".join(x["text"].strip() for x in words[i:j + 1])
+        nx = words[j + 1] if j + 1 < len(words) else None
+        cierra = words[j]["text"].strip().rstrip('"”\'').endswith((".", "?", "!", "…"))
+        if nx is not None and tk(nx) == tk(w) and nx.get("e", 0) - nx.get("s", 0) > 0.001 and not cierra:
+            out.append({**w, "text": txt + " " + nx["text"].strip(), "e": nx["e"]}); i = j + 2; n += 1
+        elif out and tk(out[-1]) == tk(w) and out[-1].get("e", 0) - out[-1].get("s", 0) > 0.001:
+            out[-1] = {**out[-1], "text": out[-1]["text"].strip() + " " + txt, "e": max(out[-1]["e"], words[j]["e"])}
+            i = j + 1; n += 1
+        else:
+            out += words[i:j + 1]; i = j + 1
+    return out, n
+
+
 def _match(seq, words, desde_i):
     """→ (índice de la 1ª palabra, índice de la última) de `seq` desde `desde_i`, o None.
     29-09: las palabras de un `removed` (cortada) no cuentan NI al arrancar NI en el medio: el audio no las dice.
     FOUNDER ad2: «mucho más por» se casaba con el «por» cortado (24,762, duración cero) y el «por» real quedaba
-    afuera del tramo → subtítulo normal «Por» sobrante."""
-    toks = [norm(t) for t in seq.split() if norm(t)]
+    afuera del tramo → subtítulo normal «Por» sobrante.
+    14-11: un NÚMERO cuenta como UN token en forma canónica de los dos lados (numeros_es): «cinco mil» del spec
+    encuentra «5.000» (subs.py ya fundió) y también «cinco» «mil» / «5» «.000» (timeline crudo de los otros scripts)."""
+    toks = [norm(t) for t in _NUMES.comparables(seq) if norm(t)]
     if not toks: return None
-    for i in range(desde_i, len(words)):
-        if cortada(words, i): continue
-        j, k = i, 0
-        while k < len(toks) and j < len(words):
-            if cortada(words, j): j += 1; continue
-            if norm(words[j]["text"]) != toks[k]: break
-            k += 1; j += 1
-        if k == len(toks): return i, j - 1
+    vis = [i for i in range(len(words)) if not cortada(words, i)]
+    txt = [words[i]["text"] for i in vis]
+    st, k = [], 0                                  # [(token, 1.ª palabra, última palabra)]
+    for a, b, t in _NUMES.grupos(txt, "comparar"):
+        st += [(norm(txt[x]), vis[x], vis[x]) for x in range(k, a)]
+        st.append((norm(t), vis[a], vis[b - 1])); k = b
+    st += [(norm(txt[x]), vis[x], vis[x]) for x in range(k, len(txt))]
+    n = len(toks)
+    for p in range(len(st) - n + 1):
+        if st[p][1] >= desde_i and [x[0] for x in st[p:p + n]] == toks:
+            return st[p][1], st[p + n - 1][2]
     return None
 
 
@@ -1063,14 +1331,53 @@ def correr(tr, words, disp, out_end, meta):
     # anterior) lo deja ese tiempo más en pantalla — van de a pareja
     _MIN_T0[0] = words[tr["i0"]]["s"] + sp["retraso_s"] if sp.get("retraso_s") else None
     _RL[0] = _lista_renglones(sp); _RC[0] = 0; _RT[0] = [fijas_mayus(t) for t in abajo_mayus(sp.get("textos"), sp.get("preset")) or []] or None   # 21-10: apertura por renglón (sin ítems con "entrada" = None)
+    # P12 (XCEPTION 17-11) TEXTO-LAYOUT, todas opcionales: tracking por palabra, espaciado, justificado y las palabras dichas (tipeo)
+    _PTRK[0] = _mapa_trk(sp.get("palabras_tracking"))
+    _ESP[0] = min(float(ESPACIADO_MAX), float(sp["espaciado_palabras"])) if float(sp.get("espaciado_palabras") or 1) > 1 else None
+    j = sp.get("justificar"); _JUST[0] = (JUSTIFICA_ANCHO if j is True else max(0.3, min(1.0, float(j)))) if j else None
+    pal = palabras(tr["i0"], tr["i1"], words, disp); _PAL[0] = pal
     try:
-        ls = PRESETS[sp["preset"]](palabras(tr["i0"], tr["i1"], words, disp), sp.get("textos"), sp, cfg_de(sp),
+        la = _EN.curva("linea_activa", **(sp["linea_activa"] if isinstance(sp["linea_activa"], dict) else {})) if sp.get("linea_activa") else None
+        if la:   # D09: 1.er pase sólo para saber cuándo entra cada renglón (el 2.º lo difumina en el t0 del siguiente); meta descartada
+            m0 = []
+            PRESETS[sp["preset"]](pal, sp.get("textos"), sp, cfg_de(sp), t_fin(tr, words, out_end), m0)
+            _RC[0] = 0; _T_INI[0] = None
+            _LA[0] = {"curva": la, "k": 0, "sig": [min((u["t0"] for u in m0 if u["t0"] > e["t0"] + 0.01), default=None) for e in m0]}
+            if meta is None: meta = []
+        ls = PRESETS[sp["preset"]](pal, sp.get("textos"), sp, cfg_de(sp),
                                    t_fin(tr, words, out_end), meta)
         _RL[0] = None
+        if la: ls = list(ls) + _flechas(m0, la)
         if sp.get("renglones"): ls = list(ls) + _renglones_extra(sp, meta)   # V21: sin la clave, el ASS es el de siempre
         return ls
     finally:
         _TOPE[0] = None; _DY[0] = 0.0; _DX[0] = 0.0; _LECT_ON[0] = False; _T_INI[0] = None; _MIN_T0[0] = None; _EST_F[0] = 1.0; _PCOL[0] = None; _SMUL[0] = 1.0; _ENT[0] = None; _SAL[0] = None; _RL[0] = None; _RC[0] = 0; _RT[0] = None
+        _PTRK[0] = None; _ESP[0] = None; _JUST[0] = None; _PAL[0] = None; _LA[0] = None
+
+
+def _flechas(m0, la):
+    """P12 (D09, ficha 17 R4): flecha «→» azul a la IZQUIERDA del renglón activo, desde que entra hasta que entra el siguiente (los
+    renglones que entran juntos = un grupo, flecha en el de arriba). Dibujo suelto (Name «flecha_linea_activa», \\p1: los gates de sub
+    lo saltan); medidas y color de entradas.json «linea_activa»; halo = el del texto (`sombra`)."""
+    grupos = []
+    for e in sorted(m0, key=lambda e: e["t0"]):
+        if grupos and abs(grupos[-1][0] - e["t0"]) <= 0.01: grupos[-1][1].append(e)
+        else: grupos.append((e["t0"], [e]))
+    sh = sombra(); col = _col_ass(la["flecha_color"]) or C["colores"]["blanco"]; out = []
+    for i, (t0, es) in enumerate(grupos):
+        fin = max(e["t1"] for e in es)
+        if i + 1 < len(grupos): fin = min(fin, grupos[i + 1][0])
+        if fin - t0 < 0.05: continue
+        top = min(es, key=lambda e: e["caja1080"][1]); cap = float(top["cap_px"]); base = float(top["caja1080"][3])
+        L = la["flecha_largo_cap"] * cap; H = la["flecha_alto_cap"] * cap; s = max(3.0, 0.12 * cap); hd = 0.5 * H; c = H / 2
+        xa = max(4.0, min(e["caja1080"][0] for e in es) - la["flecha_aire_cap"] * cap - L)
+        ya = base - la["flecha_centro_cap"] * cap - c
+        dib = (f"m 0 {c - s / 2:.1f} l {L - hd:.1f} {c - s / 2:.1f} {L - hd:.1f} 0 {L:.1f} {c:.1f} {L - hd:.1f} {H:.1f} "
+               f"{L - hd:.1f} {c + s / 2:.1f} 0 {c + s / 2:.1f}")
+        out.append(f"Dialogue: {LAYER0 + 19},{cs(t0)},{cs(fin)},Preset,flecha_linea_activa,0,0,,{{\\an7\\pos({xa:.1f},{ya:.1f})"
+                   f"\\fad({min(la['ms'], 200)},0)\\bord{sh['bord']}\\blur{sh['blur']}\\shad0\\1c{col}\\3c&H000000&"
+                   f"\\1a&H00&\\3a{_alfa(sh['op'])}\\p1}}{dib}{{\\p0}}")
+    return out
 
 
 def t_fin(tr, words, out_end):

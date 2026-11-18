@@ -115,7 +115,7 @@ try:
                                                               "clip": Path(p["clip"]).name} for p in pl]), encoding="utf-8")
     rc, s = gate(T, "ad2")
     chk("(7a) gate tope: los 4 planos cuentan como b-roll, sin rojo ni exención",
-        rc == 0 and "ad2: 4 b-roll · 0 >" in s and "exento" not in s, s)
+        rc == 0 and "ad2: 4 b-roll · 0 rojo(s)" in s and "exento" not in s, s)
     q = T / "ad3"
     (q / "edit").mkdir(parents=True)
     (q / "edit" / "timeline.json").write_text(json.dumps({"words": words + [{"text": "x.", "s": 2.4, "e": 2.8}],
@@ -128,7 +128,7 @@ try:
         {"t0": 0.0, "t1": 2.8, "modo": "split", "orden": "clip_arriba", "clip": m3.as_posix(), "in": 0}]}), encoding="utf-8")
     (q / "edit" / "split_modos.json").write_text(json.dumps([{"t0": 0.0, "t1": 2.8, "modo": "split", "clip": m3.name}]),
                                                  encoding="utf-8")
-    rc, s = gate(T, "ad3")          # 2,8 s: pasa también la tolerancia de estirado (1 por video ≤ 2,6 s)
+    rc, s = gate(T, "ad3")          # 17-11: 0-2,8 s cruza el punto de «p7.» (1,95) → rojo (antes: tope 2,2 s / estirado 2,6 s)
     chk("(7b) un plano de onda de 2,8 s en split → ROJO (la onda no está exenta)", rc == 1 and "!! ad3" in s, s)
     chk("(8) broll_reuso_founder: «-onda-oN» no es clip del banco; «redonda-o1» sí",
         not BRF.es_broll("ad2/broll/hxx-ad2-onda-o3.mp4") and BRF.es_broll("oido/redonda-o1.mp4"))

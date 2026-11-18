@@ -1,0 +1,11 @@
+{
+ "fecha": "12-11",
+ "quien": "Leandro",
+ "cita": "SI (a: «direccion_voz sólo en réplicas donde la voz de la referencia tiene ese registro (susurro, grito); en todo lo demás sigue 'tono tranquilo'»)",
+ "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+ "reglas_seccion": "## ⛔⛔ Expresiones en RÉPLICA: el registro de voz de la referencia (12-11)",
+ "reglas_texto": "⛔⛔ (12-11, Leandro, H74 ad4 vox-pop de bocas, ref keWQ) La línea fija `Expresiones: tono tranquilo, …` (19-08) tiene UNA excepción: en una RÉPLICA cuya referencia habla en otro registro (susurro, grito, etc.), «tono» se reemplaza por ese registro («susurra tranquilo»). Se declara UNA vez por pieza en el spec (`direccion_voz`) y armar_bloques la pone en todos los bloques de la pieza; nunca bloque por bloque, nunca en una pieza que no es réplica ni «porque el texto lo pide». Sin referencia con ese registro → «tono tranquilo», sin excepción. Lo de las manos va aparte: si la ref no tiene manos en cuadro, «sin manos en cuadro» en vez de «gesticula…» (PROMPTS-E-IMAGENES § off-screen, 12-11).",
+ "skills": ["renovacion", "prompteo"],
+ "skill_texto": "⛔⛔ (12-11, Leandro) `Expresiones: tono tranquilo` sigue fija, salvo RÉPLICA cuya ref habla en otro registro (susurro, grito): ese registro reemplaza «tono» en TODA la pieza (`direccion_voz` en el spec, una por pieza). Nunca por bloque ni fuera de réplica. Detalle `reglas/BLOQUES-Y-GENERACION.md`.",
+ "recordatorio": "Expresiones: «tono tranquilo» fijo; sólo una RÉPLICA cuya ref susurra/grita cambia «tono» por ese registro, en toda la pieza (`direccion_voz`) → reglas/BLOQUES-Y-GENERACION.md."
+}

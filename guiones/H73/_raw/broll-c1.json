@@ -1,0 +1,42 @@
+[
+ {
+  "id": "c1-P03-MANOS-DESENROSCA",
+  "titulo": "Manos de mujer abren el frasco Mentra",
+  "para": "c1 [PRODUCTO 1/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer sentada a una mesa de cocina, una sostiene el frasco de gotero Mentra y la otra está sobre la tapa, cerrada; el frasco llena medio cuadro; no mira a cámara, sólo las manos.",
+  "veo": "Handheld POV. The right hand unscrews the cap of the Mentra dropper bottle and lifts it slightly. No dialogue.",
+  "nota": "O01 plano 3 · 34,4-36,1 s · pantalla completa · VIDEO. Función en la ref: demostración con el producto real en manos de otro (manos de médico con el diapasón) → acá: el producto original en manos de una persona real, en el tramo «se puede revertir». Encuadre de la ref: sólo manos, otra persona, sin cara. Sin cartel encima (la ref tiene sub; va el sub estándar). Persona distinta del a-roll."
+ },
+ {
+  "id": "c1-P04-DETALLE-FRASCO",
+  "titulo": "Detalle macro del frasco original",
+  "para": "c1 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Plano detalle: macro del frasco de gotero Mentra apoyado sobre una superficie clara y lisa, el frasco llena casi todo el cuadro, la etiqueta de frente y el gotero arriba; sin personas.",
+  "veo": "Macro static shot. The Mentra dropper bottle stays still while soft light slowly moves across the glass. No dialogue.",
+  "nota": "O01 plano 4 · 36,1-39,8 s · pantalla completa · VIDEO. Función en la ref: plano detalle del producto original para que lo reconozcan → acá: plano detalle del frasco original (TOMA del cliente en La respuesta), en «probalo en la única tienda oficial». Encuadre de la ref: macro, fondo claro, sin persona. Sin edición encima salvo el sub."
+ },
+ {
+  "id": "c1-P05-ORIGINAL-VS-COPIA",
+  "titulo": "Frasco original junto a un pote genérico",
+  "para": "c1 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Plano detalle: sobre un escritorio de madera, el frasco de gotero Mentra apoyado a la izquierda y a la derecha un pote blanco genérico sin etiqueta, uno al lado del otro y de frente; sin personas.",
+  "veo": "Handheld shot. The camera drifts slowly sideways across both bottles on the desk. No dialogue.",
+  "nota": "O01 plano 5 · 39,8-44,0 s · pantalla completa · VIDEO. Función en la ref: comparar el original con la copia barata (dos diapasones sobre la mesa) → acá: el frasco original frente a una copia genérica, en el tramo de la única tienda oficial; plano abierto, sin persona, sobre una mesa. Sin edición encima salvo el sub. Racha P03-P05 (≈10 s sin persona): manda la ref, se replica."
+ },
+ {
+  "id": "c1-P09-FRASCO-EN-MANO",
+  "titulo": "Manos de mujer sostienen el frasco",
+  "para": "c1 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer sentada en un escritorio sosteniendo el frasco de gotero Mentra en vertical a la altura del pecho; el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hand raises the Mentra dropper bottle a little and holds it still. No dialogue.",
+  "nota": "O01 plano 9 · 86,2-89,4 s · pantalla completa · VIDEO. Función en la ref: producto en mano + sello de garantía («90 días de garantía» arriba a la derecha) → acá: frasco en mano + sello «60 días de garantía» en [PRODUCTO 3/3] (el cliente lo pide en La respuesta). NOTA DE EDICIÓN: card sello circular arriba a la derecha (ver aroll-c1.md, CARD 3), estático. Choque de posición: en la ref es el último plano; acá va en PRODUCTO 3/3. Manos de mujer (como la fundadora)."
+ }
+]

@@ -1,0 +1,70 @@
+[
+ {
+  "id": "c3-B01-RELOJ-MESITA",
+  "titulo": "el reloj de la mesita de luz marca 3:12",
+  "para": "c3 [HOOK]",
+  "tramo": "¿Otra noche en vela con el pitido?",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de un reloj digital sobre la mesita de luz de un dormitorio de noche con los números 3:12 encendidos, el velador apagado y la cama desenfocada detrás. nadie en cuadro.",
+  "veo": "Static shot. The digital clock glows on the nightstand while the dark bedroom stays still. No dialogue.",
+  "nota": "Va en la MITAD DE ARRIBA del split durante todo el hook (canal visual de la pieza). MISMO dormitorio que el a-roll: ADJUNTAR la madre. Se genera full frame.",
+  "adjuntar": "madre"
+ },
+ {
+  "id": "c3-B02-ELLA-OREJA-CAMA",
+  "titulo": "ella acostada con la mano sobre la oreja",
+  "para": "c3 [DOLOR]",
+  "tramo": "me acostaba con el día entero encima",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta PERO de 44 años, sin canas, buzo gris, acostada de costado en la cama del mismo dormitorio, ojos abiertos y mano sobre la oreja; no mira a cámara, agobiada.",
+  "veo": "Handheld shot. She covers her ear with her hand and stares at the ceiling, then turns over. Mouth closed. No dialogue.",
+  "nota": "MISMO dormitorio que el a-roll: ADJUNTAR la madre. Se ve la cabeza.",
+  "adjuntar": "madre"
+ },
+ {
+  "id": "c3-B03-CORTISOL-3D",
+  "titulo": "el oído interno rodeado de cortisol",
+  "para": "c3 [SEMILLA DE CONSECUENCIA]",
+  "tramo": "El cortisol, la hormona del estrés",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: un corte del oído interno con la zona auditiva en un tono suave y, rodeándola, partículas naranjas que se acumulan y la hacen brillar más fuerte, fondo oscuro. no text.",
+  "veo": "Push in. Orange particles gather around the inner ear zone and it glows brighter. No dialogue.",
+  "nota": "3D del cortisol del c3."
+ },
+ {
+  "id": "c3-B04-SUBLINGUAL-3D",
+  "titulo": "las gotas bajo la lengua",
+  "para": "c3 [PRODUCTO]",
+  "tramo": "Me pongo las gotas bajo la lengua",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte lateral de la boca con la lengua y, debajo, gotas rosas que se esparcen por la mucosa y siguen hacia un hilo de luz que sale hacia afuera, fondo oscuro. no text.",
+  "veo": "Push in. Pink droplets spread under the tongue and a thin thread of light travels away. No dialogue.",
+  "nota": "Sublingual 3D del c3 (distinto del de c2 y c4; la pipeta nunca entra a la boca)."
+ },
+ {
+  "id": "c3-B05-OFICINA",
+  "titulo": "ella en su escritorio de la oficina",
+  "para": "c3 [PRUEBA SOCIAL]",
+  "tramo": "En la oficina ya lo usan varias",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta PERO de 44 años, sin canas, blusa clara, sentada en su escritorio de una oficina luminosa de día, con una taza en la mano; mira a cámara, aliviada.",
+  "veo": "Handheld shot. She takes a sip from the mug and smiles slightly at the camera. Mouth closed. No dialogue.",
+  "nota": "OTRO espacio que el dormitorio: ADJUNTAR la foto de REFERENCIA del avatar (nunca la madre ni un frame). Se ve la cabeza."
+ },
+ {
+  "id": "c3-B06-FRASCO-VELADOR",
+  "titulo": "el frasco Mentra en la mesita con el velador",
+  "para": "c3 [OFERTA + CTA]",
+  "tramo": "Tenés el link abajo",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de un frasco de gotero Mentra sobre la mesita de luz, llenando medio cuadro, único en foco; detrás, el velador encendido y la cama desenfocados. nadie en cuadro.",
+  "veo": "Push in. The Mentra dropper bottle stays still on the nightstand while the lamp glows warmly behind it. No dialogue.",
+  "nota": "PRODUCT que cierra el c3: ADJUNTAR productoMentra.png."
+ }
+]

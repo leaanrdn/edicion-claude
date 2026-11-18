@@ -1,0 +1,1107 @@
+{
+ "tanda": "H77",
+ "generado": "2026-11-15T19:38:19",
+ "faltantes": false,
+ "origen": "h77-velia-omni",
+ "docs": [
+  "C:\\Users\\user\\Downloads\\H77\\_ref"
+ ],
+ "piezas": {
+  "ref1": "ref1",
+  "ref2": "ref2",
+  "ref3": "ref3",
+  "ref5": "ref5",
+  "ref6": "ref6"
+ },
+ "banco": [],
+ "avisos": [],
+ "bajarVideos": true,
+ "items": [
+  {
+   "id": "ref6-IMG-A",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "imagen",
+   "prompt_imagen": "Recreá la imagen adjunta 1 tal cual: mismo estilo de animación 3D tipo Pixar, la misma sala, los mismos personajes en el mismo lugar, misma luz y mismo encuadre vertical. Cambios: el personaje-paquete ahora es el paquete VELIA de la imagen adjunta 2, con la misma cara animada y los mismos bracitos; la inyección sin etiqueta de precio; el escudo de la pared liso, sin letras; banderas argentinas; los atriles sin palabras; sin subtítulos. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Ningún otro texto en la imagen fuera de la etiqueta del paquete. perfect lipsync. NO BLUR, 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref6 A MADRE",
+   "etiqueta": "A",
+   "destino": "Downloads/H77/ref6/ref6-IMG-A.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref6 A MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref6-A LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref6-IMG-B",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "imagen",
+   "prompt_imagen": "Recreá la imagen adjunta 1 tal cual: mismo estilo de animación 3D tipo Pixar, la misma sala, los mismos personajes en el mismo lugar, misma luz y mismo encuadre vertical. Cambios: el personaje-paquete ahora es el paquete VELIA de la imagen adjunta 2, con la misma cara animada y los mismos bracitos; la inyección sin etiqueta de precio; el escudo de la pared liso, sin letras; banderas argentinas; los atriles sin palabras; sin subtítulos. Plano medio fijo de el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible; detrás, la jueza en el estrado. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Ningún otro texto en la imagen fuera de la etiqueta del paquete. perfect lipsync. NO BLUR, 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref6 B MADRE",
+   "etiqueta": "B",
+   "destino": "Downloads/H77/ref6/ref6-IMG-B.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref6 B MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref6-B LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref6-IMG-C",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "imagen",
+   "prompt_imagen": "Recreá la imagen adjunta 1 tal cual: mismo estilo de animación 3D tipo Pixar, la misma sala, los mismos personajes en el mismo lugar, misma luz y mismo encuadre vertical. Cambios: el personaje-paquete ahora es el paquete VELIA de la imagen adjunta 2, con la misma cara animada y los mismos bracitos; la inyección sin etiqueta de precio; el escudo de la pared liso, sin letras; banderas argentinas; los atriles sin palabras; sin subtítulos. Plano medio fijo de la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; detrás, el público en los bancos. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Ningún otro texto en la imagen fuera de la etiqueta del paquete. perfect lipsync. NO BLUR, 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref6 C MADRE",
+   "etiqueta": "C",
+   "destino": "Downloads/H77/ref6/ref6-IMG-C.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref6 C MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref6-C LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref6-IMG-D",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "imagen",
+   "prompt_imagen": "Recreá la imagen adjunta 1 tal cual: mismo estilo de animación 3D tipo Pixar, la misma sala, los mismos personajes en el mismo lugar, misma luz y mismo encuadre vertical. Cambios: el personaje-paquete ahora es el paquete VELIA de la imagen adjunta 2, con la misma cara animada y los mismos bracitos; la inyección sin etiqueta de precio; el escudo de la pared liso, sin letras; banderas argentinas; los atriles sin palabras; sin subtítulos. Plano cercano fijo de el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible; detrás, la jueza en el estrado. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Ningún otro texto en la imagen fuera de la etiqueta del paquete. perfect lipsync. NO BLUR, 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref6 D MADRE",
+   "etiqueta": "D",
+   "destino": "Downloads/H77/ref6/ref6-IMG-D.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref6 D MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref6-D LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-IMG-T1",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "imagen",
+   "prompt_imagen": "ugc, iphone shot. Recreá la foto adjunta 1 tal cual: misma persona, misma ropa, mismo pelo, mismo lugar, misma luz y mismo encuadre vertical. Cambios: el producto que se ve es el paquete grande VELIA de la foto adjunta 2. Los sobres chicos o sticks de la foto adjunta 1 desaparecen: no hay sobres, sachets ni sticks en ninguna parte; el único envase es el paquete grande. hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás. En la mano, en lugar del stick y de la varilla de metal, sostiene el paquete grande VELIA a la altura de la cara, de frente a cámara. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin subtítulos ni textos superpuestos. no text. no ui. no blur. 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref2 T1 MADRE",
+   "etiqueta": "T1",
+   "destino": "Downloads/H77/ref2/ref2-IMG-T1.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref2 T1 MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref2-T1 LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-IMG-T2",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "imagen",
+   "prompt_imagen": "ugc, iphone shot. Recreá la foto adjunta 1 tal cual: misma persona, misma ropa, mismo pelo, mismo lugar, misma luz y mismo encuadre vertical. Cambios: el producto que se ve es el paquete grande VELIA de la foto adjunta 2. Los sobres chicos o sticks de la foto adjunta 1 desaparecen: no hay sobres, sachets ni sticks en ninguna parte; el único envase es el paquete grande. hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; acerca a cámara un vaso de vidrio con agua. Con la otra mano, en lugar del stick, inclina el paquete grande VELIA abierto sobre el vaso. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin subtítulos ni textos superpuestos. no text. no ui. no blur. 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref2 T2 MADRE",
+   "etiqueta": "T2",
+   "destino": "Downloads/H77/ref2/ref2-IMG-T2.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref2 T2 MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref2-T2 LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-IMG-T4",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "imagen",
+   "prompt_imagen": "ugc, iphone shot. Recreá la foto adjunta 1 tal cual: misma persona, misma ropa, mismo pelo, mismo lugar, misma luz y mismo encuadre vertical. Cambios: el producto que se ve es el paquete grande VELIA de la foto adjunta 2. Los sobres chicos o sticks de la foto adjunta 1 desaparecen: no hay sobres, sachets ni sticks en ninguna parte; el único envase es el paquete grande. hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, un vaso de vidrio con el agua que se vuelve roja. En la mano, en lugar del stick y de la tijera, sostiene el paquete grande VELIA abierto, inclinado sobre el vaso. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin subtítulos ni textos superpuestos. no text. no ui. no blur. 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref2 T4 MADRE",
+   "etiqueta": "T4",
+   "destino": "Downloads/H77/ref2/ref2-IMG-T4.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref2 T4 MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref2-T4 LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-IMG-T5",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "imagen",
+   "prompt_imagen": "ugc, iphone shot. Recreá la foto adjunta 1 tal cual: misma persona, misma ropa, mismo pelo, mismo lugar, misma luz y mismo encuadre vertical. Cambios: el producto que se ve es el paquete grande VELIA de la foto adjunta 2. Los sobres chicos o sticks de la foto adjunta 1 desaparecen: no hay sobres, sachets ni sticks en ninguna parte; el único envase es el paquete grande. hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin subtítulos ni textos superpuestos. no text. no ui. no blur. 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref2 T5 MADRE",
+   "etiqueta": "T5",
+   "destino": "Downloads/H77/ref2/ref2-IMG-T5.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref2 T5 MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref2-T5 LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-IMG-T12",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "imagen",
+   "prompt_imagen": "ugc, iphone shot. Recreá la foto adjunta 1 tal cual: misma persona, misma ropa, mismo pelo, mismo lugar, misma luz y mismo encuadre vertical. Cambios: el producto que se ve es el paquete grande VELIA de la foto adjunta 2. Los sobres chicos o sticks de la foto adjunta 1 desaparecen: no hay sobres, sachets ni sticks en ninguna parte; el único envase es el paquete grande. hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; sostiene un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin subtítulos ni textos superpuestos. no text. no ui. no blur. 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref2 T12 MADRE",
+   "etiqueta": "T12",
+   "destino": "Downloads/H77/ref2/ref2-IMG-T12.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref2 T12 MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref2-T12 LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-IMG-T14",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "imagen",
+   "prompt_imagen": "ugc, iphone shot. Recreá la foto adjunta 1 tal cual: misma persona, misma ropa, mismo pelo, mismo lugar, misma luz y mismo encuadre vertical. Cambios: el producto que se ve es el paquete grande VELIA de la foto adjunta 2. Los sobres chicos o sticks de la foto adjunta 1 desaparecen: no hay sobres, sachets ni sticks en ninguna parte; el único envase es el paquete grande. hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, el paquete VELIA y un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin subtítulos ni textos superpuestos. no text. no ui. no blur. 9:16.",
+   "derivada_de": null,
+   "prompt_video": null,
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [],
+   "titulo": "VL ref2 T14 MADRE",
+   "etiqueta": "T14",
+   "destino": "Downloads/H77/ref2/ref2-IMG-T14.jpg",
+   "fonemas": null,
+   "aviso": null,
+   "ren": "VL ref2 T14 MADRE",
+   "iniciar": null,
+   "copias": null,
+   "modelo": null,
+   "dur": null,
+   "adjuntos": [
+    "VL ref2-T14 LIMPIO.jpg",
+    "velia-paquete-entero.png"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T1",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás. En la mano, en lugar del stick y de la varilla de metal, sostiene el paquete grande VELIA a la altura de la cara, de frente a cámara. Acción: Sostiene el paquete VELIA con una mano a la altura de la cara, de frente a cámara, y habla mirando al lente. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Si tomás un vaso de esto por día, agarrate, porque esto es potentísimo. Te lo juro, en serio te lo digo.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T1"
+   ],
+   "titulo": "ref2-aroll-T1",
+   "etiqueta": "T1",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T1-{j}.mp4",
+   "fonemas": 77,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T1 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "5 s",
+   "guion": "Si tomás un vaso de esto por día, agarrate, porque esto es potentísimo.",
+   "relleno_txt": "Te lo juro, en serio te lo digo.",
+   "habla_s": 3.6,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V1",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Su Señoría, la inyección les está robando la cara a las mujeres que quieren bajar de peso. Y nadie lo dice, Su Señoría.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-A"
+   ],
+   "titulo": "ref6-aroll-V1",
+   "etiqueta": "V1",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V1-{j}.mp4",
+   "fonemas": 91,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 A MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Su Señoría, la inyección les está robando la cara a las mujeres que quieren bajar de peso.",
+   "relleno_txt": "Y nadie lo dice, Su Señoría.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T2",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; acerca a cámara un vaso de vidrio con agua. Con la otra mano, en lugar del stick, inclina el paquete grande VELIA abierto sobre el vaso. Acción: Acerca el vaso de agua a cámara y vierte el polvo rojo directo desde el paquete grande VELIA al agua mientras habla. El polvo se vierte directo desde el paquete grande VELIA al vaso; no hay sobres chicos, sachets ni sticks en ninguna parte. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Menos panza y menos cintura en noventa días, sin dietas extremas, con un ingrediente estudiado. Mirá esto. En serio.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T2"
+   ],
+   "titulo": "ref2-aroll-T2",
+   "etiqueta": "T2",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T2-{j}.mp4",
+   "fonemas": 94,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T2 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "6 s",
+   "guion": "Menos panza y menos cintura en noventa días, sin dietas extremas, con un ingrediente estudiado.",
+   "relleno_txt": "Mirá esto. En serio.",
+   "habla_s": 4.5,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V2",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano medio fijo de el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible; detrás, la jueza en el estrado. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"No te ayuda con la digestión. No te ayuda con los antojos. Es una hormona en una aguja. Es eso: una aguja, y nada más que eso.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-B"
+   ],
+   "titulo": "ref6-aroll-V2",
+   "etiqueta": "V2",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V2-{j}.mp4",
+   "fonemas": 92,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 B MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "No te ayuda con la digestión. No te ayuda con los antojos. Es una hormona en una aguja.",
+   "relleno_txt": "Es eso: una aguja, y nada más que eso.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T4",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, un vaso de vidrio con el agua que se vuelve roja. En la mano, en lugar del stick y de la tijera, sostiene el paquete grande VELIA abierto, inclinado sobre el vaso. Acción: Termina de verter el polvo desde el paquete grande VELIA al vaso y el agua se pone roja intensa, mientras habla. El polvo se vierte directo desde el paquete grande VELIA al vaso; no hay sobres chicos, sachets ni sticks en ninguna parte. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y encima tiene un gusto buenísimo. Es VELIA, el activador del metabolismo. Mirá el color. En serio.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T4"
+   ],
+   "titulo": "ref2-aroll-T4",
+   "etiqueta": "T4",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T4-{j}.mp4",
+   "fonemas": 78,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T4 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "5 s",
+   "guion": "Y encima tiene un gusto buenísimo. Es VELIA, el activador del metabolismo.",
+   "relleno_txt": "Mirá el color. En serio.",
+   "habla_s": 3.9,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-I1",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano medio fijo de la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; detrás, el público en los bancos. Habla SOLO la inyección, con voz de mujer aguda y altanera, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"¡A mí me recetan los médicos! ¡Tengo a los laboratorios de mi lado! ¡Soy la más famosa! ¡Todo el mundo habla de mí, querida!\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-C"
+   ],
+   "titulo": "ref6-aroll-I1",
+   "etiqueta": "I1",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-I1-{j}.mp4",
+   "fonemas": 90,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 C MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "¡A mí me recetan los médicos! ¡Tengo a los laboratorios de mi lado!",
+   "relleno_txt": "¡Soy la más famosa! ¡Todo el mundo habla de mí, querida!",
+   "ref": 6,
+   "voz": [
+    "INY",
+    "voz de mujer aguda y altanera"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T5",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Revuelve la bebida roja con un mezclador de leche negro, cerca de cámara, mientras habla mirando al lente. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Sabe a jugo, sin azúcar agregada, nada que ver con esos polvos que parecen tiza y te tenés que tomar a la fuerza. Posta. Probalo y me contás.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T5"
+   ],
+   "titulo": "ref2-aroll-T5",
+   "etiqueta": "T5",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T5-{j}.mp4",
+   "fonemas": 106,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T5 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "7 s",
+   "guion": "Sabe a jugo, sin azúcar agregada, nada que ver con esos polvos que parecen tiza y te tenés que tomar a la fuerza.",
+   "relleno_txt": "Posta. Probalo y me contás.",
+   "habla_s": 5.7,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V3",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y vos les robás la cara. Cachetes caídos, sienes hundidas, pérdida de músculo, caída del pelo. Eso es lo que hace, Su Señoría.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-A"
+   ],
+   "titulo": "ref6-aroll-V3",
+   "etiqueta": "V3",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V3-{j}.mp4",
+   "fonemas": 93,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 A MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Y vos les robás la cara. Cachetes caídos, sienes hundidas, pérdida de músculo, caída del pelo.",
+   "relleno_txt": "Eso es lo que hace, Su Señoría.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T8",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Habla a cámara con el vaso de la bebida roja en la mano, cerca del lente. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Cada ingrediente está en una dosis de verdad. Tiene H2OSlim, un extracto de champiñón blanco que se estudió durante noventa días. Probalo y me contás.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T5"
+   ],
+   "titulo": "ref2-aroll-T8",
+   "etiqueta": "T8",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T8-{j}.mp4",
+   "fonemas": 122,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T5 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "8 s",
+   "guion": "Cada ingrediente está en una dosis de verdad. Tiene H2OSlim, un extracto de champiñón blanco que se estudió durante noventa días.",
+   "relleno_txt": "Probalo y me contás.",
+   "habla_s": 6.1,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-J1",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. Habla SOLO la jueza del estrado, con voz de mujer adulta, grave, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"¿Caída del pelo?… ¿Cuánto cuesta?… ¿Y vos? A ver, a ver. Este tribunal quiere escuchar todo, con muchísima atención.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-A"
+   ],
+   "titulo": "ref6-aroll-J1",
+   "etiqueta": "J1",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-J1-{j}.mp4",
+   "fonemas": 83,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 A MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "¿Caída del pelo?… ¿Cuánto cuesta?… ¿Y vos?",
+   "relleno_txt": "A ver, a ver. Este tribunal quiere escuchar todo, con muchísima atención.",
+   "ref": 6,
+   "voz": [
+    "JUEZA",
+    "voz de mujer adulta, grave"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T8b",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Habla a cámara con el vaso de la bebida roja en la mano, cerca del lente. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y ayuda a que parte de la grasa de cada comida se elimine en vez de absorberse. Así de simple. Es buenísimo. Mirá qué bueno.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T5"
+   ],
+   "titulo": "ref2-aroll-T8b",
+   "etiqueta": "T8b",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T8b-{j}.mp4",
+   "fonemas": 94,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T5 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "6 s",
+   "guion": "Y ayuda a que parte de la grasa de cada comida se elimine en vez de absorberse.",
+   "relleno_txt": "Así de simple. Es buenísimo. Mirá qué bueno.",
+   "habla_s": 4.4,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-I2",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. Habla SOLO la inyección, con voz de mujer aguda y altanera, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"¡Pero yo soy rápida!… Una fortuna por mes.… ¡Yo llegué primero! ¡Todo el mundo me conoce, querida! ¡Yo soy la más famosa acá!\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-A"
+   ],
+   "titulo": "ref6-aroll-I2",
+   "etiqueta": "I2",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-I2-{j}.mp4",
+   "fonemas": 88,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 A MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "¡Pero yo soy rápida!… Una fortuna por mes.… ¡Yo llegué primero!",
+   "relleno_txt": "¡Todo el mundo me conoce, querida! ¡Yo soy la más famosa acá!",
+   "ref": 6,
+   "voz": [
+    "INY",
+    "voz de mujer aguda y altanera"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T12",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; sostiene un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Habla a cámara con el dedo índice levantado y el vaso de la bebida roja en la otra mano. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"También tiene inulina de achicoria, una fibra que ayuda a que tu cuerpo se dé cuenta de cuándo está lleno, así no te pasás el día peleando con los antojos. Así de simple. Es buenísimo.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T12"
+   ],
+   "titulo": "ref2-aroll-T12",
+   "etiqueta": "T12",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T12-{j}.mp4",
+   "fonemas": 141,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T12 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "9 s",
+   "guion": "También tiene inulina de achicoria, una fibra que ayuda a que tu cuerpo se dé cuenta de cuándo está lleno, así no te pasás el día peleando con los antojos.",
+   "relleno_txt": "Así de simple. Es buenísimo.",
+   "habla_s": 7.7,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V4",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano cercano fijo de el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible; detrás, la jueza en el estrado. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y apenas la dejás, el peso vuelve volando. Eso no es bajar de peso. Es un préstamo. Y eso, Su Señoría, no le sirve a nadie.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-D"
+   ],
+   "titulo": "ref6-aroll-V4",
+   "etiqueta": "V4",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V4-{j}.mp4",
+   "fonemas": 91,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 D MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Y apenas la dejás, el peso vuelve volando. Eso no es bajar de peso. Es un préstamo.",
+   "relleno_txt": "Y eso, Su Señoría, no le sirve a nadie.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T13",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; sostiene un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Habla a cámara con las manos abiertas, el vaso de la bebida roja en una mano. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Si ya estás intentando bajar de peso, ¿por qué no darle a tu cuerpo algo que trabaje a favor tuyo y no en contra? Pensalo. Probalo y me contás.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T12"
+   ],
+   "titulo": "ref2-aroll-T13",
+   "etiqueta": "T13",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T13-{j}.mp4",
+   "fonemas": 108,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T12 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "7 s",
+   "guion": "Si ya estás intentando bajar de peso, ¿por qué no darle a tu cuerpo algo que trabaje a favor tuyo y no en contra?",
+   "relleno_txt": "Pensalo. Probalo y me contás.",
+   "habla_s": 5.5,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V5",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano medio fijo de el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible; detrás, la jueza en el estrado. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Ahora mismo estoy en descuento. Sin suscripción. Y con treinta días de garantía. Así de simple, Su Señoría, sin vueltas.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-B"
+   ],
+   "titulo": "ref6-aroll-V5",
+   "etiqueta": "V5",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V5-{j}.mp4",
+   "fonemas": 94,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 B MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Ahora mismo estoy en descuento. Sin suscripción. Y con treinta días de garantía.",
+   "relleno_txt": "Así de simple, Su Señoría, sin vueltas.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T14",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, el paquete VELIA y un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Muestra el paquete VELIA de frente a cámara con una mano y el vaso de la bebida roja con la otra, mientras habla. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Tiene la dosis clínica de H2OSlim, o sea, la misma cantidad que usaron en el estudio. Sí, eso está acá adentro. Mirá. Probalo y me contás.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T14"
+   ],
+   "titulo": "ref2-aroll-T14",
+   "etiqueta": "T14",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T14-{j}.mp4",
+   "fonemas": 106,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T14 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "7 s",
+   "guion": "Tiene la dosis clínica de H2OSlim, o sea, la misma cantidad que usaron en el estudio. Sí, eso está acá adentro.",
+   "relleno_txt": "Mirá. Probalo y me contás.",
+   "habla_s": 5.5,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V6",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y todos los días te dejan por mí. Yo ayudo a tu cuerpo a sentirse lleno solo. Vos te inyectás. Ésa es toda la diferencia.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-A"
+   ],
+   "titulo": "ref6-aroll-V6",
+   "etiqueta": "V6",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V6-{j}.mp4",
+   "fonemas": 92,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 A MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Y todos los días te dejan por mí. Yo ayudo a tu cuerpo a sentirse lleno solo. Vos te inyectás.",
+   "relleno_txt": "Ésa es toda la diferencia.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T16",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, el paquete VELIA y un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Muestra el paquete VELIA de frente a cámara con una mano y el vaso de la bebida roja con la otra, mientras habla. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Y si encima sabe a un jugo riquísimo, no hay mucho que pensar. Posta te lo digo. En serio. Re recomendable.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T14"
+   ],
+   "titulo": "ref2-aroll-T16",
+   "etiqueta": "T16",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T16-{j}.mp4",
+   "fonemas": 78,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T14 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "5 s",
+   "guion": "Y si encima sabe a un jugo riquísimo, no hay mucho que pensar.",
+   "relleno_txt": "Posta te lo digo. En serio. Re recomendable.",
+   "habla_s": 3.2,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-V7",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano cercano fijo de el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible; detrás, la jueza en el estrado. Habla SOLO el paquete VELIA, con voz de mujer joven, cálida y segura, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Eso dicen. Conmigo, nada de eso.… Mismo objetivo, otro nivel.… Bajá la panza, no la cara. Eso es todo, Su Señoría.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-D"
+   ],
+   "titulo": "ref6-aroll-V7",
+   "etiqueta": "V7",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-V7-{j}.mp4",
+   "fonemas": 83,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 D MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Eso dicen. Conmigo, nada de eso.… Mismo objetivo, otro nivel.… Bajá la panza, no la cara.",
+   "relleno_txt": "Eso es todo, Su Señoría.",
+   "ref": 6,
+   "voz": [
+    "VELIA",
+    "voz de mujer joven, cálida y segura"
+   ]
+  },
+  {
+   "id": "ref2-aroll-T16b",
+   "pieza": "ref2",
+   "carpeta": "ref2",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[UGC, MALE, 30, ARGENTINIAN.] Escena: hombre de guardapolvo blanco, de frente a cámara, una planta verde detrás; delante, el paquete VELIA y un vaso de vidrio con agua y la bebida VELIA ya preparada, roja intensa de frutos rojos. Acción: Muestra el paquete VELIA de frente a cámara con una mano y el vaso de la bebida roja con la otra, mientras habla. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Ahora mismo está en descuento; yo lo agarraría antes de que vuelva a su precio normal. Aprovechá. De verdad, eh. Así de simple.\" Expresiones: tono tranquilo, habla rápido y de corrido, casi sin respirar entre frases. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref2-IMG-T14"
+   ],
+   "titulo": "ref2-aroll-T16b",
+   "etiqueta": "T16b",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref2-aroll-T16b-{j}.mp4",
+   "fonemas": 94,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref2 T14 MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 1,
+   "modelo": "omni",
+   "dur": "6 s",
+   "guion": "Ahora mismo está en descuento; yo lo agarraría antes de que vuelva a su precio normal.",
+   "relleno_txt": "Aprovechá. De verdad, eh. Así de simple.",
+   "habla_s": 4.2,
+   "ref": 2
+  },
+  {
+   "id": "ref6-aroll-J2",
+   "pieza": "ref6",
+   "carpeta": "ref6",
+   "tipo": "video_aroll",
+   "prompt_imagen": null,
+   "derivada_de": null,
+   "prompt_video": "[ANIMADO 3D ESTILO PIXAR, PERSONAJES QUE HABLAN.] Escena: sala de juzgado animada en 3D estilo Pixar: paredes claras, ventanales altos en arco con rayos de sol, estrado de madera al fondo con la jueza de toga negra, público sentado en bancos a la derecha, dos atriles de madera adelante. Plano general fijo: el paquete VELIA convertido en personaje: el mismo doypack de la foto adjunta con ojos grandes con pestañas, boca expresiva y bracitos blancos, parado sobre el atril de la izquierda; la etiqueta VELIA intacta y legible en primer plano; a la derecha la inyección: una lapicera de inyección celeste con ojos, boca, bracitos y piernas finas con tacos violetas, parada en el atril de la derecha; al fondo al centro la jueza. Habla SOLO la jueza del estrado, con voz de mujer adulta, grave, mirando a la jueza y a cámara; los demás personajes escuchan callados, con la boca cerrada. El paquete es el de la foto adjunta: doypack de pie, crema arriba que pasa a rosa abajo; al frente, arriba «SISTEMA DE BIENESTAR DIARIO», grande en azul marino «VELIA», un recuadro blanco con «Activador del metabolismo» y abajo una etiquetita rosa «FRUTOS ROJOS»; ninguna letra cambia, ningún otro texto ni logo. El paquete siempre de frente a cámara. Sin texto, subtítulos, botones, carteles ni interfaz en pantalla. Audioline: \"Escuché suficiente. El veredicto está abajo. Tocá el link. Este tribunal ya tomó su decisión, y la decisión es definitiva.\" Expresiones: tono tranquilo, habla tranquila y pausada, sin apurarse. perfect lipsync. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. Cámara estática. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.",
+   "audioline": null,
+   "relleno": null,
+   "depende_de": [
+    "ref6-IMG-A"
+   ],
+   "titulo": "ref6-aroll-J2",
+   "etiqueta": "J2",
+   "destino": "Downloads/H77/_flow/bajadas/aroll/ref6-aroll-J2-{j}.mp4",
+   "fonemas": 96,
+   "aviso": null,
+   "ren": null,
+   "modo": "Ingredientes",
+   "adjuntos": [
+    "velia-paquete-entero.png"
+   ],
+   "ingredientes": [
+    "VL ref6 A MADRE",
+    "velia-paquete-entero.png"
+   ],
+   "iniciar": null,
+   "copias": 2,
+   "modelo": "lp",
+   "dur": "8 s",
+   "guion": "Escuché suficiente. El veredicto está abajo. Tocá el link.",
+   "relleno_txt": "Este tribunal ya tomó su decisión, y la decisión es definitiva.",
+   "ref": 6,
+   "voz": [
+    "JUEZA",
+    "voz de mujer adulta, grave"
+   ]
+  }
+ ],
+ "_fixture": "copia (16-11, HERRAMIENTA C) de Downloads/H77/_flow/cola-h77-original.json, piezas ref2 y ref6: lo que se mandó a Flow y falló (T4/T5 manos, J1 quién habla)"
+}

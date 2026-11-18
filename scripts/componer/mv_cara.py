@@ -22,10 +22,15 @@ no se inventa el desplazamiento caja↔pos: se RENDERIZA (ffmpeg `ass` sobre gri
  · arriba: el borde de ABAJO de esa caja = pelo − gap    (el sub crece hacia arriba; mv fijo)
 Medición de personas: matte del pip (`compose.json` pips[].mask → cabeza_cuello de sub_vs_cabeza_pip, con la geometría del pip) y,
 en a-roll sin matte, rembg (espacio_insert.medir_persona) sobre `av_nosubs.mp4`, SÓLO en los tramos de a-roll (no b-roll/split).
-Necesita `edit/master.ass` (los renglones y el estilo salen de ahí): si no hay, correr subs una vez con un `mv` provisorio.
+Los renglones y el estilo salen de `edit/master.ass`. 12-11 (H74 ad4/ad5, huevo-gallina): si todavía no hay (subs.py da ROJO «sin
+altura medida» justamente porque falta esta medida), `ass_sonda` arma `edit/_master_sonda.ass` corriendo subs.py SIN quemar sobre una
+copia del job con `mv` provisorio — la altura no entra en la medida (la sonda re-posiciona). `editar.py` corre este script solo en
+el paso `subs` cuando la pieza no tiene `mv` ni `mv_zonas`. Un texto ANGOSTO (k-bold sin halo: «Y», «Sí») no se mide; una clave sin
+ninguno medible se sondea con «HgHgHgHg». Test: scripts/verificar/test_mv_cara_sonda.py.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -43,6 +48,9 @@ sys.path.insert(0, str(EDIC / "scripts" / "comun"))
 import zonas as Z  # noqa: E402  F1-b (03-11): el lado del sub = zonas.zona_sub (la regla «pegado a cabeza+cuello, lado con más aire»)
 W, H = Z.W, Z.H
 MV_COSTURA_DEF = 790          # = split_aroll.py (default de la línea centrada sobre la costura)
+SUBS = Path(os.environ.get("EDICION_AROLL") or Path.home() / ".claude" / "skills" / "edicion-aroll") / "subs.py"   # = editar.py SKILL
+MV_SONDA = 470                # = `_MVS` de subs.py: sólo para que arme el ASS (la sonda re-posiciona con \\an2\\pos: no se mide)
+SONDA_TXT = "HgHgHgHg"        # texto de sonda de una clave sin ningún texto medible (asc. + desc.; el que usó el editor de H74 ad5)
 PIP_FULL = 0.95               # pip con alto >= esto = persona a su tamaño delante de un fondo (formato «full»)
 
 
@@ -195,6 +203,37 @@ def medir_rembg(edit, t0, t1, paso):
 TAGS_OK = re.compile(r"\\(?:fn[^\\}]+|fs\d+(?:\.\d+)?|fsp-?[\d.]+|fscx\d+(?:\.\d+)?|fscy\d+(?:\.\d+)?|b[01]|i[01]|fe\d+)")
 
 
+def ass_sonda(edit):
+    """12-11 (H74 ad4/ad5): `edit/_master_sonda.ass` = el master.ass que subs.py arma con ESTE job, sin quemar, cuando todavía no
+    hay altura (sin master.ass no se podía medir y sin medir subs.py no lo armaba). Copia del job con `mv` provisorio (`MV_SONDA`)
+    y sin `presets` (no son el sub; con «detrás» subs.py re-renderiza av_nosubs) → `subs.py` con `SUBS_SIN_QUEMAR` → se renombra.
+    No deja master.ass ni final.mp4 y no toca job.json. -> Path de la sonda."""
+    edit = Path(edit)
+    job, master = edit / "job.json", edit / "master.ass"
+    if not job.exists():
+        sys.exit(f"!! falta {job}: sin job no hay subtítulos que sondear")
+    jj = json.loads(job.read_text(encoding="utf-8"))
+    if jj.get("mv") is None:
+        jj["mv"] = MV_SONDA
+    jj.pop("presets", None)
+    js, sonda, previo = edit / "_job_sonda.json", edit / "_master_sonda.ass", edit / "_master_previo_sonda.ass"
+    if master.exists():
+        master.replace(previo)            # (no pasa por main: sólo sin master.ass) un master.ass real nunca se pisa
+    try:
+        js.write_text(json.dumps(jj, ensure_ascii=False, indent=1), encoding="utf-8")
+        r = subprocess.run([sys.executable, str(SUBS), str(js)], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env={**os.environ, "SUBS_SIN_QUEMAR": "1", "PYTHONIOENCODING": "utf-8"}, cwd=str(EDIC))
+        if r.returncode != 0 or not master.exists():
+            sys.exit(f"!! sonda: subs.py (sin quemar, mv {jj['mv']}) no armó el ASS: {(r.stdout + r.stderr).strip()[-400:]}")
+        master.replace(sonda)
+    finally:
+        js.unlink(missing_ok=True)
+        if previo.exists():
+            previo.replace(master)
+    print(f"   sin master.ass: sonda {sonda.name} armada con subs.py (sin quemar, mv provisorio {jj['mv']}; la altura no se mide)")
+    return sonda
+
+
 def leer_ass(ass):
     txt = Path(ass).read_text(encoding="utf-8")
     cab = txt.split("[Events]")[0]
@@ -243,14 +282,22 @@ def sondear_todo(edit, cab, gr):
     """Sonda CADA texto distinto del video (la caja visible depende de las letras y del ancho: el criterio de caja_sub_y exige
     >120 px por fila, así que un texto angosto recorta el halo). Devuelve {(firma, nl): dict(top=mediana, bot=mediana, ...)}:
     la MEDIANA sobre todos los textos de ese estilo y nº de renglones = «una palabra típica» (altura estable; el error de cada
-    palabra suelta queda en `dispersion` y se informa)."""
+    palabra suelta queda en `dispersion` y se informa). 12-11: los textos angostos (sin caja medible) se saltean; una clave que no
+    tiene NINGUNO medible se sondea con `SONDA_TXT` por renglón."""
     items = sorted({(g["firma"], g["nl"], g["txt"]) for g in gr}, key=repr)
     res = {}
     for i in range(0, len(items), 10):
         res.update(sondear(edit, cab, items[i:i + 10]))
     por = {}
-    for (firma, nl, txt), (t, b) in res.items():
-        por.setdefault((firma, nl), []).append((t, b))
+    for (firma, nl, txt), v in res.items():
+        if v is not None:
+            por.setdefault((firma, nl), []).append(v)
+    faltan = sorted({(f, n) for f, n, _t in items} - set(por), key=repr)
+    for i in range(0, len(faltan), 10):
+        for (firma, nl, txt), v in sondear(edit, cab, [(f, n, "\\N".join([SONDA_TXT] * n)) for f, n in faltan[i:i + 10]]).items():
+            if v is None:
+                sys.exit(f"!! sonda sin caja para {(firma, nl)} ni con «{SONDA_TXT}» (fuente no encontrada en edit/fonts?)")
+            por[(firma, nl)] = [v]
     out = {}
     for k, v in por.items():
         ts = sorted(x[0] for x in v); bs = sorted(x[1] for x in v)
@@ -290,9 +337,9 @@ def sondear(edit, cab, claves):
             fr = a[k * tam:(k + 1) * tam].reshape(H, W, 3).astype(int)
             d = np.abs(fr - 128).sum(2) > 60            # = caja_sub_y.py
             filas = np.where(d.sum(1) > 120)[0]
-            if len(filas) == 0:
-                sys.exit(f"!! sonda sin caja para {cl} (fuente no encontrada en edit/fonts?)")
-            res[cl] = (P - int(filas[0]), P - int(filas[-1]))
+            # 12-11 (H74 ad5 «Y», H72-LEAN ad2 «Sí»): con k-bold la capa nítida no tiene halo y un texto angosto no llega a 120 px
+            # por fila (el criterio de caja_sub_y) → no se mide ESE texto (antes cortaba la medida entera); sondear_todo decide.
+            res[cl] = (P - int(filas[0]), P - int(filas[-1])) if len(filas) else None
         return res
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -343,8 +390,10 @@ def main():
         sys.exit(f"!! falta {av}")
     dur = dur_video(av)
     ass = Path(a.ass) if a.ass else edit / "master.ass"
+    if not ass.exists() and not a.ass:
+        ass = ass_sonda(edit)   # 12-11: sin master.ass (subs todavía no pudo correr sin esta medida) → sonda propia
     if not ass.exists():
-        sys.exit(f"!! falta {ass.name}: correr subs una vez con un `mv` provisorio (editar.py <T> {a.pieza} --desde subs --hasta subs) y volver a correr")
+        sys.exit(f"!! falta {ass}")
     planos = armar_planos(edit, dur)
     cab, ev = leer_ass(ass)
     gr = grupos(ev)

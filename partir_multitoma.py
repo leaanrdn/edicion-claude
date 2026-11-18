@@ -14,14 +14,10 @@ import json, re, subprocess, sys, unicodedata
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+from comun.ancla import indices_ancla  # noqa: E402  (12-11: UNA regla del ancla, H74 ad3)
 RAIZ = Path(".")
 HANDLE = 0.25          # aire antes de la primera palabra del tramo
-
-
-def es_ancla(t):
-    t = unicodedata.normalize("NFD", t.lower())
-    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    return re.sub(r"[^\w]", "", t) in ("corte", "corta")
 
 
 def main(carpeta, frag):
@@ -37,7 +33,7 @@ def main(carpeta, frag):
 
     ws = [w for w in json.loads(tj.read_text(encoding="utf-8"))["words"]
           if w.get("text", "").strip()]
-    anclas = [i for i, w in enumerate(ws) if es_ancla(w["text"])]
+    anclas = indices_ancla(ws)
     if len(anclas) < 2:
         print("este clip trae una sola toma — no hay nada que partir"); return 0
 

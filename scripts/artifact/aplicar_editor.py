@@ -178,6 +178,17 @@ def broll_split(e, D, C, o, avisos):
             for k in ("bn", "delta", "push", "caja", "foco_y", "zoom_aroll", "zoom_ancla", "mv", "apertura"):
                 if k in po:
                     p[k] = po[k]
+        # 07-11 (réplicas «como la ref»): espejo / mosaico / reuso_ref son del CLIP → se heredan sólo si el clip sigue siendo el
+        # mismo (del plano original o, en ad3-tipo, del `broll_fx` del job); el mosaico sólo en modo full (split_aroll)
+        fxp = (dict(b["_fx_plano"]) if b.get("_clip_abs") and b.get("_fx_plano") else
+               {k: po[k] for k in ("espejo", "mosaico", "mosaico_in", "reuso_ref") if k in po}
+               if po and Path(str(po.get("clip", ""))).name.lower() == Path(str(clip)).name.lower() else {})
+        if fxp.get("mosaico") and b["modo"] != "full":
+            fxp.pop("mosaico"); fxp.pop("mosaico_in", None)
+            avisos.append(f"b-roll {b['id']}: pasó a {b['modo']} → pierde el MOSAICO de la ref (va sólo a pantalla completa)")
+        if isinstance(fxp.get("espejo"), list) and not fxp.get("mosaico"):
+            fxp["espejo"] = bool(fxp["espejo"][0])   # sin mosaico queda el clip del 1.er cuadrante con SU espejo
+        p.update(fxp)
         if b["modo"] == "insert" and b.get("caja"):      # (V5) caja movida/escalada en el monitor: [x0,y0,x1,y1] 0-1 (split_aroll)
             p["caja"] = [round(float(v), 4) for v in b["caja"]]
             p.setdefault("foco_y", 0.5)
@@ -242,9 +253,16 @@ def broll_inserts(e, D, C, tl, o, job, avisos):
         ols = round(_fuente(tk, t0 - float(tk["out0"])), 3)
         nuevo.setdefault(tk["m"], []).append([ols, round(t1 - t0, 3), clave, True])
     usadas = {en[2] for v in nuevo.values() for en in v}
+    fx = job.get("broll_fx") or {}
+    # 07-11: los cuadrantes de un MOSAICO «como la ref» (broll_fx[ix].mosaico) también son ix usados (si no, se podaban)
+    usadas |= {str(q) for ix in list(usadas) for q in ((fx.get(str(ix)) or {}).get("mosaico") or []) if q is not None}
     job2 = dict(job)
     job2["inserts"] = nuevo
     job2["broll"] = {k: v for k, v in bro.items() if k in usadas or not k.startswith("ed_")}
+    if fx:   # 07-11: `broll_fx` viaja con el job; sólo se cae lo de un ix que ya no está en `broll` (build.py lo frenaría)
+        job2["broll_fx"] = {k: v for k, v in fx.items() if k in job2["broll"]}
+        if len(job2["broll_fx"]) != len(fx):
+            avisos.append(f"broll_fx: se quitaron {sorted(set(fx) - set(job2['broll_fx']))} (su ix ya no está en `broll`)")
     return {"job": job2}
 
 
@@ -271,6 +289,16 @@ def broll_hibrido(e, D, C, tl, o, job, avisos):
                 if abs(r["t0"] - ob["t0"]) < 0.02 and abs(r["t1"] - ob["t1"]) < 0.02:
                     q = Path(str((job.get("broll") or {}).get(en[2], en[2])))
                     b2["_clip_abs"] = (q if q.is_absolute() else Path(job.get("broll_dir") or BANCO) / q).as_posix()
+                    # 07-11: el `broll_fx` del ix (espejo / mosaico / reuso_ref «como la ref») pasa al plano de split.json,
+                    # con los cuadrantes del mosaico como rutas absolutas (split_aroll no conoce los ix del job)
+                    fxj = dict((job.get("broll_fx") or {}).get(str(en[2])) or {})
+                    if fxj.get("mosaico"):
+                        def _abs(ix):
+                            r = Path(str((job.get("broll") or {}).get(str(ix), ix)))
+                            return (r if r.is_absolute() else Path(job.get("broll_dir") or BANCO) / r).as_posix()
+                        fxj["mosaico"] = [_abs(x) for x in fxj["mosaico"]]
+                    if fxj:
+                        b2["_fx_plano"] = fxj
                     break
         bs.append(b2)
     job2 = dict(job)

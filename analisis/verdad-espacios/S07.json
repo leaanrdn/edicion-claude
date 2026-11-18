@@ -1,0 +1,331 @@
+{
+ "ref": "S07",
+ "n_planos": 94,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "consultorio médica",
+   "elementos": [
+    "biblioteca con carpetas",
+    "ventana",
+    "escritorio"
+   ],
+   "planos": [
+    3,
+    4,
+    5,
+    9,
+    12,
+    17,
+    20,
+    23,
+    27,
+    31,
+    34,
+    38,
+    40,
+    51,
+    55,
+    57,
+    66,
+    69,
+    73,
+    78,
+    83,
+    86,
+    90,
+    94
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "dormitorio oscuro",
+   "elementos": [
+    "almohada",
+    "cama de noche"
+   ],
+   "planos": [
+    8,
+    25,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "ventana nocturna",
+   "elementos": [
+    "vidrio de ventana",
+    "calle de noche"
+   ],
+   "planos": [
+    10,
+    26
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "baño",
+   "elementos": [
+    "cepillos de dientes",
+    "lavabo"
+   ],
+   "planos": [
+    16,
+    18
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "mesa de madera POV",
+   "elementos": [
+    "mesa de madera",
+    "objetos sobre mesa"
+   ],
+   "planos": [
+    32,
+    33
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "living hombre b/n",
+   "elementos": [
+    "estantería blanca",
+    "mesa con taza"
+   ],
+   "planos": [
+    41
+   ]
+  },
+  {
+   "id": "G",
+   "lugar": "oficina abierta",
+   "elementos": [
+    "escritorios",
+    "laptop"
+   ],
+   "planos": [
+    43
+   ]
+  },
+  {
+   "id": "H",
+   "lugar": "cama clara",
+   "elementos": [
+    "edredón gris",
+    "almohadas"
+   ],
+   "planos": [
+    44,
+    77
+   ]
+  },
+  {
+   "id": "I",
+   "lugar": "mesa mármol celular",
+   "elementos": [
+    "mesa de mármol",
+    "diario",
+    "taza"
+   ],
+   "planos": [
+    45,
+    53
+   ]
+  },
+  {
+   "id": "J",
+   "lugar": "mesita de noche oscura",
+   "elementos": [
+    "dispositivo de ruido blanco",
+    "vaso",
+    "anteojos"
+   ],
+   "planos": [
+    46,
+    54
+   ]
+  },
+  {
+   "id": "K",
+   "lugar": "cocina mujer",
+   "elementos": [
+    "estantes de madera",
+    "ventana",
+    "mesa de mármol"
+   ],
+   "planos": [
+    58,
+    59,
+    60,
+    75,
+    85,
+    92
+   ]
+  },
+  {
+   "id": "L",
+   "lugar": "cocina hombre",
+   "elementos": [
+    "pared de azulejos",
+    "mesa de madera",
+    "cafetera"
+   ],
+   "planos": [
+    76,
+    79,
+    84
+   ]
+  },
+  {
+   "id": "M",
+   "lugar": "oficina escuela",
+   "elementos": [
+    "pizarra con carteles",
+    "escritorio"
+   ],
+   "planos": [
+    87
+   ]
+  },
+  {
+   "id": "N",
+   "lugar": "living con biblioteca",
+   "elementos": [
+    "biblioteca",
+    "lámpara",
+    "sillón"
+   ],
+   "planos": [
+    88,
+    89
+   ]
+  },
+  {
+   "id": "O",
+   "lugar": "dormitorio rosa",
+   "elementos": [
+    "ropa de cama rosa",
+    "mesita"
+   ],
+   "planos": [
+    91
+   ]
+  },
+  {
+   "id": "P",
+   "lugar": "jardín",
+   "elementos": [
+    "valla",
+    "plantas"
+   ],
+   "planos": [
+    1
+   ]
+  }
+ ],
+ "sin_espacio": [
+  2,
+  6,
+  7,
+  11,
+  13,
+  14,
+  15,
+  19,
+  21,
+  22,
+  24,
+  30,
+  35,
+  36,
+  37,
+  39,
+  42,
+  47,
+  48,
+  49,
+  50,
+  52,
+  56,
+  61,
+  62,
+  63,
+  64,
+  65,
+  67,
+  68,
+  70,
+  71,
+  72,
+  74,
+  80,
+  81,
+  82,
+  93
+ ],
+ "dudosos": [
+  {
+   "plano": 2,
+   "razon": "fondo casi negro con doctora PIP; sin lugar"
+  },
+  {
+   "plano": 8,
+   "razon": "almohada, podría ser H/B"
+  },
+  {
+   "plano": 23,
+   "razon": "insert doctora sobre gráfico 3D; podría ser A"
+  },
+  {
+   "plano": 70,
+   "razon": "insert doctora sobre fondo rojo; podría ser A"
+  },
+  {
+   "plano": 28,
+   "razon": "borroso, podría ser B"
+  },
+  {
+   "plano": 33,
+   "razon": "b/n, mesa podría ser E o K"
+  },
+  {
+   "plano": 46,
+   "razon": "nocturno, podría ser B"
+  },
+  {
+   "plano": 54,
+   "razon": "idem 46"
+  },
+  {
+   "plano": 60,
+   "razon": "mármol, podría ser I"
+  },
+  {
+   "plano": 76,
+   "razon": "podría ser K (misma cocina, otro ángulo)"
+  },
+  {
+   "plano": 84,
+   "razon": "idem 76"
+  },
+  {
+   "plano": 79,
+   "razon": "mesa de madera, podría ser K o L"
+  },
+  {
+   "plano": 92,
+   "razon": "primer plano, armario verde podría ser K"
+  },
+  {
+   "plano": 44,
+   "razon": "podría ser B"
+  },
+  {
+   "plano": 77,
+   "razon": "podría ser B"
+  }
+ ],
+ "notas": "Mismo cuarto/cama aparece en dos iluminaciones (B oscuro, H claro, O rosa); cocinas K y L posiblemente la misma."
+}

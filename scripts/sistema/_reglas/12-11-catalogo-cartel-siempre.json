@@ -1,0 +1,6 @@
+{
+ "fecha": "12-11",
+ "quien": "Leandro",
+ "cita": "cambialo (choque catalogo_plan «cartel: nunca» en A/C/D/FA vs regla 29-10 cartel en todos)",
+ "imprevisto": {"sintoma": "(12-11, COORDINADOR) scripts/plan/catalogo_plan.json tenía \"cartel\": \"nunca\" en las recetas A · C · D · FA y plan_edicion.py armaba SIN cartel / daba rojo si traía uno", "causa": "catálogo anterior a la regla 29-10 20:2x (cartel en TODOS los videos); el choque lo encontró el HERRAMIENTA del 12-11", "accion": "Leandro «cambialo»: A/C/D/FA = \"siempre\"; el chequeo vive en plan_edicion.rojos_cartel (sin cartel = rojo en cualquier receta); test_plan_cartel_siempre.py 4 FALLAS → pasa"}
+}

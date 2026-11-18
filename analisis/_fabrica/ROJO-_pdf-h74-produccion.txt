@@ -1,0 +1,27 @@
+C:\Users\user\Downloads\EdicionClaude\analisis\_pdf-h74-produccion.json
+falló: qa_reno · 12-11 17:12
+
+── qa_reno (rc 1)
+ok    qa_tanda — 8/8  (dispersión >20%: 0  ·  NO ENTRAN en su clip (8 o 10 s): 0  ·  bloques CORTOS: 4 (amarillo, no corta))
+      (!) c1 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: el pizarrón con el oído de perfil y el círculo dibujado, en cuadro los cuarenta y pico de segundos.
+      (!) c2 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: la ventana con la lluvia y el hombre de espaldas o de perfil, en cuadro desde el frame 0; el header de texto también desde el frame 0.
+      (!) c3 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: la garita de noche, el monitor de las cámaras y la radio sobre el escritorio, en cuadro todo el video. Abre con un b-roll del compañero tocándose el oído en la puerta de la garita.
+      (!) c4 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: el header «¿Con qué tapás el pitido?» quemado en edición sobre las tres primeras bocas (0-3 s).
+      (!) c5 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: el cartel «3 cosas que dejé de hacer y el pitido bajó» sobre el plano de las tres cosas en el banco de trabajo (0-3 s); después él a cámara en el taller.
+      (!) c6 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: la mitad de arriba del split con la persiana bajando y el sol filtrándose, todo el hook. Al terminar el hook se abre a pantalla completa.
+      (!) c2: 5 bloque(s), sin arco Lalanne de 5 ni [OFERTA] — **ARCO DECLARADO**: text-stack mudo de nostalgia (header que abre el loop → lo que se perdió, apilado → el deseo → la salida), no
+      (!) c4: 8 bloque(s), sin arco Lalanne de 5 ni [OFERTA] — **ARCO DECLARADO**: calca la forma de la ref keWQ (coro de bocas «Mi ___.» → «Todo.» → silencio → dos tarjetas → logo), no el Lala
+ok    qa_cruzado — cero frases repetidas contra tandas entregadas
+ok    sync_bloques — 38/38
+ROJO  qa_prompts_imagen — 7 de 37 incumplen  
+   BocaVentilador                              NO      NO        sí     sí
+   BocaRadio                                   NO      NO        sí     sí
+   BocaLaburo                                  NO      NO        sí     sí
+   BocaHijos                                   NO      NO        sí     sí
+   BocaEstoyBien                               NO      NO        sí     sí
+   BocaSuegra                                  NO      NO        sí     sí
+   BocaTodo                                    NO      NO        sí     sí
+ok    consistencia_reglas — hook · skill · CLAUDE.md · reglas/ al día
+ok    qa_coherencia — 6/6 creativos, guión y producción cierran
+
+NO CUMPLE — en rojo: qa_prompts_imagen

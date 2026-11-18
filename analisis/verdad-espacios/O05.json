@@ -1,0 +1,70 @@
+{
+ "ref": "O05",
+ "n_planos": 26,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "depósito logístico",
+   "elementos": [
+    "estanterías con cajas",
+    "palets",
+    "portón"
+   ],
+   "planos": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    15,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    26
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "living luminoso",
+   "elementos": [
+    "biblioteca",
+    "sillón con manta"
+   ],
+   "planos": [
+    14
+   ]
+  }
+ ],
+ "sin_espacio": [
+  8,
+  9,
+  12,
+  16,
+  17,
+  23,
+  25
+ ],
+ "dudosos": [
+  {
+   "plano": 14,
+   "razon": "mujer distinta (stock) en living; sin relación con el depósito"
+  },
+  {
+   "plano": 17,
+   "razon": "manos con vaso, fondo gris sin lugar"
+  },
+  {
+   "plano": 8,
+   "razon": "producto sobre mesada clara con ventana; macro"
+  }
+ ],
+ "notas": "Presentadora siempre en el depósito (A); los demás son b-roll/stock sin lugar, salvo el living del P14."
+}

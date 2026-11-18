@@ -180,6 +180,17 @@ def sub_hueco(edit, sin, f0, f1, z0, z1, caja):
     k = (round(f0, 3), round(f1, 3))
     if k not in _CF:
         _CF[k] = Z.caras_fondo(edit, sin, f0, f1)
+    # 16-11 (HERRAMIENTA A1): y la BANDA DEL SUB (master.ass) — texto_pantalla ya no centra el cartel abajo sobre el sub
+    # (zonas.hueco_sin_sub, la MISMA cuenta); sin esto el cartel corrido daba «no centrado en el espacio inferior».
+    try:
+        sys.path.insert(0, str(EDIC))
+        from texto_pantalla import subs_reales
+        _hs = Z.hueco_sin_sub(int(z0), int(z1), caja[3] - caja[1], subs_reales(str(Path(edit) / "final.mp4"), None, f0, f1),
+                              capa=(caja[1], caja[3]))     # el pedazo (arriba/abajo del sub) donde la capa ESTÁ: el cuello decide al armar
+        if _hs is not None:
+            z0, z1 = _hs
+    except Exception:
+        pass
     return Z.hueco_libre(int(z0), int(z1), caja[3] - caja[1], _CF[k], caja[0], caja[2])
 
 
@@ -342,7 +353,7 @@ def main():
                 hubo = True
                 _za, _zb = sub_hueco(edit, sin, f0, f1, _mn, LIMITE_INF, _caj)
                 if (_za, _zb) != (int(_mn), LIMITE_INF):
-                    print(f"   ~ caras del FONDO en el espacio inferior {_mn}-{LIMITE_INF}: se mide contra el sub-hueco libre {_za}-{_zb} (03-11)")
+                    print(f"   ~ caras del FONDO / banda del SUB en el espacio inferior {_mn}-{LIMITE_INF}: se mide contra el sub-hueco libre {_za}-{_zb} (03-11, 16-11)")
                     _mn = _za
                 arriba, abajo = _caj[1] - _mn, _zb - _caj[3]
                 dl, como = delta_centro(edit, f0, f1, _mn, _zb, _caj[1], _caj[3], arriba, abajo)

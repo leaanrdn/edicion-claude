@@ -1,0 +1,68 @@
+[
+ {
+  "id": "c3-B01-COMPANERO-OIDO",
+  "titulo": "el compañero se toca el oído en la puerta de la garita",
+  "para": "c3 [HOOK]",
+  "tramo": "¿A vos también te pita el oído de noche?",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 44 años, sin canas, uniforme azul, de pie en la puerta de una garita de noche, tocándose la oreja con el dedo; mira a cámara, incómodo.",
+  "veo": "Handheld shot. He touches his ear with two fingers and winces slightly, standing at the guardhouse door. Mouth closed. No dialogue.",
+  "nota": "El compañero que pregunta (la VO del hook): OTRA persona. ADJUNTAR `Downloads/AVATARS/h ALBERTO(3).png` (se ve la cabeza). Abre el video."
+ },
+ {
+  "id": "c3-B02-ESTUDIOS",
+  "titulo": "la curva de audiometría que da pareja",
+  "para": "c3 [DOLOR]",
+  "tramo": "Me hice los estudios del oído",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: una curva de audiometría trazada plana y pareja de punta a punta, sin picos ni caídas, flotando sobre fondo oscuro. no text.",
+  "veo": "Travelling lateral. The camera glides slowly along the flat audiometry curve. No dialogue.",
+  "nota": "Sin persona ni frasco."
+ },
+ {
+  "id": "c3-B03-RADIO",
+  "titulo": "la radio prendida sobre el escritorio de la garita",
+  "para": "c3 [SEMILLA DE CONSECUENCIA]",
+  "tramo": "con la radio prendida toda la guardia para no escucharlo",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de una radio portátil prendida sobre el escritorio de una garita de noche, con el dial iluminado y el monitor de cámaras desenfocado detrás. nadie en cuadro. no text.",
+  "veo": "Handheld shot. A small push toward the glowing radio dial while the camera monitor flickers behind. No dialogue.",
+  "nota": "Sin persona ni frasco (la misma radio del a-roll, otro encuadre)."
+ },
+ {
+  "id": "c3-B04-VENITAS",
+  "titulo": "las venitas finísimas del oído interno",
+  "para": "c3 [DÓNDE NACE]",
+  "tramo": "El pitido nace en unas venitas finísimas del oído interno",
+  "org": "madre",
+  "estilo": "3D GOLDEN",
+  "nanobanana": "Render 3d cinematográfico, fondo en penumbra y dorado: un manojo flotando de venitas finísimas que llegan a un sector diminuto del oído interno, con una zona apagada en gris. plano cerrado. nadie en cuadro. Sin texto.",
+  "veo": "Push in. The camera moves slowly toward the dim gray zone while golden particles thin out. No dialogue.",
+  "nota": "3D del oído interno del c3."
+ },
+ {
+  "id": "c3-B05-SUBLINGUAL",
+  "titulo": "las gotas bajo la lengua",
+  "para": "c3 [CÓMO SE TOMA]",
+  "tramo": "gotitas abajo de la lengua",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte lateral de la lengua con gotas rosas que se absorben en el tejido de abajo y se meten en un vaso fino, fondo oscuro. no text.",
+  "veo": "Push in. Pink droplets slowly soak into the tissue under the tongue and enter a thin vessel. No dialogue.",
+  "nota": "Sublingual 3D del c3 (distinto del de c5 y c6; la pipeta nunca entra a la boca)."
+ },
+ {
+  "id": "c3-B06-LLEGA-A-CASA",
+  "titulo": "el guardia llega a casa de mañana",
+  "para": "c3 [PRUEBA SOCIAL]",
+  "tramo": "cuando llego a casa a la mañana",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMO hombre de la foto adjunta PERO de 47 años, sin canas, campera oscura, de pie en el recibidor de su casa de mañana, con la mochila al hombro; mira a cámara, aliviado.",
+  "veo": "Handheld shot. He steps inside, closes the door behind him and lets out a relieved breath. Mouth closed. No dialogue.",
+  "nota": "OTRO espacio que la garita: ADJUNTAR la foto de REFERENCIA `Downloads/AVATARS/h ROBERTO(9).png` (nunca la madre ni un frame). Se ve la cabeza."
+ }
+]

@@ -1,0 +1,401 @@
+{
+ "ref": "S19",
+ "n_planos": 89,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "consultorio médico",
+   "elementos": [
+    "instrumentos en pared",
+    "camilla",
+    "afiche anatómico"
+   ],
+   "planos": [
+    1,
+    2,
+    17,
+    18,
+    19,
+    49,
+    50,
+    60,
+    76,
+    77
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "entrada garage",
+   "elementos": [
+    "garaje blanco",
+    "contenedor"
+   ],
+   "planos": [
+    3
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "cocina madera noche",
+   "elementos": [
+    "gabinetes de madera",
+    "ventana",
+    "mesada"
+   ],
+   "planos": [
+    4,
+    9,
+    12,
+    13,
+    29,
+    31,
+    33,
+    35,
+    36,
+    88
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "habitación hospital",
+   "elementos": [
+    "cama de hospital",
+    "monitores"
+   ],
+   "planos": [
+    5
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "oficina abierta",
+   "elementos": [
+    "computadoras",
+    "luces de techo"
+   ],
+   "planos": [
+    6
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "despacho doctor ropa quirúrgica",
+   "elementos": [
+    "escritorio",
+    "computadora",
+    "tensiómetro"
+   ],
+   "planos": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "G",
+   "lugar": "porche puerta verde",
+   "elementos": [
+    "puerta verde",
+    "revestimiento de madera",
+    "césped"
+   ],
+   "planos": [
+    10,
+    30,
+    32,
+    34,
+    42,
+    55,
+    74,
+    80,
+    82,
+    84,
+    87,
+    89
+   ]
+  },
+  {
+   "id": "H",
+   "lugar": "vereda barrio",
+   "elementos": [
+    "casas",
+    "césped",
+    "árboles"
+   ],
+   "planos": [
+    11,
+    22
+   ]
+  },
+  {
+   "id": "I",
+   "lugar": "calle céntrica Local Spot",
+   "elementos": [
+    "farol",
+    "cartel Local Spot",
+    "ladrillo"
+   ],
+   "planos": [
+    15
+   ]
+  },
+  {
+   "id": "J",
+   "lugar": "living sillón botella",
+   "elementos": [
+    "sillón beige",
+    "botella whisky",
+    "control remoto"
+   ],
+   "planos": [
+    16,
+    78
+   ]
+  },
+  {
+   "id": "L",
+   "lugar": "sala de póker",
+   "elementos": [
+    "mesa de póker",
+    "lámpara",
+    "cuadros"
+   ],
+   "planos": [
+    14
+   ]
+  },
+  {
+   "id": "M",
+   "lugar": "estacionamiento",
+   "elementos": [
+    "auto gris",
+    "cordón"
+   ],
+   "planos": [
+    20,
+    26
+   ]
+  },
+  {
+   "id": "N",
+   "lugar": "patio trasero",
+   "elementos": [
+    "silla de madera",
+    "valla"
+   ],
+   "planos": [
+    21
+   ]
+  },
+  {
+   "id": "O",
+   "lugar": "comedor con ventana",
+   "elementos": [
+    "mesa",
+    "ventana"
+   ],
+   "planos": [
+    23
+   ]
+  },
+  {
+   "id": "K",
+   "lugar": "living sofá",
+   "elementos": [
+    "sofá",
+    "lámpara",
+    "mesa ratona"
+   ],
+   "planos": [
+    24
+   ]
+  },
+  {
+   "id": "P",
+   "lugar": "cementerio",
+   "elementos": [
+    "lápida",
+    "pasto"
+   ],
+   "planos": [
+    25
+   ]
+  },
+  {
+   "id": "Q",
+   "lugar": "dormitorio",
+   "elementos": [
+    "cama",
+    "sábanas"
+   ],
+   "planos": [
+    27
+   ]
+  },
+  {
+   "id": "R",
+   "lugar": "escalera casa",
+   "elementos": [
+    "baranda de madera",
+    "escalera"
+   ],
+   "planos": [
+    28
+   ]
+  },
+  {
+   "id": "S",
+   "lugar": "cabina camioneta",
+   "elementos": [
+    "volante",
+    "parabrisas"
+   ],
+   "planos": [
+    37
+   ]
+  },
+  {
+   "id": "T",
+   "lugar": "calle Bluebird",
+   "elementos": [
+    "cartel Bluebird",
+    "vereda"
+   ],
+   "planos": [
+    38
+   ]
+  },
+  {
+   "id": "U",
+   "lugar": "bar de madera",
+   "elementos": [
+    "barra de madera",
+    "botellas en estante",
+    "ventanales"
+   ],
+   "planos": [
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    52,
+    53,
+    54,
+    62,
+    63,
+    65
+   ]
+  },
+  {
+   "id": "V",
+   "lugar": "cocina clara mañana",
+   "elementos": [
+    "gabinetes blancos",
+    "cafetera",
+    "ventana"
+   ],
+   "planos": [
+    75,
+    79
+   ]
+  },
+  {
+   "id": "W",
+   "lugar": "mesa de patio",
+   "elementos": [
+    "mesa de metal",
+    "árboles"
+   ],
+   "planos": [
+    86
+   ]
+  }
+ ],
+ "sin_espacio": [
+  51,
+  56,
+  57,
+  58,
+  59,
+  61,
+  64,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  81,
+  83,
+  85
+ ],
+ "dudosos": [
+  {
+   "plano": 36,
+   "razon": "reloj en pared de madera; podría ser C"
+  },
+  {
+   "plano": 49,
+   "razon": "consultorio con gabinetes; podría ser otro cuarto"
+  },
+  {
+   "plano": 50,
+   "razon": "idem 49"
+  },
+  {
+   "plano": 60,
+   "razon": "consultorio, escritorio; podría ser A"
+  },
+  {
+   "plano": 76,
+   "razon": "consultorio otro ángulo"
+  },
+  {
+   "plano": 77,
+   "razon": "idem 76"
+  },
+  {
+   "plano": 51,
+   "razon": "hombre leyendo papel con fondo gris; sin lugar claro"
+  },
+  {
+   "plano": 88,
+   "razon": "cocina nocturna con mesa; podría ser C"
+  },
+  {
+   "plano": 78,
+   "razon": "podría ser K (living)"
+  },
+  {
+   "plano": 24,
+   "razon": "podría ser J"
+  },
+  {
+   "plano": 38,
+   "razon": "podría ser I (calle céntrica)"
+  },
+  {
+   "plano": 23,
+   "razon": "comedor sin ancla clara, podría ser C"
+  },
+  {
+   "plano": 75,
+   "razon": "cocina distinta de C, o la misma de día"
+  },
+  {
+   "plano": 79,
+   "razon": "idem 75"
+  },
+  {
+   "plano": 14,
+   "razon": "sala de póker podría ser J/K"
+  }
+ ],
+ "notas": "Cocina C (noche) y V (mañana) quizá la misma cocina; bar U con dos cámaras/encuadres; porche G domina."
+}

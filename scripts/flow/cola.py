@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 """cola.py — la COLA de lo que hay que generar en Flow, derivada del doc de una tanda (sin modelo).
 
-    python scripts/flow/cola.py <TANDA> [--piezas c5,c6] [--faltantes] [--seco]
+    python scripts/flow/cola.py <TANDA> [--piezas c5,c6] [--faltantes] [--seco] [--bajar-imagenes]
+
+(0.7.2.13) Las imágenes elegidas NO se bajan por defecto: quedan en Flow y las derivadas y los videos las toman de ahí. Su
+`destino` sigue en la cola (no se valida: que no exista en disco no es un error). `--bajar-imagenes` = la cola pide bajarlas.
 
 Escribe `Downloads/<TANDA>/_flow/cola.json` (con `--seco` sólo imprime). Un ítem por cosa a generar:
   {"tanda","generado","items":[{id, pieza, carpeta, tipo, prompt_imagen, derivada_de, prompt_video, audioline,
@@ -177,7 +180,8 @@ def verificar_aroll(T, carpeta, pdir, n, items_aroll):
 
 # ------------------------------------------------------------------ armado de ítems
 def item(id_, pieza, carpeta, tipo, **kw):
-    ext = ".mp4" if tipo in ("video_aroll", "video_broll") else ".png"
+    # (BAJA 3) Flow baja las imágenes en .jpg: el destino ya lo dice (registrar_bajadas respeta lo que llegue y avisa si difiere)
+    ext = ".mp4" if tipo in ("video_aroll", "video_broll") else ".jpg"
     sub = "a-roll/" if tipo == "video_aroll" else ""
     it = {"id": id_, "pieza": pieza, "carpeta": carpeta, "tipo": tipo, "prompt_imagen": None, "derivada_de": None,
           "prompt_video": None, "audioline": None, "relleno": None, "depende_de": [], "titulo": kw.pop("titulo", None),
@@ -329,14 +333,260 @@ def presentes_broll(pdir, its_b, banco, plan_clips, n, hay_aroll=False):
 
 
 # ------------------------------------------------------------------ main
+# ------------------------------------------------------------------ (13-11, 0.7.2.18) la cola DESDE EL DOC
+def _sin_tildes_mayus(s):
+    return fid._sin_tildes(s or "").upper()
+
+
+def es_pizarra_faceless(encabezado):
+    """«1 · FACELESS · PIZARRÓN …» → True: a-roll Omni 10 s ×1 (regla fija de Leandro, 13-11)."""
+    e = _sin_tildes_mayus(encabezado)
+    return "FACELESS" in e and "PIZARR" in e
+
+
+def _topologico(items):
+    """Estable: cada ítem después de lo que necesita (depende_de); lo que no está en la cola no traba."""
+    ids = {x["id"] for x in items}
+    hechos, out, resto = set(), [], list(items)
+    while resto:
+        listos = [x for x in resto if all(d in hechos or d not in ids for d in x["depende_de"])]
+        if not listos:            # ciclo (no debería): en el orden que venían
+            listos = resto[:1]
+        for x in listos:
+            out.append(x)
+            hechos.add(x["id"])
+        resto = [x for x in resto if x["id"] not in hechos]
+    return out
+
+
+def cola_desde_doc(T, docs, x1=(), quiero=(), ddmm=None):
+    """La cola de Cola Flow desde el doc de producción, con `brief_tanda_flow.datos` (la MISMA lectura que el brief de
+    los agentes y `vigilar_bajadas`). → {"items", "avisos", "piezas"}. Cada ítem, además de los campos de siempre:
+    ren (nombre a poner en Flow) · adjuntos (por nombre, «Buscar activos») · iniciar (por nombre: b-roll = fotograma
+    «Iniciar»; a-roll = la imagen que va como INGREDIENTE, Video · Ingredientes SIEMPRE, Leandro 15-11 → CF.modoVideo) ·
+    copias (a-roll 2 · b-roll 1 · pizarra faceless 1) · modelo ("lp" · "omni" la pizarra faceless) · dur ("8 s" · "10 s").
+    Destinos = los de `vigilar_bajadas.esperado`: `…/_flow/bajadas-<ddmm>/aroll/ad<N>-b<K>-{j}.mp4` ({j} = 1..copias) y
+    `…/broll/ad<N>-B<K>.mp4`. x1 = piezas «adN» con a-roll ×1 (además de las pizarras faceless, que se detectan solas)."""
+    import brief_tanda_flow as BT
+    T = T.upper().removesuffix("-LEAN")
+    D = BT.datos(T, [Path(d) for d in docs])
+    ddmm = ddmm or time.strftime("%d%m")
+    raiz = f"{BT._carpeta(T)}_flow/bajadas-{ddmm}"
+    x1 = {str(x).strip() for x in x1 if str(x).strip()}
+    quiero = {int(q) for q in quiero}
+    items, avisos, piezas = [], [], {}
+    for n, p in D.items():
+        if quiero and n not in quiero:
+            continue
+        pieza, carpeta = f"c{n}", f"ad{n}"
+        piezas[pieza] = carpeta
+        avisos += [f"{carpeta} {a}" for a in p["avisos"]]
+        omni = es_pizarra_faceless(p.get("encabezado")) or carpeta in x1
+        de_ren = {}                                   # renombre → id del ítem que lo produce (imágenes y b-roll)
+        its = []
+
+        def deriva(it, copia, adj):
+            adj = list(adj or [])
+            if copia and copia in de_ren:
+                it["derivada_de"] = de_ren[copia]
+                it["depende_de"].append(de_ren[copia])
+            elif copia:                               # copia de algo que no está en esta cola: se adjunta por nombre
+                adj.insert(0, copia)
+            it["adjuntos"] = adj
+            it["depende_de"] += [de_ren[a] for a in adj if a in de_ren and de_ren[a] not in it["depende_de"]]
+
+        for x in p["img"]:
+            it = item(fid.id_imagen(n, x["nombre"]), pieza, carpeta, "imagen", titulo=x["nombre"], etiqueta=x["et"],
+                      prompt_imagen=x["prompt"], ren=x["ren"], iniciar=None, copias=None, modelo=None, dur=None)
+            it["destino"] = it["destino"].replace("{T}", T)
+            deriva(it, x["copia"], x["adj"])
+            de_ren[x["ren"]] = it["id"]
+            its.append(it)
+        for a in p["aroll"]:
+            k = int(a["b"][1:])
+            ini = p["ini"].get(a["b"])
+            c = 1 if omni else 2
+            it = item(fid.id_bloque(n, k), pieza, carpeta, "video_aroll", titulo=a["b"], etiqueta=a["b"],
+                      prompt_video=a["prompt"], ren=None, adjuntos=[], iniciar=ini, copias=c,
+                      modelo="omni" if omni else "lp", dur="10 s" if omni else "8 s",
+                      destino=f"{raiz}/aroll/{carpeta}-b{k}-" + ("{j}" if c > 1 else "1") + ".mp4")
+            if ini in de_ren:
+                it["depende_de"] = [de_ren[ini]]
+            its.append(it)
+        for x in p["broll"]:
+            K = x["K"]
+            if x.get("fija"):
+                # (13-11, H76 c2) b-roll IMAGEN FIJA («Veo: — IMAGEN fija»): una imagen que se elige y se BAJA (`bajar`;
+                # registrar_bajadas la copia de `_variantes/` a `destino`) — como las madres, sin Veo, copias ni modelo.
+                # `destino` = el de `vigilar_bajadas.esperado` (`broll/ad<N>-B<K>.jpg`); ordenar_ads la lleva a `adN/<id>.jpg`
+                it = item(fid.id_broll(n, K), pieza, carpeta, "imagen", titulo=x["titulo"] or f"B{K}", etiqueta=f"B{K}",
+                          prompt_imagen=x["prompt_imagen"], ren=x["ren"], iniciar=None, copias=None, modelo=None, dur=None,
+                          bajar=True, destino=f"{raiz}/broll/{carpeta}-B{K}.jpg")
+                deriva(it, x["copia"], x["adj"])
+                de_ren[x["ren"]] = it["id"]
+                its.append(it)
+                continue
+            it = item(fid.id_broll(n, K), pieza, carpeta, "video_broll", titulo=x["titulo"] or f"B{K}", etiqueta=f"B{K}",
+                      prompt_imagen=x["prompt_imagen"], prompt_video=x["prompt_video"], ren=x["ren"],
+                      iniciar=x["ini_video"], copias=1, modelo="lp", dur="8 s", destino=f"{raiz}/broll/{carpeta}-B{K}.mp4")
+            deriva(it, x["copia"], x["adj"])
+            if not x["prompt_video"]:
+                avisos.append(f"{carpeta} B{K}: el doc no trae su «Veo:» (B{K}-video)")
+            de_ren[x["ren"]] = it["id"]
+            its.append(it)
+        rank = {"imagen": 0, "video_aroll": 1}
+        items += _topologico(sorted(its, key=lambda x: rank.get(x["tipo"], 2)))
+    avisos += alarma_producto(items)
+    if _comun("manos").aplica(T):          # 16-11 (H77 ad2 / ad6): rige desde H78, H77 ya está generada
+        avisos += alarma_manos(items) + alarma_quien_habla(items, T)
+    if _comun("cadencia_fonemas").aplica(T):   # 16-11 (H77, HERRAMIENTA F): el piso de fonemas de SU clip
+        avisos += [m for m, _ in alarma_fonemas(items, T)[0]]
+    return {"items": items, "avisos": avisos, "piezas": piezas}
+
+
+def _comun(nombre):
+    """Un módulo de scripts/comun (etiqueta_mentra, manos, quien_habla)."""
+    _c = str(EDIC / "scripts" / "comun")
+    if _c not in sys.path:
+        sys.path.append(_c)
+    return __import__(nombre)
+
+
+def _rotulo(x):
+    return f"{x.get('carpeta', '')} {x.get('etiqueta', x.get('id', ''))}"
+
+
+def alarma_manos(items):
+    """⛔ (16-11, Leandro, H77 ad2 T4/T5) ALARMA: un clip con objeto en mano sin la línea MANOS (qué objeto en cada mano,
+    del primer al último cuadro), una herramienta que pide una 3.ª mano, algo que se suelta/flota o un vertido sin decir
+    QUÉ cae. Criterio = `manos.revisar`, el mismo del gate de armar_bloques. -> [avisos]."""
+    MA = _comun("manos")
+    return [f"{_rotulo(x)}: ⛔ {r}" for x in items if str(x.get("tipo", "")).startswith("video")
+            for r in MA.revisar(x.get("prompt_video") or "")]
+
+
+def alarma_fonemas(items, T="<T>"):
+    """⛔ (16-11, Leandro, H77: a-roll 7-20 % más lento que su ref) ALARMA: un a-roll que pide MENOS fonemas que el piso de su
+    clip (`fonemas.rango_clip(max(8, clip_s))`: 8 s = 112, nunca escalado hacia abajo) — Veo/Omni estira la voz cuando le
+    piden poco. Criterio = `cadencia_fonemas.revisar`; el objetivo sale de la cadencia de SU ref (`_referencias/_cadencia.json`).
+    -> ([(aviso ⛔, id)], [filas], {id: aviso ⚠ bajo el objetivo})."""
+    CF = _comun("cadencia_fonemas")
+    r = CF.revisar(items, CF.cadencia_de(T))
+    rot = {x["id"]: _rotulo(x) for x in items}
+    rojos = [(f"{rot[i]}: ⛔ {m}", i) for i, m, _, _ in r if m]
+    return rojos, [f for *_, f in r], {i: a for i, _, a, _ in r if a}
+
+
+def alarma_quien_habla(items, T="<T>"):
+    """⛔ (16-11, Leandro, H77 ad6 J1) ALARMA: el que habla no domina la imagen de su clip (Veo le pone la voz al que
+    domina) → close-up de ese personaje solo. Criterio = `quien_habla.revisar`; el arreglo, `--revisar … --arreglar`."""
+    QH = _comun("quien_habla")
+    rot = {x["id"]: _rotulo(x) for x in items}
+    return [f"{rot[i]}: ⛔ QUIÉN HABLA: {m} → cola.py {T} --revisar <cola> --arreglar <otra.json>"
+            for i, m in QH.revisar(items)]
+
+
+def main_revisar(a, T):
+    """`cola.py <T> --revisar [cola.json] [--arreglar otra.json]` (16-11): las alarmas sobre una cola YA armada (también
+    la de un script de tanda, como la de H77); con --arreglar escribe OTRA cola con el close-up de cada rojo de quién
+    habla (los de MANOS se arreglan en el spec/doc: dicen qué falta). Sale 1 si hay avisos; nunca pisa la de entrada."""
+    src = Path(a.revisar) if a.revisar else _dlx(T, True) / "_flow" / "cola.json"
+    cola = jload(src)
+    items, QH = cola["items"], _comun("quien_habla")
+    rojos_f, filas_f, avisos_f = alarma_fonemas(items, T)
+    avisos = alarma_manos(items) + alarma_quien_habla(items, T) + alarma_producto(items) + [m for m, _ in rojos_f]
+    print(f"# revisar {src.name} · {len(items)} ítems · {len(avisos)} aviso(s)")
+    for m in avisos:
+        print(f"  {m}")
+    CF = _comun("cadencia_fonemas")
+    for f in filas_f:      # sílabas al lado de fonemas (informativo; la unidad es fonemas); los ⛔ ya salieron arriba
+        if avisos_f.get(f["id"]):
+            print(f"  ⚠ {f['id']}: {avisos_f[f['id']]} [{CF.fila_informe(f)}]")
+    cad = CF.cadencia_de(T)
+    for k in sorted({str(x.get("ref")) for x in items if x.get("ref") and CF.frase_pausas(cad.get(str(x.get("ref"))))}):
+        print(f"  ↳ ref {k} PAUSADA: el piso manda; pedir en el bloque «{CF.frase_pausas(cad[k])}» (la edición no conserva pausas largas: aire_bloques)")
+    for i, _ in QH.revisar(items):
+        img, _v = QH.close_up(items, i)
+        print(f"  ↳ {i}: close-up «{img['ren']}» (adjuntá «{img['adjuntos'][0]}»): {img['prompt_imagen']}")
+    if not a.arreglar:
+        return 1 if avisos else 0
+    out = Path(a.arreglar)
+    if out.resolve() == src.resolve():
+        print(f"⛔ --arreglar {out}: es la cola de entrada; se escribe en OTRO archivo")
+        return 2
+    nuevos, cambios = QH.arreglar(items)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({**cola, "items": nuevos}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for c in cambios:
+        print(f"  {c}")
+    print(f"OK -> {out} ({len(cambios)} cambio(s))")
+    return 1 if avisos else 0
+
+
+def alarma_producto(items):
+    """⛔ (13-11, Leandro, H76 c1 B12–B21) ALARMA, no arreglo: un ítem con prompt de imagen que NOMBRA Mentra y sin
+    `productoMentra.png` en `adjuntos` → aviso (Flow inventa el frasco). Lo arregla el doc (`avatar_a_adjuntar`); el
+    criterio es el de `etiqueta_mentra.falta_producto`, el mismo del doc y de `asistido_flow`. -> [avisos]."""
+    EM = _comun("etiqueta_mentra")
+    return [f"{x.get('carpeta', '')} {x.get('etiqueta', x.get('id', ''))}: ⛔ el prompt de imagen nombra Mentra y no "
+            f"adjunta {EM.FOTO.name} — Flow inventa el frasco: rearmar el doc (avatar_a_adjuntar) antes de mandarlo"
+            for x in items if x.get("prompt_imagen") and isinstance(x.get("adjuntos"), list)
+            and EM.falta_producto(x["prompt_imagen"], x["adjuntos"])]
+
+
+def main_doc(a, T, docs):
+    """`cola.py <T> --doc <md>`: la cola desde el doc (sin --faltantes). Mismo formato de cola.json + los campos nuevos."""
+    x1 = [x.strip() for x in a.x1.split(",") if x.strip()]
+    quiero = {int(re.sub(r"\D", "", p)) for p in a.piezas.split(",") if re.sub(r"\D", "", p)}
+    r = cola_desde_doc(T, docs, x1=x1, quiero=quiero)
+    cola = {"tanda": T, "generado": time.strftime("%Y-%m-%dT%H:%M:%S"), "faltantes": False, "origen": "doc",
+            "docs": [str(d) for d in docs], "piezas": r["piezas"], "items": r["items"], "banco": [], "avisos": r["avisos"],
+            "bajarVideos": True}
+    if a.bajar_imagenes:
+        cola["bajarImagenes"] = True
+    print(f"# cola {T} desde el doc ({', '.join(Path(d).name for d in docs)}) · {len(r['items'])} ítems"
+          + (" · imágenes: se bajan" if a.bajar_imagenes else " · imágenes: quedan en Flow"))
+    for pieza, carpeta in r["piezas"].items():
+        de = [x for x in r["items"] if x["pieza"] == pieza]
+        img = sum(x["tipo"] == "imagen" for x in de)
+        ar = [x for x in de if x["tipo"] == "video_aroll"]
+        br = sum(x["tipo"] == "video_broll" for x in de)
+        mod = f" ×{ar[0]['copias']} {ar[0]['modelo'].upper()} {ar[0]['dur']}" if ar else ""
+        print(f"- {pieza} ({carpeta}): {img} imágenes · {len(ar)} a-roll{mod} · {br} b-roll ×1 LP 8 s")
+    for m in r["avisos"]:
+        print(f"  ⚠ {m}")
+    if a.seco:
+        print("(--seco: no se escribe nada)")
+        return 0
+    out = Path(a.out) if a.out else _dlx(T, True) / "_flow" / "cola.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(cola, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"OK -> {out}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tanda")
     ap.add_argument("--piezas", default="")
     ap.add_argument("--faltantes", action="store_true")
     ap.add_argument("--seco", action="store_true")
+    ap.add_argument("--bajar-imagenes", dest="bajar_imagenes", action="store_true",
+                    help="0.7.2.13: la extensión BAJA las imágenes elegidas (por defecto quedan en Flow)")
+    ap.add_argument("--doc", action="append", default=[],
+                    help="0.7.2.18: el doc de producción (se puede repetir); sin --doc se usa Downloads/MENTRA-<T>-PRODUCCION.md si existe")
+    ap.add_argument("--x1", default="", help="0.7.2.18: piezas con a-roll ×1 Omni 10 s (adN,…), además de las pizarras faceless")
+    ap.add_argument("--out", default="", help="0.7.2.18: dónde escribir la cola.json (con --doc)")
+    ap.add_argument("--revisar", nargs="?", const="", default=None,
+                    help="16-11: alarmas MANOS / QUIÉN HABLA / producto sobre una cola ya armada (default: _flow/cola.json)")
+    ap.add_argument("--arreglar", default="", help="16-11: con --revisar, escribe OTRA cola con los close-ups de quién habla")
     a = ap.parse_args()
     T = Path(a.tanda).name
+    if a.revisar is not None:
+        return main_revisar(a, T)
+    docs = a.doc or [d for d in [DL / f"MENTRA-{T.upper().removesuffix('-LEAN')}-PRODUCCION.md"] if d.exists()]
+    if docs and not a.faltantes:
+        return main_doc(a, T, docs)
     gdir = carpeta_guiones(T)
     tdir = _dlx(T, True)
     spec, broll = cargar_spec(gdir)
@@ -421,8 +671,11 @@ def main():
         resumen.append((pieza, carpeta, incl, bnc_out, glob_aroll, pdir.is_dir()))
     cola = {"tanda": T, "generado": time.strftime("%Y-%m-%dT%H:%M:%S"), "faltantes": a.faltantes,
             "piezas": piezas, "items": items, "banco": banco, "avisos": avisos}
+    if a.bajar_imagenes:   # 0.7.2.13: por defecto la elegida queda en Flow
+        cola["bajarImagenes"] = True
     # --- resumen de una pantalla
-    print(f"# cola {T}" + (" --faltantes" if a.faltantes else "") + f" · {len(items)} ítems · {len(banco)} del banco")
+    print(f"# cola {T}" + (" --faltantes" if a.faltantes else "") + f" · {len(items)} ítems · {len(banco)} del banco"
+          + (" · imágenes: se bajan" if a.bajar_imagenes else " · imágenes: quedan en Flow"))
     for pieza, carpeta, incl, bnc, glob, existe in resumen:
         por = {}
         for x in incl:

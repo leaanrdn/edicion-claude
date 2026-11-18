@@ -1,0 +1,6 @@
+{
+  "_fuente": "Leandro 10-11: el tope de commit de RAM para lanzar otro editor/agente o un control pesado sube de 85 a 90 % (CLAUDE.md § Editar; reglas/SISTEMA-Y-PROTOCOLO.md § Agentes 31-10 + 10-11)",
+  "_fecha": "2026-11-10",
+  "_nota": "commit = (ullTotalPageFile - ullAvailPageFile) / ullTotalPageFile (GlobalMemoryStatusEx) = PercentCommittedBytesInUse. Se puede lanzar si commit < umbral. Lo lee scripts/comun/ram_commit.py (UMBRAL_COMMIT_PCT) y de ahí noche.py, cierre_pieza.py (default de CIERRE_RAM_MAX), quien_frena.py (-> fab_motor.esperar_ram)",
+  "umbral_commit_pct": 90
+}

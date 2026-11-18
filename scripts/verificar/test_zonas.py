@@ -37,8 +37,22 @@ z0, z1 = Z.espacio_cartel("abajo", 500, 1183)
 chk("espacio abajo = mentón→1920", (z0, z1) == (1183, 1920))
 chk("delta_centro 0 en el centro", Z.delta_centro(1551.5, z0, z1) == 0)
 chk("y_centrado + centro_cap cae en el centro", abs(Z.y_centrado(495, z0, z1, 248) + 248 - (z0 + z1) / 2) <= 1)
-chk("ajuste_cuello ≤ tol/2", Z.ajuste_cuello(1304, 1278) == 4 and Z.ajuste_cuello(1304, 1300) == Z.TOL_CENTRO // 2
-    and Z.ajuste_cuello(1400, 1278) == 0)
+chk("ajuste_cuello ≤ tol/2 (aire al cuello = MARGEN_CAPA_CUELLO)", Z.ajuste_cuello(1290, 1278) == Z.TOL_CENTRO // 2
+    and Z.ajuste_cuello(1295, 1278) == 3 and Z.ajuste_cuello(1304, 1300) == Z.TOL_CENTRO // 2 and Z.ajuste_cuello(1400, 1278) == 0)
+# 14-11 (Leandro, Dec 1 B): capa ENTERA debajo de cabeza+cuello → 20 px al cuello; cabeza (arriba/costado) y cara del b-roll = 30
+chk("MARGEN_CAPA_CUELLO = 20 · MARGEN_CAPA sigue 30", Z.MARGEN_CAPA_CUELLO == 20 and Z.MARGEN_CAPA == 30)
+_cab = (6, 294, 1020, 1024)                                  # H74 ad4 1,00 s: cabeza+cuello y 294-1024
+chk("margen_capa: cartel debajo del cuello (H74 ad4) → 20", Z.margen_capa((144, 1050, 932, 1319), _cab, "cabeza+cuello") == 20)
+chk("margen_capa: cartel arriba de la cabeza → 30", Z.margen_capa((144, 100, 932, 280), _cab, "cabeza+cuello") == 30)
+chk("margen_capa: cartel al costado (se solapan en y) → 30", Z.margen_capa((0, 900, 2, 1100), _cab, "cabeza+cuello") == 30)
+chk("margen_capa: CARA del b-roll debajo → 30", Z.margen_capa((144, 1050, 932, 1319), _cab, "CARA del b-roll") == 30)
+chk("margen_capa: --margen menor manda (10 → 10)", Z.margen_capa((144, 1050, 932, 1319), _cab, "cabeza+cuello", 10) == 10)
+chk("H74 ad4: 22 px al cuello ya no es choque; H75 ad2 4,00 s (6 px) sí", 22 >= Z.margen_capa((134, 1046, 942, 1323), _cab, "cabeza+cuello")
+    and 6 < Z.margen_capa((141, 328, 940, 417), (546, 48, 814, 322), "cabeza+cuello"))
+_src = (REPO / "scripts" / "verificar" / "capa_vs_persona.py").read_text(encoding="utf-8")
+chk("capa_vs_persona mide con zonas.margen_capa (una regla)", "Z.margen_capa(cb, ob, et, a.margen)" in _src and "if hol < a.margen:" not in _src)
+_tp = (REPO / "texto_pantalla.py").read_text(encoding="utf-8")
+chk("texto_pantalla avisa con MARGEN_CAPA_CUELLO", "y - _cu < _Z2.MARGEN_CAPA_CUELLO" in _tp and "y - _cu < _Z2.MARGEN_CAPA:" not in _tp)
 # PIP a escala 1 (croma CENTRO): identidad, en px de 1920
 q = {"crop": [0, 0, 1080, 1920], "alto": 1.0, "y": 0}
 chk("a_salida_pip croma escala 1 = identidad (no la mitad)", Z.a_salida_pip(q, 513) == 513 and Z.a_salida_pip(q, 1180) == 1180,
@@ -98,7 +112,9 @@ cz = Z.cabezas_de_alfa(alfa)
 chk("cabezas_de_alfa: cabeza+cuello hasta los hombros, ×2", len(cz) == 1 and cz[0][1] == 600 and 930 <= cz[0][3] <= 950, cz)
 chk("cuello_persona sin video = el del matte", Z.cuello_persona(REPO / "no-existe.mp4", 0, 1, cuello_matte=1200) == (1200, "matte"))
 chk("cuello_persona: gana la fuente que ocupa más", max([(1200, "matte"), (1278, "rembg")]) == (1278, "rembg"))
-chk("ajuste_cuello H69-R3 ad4: rembg 1278 → +4 px (holgura 30, Δ 8 ≤ 12)", Z.ajuste_cuello(1304, 1278) == 4)
+chk("ajuste_cuello H69-R3 ad4: rembg 1278, cartel en 1304 = 26 px ≥ 20 → no se corre (con 30 era +4; 14-11 Dec 1 B)",
+    Z.ajuste_cuello(1304, 1278) == 0)
+chk("ajuste_cuello H74 ad4: cuello 1024, cartel 1046 = 22 px → no se corre", Z.ajuste_cuello(1046, 1024) == 0)
 chk("a_salida_pip_x croma escala 1 = identidad", Z.a_salida_pip_x(q, 120) == 120)
 viejo = {"MARGEN_CARA": 30, "MARGEN_CUELLO": 5, "MARGEN_TEXTO": 20, "CARA_MIN_ANCHO": 0.08, "CARA_MIN_CONF": 0.5, "TOL_HOOK_Y": 24,
          "TOL_HOOK_X": 60, "CAPTION_DIF": 28, "CAPTION_TOL_MENTON": 8, "CAPTION_PERSISTE": 0.3, "PERSONA_MIN_AREA": 15000,

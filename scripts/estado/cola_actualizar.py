@@ -3,6 +3,15 @@
 
     python scripts/estado/cola_actualizar.py R68 --seco      muestra el cambio (diff) y no escribe nada
     python scripts/estado/cola_actualizar.py R68             reescribe la cola + manda lo viejo al _HISTORIAL.md
+    python scripts/estado/cola_actualizar.py H77 --crear     si la tanda no tiene cola, la CREA (esqueleto) y la llena
+
+18-11 (sesión corta, Leandro «si a todo»): `--crear` = la tanda tiene su cola DESDE EL PRINCIPIO (H74-H77 no la
+tenían y el relevo a un chat nuevo no tenía qué leer). Esqueleto (forma copiada de `Downloads/H6/_SIGUIENTE-SESION.md`):
+1.ª línea = el prompt del chat nuevo «Leé Downloads/<T>/_SIGUIENTE-SESION.md y hacé la próxima tarea pendiente.»
+(lo usan `relevo_chat.primera_linea`, `chat_inactivo.py` y `candados.py`), la línea «el próximo es «<T> · chat 1»»
+(`nombre_chat.py`) y la tabla `| # | tarea | estado |` con una fila `adN editar` por pieza de `estado_reno`; después
+sigue la actualización normal. Con cola propia o compartida (FOUNDER) no crea nada; sin la carpeta de la tanda, rc 2.
+Lo llaman `prellenar_edicion.py` (al prellenar) y `.claude/hooks/candados.py` (relevo). `ruta_cola(T)` = qué cola usa T.
 
 ⛔ POR QUÉ (04-10, medido en R68): ~20 M tokens se fueron en escribir a mano la cola y el `_HISTORIAL.md` al
 terminar cada pieza (leer la cola, redactar la fila ✅, mover el detalle). Lo que la fila dice ya está en el
@@ -92,6 +101,28 @@ def _cola_compartida(T, td):
     return None
 
 
+def ruta_cola(T):
+    """18-11: la `_SIGUIENTE-SESION.md` que usa la tanda: la propia (aunque todavía no exista) o, si no hay propia, la
+    compartida de `Downloads/FOUNDER/` que la nombra."""
+    td = _carpeta_cola(T)
+    propia = td / "_SIGUIENTE-SESION.md"
+    return propia if propia.exists() else (_cola_compartida(T, td) or propia)
+
+
+def esqueleto(td, piezas):
+    """18-11: el texto de una cola nueva (forma de `Downloads/H6/_SIGUIENTE-SESION.md` + la tabla que esta herramienta lee)."""
+    try:
+        rel = "Downloads/" + Path(td).resolve().relative_to(DL.resolve()).as_posix()
+    except ValueError:
+        rel = Path(td).resolve().as_posix()
+    filas = [f"| {i} | {p} editar | PENDIENTE |" for i, p in enumerate(piezas, 1)]
+    return "\n".join([f"Leé {rel}/_SIGUIENTE-SESION.md y hacé la próxima tarea pendiente.", "",
+                      f"# {Path(td).name} — cola", "",
+                      f"Creada sola el {datetime.now():%d-%m %H:%M} (`cola_actualizar.py --crear`; 18-11: una tanda por "
+                      f"sesión, cada edición en SESIÓN NUEVA). Chats: el próximo es «{Path(td).name} · chat 1»", "",
+                      "| # | tarea | estado |", "|---|---|---|", *filas, ""])
+
+
 def num(s):
     """68.4 -> «68,4» · 37.17 -> «37,17» (no inventa decimales que la medida no trae)."""
     if not isinstance(s, (int, float)):
@@ -176,28 +207,42 @@ def main(argv):
         print(__doc__)
         return 0
     seco = "--seco" in argv
-    otra = argv[argv.index("--cola") + 1] if "--cola" in argv and argv.index("--cola") + 1 < len(argv) else None  # prueba: leer otra cola
+    crear = "--crear" in argv
+    otra =argv[argv.index("--cola") + 1] if "--cola" in argv and argv.index("--cola") + 1 < len(argv) else None  # prueba: leer otra cola
     T = [a for a in argv if not a.startswith("-") and a != otra][0]
     td = _carpeta_cola(T)
     cola, hist = (Path(otra) if otra else td / "_SIGUIENTE-SESION.md"), td / "_HISTORIAL.md"
     if otra and not seco:
         print("!! --cola sólo con --seco (no pisa otra cola)")
         return 2
-    compartida = False
+    compartida, est, recien = False, None, False
     if not cola.exists() and not otra:
         # 28-10 (H66): los proyectos FOUNDER de una renovada comparten UNA cola (`FOUNDER/FOUNDER-H66-H69/`) → rc 2 en cada
         # pieza. Se busca la cola que NOMBRA a la tanda; ahí sólo se tocan las filas cuya TAREA nombra la tanda (las piezas
-        # adN se repiten entre proyectos) y no se agregan filas. Sin ninguna cola → rc 0.
+        # adN se repiten entre proyectos) y no se agregan filas. Sin ninguna cola → rc 0 (18-11: con --crear, la crea).
         comp = _cola_compartida(T, td)
-        if not comp:
+        if not comp and crear:
+            if not td.is_dir():
+                print(f"!! --crear: no existe la carpeta de la tanda ({td}); no se inventa")
+                return 2
+            est = estado(T if Path(T).is_absolute() else td.name)
+            piezas = [r["pieza"] for r in est.get("piezas", [])]
+            if seco:
+                print(f"(seco) crearía {cola} con {len(piezas)} fila(s): {', '.join(piezas)}")
+                return 0
+            cola.write_bytes(esqueleto(td, piezas).encode("utf-8"))
+            recien = True                 # sus filas «PENDIENTE» no van al _HISTORIAL.md
+            print(f"{td.name}: cola CREADA {cola} ({len(piezas)} fila(s); la 1.ª línea es el prompt del chat nuevo)")
+        elif not comp:
             print(f"{td.name}: sin cola propia (ni una cola compartida de Downloads/FOUNDER/ que la nombre) — nada que actualizar")
             return 0
-        cola, hist, compartida = comp, comp.parent / "_HISTORIAL.md", True
-        print(f"(cola compartida: {comp.parent.name}/_SIGUIENTE-SESION.md nombra a {td.name}; sólo filas que nombran la tanda)")
+        else:
+            cola, hist, compartida = comp, comp.parent / "_HISTORIAL.md", True
+            print(f"(cola compartida: {comp.parent.name}/_SIGUIENTE-SESION.md nombra a {td.name}; sólo filas que nombran la tanda)")
     if not cola.exists():
         print(f"!! no existe {cola}")
         return 2
-    est = estado(T if Path(T).is_absolute() else td.name)   # 19-10: el nombre REAL de la carpeta (H40 -> FOUNDER-H40-TAPA-VS-BAJA)
+    est = est or estado(T if Path(T).is_absolute() else td.name)   # 19-10: el nombre REAL de la carpeta (H40 -> FOUNDER-H40-TAPA-VS-BAJA)
     por_pieza = {r["pieza"]: r for r in est.get("piezas", [])}
     txt = cola.read_bytes().decode("utf-8")
     lineas = txt.splitlines(keepends=True)
@@ -227,7 +272,7 @@ def main(argv):
             nuevas.append(ln); continue
         cambios += 1
         viejo_auto = c[2].endswith(AUTO)
-        if not viejo_auto and (ok or len(c[2]) >= 40):
+        if not viejo_auto and not recien and (ok or len(c[2]) >= 40):
             archivo.append(f"- **fila #{c[0]} · {p}** (antes): {ln.strip()}")
         nuevas.append(fila)
     sin_fila = [p for p in por_pieza if p not in vistas]

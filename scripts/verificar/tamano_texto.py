@@ -25,7 +25,11 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 EDIC = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(EDIC / "scripts" / "comun"))
+from zonas import PISO_LECTURA  # noqa: E402  16-11: UN piso de lectura para tamano_texto y texto_vs_cara_final
 OCR = EDIC / "scripts" / "verificar" / "texto_en_video.py"
+if str(OCR.parent) not in sys.path:   # texto_vs_cara_final / clasificar_texto (con `python -P` no entra la carpeta del script)
+    sys.path.insert(0, str(OCR.parent))
 
 # 07-10 (Leandro: «los textos en pantalla de los videos de referencia salen más chicos de lo ideal, todos. aumentale un
 # 20%»): los GENERADORES de texto en pantalla de una réplica (cartel_auto, slideshow_sin_voz, presets_inserts,
@@ -55,19 +59,120 @@ def asc_estimado(txt, h_px):
     return h_px / K_OCR / (1 + (R_DESC if any(c in BAJAS for c in txt) else 0.0))
 
 
+def _casa(l, eventos, pareo=0.6):
+    """¿la línea OCR `l` es el texto de algún evento (t0, t1, texto) vivo en su instante (±0,55 s)? La regla de siempre de
+    `sin_subtitulos`: el bloque común más largo cubre ≥ 60 % de la línea (el OCR pierde tildes y alguna letra)."""
+    from difflib import SequenceMatcher
+    from texto_vs_cara_final import norm   # la misma normalización que el gate de texto sobre cara
+    n = norm(l["txt"])
+    for e in eventos:
+        if e[0] - 0.55 <= l["t"] < e[1] + 0.55 and _en_su_lugar(l, e[3] if len(e) > 3 else None):
+            m = norm(e[2])
+            if SequenceMatcher(None, n, m).find_longest_match(0, len(n), 0, len(m)).size >= max(3, pareo * len(n)):
+                return True
+    return False
+
+
+# 16-11 (H77 ad3): el sub dice «activador del metabolismo» MIENTRAS el paquete lo tiene impreso → el rótulo casaba por texto.
+# Un evento del ASS se dibuja en su lugar y a su tamaño: centro de la línea OCR en [y_base − 2,2·fs, y_base + 1,2·fs] (sub de 2
+# renglones \an2 o centrado) y alto de la caja OCR ≥ 0,40·fs. Medido en H77 (FINAL CLAUDE): subs reales dy −1,4…+0,7·fs y
+# alto 0,43-0,68·fs; rótulos +3,7/+6,5/−2,9·fs o alto 0,25-0,37·fs. El alto es relativo al fs del PROPIO evento: un sub quemado
+# chico (fs chico) sigue entrando y el gate lo ve.
+DY_ASS = (-2.2, 1.2)
+H_ASS_MIN = 0.40
+
+
+def _en_su_lugar(l, geo):
+    if not isinstance(geo, dict) or not geo.get("fs"):
+        return True
+    fs = geo["fs"]
+    yc, h = (l["y0"] + l["y1"]) / 2 * 1920, (l["y1"] - l["y0"]) * 1920
+    return DY_ASS[0] * fs <= yc - geo["yb"] <= DY_ASS[1] * fs and h >= H_ASS_MIN * fs
+
+
 def sin_subtitulos(E, ass, pareo=0.6):
     """líneas de OCR que NO son el subtítulo del master.ass (cartel, placa, rótulo, destacado)."""
-    from difflib import SequenceMatcher
-    from texto_vs_cara_final import leer_ass, norm   # la misma lectura del ASS que el gate de texto sobre cara
-    ev = leer_ass(ass)
+    from texto_vs_cara_final import leer_ass   # la misma lectura del ASS que el gate de texto sobre cara
+    ev = [e[:3] for e in leer_ass(ass)]
+    return [l for l in E if not _casa(l, ev, pareo)]
+
+
+# ── 16-11 (HERRAMIENTA A2, H77 ad1-ad6: 6 de 6 ROJO por el rótulo del paquete VELIA, «ACOMPAÑA», «elmtacsnno»; y la mediana
+# de la ref 1 = 0,0177 era su etiqueta «CLINICALLY STUDIED», no sus subtítulos de ~0,04): el gate mide SÓLO el texto que pone
+# la EDICIÓN. Antes se medía todo el OCR del cuadro y se tapaba con `--ignorar` por pieza (un regex que crecía pieza a pieza).
+def eventos_pieza(edit):
+    """[(t0, t1, texto)] que la edición quemó en la pieza: eventos del `master.ass` (sub, eventual; sin la caja) + cada renglón
+    de cada cartel (`final_txt*.json` de texto_pantalla: desde/hasta/renglones_texto) + renglones de presets (props.json)."""
+    edit = Path(edit)
+    ev = []
+    if (edit / "master.ass").exists():
+        from texto_vs_cara_final import leer_ass
+        m = re.search(r"^PlayResY:\s*(\d+)", (edit / "master.ass").read_text(encoding="utf-8", errors="ignore"), re.M)
+        k = 1920.0 / float(m.group(1)) if m else 1.0   # y_base y fs del ASS → px de 1920
+        ev += [(e[0], e[1], e[2], {"yb": e[4] * k, "fs": e[5] * k}) for e in leer_ass(edit / "master.ass")]
+    for js in sorted(edit.glob("final_txt*.json")):
+        try:
+            d = json.loads(js.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        t0, t1 = float(d.get("desde") or 0.0), float(d.get("hasta") or 1e9)
+        for r in d.get("renglones_texto") or str(d.get("texto", "")).split("\n"):
+            if str(r).strip():
+                ev.append((t0, t1, str(r).strip()))
+    try:
+        props = json.loads((edit / "_remotion" / "props.json").read_text(encoding="utf-8"))
+        ev += [(0.0, 1e9, str(r.get("texto", ""))) for r in props.get("renglones") or props.get("rs") or [] if r.get("texto")]
+    except Exception:
+        pass
+    return ev
+
+
+def eventos_ref(ref):
+    """Texto de EDICIÓN de la referencia, con lo que ya decidió su análisis (`clasificar_texto` / `eventos_video`, sin Claude):
+    eventos = sus overlays (carteles) · words = su voz (`_referencias/edit/transcripts/<ref>.json`; subtítulo = lo que la voz
+    dice, `clasificar_texto.cobertura_voz` ≥ MIN_VOZ) · banda = la banda del subtítulo que midió `eventos_video` (y0-y1 + alto
+    de letra; sirve aunque la transcripción haya salido traducida, H77). Todo vacío → no se filtra (comportamiento viejo)."""
+    ref = Path(ref)
+    out = {"eventos": [], "words": None, "banda": None}
+    refs = ref.parent
+    try:
+        d = json.loads((refs / "_analisis" / f"{ref.stem}.json").read_text(encoding="utf-8"))
+        out["eventos"] = [(float(o.get("t0") or 0.0), float(o.get("t1") or 1e9), str(o.get("texto", "")))
+                          for o in d.get("overlays") or [] if o.get("texto")]
+        s = (d.get("eventos") or {}).get("subtitulo") or {}
+        if s.get("hay") and s.get("y0") is not None and s.get("y1") is not None and s.get("h_letra"):
+            out["banda"] = (float(s["y0"]), float(s["y1"]), float(s["h_letra"]))
+    except Exception:
+        pass
+    try:
+        import clasificar_texto as CT
+        w = json.loads((refs / "edit" / "transcripts" / f"{ref.stem}.json").read_text(encoding="utf-8")).get("words") or []
+        hay, buenas, _ = CT.voz_real(w)
+        out["words"] = buenas if hay else None
+    except Exception:
+        pass
+    return out
+
+
+def solo_edicion(ls, eventos, words=None, banda=None):
+    """Las líneas OCR que son texto de edición: casan con un evento (`_casa`), o transcriben la voz en su instante (`words`),
+    o están en la banda del subtítulo con su alto de letra (±`H_TOL_SUB` de clasificar_texto). Sin nada con qué separar
+    (ni eventos, ni voz, ni banda) devuelve todas: el gate mide como antes."""
+    if not eventos and not words and not banda:
+        return list(ls)
+    if words or banda:
+        import clasificar_texto as CT
     out = []
-    for l in E:
-        act = [e for e in ev if e[0] - 0.55 <= l["t"] < e[1] + 0.55]
-        n = norm(l["txt"])
-        es_sub = any(SequenceMatcher(None, n, norm(e[2])).find_longest_match(0, len(n), 0, len(norm(e[2]))).size
-                     >= max(3, 0.6 * len(n)) for e in act)
-        if not es_sub:
+    for l in ls:
+        if eventos and _casa(l, eventos):
             out.append(l)
+        elif words and CT.cobertura_voz(l["txt"], l["t"], l["t"], words) >= CT.MIN_VOZ:
+            out.append(l)
+        elif banda:
+            y0, y1, hl = banda
+            yc, h = (l["y0"] + l["y1"]) / 2, l["y1"] - l["y0"]
+            if y0 - 0.01 <= yc <= y1 + 0.01 and abs(h - hl) <= CT.H_TOL_SUB * hl:
+                out.append(l)
     return out
 
 
@@ -147,9 +252,9 @@ def chequeo_estandar(E, ass, video):
 
 def lineas(video, fps, cache, hasta=None, minlen=8):
     src = Path(video)
-    if hasta:
-        tmp = Path(tempfile.gettempdir()) / f"_tt_{src.stem}_{int(hasta)}.mp4"
-        if not tmp.exists():
+    if hasta:   # 16-11: + tamaño (las refs de H77 se llaman 1.mp4…6.mp4: otra tanda con «1.mp4» reusaba este recorte)
+        tmp = Path(tempfile.gettempdir()) / f"_tt_{src.stem}_{src.stat().st_size}_{int(hasta)}.mp4"
+        if not tmp.exists() and not cache.exists():   # con la caché hecha no hace falta recortar
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-t", str(hasta), "-an", "-c:v", "libx264",
                             "-preset", "veryfast", "-crf", "20", str(tmp)], check=True)
         src = tmp
@@ -160,6 +265,19 @@ def lineas(video, fps, cache, hasta=None, minlen=8):
     d = json.loads(cache.read_text(encoding="utf-8"))
     return [l for l in d["lineas"] if len(l["txt"].replace(" ", "")) >= minlen and l.get("sc", 0) >= 0.80
             and not ETIQUETA.search(sin_tildes(l["txt"])) and not (IGNORAR and IGNORAR.search(sin_tildes(l["txt"])))]
+
+
+def cache_ref(ref, cd, hasta):
+    """Caché del OCR de la referencia: nombre + TAMAÑO + segundos (16-11: con sólo el nombre, «1.mp4» de otra tanda
+    devolvía el OCR de la ref 1 de H77). La usan el gate y cartel_auto."""
+    ref = Path(ref)
+    return Path(cd) / f"{ref.stem}_{ref.stat().st_size}_{int(hasta)}.ocr.json"
+
+
+def lineas_ref(ref, fps, cd, hasta):
+    """Líneas de TEXTO DE EDICIÓN de la referencia (los primeros `hasta` s). Consumidores: `main` (el gate) y
+    `cartel_auto.modo_ocr` (la mediana de la ref, sólo dato)."""
+    return solo_edicion(lineas(ref, fps, cache_ref(ref, cd, hasta), hasta), **eventos_ref(ref))
 
 
 def sin_tildes(t):
@@ -187,12 +305,15 @@ def main():
     ap.add_argument("referencia")
     ap.add_argument("--ref-hasta", type=float, default=60.0)
     ap.add_argument("--fps", type=float, default=1.0)
-    ap.add_argument("--piso", type=float, default=0.024)
+    ap.add_argument("--piso", type=float, default=PISO_LECTURA)  # 16-11: zonas.PISO_LECTURA (el gate texto_vs_cara_final ignora el OCR más chico: escena)
     ap.add_argument("--cache-dir", default=str(Path(tempfile.gettempdir()) / "tamano_texto"))
     ap.add_argument("--ass", help="master.ass del entregable (default: edit/master.ass junto al video o en su carpeta); "
                                   "sirve para separar subtítulo de cartel en el chequeo del ESTÁNDAR")
     ap.add_argument("--sin-estandar", action="store_true", help="omite el chequeo del estándar fijo (sólo piezas anteriores al 07-10)")
-    ap.add_argument("--ignorar", help="regex de textos de FONDO que no son de edición (p. ej. 'inflamacion|vestibular')")
+    ap.add_argument("--ignorar", help="regex de textos de FONDO que no son de edición (p. ej. 'inflamacion|vestibular'); "
+                                      "16-11: casi nunca hace falta, el gate ya mide sólo el texto de edición (--edit-dir)")
+    ap.add_argument("--edit-dir", help="carpeta edit/ de la pieza (master.ass + final_txt*.json): sólo se mide ESE texto. "
+                                       "Default: la carpeta del entregable si se llama edit/ (el cierre la pasa para FINAL CLAUDE)")
     a = ap.parse_args()
     global IGNORAR
     IGNORAR = re.compile(a.ignorar, re.I) if a.ignorar else None
@@ -202,7 +323,13 @@ def main():
     # (mismo 56 px antes y después). La clave lleva tamaño + mtime del archivo.
     st_e = Path(a.entregable).stat()
     E = lineas(a.entregable, a.fps, cd / f"{Path(a.entregable).stem}_{st_e.st_size}_{int(st_e.st_mtime)}.ocr.json")
-    R = lineas(a.referencia, a.fps, cd / f"{Path(a.referencia).stem}_{int(a.ref_hasta)}.ocr.json", a.ref_hasta)
+    ed = Path(a.edit_dir) if a.edit_dir else (Path(a.entregable).parent if Path(a.entregable).parent.name == "edit" else None)
+    ev_e = eventos_pieza(ed) if ed and ed.is_dir() else []
+    n_e = len(E)
+    E = solo_edicion(E, ev_e)
+    print(f"   sólo texto de edición (16-11): entregable {len(E)} de {n_e} líneas OCR"
+          + (f" ({len(ev_e)} eventos de master.ass + carteles)" if ev_e else " — SIN master.ass/carteles: se mide todo"))
+    R = lineas_ref(a.referencia, a.fps, cd, a.ref_hasta)
     e, r = resumen(E), resumen(R)
     fmt = lambda x: "—" if not x else (f"mediana {x['med']:.4f} ({x['med'] * 1920:.0f} px) · p10 {x['p10']:.4f} · "
                                        f"mín {x['min']:.4f} · {x['n']} líneas")
@@ -223,7 +350,8 @@ def main():
             print("   estándar 07-10: sin master.ass → no se distingue subtítulo de cartel, chequeo del estándar OMITIDO "
                   "(pasar --ass o --sin-estandar)")
         else:
-            Ec = lineas(a.entregable, a.fps, cd / f"{ent.stem}_{st_e.st_size}_{int(st_e.st_mtime)}.ocr.json", minlen=4)
+            Ec = solo_edicion(lineas(a.entregable, a.fps, cd / f"{ent.stem}_{st_e.st_size}_{int(st_e.st_mtime)}.ocr.json",
+                                     minlen=4), ev_e)   # 16-11: el rótulo del frasco tampoco es «cartel fuera del estándar»
             mal, info = chequeo_estandar(Ec, ass, a.entregable)
             if mal is None:
                 print(f"   estándar 07-10: {info}")

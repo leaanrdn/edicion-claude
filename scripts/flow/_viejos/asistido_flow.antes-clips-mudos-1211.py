@@ -1,0 +1,202 @@
+# -*- coding: utf-8 -*-
+"""asistido_flow.py — MODO ASISTIDO de Google Flow: Leandro pega y envía A MANO; la herramienta le prepara cada prompt.
+
+Leandro 10-11 (tras el «actividad inusual» con la extensión): «ve armando el modo asistido».
+La extensión NO toca Flow. Por cada prompt de la pieza (en orden del doc):
+  1. lo deja en el portapapeles (Win32, verificado) y anota PEGAR en la bitácora;
+  2. muestra qué es (bloque / imagen / b-roll), con qué fotograma va y el comienzo del texto;
+  3. Leandro, en Flow: clic en la caja → ctrl+A → ctrl+V → enviar → vuelve acá y aprieta Enter
+     → anota ENVIADO con la hora (así quedan los TIEMPOS de los envíos a mano, igual que los de la extensión).
+
+    python -P scripts/flow/asistido_flow.py <T> <adN> [--solo aroll,img,broll] [--desde b3|img2|B4]
+                                            [--fotogramas "1-6=MADRE,7=FRASCO"] [--doc archivo.md] [--lista]
+
+Teclas en cada paso: Enter = ya lo envié · r = volver a copiar · s = saltear · a = salió un AVISO (anota y sale) ·
+q = salir. Doc por defecto: `Downloads/MENTRA-H70-H73-PRODUCCION-FALTA.md` (sección «## <T> · c<N>»); los bloques
+salen tal cual el doc, con el relleno adentro como texto (sin `**`). Bitácora: `Downloads/<T>-LEAN/_flow/bitacora.csv`;
+`tiempos_flow.py <T>` cuenta los ENVIADO como envíos «a mano».
+"""
+import argparse
+import html
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bitacora_flow as bf  # noqa: E402
+
+DL = Path.home() / "Downloads"
+DOCS = [DL / "MENTRA-H70-H73-PRODUCCION-FALTA.md", DL / "MENTRA-H70-H73-AROLL.md"]
+UNIDAD = re.compile(r"```[^\n]*\n(.*?)\n```|<div style='white-space:pre-wrap[^']*'>(.*?)</div>", re.S)
+
+
+def seccion(doc, T, n):
+    txt = doc.read_text(encoding="utf-8")
+    m = re.search(rf"^## {re.escape(T)} · c{n}\b.*$", txt, re.M)
+    if not m:
+        return None
+    fin = re.search(r"^## ", txt[m.end():], re.M)
+    return txt[m.end(): m.end() + fin.start()] if fin else txt[m.end():]
+
+
+def limpiar(t):
+    t = html.unescape(re.sub(r"<[^>]+>", "", t)).replace("**", "")
+    return "\n".join(ln.rstrip() for ln in t.strip().splitlines())
+
+
+def unidades(sec):
+    """[(clase, etiqueta, texto)] en el orden del doc. clase: aroll · img · broll."""
+    out, k, nimg, broll, prev = [], 0, 0, None, 0
+    for m in UNIDAD.finditer(sec):
+        ctx0 = sec[prev:m.start()]
+        prev = m.end()
+        # doc HTML (AROLL): un mismo <div> trae imagen + bloques separados por <br><br>
+        partes = [m.group(1)] if m.group(1) is not None else re.split(r"<br>\s*<br>", m.group(2) or "")
+        for j, crudo in enumerate(partes):
+            ctx = ctx0 if j == 0 else ""
+            t = limpiar(crudo)
+            if len(t) < 20:
+                continue
+            k, nimg, broll = _una(out, ctx, t, k, nimg, broll)
+    return out
+
+
+def _una(out, ctx, t, k, nimg, broll):
+    """Clasifica un prompt por lo que lo precede en el doc; agrega a `out` y devuelve los contadores."""
+    # el guión del VO (pieza VO, «### EL VO — …») no es un prompt: antes se leía como B1-imagen (10-11, H70 ad5)
+    if re.search(r"^###\s*EL VO\b", ctx, re.M):
+        return k, nimg, None
+    mb = list(re.finditer(r"B-ROLL (\d+[a-z]?)\b", ctx))
+    if mb:
+        broll = mb[-1].group(1)
+    if t.startswith("[UGC"):
+        k += 1
+        out.append(("aroll", f"b{k}", t))
+        broll = None
+    elif broll and ctx.strip().endswith("Veo:"):
+        out.append(("broll", f"B{broll}-video", t))
+    elif broll:
+        out.append(("broll", f"B{broll}-imagen", t))
+    else:
+        nimg += 1
+        mi = re.findall(r"PROMPT DE IMAGEN[^\n—]*—\s*([^\n·(]+)", ctx)
+        nombre = mi[-1].strip() if mi else ("derivada" if t.startswith("Sobre «") else "madre")
+        out.append(("img", f"img{nimg} {nombre}", t))
+    return k, nimg, broll
+
+
+def fotogramas(spec):
+    mapa = {}
+    for parte in (spec or "").split(","):
+        if "=" not in parte:
+            continue
+        r, img = parte.split("=", 1)
+        a, _, b = r.strip().partition("-")
+        for i in range(int(a), int(b or a) + 1):
+            mapa[f"b{i}"] = img.strip()
+    return mapa
+
+
+def copiar_ok(texto):
+    bf.copiar(texto.replace("\n", "\r\n"))
+    return bf.leer().replace("\r\n", "\n") == texto
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("T")
+    ap.add_argument("pieza", help="adN")
+    ap.add_argument("--solo", default="aroll,img,broll")
+    ap.add_argument("--desde")
+    ap.add_argument("--fotogramas")
+    ap.add_argument("--doc")
+    ap.add_argument("--lista", action="store_true", help="sólo lista lo que hay, sin copiar nada")
+    ap.add_argument("--pegar", metavar="ETIQUETA",
+                    help="(agente, 10-11) copia SÓLO ese prompt (b3 · img2 · B4-imagen · B4-video), lo verifica, anota PEGAR y sale")
+    a = ap.parse_args()
+    T = a.T.upper().removesuffix("-LEAN")
+    n = int(re.sub(r"\D", "", a.pieza))
+    pieza = f"ad{n}"
+    sec, doc = None, None
+    for d in ([Path(a.doc)] if a.doc else DOCS):
+        if d.exists():
+            sec = seccion(d, T, n)
+            if sec:
+                doc = d
+                break
+    if not sec:
+        sys.exit(f"✗ no encontré «## {T} · c{n}» en {', '.join(str(d) for d in DOCS)}")
+    clases = {c.strip() for c in a.solo.split(",")}
+    U = [u for u in unidades(sec) if u[0] in clases]
+    if a.desde:
+        idx = next((i for i, u in enumerate(U) if u[1].split()[0].lower() == a.desde.lower()), None)
+        if idx is None:
+            sys.exit(f"✗ --desde {a.desde}: no está (hay: {', '.join(u[1].split()[0] for u in U)})")
+        U = U[idx:]
+    fg = fotogramas(a.fotogramas)
+    if a.pegar:
+        hit = [u for u in U if u[1].split()[0] == a.pegar] or [u for u in U if u[1].split()[0].lower() == a.pegar.lower()]
+        if len(hit) != 1:
+            sys.exit(f"✗ --pegar {a.pegar}: {len(hit)} coincidencias (hay: {', '.join(u[1].split()[0] for u in U)})")
+        c, et, t = hit[0]
+        bloque = et.split()[0]
+        ok = copiar_ok(t)
+        bf.anotar(T, "PEGAR", pieza, bloque, f"{len(t)} car. · agente" + ("" if ok else " · ✗ NO VERIFICADO"))
+        print(f"{pieza} {et} · {len(t)} car.")
+        print(t)
+        print("portapapeles OK" if ok else "✗ portapapeles NO verificado: NO pegues")
+        return 0 if ok else 2
+    print(f"MODO ASISTIDO · {T} {pieza} · {doc.name} · {len(U)} prompt(s)\n")
+    for i, (c, et, t) in enumerate(U, 1):
+        extra = f"  [fotograma: {fg[et]}]" if et in fg else ""
+        print(f"  {i:>2}. {c:<5} {et:<22} «{t[:70]}…»{extra}")
+    if a.lista:
+        return 0
+    print("\nEn cada paso: Flow → clic en la caja → ctrl+A → ctrl+V → enviar → volvé acá y Enter.")
+    print("Enter = enviado · r = recopiar · s = saltear · a = salió un AVISO · q = salir\n")
+    ultimo = None
+    for i, (c, et, t) in enumerate(U, 1):
+        bloque = et.split()[0]
+        while True:
+            ok = copiar_ok(t)
+            bf.anotar(T, "PEGAR", pieza, bloque, f"{len(t)} car. · asistido" + ("" if ok else " · ✗ NO VERIFICADO"))
+            if not ok:
+                print("  ✗ el portapapeles no quedó igual: NO pegues. r = reintentar")
+            print(f"\n▶ {i}/{len(U)} · {pieza} {et}" + (f" · fotograma: {fg[bloque]}" if bloque in fg else ""))
+            if c == "broll" and et.endswith("video"):
+                print("  (video del b-roll: Fotogramas, ×1, con la imagen elegida de este b-roll en «Iniciar»)")
+            elif t.startswith("Sobre «"):
+                print("  (DERIVADA: ⋮ de la madre → Copiar → ctrl+V en la grilla → renombrar el duplicado → abrirlo"
+                      " → «¿Qué quieres cambiar?» → pegá esto. La madre NO se edita directo)")
+            elif c in ("img", "broll"):
+                print("  (imagen: Nano Banana, 9:16, ×2)")
+            else:
+                print("  (a-roll: Veo 3.1 - Lite [Lower Priority], Fotogramas, 9:16, 8 s, ×2)")
+            print(f"  «{t[:110]}…»" if len(t) > 110 else f"  «{t}»")
+            if ultimo:
+                print(f"  último envío hace {time.time() - ultimo:.0f} s")
+            r = input("  Enter / r / s / a / q › ").strip().lower()
+            if r == "r":
+                continue
+            break
+        if r == "q":
+            print("salgo.")
+            return 0
+        if r == "s":
+            bf.anotar(T, "NOTA", pieza, bloque, "salteado en modo asistido")
+            continue
+        if r == "a":
+            av = input("  texto del aviso (o Enter) › ").strip()
+            bf.anotar(T, "AVISO", pieza, bloque, av or "actividad inusual (modo asistido)")
+            print("FRENO: anotado. No sigas enviando.")
+            return 1
+        bf.anotar(T, "ENVIADO", pieza, bloque, "a mano")
+        ultimo = time.time()
+    print("\n✓ terminado. Tiempos: python -P scripts/flow/tiempos_flow.py " + T)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

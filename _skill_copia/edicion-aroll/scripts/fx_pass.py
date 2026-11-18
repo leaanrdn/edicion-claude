@@ -18,6 +18,8 @@ Uso:
     python fx_pass.py <video.mp4> <salida.mp4> --cuts-from-timeline edit/timeline.json
     ... [--salvo 6.80 18.67]  # los cortes que llevan whip espejo: sin luz y sin whoosh
     ... [--every 1] [--no-audio] [--zoom 1.5 --zoom-frames 6]   # MimoPet: superzoom 0.2 s
+    ... [--apertura enfoque]   # 17-11 (XCEPTION P5b, A03): FOCUS-PULL, arranca desenfocado y se enfoca en 12 cuadros (texto nítido con --base-sin-texto)
+                               # + whoosh suave (números en scripts/comun/decisiones/aperturas.json -> tipos.enfoque)
     ... [--apertura-sfx SONIDOS/Ding.WAV]   # reemplaza el Whoosh SÓLO en la apertura (opt-in,
                                              # el default de la casa sigue siendo Whoosh); el
                                              # ataque del asset se mide y se alinea al mismo
@@ -115,6 +117,47 @@ def whip_chain(nf=6, amp=1.25):
          f"gblur=sigma=26:sigmaV=0:enable='lt(n,{nf})'[w]")
     return (f"[0:v]setsar=1,split[a][b];[a]trim=end_frame={nf},setpts=PTS-STARTPTS[w0];{w};"
             f"[b]trim=start_frame={nf},setpts=PTS-STARTPTS[r];[w][r]concat=n=2:v=1:a=0,setsar=1[v]")
+
+
+def enfoque_chain(base=None):
+    """17-11 (XCEPTION P5b, técnica A03 FOCUS-PULL en el cuadro 0): el a-roll arranca DESENFOCADO y se enfoca en `cuadros` cuadros,
+    sin escala ni movimiento. Forma copiada de `whip_chain` (apertura = pre-paso de `fx()` con gblur + `enable` por cuadro sobre
+    los primeros cuadros); los números NO viven acá: scripts/comun/decisiones/aperturas.json -> tipos.enfoque (blur_px 25,
+    cuadros 8, `forma` medida en la ficha 27 R1, sigma = px · sigma_por_px). Un gblur por cuadro: gblur no evalúa la sigma por
+    cuadro. -> (filtro de video COMPLETO con [v], whoosh_db de la apertura)."""
+    e = json.loads((RAIZ_E / "scripts" / "comun" / "decisiones" / "aperturas.json").read_text(encoding="utf-8"))["tipos"]["enfoque"]
+    nf = int(e["cuadros"])
+    sig = [e["blur_px"] * e["sigma_por_px"] * _interp(e["forma"], k / nf) for k in range(nf)]
+    bl = ",".join(f"gblur=sigma={s_:.3f}:enable='eq(n,{k})'" for k, s_ in enumerate(sig) if s_ > 0.3)
+    if not base:
+        return f"[0:v]setsar=1,{bl or 'null'}[v]", float(e.get("whoosh_db", 0))
+    # 17-11 (Leandro, MUESTRA P5b: «arreglá el defecto»): con la BASE SIN TEXTO (input 1 = edit/av_nosubs.mp4) se desenfoca sólo
+    # la base y el texto —lo que difiere entre el render y la base (`_MASCARA_TEXTO`)— se pega NÍTIDO encima; en A03 el texto está
+    # nítido desde el cuadro 0. Sólo los `nf` cuadros de la apertura pasan por la máscara; después, el render tal cual.
+    return (f"[0:v]setsar=1,split=2[t0][tt];[tt]trim=end_frame={nf},split=2[t1][t2];"
+            f"[1:v]setsar=1,trim=end_frame={nf},split=2[b0][b1];"
+            f"[b0]{bl or 'null'},format=gbrp[bb];[t2]format=gbrp[tg];[t1]format=gbrp[t1g];[b1]format=gbrp[b1g];"
+            f"[t1g][b1g]blend=all_mode=difference,{_MASCARA_TEXTO},format=gbrp[m];"
+            f"[bb][tg][m]maskedmerge[mm];[t0][mm]overlay=eof_action=pass,format=yuv420p[v]"), float(e.get("whoosh_db", 0))
+
+
+# máscara del TEXTO = |render − base| (en RGB) > ~14 niveles; erosión = fuera los puntitos del ruido de compresión (H74 ad3), engordada 4 px y suavizada
+_MASCARA_TEXTO = "format=gray,lut=c0='clip((val-14)*10,0,255)',erosion,dilation,dilation,dilation,dilation,gblur=sigma=1.2"
+
+
+def base_coincide(src, base, tope=0.35):
+    """¿`base` es el mismo video que `src` sin el texto? Fracción de la máscara de texto en el cuadro 0 (≤ `tope`).
+    Una base de otra pieza o de otra versión daría máscara en todo el cuadro = sin desenfoque en silencio. -> (ok, fracción)."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-i", str(base), "-filter_complex",
+                        f"[0:v]trim=end_frame=1,setsar=1,format=gbrp[a];[1:v]trim=end_frame=1,setsar=1,format=gbrp[b];"
+                        f"[a][b]blend=all_mode=difference,{_MASCARA_TEXTO},signalstats,"
+                        f"metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    v = [float(x.split("=")[1]) for x in r.stdout.splitlines() if "YAVG=" in x]
+    if r.returncode or not v:
+        return False, None
+    fr = v[0] / 255.0
+    return fr <= tope, fr
 
 
 RAIZ_E = Path(__import__("os").environ.get("EDICION_RAIZ", r"C:\Users\user\Downloads\EdicionClaude"))
@@ -362,8 +405,10 @@ def plan_luces(cuts, every=1, salvo=None, min_sep=MIN_SEP, saltos=None):
 
 def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.75, CRF=18,
        apertura="agresiva", salvo=None, solo_apertura=False, leak_speed=SPEED,
-       min_sep=MIN_SEP, apertura_sfx=None, apertura_ataque=None, luz_ms=None, saltos=None, sin_whoosh=False):
+       min_sep=MIN_SEP, apertura_sfx=None, apertura_ataque=None, luz_ms=None, saltos=None, sin_whoosh=False, base_sin_texto=None):
     src, out = Path(src), Path(out)
+    entradas_ap = ["-i", str(src)]
+    whoosh_db = 0.0     # 17-11 P5b: sólo «enfoque» baja su whoosh de apertura (aperturas.json -> tipos.enfoque.whoosh_db)
     # 24-10 (§26) apertura WHIP: pre-paso ffmpeg (barrido borroso en los primeros 6 cuadros), el audio pasa SIN tocar;
     # la cadena de luces corre sobre ese intermedio sin zoom. Si falla, sigue sin apertura (no con otra).
     if apertura == "zoom_punch":
@@ -383,8 +428,24 @@ def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.
             else:
                 print("punch falló, sigo sin él:", (r_.stderr or "")[-200:])
         src, zoom = cur, 1.0
-    if apertura in ("whip", "zoom_in_borroso", "zoom_kf"):
+    if apertura in ("whip", "zoom_in_borroso", "zoom_kf", "enfoque"):
         inter = out.parent / ("_ap_" + out.name)
+        if apertura == "enfoque":       # 17-11 P5b: focus-pull (enfoque_chain); sin sus datos sigue sin apertura, como whip
+            base_ok = None
+            if base_sin_texto:          # 17-11: texto nítido desde el cuadro 0 (sólo se desenfoca la base sin texto)
+                ok_b, fr_b = base_coincide(src, base_sin_texto) if Path(base_sin_texto).exists() else (False, None)
+                if ok_b:
+                    base_ok = base_sin_texto
+                    entradas_ap = ["-i", str(src), "-i", str(base_sin_texto)]
+                    print(f"apertura enfoque: texto NÍTIDO (base sin texto {Path(base_sin_texto).name}, texto = {fr_b:.0%} del cuadro)")
+                else:
+                    print(f"⚠ apertura enfoque: la base sin texto no coincide con el render ({base_sin_texto}, "
+                          f"máscara {fr_b if fr_b is None else f'{fr_b:.0%}'}) → se desenfoca TODO, texto incluido")
+            try:
+                cadena, whoosh_db = enfoque_chain(base_ok)
+            except Exception as ex:
+                print("apertura enfoque sin datos en aperturas.json, sigo sin apertura:", ex)
+                cadena = "[0:v]null[v]"
         if apertura == "zoom_kf":
             cadena, info = zoom_kf_chain(KFN[0], src, cuts)
             if cadena is None:
@@ -392,15 +453,16 @@ def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.
                 cadena = "null"
             else:
                 print("apertura", KFN[0], info)
-        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex",
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", *entradas_ap, "-filter_complex",
                             (cadena if apertura == "zoom_kf" and cadena != "null" else "[0:v]null[v]") if apertura == "zoom_kf" else
+                            cadena if apertura == "enfoque" else
                             whip_chain() if apertura == "whip" else zoom_in_chain(),
                             "-map", "[v]", "-map", "0:a?", "-r", "30", *venc(CRF), "-pix_fmt", "yuv420p",
                             "-c:a", "copy", str(inter)], capture_output=True, text=True)
         if r.returncode == 0 and inter.exists():
             src, zoom = inter, 1.0
         else:
-            print("apertura whip falló, sigo sin apertura:", (r.stderr or "")[-200:])
+            print(f"apertura {apertura} falló, sigo sin apertura:", (r.stderr or "")[-200:])
             zoom = 1.0
     # APERTURA AGRESIVA (default del estudio desde 2026-08-07, pedido de Leandro: "en todos"):
     # zoom-out 2,85x -> 1x en 300 ms con blur radial keyframeado (medido de x10.mp4). No sale de
@@ -517,7 +579,9 @@ def fx(src, out, cuts, every=1, audio=True, zoom=1.20, zoom_frames=4, sfx_vol=0.
         # la pieza. Con la voz a -14 LUFS el default está bien; --sfx-vol lo baja si hace falta.
         for k, d in enumerate(delays):
             ms = int(max(0.0, d) * 1000)
-            ai += f"[{b0+k}:a]adelay={ms}|{ms},volume={sfx_vol:.2f}[w{k}];"
+            # 17-11 P5b: whoosh SUAVE de la apertura «enfoque» (sólo el del frame 0; las luces siguen a sfx_vol)
+            vol = sfx_vol * 10 ** (whoosh_db / 20) if (k == 0 and whoosh_db and not sin_whoosh) else sfx_vol
+            ai += f"[{b0+k}:a]adelay={ms}|{ms},volume={vol:.2f}[w{k}];"
         if bell:
             ms = int(max(0.0, cuts_all[0] - 0.06) * 1000)     # Bell 2 en el remate del hook
             ai += f"[{b0+len(delays)}:a]adelay={ms}|{ms},volume={sfx_vol*0.73:.2f}[bl];"
@@ -588,8 +652,11 @@ if __name__ == "__main__":
     ap.add_argument("--zoom-frames", type=int, default=4, help="frames del zoom (MimoPet: 6 = 0.2s)")
     ap.add_argument("--punch-en", nargs="*", default=None, metavar="T:HOLD", help="apertura zoom_punch: golpes `T:HOLD` (segundo del golpe : segundos que sostiene), 1-2")
     ap.add_argument("--zoom-kf", default=None, help="apertura zoom_kf: nombre del tipo en aperturas.json -> zoom_kf (copia EXACTA de una referencia, centrada en la cabeza)")
-    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip", "zoom_in_borroso", "zoom_kf", "zoom_punch"], default="agresiva",
-                    help="apertura: agresiva (default, 2,85x+blur) / estandar (zoom 1,20x) / off")
+    ap.add_argument("--apertura", choices=["agresiva", "estandar", "off", "whip", "zoom_in_borroso", "zoom_kf", "zoom_punch", "enfoque"], default="agresiva",
+                    help="apertura: agresiva (default, 2,85x+blur) / estandar (zoom 1,20x) / off / enfoque (17-11 P5b: focus-pull 12 cuadros + whoosh suave; con --base-sin-texto el texto queda nítido)")
+    ap.add_argument("--base-sin-texto", default=None,
+                    help="17-11 (P5b): con --apertura enfoque, la base SIN subs/cartel (edit/av_nosubs.mp4): se desenfoca sólo "
+                         "la base y el texto queda nítido desde el cuadro 0 (editar.py la pasa sola)")
     ap.add_argument("--zoom-in", type=float, default=ZIN[0], help="apertura zoom_in_borroso: zoom máximo (≈1,12-1,15)")
     ap.add_argument("--zoom-in-frames", type=int, default=ZIN[1], help="apertura zoom_in_borroso: cuadros de subida (y otros tantos de vuelta)")
     ap.add_argument("--sin-whoosh", action="store_true",
@@ -633,4 +700,5 @@ if __name__ == "__main__":
     fx(a.src, a.out, cuts, every=a.every, audio=not a.no_audio, zoom=a.zoom,
        zoom_frames=a.zoom_frames, sfx_vol=a.sfx_vol, CRF=a.crf, apertura=a.apertura,
        salvo=a.salvo, solo_apertura=a.solo_apertura, leak_speed=a.leak_speed,
-       min_sep=a.min_sep, apertura_sfx=a.apertura_sfx, apertura_ataque=a.apertura_ataque, luz_ms=luz_ms or None, saltos=saltos, sin_whoosh=a.sin_whoosh)
+       min_sep=a.min_sep, apertura_sfx=a.apertura_sfx, apertura_ataque=a.apertura_ataque, luz_ms=luz_ms or None, saltos=saltos, sin_whoosh=a.sin_whoosh,
+       base_sin_texto=a.base_sin_texto)

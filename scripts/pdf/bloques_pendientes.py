@@ -13,7 +13,7 @@ from pathlib import Path
 
 GUARDA = (r"^## \d+ ·", r"^▸ \*\*a-roll", r"^\*\*\[", r"^> 🎬 ")
 BROLL = (r"^### B-ROLL de la pieza", r"^\*\*▸ ", r"^> \*\*estilo:\*\*", r"^`Nanobanana Pro:`",
-         r"^`Veo 3\.1:`", r"^> ⚠ ")
+         r"^`Veo 3\.1:`", r"^> ⚠ ", r"^> 📎 ")          # 12-11: 📎 = qué se adjunta en Flow
 
 
 def main(src, out):

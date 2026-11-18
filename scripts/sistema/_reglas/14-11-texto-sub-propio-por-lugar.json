@@ -1,0 +1,18 @@
+{
+ "fecha": "14-11",
+ "quien": "Leandro",
+ "cita": "quiero que lo fixees óptimo y eficiente; sin fallas, huecos, ni errores innecesarios (Ola 1 de la revisión real)",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## texto_vs_cara_final: el subtítulo propio se reconoce POR DÓNDE VA (14-11)",
+ "reglas_texto": "⛔ (14-11, Ola 1 ítem 4a) «TEXTO SOBRE TEXTO» falso: una CARD/PLACA que repite lo que dice la voz se tomaba por «subtítulo» aunque estuviera a cientos de px de donde el ASS pone el sub, y su otro renglón «chocaba» contra ella (H71-LEAN ad4 39-40 s card «¿Y si a mí no me / funciona?»; H72-LEAN ad1 42,2-43,6 s placa «3x2 / Envío gratis»; las dos salían sólo con un `--visto`). Ahora (`texto_vs_cara_final.separar_sub`): el OCR descuenta el subtítulo propio sólo si coincide en TEXTO y cae en su LUGAR (caja del evento ASS ± un renglón); el texto igual lejos de ahí es otra capa y se agrupa con su card. También lee `\\move` (animación «sube») además de `\\pos`. NO se afloja: cartel + sub fundidos en el lugar del sub (H74 ad4 12-11 «CMi vqntiladapas», choque VERDADERO) siguen en rojo. Queda sin arreglar (no reproducible en disco): el sub tomado como cartel dentro del fundido del cartel. Test `scripts/verificar/test_texto_sub_propio.py`.",
+ "skills": [
+  "edicion-aroll"
+ ],
+ "skill_texto": "(14-11) `texto_vs_cara_final`: el subtítulo propio se descuenta por TEXTO + LUGAR (caja del ASS ± un renglón); una card que repite la voz lejos del sub ya no da «TEXTO SOBRE TEXTO» falso. Detalle `reglas/SUBS-CARTELES-OVERLAYS.md`.",
+ "recordatorio": "texto_vs_cara_final: el sub propio se reconoce por texto + lugar; una card que repite la voz lejos del sub = otra capa (sin --visto) → reglas/SUBS-CARTELES-OVERLAYS.md § 14-11.",
+ "imprevisto": {
+  "sintoma": "«TEXTO SOBRE TEXTO» entre el «subtítulo» y el otro renglón de una card que repite la voz",
+  "causa": "el gate separaba el sub sólo por texto, no por lugar",
+  "accion": "14-11: separar_sub exige texto + lugar del ASS; si vuelve, revisar el \\pos/\\move del evento"
+ }
+}

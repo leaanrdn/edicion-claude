@@ -1,0 +1,284 @@
+{
+  "notas": [
+    "Doc de bloques de **H70** — RÉPLICAS de 7 winners de «Videos de Lean» (Gonza, artifact, 06-11): P01 · P03 · S01 · S03 · S05 · S07 · S09. TEXTO DEL CLIENTE verbatim.",
+    "De la referencia se copia la FORMA (planos, estilo, encuadre, toma, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión. Su producto pasa a frasco de gotero Mentra. La noche vale; la calle no. Nunca canas.",
+    "c1 y c3 = a-roll selfie de toma única (0 b-roll). c2 y c5 = VOZ EN OFF sobre b-roll (voz ElevenLabs, sin avatar a cámara).",
+    "c4 = Pixar con 3 VOCES: FRASCO (MALE 40, en cuadro, voz A) · VENTILADOR (MALE 35, VO sobre su plano animado) · GINKGO (FEMALE 45, VO sobre su plano). c6 y c7 = a-roll con derivada de objeto en mano."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json",
+    "_raw/broll-c7.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de P01 — Testimonio a cámara en el auto (UGC selfie)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 58,
+      "imagen": "AutoSelfie",
+      "prompt": "ugc, iphone selfie shot. Mujer argentina 58 años sentada en un auto estacionado en una cochera techada, pelo castaño oscuro a media melena, buzo verde grisáceo; selfie, mira a cámara, sonriente y entusiasmada. no text.",
+      "selfie": [
+        "AutoSelfie"
+      ],
+      "winner": "P01",
+      "nota": "Referencia `P01` (49,3 s): UNA sola toma selfie en el auto, la mujer HABLA a cámara todo el tiempo (nuestro a-roll completo, 7 bloques); 0 b-roll (broll-c1.json = []). Sin carteles, stickers ni cards. Subtítulo de la ref: blanco chico sin caja, Poppins bold, centrado (y 0,64), frase corta por vez; en la casa rige el sub estándar. Cortes secos por silencios, sin luz. Música: la ref sólo tiene voz. Sin endcard en la ref: se agrega la RECICLADA al editar. Al final [OFERTA] señala hacia abajo con el dedo, en la misma toma, sin objeto. CHOQUES DECLARADOS: (1) la ref es en un auto con la calle a la vista -> nuestro auto va ESTACIONADO dentro de una COCHERA TECHADA, sin calle a la vista; (2) edad: la ref tiene ~30, manda el «Para Mentra» de Gonza (55-65) -> mujer de 58; (3) pelo: la ref trenzas oscuras con mechas cobrizas -> media melena castaño oscuro, nunca canas; (4) la ref dura 49 s y nuestro guión ~56 s -> se sigue la forma (toma única), no la duración.",
+      "relleno": {
+        "DOLOR": "Es algo que casi nadie te explica.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Esto lo tendría que saber todo el mundo.",
+        "PRUEBA SOCIAL 1/2": "Es así, de verdad.",
+        "PRUEBA SOCIAL 2/2": "Es más común de lo que parece.",
+        "PRUEBA SOCIAL + OFERTA": "Así es.",
+        "OFERTA": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta."
+      }
+    },
+    "2": {
+      "titulo": "2 · de P03 — Cinco efectos dibujados en pizarra (whiteboard, VO sobre b-roll)",
+      "genero": "MALE",
+      "edad": 50,
+      "winner": "P03",
+      "nota": "Referencia `P03` (90 s, 31 planos): VOZ EN OFF de hombre adulto sobre pizarra blanca con una mano que dibuja (no hay a-roll; los 19 clips de broll-c2.json cubren los 56 s). La voz se baja de ElevenLabs en UNA lectura; en cuadro va SÓLO el b-roll c2-P…. Etiqueta roja 0-9,5 s en dos renglones en cajas redondeadas (1.º caja roja con letras blancas, 2.º caja blanca con letras rojas): «LO QUE EL ZUMBIDO EN EL OÍDO / LE HACE A TU CUERPO» (texto del cliente); desaparece al entrar «EFECTO 1». Los rótulos de pizarra («5», «ZUMBIDO», óvalos EFECTO 1-5, «ACOSTUMBRATE», «CÍRCULO VICIOSO», «+5.000 PERSONAS», «LINK ABAJO») van en EDICIÓN como lettering con letra de marcador, porque los clips se generan sin letras. Subtítulo: caja blanca con texto negro, centrado abajo (y 0,70), 1-3 palabras por vez (la casa usa el sub estándar). Cortes secos entre dibujos, sin luz; música de fondo suave. Overlays de producto de la ref (nombre, garantía, cuotas): NO se copian. Sin endcard (la ref cierra en la pizarra con frasco y flecha): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) la ref son 31 planos (90 s) y nuestro guión 56 s -> se agruparon en 18 clips; (2) los dibujos de la ref eran de cortisol -> pizarra con las metáforas REEMPLAZADAS por los cinco efectos literales de nuestro guión (cama con luna, carita enojada, mesa con gente, tele, carita resignada); el lettering va en edición; (3) los planos 11-12 de la ref (pesa y batería) son metáforas y no se copian -> globos de charla vacíos; (4) imágenes de pizarra = 3D DIGITAL, los clips con frasco Mentra = PRODUCT.",
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK + DOLOR": "Te lo digo en serio.",
+        "DOLOR": "Esto lo tendría que saber todo el mundo.",
+        "DOLOR + SEMILLA DE CONSECUENCIA": "Es un punto clave.",
+        "OFERTA": "Es una de esas cosas que conviene saber. Así de simple."
+      }
+    },
+    "3": {
+      "titulo": "3 · de S01 — Selfie de revancha en terraza (selfie a cámara al aire libre)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 64,
+      "imagen": "TerrazaSelfie",
+      "prompt": "ugc, iphone selfie shot. Hombre argentino 64 años, pelo castaño corto, barba corta, camisa azul, de pie en la terraza de su casa con plantas y baranda; selfie, de frente, mira a cámara, sonriente y seguro. no text.",
+      "selfie": [
+        "TerrazaSelfie"
+      ],
+      "winner": "S01",
+      "nota": "Referencia `S01` (86,7 s): UNA sola toma selfie al aire libre, el hombre HABLA a cámara todo el tiempo (nuestro a-roll completo, 7 bloques); 0 b-roll (broll-c3.json = []). Sin stickers, placas, flechas ni cards. Subtítulo: texto blanco con borde/sombra negra, Poppins redonda, sin caja, 1-2 renglones centrados a la altura del pecho (y 55-65 %), cambian cada 1-2 s siguiendo la voz (en la casa rige el sub estándar). Sin cortes ni luz; música: cama suave, sin transición. Sin placa final en la ref: se agrega la endcard RECICLADA al editar. CHOQUES DECLARADOS: (1) la ref y la toma de Gonza tienen la ciudad atrás -> TERRAZA DE SU CASA sin calle a la vista (cielo, plantas, baranda), sin edificios ni vereda; (2) edad: la ref tiene ~30, manda Gonza (60-68) -> hombre de 64, pelo castaño, nunca canas; (3) la ref dura 87 s y nuestro a-roll ~56 s -> se sigue la forma (una toma continua), no la duración; (4) «media sonrisa de revancha» -> el prompt lleva «sonriente».",
+      "objeto_en_mano": false,
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Te juro.",
+        "HOOK + DOLOR": "Lo repito porque importa mucho.",
+        "PRODUCTO 1/2": "Eso es lo que quiero que entiendas.",
+        "PRODUCTO 2/2": "Es real.",
+        "PRODUCTO + OFERTA": "Te lo digo en serio.",
+        "OFERTA": "Es una de esas cosas que conviene saber. Así es."
+      }
+    },
+    "5": {
+      "titulo": "5 · de S05 — Historia animada de años con el zumbido (animación 3D con narradora, VO sobre b-roll)",
+      "genero": "FEMALE",
+      "edad": 48,
+      "winner": "S05",
+      "nota": "Referencia `S05` (382,6 s, 184 planos): VOZ EN OFF de una narradora sobre animación 3D estilo Pixar y anatomía 3D (no hay a-roll; los 18 clips de broll-c5.json cubren los 56 s). La voz se baja de ElevenLabs en UNA lectura; en cuadro va SÓLO el b-roll c5-P…. La narradora (Lucía, 48, pelo castaño corto ondulado, cárdigan marrón claro sobre remera gris) es la protagonista de los 14 clips con persona; desde [PRODUCTO 1/2] el frasco de gotero Mentra va en c5-P36, c5-P166 y c5-P176. Subtítulo de la ref: blanco con borde negro, negrita, 1 renglón corto centrado en el tercio inferior (la casa usa el sub estándar). Sin carteles, stickers, placas ni capturas; cortes secos (~2,1 s por plano en la ref; acá clips de 2,7-3 s); música: tono cálido, tranquilo al final (pendiente para el editor). Sin endcard en la ref: se agrega la RECICLADA al editar. CHOQUES DECLARADOS: (1) Gonza pide mujer de 60+ pero el texto dice 48 -> manda el texto: 48 años, pelo castaño sin mechas claras, nunca canas; (2) la ref ancla en calle/vereda, línea de alta tensión y restaurante -> patio de la casa sin calle, sin esos elementos; (3) estilos mezclados: animación Pixar + anatomía 3D realista, ambos 3D DIGITAL (el anatómico con «Render 3d:», fondo oscuro), los 3D distintos entre sí (arterias rojas, gotas doradas sublinguales, ondas azules); (4) todo va a pantalla completa aunque el análisis marque insert/pip, porque no hay a-roll debajo; (5) la vecina (pelo oscuro, 50 años) reemplaza a la terapeuta/enfermera de la ref; el tramo 190-300 s de la ref no tiene equivalente en nuestro guión.",
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "relleno": {
+        "HOOK": "Ojo con esto.",
+        "DOLOR": "Lo repito porque importa mucho.",
+        "DOLOR + PRODUCTO": "Pensalo un segundo.",
+        "PRODUCTO 1/2": "Es un punto clave.",
+        "PRODUCTO 2/2": "Y nadie te lo dice así de claro.",
+        "PRODUCTO + OFERTA": "Te lo cuento tal cual es."
+      }
+    },
+    "4": {
+      "titulo": "4 · de S03 — Personajes que se presentan · ANIMADO (3D estilo Pixar, 4 voces)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 40,
+      "imagenes": [
+        [
+          "Frasco",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, frasco de gotero Mentra ámbar con cara y bracitos sobre una mesa de madera, afiche del oído detrás, mira a cámara, sonriente, chispas doradas. perfect lipsync."
+        ],
+        [
+          "Ventilador",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, un ventilador de pie con cara simpática y bracitos cruzados en el centro de un dormitorio de noche, de frente, mira a cámara, serio, fondo oscuro. perfect lipsync. no text."
+        ],
+        [
+          "Nube",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una nube gris con cara aburrida y bracitos cruzados, flotando al pie de una cama deshecha en un dormitorio, plano medio, de frente, mira a cámara, resignada, fondo oscuro. perfect lipsync. no text."
+        ],
+        [
+          "Ginkgo",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una hoja de ginkgo verde dorado con cara amable y bracitos, flotando de frente, mira a cámara, sonriente, brillo dorado, fondo oscuro. perfect lipsync. no text."
+        ],
+        [
+          "FrascoCuenta",
+          "derivada ← Frasco (cambio MÍNIMO)",
+          "Sobre «Frasco»: misma mesa, mismo afiche, misma luz, el frasco igual; ahora levanta un bracito y cuenta con los deditos, entusiasmado, mira a cámara. perfect lipsync."
+        ],
+        [
+          "FrascoSerio",
+          "derivada ← Frasco (cambio MÍNIMO)",
+          "Sobre «Frasco»: misma mesa, mismo afiche, misma luz, el frasco igual; ahora serio, se inclina hacia cámara con los bracitos abiertos. perfect lipsync."
+        ],
+        [
+          "FrascoLink",
+          "derivada ← Frasco (cambio MÍNIMO)",
+          "Sobre «Frasco»: misma mesa, mismo afiche, misma luz, el frasco igual; sonriente, señala hacia abajo con un bracito, mira a cámara. perfect lipsync."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/2": 1,
+        "DOLOR 2/2": 2,
+        "PRODUCTO 1/2": 3,
+        "PRODUCTO 2/2": 4,
+        "OFERTA 1/2": 5,
+        "OFERTA 2/2": 6
+      },
+      "voces": {
+        "Frasco": [
+          "MALE",
+          40
+        ],
+        "Ventilador": [
+          "MALE",
+          35
+        ],
+        "Nube": [
+          "FEMALE",
+          60
+        ],
+        "Ginkgo": [
+          "FEMALE",
+          45
+        ],
+        "FrascoCuenta": [
+          "MALE",
+          40
+        ],
+        "FrascoSerio": [
+          "MALE",
+          40
+        ],
+        "FrascoLink": [
+          "MALE",
+          40
+        ]
+      },
+      "multi_avatar": true,
+      "winner": "S03",
+      "nota": "Referencia `S03` (32 s, 16 planos): animación 3D estilo Pixar; en la ref un narrador cuenta sobre personajes, 06-11 (Leandro: «a-roll. es un animado de personajes, cada escena habla personaje»): ANIMADO, cuatro personajes y CUATRO VOCES, cada uno HABLA EN CUADRO (perfect lipsync) en su bloque, una imagen por bloque. FRASCO (frasco de gotero Mentra ámbar con cara y bracitos, MALE 40; ref planos 1, 2, 15, 16) en [HOOK] y, con derivadas de cambio MÍNIMO sobre la misma mesa, [PRODUCTO 2/2] (FrascoCuenta; b-roll P11-P12 encima), [OFERTA 1/2] (FrascoSerio) y [OFERTA 2/2] (FrascoLink); es el producto, sin objeto en mano y sin «no text.». VENTILADOR (MALE 35) dice [DOLOR 1/2]. NUBE «acostumbrate» (FEMALE 60, voz propia como en el guión de Gonza: «Acostumbrate: …») dice [DOLOR 2/2]. GINKGO (FEMALE 45) dice [PRODUCTO 1/2]. Los bloques se cortan en el cambio de personaje (el guión del cliente, sin tocar). 12 b-roll (broll-c4.json), todos render 3d en el mismo mundo del oído, fondo oscuro. Cartel del hook (cliente, verbatim) «Gastaste plata en todo y el zumbido en el oído sigue igual»: caja naranja con texto oscuro arriba, 0 a ~6,7 s, estático. Barra de progreso «2 semanas · 1 mes · 3 meses» sobre P12, cartel de edición. Subtítulo: el estándar de la casa (UN estilo; no se copia el de la ref). Transiciones: cortes secos entre planos largos y flash corto de luz/línea dorada en cada cambio de personaje (la ref lo tiene: luz en 14,9 · 22,1 · 22,7 · 29,6 · 30,2 · 37,5 · 38,0 · 45,4 · 45,9 · 51,0; apertura a ~7 s). Música: tono mágico/épico tipo película animada, sostenida, como la ref. Sin endcard (la ref cierra en el Frasco): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) estilo animado Pixar = 3D DIGITAL; los b-roll comparten mundo (oído, fondo oscuro) y varían color y movimiento, sin ser otro sistema del cuerpo cada uno; (2) los planos 1, 2, 15, 16 de la ref son a-roll animado: el «a-roll» es un personaje 3D, no una persona; el plano 12 (marcado aroll por Gemma) va como b-roll P12; (3) reparto de voces: la ref es un solo narrador; acá cada personaje habla en cuadro con su voz (guión de Gonza por personaje; Leandro 06-11); (4) la ref nombra 5 vitaminas, Gonza sólo permite el ginkgo + ventilador y nube: no se generan otros activos; (5) ref de 16 planos de 32 s vs 7 bloques de 8 s: los planos largos (4, 6, 8, 10, 12, 14) quedan como un clip cada uno recortados al renglón y los flashes de ~0,5 s quedan como clips cortos; (6) casting: la ref no tiene personas y Gonza no escribe «Para Mentra»; Frasco con cara de gotero.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo.",
+        "OFERTA 1/2": "Y te lo digo con conocimiento de causa. Así es.",
+        "OFERTA 2/2": "Es algo que casi nadie te explica. De verdad.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber. Pensalo un segundo.",
+        "DOLOR 2/2": "Es algo que casi nadie te explica."
+      },
+      "senalar": {
+        "HOOK": "oído"
+      }
+    },
+    "6": {
+      "titulo": "6 · de S07 — Médica explica con maqueta del oído (médica a cámara + 3D)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 48,
+      "imagenes": [
+        [
+          "DraPaula",
+          "madre",
+          "ugc, iphone shot. Mujer argentina 48 años médica sentada en su consultorio, guardapolvo blanco, estetoscopio al cuello, blusa celeste, pelo castaño claro largo suelto; manos sobre el escritorio; mira a cámara, serena. Plano medio. no text."
+        ],
+        [
+          "DraPaulaMaqueta",
+          "derivada",
+          "Sobre «DraPaula»: maqueta del oído de colores en la mano izquierda, la señala."
+        ],
+        [
+          "DraPaulaFrasco",
+          "derivada",
+          "Sobre «DraPaula»: frasco de gotero Mentra en la mano izquierda."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 1,
+        "HOOK + DOLOR": 1,
+        "DOLOR": 1,
+        "DOLOR + PRODUCTO": 1,
+        "PRODUCTO 1/2": 1,
+        "PRODUCTO 2/2": 1,
+        "OFERTA 1/2": 1,
+        "OFERTA 2/2": 2
+      },
+      "objeto_en_mano": true,
+      "winner": "S07",
+      "nota": "Referencia `S07` (186 s, 94 planos): la médica (48, Dra. Paula, pelo castaño claro largo, guardapolvo blanco, blusa celeste, estetoscopio) HABLA a cámara sentada en su consultorio, cámara fija tipo videollamada (planos 3, 4, 5, 9, 12, 17, 20, 66, 69, 73, 78, 83, 86, 94 = nuestro a-roll; 14 a-roll + 24 b-roll). Maqueta del oído de colores en la mano desde [HOOK] (derivada) y frasco de gotero Mentra desde [OFERTA 2/2] (derivada de Dra. Paula). Personas de b-roll de 70 años (TOMA «para Mentra» de Gonza), castaño teñido, sin canas: HOMBRE argentino pelo corto castaño oscuro teñido (remera gris; P07 campera azul, P01 buzo negro) y MUJER argentina pelo castaño claro teñido a los hombros, cárdigan beige. Cartel del hook (cliente, verbatim, estático): caja roja arriba con letras blancas, 0-2,3 s, «Te dijeron que el zumbido en el oído es por la edad». Flecha roja sobre el 3D (P06 y P48, toma de Gonza). Pip de la médica recortada sobre el fondo en la ref (planos 1-2 abajo a la izquierda y 70 abajo a la derecha sobre el 3D) e insert circular 3D sobre el frasco (plano 79): el recuadro va en edición con clips a pantalla completa. Subtítulo: estándar de la casa (la ref usa caja negra, no se copia). Cortes secos entre a-roll y b-roll, sin luz; música didáctica, tranquila, bajo la voz. Sin endcard (la ref cierra en el a-roll): se agrega la RECICLADA. CHOQUES DECLARADOS: (1) edades: manda Gonza (señor/señora de 70), la ref tiene ~55; (2) nunca canas: «castaño teñido»; (3) calle: P01 era un jardín exterior -> su living, P10 tenía la ciudad tras el vidrio -> dormitorio interior; (4) frasco en la mano de la médica: Gonza lo pide («Médica a cámara + frasco»), la ref no lo tiene -> manda Gonza, frasco desde [OFERTA 2/2]; (5) racha de b-roll: la ref encadena más de 3 b-roll (planos 44-48, 59-65, 80-82) y se replica sin recortarla (P45-P46-P44 en [DOLOR]); (6) subtítulo con caja negra de la ref: no se copia; (7) largo: ref 186 s vs nuestro guión 64 s, se usan 24 b-roll y 14 a-roll y se omiten ingredientes de otro producto (B12, OPC, citrulina, piperina, salmón, limón), audífonos y escenas repetidas; (8) 3D DIGITAL mezclado con ACTING/PRODUCT, como lo mezcla la ref; (9) los euros de los planos 80-82 pasan a billetes de pesos argentinos; los planos 44 y 79 («pip») se generan a pantalla completa.",
+      "relleno": {
+        "HOOK": "Eso es lo que quiero que entiendas.",
+        "HOOK + DOLOR": "Esto lo tendría que saber todo el mundo.",
+        "DOLOR": "Así es.",
+        "DOLOR + PRODUCTO": "Es una de esas cosas que conviene saber. Te lo digo en serio.",
+        "PRODUCTO 1/2": "Y esto le pasa a muchísima gente.",
+        "PRODUCTO 2/2": "Y te lo digo con conocimiento de causa. Clarísimo.",
+        "OFERTA 1/2": "Es algo que casi nadie te explica. Lo digo con total tranquilidad. Así de simple.",
+        "OFERTA 2/2": "Mirá lo que te estoy diciendo."
+      }
+    },
+    "7": {
+      "titulo": "7 · de S09 — Los tres errores, numerados (hombre a cámara con lista)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 58,
+      "imagenes": [
+        [
+          "Hernan",
+          "madre",
+          "ugc, iphone shot. Hombre argentino 58 años sentado a la mesa de madera de un living, manos juntas, suéter azul de lana, pelo corto castaño oscuro, biblioteca y plantas detrás; mira a cámara, tranquilo. Plano medio. no text."
+        ],
+        [
+          "HernanFrasco",
+          "derivada",
+          "Sobre «Hernan»: frasco de gotero Mentra en la mano derecha."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/2": 0,
+        "DOLOR 2/2": 0,
+        "DOLOR + PRODUCTO": 0,
+        "PRODUCTO": 0,
+        "PRODUCTO + OFERTA": 0,
+        "OFERTA": 1
+      },
+      "objeto_en_mano": true,
+      "winner": "S09",
+      "nota": "Referencia `S09` (161 s, 88 planos): el hombre (58, Hernán, pelo corto castaño oscuro sin canas, suéter azul de lana, reloj en la muñeca izquierda) HABLA a cámara sentado a la mesa de un living luminoso (biblioteca y plantas atrás), plano medio fijo (celular frontal apoyado en la mesa); 30 planos de a-roll y b-roll por función en el arco (22 clips, 21 de video + endcard). Frasco de gotero Mentra en la mano desde [OFERTA] (derivada). Números «1», «2», «3» = cartel de EDICIÓN, grande y estático, uno por error: «1» en [DOLOR 1/2] al «El primer error», «2» en [DOLOR 1/2] al «El segundo», «3» en [DOLOR 2/2] al «Y el tercero». Sin cartel de hook (el TITULAR del cliente dice «No lleva»). Subtítulo: estándar de la casa (la ref usa caja violeta, no se copia). Cortes secos, sin luz; música: bed calmo e informativo bajo la voz. Endcard: se RECICLA la de Mentra (la placa P88 de la ref no se copia). CHOQUES DECLARADOS: (1) casting: Gonza escribe «Hombre de 58», la ref muestra ~40 -> manda Gonza, 58, castaño oscuro, sin canas; (2) hook: Gonza «Qué copiar» pide caja blanca con titular pero el TITULAR del cliente dice «No lleva» -> manda el titular del cliente, sin caja; (3) frasco: la ref no lleva producto en mano -> frasco desde [OFERTA] por Gonza y nuestro texto; (4) largo: ref 161 s vs nuestro guión ~56 s -> b-roll repartido por función, quedan fuera los planos sin función en nuestro texto (lago POV, enumeración de ingredientes, estudios) y se omite P77 (escudo dorado, 3D GOLDEN no se mezcla con 3D DIGITAL); (5) estilos: ACTING (nunca SELFIE) + 3D DIGITAL + PRODUCT, unificados; (6) calle: P74 (repartidor en la puerta) -> hall de edificio, P11 (lago) omitido; (7) la ref dice que el ginkgo solo NO alcanza y nuestro guión lo usa como solución -> P6/P19 por función propia; (8) la placa «-33%» de P88 es de la ref; (9) ginkgo y sangre: planos mecánicos render 3d, cada uno otra parte y otro color; (10) P08 y P30 son en CONSULTORIO (no lugar público real) y van sin «plano muy cercano, like snapshot low-angle».",
+      "relleno": {
+        "HOOK": "Así es.",
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo. Posta.",
+        "DOLOR 2/2": "Es importante que lo sepas.",
+        "DOLOR + PRODUCTO": "Es una de esas cosas que conviene saber. Clarísimo.",
+        "PRODUCTO + OFERTA": "Y te lo digo con conocimiento de causa.",
+        "OFERTA": "Mirá lo que te estoy diciendo."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas."
+  ]
+}

@@ -31,11 +31,11 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = EDIC.parent
 
 REGLAS = """- **Costura:** cabeza JUSTO antes de la 1ª palabra (nunca la muerde); hueco fin audible→ataque: punto y aparte **0,185 s ±0,03** · coma/seguido **0,080 s ±0,03**. Silencios SIEMPRE recortados. Nunca freeze (sin material → cuadros del crudo + luz tapando).
-- **Subtítulo:** jamás sobre cabeza ni cuello del que HABLA (pegado a cabeza+cuello del lado con más aire, casi siempre abajo; SIN zona segura, el borde es y=1920; sin cara medida = ROJO, no hay altura por defecto; sobre b-roll FULLSCREEN = la altura del plano anterior; PIP → centrado); sobre una persona de B-ROLL no importa. ⛔ Estilo SIN estándar (20-10): VARÍA por video = el del `_PLAN-EDICION.md` de la tanda (tipografía + UNA animación según el modo: 2 renglones → REVELA/REVELA SECO · 1 renglón → karaoke/k-bold/REVELA/REVELA SECO · palabra por encuadre → POP/SECO; tamaño GRANDE/CHICO); FOUNDER sin karaoke ni k-bold; colores de texto LIBRES (29-10: estilos de redes, contraste medido, 1 base + ≤2 acentos). Par a par contra el guión: casi-homófono → gana el GUIÓN (`fix`/`fix_seq` del job).
+- **Subtítulo:** jamás sobre cabeza ni cuello del que HABLA (pegado a cabeza+cuello del lado con más aire, casi siempre abajo; SIN zona segura, el borde es y=1920; sin cara medida = ROJO, no hay altura por defecto; sobre b-roll FULLSCREEN = la altura del plano anterior; PIP → centrado); sobre una persona de B-ROLL no importa. ⛔ Estilo SIN estándar (20-10): VARÍA por video = el de «Subtítulo de ESTA pieza», abajo (tipografía + UNA animación según el modo: 2 renglones → REVELA/REVELA SECO · 1 renglón → karaoke/k-bold/REVELA/REVELA SECO · palabra por encuadre → POP/SECO; tamaño GRANDE/CHICO); FOUNDER sin karaoke ni k-bold; colores de texto LIBRES (29-10: estilos de redes, contraste medido, 1 base + ≤2 acentos). Par a par contra el guión: casi-homófono → gana el GUIÓN (`fix`/`fix_seq` del job).
 - **Cartel del hook:** texto del cliente VERBATIM si el guión lo trae (si no, ≤5 palabras con el ángulo); desde 0 s, UNA posición, centrado en X, SIN zona segura (22-10: bordes y=0 / y=1920), renglón más largo al 75 % del ancho (≤15 car. en MAYÚSCULA / ≤22 en oración, ≤3 renglones), lado con MÁS aire (centro del hueco); no tapa cabeza/cuello de NINGUNA persona ni subs ni inserts → medir con `capa_vs_persona.py` (margen **≥30 px**).
 - **Inserts/placas:** nunca tapan cabeza ni cuello (≥30 px, `capa_vs_persona.py`); insert flotante arriba de la cabeza y centrado salvo que la referencia lo ubique en otro lado; si en la referencia es VIDEO → video (nunca foto congelada); lo del competidor (Tinicalm: parche/caja/bolsa) no va. ⛔ 01-11: un INSERT (b-roll chico, la persona en cuadro) NO tiene tope de 2,2 s y puede cruzar el punto: su tramo + 1 (máx. + 2 → ≤ 3 tramos, gate `broll_vs_reglas`; ventana: `plan_broll.py <T> <p> --ventana-insert "texto" [--tramos-mas 2]`) y corta en el cambio de objeto, de b-roll o de formato, entre palabras.
-- **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; promedio ~1,9 s, tope 2,2 s por clip FULL, plano de split y fondo de pip/croma (los inserts no, 01-11; ≤2,0 s persona caminando; gate `broll_vs_reglas`); ≤3 seguidos y ≤5 s sin la persona; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
-- **Transiciones:** NUNCA luz (20-10) salvo salto de plano dentro de la voz (la pone el motor sola), hook→cuerpo compartido y réplica con luz en su ref; whip donde ya se usa; nunca dos luces a <2 s; el sonido de apertura jamás se quita. ⛔ **Si la pieza es RÉPLICA (línea `REFERENCIA:` arriba): los cortes se hacen como los hace la referencia** — medir sus cortes (`reglas/TRANSICIONES-RITMO-SONIDO.md` § Réplica) y, si son secos, `fx --every 0 --solo-apertura` con cada unión de tomas TAPADA por un b-roll; el largo de cada b-roll también sale de la referencia, no del techo de 3 s.
+- **B-roll:** a pantalla completa `cover`, mudo, sin placa ni borde; cuenta lo que la voz nombra; dura lo que se dicen sus palabras ancla, SIN tope fijo, techo = fin de frase, acción ≥ 2,2 s, planos de 0,5-1 s valen (17-11 ritmo Magic Clean; full, split y fondo de pip/croma; los inserts aparte, 01-11; ≤2,0 s persona caminando; gate `broll_vs_reglas`); ≤3 seguidos y ≤5 s sin la persona; pocos b-rolls → más ruedo; la pipeta nunca entra a la boca en UGC (corte al 3D sublingual).
+- **Transiciones:** NUNCA luz (20-10) salvo salto de plano dentro de la voz (la pone el motor sola), hook→cuerpo compartido y réplica con luz en su ref; whip donde ya se usa; nunca dos luces a <2 s; el sonido de apertura jamás se quita. Los de ESTA pieza (réplica o no), MEDIDOS: «Cortes de ESTA pieza», abajo.
 - **Música:** una de `MUSIC/monton/` por video, sin repetir en la tanda (`elegir_musica.py`); voz −14 LUFS, música −32.
 - **Frames:** NO se miran; todo se verifica en texto (gates). JAMÁS pdf viewer. Toda verificación VISUAL de un b-roll (Gemma, `leer_frames.py`) usa los tiempos del ARMADO (`python scripts/estado/pieza_info.py <T> <p> timeline`), nunca los del plan, y su resultado va al `_INFORME.json` (28-10, #67: «sin audífonos» a los 9,1 s fue un falso aviso por tiempos del plan).
 - **Nada de bucles de espera:** comandos largos en primer plano con timeout ≤600000 ms."""
@@ -81,6 +81,16 @@ def bloques(md_txt, n):
     return bl, (hook.group(1).strip() if hook else None), decl
 
 
+def linea_cartel(ecfg, P, hook):
+    """12-11 (H74: las 6 fichas decían «SIN cartel … derogada 28-09» con 5 carteles ya escritos y el tipo decidido):
+    la línea del cartel sale de `scripts/comun/cartel_obligatorio.linea` (regla vigente SUBS-CARTELES-OVERLAYS § 29-10
+    20:2x: cartel en TODOS los videos). La usan la sección «Guión» y DECISIONES auto. Test: test_ficha_cartel.py."""
+    if str(EDIC / "scripts") not in sys.path:
+        sys.path.insert(0, str(EDIC / "scripts"))
+    from comun import cartel_obligatorio as CO
+    return CO.linea(ecfg, P, hook)
+
+
 AUTO_INI = "<!-- AUTO: `ficha_pieza.py --decisiones-auto` — se REGENERA; lo del coordinador va fuera de este bloque -->"
 AUTO_FIN = "<!-- /AUTO -->"
 PLACEHOLDER = "- (vacío: lo completa el hilo principal antes de lanzar)"
@@ -90,6 +100,184 @@ def _f(x):
     return f"{x:.1f}".replace(".", ",")
 
 
+HASTA_REF = 70.0   # = `planos_vs_prompts.py --hasta` (default): más allá, la ref larga se CONDENSÓ y sus planos no tienen lugar
+
+
+def reuso_ref(T, ref, n, t0=None, t1=None):
+    """07-11 (Leandro «como la referencia»): planos donde la REF reusa un clip (igual o espejado) o arma un MOSAICO 2×2
+    (`<ref>_PLANOS.json` con espacios v4: `repetidos`, `mosaicos`) → la réplica hace LO MISMO con el clip de esa entrada
+    del doc: excepción declarada a «ningún clip repetido en el video», SÓLO en esos planos. -> líneas para la ficha."""
+    pj = DL / Path(T).name / "_referencias" / "_analisis" / f"{ref}_PLANOS.json"
+    if not pj.exists():
+        return []
+    man = json.loads(pj.read_text(encoding="utf-8"))
+    if "repetidos" not in man:
+        return [f"- **Reuso de la ref:** — `{pj.name}` es anterior a espacios v4 → `planos_a_cuadros.py` + "
+                "`copiar_analisis_tanda.py` antes de editar"]
+    pl = {p["plano"]: p for p in man.get("planos", [])}
+    def dentro(k):
+        p = pl.get(k)
+        return p is not None and p["t0"] < HASTA_REF and \
+            (t0 is None or t0 - 0.05 <= (p["t0"] + p["t1"]) / 2 <= (t1 if t1 is not None else 1e9))
+    ids = {}   # plano → id de la entrada del doc cuya `nota` dice «<ref> plano N»
+    for js in (EDIC / "guiones").glob(f"H*/_raw/broll-c{n}.json"):
+        try:
+            for e in json.loads(js.read_text(encoding="utf-8")):
+                m = re.search(rf"\b{re.escape(ref)}\b planos? ([\d, y+\-]+)", str(e.get("nota", "")))
+                for k in (re.findall(r"\d+", m.group(1)) if m else []):
+                    ids.setdefault(int(k), e.get("id"))
+        except (ValueError, TypeError):
+            continue
+    # PLANO FUERA de esta ref en los guiones (condensado: «la ref dura 382 s y nuestro guión 56 s») → no se reusa
+    fuera = set()
+    try:
+        import planos_vs_prompts as PVP
+        for g in (EDIC / "guiones").glob("H*/*.md"):
+            for m in re.finditer(rf"^PLANO FUERA:\s*{re.escape(ref)}\s+planos?\s+([^—\n]+)", g.read_text(encoding="utf-8"), re.M):
+                fuera |= {int(re.match(r"\d+", str(z)).group()) for z in PVP._ids(m.group(1))}
+    except Exception:  # noqa: BLE001 — sin el parser, se listan todos (el editor ve la declaración en el guión)
+        pass
+
+    def nom(k):
+        p = pl.get(k, {})
+        return f"P{k}" + (f" ({_f(p['t0'])} s)" if "t0" in p else "") + (f" `{ids[k]}`" if k in ids else "")
+    out = []
+    for g in man.get("repetidos") or []:
+        cab = next((k for k in g["planos"] if k in ids), None)
+        if cab is None:   # ningún plano del grupo tiene entrada → no hay clip nuestro que reusar
+            continue
+        # sólo los planos que están en NUESTRA edición sin prompt propio (con entrada = su propio clip, ya decidido)
+        otros = [k for k in g["planos"] if k != cab and dentro(k) and k not in ids and k not in fuera]
+        if not otros:
+            continue
+        esp = [k for k in otros if (k in g.get("espejo", [])) != (cab in g.get("espejo", []))]
+        out.append(f"  - {', '.join(nom(k) for k in otros)} = el MISMO clip que {nom(cab)} → reusar ese clip"
+                   + (f"; ESPEJADO en {', '.join(f'P{k}' for k in esp)} (hflip)" if esp else ""))
+    for m in man.get("mosaicos") or []:
+        if dentro(m["plano"]) and m["plano"] not in ids and m["plano"] not in fuera:
+            cu = m.get("cuadrantes") or (m["de"] if len(m["de"]) == 4 else None)
+            if cu:
+                txt = " · ".join(f"{q} {nom(k) if k else '¿? (mirar la ref)'}"
+                                 for q, k in zip(("arriba-izq", "arriba-der", "abajo-izq", "abajo-der"), cu))
+            else:
+                txt = ", ".join(nom(k) for k in m["de"]) + " (posiciones: mirar la ref)"
+            out.append(f"  - {nom(m['plano'])} = MOSAICO 2×2: {txt}")
+    if not out:
+        return []
+    # 07-11: la declaración vive en el PLANO (`reuso_ref`), no en diferencias_declaradas (edicion_vs_referencia no mide reuso);
+    # espejo y mosaico ya los dibujan los 3 motores (contrato y helper: ~/.claude/skills/edicion-aroll/broll_fx.py)
+    return ["- **Reuso de la ref (07-11, Leandro «como la referencia»):** la ref repite clips → se COPIA igual: "
+            "excepción a «ningún clip repetido en el video» SÓLO en estos planos, DECLARADA con `reuso_ref` («S05 P26 = P7») "
+            "en el plano que reusa: job.json `broll_fx[ix]` (build.py) · plano de `split.json` (split_aroll) · beat del "
+            "`storyboard.json` (build_av). ESPEJO = `espejo: true`; MOSAICO 2×2 = `mosaico` [4 ix/clips TL, TR, BL, BR] + "
+            "`espejo` [4 true/false] — los hace el motor (contrato en ~/.claude/skills/edicion-aroll/broll_fx.py). Sin "
+            "`reuso_ref` el repetido se sigue marcando; NO va en `diferencias_declaradas.json`"] + out
+
+
+def _f2(x):
+    return f"{x:.2f}".replace(".", ",")
+
+
+def ref_de(tdir, P, cr):
+    """18-11: la ref de la pieza = `winner` del spec o, sin spec (H77: la ref vive sólo en el `mapa` de
+    `_referencias/_musica.json`), el resolvedor COMPARTIDO `comun/costura._ref_de` (= `cartel_auto.referencia`: mapa →
+    `estructura_referencia.winner_de`; el mismo del motor, `aire_bloques` y el cierre). None = no es réplica."""
+    if (cr or {}).get("winner"):
+        return cr["winner"]
+    if str(EDIC / "scripts" / "comun") not in sys.path:
+        sys.path.append(str(EDIC / "scripts" / "comun"))
+    import costura as _COS
+    return _COS._ref_de(tdir, P)
+
+
+def medir_ref(T, P, tdir, ref):
+    """La estructura MEDIDA de la ref en el tramo que replica la pieza (`estructura_referencia`: cargar → resumen →
+    tramo_replicado) -> (R, s, t0, t1, motivo), o None si la ref no tiene verdad ni análisis."""
+    if str(EDIC / "scripts" / "verificar") not in sys.path:
+        sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
+    import estructura_referencia as er
+    R = er.cargar(T, ref)
+    if R is None:
+        return None
+    s = er.resumen(R)
+    t0, t1, motivo, parcial = er.tramo_replicado(R, s, tdir / P)
+    return R, (er.resumen_tramo(s, t0, t1) if parcial else s), t0, t1, motivo
+
+
+def linea_cortes(ref, M):
+    """18-11: «Cortes de ESTA pieza» (forma copiada de «Costura de ESTA pieza», 16-11): los NÚMEROS de corte de SU ref
+    (`medir_ref`) en la ficha, en vez de «medir sus cortes» en `reglas/TRANSICIONES-RITMO-SONIDO.md`. El `fx` seco es
+    `comun/fx_default.FX_NUEVO` (la única fuente del default)."""
+    from fx_default import FX_NUEVO
+    cab = "- **Cortes de ESTA pieza:** "
+    if not ref:
+        return (cab + f"no es réplica (ni `winner` en el spec ni `mapa` en `_musica.json`) → SECOS: `\"fx\": \"{FX_NUEVO}\"`; "
+                "la luz la pone el motor sólo en saltos de plano dentro de la voz.")
+    if M is None:
+        return cab + f"RÉPLICA de `{ref}` SIN estructura medida (ni verdad ni análisis): PARAR y pedirla (`analizar_referencias.py`)."
+    s = M[1]
+    con_b = [p["t1"] - p["t0"] for p in s["planos"] if p.get("_modo") in ("broll", "capa")]
+    br = (f"b-roll en la ref: {len(con_b)}, mediana {_f(sorted(con_b)[len(con_b) // 2])} s (el largo de cada uno sale de la ref)"
+          if con_b else f"la ref no tiene b-roll (persona sola {round(s['pct_sola'] * 100)} %)")
+    if not s["trans"]:
+        return (cab + f"RÉPLICA de `{ref}`: la ref tiene 0 transiciones → SECOS: `\"fx\": \"{FX_NUEVO}\"` (la apertura y su sonido "
+                "quedan)" + (", cada unión de tomas TAPADA por un b-roll · " if con_b else " · ") + br + ".")
+    xs = " · ".join(f"{_f(x['t'])} s {x.get('tipo')}" for x in s["trans"][:6])
+    return (cab + f"RÉPLICA de `{ref}`: {len(s['trans'])} transición(es) en la ref ({xs}) → las de luz/whip en el t de NUESTRA "
+            "palabra (`edit/timeline.json`): `\"fx\": \"--every 1 --solo-apertura --cuts <t>\"`; el resto SECO (ninguna luz/whip → "
+            f"`{FX_NUEVO}`) · " + br + ".")
+
+
+def linea_sub(T, P, ecfg):
+    """18-11: «Subtítulo de ESTA pieza»: la celda `sub` de la fila de la pieza en el plan de edición de la tanda (el
+    parser del gate N1, `plan/variedad_tanda.leer_plan`) + el `estilo` de `_edicion.json`; antes la ficha mandaba a
+    leer `_PLAN-EDICION.md` (que en H74-H77 ni existe)."""
+    e, d = ecfg.get(P, {}) or {}, ecfg.get("_default", {}) or {}
+    est = e.get("estilo", d.get("estilo"))
+    cel = None
+    try:
+        sys.path.insert(0, str(EDIC / "scripts" / "plan"))
+        import variedad_tanda as _vt
+        pf = _vt.archivo_plan(_vt.resolver(T))
+        if pf.exists():
+            fila = next((f for f in _vt.leer_plan(pf.read_text(encoding="utf-8"))["filas"] if f["id"] == P.lower()), None)
+            cel = ((fila or {}).get("celdas") or {}).get("sub")
+    except Exception:  # noqa: BLE001
+        cel = None
+    return ("- **Subtítulo de ESTA pieza:** " + (f"plan de edición, fila {P}: «{cel[:220]}»" if cel else "sin fila en un plan de edición de la tanda")
+            + (f" · `_edicion.json`: `estilo` `{est}`" if est else " · `_edicion.json` sin `estilo`")
+            + (" (karaoke)" if e.get("karaoke") else "") + ".")
+
+
+def linea_endcard(tdir, P, M, coord=""):
+    """18-11: «Endcard de ESTA pieza» con su largo MEDIDO por ffprobe (`comun/anclar_broll.dur_ffprobe`), para que el
+    editor no lo mida a mano: el sufijo `edit/prefijo_sufijo.json` (`post`), el .mp4 de endcard que nombran las
+    DECISIONES, y la ENDCARD de SU ref (estructura medida)."""
+    if str(EDIC / "scripts" / "comun") not in sys.path:
+        sys.path.append(str(EDIC / "scripts" / "comun"))
+    from anclar_broll import dur_ffprobe
+    clips = []
+    try:
+        post = json.loads((tdir / P / "edit" / "prefijo_sufijo.json").read_text(encoding="utf-8")).get("post") or {}
+    except Exception:  # noqa: BLE001
+        post = {}
+    if post.get("clip"):
+        clips.append((str(post["clip"]), f" · el sufijo usa `in` {_f(float(post.get('in', 0)))} → `dur` {_f(float(post['dur']))} s"
+                      " (`edit/prefijo_sufijo.json`)" if post.get("dur") else " (`edit/prefijo_sufijo.json`)"))
+    for c in re.findall(r"[A-Za-z]:[\\/][^`|*\n]*?\.mp4", coord or ""):
+        if "endcard" in c.lower() and all(Path(c) != Path(x) for x, _ in clips):
+            clips.append((c, " (la nombran las DECISIONES)"))
+    partes = []
+    for c, extra in clips[:3]:
+        d = dur_ffprobe(c) if Path(c).is_file() else None
+        partes.append(f"`{c}` = " + (f"**{_f2(d)} s**" if d else "⛔ no está en disco") + extra)
+    if M and M[1]["placas"]:
+        p = M[1]["placas"][0]
+        partes.append(f"la ref tiene ENDCARD {_f(p['t0'])}-{_f(p['t1'])} s (**{_f2(p['t1'] - p['t0'])} s**, estructura medida)")
+    return "- **Endcard de ESTA pieza:** " + (" · ".join(partes) if partes else
+                                              "ninguna (ni sufijo en `edit/prefijo_sufijo.json`, ni en DECISIONES, ni en la ref).")
+
+
 def decisiones_auto(T, P, tdir, cr, ecfg):
     """Lo MEDIDO que antes escribía el coordinador a mano en «DECISIONES» (04-10: R68 ~45 M tokens midiendo
     referencias y escribiendo decisiones). Sin modelo: verdad/análisis de la ref, spec, plan y `_edicion.json`.
@@ -97,7 +285,7 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
     sys.path.insert(0, str(EDIC / "scripts" / "verificar"))
     sys.path.insert(0, str(EDIC / "scripts" / "guion"))
     L = [AUTO_INI, f"**AUTO (medido {__import__('time').strftime('%d-%m %H:%M')}; si algo no cuadra, lo corrige el CRITERIO de abajo):**"]
-    ref = (cr or {}).get("winner")
+    ref = ref_de(tdir, P, cr)   # 18-11: sin spec (H77), la ref del `mapa` — antes decía «Sin referencia»
     e = ecfg.get(P, {}) or {}
     d = ecfg.get("_default", {}) or {}
     n = int(re.sub(r"\D", "", P) or 0)
@@ -105,14 +293,11 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
     if ref:
         try:
             import estructura_referencia as er
-            R = er.cargar(T, ref)
-            if R is None:
+            M = medir_ref(T, P, tdir, ref)
+            if M is None:
                 L.append(f"- Referencia `{ref}`: — sin verdad ni análisis → `analizar_referencias.py` antes de decidir cortes")
             else:
-                s = er.resumen(R)
-                t0, t1, motivo, parcial = er.tramo_replicado(R, s, tdir / P)
-                if parcial:
-                    s = er.resumen_tramo(s, t0, t1)
+                R, s, t0, t1, motivo = M
                 L.append(f"- Referencia `{ref}` ({R['fuente'].split(' + ')[0][:80]}) · tramo {_f(t0)}-{_f(t1)} s ({motivo[:70]})")
                 bl, _, _ = er.guion_pieza(T, P)
                 mapa = er.Mapa(R["words"], bl)
@@ -151,15 +336,12 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
                     L.append("- **Formato (medido en la verdad/análisis):** " + " · ".join(f"{k}×{v}" for k, v in comp.items())
                              + f" · persona sola {round(s['pct_sola'] * 100)} %")
                 L.append(f"- Planos de la ref en el tramo: {len(s['planos'])}" + (f" · endcard {_f(s['placas'][0]['t1'] - s['placas'][0]['t0'])} s" if s["placas"] else ""))
+                L += reuso_ref(T, ref, n, t0, t1)
         except Exception as ex:  # noqa: BLE001
             L.append(f"- ⛔ estructura de la ref no se pudo medir ({type(ex).__name__}: {ex})")
     else:
-        L.append("- Sin referencia (`winner`) en el spec: cortes SECOS (20-10: nunca luz; default `fx` `--every 0 --solo-apertura`, la luz sólo en saltos de plano dentro de la voz)")
-    # 4) subtítulo: sin estándar desde 20-10 (la vieja regla montserrat2/kbold/karaoke por cantidad de b-roll quedó derogada)
-    est = e.get("estilo", d.get("estilo"))
-    L.append("- **Subtítulo (sin estándar, 20-10):** el de la fila del `_PLAN-EDICION.md` (letra · modo · animación · tamaño); "
-             "FOUNDER sin karaoke ni k-bold" + (f" · `_edicion.json` dice `{est}`" if est else "")
-             + "; sin tapar cabeza ni cuello del que habla")
+        L.append("- Sin referencia (ni `winner` en el spec ni `mapa` en `_musica.json`): no es réplica (cortes: «Cortes de ESTA pieza»)")
+    # 4) subtítulo: sin estándar desde 20-10 → 18-11 va en «Subtítulo de ESTA pieza» (Reglas, `linea_sub`), no acá
     # 5) material: planos sin clip
     try:
         if (tdir / P / "storyboard.json").exists() or (EDIC / "guiones" / Path(T).name / "_raw" / f"c{n}-planos.md").exists():
@@ -190,12 +372,19 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
     mref = None
     mj = EDIC.parent / Path(T).name / "_referencias" / "_musica.json"
     if mj.exists():
-        mref = (json.loads(mj.read_text(encoding="utf-8")).get("piezas") or {}).get(P)
+        if str(EDIC / "scripts") not in sys.path:
+            sys.path.insert(0, str(EDIC / "scripts"))
+        from comun import musica_ref_pendiente as MRP   # 16-11: ref PARCIAL → "" (sin música de fondo)
+        mref = MRP.piezas_musica(json.loads(mj.read_text(encoding="utf-8"))).get(P)
     tf = _tipo_founder(tdir)
     if tf:
         L.append(f"- **Música:** SIN música ({tf} FOUNDER suelto, regla Leandro 28-10): `editar.py` fuerza `music: \"\"` y el "
                  "gate `musica` (NO declarable) frena si aparece una canción; la canción va SÓLO en el completo "
                  "(`hook_mas_cuerpo.py --cuerpo <entregable del cuerpo> --musica <pista>`). NO correr `elegir_musica.py`.")
+    elif mus == "" or (mus is None and mref == ""):   # 16-11: "" = SIN música (pedido o ref parcial), no «elegir»
+        L.append("- **Música:** SIN música de fondo (" + ("`\"music\": \"\"` de `_edicion.json`" if mus == "" else
+                 "SU referencia tiene música PARCIAL: Leandro 16-11; `editar.py` la deja sin cama sola") + ")"
+                 + (f" · {e['music_pedido']}" if e.get("music_pedido") else "") + ". NO correr `elegir_musica.py`.")
     elif mus:
         L.append(f"- **Música:** `{mus}` (de `_edicion.json`)" + (f"; la de su ref sería `{mref}`" if mref and mref != mus else "")
                  + (f" · {e['music_pedido']}" if e.get("music_pedido") else ""))
@@ -209,12 +398,14 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
     if gpath and (EDIC / gpath).exists():
         _, hook, _ = bloques((EDIC / gpath).read_text(encoding="utf-8"), n)
     comp = tdir / P / "edit" / "compose.json"
+    # 12-11: cartel OBLIGATORIO en todos los videos (antes: «no trae TEXTO HOOK → SIN cartel», regla derogada) → linea_cartel
     if hook and comp.exists() and json.loads(comp.read_text(encoding="utf-8")).get("carteles"):
-        L.append(f"- **Cartel del hook:** «{hook}» VERBATIM · vive en `edit/compose.json` (`carteles`, pieza con PIP): `cartel_auto.py` lo lee de ahí")
+        donde = " · vive en `edit/compose.json` (`carteles`, pieza con PIP): `cartel_auto.py` lo lee de ahí"
     elif hook:
-        L.append(f"- **Cartel del hook:** «{hook}» VERBATIM · estilo de la ref (ver ESTRUCTURA) · tamaño y lugar: `\"cartel_auto\": true`")
+        donde = " · tamaño y lugar: `\"cartel_auto\": true`"
     else:
-        L.append("- **Cartel del hook:** el guión no trae TEXTO HOOK → SIN cartel (salvo pedido)")
+        donde = ""
+    L.append("- **Cartel del hook:** " + linea_cartel(ecfg, P, hook) + donde)
     # 7b) ⛔⛔ 02-11 (Leandro): letra A del TEXTO DINÁMICO — la elige el sistema (una por video, sin repetir en la renovada);
     # si la pieza no la tiene y no está editada, se asigna acá y se escribe en `_edicion.json` (backup en `_backup/`).
     try:
@@ -231,7 +422,7 @@ def decisiones_auto(T, P, tdir, cr, ecfg):
     except Exception as ex:  # noqa: BLE001
         L.append(f"- **Texto dinámico (02-11):** — no se pudo leer/asignar la letra A ({type(ex).__name__}: {ex})")
     # 8) inserts (Leandro 01-11, reglas/BROLL.md § «INSERTS: su tramo + hasta 2 tramos más»): fuera del tope · ≤ 3 tramos
-    L.append(f"- **Inserts (01-11):** fuera del tope 2,2 s, pueden cruzar el punto; su tramo + 1 por default (máx. + 2) → "
+    L.append(f"- **Inserts (01-11):** fuera del tope, pueden cruzar el punto; su tramo + 1 por default (máx. + 2) → "
              f"`python scripts/banco/plan_broll.py {T} {P} --ventana-insert \"<texto>\" [--tramos-mas 2]`; cortan en el cambio de "
              "objeto/b-roll/formato, entre palabras (el cambio de objeto lo decide el coordinador; el gate mide ≤ 3 tramos)")
     if (tdir / P / "edit" / "timeline.json").exists():
@@ -271,9 +462,9 @@ def main():
     ecfg = json.loads((tdir / "_edicion.json").read_text(encoding="utf-8")) if (tdir / "_edicion.json").exists() else {}
     gpath = (ecfg.get(P, {}) or {}).get("guion") or (ecfg.get("_default", {}) or {}).get("guion")
     out = [f"# FICHA · {T} {P}", "",
-           "> Generada por `scripts/guion/ficha_pieza.py`. **Leé SÓLO esto** (no la cola, el historial ni `reglas/`); "
-           "si algo sale raro, buscá el síntoma en `IMPREVISTOS.md` (grep, no entero; si no está, en "
-           "`IMPREVISTOS-ARCHIVO.md`).", ""]
+           "> Generada por `scripts/guion/ficha_pieza.py`. **Leé SÓLO esto** (no la cola, el historial, `reglas/` ni el "
+           "RUNBOOK). Síntoma raro → `grep -n -i \"<síntoma>\" IMPREVISTOS.md IMPREVISTOS-ARCHIVO.md` (nunca enteros) · "
+           "flags de un script → `python -P scripts/sistema/receta.py <script>`.", ""]
     # Path(T).name: con un proyecto dado por ruta absoluta (FOUNDER) el join daba `…\FOUNDER-R1-GON-ad6.mp4` (29-09)
     # 24-10 (H63-V2): `_edicion.json[P].entrega` (carpeta) manda; si no, la ficha mostraba la ruta de la V1 en una re-edición
     ent = (ecfg.get(P, {}) or {}).get("entrega")
@@ -281,16 +472,24 @@ def main():
     out += ["## Rutas", f"- Pieza: `{tdir / P}`", f"- Entregable: `{ent}`",
             f"- Guión: `{EDIC / gpath}`" if gpath else "- Guión: — no está en `_edicion.json`", ""]
     # guión
+    bl = None
     if gpath and (EDIC / gpath).exists():
         bl, hook, decl = bloques((EDIC / gpath).read_text(encoding="utf-8"), n)
         if bl is None:
             out += [f"## Guión — no encontré la sección `## {n} ·`", ""]
         else:
-            out += [f"## Guión ({len(bl)} bloques)", f"- **TEXTO HOOK del cliente (cartel verbatim):** {hook}" if hook
-                    else "- TEXTO HOOK del cliente: — no trae → SIN cartel, salvo que el doc de la tanda o Leandro lo pidan (regla del cartel obligatorio derogada 28-09)"]
+            out += [f"## Guión ({len(bl)} bloques)", "- **Cartel:** " + linea_cartel(ecfg, P, hook)]
             out += [f"- {d}" for d in decl] + [f"{i+1}. `[{e}]` {t}" for i, (e, t) in enumerate(bl)] + [""]
-    # spec
-    spec = next(iter(sorted((EDIC / "guiones" / T).glob("_bloques-*.json"))), None) if (EDIC / "guiones" / T).exists() else None
+    # spec — 03-11: la carpeta de guiones puede llevar el TIPO (H29 → guiones/H29-REF): tanda_nombre.guiones_dir
+    if str(EDIC / "scripts" / "comun") not in sys.path:
+        sys.path.append(str(EDIC / "scripts" / "comun"))
+    import tanda_nombre as _TN
+    gdir = _TN.guiones_dir(T)
+    spec = next(iter(sorted(gdir.glob("_bloques-*.json"))), None) if gdir.exists() else None
+    if spec is None and gpath and (EDIC / gpath).parent.exists():
+        # 11-11: `guiones/H72-LEAN/` con sólo `_raw/` (planos de las VO) tapaba el spec de `guiones/H72/`
+        # → se busca también en la carpeta del guión de la pieza.
+        spec = next(iter(sorted((EDIC / gpath).parent.glob("_bloques-*.json"))), None)
     if spec:
         sj = json.loads(spec.read_text(encoding="utf-8"))
         cr = (sj.get("creativos") or {}).get(str(n), {})
@@ -342,6 +541,14 @@ def main():
                    "archivos: ¿es el material de esta pieza? Copiarla adentro de la tanda antes de editar." if suelta.exists() else ""))
     else:
         raiz = sorted(f.name for f in pdir.iterdir() if f.is_file() and f.suffix.lower() in MEDIA)
+        # 12-11 (H74 ad6 «espera 5 … hay 19 … SOBRAN 14»): las TOMAS a-roll de Flow caen en la raíz con el id de su
+        # bloque (`c6-DOLOR__v1`; `scripts/flow/flow_ids.ids_bloques` + `es_id`, los mismos que mapear_pieza) → no son b-roll.
+        tomas = []
+        if bl:
+            sys.path.insert(0, str(EDIC / "scripts" / "flow"))
+            import flow_ids as _fid
+            _ids = _fid.ids_bloques(n, [e for e, _t in bl])
+            tomas = [f for f in raiz if any(_fid.es_id(Path(f).stem, i) for i in _ids)]
         bdir = next((d for d in (pdir / "b-roll", pdir / "broll") if d.exists()), None)
         bfiles = sorted(f.name for f in bdir.iterdir() if f.suffix.lower() in MEDIA) if bdir else []
         out.append(f"- En `{P}/`: {len(raiz)} archivo(s)" + (": " + " · ".join(raiz) if raiz else ""))
@@ -349,7 +556,9 @@ def main():
             out.append(f"- En `{P}/b-roll/`: {len(bfiles)} archivo(s)" + (": " + " · ".join(bfiles) if bfiles else ""))
         # b-roll suelto en la RAÍZ (R69 ad3 04-10: Leandro deja el b-roll en la raíz y el a-roll en `a-roll/`)
         # cuenta también; los planos «DEL BANCO (no se genera)» del doc no llegan como archivo.
-        hay = len(bfiles) + (len(raiz) if not bfiles else 0)
+        if tomas:
+            out.append(f"- De esos, {len(tomas)} son TOMAS a-roll (id de bloque `{Path(tomas[0]).stem}`…): no cuentan como b-roll.")
+        hay = len(bfiles) + (len(raiz) - len(tomas) if not bfiles else 0)
         if esperados and hay != esperados:
             out.append(f"- ⛔ **El spec espera {esperados} b-roll y hay {hay}** ({len(bfiles)} en `b-roll/` + {hay - len(bfiles)} en la raíz): "
                        f"{'FALTAN ' + str(esperados - hay) if hay < esperados else 'SOBRAN ' + str(hay - esperados)} — descontar antes los planos "
@@ -380,15 +589,13 @@ def main():
             out += ["## ESTRUCTURA DE LA REFERENCIA", f"- ⛔ no se pudo armar ({type(ex).__name__}: {ex}) → "
                     f"`python scripts/verificar/estructura_referencia.py {T} {ref} --pieza {P}` y avisar", ""]
     es_vo = bool(re.search(r"VO sobre b-roll|VO SOBRE B-ROLL", json.dumps(cr, ensure_ascii=False)))
-    # pieza SIN VOZ (slideshow de textos, 05-10): misma señal que `prellenar_edicion.py`
-    sin_voz = bool((ecfg.get(P) or {}).get("sin_voz"))
-    if not sin_voz and gpath and (EDIC / gpath).exists():
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        try:
-            from prellenar_edicion import es_sin_voz as _esv
-            sin_voz = _esv((EDIC / gpath).read_text(encoding="utf-8"), n)
-        except Exception:  # noqa: BLE001
-            pass
+    # pieza SIN VOZ (slideshow de textos, 05-10): 12-11 UNA condición = `comun/tipo_pieza.sin_voz` (la de editar.py y el cierre)
+    try:
+        sys.path.insert(0, str(EDIC / "scripts"))
+        from comun.tipo_pieza import sin_voz as _sin_voz
+        sin_voz = _sin_voz(ecfg, P)
+    except Exception:  # noqa: BLE001
+        sin_voz = bool((ecfg.get(P) or {}).get("sin_voz"))
     # edición y alternancias
     out += ["## Edición: lo que ya usaron las otras piezas (para ALTERNAR)"]
     d = ecfg.get("_default", {})
@@ -416,7 +623,25 @@ def main():
     reglas = REGLAS.replace(MUSICA_REGLA, MUSICA_SUELTO.format(tf=_tf)) if _tf else REGLAS
     if _tf == "cuerpo":
         reglas += "\n" + HUECO_CUERPO
+    # 16-11 (Leandro, H77 ad6): RÉPLICA de una ref PAUSADA → el aparte es la pausa de SU ref (el mismo valor que usan el motor
+    # y `aire_bloques`: `comun/costura.py`), no el 0,185 de la línea de arriba.
+    if str(EDIC / "scripts" / "comun") not in sys.path:
+        sys.path.append(str(EDIC / "scripts" / "comun"))
+    import costura as _COS
+    _pr = _COS.pausas_ref(tdir / P / "edit")
+    if _pr:
+        reglas += "\n- **Costura de ESTA pieza:** " + _COS.linea(_pr) + " — lo hace el motor solo; la toma que no trae la pausa NO se estira (queda anotada en `timeline.json` `takes[].pausas_ref`)."
+    # 18-11 (H77: 19 % del costo del editor en leer docs): los NÚMEROS de ESTA pieza en la ficha, con las funciones que ya
+    # deciden (`ref_de` = resolvedor compartido, `estructura_referencia`, `fx_default`, `anclar_broll.dur_ffprobe`)
+    ref_p = ref_de(tdir, P, cr)
+    try:
+        M = medir_ref(T, P, tdir, ref_p) if ref_p else None
+    except Exception as ex:  # noqa: BLE001
+        M = None
+        print(f"  ⚠ estructura de la ref {ref_p} no se pudo medir ({type(ex).__name__}: {ex})")
+    reglas += "\n" + linea_cortes(ref_p, M) + "\n" + linea_sub(T, P, ecfg)
     out += ["## Reglas con números (vigentes)", reglas, ""]
+    i_reglas = len(out) - 2
     # ⛔ Pieza ya COMPUESTA (split/PIP): `editar.py` entero re-corre job+build y pisa la composición (29-09, FOUNDER).
     comp = tdir / P / "edit" / "_compose" / "compuesto_sin_texto.mp4"
     if comp.exists():
@@ -425,7 +650,9 @@ def main():
                 "actual (si no es ya el compuesto: comparar tamaño); después copiá el compuesto sobre `edit/av_nosubs.mp4`.",
                 "- Borrá `edit/_cabeza_cuello.json` y `edit/_rasgos_cara.json` (medidos sin componer).",
                 f"- Sólo `python editar.py {T} {P} --desde subs --seguir` y `--solo cierre`. Rojos falsos esperables en compuesto: "
-                "`aire_bloques` (spine no mapea), `qa_caption_face`/`capa_vs_persona` con presets — ver IMPREVISTOS.", ""]
+                "`aire_bloques` «spine NO mapea» (el spine es del video sin componer → se declara) · `qa_caption_face`/`capa_vs_persona` "
+                "con presets (encodes distintos: medir el insert con rembg sobre `compuesto_sin_texto.mp4`). Otro rojo → "
+                "`grep -n -i \"<control>\" IMPREVISTOS.md`.", ""]
     if sin_voz:
         # ⛔ PIEZA SIN VOZ (05-10, R70/R71: el coordinador corrigió lo mismo a mano en 12 piezas). Ruta real medida.
         m_end = re.search(r"endcard (\d+[,.]\d+) s", texto_ref, re.I)
@@ -434,14 +661,20 @@ def main():
             l_end = float(m_end.group(1).replace(",", "."))
         elif m_rng:
             l_end = float(m_rng.group(2).replace(",", ".")) - float(m_rng.group(1).replace(",", "."))
+        elif M and M[1]["placas"]:
+            l_end = M[1]["placas"][0]["t1"] - M[1]["placas"][0]["t0"]
         else:
             l_end = 0.0
-        vel_txt = (f"`\"velocidad\": {6.0 / l_end:.3f}` (= 6,00 / {l_end:.2f} s de la endcard de la ref, calculado con los tiempos de la ficha)"
-                   if l_end else "`\"velocidad\"` = 6,00 / largo de la endcard de la ref (la ficha no trae el largo: medirlo con `ffprobe` sobre la ref)")
+        # 18-11: el largo de la reciclada MEDIDO (antes «6,00» fijo y, sin endcard en la ref, «medirlo con ffprobe»)
+        from anclar_broll import dur_ffprobe
+        END_REC = "C:/Users/user/Downloads/R68/ad7/animar_endcard_20261004005542.mp4"
+        l_rec = dur_ffprobe(END_REC) or 0.0
+        vel_txt = (f"`\"velocidad\": {l_rec / l_end:.3f}` (= {l_rec:.2f} / {l_end:.2f} s de la endcard de la ref, calculado con los tiempos de la ficha)"
+                   if l_end and l_rec else "velocidad 1 (sin `\"velocidad\"`: la ref no tiene ENDCARD medida)")
         plantillas = [f"`{x.relative_to(DL)}`" for x in sorted(tdir.glob("*/slideshow.json")) if x.parent.name != P][:4]
         reus = {}
         try:
-            reus = json.loads((tdir / "_referencias" / "_analisis" / "_reusadas.json").read_text(encoding="utf-8")).get(ref or "", {})
+            reus = json.loads((tdir / "_referencias" / "_analisis" / "_reusadas.json").read_text(encoding="utf-8")).get(ref or ref_p or "", {})
         except Exception:  # noqa: BLE001
             pass
         orig = ""
@@ -455,10 +688,11 @@ def main():
                 f"({', '.join(plantillas) if plantillas else 'ninguno todavía'}){orig}. Claves: `fuente`/`tam`/`contorno`/`sombra`, `planos` (`id`, `clip`, `ss`, `dur`, `velocidad`, `foco_y`), `textos` (`texto`, `planos`, `y`), `music`.",
                 f"2. **Mapa clip → plano por el ORDEN del sello de fecha del nombre** (`…_AAAAMMDDhhmmss.mp4`: el generador los emite en el orden de los planos); "
                 "`python scripts/verificar/leer_frames.py --local` sólo para el par dudoso (p. ej. dos planos parecidos), UNA llamada.",
-                f"3. Endcard reciclada: `C:/Users/user/Downloads/R68/ad7/animar_endcard_20261004005542.mp4` (6,00 s) con {vel_txt}; `dur` del plano = largo de la endcard de la ref.",
+                f"3. Endcard reciclada: `{END_REC}` = **{_f2(l_rec)} s** (ffprobe) con {vel_txt}; `dur` del plano = "
+                + (f"{_f2(l_end)} s (la endcard de la ref)." if l_end else f"{_f2(l_rec)} s."),
                 f"4. **Medir la cabeza de cada plano con texto ANTES de quemar:** render con `\"textos\": []` y `python scripts/verificar/capa_vs_persona.py <con_texto> <sin_texto>`; el texto va donde hay espacio (`y` por plano), nunca sobre cabeza/cuello.",
                 f"5. Música: `\"music\"` de la pieza en `_edicion.json` (`prellenar_edicion.py` la saca de `REFERENCIA:`, de preferencia `-sin-aroll.wav`).",
-                f"6. Cierre: `python editar.py {T} {P} --solo cierre` (sin voz: `_cierre_orden`/`_cierre_subs` ya aceptados en `_edicion.json`). Corrección de textos: `slideshow_sin_voz.py … --solo texto`.", ""]
+                f"6. Cierre: `python editar.py {T} {P} --solo cierre` (sin voz: el cierre ya no arma qa_build/qa_subs/qa_final_video — `comun/tipo_pieza.sin_voz`; nada que declarar). Corrección de textos: `slideshow_sin_voz.py … --solo texto`.", ""]
     elif es_vo:
         # ⛔ VO SOBRE B-ROLL (01-10, R68-ad2): la ruta a-roll no aplica (`mapear_pieza` da FALTA en todo, `editar.py`
         # entero corre `build.py`). Ruta medida en R68-ad2 (37 min); antes cada agente la re-descubría.
@@ -473,7 +707,8 @@ def main():
                 "`\"sub_zonas\": [[desde, hasta, y]]` (sub arriba sobre el endcard) · `\"music_pedido\"` si Leandro trajo OTRA música (apaga el aviso de MÚSICA) · `\"silueta_fuerza\"` (0,0-1,0; 1,0 = sombra completa, un valor >1 queda igual a 1,0) si `qa_subs` lo pide.",
                 f"4. **UN comando:** `python editar.py {T} {P} --seguir` (con `storyboard.json` hace job mínimo → build_av → aire_bloques --vo → subs + zonas → "
                 "rótulos + cartel → fx → qa_final → cierre; R68-ad2 piloto: 100 s hasta fx). Rojo → arreglar y `--desde <paso>`.",
-                "5. Informe al coordinador (cola e historial los escribe él si hay agentes en paralelo); imprevistos a `IMPREVISTOS.md`.", ""]
+                f"5. `{P}/_INFORME.json` + `python scripts/estado/cola_actualizar.py {T}` (la cola y el historial los escribe ese script: "
+                "`_HISTORIAL.md` no se toca a mano); imprevistos: fila en `IMPREVISTOS.md` (`grep` antes).", ""]
     else:
         out += ["## Comandos (en este orden)",
                 f"1. `python scripts/verificar/mapear_pieza.py {T} {P}` → si dice FALTA, PARAR y reportar.",
@@ -481,7 +716,8 @@ def main():
                 f"   B-roll en PANTALLA DIVIDIDA (franja de abajo) → job con `inserts` vacío + `{P}/edit/split.json` (ejemplo `Downloads/R68/ad1/edit/split.json`): "
                 "el paso `build` corre solo `split_aroll.py --job` después del build (también en cada `--desde build`); `capa_vs_persona` sobre split: `--sin-caja 0,<costura>,1080,1920`.",
                 f"3. `python editar.py {T} {P} --solo cierre` → todos los controles en un paso; rojo = no se entrega.",
-                "4. Cola en UNA línea (✅ + duración + ⏱), detalle a `_HISTORIAL.md`, imprevistos (hasta los mínimos) a `IMPREVISTOS.md`.", ""]
+                f"4. `{P}/_INFORME.json` + `python scripts/estado/cola_actualizar.py {T}` (la cola y el historial los escribe ese script: "
+                "`_HISTORIAL.md` no se toca a mano); imprevistos, hasta los mínimos: fila en `IMPREVISTOS.md` (`grep` antes).", ""]
     marca = "## DECISIONES DEL COORDINADOR"
     cab = marca + " (lo nuevo de esta pieza — manda sobre todo lo de arriba)"
     real = tdir / P / "_FICHA.md"
@@ -500,6 +736,7 @@ def main():
             coord = "\n".join(l for l in cuerpo.strip("\n").splitlines() if l.strip() != PLACEHOLDER).strip()
             if coord:
                 print("  (DECISIONES DEL COORDINADOR conservadas de la ficha anterior)")
+    out[i_reglas] += "\n" + linea_endcard(tdir, P, M, coord)
     auto = decisiones_auto(T, P, tdir, cr, ecfg) if a.decisiones_auto else viejo_auto
     if auto and not coord:
         coord = "- CRITERIO (Opus): …"

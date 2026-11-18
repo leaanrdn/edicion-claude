@@ -291,8 +291,9 @@ def main(argv):
     # 5.0 · NOMBRE = ID (06-10, `scripts/flow/`): un clip que se llama EXACTAMENTE `<id>` o `<id>__vK`
     # (`flow_ids.id_aroll(n, etiqueta)`, p. ej. `c3-DOLOR-1-2`) va directo a su bloque, antes del heurístico por
     # diálogo. Los clips viejos (`Man_discussing_…_2026….mp4`) no cumplen y siguen por el heurístico de siempre.
+    ids_bl = _fid.ids_bloques(n, [lab for lab, _ in bls])  # 11-11: etiqueta repetida → `-B<k>` (H72 ad7)
     for j, (lab, _txt) in enumerate(bls):
-        id_ = _fid.id_aroll(n, lab)
+        id_ = ids_bl[j]
         hits = sorted((i for i, (p, _) in enumerate(filas) if _fid.es_id(p.stem, id_)),
                       key=lambda i: (_fid.separar_variante(filas[i][0].stem)[1] is not None,
                                      _fid.separar_variante(filas[i][0].stem)[1] or 0))

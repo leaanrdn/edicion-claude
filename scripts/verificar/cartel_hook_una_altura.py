@@ -203,11 +203,13 @@ def medir_video(edit, d0, d1, tol_y, tol_x, excluir=()):
         return [], ["video: sin final_txt.mp4/final.mp4 (sólo config)"]
     import numpy as np
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from sub_vs_cabeza_pip import leer_video
+    from sub_vs_cabeza_pip import iter_video
     paso = 0.25
     n = max(1, int(round((d1 - d0) / paso)))
-    A = leer_video(con, W, H, d0, paso, n, gris=True)
-    B = leer_video(sin, W, H, d0, paso, n, gris=True)
+    # 16-11 (HERRAMIENTA A1, test_cartel_hook_color.py): diferencia MÁXIMA POR CANAL (RGB), no en gris. En gris una CAJA DE COLOR
+    # con el gris del fondo desaparecía y la caja medida pasaba a ser la de las letras: H72-LEAN ad7 naranja #F5821F sobre beige
+    # Δy 28 (falso rojo ×2), H71-LEAN ad6 roja Δ24-25; y un salto real de esa caja daba OK. En streaming (RGB = 3× memoria).
+    pares = zip(iter_video(con, W, H, d0, paso, n), iter_video(sin, W, H, d0, paso, n))
     cajas = []
     excluir = set(excluir or ())
     fr_ev = franjas_eventual(sorted(excluir))
@@ -223,13 +225,13 @@ def medir_video(edit, d0, d1, tol_y, tol_x, excluir=()):
             arranques = [float(f["t0"]) for p in _scs for f in (_j0.loads(p.read_text(encoding="utf-8")).get("fases") or []) if f.get("t0") is not None]
     except Exception:
         pass
-    for i in range(min(len(A), len(B))):
+    for i, (fa, fb) in enumerate(pares):
         t = d0 + i * paso
         if t < d0 + 0.4 or t > d1 - 0.4:
             continue
         if any(s + 0.01 < t < s + 0.4 + 0.01 for s in arranques):
             continue
-        d = np.abs(A[i].astype(np.int16) - B[i].astype(np.int16)) > umbral
+        d = np.abs(fa.astype(np.int16) - fb.astype(np.int16)).max(axis=2) > umbral
         for (e0, e1, y0, y1) in fr_ev:            # 30-10: el eventual activo no es parte de la caja del cartel
             if e0 <= t <= e1:
                 guarda = d[y0:y1].copy()

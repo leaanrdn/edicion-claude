@@ -444,7 +444,9 @@ def armar(T, P, quiet=False):
     if not W:
         return None, log + [f"⛔ falta la transcripción `{tr}` → `python scripts/audio/transcribir_vo.py {pdir} {vo.name}`"], viejo
     gmd = ep.get("guion") or ed.get("guion")
-    musica = ep.get("music") or leer_json(tdir / "_referencias" / "_musica.json").get("piezas", {}).get(P)
+    # 16-11: "music": "" de la pieza = sin música (gana, como en editar.Cfg.get); ref PARCIAL → "" (Leandro, H77)
+    from comun import musica_ref_pendiente as MRP
+    musica = ep["music"] if "music" in ep else MRP.piezas_musica(leer_json(tdir / "_referencias" / "_musica.json")).get(P)
     clips, md = plan_de(T, n)
     archivos = media_de(pdir)
     beats, avisos = [], []

@@ -9,6 +9,9 @@ Corte. Dale, mandale mecha.»). `build.py` sólo aplica la lógica del ancla cua
 ÚLTIMA palabra transcrita — con un ad-lib detrás, `corte_s` queda en None, el VAD analiza el clip
 entero y el improvisado se cuela en el corte final.
 
+12-11 (H74 ad3): QUÉ es ancla lo decide `scripts/comun/ancla.py` (una regla para todos). La lista vieja de acá
+contaba «corta»/«cortó» en cualquier lado y truncaba «…la zona se queda corta y te avisa con ese ruido» en «corta».
+
 Arreglo: recortar el transcript en el ancla. Así `build.py` vuelve a ver «corte» como última
 palabra, corta en el hueco previo y el ad-lib queda afuera. No se toca el video.
 """
@@ -16,14 +19,11 @@ import json, re, sys, unicodedata
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+_SCRIPTS = Path(__file__).resolve().parent / "scripts"
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+from comun.ancla import indices_ancla  # noqa: E402  (12-11: UNA regla del ancla)
 RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-ANCLA = ("corte", "corté", "córte", "cortá", "corta", "corto", "cortó", "curte", "korte")
-
-
-def es_ancla(t):
-    t = unicodedata.normalize("NFD", t.lower())
-    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    return re.sub(r"[^\wáéíóú]", "", t) in ("corte", "corta", "corto", "curte", "korte")
 
 
 # acepta la carpeta del PROYECTO (la que tiene los adN) o un adN suelto. Pasarle el adN y que
@@ -37,7 +37,7 @@ tocados = 0
 for tj in objetivos:
     j = json.loads(tj.read_text(encoding="utf-8"))
     ws = j.get("words", [])
-    idx = [i for i, w in enumerate(ws) if es_ancla(w.get("text", ""))]
+    idx = indices_ancla(ws)
     if not idx or idx[-1] == len(ws) - 1:
         continue                                   # sin ancla, o el ancla ya cierra el clip
     corte = idx[-1]

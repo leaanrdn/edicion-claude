@@ -209,7 +209,7 @@ def armar(T, tipo=None, anterior=None, tipografias=False, forzar=False):
         rc = CAT["recetas"][r]
         pool = CAT["rotacion_animacion_apertura"] if rc["sub"] == "apertura" else CAT["rotacion_animacion_libre"]
         cpool = CAT["rotacion_cartel"]
-        cartel = {"nunca": "SIN", "mayuscula_sin_sub": "MAYUSCULA"}.get(rc["cartel"])
+        cartel = {"mayuscula_sin_sub": "MAYUSCULA"}.get(rc["cartel"])          # 12-11: ninguna receta es SIN (29-10)
         anim = None
         for k in range(len(pool)):                                # primera animacion que no repite combinacion
             a = pool[(ia + k) % len(pool)]
@@ -246,6 +246,17 @@ def armar(T, tipo=None, anterior=None, tipografias=False, forzar=False):
 
 
 # ---------------------------------------------------------------- --validar
+def rojos_cartel(n, r, rc, c):
+    """Rojos del cartel de UN video (12-11, Leandro «cambialo»: manda SUBS-CARTELES-OVERLAYS § 29-10 20:2x, cartel en
+    TODOS los videos; las recetas A/C/D/FA ya no son «nunca»). Lo usa `validar`; test: test_plan_cartel_siempre.py."""
+    out = []
+    if c in ("SIN", ""):
+        out.append(f"{n}: sin cartel — la regla 29-10 pide cartel/texto estático en TODOS los videos (receta {r})")
+    elif rc["cartel"] == "mayuscula_sin_sub" and c != "MAYUSCULA":
+        out.append(f"{n}: la receta {r} es cartel MAYUSCULA")
+    return out
+
+
 def validar(T, quiet=False):
     tdir = resolver(T)
     path = plan_path(tdir)
@@ -319,6 +330,8 @@ def validar(T, quiet=False):
         if re.search(r"[+,/]", v["animacion"]):
             rojos.append(f"{n}: UNA sola animacion de sub por video")
         dest = v["destacados"] or "NINGUNO"
+        if an and str(CAT["animaciones"].get(an, {}).get("edicion", {}).get("estilo")) == "caja":   # k-bold SÍ (Leandro 11-11)
+            rojos.append(f"{n}: {an} lleva FONDO detrás del sub — prohibido desde 11-11 (Leandro: «no nos manejamos más con subtítulos con fondo»)")
         if fam in ("karaoke", "kbold"):
             if dest != "NINGUNO":
                 rojos.append(f"{n}: {an} (karaoke/k-bold) no lleva destacados ni textos eventuales")
@@ -327,13 +340,7 @@ def validar(T, quiet=False):
         if rc["texto_eventual"] and dest == "NINGUNO" and r == "FC":
             avisos.append(f"{n}: FC sin destacados")
         c = v["cartel"]
-        pol = rc["cartel"]
-        if pol == "nunca" and c not in ("SIN", ""):
-            rojos.append(f"{n}: la receta {r} es SIN cartel")
-        if pol in ("3s", "mayuscula_sin_sub") and c in ("SIN", ""):
-            rojos.append(f"{n}: la receta {r} lleva cartel")
-        if pol == "mayuscula_sin_sub" and c != "MAYUSCULA":
-            rojos.append(f"{n}: la receta {r} es cartel MAYUSCULA")
+        rojos += rojos_cartel(n, r, rc, c)
         if c and c != "SIN" and c == ult_cartel:
             rojos.append(f"{n}: mismo estilo de cartel ({c}) que el video anterior")
         if c and c != "SIN":

@@ -49,6 +49,7 @@ EDIC = AQUI.parent.parent
 DL = EDIC.parent
 sys.path.insert(0, str(AQUI))
 import presets_texto as PT  # noqa: E402
+import numeros_es as _N  # noqa: E402  (14-11: LA regla de números de subs.py; presets_texto ya puso la skill en el path)
 
 ANCHO = 0.795                         # centrado: 540 + 0,795·540 = 969 (+8 de halo ≤ 980)
 SAFE = (0, 0, 1080, 1920)             # 22-10 noche: zona segura FUERA (T1) = bordes del cuadro; x0 ≥, y0 ≥, x1 ≤, y1 ≤ (px 1080×1920)
@@ -112,10 +113,9 @@ def std_spec(sp):
     return sp
 
 
-NUM = {"dos": "2", "tres": "3", "cuatro": "4", "cinco": "5", "seis": "6", "siete": "7", "ocho": "8", "nueve": "9",
-       "diez": "10", "once": "11", "doce": "12", "trece": "13", "catorce": "14", "quince": "15", "dieciseis": "16",
-       "dieciséis": "16", "veinte": "20", "treinta": "30", "cuarenta": "40", "cincuenta": "50", "sesenta": "60",
-       "setenta": "70", "ochenta": "80", "noventa": "90"}   # = subs.py (el disp que recibe el preset)
+# 14-11: era una COPIA palabra por palabra de la tabla de subs.py (sin centenas: «ochocientos» quedaba en palabras);
+# ahora es LA tabla (numeros_es.NUM). Copia vieja: _backup-motor/2026-11-14-numeros/ugc_dinamico.py
+NUM = _N.NUM   # = subs.py (el disp que recibe el preset)
 PESO = {
     "mentra": 10, "gotero": 8, "sublingual": 8, "gotitas": 7, "gotas": 7, "lengua": 8,
     "microcirculacion": 9, "circulacion": 8, "sangre": 8, "nervio": 8, "celulas": 7, "digestion": 7, "raiz": 7,
@@ -160,6 +160,10 @@ def cargar(T, P, E):
     job = json.loads((E / "job.json").read_text(encoding="utf-8"))
     tl = json.loads((E / "timeline.json").read_text(encoding="utf-8"))
     words = fix_seq(tl["words"], job)
+    # 14-11 = subs.py: los números de varias palabras se funden en UNA en cifra («cinco mil» → «5.000») ANTES de armar
+    # los `desde`/`hasta`; si no, un `desde` «más de cinco» no se encuentra entre las palabras de subs.py («más de 5.000»)
+    words, _ = _N.fundir_palabras(words)
+    words, _ = PT.fundir_ceros(words)   # 18-11 = subs.py: la palabra de duración cero que SÍ se dice va con su vecina
     # 29-09 (FOUNDER ad2): las palabras de un tramo `removed` del job quedan en el timeline con DURACIÓN CERO
     # (colapsadas en el punto del corte); el audio ya no las dice → no son texto. Sólo corridas de ≥ 3 (PT.cortada):
     # una palabra suelta de duración cero es de Whisper y SÍ se dice (ad1 «un»: sin esto se perdía del cartel)
@@ -210,8 +214,7 @@ def disp_de(words, job):
     out = []
     for w in words:
         raw = w["text"].strip(); key = raw.lower().strip('.,¿?¡!:;"“”')
-        if key in NUM: out.append(NUM[key]); continue
-        d = fix.get(key, key)
+        d = _N.a_cifras(fix.get(key, key), sueltas=True)   # 14-11 = subs.py: la salida del fix también en cifra
         if any(p in proper for p in d.split()): d = " ".join(p.capitalize() if p in proper else p for p in d.split())
         out.append(d)
     return out

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "c3-P02-FRASCO-MATE-COCINA",
+  "titulo": "frasco y mate en la mesada de la cocina",
+  "para": "c3 [HOOK]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra sobre la mesada clara de la cocina junto a un mate con yerba y bombilla y un vaso de agua, plano cenital, nadie en cuadro.",
+  "veo": "Handheld shot. The camera drifts closer to the Mentra bottle beside the mate. No dialogue.",
+  "nota": "S15 plano 2 · 1,7-2,9 s · insert inferior sobre el selfie del a-roll · VIDEO. Función en la ref: mostrar el producto del desayuno (caja, frasco y vaso en la mesada) → acá: el frasco y el mate en la mesada (EN PANTALLA del cliente). NOTA DE EDICIÓN: cartel/placa «Día 1» (grande, blanco, 2 renglones con «Mentra», arriba a la derecha, ~0,8-2,8 s, estático) sobre el selfie, como en la ref. Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P05-MEDICO-ENCOGE-HOMBROS",
+  "titulo": "médico se encoge de hombros en su consultorio",
+  "para": "c3 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 50 años, médico con guardapolvo blanco, sentado en su consultorio, se encoge de hombros con las palmas hacia arriba; mira a cámara, tranquilo y distante. no text.",
+  "veo": "Handheld POV. The doctor shrugs and opens his palms as if saying get used to it. No dialogue.",
+  "nota": "S15 plano 5 · 7,2-8,5 s · pantalla completa · VIDEO. Función en la ref: la gente de afuera que le recomendó (recuerdo de quién se lo dijo, POV movido) → acá: quien le dice «te tenés que acostumbrar, es por la edad» (el médico). POV."
+ },
+ {
+  "id": "c3-P06-HERMANO-RESTA-IMPORTANCIA",
+  "titulo": "hombre de perfil resta importancia con la mano",
+  "para": "c3 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 60 años sentado a la mesa de la cocina de su casa, de perfil, mueve la mano restándole importancia; no mira a cámara, tranquilo. no text.",
+  "veo": "Handheld shot. He waves a hand dismissively and shakes his head slowly. No dialogue.",
+  "nota": "S15 plano 6 · 8,5-9,4 s · pantalla completa · VIDEO. Función en la ref: otra persona, de perfil, que entra al relato (el que le recomendó, en la calle, al teléfono) → acá: otro de los que le dicen «es la edad, acostumbrate». Calle → cocina (sin calle)."
+ },
+ {
+  "id": "c3-P09-RADIO-PATIO-MANOS",
+  "titulo": "manos sobre la perilla de la radio en el patio",
+  "para": "c3 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sentado en el patio sobre la perilla de una radio vieja en la mesa, la radio todavía prendida; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld shot. His fingers turn the knob and switch the radio off. No dialogue.",
+  "nota": "S15 plano 9 · 12,3-14,1 s · pantalla completa · VIDEO. Función en la ref: el hábito que ya no necesita (el segundo café, macro) → acá: la radio de la mesa del patio que ya no hace falta prender (TOMA del cliente: radio en la mesa). Entra en «Probé dormir con la radio prendida…». Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P11-MANOS-ESCRIBIENDO-CELULAR",
+  "titulo": "manos escriben en el celular",
+  "para": "c3 [PRODUCTO 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de hombre sentado a una mesa escribiendo en el celular con los dos pulgares, una libreta al lado; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld POV. His thumbs type a message on the phone. No dialogue.",
+  "nota": "S15 plano 11 · 14,8-16,8 s · pantalla completa · VIDEO. Función en la ref: él le escribe al conocido (manos con el celular) → acá: le escribe a su amigo del club antes de la captura del chat. Va justo antes de la card del chat."
+ },
+ {
+  "id": "c3-P14-3D-CAPILAR-OIDO",
+  "titulo": "3D capilar del oído con sangre que fluye",
+  "para": "c3 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: capilar diminuto del oído interno que se ensancha mientras glóbulos rojos fluyen por dentro, fondo oscuro, no text.",
+  "veo": "Push in. Red blood cells flow faster through the widening vessel. No dialogue.",
+  "nota": "S15 plano 14 · 22,6-24,2 s · pantalla completa · VIDEO. Función en la ref: la explicación del mecanismo (moléculas 3D, enzimas) → acá: «el ginkgo hace que le llegue más sangre al oído». Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P15-3D-CABEZA-FLUJO",
+  "titulo": "3D cabeza translúcida con flujo hacia el oído",
+  "para": "c3 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza humana de perfil translúcida azul, una red de vasos cian converge en el oído y lo ilumina, fondo oscuro, no text.",
+  "veo": "Push in. Cyan streams travel through the head toward the ear, which glows brighter. No dialogue.",
+  "nota": "S15 plano 15 · 24,2-25,7 s · pantalla completa · VIDEO. Función en la ref: el mecanismo sobre el cuerpo entero (silueta con puntos rojos) → acá: la sangre llegando al oído. Distinto del P14 (otro plano del cuerpo, otro color, otro movimiento)."
+ },
+ {
+  "id": "c3-P16-GINKGO-HOJAS-MANOS",
+  "titulo": "manos tocan hojas de ginkgo",
+  "para": "c3 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre apoyadas sobre hojas verdes en forma de abanico de un ginkgo en su patio; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Handheld shot. His fingers gently turn a ginkgo leaf toward the light. No dialogue.",
+  "nota": "S15 plano 16 · 25,7-26,9 s · pantalla completa · VIDEO. Función en la ref: insert de manos con el ingrediente/acción (energía) → acá: el ginkgo biloba que nombra el texto, la hoja real. Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P18-HOMBRE-CAMINA-PASILLO",
+  "titulo": "hombre camina tranquilo por el pasillo",
+  "para": "c3 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 56 años caminando de frente por el pasillo de su casa, relajado, camisa celeste; no mira a cámara, tranquilo. no text.",
+  "veo": "Tracking shot. He walks calmly down the hallway toward the camera. No dialogue.",
+  "nota": "S15 plano 18 · 28,7-30,6 s · pantalla completa · VIDEO. Función en la ref: lo que vuelve primero, alguien corriendo contento (POV, split) → acá: «ese ruido molesto se va bajando», alivio, alguien caminando tranquilo (Gonza: «B-roll de alguien caminando tranquilo»). Playa → pasillo de la casa. La ref lo arma en split horizontal: en edición va a pantalla completa (ver CHOQUES)."
+ },
+ {
+  "id": "c3-P19-ALIVIO-GALERIA",
+  "titulo": "hombre respira hondo con los brazos arriba",
+  "para": "c3 [PRODUCTO 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 56 años de espaldas en la galería de su casa, los brazos bajos, a punto de estirarlos hacia arriba; no mira a cámara, aliviado y sereno. Buzo gris. no text.",
+  "veo": "Handheld shot. He raises his arms and takes a deep breath. No dialogue.",
+  "nota": "S15 plano 19 · 30,6-32,6 s · pantalla completa · VIDEO. Función en la ref: resultado, alivio con los brazos arriba (atardecer en la playa) → acá: alivio de que baje el ruido. Playa → galería techada. Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P23-FRASCO-ETIQUETA-MANOS",
+  "titulo": "manos giran el frasco con la etiqueta a cámara",
+  "para": "c3 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up manos de hombre sosteniendo el frasco de gotero Mentra con la etiqueta hacia cámara sobre la mesada de la cocina, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld shot. His hand slowly turns the Mentra bottle so the label faces the camera. No dialogue.",
+  "nota": "S15 plano 23 · 37,5-39,2 s · pantalla completa · VIDEO. Función en la ref: frasco en mano, primer plano del producto → acá: el frasco en mano al ofrecer la garantía. Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P34-FRASCO-PALMA-TORSO",
+  "titulo": "torso de hombre con el frasco en la palma",
+  "para": "c3 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up de torso de hombre sin la cara, camisa verde y cadena, en la cocina, sosteniendo el frasco de gotero Mentra en la palma, el frasco llena medio cuadro; no mira a cámara, sereno.",
+  "veo": "Handheld shot. His other hand reaches in and holds the Mentra bottle steady. No dialogue.",
+  "nota": "S15 plano 34 · 62,8-64,2 s · pantalla completa · VIDEO. Función en la ref: producto en la mano de alguien (cápsulas en la palma) → acá: frasco en uso/en mano, cara fuera de cuadro. Distinto del P23 (otro encuadre y ropa)."
+ },
+ {
+  "id": "c3-P35-RIEGA-PLANTAS-PATIO",
+  "titulo": "hombre de espaldas riega las plantas del patio",
+  "para": "c3 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 56 años de espaldas riega las plantas del patio con una regadera, relajado y sereno; no mira a cámara. Buzo gris. no text.",
+  "veo": "Handheld shot. He tilts the watering can slowly over the plants. No dialogue.",
+  "nota": "S15 plano 35 · 64,2-65,1 s · pantalla completa · VIDEO. Función en la ref: energía de la rutina (saltando la soga, de espaldas) → acá: «el pitido me aflojó», vida cotidiana con calma. Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P36-HOMBRE-SONRIE-HALL",
+  "titulo": "hombre sonriente de perfil en el hall",
+  "para": "c3 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de hombre argentino 56 años de pie en el hall techado de su edificio, de perfil, sonriendo mirando hacia adelante; no mira a cámara, contento. Campera negra. no text.",
+  "veo": "Handheld shot. He turns his face and smiles toward the light. No dialogue.",
+  "nota": "S15 plano 36 · 65,1-65,8 s · pantalla completa · VIDEO. Función en la ref: la cara mejora (insert, cara de perfil en la calle) → acá: el rostro tranquilo cuando el pitido aflojó. Calle → hall techado. Clip ≤1,5 s."
+ },
+ {
+  "id": "c3-P37-TERRAZA-VASO-SONRISA",
+  "titulo": "hombre sonríe en la terraza con un vaso de agua",
+  "para": "c3 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de hombre argentino 56 años de pie en la terraza de su casa con un vaso de agua en la mano, sonriente, mira hacia un costado, camisa negra. no text.",
+  "veo": "Handheld shot. He smiles, glances aside and takes a calm sip of water. No dialogue.",
+  "nota": "S15 plano 37 · 65,8-67,2 s · pantalla completa · VIDEO. Función en la ref: persona contenta, disfrutando (copa en la costa) → acá: se siente bien, vida normal. Costa → terraza de la casa sin calle. Clip ≤2,2 s."
+ },
+ {
+  "id": "c3-P39-FRASCO-MESADA-MATE",
+  "titulo": "frasco en la mesada con el mate",
+  "para": "c3 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra sobre la mesada oscura de la cocina, plano cercano frontal, junto a un mate con bombilla y un termo, nadie en cuadro.",
+  "veo": "Macro static shot. Soft light shifts slowly across the Mentra bottle and the mate. No dialogue.",
+  "nota": "S15 plano 39 · 69,0-72,2 s · pantalla completa · VIDEO. Función en la ref: frasco en la mesada con el mate, cierre de oferta → acá: lo mismo (TOMA del cliente) con «Tocá el link». Distinto del P02 (mesada oscura, termo, frontal, no cenital). Clip ≤2,2 s en edición."
+ }
+]

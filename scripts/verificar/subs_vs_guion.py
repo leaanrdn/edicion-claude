@@ -31,7 +31,8 @@ DE DÓNDE SALE CADA LADO
     audio que el corte dejó pasar, no un error de subtítulo.
 
 LA COMPARACIÓN: minúscula, sin puntuación, sin tildes, número escrito = cifra («sesenta» = «60»,
-«5.000» = «5000»). Tipos: PEGADA (dos del guión en una del sub: «Provémentra» ↔ «Probé Mentra»),
+«5.000» = «5000», y desde el 14-11 también los de VARIAS palabras: «treinta y cuatro» = «34», «cinco mil» =
+«5 .000», «tres por dos» = «3x2», «noventa por ciento» = «90%» — regla única en `numeros_es.py` de la skill). Tipos: PEGADA (dos del guión en una del sub: «Provémentra» ↔ «Probé Mentra»),
 PARTIDA (al revés), SUSTITUCIÓN, FALTA (el guión la dice y el sub no), EXTRA, RELLENO.
 
 QUÉ SE HACE CON CADA UNA
@@ -57,32 +58,23 @@ from _ruta import edit as _edit, tanda as _tanda  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 EDIC = Path(__file__).resolve().parents[2]
 
-# ── números: la MISMA tabla que usa subs.py al quemar (se LEE del archivo: importarlo lo ejecuta)
-NUM = {}
-try:
-    _s = (Path.home() / ".claude" / "skills" / "edicion-aroll" / "subs.py").read_text(encoding="utf-8")
-    for _nm in ("NUM", "MARK"):
-        _m = re.search(rf"^{_nm}\s*=\s*\{{(.*?)\}}", _s, re.S | re.M)
-        if _m:
-            NUM.update(re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', _m.group(1)))
-except Exception:
-    pass
-NUM = {**{"uno": "1", "un": "un", "cien": "100", "mil": "1000", "dieciseis": "16"}, **NUM}
-NUM.pop("un", None)
+# ── números (14-11): LA regla de `numeros_es.py`, la misma con la que `subs.py` quema. Antes se LEÍA la tabla NUM de
+# subs.py con regex, palabra por palabra: «34» contra «treinta y cuatro» daba ROJO y la sugerencia de abajo mandaba a
+# poner `fix: "34": "treinta y cuatro"` → 11 piezas entregadas con el número en palabras (H70-LEAN, H72-LEAN, H73-LEAN).
+# Ahora cada lado se FUNDE (`_N.fundir`: un número de varias palabras = un ítem) y se compara en forma canónica.
+sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "edicion-aroll"))
+import numeros_es as _N  # noqa: E402
 
 
 def pelar(w):
-    """Sólo para COMPARAR: minúscula, sin tildes, sin puntuación, número en cifra."""
-    w = unicodedata.normalize("NFD", w.lower())
-    w = "".join(c for c in w if unicodedata.category(c) != "Mn")
-    w = w.strip(".,¿?¡!:;\"'“”‘’«»…—–-()[]")
-    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", w):
-        w = re.sub(r"[.,]", "", w)
-    return NUM.get(w, w)
+    """Sólo para COMPARAR: minúscula, sin tildes, sin puntuación, número en cifra canónica («cinco mil» = «5.000» =
+    «5 .000» → «5000»). `w` puede ser un ítem fundido de varias palabras."""
+    return " ".join(_N.comparables(w))
 
 
 def palabras(txt):
-    return [p for p in txt.split() if pelar(p)]
+    """Las palabras de un texto, con cada número de varias palabras fundido en un ítem."""
+    return _N.fundir([p for p in txt.split() if pelar(p)])
 
 
 # ────────────────────────────────────────────────────────────────── el SUB (master.ass)
@@ -95,6 +87,7 @@ def leer_ass(ass, fiel=False):
     # los tags con el texto.
     nf = 10
     _lineas = ass.read_text(encoding="utf-8").splitlines()
+    _kbold = any(l.startswith("Dialogue:") and ",KCaja," in l for l in _lineas)   # 11-11: k-bold con caja (karaoke de caja)
     hay_sub = sum(1 for l in _lineas if l.startswith("Dialogue:") and ",Sub," in l) >= 30
     # (11-10, editor de retoques, piloto R74P ad2) `subs.py` SACA el Sub donde pone un preset (`_PID`): ignorar todo Preset
     # con ≥30 Sub dejaba esas palabras sin contar → FALTA. Un Preset cuenta si NINGÚN Sub cubre su tiempo.
@@ -127,6 +120,8 @@ def leer_ass(ass, fiel=False):
         # 0,03 s (FOUNDER-R2-GON ad1/ad2 daban INVISIBLE/EXTRA) → con ≥30 Sub se ignoran todos.
         if f[3].strip() == "Preset" and hay_sub and (fiel or _cubierto(_t(f[1]), _t(f[2]))):
             continue
+        if _kbold and f[3].strip() == "KCaja":
+            continue                        # 11-11 H29 ad7: la capa de la CAJA del k-bold repite el texto del Sub (no es voz)
         if len(f) < nf or "\\p1" in f[-1]:
             continue                        # la caja del title card es un dibujo, no texto
         raw = f[-1]
@@ -136,7 +131,7 @@ def leer_ass(ass, fiel=False):
             continue
         # la palabra RESALTADA del karaoke: la que abre un \1c de color que no es blanco ni negro
         hl = None
-        m = re.search(r"\\1c&H(?!FFFFFF&)(?!000000&)[0-9A-Fa-f]{6}&", raw)
+        m = re.search(r"\\1c&H[0-9A-Fa-f]{6}&" if (_kbold and f[3].strip() == "Sub") else r"\\1c&H(?!FFFFFF&)(?!000000&)[0-9A-Fa-f]{6}&", raw)   # 11-11 k-bold: la activa va en blanco sobre la caja
         if m:
             pre = re.sub(r"\{[^}]*\}", "", raw[:m.start()]).replace("\\N", " ")
             hl = len(pre.split())
@@ -157,7 +152,7 @@ def leer_ass(ass, fiel=False):
         # (08-10, R4-ANG ad2 «más y más y más», sub `palabra`): dos carteles IGUALES seguidos («y más» / «y más») se
         # fundían → FALTA falso. Las capas de UN cartel se SUPERPONEN en el tiempo; el cartel siguiente arranca cuando el
         # anterior termina → sólo se funde si se superpone (o si es un segmento de animación de Preset, que va pegado).
-        if c is not None and c[2] == txt and (sty == "Preset" or st < c[1] - 0.005):
+        if c is not None and c[2] == txt and (sty == "Preset" or st < c[1] - 0.005 or (_kbold and hl is not None and st <= c[1] + 0.005)):   # 11-11 k-bold: eventos por palabra seguidos, no superpuestos
             c[0], c[1] = min(c[0], st), max(c[1], en)
             if hl is not None:
                 c[3].setdefault(hl, st)
@@ -189,7 +184,7 @@ def leer_ass(ass, fiel=False):
         dur = dur or (en - st)
         for k, w in enumerate(txt.split()):
             out.append((w, hls.get(k, st), dur))
-    return [x for x in out if pelar(x[0])]
+    return _N.fundir([x for x in out if pelar(x[0])])   # 14-11: un .ass viejo puede traer «5 mil» en dos palabras
 
 
 # un cartel que dura menos que esto no se llega a leer: el timeline COLAPSÓ sus palabras (en
@@ -265,7 +260,7 @@ def guion_de_pieza(E, md_bl, orden):
                     continue
                 txt, rot = md_bl[sec], sec
                 g = limpiar(j.get("g", ""))
-                if g and [pelar(x) for x in palabras(g)] != [pelar(x) for x in palabras(txt)]:
+                if g and _N.comparables(g) != _N.comparables(txt):
                     avisos.append(f"~ drift job↔guión en [{sec}]: el `g` del take no es el bloque del .md "
                                   f"(se compara contra el .md)")
             else:
@@ -392,6 +387,15 @@ def revisar(tanda_nom, pieza, guion_md, n, fiel=False):
             k = j
         else:
             k += 1
+    # ⛔ NÚMERO EN PALABRAS (14-11, Leandro 11-11 «800, no ochocientos»): subs.py quema la cifra sola (numeros_es); si
+    # igual aparece «cinco mil» / «77 990» / «5000» en el .ass, algo saltó la regla → ROJO acá, no en el ojo de Leandro.
+    # Modo FIEL (ugc-dinámico): los carteles son texto escrito a mano, no se miden por esto.
+    if not fiel:
+        _crudo = [(p, t_) for w, t_, _ in s for p in w.split()]
+        for a_, b_, t_ in _N.grupos([p for p, _ in _crudo], "mostrar"):
+            filas.append((_crudo[a_][1], "—", "NÚMERO", " ".join(p for p, _ in _crudo[a_:b_]),
+                          f"va «{t_}» (subs.py lo quema así solo: ¿un `fix`/estilo lo pisó?)", None, [], []))
+            rojos += 1
     for op, a0, a1, b0, b1 in sm.get_opcodes():
         if op == "equal":
             continue
@@ -433,7 +437,8 @@ def revisar(tanda_nom, pieza, guion_md, n, fiel=False):
               + (f"   ({dec})" if dec else ""))
         if not dec and tipo in ("PEGADA", "PARTIDA", "SUSTITUCIÓN") and len(swl) <= 3:
             k = " ".join(x.lower().strip('.,¿?¡!:;"“”') for x in swl)
-            v = " ".join(x.strip('.,¿?¡!:;"“”«»') for x in gwl).lower()
+            # 14-11: la sugerencia va SIEMPRE con el número en cifra (antes mandaba a escribirlo en palabras)
+            v = _N.a_cifras(" ".join(x.strip('.,¿?¡!:;"“”«»') for x in gwl).lower(), sueltas=True)
             campo = "fix" if len(swl) == 1 else "fix_seq"
             print(f"        → si es Whisper: job `{campo}`: \"{k}\": \"{v}\"  ·  si el clip lo dice así: "
                   f"declarar en edit/subs_declarado.json")

@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -95,13 +96,110 @@ def _fuentes_fijas():
     return out
 
 
+CUERPO_MOTIVO = "CUERPO EDITADO: jamás se elimina (Leandro 04-11)"
+
+
+@lru_cache(maxsize=None)
+def _es_proyecto(d):
+    """carpeta editada por el motor: tiene _edicion.json o edit/ (propio o en una pieza adN)."""
+    d = Path(d)
+    if (d / "_edicion.json").is_file() or (d / "edit").is_dir():
+        return True
+    try:
+        return any(x.is_dir() and (x / "edit").is_dir() for x in d.iterdir())
+    except OSError:
+        return False
+
+
+def es_cuerpo_editado(p):
+    """Leandro 04-11: «los cuerpos JAMÁS debes eliminarlos» = el CUERPO EDITADO (el que se edita una vez y se concatena a cada hook
+    con hook_mas_cuerpo.py). Es cuerpo editado: (a) un medio cuyo NOMBRE dice «cuerpo» (FOUNDER-CUERPO-RENOVADAS-sinmusica.mp4,
+    CUERPO-CTA-ALEJO-split_fv4.mp4, CUERPO+CTANOCHE-SUBTITULOS-1(4).mp4); (b) todo medio de un PROYECTO de cuerpo = carpeta con
+    «cuerpo» en el nombre que el motor editó (_edicion.json o edit/: FOUNDER/FOUNDER-CUERPO-*, EdicionClaude/ct_FOUNDER-CUERPO-*_ad1);
+    (c) en FINAL CLAUDE, todo medio bajo una carpeta con «cuerpo». NO lo es el CRUDO (una carpeta *CRUDOS en la ruta: «prefiero que
+    elimines el crudo», 03-11) ni una carpeta de b-roll generado que sólo se llama CUERPO (H40/CUERPO/: el motor no la editó)."""
+    q = Path(os.path.abspath(str(p)))
+    partes = [x.lower() for x in q.parts]
+    if any(x.endswith("crudos") for x in partes[:-1]):
+        return False
+    if "cuerpo" in partes[-1]:
+        return True
+    if "final claude" in partes[:-1] and any("cuerpo" in x for x in partes[partes.index("final claude") + 1:-1]):
+        return True
+    return any("cuerpo" in x and _es_proyecto(str(d)) for x, d in zip(reversed(partes[:-1]), q.parents))
+
+
+MATERIAL_MOTIVO = "{}: jamás se elimina (Leandro 04-11: «también guarda las cards, inserts y clips b-rolls»)"
+_VIDEO = (".mp4", ".mov", ".webm", ".mkv", ".m4v")
+# renders del motor que sólo NOMBRAN al b-roll/insert (el a-roll con el b-roll/insert ya puesto o sin él): se rehacen con el plan
+_COMPUESTO = re.compile(r"prebroll|broll_base|(con|sin)_?(insert|broll)|nosubs", re.I)
+# salida de Google Flow: Hand_turning_knob_20261017174222.mp4 · la vieja de 12 cifras (…_202608282312.mp4, todo el BANCO) ·
+# la de 8 hex (Orbiting_particles_in_brain_9af3d802.mp4; ésta va contra el nombre ORIGINAL: empieza con mayúscula)
+_FLOW = re.compile(r"_\d{12}(\d{2})?(\s*\(\d+\))?\.(mp4|mov)$", re.I)
+_FLOW_HEX = re.compile(r"^[A-Z][A-Za-z0-9]*(_[^_\s]+)+_[0-9a-f]{8}(\s*\(\d+\))?\.(mp4|mov)$")
+_STOCK = re.compile(r"(pexels|mixkit)_\d+", re.I)
+_IMG = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def es_material_guardado(p):
+    """Leandro 04-11: «también guarda las cards, inserts y clips b-rolls». -> "CARD" | "INSERT" | "CLIP B-ROLL" | None.
+    CARD = carpeta con «card» (cards/, cards_v1/, hookcards/, pip/cards_real/), nombre que empieza con «card», o imagen
+    _card*.png / con «comentario» (la card de comentario, comments/, R51 Escribir_comentario_…jpeg). INSERT = «insert» en
+    el nombre o en una carpeta (c1/inserts/, edit/_insert_oido.mp4 y su placa). CLIP B-ROLL = video en una carpeta b-roll/broll/brolls
+    (también -CRUDOS/BROLL/, edit/_broll_extra/) o _stock/stock, o con nombre de Flow (`_AAAAMMDDhhmm[ss].mp4`, `Titulo_<8 hex>.mp4`), de stock
+    (pexels_/mixkit_<id>) o con «broll». NO lo es el render compuesto que sólo los nombra (av_nosubs_prebroll, _sonido_broll_base,
+    _con_insert, base_sin_insert, ad4-sin-insert): es el a-roll, se rehace con el plan. Ante la duda, guarda."""
+    q = Path(os.path.abspath(str(p)))
+    partes = [x.lower() for x in q.parts]
+    nom, dirs = partes[-1], partes[:-1]
+    if _COMPUESTO.search(nom.replace("-", "_")):
+        return None
+    if (nom.startswith("card") or any("card" in d for d in dirs)
+            or (q.suffix.lower() in _IMG and (nom.startswith("_card") or "comentario" in nom))):   # 04-11: edit/_card.png se fue a la Papelera
+        return "CARD"
+    if "insert" in nom or any("insert" in d for d in dirs):
+        return "INSERT"
+    if q.suffix.lower() in _VIDEO and ("broll" in nom or "b-roll" in nom or _FLOW.search(nom) or _FLOW_HEX.match(q.name)
+                                       or _STOCK.match(nom)
+                                       or any(re.search(r"b-?rolls?", d) or re.fullmatch(r"_?stock\d*", d) for d in dirs)):
+        return "CLIP B-ROLL"
+    return None
+
+
+def motivo_siempre(p):
+    """Motivo si `p` NO se elimina nunca, con o sin copia en Drive (cuerpo editado · card · insert · clip b-roll), si no None."""
+    if es_cuerpo_editado(p):
+        return CUERPO_MOTIVO
+    t = es_material_guardado(p)
+    return MATERIAL_MOTIVO.format(t) if t else None
+
+
+class _Protegidos(dict):
+    """{ruta: motivo} que además responde por TODO cuerpo editado, card, insert y clip b-roll aunque nadie lo cite (`in`, `[]`, `.get`):
+    así ninguna herramienta que lea protegidos() (archivar_tandas, liberar_disco --intermedios, liberar_tandas) puede mandarlo a la
+    Papelera ni borrarlo."""
+
+    def __contains__(self, k):
+        return dict.__contains__(self, k) or motivo_siempre(k) is not None
+
+    def __missing__(self, k):
+        m = motivo_siempre(k)
+        if m:
+            return m
+        raise KeyError(k)
+
+    def get(self, k, default=None):
+        return self[k] if k in self else default
+
+
 def protegidos(excluir=None):
-    """Medios que NO se borran: (1) citados en scripts/**/*.py, reglas/*.md, RECURSOS-EDICION.md, agents y skills (p. ej. las endcards
-    recicladas `R68/ad7/animar_endcard_*.mp4`); (2) citados por los _edicion/cards/job/compose.json de OTRAS tandas (una abierta sigue
-    usando música/endcard/insert de una cerrada); (3) `protegidos_extra` de liberar_disco.json. El índice del banco (_INDICE_*.json)
-    sólo referencia rutas del banco (el banco COPIA los b-roll de las tandas: armar_publicar_banco.py), no apunta a tandas.
-    Se calcula en CADA corrida. -> {ruta: motivo}"""
-    out = dict(_fuentes_fijas())
+    """Medios que NO se borran: (0) los CUERPOS EDITADOS y las CARDS, INSERTS y CLIPS B-ROLL, siempre (`motivo_siempre`, Leandro 04-11); (1) citados en
+    scripts/**/*.py, reglas/*.md, RECURSOS-EDICION.md, agents y skills (p. ej. las endcards recicladas `R68/ad7/animar_endcard_*.mp4`);
+    (2) citados por los _edicion/cards/job/compose.json de OTRAS tandas (una abierta sigue usando música/endcard/insert de una
+    cerrada); (3) `protegidos_extra` de liberar_disco.json. El índice del banco (_INDICE_*.json) sólo referencia rutas del banco (el
+    banco COPIA los b-roll de las tandas: armar_publicar_banco.py), no apunta a tandas.
+    Se calcula en CADA corrida. -> {ruta: motivo} (un cuerpo editado responde aunque no esté en la lista)"""
+    out = _Protegidos(_fuentes_fijas())
     for t in tandas_cerradas():
         if excluir is not None and t.resolve() == Path(excluir).resolve():
             continue

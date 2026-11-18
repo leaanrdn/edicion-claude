@@ -15,6 +15,18 @@ con un match seguro; ante cualquier duda o error deja pasar (fail-open):
      (por el `name` del meta, las etiquetas de sus agentes, el archivo o un `[TAREA: ANALISIS · … verificación]`).
   4. Chat RELEVADO (NON-STOP, `scripts/sistema/relevo_chat.py`): el coordinador viejo ya no lanza Agent/Workflow/
      SendMessage; sigue la sesión nueva.
+  5. SESIÓN CORTA (18-11, Leandro «si a todo»; H77: el coordinador gastó 18,0 M eq contra 6,3 M de los editores, en UNA
+     sesión larga mezclada con Flow, Cola Flow y XC). LANZAR `[TAREA: EDICION|CORRECCION · …]` (Agent, o un Workflow
+     que lo lanza) desde una sesión SUCIA:
+       a) contexto +60 k sobre su PISO (el 1.er paso ya trae ~70 k de sistema; tope del piso 90 k) o ya COMPACTADA
+          (`control_contexto.actualizar`, sin reimplementar la cuenta), o
+       b) ya trabajó OTRA tanda o tema: ≥ 3 pedidos/pasos que nombran otra tanda o Flow / Cola Flow / HERRAMIENTA / XC /
+          FOUNDER… sin nombrar la tanda que se lanza (`scripts/comun/tema_sesion.huella`, el mismo regex del costo)
+     → RELEVO: `cola_actualizar.py <T> --crear` arma la cola, se abre una pestaña NUEVA con su 1.ª línea precargada
+     (`relevo_chat.abrir_pestana`, el mecanismo de `chat_inactivo.py`; una vez cada 10 min) y el lanzamiento se rechaza
+     acá. Si no se puede: deny «sesión nueva: <ruta de _SIGUIENTE-SESION.md> — una tanda por sesión (18-11)».
+     NO cuentan: SendMessage (reanudar un editor vivo), subagentes, el 2.º editor de la misma tanda en sesión limpia.
+     Apagar sólo éste: SESION_CORTA_OFF=1. Test: `scripts/verificar/test_sesion_corta.py`.
 Cada rechazo queda en `~/.claude/control_contexto/candados.jsonl`.
 
 Apagar: sacar la entrada `candados.py` de `PreToolUse` en `.claude/settings.json` (o CANDADOS_OFF=1 en el entorno).
@@ -22,10 +34,13 @@ Probar a mano: `python .claude/hooks/candados.py --probar <archivo.js>` (dice si
 """
 import datetime as _dt
 import glob
+import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -43,6 +58,16 @@ MSG_NONSTOP = ("⛔ NON-STOP: sin workflows ni fases de revisión/refutación/ve
                "Apagar NON-STOP: `python scripts/sistema/nonstop.py off`.")
 MSG_RELEVO = ("⛔ Este chat ya se RELEVÓ ({cuando}): la tanda sigue en la sesión {nuevo} («{nombre}»). No lances nada "
               "más desde acá: respondé UNA línea «relevado → {nuevo}» y terminá.")
+MSG_SESION_NUEVA = "⛔ sesión nueva: {ruta} — una tanda por sesión (18-11). Esta sesión está sucia: {motivo}."
+MSG_SESION_RELEVO = ("⛔ SESIÓN CORTA: esta sesión está sucia ({motivo}). {donde} una pestaña NUEVA de Claude Code con «{prompt}» "
+                     "precargado: «{tag}» se lanza desde ahí. Acá no lances más editores: si lo que ibas a lanzar no está "
+                     "en la cola, anotalo como fila PENDIENTE y cerrá con UNA línea «relevado → chat nuevo». "
+                     "sesión nueva: {ruta} — una tanda por sesión (18-11).")
+SC_CRECE = 60_000           # contexto que puede crecer una sesión sobre su piso antes de lanzar otro editor
+SC_PISO_TOPE = 90_000       # el piso (1.er paso, ~70 k) nunca se toma por encima de esto
+SC_EVENTOS = 3              # pedidos/pasos sobre OTRA tanda o tema que la ensucian (1-2 = mención pasajera)
+SC_REABRIR_MIN = 10         # una pestaña de relevo por sesión cada 10 min (como chat_inactivo.REABRIR_MIN)
+COLA_ACT = REPO / "scripts" / "estado" / "cola_actualizar.py"
 
 RE_REVISION = re.compile(r"(?<![a-záéíóúñ])(revisar|revisor|revisores|revision-adversarial|refutar|refutador|refutacion|"
                          r"refutación|verificar|verificador|verificacion|verificación|critico|crítico|criticos|auditar|"
@@ -312,6 +337,134 @@ def _relevo(sid):
         return None
 
 
+# ── 5. sesión corta (18-11) ─────────────────────────────────────────────────────────────────────
+def _modulo(nombre, ruta):
+    """Copiado de `chat_inactivo._modulo` (los .py de hooks/scripts no son paquetes)."""
+    sp = importlib.util.spec_from_file_location(nombre, ruta)
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+def _costo():
+    """`costo_total_renovada` (su `leer`) y, por él, `tema_sesion` (`.TS`): el MISMO regex con que se mide el costo."""
+    p = str(REPO / "scripts" / "analisis")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import costo_total_renovada
+    return costo_total_renovada
+
+
+def _tags_edicion(tool, ti):
+    """Los `[TAREA: EDICION|CORRECCION · …]` que este Agent (al principio del prompt) o Workflow (en su script) LANZA."""
+    if tool == "Agent":
+        texto = str(ti.get("prompt") or "")[:300]
+    elif tool == "Workflow":
+        texto = _script_de(ti)[0]
+    else:
+        return []
+    return [m.group(0) for m in RE_TAREA.finditer(texto or "")
+            if m.group(1).upper().replace("Ó", "O") in ("EDICION", "CORRECCION")]
+
+
+def _sesion_sucia(tr, objetivo, exentos=()):
+    """Por qué la sesión ya no es «corta» (str) o None.
+    a) contexto con `control_contexto.actualizar` desde cero (no toca su estado): piso = 1.er paso (tope 90 k), sucia si
+       creció +60 k sobre él o si se COMPACTÓ (el contador de pasos volvió a 0: hubo más pasos que los que quedan).
+    b) `tema_sesion.huella`: ≥ 3 pedidos/pasos sobre OTRA tanda o tema sin nombrar la tanda `objetivo`."""
+    if not tr or not os.path.isfile(tr):
+        return None
+    cc = _modulo("control_contexto_sc", REPO / ".claude" / "hooks" / "control_contexto.py")
+    vistos = []
+    est = cc.actualizar(tr, al_paso=lambda _n, ctx: vistos.append(ctx), est=cc._estado_vacio())
+    if len(vistos) > est.get("pasos", 0):
+        return "ya se compactó"
+    ctxs = [c for c in vistos if c]
+    if ctxs:
+        piso = min(ctxs[0], SC_PISO_TOPE)
+        ctx = est.get("ctx") or ctxs[-1]
+        if ctx - piso > SC_CRECE:
+            return f"contexto {ctx // 1000} k, +{(ctx - piso) // 1000} k sobre su piso de {piso // 1000} k (tope +{SC_CRECE // 1000} k)"
+    ctr = _costo()
+    cuenta = ctr.TS.huella(ctr.leer(tr), ctr.TS.tandas_en_disco(), objetivo, exentos)
+    sucio = sorted(((n, e) for e, n in cuenta.items() if n >= SC_EVENTOS), reverse=True)
+    if sucio:
+        return "ya trabajó otra tanda/tema: " + ", ".join(f"{e} ×{n}" for n, e in sucio[:4])
+    return None
+
+
+def _abrir(prompt):
+    """El lanzador del relevo: `relevo_chat.abrir_pestana` (pestaña nueva de la extensión con el prompt precargado, sin
+    enviarlo; el mismo de `chat_inactivo.py`). False con RELEVO_NO_ABRIR. Los tests lo reemplazan."""
+    return _modulo("relevo_chat_sc", REPO / "scripts" / "sistema" / "relevo_chat.py").abrir_pestana(prompt)
+
+
+def _armar_cola(arg):
+    """`cola_actualizar.py <T> --crear` (crea la cola si falta, si no actualiza sus filas) → ruta de la cola."""
+    try:
+        subprocess.run([sys.executable, "-P", str(COLA_ACT), arg, "--crear"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=6, cwd=str(REPO))
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return Path(_modulo("cola_actualizar_sc", COLA_ACT).ruta_cola(arg))
+
+
+def _relevo_sesion(sid, arg, tag, motivo):
+    """Arma la cola, abre UNA pestaña nueva con su 1.ª línea (una vez cada 10 min por sesión) → texto del rechazo."""
+    marca = DIR_ESTADO / f"sesion-corta-{sid or 'sin-id'}.json"
+    ahora = time.time()
+    try:
+        previo = json.loads(marca.read_text(encoding="utf-8"))
+        if ahora - float(previo.get("t", 0)) > SC_REABRIR_MIN * 60 or previo.get("arg") != arg:
+            previo = None
+    except (OSError, ValueError, AttributeError):
+        previo = None
+    if previo:
+        cola, prompt, abierta = Path(previo.get("cola", "")), previo.get("prompt", ""), bool(previo.get("abierta"))
+        donde = f"Ya abrí hace {max(1, int((ahora - float(previo['t'])) // 60))} min"
+    else:
+        cola, donde = _armar_cola(arg), "Abrí"
+        try:
+            primera = next((l.strip() for l in cola.read_text(encoding="utf-8").splitlines() if l.strip()), "")
+        except OSError:
+            primera = ""
+        base = primera if primera.startswith("Leé ") else f"Leé {cola} y hacé la próxima tarea pendiente."
+        prompt = f"{base} Relevo 18-11 (sesión {sid[:8]}): lanzar «{tag}»."
+        abierta = bool(cola.is_file() and _abrir(prompt))
+        try:
+            DIR_ESTADO.mkdir(parents=True, exist_ok=True)
+            marca.write_text(json.dumps({"t": ahora, "arg": arg, "cola": str(cola), "prompt": prompt, "abierta": abierta,
+                                         "motivo": motivo}, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass
+    if abierta:
+        return MSG_SESION_RELEVO.format(motivo=motivo, donde=donde, prompt=prompt[:220], tag=tag, ruta=cola)
+    return MSG_SESION_NUEVA.format(ruta=cola, motivo=motivo)
+
+
+def _sesion_corta(d, tool, ti):
+    """5. SESIÓN CORTA → texto del rechazo (con relevo) o None. Cualquier error adentro → None (fail-open)."""
+    if os.environ.get("SESION_CORTA_OFF") or d.get("agent_id"):
+        return None
+    try:
+        tags = _tags_edicion(tool, ti)
+        if not tags:
+            return None
+        ts = _costo().TS
+        validas = ts.tandas_en_disco()
+        objetivo = set().union(*(ts.menciones(t, validas) for t in tags))
+        if not objetivo:
+            return None
+        T = sorted(objetivo)[0]
+        dl = os.environ.get("RELEVO_DOWNLOADS")                  # tests: otra carpeta Downloads (como relevo_chat.DL)
+        arg = str(Path(dl) / T) if dl else T
+        exentos = set().union(*(ts.temas(t) for t in tags))      # una tanda FOUNDER no se ensucia por decir FOUNDER
+        motivo = _sesion_sucia(d.get("transcript_path") or "", objetivo, exentos)
+        return _relevo_sesion(d.get("session_id", ""), arg, tags[0], motivo) if motivo else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 # ── decisión ────────────────────────────────────────────────────────────────────────────────────
 def decidir(d):
     """Motivo del rechazo (str) o None si pasa."""
@@ -322,6 +475,10 @@ def decidir(d):
         r = _relevo(sid)
         if r and tool in ("Agent", "Workflow", "SendMessage"):
             return MSG_RELEVO.format(cuando=r.get("t", ""), nuevo=r.get("nuevo", "?"), nombre=r.get("nombre", ""))
+    if tool in ("Agent", "Workflow"):
+        m = _sesion_corta(d, tool, ti)
+        if m:
+            return m
     if tool == "SendMessage":
         to = str(ti.get("to") or ti.get("recipient") or "")
         if _es_agente_wf(d.get("transcript_path") or "", to):

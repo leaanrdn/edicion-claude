@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """test_pizarra_exenta.py — 27-10 (Leandro, H66-R1 ad2): la PIZARRA ANIMADA de `pizarra_placa.py` en un plano SPLIT queda
-EXENTA del tope 2,2 s de `broll_vs_reglas --solo-duracion` (y de B3/cuentas del modo completo); a pantalla completa o sin
-marca, NO. Fixture sintético en tmp (tanda falsa con timeline/split; los mp4 son bytes, el gate no los abre).
+EXENTA de `broll_vs_reglas --solo-duracion` (17-11: cruzar el fin de frase; antes, el tope 2,2 s) y de B6/cuentas del modo
+completo; a pantalla completa o sin marca, NO. Fixture sintético en tmp (tanda falsa con timeline/split; los mp4 son bytes, el gate no los abre).
 Uso: python scripts/verificar/test_pizarra_exenta.py [--sin-render]   (exit 0 = pasa; --sin-render saltea el render real)
 
 Casos: (1) pizarra marcada en split (split_modos + split.json absoluto) → verde · (2) clip de 7 s en split SIN marca → rojo ·
 (3) pizarra marcada a PANTALLA COMPLETA → rojo · (4) marca vieja (el mp4 cambió) → rojo · (5) split.json relativo → verde ·
-(6) modo completo: B3 sólo en la de pantalla completa · (7) un render real de `pizarra_placa.py` deja la marca solo."""
+(6) modo completo: B6 (cruza el fin de frase) sólo en la de pantalla completa · (7) un render real de `pizarra_placa.py` deja la marca solo."""
 import contextlib
 import io
 import json
@@ -32,10 +32,11 @@ def chk(n, ok, extra=""):
 
 
 def pieza(T, p, clip_rel, modo, marcar, modos=True, abs_split=True):
-    """pieza falsa: 16 palabras de 0,5 s (0-8 s, una oración), un plano 0-7,067 del clip en `modo`."""
+    """pieza falsa: 16 palabras de 0,5 s (0-8 s, DOS oraciones: punto en p7 y en p15), un plano 0-7,067 del clip en `modo`
+    (17-11: el plano cruza el punto de p7 → rojo si no está exento; con una sola oración ya no hay tope que lo marque)."""
     r = T / p
     (r / "edit").mkdir(parents=True)
-    words = [{"text": f"p{i}" + ("." if i == 15 else ""), "s": i * 0.5, "e": i * 0.5 + 0.45} for i in range(16)]
+    words = [{"text": f"p{i}" + ("." if i in (7, 15) else ""), "s": i * 0.5, "e": i * 0.5 + 0.45} for i in range(16)]
     (r / "edit" / "timeline.json").write_text(json.dumps({"words": words, "takes": [{"i": 0, "m": "01", "out0": 0}]}),
                                              encoding="utf-8")
     mp4 = r / clip_rel
@@ -84,9 +85,9 @@ try:
 
     m1 = BR.medir(str(T), "ad1")
     m3 = BR.medir(str(T), "ad3")
-    chk("(6) modo completo: split marcada sin B3 · full con B3",
-        not any(r.startswith("B3") for r in m1[0]["rojos"]) and m1[0].get("exento")
-        and any(r.startswith("B3") for r in m3[0]["rojos"]) and not m3[0].get("exento"), f"{m1} {m3}")
+    chk("(6) modo completo: split marcada sin B6 · full con B6 (cruza el fin de frase)",
+        not any(r.startswith("B6") for r in m1[0]["rojos"]) and m1[0].get("exento")
+        and any(r.startswith("B6") for r in m3[0]["rojos"]) and not m3[0].get("exento"), f"{m1} {m3}")
 
     if "--sin-render" not in sys.argv and shutil.which("ffmpeg"):
         out = tmp / "render" / "pz.mp4"

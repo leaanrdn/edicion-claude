@@ -19,7 +19,7 @@ líneas y el olvido no existe.
 se marca ROJO — un gate que no encontró nada que medir no está aprobando nada
 [[gates-ciegos-y-gates-que-mienten]].
 """
-import re, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -28,6 +28,7 @@ PY = sys.executable
 sys.path.insert(0, str(EC / "scripts"))
 sys.path.insert(0, str(EC / "scripts" / "comun"))
 import tanda_nombre as TN  # noqa: E402  (16-10) H29 nuevo / R76 viejo
+import off_screen as _OS  # noqa: E402  (12-11) lo que queda FUERA DE CUADRO
 try:
     from sistema.sin_ventana import kwargs_sin_ventana
 except Exception:  # fallback sin dependencias: sólo CREATE_NO_WINDOW
@@ -101,7 +102,20 @@ def main(arg, fijar):
         rc, out = correr("sync_bloques.py", guion)
         m = re.search(r"coinciden: (\d+) · difieren: (\d+) · huérfanos: (\d+)", out)
         coin, dif, hue = map(int, m.groups()) if m else (0, 0, 0)
-        if rc or coin == 0:
+        # 13-11 (H76, primera tanda con TODAS las piezas VO sobre b-roll): no hay bloques de Veo que comparar — el doc
+        # sólo trae «EL VO», que armar_bloques copia verbatim del guión. «coinciden 0» ahí no es un parser ciego, es que
+        # no hay sujeto. Sólo si el spec declara `vo_sobre_broll` en TODOS los creativos y sync no vio nada raro.
+        try:
+            _cre = {}
+            for _sp in carpeta.glob("_bloques-*.json"):
+                _cre.update(json.loads(_sp.read_text(encoding="utf-8")).get("creativos") or {})
+            todo_vo = bool(_cre) and all(c.get("vo_sobre_broll") for c in _cre.values())
+        except Exception:  # noqa: BLE001
+            todo_vo = False
+        if todo_vo and not rc and coin == dif == hue == 0:
+            print(f"n/a   sync_bloques — las {len(_cre)} piezas son VO sobre b-roll: sin bloques de Veo "
+                  f"(«EL VO» del doc sale verbatim del guión)")
+        elif rc or coin == 0:
             rojos.append("sync_bloques")
             eti = "coinciden: 0 = el parser no ve los bloques (verde ciego)" if coin == 0 else ""
             det = [l for l in out.splitlines() if l.strip().startswith("[")][:10]
@@ -159,18 +173,32 @@ def main(arg, fijar):
     # (03-10: R70/R71 no tienen preflight y el gate NO corría). Desde 03-10 también mide si una pieza VO tiene
     # el guión más largo que su referencia y menos clips de los que lo cubren (Leandro: «más planos»).
     R_ = tanda_dl / "_referencias"
+    # 12-11 (H74 c4): también si el spec declara `off_screen` — ese control (spec ↔ doc) no necesita la referencia
+    _sp = next(iter(sorted(Path(carpeta).glob("_bloques-*.json"))), None)
+    _off = bool(_sp) and _OS.declarados(json.loads(_sp.read_text(encoding="utf-8")), carpeta)
     if (list((R_ / "_preflight").glob("*.planos.txt")) or list((R_ / "_analisis").glob("*.json"))
-            or list((R_ / "_auditoria").glob("*.md"))):
+            or list((R_ / "_auditoria").glob("*.md")) or _off):
         rc, out = correr("scripts/verificar/planos_vs_prompts.py", TN.canon(carpeta.name))
         nro = int(re.sub(r"\D", "", tanda_dl.name.split("-")[0]) or 0)
         if tanda_dl.name.upper().startswith("H"):   # (16-10) las H son todas posteriores a R70: el gate corta
             nro = 999
-        det = [l.strip() for l in out.splitlines() if "falta: plano" in l or "⚠" in l]
+        # 07-11: el «⚠» ya no es sólo «plano sin prompt»: también habla/espacio (avisos) y «⛔ espacio» (rojo) → se cuentan aparte
+        lin = out.splitlines()
+        faltan_ = [l.strip() for l in lin if "falta: plano" in l]
+        esp_rojo = [l.strip() for l in lin if "⛔ espacio" in l]
+        off_rojo = [l.strip() for l in lin if "⛔ off-screen" in l]
+        avisos_ = [l.strip() for l in lin if "⚠" in l]
+        det = faltan_ + esp_rojo + off_rojo + avisos_
+        resumen = " · ".join(x for x in (
+            f"{len(faltan_)} plano(s) de la referencia sin prompt ni `PLANO FUERA:`" if faltan_ else "",
+            f"{len(esp_rojo)} espacio(s) con lugares distintos en sus prompts" if esp_rojo else "",
+            f"{len(off_rojo)} prompt(s) que nombran lo que su `off_screen` deja fuera de cuadro" if off_rojo else "",
+            f"{len(avisos_)} aviso(s) (habla a cámara / mismo espacio / guión largo; no cortan)" if avisos_ else "") if x)
         if rc and nro >= 70:
             rojos.append("planos_vs_prompts")
-            print(f"ROJO  planos_vs_prompts — {len(det)} plano(s) de la referencia sin prompt ni `PLANO FUERA:`")
+            print(f"ROJO  planos_vs_prompts — {resumen or 'rc != 0'}")
         elif rc or det:
-            print(f"~     planos_vs_prompts — {len(det)} plano(s) de la referencia sin prompt (avisa; corta desde R70)")
+            print(f"~     planos_vs_prompts — {resumen or 'rc != 0'}" + (" (avisa; corta desde R70)" if rc else ""))
         else:
             print("ok    planos_vs_prompts — cada plano de las referencias tiene su prompt")
         for l in det[:8]:

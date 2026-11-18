@@ -1,0 +1,250 @@
+{
+ "ref": "S15",
+ "n_planos": 40,
+ "espacios": [
+  {
+   "id": "A",
+   "lugar": "terraza con plantas",
+   "elementos": [
+    "plantas verdes",
+    "mesa de vidrio",
+    "ventana"
+   ],
+   "planos": [
+    1,
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "B",
+   "lugar": "cafetería borrosa",
+   "elementos": [
+    "ventanal",
+    "mesa"
+   ],
+   "planos": [
+    5
+   ]
+  },
+  {
+   "id": "C",
+   "lugar": "calle pared blanca",
+   "elementos": [
+    "pared blanca",
+    "vereda"
+   ],
+   "planos": [
+    6
+   ]
+  },
+  {
+   "id": "D",
+   "lugar": "living cortinas grises",
+   "elementos": [
+    "cortina gris",
+    "sillón rojo"
+   ],
+   "planos": [
+    8,
+    10,
+    13,
+    17,
+    20,
+    21,
+    22,
+    24
+   ]
+  },
+  {
+   "id": "E",
+   "lugar": "escritorio con laptop",
+   "elementos": [
+    "mesa de madera",
+    "laptop"
+   ],
+   "planos": [
+    11
+   ]
+  },
+  {
+   "id": "F",
+   "lugar": "gimnasio",
+   "elementos": [
+    "cajón de salto"
+   ],
+   "planos": [
+    16
+   ]
+  },
+  {
+   "id": "G",
+   "lugar": "playa",
+   "elementos": [
+    "mar",
+    "médanos"
+   ],
+   "planos": [
+    18,
+    19
+   ]
+  },
+  {
+   "id": "H",
+   "lugar": "mesada de granito",
+   "elementos": [
+    "granito gris",
+    "vaso de agua"
+   ],
+   "planos": [
+    23,
+    27
+   ]
+  },
+  {
+   "id": "I",
+   "lugar": "cocina con mate",
+   "elementos": [
+    "termo verde",
+    "mantel negro",
+    "campana"
+   ],
+   "planos": [
+    28,
+    39
+   ]
+  },
+  {
+   "id": "J",
+   "lugar": "baño de mármol negro",
+   "elementos": [
+    "mármol negro",
+    "jabón"
+   ],
+   "planos": [
+    32,
+    33,
+    38,
+    40
+   ]
+  },
+  {
+   "id": "K",
+   "lugar": "dormitorio con espejo",
+   "elementos": [
+    "espejo",
+    "perfumes",
+    "pared gris"
+   ],
+   "planos": [
+    29,
+    31
+   ]
+  },
+  {
+   "id": "L",
+   "lugar": "espejo redondo",
+   "elementos": [
+    "espejo redondo luminoso"
+   ],
+   "planos": [
+    30
+   ]
+  },
+  {
+   "id": "M",
+   "lugar": "sala con ventanal",
+   "elementos": [
+    "ventanal",
+    "piso azul"
+   ],
+   "planos": [
+    35
+   ]
+  },
+  {
+   "id": "N",
+   "lugar": "calle con árbol",
+   "elementos": [
+    "árbol",
+    "edificios"
+   ],
+   "planos": [
+    36
+   ]
+  },
+  {
+   "id": "O",
+   "lugar": "terraza al atardecer",
+   "elementos": [
+    "río",
+    "barandal"
+   ],
+   "planos": [
+    37
+   ]
+  }
+ ],
+ "sin_espacio": [
+  9,
+  12,
+  14,
+  15,
+  25,
+  26,
+  34
+ ],
+ "dudosos": [
+  {
+   "plano": 2,
+   "razon": "insert de producto sobre granito; fondo A"
+  },
+  {
+   "plano": 23,
+   "razon": "macro frasco sobre granito"
+  },
+  {
+   "plano": 27,
+   "razon": "granito, podría ser I o H"
+  },
+  {
+   "plano": 39,
+   "razon": "mate sobre mármol negro; podría ser J"
+  },
+  {
+   "plano": 28,
+   "razon": "podría ser J"
+  },
+  {
+   "plano": 18,
+   "razon": "playa, podría no ser la misma que 19"
+  },
+  {
+   "plano": 30,
+   "razon": "espejo redondo, podría ser K"
+  },
+  {
+   "plano": 31,
+   "razon": "fondo pared blanca, mismo look que K"
+  },
+  {
+   "plano": 34,
+   "razon": "primer plano recortado, pared blanca; sin lugar"
+  },
+  {
+   "plano": 5,
+   "razon": "borroso, cafetería o gimnasio"
+  },
+  {
+   "plano": 11,
+   "razon": "escritorio con laptop, podría ser A/D"
+  },
+  {
+   "plano": 6,
+   "razon": "stock de calle"
+  }
+ ],
+ "notas": "El mismo hombre en muchos lugares distintos (transformación semanas 1-8); placas Día1/Semana N cambian de lugar."
+}

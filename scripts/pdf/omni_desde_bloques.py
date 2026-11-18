@@ -112,6 +112,83 @@ def prompts_de_imagen(secs, planos):
     return fuera
 
 
+def _norm(s):
+    return re.sub(r"\W", "", s).upper()
+
+
+# 07-11 (Leandro, H70 c2 bloque 6): el producto REAL en la mano se pide declarando la imagen del gotero MENTRA LABS
+# como referencia → el doc recuerda adjuntarla en ese video (además de la imagen de partida)
+GOTERO_REF = re.compile(r"MENTRA LABS dropper (?:bottle )?image", re.I)
+FOTO_GOTERO = "Downloads/AVATARS/productoMentra.png"
+
+
+def flujo_de_trabajo(filas_i, pr_img, relleno, bloques, txt, rojos, pid):
+    """07-11 (Leandro: «el documento pdf y html debe ser organizado según el workflow. yo no genero todas las imágenes y
+    de ahí los videos. primero hago el prompt-imagen, y el video. luego si necesita una derivada, hago su derivada y
+    genero el/los video/s que corresponda a esa derivada, y así»). Si cada bloque arranca de UNA imagen (`planos` =
+    ["PIZARRA:<de dónde>"] o ["AROLL:<imagen>"]): GUIÓN en el orden del video y después PASO 1, 2… = cada imagen de
+    partida (su prompt, o el cuadro que se saca en Flow) seguida de SUS videos. Si no (bloques con escenas de b-roll,
+    R74 c4): las imágenes arriba y los bloques en el orden del video, como antes."""
+    filas = [f[4] for f in filas_i]
+    simple = bool(filas_i) and all(len(pl) == 1 and pl[0].startswith(("PIZARRA:", "AROLL:")) for _, _, pl, _, _ in filas_i)
+    if not simple:
+        for s in pr_img:
+            txt.append(f"### {s['t']}\n```\n{sin_html(s['cita'])}\n```\n")
+        txt.append(f"\n### {len(filas_i)} bloques de 10 s · imagen + video, con sus escenas\n")
+        for i, etq, pl, pr, _ in filas_i:
+            txt.append(f"**{i} · {etq} · {len(pl)} escena(s): {', '.join(pl)}**\n```\n{pr}\n```\n")
+        return pr_img + [{"t": f"BLOQUES · {len(filas_i)} de 10 s · un clip por bloque (imagen + video, con sus escenas)",
+                          "tabla": {"cols": ["#", "prompt Omni (imagen + video)"], "widths": [90, 404], "rows": filas}}]
+    guion = []
+    for i, etq, pl, pr, _ in filas_i:
+        m = re.search(r'Audioline:\s*"(.*?)"\s*(?:Expresiones|$)', bloques[i - 1][2], re.S)
+        voz = m.group(1).strip() if m else ""
+        r = (relleno.get(etq) or "").strip() if isinstance(relleno, dict) else ""
+        if r and voz.endswith(r):
+            voz = voz[: -len(r)].rstrip()
+        guion.append([f"<b>{i}</b>", f"<b>{html.escape(etq)}</b>", html.escape(pl[0].split(":", 1)[1]), html.escape(voz)])
+    out = [{"t": f"GUIÓN · el orden del video · {len(filas_i)} bloques",
+            "texto": "Así queda el video, de arriba abajo (sin el relleno). Más abajo, los <b>PASOS en el orden en que se "
+                     "generan</b>: cada imagen y, enseguida, los videos que salen de ella.",
+            "tabla": {"cols": ["#", "parte del guión", "arranca de", "lo que dice"], "widths": [22, 92, 110, 270],
+                      "rows": guion}}]
+    txt.append("\n### GUIÓN · el orden del video\n")
+    txt += [f"{g[0]} · {sin_html(g[1])} · arranca de {sin_html(g[2])} — {sin_html(g[3])}  " for g in guion]
+    grupos = {}
+    for f in filas_i:
+        grupos.setdefault(f[2][0].split(":", 1)[1], []).append(f)
+    usadas = set()
+    for k, (desde, fs) in enumerate(grupos.items(), 1):
+        base = re.sub(r"\s*\(.*\)\s*$", "", desde)
+        s_img = next((s for s in pr_img if _norm(base) in _norm(s["t"])), None)
+        ids = ", ".join(str(f[0]) for f in fs)
+        con_g = [str(f[0]) for f in fs if GOTERO_REF.search(f[3])]
+        aviso_g = (f" El bloque {', '.join(con_g)} lleva <b>además la imagen del gotero MENTRA LABS</b> como "
+                   f"referencia del frasco real (la oficial: {FOTO_GOTERO})." if con_g else "")
+        if s_img:
+            usadas.add(id(s_img))
+            out.append({"t": f"PASO {k} · IMAGEN «{base}» → {len(fs)} video(s): bloque(s) {ids}",
+                        "texto": "Generá esta imagen y, con ella adjunta, los videos de este paso." + aviso_g})
+            out.append(s_img)
+            txt.append(f"\n### PASO {k} · imagen «{base}» → bloque(s) {ids}\n\n{s_img['t']}\n```\n{sin_html(s_img['cita'])}\n```\n")
+        else:
+            if not base.lower().startswith(("último cuadro", "ultimo cuadro")):
+                rojos.append(f"{pid}: «{desde}» no tiene PROMPT DE IMAGEN ni es un «último cuadro» de Flow")
+            out.append({"t": f"PASO {k} · {base.upper()} → {len(fs)} video(s): bloque(s) {ids}",
+                        "texto": f"No se genera imagen: en Flow sacá el <b>{html.escape(base)}</b> y arrancá desde ahí el "
+                                 f"video de este paso." + aviso_g})
+            txt.append(f"\n### PASO {k} · {base} → bloque(s) {ids}\n(no se genera imagen: se saca en Flow)\n")
+        out.append({"t": f"VIDEO(S) DEL PASO {k} · bloque(s) {ids}",
+                    "tabla": {"cols": ["#", "prompt Omni (imagen + video)"], "widths": [90, 404], "rows": [f[4] for f in fs]}})
+        for i, etq, pl, pr, _ in fs:
+            extra = f" · + adjuntá la imagen del gotero MENTRA LABS ({FOTO_GOTERO})" if GOTERO_REF.search(pr) else ""
+            txt.append(f"**{i} · {etq} · arranca de: {desde}{extra}**\n```\n{pr}\n```\n")
+    sobran = [s["t"] for s in pr_img if id(s) not in usadas]
+    if sobran:
+        rojos.append(f"{pid}: prompts de imagen que ningún bloque usa: {sobran}")
+    return out
+
+
 def sin_html(s):
     return html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", "\n", s))).strip()
 
@@ -160,27 +237,32 @@ def main():
                 rojos.append(f"c{n}: planos de los bloques ≠ b-roll a generar (faltan {sorted(a_gen - set(usados))}, "
                              f"sobran {sorted(set(usados) - a_gen)}, repetidos {sorted({p for p in usados if usados.count(p) > 1})})")
             pr_img = prompts_de_imagen(img_pr.get(nombre, []), bl.get("planos", {}))
+            # 07-11 (Leandro, H70 c2 en Omni con marcador): la madre PROPIA de Omni (pizarra en blanco con el marcador
+            # en la mano) pisa la del config de producción → `_omni/cN.json` "prompts_imagen": [{"t", "cita"}]
+            if om.get("prompts_imagen"): pr_img = om["prompts_imagen"]
             if any(p.startswith(("AROLL", "PIZARRA")) for v in bl.get("planos", {}).values() for p in v) and not pr_img:
                 rojos.append(f"c{n}: tiene persona/pizarra y no hay PROMPT DE IMAGEN en el config de producción")
             txt.append(f"\n## c{n} · {c['titulo']}\n")
-            for s in pr_img:
-                txt.append(f"### {s['t']}\n```\n{sin_html(s['cita'])}\n```\n")
-            txt.append(f"\n### {len(doc[n]['bloques'])} bloques de 10 s · imagen + video, con sus escenas\n")
+            nb = len(doc[n]["bloques"])
+            filas_i = []          # (i, etiqueta, planos, prompt, fila de la tabla)
             for i, (img, etq, bp) in enumerate(doc[n]["bloques"], 1):
                 pr, pl = bl.get("bloques", {}).get(str(i)), bl.get("planos", {}).get(str(i), [])
                 if not pr:
                     rojos.append(f"c{n} bloque {i}: sin prompt en {bl_f.name}"); continue
                 rojos += chequear_bloque(f"c{n} bloque {i}", pr, bp, len(pl))
-                txt.append(f"**{i} · {etq} · {len(pl)} escena(s): {', '.join(pl)}**\n```\n{pr}\n```\n")
                 cortos = "<br/>".join(html.escape(re.sub(r"^c\d+-", "", p)) for p in pl)
-                filas_a.append([f"{i}<br/><font size=6 color='#888888'>{html.escape(etq)}<br/>{len(pl)} escena(s)<br/>"
-                                f"{cortos}</font>", html.escape(pr)])
+                # 07-11: «<b>Omni:</b>» = el prompt trae sus 4 renglones morados y su botón Copiar (partes_celda)
+                filas_i.append((i, etq, pl, pr, [f"{i}<br/><font size=6 color='#888888'>{html.escape(etq)}<br/>bloque {i} de "
+                                                 f"{nb} en el video<br/>{len(pl)} escena(s)<br/>{cortos}</font>"
+                                                 + ("<br/><font size=6 color='#2E7D32'><b>+ ADJUNTÁ LA IMAGEN DEL GOTERO "
+                                                    "MENTRA LABS</b></font>" if GOTERO_REF.search(pr) else ""),
+                                                 "<b>Omni:</b><br/>" + html.escape(pr)]))
+            secs_b = flujo_de_trabajo(filas_i, pr_img, c.get("relleno") or {}, doc[n]["bloques"], txt, rojos, f"c{n}")
             if nombre not in frames: rojos.append(f"c{n}: sin frames de referencia (falta en el config de producción)")
-            piezas.append({"n": nombre, "archivo": c["titulo"][:90], "meta": f"{len(filas_a)} bloques de 10 s · {len(usados)} escenas",
+            piezas.append({"n": nombre, "archivo": c["titulo"][:90],
+                           "meta": f"{len(filas_i)} bloques de 10 s · {sum(len(f[2]) for f in filas_i)} escenas",
                            "veredicto_badge": "OMNI",
-                           "secciones": frames.get(nombre, []) + pr_img + [
-                               {"t": f"BLOQUES · {len(filas_a)} de 10 s · un clip por bloque (imagen + video, con sus escenas)",
-                                "tabla": {"cols": ["#", "prompt Omni (imagen + video)"], "widths": [90, 404], "rows": filas_a}},
+                           "secciones": frames.get(nombre, []) + secs_b + [
                                {"t": "B-ROLL", "texto": "Va adentro de cada bloque (escenas). Las endcards se reciclan."}]})
             continue
         # ⛔ Leandro 11-10 («c7 también debe tener prompt avatar porque es un a-roll · como el c1»): pieza A-ROLL (persona
@@ -235,8 +317,9 @@ def main():
                                      {"t": f"B-ROLL · {len(filas_b)} a generar", "tabla": {"cols": ["plano", "prompt Omni (imagen + video)"],
                                       "widths": [110, 384], "rows": filas_b}} if filas_b else
                                      {"t": "B-ROLL", "texto": "Esta pieza no lleva b-roll a generar."}]})
-    print(f"{T}: {sum(len(v['secciones'][-2]['tabla']['rows']) for v in piezas)} a-roll · "
-          f"{sum(len(v['secciones'][-1].get('tabla', {}).get('rows', [])) for v in piezas)} b-roll · "
+    _filas = lambda pre: sum(len(s["tabla"]["rows"]) for v in piezas for s in v["secciones"]  # noqa: E731
+                             if s.get("tabla") and s["t"].startswith(pre))
+    print(f"{T}: {_filas(('A-ROLL', 'BLOQUES', 'VIDEO(S)'))} a-roll · {_filas('B-ROLL')} b-roll · "
           f"{sum(len(frames.get(v['n'], [])) for v in piezas)} secciones de frames")
     for r in rojos: print("ROJO", r)
     if rojos:
@@ -248,7 +331,7 @@ def main():
            "subtitulo": "Las mismas piezas del doc de 10 s, con <b>un prompt único por plano</b> (imagen + video) para generar en Omni.",
            "resumen": [["Cómo se usa", "Un prompt = un clip. <b>Adjuntar la foto del frasco Mentra</b> en todo prompt que lo nombre. "
                         "A-roll con persona: el <b>bloque Veo 3.1 de 10 s</b> tal cual, sólo el prompt del avatar (sin imagen). "
-                        "Pizarra y b-roll: prompt Omni (imagen + video)."],
+                        "Pizarra y b-roll: prompt Omni (imagen + video). Pizarra/a-roll: seguí los <b>PASOS</b> en orden: cada imagen y, enseguida, sus videos."],
                        ["Texto", "Lo que va entre comillas en el a-roll es el texto del cliente, verbatim; el relleno del final se corta en edición."],
                        ["No se genera", "El b-roll que sale del banco y las endcards (se reciclan)."]],
            "videos": piezas,

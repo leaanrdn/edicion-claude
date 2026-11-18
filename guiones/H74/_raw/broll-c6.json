@@ -1,0 +1,57 @@
+[
+ {
+  "id": "c6-B01-PERSIANA-SPLIT",
+  "titulo": "la persiana que baja con el sol filtrándose",
+  "para": "c6 [HOOK]",
+  "tramo": "Si el zumbido no te deja dormir, quedate.",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano abierto de una persiana de dormitorio bajando de día, con el sol filtrándose en rayas por las rendijas sobre la pared. nadie en cuadro. no text.",
+  "veo": "Static shot. The blind slowly lowers while stripes of sunlight slide across the wall. No dialogue.",
+  "nota": "Va en la MITAD DE ARRIBA del split, durante todo el hook (canal visual de la pieza). Se genera full frame."
+ },
+ {
+  "id": "c6-B02-GUARDIA-HOSPITAL",
+  "titulo": "la enfermera en la guardia del hospital",
+  "para": "c6 [SEMILLA DE CONSECUENCIA]",
+  "tramo": "volvía a la guardia sin haber dormido",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta PERO de 44 años, sin canas, ambo verde, caminando por un pasillo de hospital con una carpeta bajo el brazo; mira a cámara, agotada.",
+  "veo": "Handheld shot. She walks down the hospital corridor, rubs her eyes and keeps going. Mouth closed. No dialogue.",
+  "nota": "OTRO espacio que el dormitorio: ADJUNTAR la foto de REFERENCIA `Downloads/AVATARS/m CLAUDIA(21).png` (nunca la madre ni un frame). Se ve la cabeza."
+ },
+ {
+  "id": "c6-B03-VUELTAS-EN-LA-CAMA",
+  "titulo": "dando vueltas en la cama",
+  "para": "c6 [DOLOR]",
+  "tramo": "Daba vueltas dos horas con ese ruido metido en el oído",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina de 44 años (la misma de la imagen adjunta), sin canas, acostada de costado en la cama del mismo dormitorio, con los ojos abiertos y la mano en la oreja; no mira a cámara, agobiada.",
+  "veo": "Handheld shot. She turns over in bed, covers her ear with her hand and stares at the ceiling. Mouth closed. No dialogue.",
+  "nota": "MISMO dormitorio que el a-roll: ADJUNTAR la madre. Se ve la cabeza."
+ },
+ {
+  "id": "c6-B04-OIDO-3D",
+  "titulo": "la zona del oído interno con poca circulación",
+  "para": "c6 [PRODUCTO]",
+  "tramo": "una zona del oído interno que recibe poca sangre",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: un corte del oído interno flotando, con unas venitas finas que se angostan hacia una zona chica apagada en gris y el resto encendido, fondo oscuro. no text.",
+  "veo": "Push in. The camera moves toward the narrowed vessels as the gray zone dims. No dialogue.",
+  "nota": "3D del oído interno del c6."
+ },
+ {
+  "id": "c6-B05-SUBLINGUAL",
+  "titulo": "las gotas debajo de la lengua",
+  "para": "c6 [CÓMO ACTÚA]",
+  "tramo": "lo tomo en gotas, debajo de la lengua",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: vista lateral bajo la lengua con gotas rosas que caen y se esparcen en la mucosa, hilos de luz que viajan hacia afuera, fondo oscuro. no text.",
+  "veo": "Push in. Pink drops spread across the surface and thin light threads travel away. No dialogue.",
+  "nota": "Sublingual 3D del c6 (distinto de c3 y c5)."
+ }
+]

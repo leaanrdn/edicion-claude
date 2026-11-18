@@ -1,0 +1,98 @@
+{
+  "_fuente": "XCEPTION 17-11 P3 STICKERS-CHIPS (_recursos-xception/CATALOGO-Y-PLAN.md § A E01 · C02 · C05 · C06 · I01 · I03 · I08 y § D.2 P3; fichas 09 R3 · 33 R10/R12 · 35 R6 · 37 R10 · 41 R2 · 27 R6 · 01 R2 · 21). Regla 17-11 (Leandro): cada elemento entra EN la palabra que lo justifica (`por`), nunca por ritmo/cuota; dos a < 2 s → AVISO. Lo leen scripts/componer/emoji_sticker.py y chip_pildora.py. Las CURVAS de entrada NO van acá: entradas.json (comun/entradas.py).",
+  "_doc": {
+    "posiciones": "centro (x, y) en fracción de 1080x1920. `pos` de un elemento = un nombre de acá, «x,y» en fracción (C02 emoji suelto junto a un cartel) o «auto» (= la 1.ª de `auto` que no tape cara/producto/texto/otro elemento).",
+    "entradas": "nombre corto → tipo de entradas.json (null = seco, sin curva).",
+    "dura": "efimero = `dura_s` del elemento · frase = hasta el fin de la oración de la última palabra del ancla · fin = hasta el final del a-roll · un número = segundos.",
+    "obstaculos": "se miden sobre el video (default <edit>/final.mp4, 1080x1920) cada `muestreo_s` entre desde y hasta: caras = zonas.caras_grandes + zonas.cajas_de_cara (la definición del gate texto_vs_cara_final) · producto = YOLO COCO (zonas NO ve el producto) · texto quemado = |final − av_nosubs| > umbral (sólo si duran igual; si difiere > max_frac del cuadro no se usa) · los otros elementos de edit/stickers.json que se pisan en el tiempo."
+  },
+  "anti_spam_s": 2.0,
+  "muestreo_s": 0.25,
+  "margen_borde": 24,
+  "obstaculos": {
+    "producto": {"pesos": "modelos/yolov8s.pt", "clases": [39, 41, 75], "_clases": "bottle · cup · vase (= matte_matanyone.YOLO_CLASES sin cell phone). Medido 17-11 en H75 ad3: el gotero Mentra sale bottle 0,84-0,93.", "conf": 0.35, "margen": 24},
+    "texto": {"umbral": 60, "max_frac": 0.25, "margen": 20, "area_min": 400},
+    "elemento_margen": 20
+  },
+  "posiciones": {
+    "sup-der": [0.80, 0.20], "sup-izq": [0.20, 0.20], "der": [0.86, 0.38], "izq": [0.14, 0.38], "sup": [0.50, 0.09],
+    "inf-der": [0.80, 0.74], "inf-izq": [0.20, 0.74], "inf": [0.50, 0.86], "centro-inf": [0.50, 0.78], "centro": [0.50, 0.50]
+  },
+  "entradas": {"pop": "overlay_pop", "resorte": "overlay_resorte", "sube": "overlay_sube", "sube_blur": "overlay_sube_blur",
+               "crece": "chip_crece", "baja": "chip_baja", "seco": null},
+  "sticker": {
+    "ancho_pct": 14, "ancho_min": 6, "ancho_max": 24,
+    "_ancho": "E01: ancho 6-24 % (fichas 33, 35, 37, 41); 14 % = el del medio. Ancho = el del dibujo (bbox del alfa del PNG), sin sombra.",
+    "entrada": "pop", "_entrada": "pop 4 cuadros sin rebote (33, 37) = default; resorte (41) SÓLO si se pide",
+    "retraso_s": 0.0, "retraso_max": 1.0, "_retraso": "aparece en la palabra (33, 37) o hasta ≈1 s después (35 brote)",
+    "dura_s": 1.5, "salida_fade": 0,
+    "auto": ["sup-der", "sup-izq", "der", "izq", "inf-der", "inf-izq", "sup"],
+    "sombra": {"sigma": 8, "alfa": 0.35, "dy": 6}, "borde_px": 0, "_borde": "borde blanco ≈6 px (ficha 33) a pedido: \"borde\": 6",
+    "carpeta": "recursos/emoji3d"
+  },
+  "chips": {
+    "promo": {
+      "fondo": "#FF8C00", "color": "#FFFFFF", "fuente": "fonts/Poppins/Poppins-Bold.ttf", "mayus": true,
+      "alto_pct": 3.7, "cap_rel": 0.40, "ancho_pct": 62, "ancho_max_pct": 90, "radio": "max",
+      "pos": "centro-inf", "auto": ["centro-inf", "inf", "sup", "0.5,0.30"], "entrada": "crece", "dura_s": 4.0, "salida_fade": 0,
+      "sombra": {"sigma": 6, "alfa": 0.30, "dy": 4},
+      "medido": "C05 promo: naranja #FF8C00, ancho 62 %, alto 3,7 %, y 78 %, crece 25→100 % en 6 cuadros sin sobrepaso, 4 s"
+    },
+    "ubicacion": {
+      "fondo": "#FFFFFF", "color": "#333333", "fuente": "fonts/Inter/static/Inter_18pt-Regular.ttf", "mayus": false,
+      "alto_pct": 3.2, "cap_rel": 0.34, "radio": "max", "icono": "pin", "icono_color": "#7B4DFF",
+      "pos": "0.70,0.15", "auto": ["0.70,0.15", "0.30,0.15", "0.70,0.08", "0.30,0.08", "0.5,0.30"], "entrada": "baja", "dura_s": 1.6, "salida_fade": 7,
+      "sombra": {"sigma": 6, "alfa": 0.25, "dy": 3},
+      "medido": "C05 ubicación, ficha 09 R3: blanca opaca radio máx, alto 3,2 %, centro (70 %, 15 %), pin violeta, Inter regular gris #333 (mayúscula 1,1 % del alto), baja con blur 6 cuadros, 1,6 s, sale en fade 7 cuadros"
+    },
+    "marca": {
+      "fondo": "#000000B3", "color": "#FFFFFF", "fuente": "fonts/Inter/static/Inter_18pt-SemiBold.ttf", "mayus": false,
+      "alto_pct": 2.3, "cap_rel": 0.38, "radio": "max", "verificado_color": "#3897F0",
+      "pos": "0.5,0.895", "auto": ["0.5,0.895", "0.5,0.08"], "entrada": "pop", "dura": "fin", "dura_s": 3.0, "salida_fade": 0,
+      "sombra": null,
+      "medido": "C05 @marca: negra 70 %, y 89,5 %, ancho ≈18 % (fichas 25, 28); verificado = tilde azul. Alto 2,3 % NO medido (proporción de la ficha 28)"
+    },
+    "sonido": {
+      "fondo": "#282828D9", "color": "#FFFFFF", "fuente": "fonts/Inter/static/Inter_18pt-Medium.ttf", "mayus": false,
+      "alto_pct": 3.0, "cap_rel": 0.34, "radio": 14, "icono": "nota",
+      "pos": "0.5,0.66", "auto": ["0.5,0.66", "0.5,0.30", "0.5,0.09"], "entrada": "pop", "dura_s": 2.5, "salida_fade": 0,
+      "sombra": null,
+      "medido": "C05 sonido (ficha 18 R5): gris rgba(40,40,40,.85) radio 14 px con nota musical, y 66 %. NO hecho: crecer 20→55 % mientras se escribe (4 cuadros). Alto 3 % NO medido"
+    },
+    "lower_third": {
+      "fondo": null, "color": "#F5CF3C", "fuente": "fonts/DMSerifDisplay/DMSerifDisplay-Regular.ttf",
+      "fuente2": "fonts/CrimsonPro/static/CrimsonPro-SemiBold.ttf", "cap_pct": 1.5, "rel2": 0.72, "interlineado": 0.45,
+      "ancho_max_pct": 50, "pos": "0.68,0.23", "auto": ["0.68,0.23", "0.32,0.23", "0.68,0.62", "0.32,0.62"], "entrada": "seco",
+      "dura_s": 1.5, "salida_fade": 0, "requiere_fuente": true,
+      "sombra": {"sigma": 4, "alfa": 0.6, "dy": 2},
+      "medido": "C06, ficha 35 R6: serif de contraste #F5CF3C, mayúscula 1,5 % del alto, 2.º renglón fino, arriba-derecha (68 %, 23 %), ancho ≤ 50 %, 1,5 s con la entrada del experto; sin caja. Credencial REAL (sin inventar): `fuente` obligatoria"
+    },
+    "follow": {
+      "fondo": "#FFFFFF", "color": "#111111", "fuente": "fonts/Inter/static/Inter_18pt-SemiBold.ttf", "boton": "#0095F6",
+      "boton_texto": "Seguir", "ancho_pct": 66, "alto_pct": 7.0, "radio": 20, "verificado_color": "#3897F0",
+      "pos": "0.5,0.61", "auto": ["0.5,0.61", "0.5,0.30"], "entrada": "pop", "dura_s": 2.5, "salida_fade": 0,
+      "sombra": {"sigma": 10, "alfa": 0.30, "dy": 6},
+      "medido": "I08, fichas 21 R9 / 27 R12: tarjeta «@usuario · Follow» ancho 66 %, y 61 %, radio 20 px. Alto 7 % NO medido. El @ y el logo salen de /marcas"
+    }
+  },
+  "sugerir": {
+    "emoji": {
+      "oreja": "^o[ií]dos?$|^escuch|^oreja",
+      "campana": "^pitido|^zumb|^timbre|^suena|^sonando",
+      "durmiendo": "^dorm|^duerm|^sueño|^descans",
+      "luna": "^noche",
+      "silencio": "^silencio|^calla|^paz$",
+      "parlante_alto": "^ruido|^fuerte|^volumen",
+      "parlante_mudo": "^mudo|^apag",
+      "celular": "^celular|^tel[eé]fono|^pantalla",
+      "microfono": "^habl|^voz$|^grab",
+      "carpeta": "^estudio|^papeles|^archivo|^oficina"
+    },
+    "chips": {
+      "promo": "garant[ií]a|env[ií]o|gratis|cuotas|descuento|oferta|\\d+ ?%|devoluci",
+      "ubicacion": "^(en|a|desde) (la|el|mi) (oficina|casa|trabajo|cama|calle|auto|colectivo|subte|gimnasio|consultorio|farmacia|plaza|cocina)",
+      "lower_third": "doctor|doctora|dra\\.?|dr\\.?|m[eé]dic|especialista|otorrino|fonoaudi",
+      "marca": "mentra"
+    }
+  }
+}

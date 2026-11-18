@@ -1,0 +1,182 @@
+[
+ {
+  "id": "c2-P01-LOS-TRES-CALLADOS",
+  "titulo": "los tres en el consultorio, ella mira al médico, él se toca el cuello",
+  "para": "c2 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio en un consultorio: mujer argentina 45 años sentada junto a su marido argentino de 48 que se toca el cuello, ambos mirando al médico de guardapolvo; manos de ella sobre las piernas, preocupados. no text.",
+  "veo": "Handheld shot. The wife looks worriedly at the doctor while her husband rubs his neck. No dialogue.",
+  "nota": "S13 plano 1 · 0,0-7,9 s · pantalla completa · VIDEO. Función en la ref: la esposa abre la consulta hablando en cuadro (plano fijo de los tres) → acá: «Los tres en el consultorio» (toma del cliente) con la esposa en VOZ EN OFF: nadie mueve la boca, ella mira al médico, él se toca el cuello. = MISMA ESCENA, MISMAS 3 PERSONAS DEL A-ROLL (misma ropa). Plano fijo, encuadre ancho."
+ },
+ {
+  "id": "c2-P03-VENTILADOR-DESPIERTO",
+  "titulo": "él despierto de madrugada con el ventilador prendido y la mano en el oído",
+  "para": "c2 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 48 años acostado de noche en la cama con un ventilador prendido en la mesa de luz, se lleva la mano al oído; no mira a cámara, agobiado. no text.",
+  "veo": "Handheld shot. He turns restlessly in bed and presses his hand against his ear. No dialogue.",
+  "nota": "S13 plano 3 · 13,6-16,0 s · pantalla completa · VIDEO. Función en la ref: síntoma nocturno, él acostado y dolorido («duermo mal») → acá: lo que probó (el ventilador) y no le alcanzó; toma del cliente «él despierto a la madrugada». = MISMO PACIENTE DEL A-ROLL (remera azul oscuro). Perfil, luz cálida tenue."
+ },
+ {
+  "id": "c2-P04-05-OIDO-3D",
+  "titulo": "3D del oído con las ondas del zumbido",
+  "para": "c2 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza humana transparente de perfil con el oído resplandeciendo en ámbar y ondas de sonido que entran al canal auditivo; fondo oscuro. no text.",
+  "veo": "Push in. Camera glides from the glowing head profile into the ear canal as amber sound waves pulse. No dialogue.",
+  "nota": "S13 planos 4, 5 (de 16,0 a 18,3) · pantalla completa · VIDEO (ráfaga del mismo sujeto 3D: cuerpo entero → acercamiento al órgano). Función en la ref: mostrar con anatomía dónde está el síntoma → acá: mostrar dónde vive el zumbido (el oído) cuando el médico dice que «se puede revertir». Insert sobre el médico; en la ref es 3D de cuerpo entero + zoom al órgano, acá cabeza → oído."
+ },
+ {
+  "id": "c2-P06-ELLA-MIRA",
+  "titulo": "ella mira a su marido, él baja la vista; el médico escucha",
+  "para": "c2 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio: mujer argentina 45 años sentada en el consultorio, mirando preocupada a su marido de 48, que baja la vista, manos sobre las piernas; al fondo el médico escucha. no text.",
+  "veo": "Handheld shot. She glances at her husband with worry while he lowers his eyes. No dialogue.",
+  "nota": "S13 plano 6 · 18,3-22,5 s · pantalla completa · VIDEO. Función en la ref: la esposa agrega lo que él no dice, en cuadro → acá: la esposa en VOZ EN OFF contando lo que probaron y que «se tiene que acostumbrar»; en cuadro sólo escucha, sin mover la boca. = MISMA ESCENA DEL A-ROLL. Distinto del P01: más cerca de la pareja, acción de mirarse."
+ },
+ {
+  "id": "c2-P07-COCINA-FUNDIDO",
+  "titulo": "él agotado en la cocina con una taza de café",
+  "para": "c2 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 48 años sentado en la cocina frente a una taza de café, ojeras, mirada perdida; no mira a cámara, resignado y agotado. no text.",
+  "veo": "Handheld shot. He stares blankly at the mug, then rubs his tired eyes slowly. No dialogue.",
+  "nota": "S13 plano 7 · 22,5-24,9 s · pantalla completa · VIDEO. Función en la ref: cansancio de día, consecuencia de dormir mal → acá: el costo de no hacer nada («si no hacés nada…»), cansancio cotidiano. Primer plano frontal con taza sobre mesa de madera. = MISMO PACIENTE (remera gris, otra que la del consultorio)."
+ },
+ {
+  "id": "c2-P08-EL-DUDA",
+  "titulo": "él duda, mira al médico; ella a su lado",
+  "para": "c2 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 48 años sentado en el consultorio con la mirada baja, luego mira al médico, su esposa Mujer argentina 45 años a su lado; no mira a cámara, dudoso y cansado. no text.",
+  "veo": "Handheld shot. He lowers his gaze, hesitates, then looks up toward the doctor. No dialogue.",
+  "nota": "S13 plano 8 · 24,9-29,8 s · pantalla completa · VIDEO. Función en la ref: ella enumera señales mientras él escucha serio → acá: el paciente en VOZ EN OFF pregunta «¿Y si no me sirve?», duda en cuadro sin hablar. = MISMA ESCENA DEL A-ROLL."
+ },
+ {
+  "id": "c2-P09-RADIO-MADRUGADA",
+  "titulo": "él despierto de madrugada con la radio prendida",
+  "para": "c2 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Hombre argentino 48 años acostado de noche en la cama, mira el techo, una radio encendida en la mesa de luz y el velador prendido; no mira a cámara, desvelado. no text.",
+  "veo": "Handheld shot. He reaches toward the glowing radio on the nightstand, then lies back awake. No dialogue.",
+  "nota": "S13 plano 9 · 29,8-32,3 s · pantalla completa · VIDEO. Función en la ref: él despierto de madrugada en la cama con luz tenue → acá: «probó con la radio» para tapar el zumbido; toma del cliente «él despierto a la madrugada». = MISMO PACIENTE. Luz del velador sobre la cara; dentro de la casa, sin calle."
+ },
+ {
+  "id": "c2-P12-NERVIO-3D",
+  "titulo": "3D del nervio auditivo con las señales que se apagan",
+  "para": "c2 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo azul eléctrico que sube desde el oído hasta el cerebro transparente, con señales luminosas que pulsan y se atenúan; fondo oscuro. no text.",
+  "veo": "Push in. Blue electric signals travel along the auditory nerve toward the brain and fade softly. No dialogue.",
+  "nota": "S13 plano 12 · 38,2-40,5 s · pantalla completa · VIDEO. Función en la ref: 3D del sistema (nervioso) que explica el síntoma → acá: «así el ruido se va bajando» (el nervio, ya sin la señal fuerte). Sistema nervioso, azul; distinto del 3D del oído (ámbar) y de los de sangre (rojo)."
+ },
+ {
+  "id": "c2-P14-PIXAR-OIDOS",
+  "titulo": "personaje animado agobiado tapándose los oídos",
+  "para": "c2 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: personaje animado estilo Pixar, hombre de 48 años con remera gris sentado en una silla de madera, se tapa los oídos con las manos, ojos muy abiertos, agobiado; fondo oscuro liso. no text.",
+  "veo": "Push in. The animated man on the chair presses his hands over his ears and shakes his head. No dialogue.",
+  "nota": "S13 plano 14 · 44,2-46,7 s · pantalla completa · VIDEO. Función en la ref: personaje animado agobiado que se agarra la cabeza («se olvida de todo») → acá: el agobio del pitido de noche, «esta noche vas a dar vueltas otra vez». Animación 3D tipo Pixar sentado de frente, igual encuadre. Ref sobre fondo claro; acá oscuro por regla."
+ },
+ {
+  "id": "c2-P17-SANGRE-3D",
+  "titulo": "3D de glóbulos rojos fluyendo por un vaso del oído interno",
+  "para": "c2 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: interior de un vaso sanguíneo diminuto del oído interno, glóbulos rojos fluyendo hacia adelante entre paredes rosadas, cada vez más rápido; fondo oscuro. no text.",
+  "veo": "Push in. Camera travels through the tiny vessel as red cells flow forward faster. No dialogue.",
+  "nota": "S13 plano 17 · 58,9-61,3 s · pantalla completa · VIDEO. Función en la ref: la sangre entrando por dentro del vaso (causa/mecanismo) → acá: «le llegue más sangre al oído» (toma del cliente: 3D de la sangre llegando al oído). Interior de vaso, partículas rojas hacia cámara."
+ },
+ {
+  "id": "c2-P19-PAREJA-CAMA",
+  "titulo": "él despierto de noche, ella lo mira desde su lado de la cama",
+  "para": "c2 [DOLOR + PRODUCTO]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio desde los pies de la cama: hombre argentino 48 años acostado de costado de noche, despierto, mirando al frente, resignado; a su lado mujer argentina 45 años mirándolo preocupada. no text.",
+  "veo": "Handheld shot. He lies awake staring ahead while she turns toward him and watches him. No dialogue.",
+  "nota": "S13 plano 19 · 68,0-70,2 s · pantalla completa · VIDEO. Función en la ref: la pareja en la cama, él dolido y resignado → acá: «Yo ya me estaba resignando» (paciente en VOZ EN OFF); toma del cliente «ella mirándolo». = MISMA PAREJA DEL A-ROLL (ropa de dormir). Plano alto desde los pies de la cama."
+ },
+ {
+  "id": "c2-P21-PASTILLAS",
+  "titulo": "manos con el pote de pastillas para dormir sobre la mesa de luz",
+  "para": "c2 [DOLOR]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, POV: close-up manos de hombre sentado sosteniendo un pote de pastillas para dormir sobre la mesa de luz junto a un vaso de agua; no mira a cámara, sólo las manos en cuadro. no text.",
+  "veo": "Macro static shot. A hand sets the pill bottle down beside the glass of water and lets go. No dialogue.",
+  "nota": "S13 plano 21 · 77,6-79,6 s · pantalla completa · VIDEO. Función en la ref: el producto genérico de la farmacia, lo que no sirve → acá: «pastillas para dormir», lo que ya probó y no resolvió. Pote sin marca (nunca frasco Mentra), plano cercano sobre superficie."
+ },
+ {
+  "id": "c2-P24-FRASCO-COCINA",
+  "titulo": "el frasco Mentra solo sobre la mesada de la cocina",
+  "para": "c2 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra de pie sobre la mesada de granito de la cocina, de frente, una cafetera borrosa detrás; el frasco llena medio cuadro.",
+  "veo": "Macro static shot. Soft daylight shifts slowly across the Mentra bottle standing on the counter. No dialogue.",
+  "nota": "S13 plano 24 · 83,2-85,6 s · pantalla completa · VIDEO. Función en la ref: revelar el producto al nombrarlo → acá: «Y eso lo tiene Mentra», frasco Mentra de frente sobre la mesada. En la ref lleva placa con el nombre del producto: texto de EDICIÓN, no se genera."
+ },
+ {
+  "id": "c2-P25-DURMIENDO",
+  "titulo": "él durmiendo tranquilo de noche",
+  "para": "c2 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Primer plano de hombre argentino 48 años dormido de costado en la cama de noche, la luz de un velador sobre su cara; aliviado y tranquilo. no text.",
+  "veo": "Handheld shot. He sleeps deeply, his chest rising slowly, the room perfectly still. No dialogue.",
+  "nota": "S13 plano 25 · 85,6-88,0 s · pantalla completa · VIDEO. Función en la ref: el beneficio (sueño) mostrado con él durmiendo → acá: «a las dos semanas ya está durmiendo mucho mejor» (alivio/resultado). = MISMO PACIENTE. En la ref se ve una calle por la ventana: acá cortina cerrada, dentro de casa."
+ },
+ {
+  "id": "c2-P28-29-ARTERIAS-3D",
+  "titulo": "3D de las arterias del cuello llevando sangre hacia la cabeza",
+  "para": "c2 [PRODUCTO]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cuello transparente de perfil con las arterias rojas brillantes llevando sangre en pulsos desde el pecho hasta la cabeza, y venas azules tenues alrededor; fondo oscuro. no text.",
+  "veo": "Push in. Red blood pulses upward through the neck arteries toward the head. No dialogue.",
+  "nota": "S13 planos 28, 29 (de 91,6 a 94,1) · pantalla completa · VIDEO (ráfaga del mismo sujeto 3D: cuerpo entero → acercamiento). Función en la ref: el flujo sanguíneo por todo el cuerpo → acá: «que le llegue más sangre» camino al oído, escala macro (el P17 es escala vaso). Rojo y azul tenue, cuello y cabeza."
+ },
+ {
+  "id": "c2-P30-ELLA-PREGUNTA",
+  "titulo": "ella pregunta al médico con interés; él escucha",
+  "para": "c2 [PRODUCTO + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio: mujer argentina 45 años sentada en el consultorio, inclinada hacia el médico, mirándolo serena, manos sobre las piernas; su marido de 48 a su lado escucha, sereno. no text.",
+  "veo": "Handheld shot. She leans toward the doctor with an eager question while her husband listens. No dialogue.",
+  "nota": "S13 plano 30 · 94,1-104,5 s · pantalla completa · VIDEO. Función en la ref: la esposa pregunta «¿así de simple?» y el médico responde → acá: la esposa en VOZ EN OFF pregunta «¿Y cuándo lo va a notar?», en cuadro sólo se inclina a escuchar. = MISMA ESCENA DEL A-ROLL; en la ref hay un frasco en el escritorio, acá no (el frasco aparece desde [PRODUCTO] sólo en el a-roll del médico)."
+ },
+ {
+  "id": "c2-P31-FRASCO-MESA",
+  "titulo": "el frasco Mentra sobre una mesa de madera",
+  "para": "c2 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Close-up del frasco de gotero Mentra de frente sobre una mesa de madera clara, living borroso detrás con luz de ventana; el frasco llena medio cuadro.",
+  "veo": "Macro static shot. Soft window light flickers across the Mentra bottle on the wooden table. No dialogue.",
+  "nota": "S13 plano 31 · 104,5-107,0 s · pantalla completa · VIDEO. Función en la ref: el producto en primer plano durante la prueba social → acá: frasco en primer plano mientras el médico habla de la garantía de 60 días. NOTA DE EDICIÓN: encima marco de cámara REC (punto rojo y «REC» arriba a la izquierda, batería arriba a la derecha, esquinas de visor), tal cual la ref."
+ },
+ {
+  "id": "c2-P33-ENDCARD",
+  "titulo": "placa final de la oferta",
+  "para": "c2 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "S13 plano 33 · 110,6-113,1 s · pantalla completa. Función en la ref: placa de oferta con el producto y el cartel escrito a mano → acá: endcard reciclada de la casa al cerrar con el link."
+ }
+]

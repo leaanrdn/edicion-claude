@@ -1,0 +1,295 @@
+[
+ {
+  "id": "c1-P01-FRASCO-EN-MANO",
+  "titulo": "manos sostienen el frasco Mentra",
+  "para": "c1 [HOOK]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer sosteniendo un frasco de gotero Mentra en el living, el frasco llena medio cuadro; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hand tilts the Mentra bottle slightly toward the camera. No dialogue.",
+  "nota": "PR01 plano 1 · 0,0-1,4 s · pantalla completa · VIDEO. Función en la ref: abrir mostrando el producto en la mano (caja Soovera) → acá: el frasco Mentra en la mano (TOMA del cliente, hook). NOTA DE EDICIÓN: la ref pone el nombre del producto como texto sobre la caja; no se copia, va el subtítulo de la casa."
+ },
+ {
+  "id": "c1-P02-SERIA-CON-FRASCO",
+  "titulo": "mujer seria mira el frasco",
+  "para": "c1 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 52 años, pelo castaño, buzo azul, sentada en el sillón del living, mira el frasco de gotero Mentra en sus manos, no mira a cámara, tranquila, gesto serio, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She studies the Mentra bottle in her hands with a serious face. No dialogue.",
+  "nota": "PR01 plano 2 · 1,4-3,0 s · insert (según el análisis; el cuadro se ve a pantalla completa) · VIDEO. Función en la ref: la narradora seria con el producto, el reproche falso del hook → acá: la misma narradora seria en el living con el frasco (TOMA del cliente: cara seria). = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P03-SONRIE-CON-FRASCO",
+  "titulo": "mujer sonríe con el frasco",
+  "para": "c1 [HOOK]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 52 años, pelo castaño, buzo azul marino, sentada en el sillón del living, sostiene el frasco de gotero Mentra, mira a cámara, sonriente y aliviada, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She smiles softly and lifts the Mentra bottle slightly toward the camera. No dialogue.",
+  "nota": "PR01 plano 3 · 3,0-6,1 s · pantalla completa · VIDEO. Función en la ref: la respuesta del giro («¿Por qué? Porque casi desapareció»), alivio en la cara → acá: ella sonríe con el frasco (TOMA del cliente: «después sonríe»). La ref la muestra acostada en la cama; acá sentada en el living por la TOMA del cliente. = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P04-RESIGNADA-SILLON",
+  "titulo": "resignada bajo la manta en el sillón",
+  "para": "c1 [PRODUCTO 1/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo rosa, acostada de costado bajo una manta, en el living, sillón gris y persianas blancas, ojos cerrados, no mira a cámara, resignada. no text.",
+  "veo": "Handheld shot. She lies still under the blanket, then lets out a tired sigh. No dialogue.",
+  "nota": "PR01 plano 4 · 6,1-8,3 s · pantalla completa · VIDEO. Función en la ref: momentos tranquilos tapados por el zumbido, dolor que se aguanta → acá: la resignación de «me tenía que acostumbrar». = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris y persianas blancas"
+ },
+ {
+  "id": "c1-P10-CONSULTA-ME-DIJERON",
+  "titulo": "consultorio, la médica le habla",
+  "para": "c1 [PRODUCTO 1/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, de espaldas sentada frente a una médica con guardapolvo blanco en el consultorio; la médica habla y la paciente no mira a cámara, resignada. no text.",
+  "veo": "Handheld shot. The doctor speaks calmly and shrugs while the patient listens from behind. No dialogue.",
+  "nota": "PR01 plano 10 · 15,5-17,5 s · pantalla completa · VIDEO. Función en la ref: la consulta que ofrece otro estudio auditivo en vez de resolver → acá: quien le dijo «te tenés que acostumbrar» (la consulta). Médica sigue médica. = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P11-CAPSULAS-NO-SIRVEN",
+  "titulo": "prueba cápsulas que no hacen nada",
+  "para": "c1 [PRODUCTO 1/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo rosa, de pie en la cocina, sostiene un blíster de cápsulas todavía cerrado y lo mira con duda; no mira a cámara, resignada. no text.",
+  "veo": "Handheld shot. She pops a capsule from the blister and looks at it doubtfully. No dialogue.",
+  "nota": "PR01 plano 11 · 17,5-19,8 s · insert (según el análisis) · VIDEO. Función en la ref: otro intento que no hace nada (spray nasal) → acá: lo que probó antes sin resultado (cápsulas en blíster, sin marca). = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P04b-COCINA-VENTANA",
+  "titulo": "mira por la ventana de la cocina",
+  "para": "c1 [PRODUCTO 1/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo rosa, sentada de perfil frente a una taza sin tocar, en el living, sillón gris y persianas blancas, mira por la ventana, no mira a cámara, resignada. no text.",
+  "veo": "Handheld shot. She stares ahead and slowly lowers her head. No dialogue.",
+  "nota": "PR01 plano 4 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Función en la ref: dolor callado, quieta y de perfil → acá: años resignada, un día más igual. = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris y persianas blancas",
+  "cambia": "sentada de perfil frente a una taza sin tocar, mira por la ventana, resignada"
+ },
+ {
+  "id": "c1-P12-PROBE-MENTRA",
+  "titulo": "sostiene el frasco, empieza Mentra",
+  "para": "c1 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 52 años, pelo castaño, buzo rosa, sentada en el living, sillón gris con manta blanca, sostiene el frasco de gotero Mentra boca cerrada, mira a cámara, tranquila, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She raises the Mentra bottle toward the camera and nods. No dialogue.",
+  "nota": "PR01 plano 12 · 19,8-21,4 s · pantalla completa · VIDEO. Función en la ref: empezar a usar el producto («lo puse 15 minutos») → acá: ella con el frasco Mentra, el momento de probarlo. Boca cerrada, sin gotas. El análisis la marca selfie; acá ACTING (ver CHOQUES). Transición de la ref: luz en la entrada. = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris con manta blanca"
+ },
+ {
+  "id": "c1-P17-FRASCO-MESA",
+  "titulo": "frasco sobre el mueble",
+  "para": "c1 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Frasco de gotero Mentra apoyado sobre la madera de un mueble junto a un almohadón floreado, plano detalle, el frasco llena medio cuadro, nadie en cuadro.",
+  "veo": "Macro static shot. Soft light moves slowly across the Mentra bottle. No dialogue.",
+  "nota": "PR01 plano 17 · 30,8-32,7 s · pantalla completa · VIDEO. Función en la ref: el producto solo, en casa, cuando se explica qué hace → acá: el frasco Mentra en casa («tratamiento natural»)."
+ },
+ {
+  "id": "c1-P18-SUBLINGUAL-3D",
+  "titulo": "3D sublingual: gotas al tejido bajo la lengua",
+  "para": "c1 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: corte de la lengua con el tejido de abajo absorbiendo gotas rosas hacia vasos finos que se iluminan, color rosa suave, fondo oscuro, no text.",
+  "veo": "Push in. Pink drops sink into the tissue under the tongue and the thin vessels glow. No dialogue.",
+  "nota": "PR01 plano 18 · 32,7-35,9 s · pantalla completa · VIDEO. Función en la ref: el mecanismo del producto (calor en un rango preciso, 3D rojo) → acá: cómo actúa Mentra, el 3D del banco sublingual (sin pipeta en la boca). Color rosa. Transición de la ref en este tramo: luz en 35,9 s (entrada del plano 19)."
+ },
+ {
+  "id": "c1-P15-OIDO-3D",
+  "titulo": "3D oído interno con zumbido",
+  "para": "c1 [PRODUCTO 2/3]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: oído interno en corte translúcido, la cóclea en espiral con ondas de zumbido rojas que vibran sobre su superficie, fondo oscuro, no text.",
+  "veo": "Push in. Red pulses vibrate across the cochlea. No dialogue.",
+  "nota": "PR01 plano 15 · 26,0-28,1 s · pantalla completa · VIDEO. Función en la ref: mostrar la causa del problema en 3D (senos inflamados, rojo) → acá: el oído con el zumbido, «el zumbido se puede revertir». Transición de la ref: apertura en la entrada. Color rojo."
+ },
+ {
+  "id": "c1-P06-ANTES-SILLON-OREJA",
+  "titulo": "antes: sillón con manta, mano en la oreja",
+  "para": "c1 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo rosa, sentada con una manta sobre las piernas y la mano en la oreja, en el living, sillón gris y persianas blancas, no mira a cámara, agobiada. no text.",
+  "veo": "Handheld shot. She rubs her ear and closes her eyes. No dialogue.",
+  "nota": "PR01 plano 6 · 9,9-11,8 s · pantalla completa (el análisis lo marca split horizontal; el cuadro muestra un solo plano) · VIDEO. Función en la ref: la presión que no la deja → acá: el «antes» (TOMA del cliente: sillón con manta, mano en la oreja). = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris y persianas blancas",
+  "cambia": "sentada con una manta sobre las piernas y la mano en la oreja, agobiada"
+ },
+ {
+  "id": "c1-P09-DUERME-NOCHE",
+  "titulo": "duerme de corrido de noche",
+  "para": "c1 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, con pijama claro, acostada de costado y dormida en la cama de noche con la luz tenue de un velador, no mira a cámara, tranquila. no text.",
+  "veo": "Handheld shot. She breathes slowly, asleep, as the blanket rises and falls. No dialogue.",
+  "nota": "PR01 plano 9 · 14,7-15,5 s · pantalla completa · VIDEO. Función en la ref: dormir toda la noche → acá: «a las dos semanas ya dormía de corrido». Noche con luz de velador. = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P07-TE-TRANQUILA",
+  "titulo": "sillón tranquila con una taza",
+  "para": "c1 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo gris, sentada con una taza de té y un libro abierto en las piernas, en el living, sillón gris y persianas blancas, no mira a cámara, serena. no text.",
+  "veo": "Handheld shot. She lifts the cup and takes a calm sip. No dialogue.",
+  "nota": "PR01 plano 7 · 11,8-13,6 s · pantalla completa · VIDEO. Función en la ref: la calma de ahora, en el mismo sillón del dolor → acá: «al mes me había aflojado muchísimo». La ref la tiene con la máscara puesta; acá sin producto. = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris y persianas blancas",
+  "cambia": "buzo gris, sentada con una taza de té y un libro abierto en las piernas, serena"
+ },
+ {
+  "id": "c1-P08-DESPUES-MESA",
+  "titulo": "después: poniendo la mesa y riéndose",
+  "para": "c1 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, blusa azul marino, de pie en el comedor con un plato en la mano junto a la mesa, de perfil, no mira a cámara, entusiasmada y riéndose. no text.",
+  "veo": "Handheld shot. She sets the plate on the table and laughs. No dialogue.",
+  "nota": "PR01 plano 8 · 13,6-14,7 s · pantalla completa · VIDEO. Función en la ref: salir y volver a disfrutar (de perfil, cara al aire) → acá: el «después» (TOMA del cliente: poniendo la mesa, riéndose). Ref afuera → comedor. Transición de la ref: apertura en la entrada. = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P08b-BRINDIS",
+  "titulo": "brinda en la mesa de fin de año",
+  "para": "c1 [PRODUCTO 3/3]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, blusa azul marino, sentada a la mesa de fin de año en el comedor con una copa en la mano y la familia desenfocada, mira a cámara, sonriente. no text.",
+  "veo": "Handheld shot. She raises the glass in a toast and laughs. No dialogue.",
+  "nota": "PR01 plano 8 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Función en la ref: disfrutar de nuevo → acá: «me quedo hasta el brindis». = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P21b-OTRA-USUARIA",
+  "titulo": "otra usuaria con el frasco",
+  "para": "c1 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 63 años, pelo castaño claro, cárdigan verde, de pie en su cocina con el frasco de gotero Mentra en la mano, mira a cámara, sonriente, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She smiles and shows the Mentra bottle to the camera. No dialogue.",
+  "nota": "PR01 plano 21 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Función en la ref: persona contenta con el producto en mano → acá: «no soy la única», otra usuaria (OTRA persona, no la narradora)."
+ },
+ {
+  "id": "c1-P14-MANOS-OIDOS",
+  "titulo": "de pie, manos en los oídos",
+  "para": "c1 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, blusa azul marino, de pie en el living con las dos manos a los lados de la cabeza, mira a cámara, resignada. no text.",
+  "veo": "Handheld shot. She lowers her hands from her ears and shakes her head no. No dialogue.",
+  "nota": "PR01 plano 14 · 23,7-26,0 s · pantalla completa · VIDEO. Función en la ref: la revelación frente a cámara con las manos en la cabeza («nunca fue daño») → acá: «no te tenés que acostumbrar». = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P16-NERVIO-3D",
+  "titulo": "3D nervio auditivo se calma",
+  "para": "c1 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: nervio auditivo amarillo que sale de la cóclea rosada, con ondas rojas agitadas que recorren todo el nervio hacia el cerebro, fondo oscuro, no text.",
+  "veo": "Push in. The red pulses fade into calm blue along the nerve. No dialogue.",
+  "nota": "PR01 plano 16 · 28,1-30,8 s · pantalla completa · VIDEO. Función en la ref: la causa dentro del oído medio con zoom (3D, azul) → acá: el zumbido que baja, «lo usan para bajarlo». Transición de la ref: zoom en la entrada. Color amarillo y azul."
+ },
+ {
+  "id": "c1-P19-CIRCULACION-3D",
+  "titulo": "3D flujo verde llega al oído",
+  "para": "c1 [PRUEBA SOCIAL + OFERTA]",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: cabeza de perfil en corte translúcido con flujo de sangre verde luminosa que llega al oído por arterias finas, fondo oscuro, no text.",
+  "veo": "Push in. Green light flows through the thin arteries toward the ear. No dialogue.",
+  "nota": "PR01 plano 19 · 35,9-37,6 s · pantalla completa · VIDEO. Función en la ref: 3D de cabeza que muestra la mejora (hinchazón que baja) → acá: cómo les llega la mejora a las cinco mil personas. Transición de la ref: luz en la entrada. Color verde."
+ },
+ {
+  "id": "c1-P05-NOCHE-MISMO-PITIDO",
+  "titulo": "de noche con la mano en la oreja",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, con pijama claro, acostada de costado en la cama de noche con la luz de un velador y la mano en la oreja, no mira a cámara, angustiada. no text.",
+  "veo": "Handheld shot. She presses her hand against her ear and winces. No dialogue.",
+  "nota": "PR01 plano 5 · 8,3-9,9 s · pantalla completa · VIDEO. Función en la ref: el zumbido constante que la hace sufrir → acá: «esta noche te vas a acostar con el mismo pitido». Noche. = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P13-ALIVIO-RECOSTADA",
+  "titulo": "recostada, alivio",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo rosa, recostada en el living, sillón gris con manta blanca, con la mano detrás de la cabeza y los ojos cerrados, no mira a cámara, aliviada. no text.",
+  "veo": "Handheld shot. She exhales and relaxes her shoulders with a faint smile. No dialogue.",
+  "nota": "PR01 plano 13 · 21,4-23,7 s · pantalla completa · VIDEO. Función en la ref: la calma después de usar el producto → acá: lo que se pierde quien sigue esperando (el alivio). = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris con manta blanca",
+  "cambia": "recostada con la mano detrás de la cabeza y los ojos cerrados, aliviada, sin frasco"
+ },
+ {
+  "id": "c1-P20-ALIVIO-OJOS-CERRADOS",
+  "titulo": "cabeza atrás, ojos cerrados",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Mujer argentina 52 años, pelo castaño, buzo gris, sentada en el living, sillón gris y cuadros con edificios en la pared, con la cabeza hacia atrás y los ojos cerrados, no mira a cámara, aliviada. no text.",
+  "veo": "Handheld shot. She breathes out slowly with a relieved smile. No dialogue.",
+  "nota": "PR01 plano 20 · 37,6-39,6 s · pantalla completa · VIDEO. Función en la ref: la presión y el zumbido que se sueltan → acá: «pagás dos y llevás tres meses de tratamiento» (el resultado que se compra). = MISMA PERSONA DEL A-ROLL (la narradora).",
+  "lugar": "en el living, sillón gris y cuadros con edificios en la pared"
+ },
+ {
+  "id": "c1-P21-SONRIE-CON-FRASCO-3X2",
+  "titulo": "sonríe mostrando el frasco",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Close-up de mujer argentina 52 años, pelo castaño, blusa azul marino, de pie en la cocina con el frasco de gotero Mentra frente al pecho, mira a cámara, sonriente, el frasco llena medio cuadro.",
+  "veo": "Handheld shot. She smiles and shows the Mentra bottle to the camera. No dialogue.",
+  "nota": "PR01 plano 21 · 39,6-41,1 s · pantalla completa · VIDEO. Función en la ref: oferta mostrada por la persona feliz con el producto en mano → acá: la narradora feliz con el frasco, el 3x2. NOTA DE EDICIÓN: placa con tildes, ver aroll-c1.md («✅ 3x2» sobre este plano). = MISMA PERSONA DEL A-ROLL (la narradora)."
+ },
+ {
+  "id": "c1-P22b-TRES-FRASCOS",
+  "titulo": "tres frascos sobre la mesa",
+  "para": "c1 [OFERTA 1/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, iphone shot. Dos frascos de gotero Mentra alineados sobre la mesa de la cocina y una mano de mujer que sostiene el tercero; plano cenital, sólo la mano en cuadro, no mira a cámara.",
+  "veo": "Handheld POV. A hand places the third Mentra bottle beside the other two. No dialogue.",
+  "nota": "PR01 plano 22 (estilo) · clip extra: el guión es más largo · pantalla completa · VIDEO. Función en la ref: manos con el producto en la oferta → acá: «pagás dos y llevás tres meses», tres frascos."
+ },
+ {
+  "id": "c1-P22-MANOS-FRASCO-LINK",
+  "titulo": "manos muestran el frasco",
+  "para": "c1 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ugc, POV: close-up manos de mujer abriendo la tapa de un frasco de gotero Mentra sobre la mesa del comedor, caja de cartón abierta a un costado; no mira a cámara, sólo las manos en cuadro.",
+  "veo": "Handheld POV. The hands unscrew the dropper cap of the Mentra bottle and lift it toward the camera. No dialogue.",
+  "nota": "PR01 plano 22 · 41,1-42,5 s · insert (según el análisis) · VIDEO. Función en la ref: manos con el producto en el llamado a tocar el link → acá: el frasco en mano, «tocá el link». NOTA DE EDICIÓN: placa con tildes («✅ Envío gratis», «✅ 3 cuotas sin interés», ver aroll-c1.md)."
+ },
+ {
+  "id": "c1-P23-SONRIE-GARANTIA",
+  "titulo": "sonríe con el frasco, garantía",
+  "para": "c1 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "ACTING",
+  "nanobanana": "ugc, iphone shot. Plano medio de mujer argentina 52 años, pelo castaño, buzo gris, sentada en el living, sillón gris y cuadros con edificios en la pared, con el frasco Mentra entre las dos manos, mira a cámara, sonriente.",
+  "veo": "Handheld shot. She nods warmly and holds the Mentra bottle toward the camera. No dialogue.",
+  "nota": "PR01 plano 23 · 42,5-44,3 s · pantalla completa · VIDEO. Función en la ref: cierre con la persona contenta y la garantía → acá: ella sonriente con el frasco, «sesenta días de garantía». NOTA DE EDICIÓN: «✅ 60 días de garantía» sobre este plano. = MISMA PERSONA DEL A-ROLL (la narradora). DIFERENCIA CON P02/P03: plano medio de pie en la cocina (los otros dos son close-up sentada en el living). [07-11: la ref la tiene sentada en el mismo sillón del living que P20 (E3), no de pie en la cocina] [07-11: la ref la tiene sentada en el mismo sillón del living que P20 (E3), no de pie en la cocina] [07-11: la ref la tiene sentada en el mismo sillón del living que P20 (E3), no de pie en la cocina] [07-11: la ref la tiene sentada en el mismo sillón del living que P20 (E3), no de pie en la cocina]",
+  "lugar": "en el living, sillón gris y cuadros con edificios en la pared",
+  "cambia": "plano medio, mira a cámara y sonríe con el frasco de gotero Mentra entre las dos manos"
+ },
+ {
+  "id": "c1-P24-ENDCARD",
+  "titulo": "placa final de oferta",
+  "para": "c1 [OFERTA 2/2]",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "ENDCARD RECICLADA (no se genera)",
+  "veo": "",
+  "nota": "PR01 plano 24 · 44,3-49,1 s · pantalla completa · placa final (el plano 25, 49,1-49,3 s, es el fundido a negro de la misma placa). Función en la ref: cierre con producto, sello 60 días y botón SHOP NOW → acá: endcard estándar reciclada al editar. Transición de la ref: luz en la entrada."
+ }
+]

@@ -25,7 +25,8 @@ DE DÓNDE SALEN LOS DATOS (nada se inventa; si falta algo se dice «sin medir: m
     tinta y se reparten las palabras del texto entre ellos para que los anchos (PIL) calcen con los del video (error > 8 % →
     «car. sin medir»). El tamaño sin sidecar sale del mismo calce.
   · ancho: SÓLO del video (tinta). Sin `final.mp4`/`final_txt.mp4`, o con `final.mp4` más nuevo que `final_txt.mp4` (la
-    diferencia ya no vale) → «sin medir ancho».
+    diferencia ya no vale) → «sin medir ancho». (16-11) CON caja: la diferencia pierde el borde de una caja clara sobre fondo
+    claro y nunca lo inventa → si el PNG quemado (sidecar `ancho_pct`, cartel sin fases) es más ancho, manda el sidecar.
 CUBRE: carteles de `_edicion.json`/sidecar con y sin caja, en fases (cada fase con su ventana).
 NO CUBRE: estilo `renglon` (titular apilado: cada renglón con su tamaño), textos eventuales / presets (ugc-dinámico, remotion:
   no dejan sidecar ni entrada en `_edicion.json`), rótulos/placas/cards/iconos de `compose.json`, subtítulos (otra clase),
@@ -193,6 +194,8 @@ def armar_items(tdir, pieza):
             fases = [{"texto": texto, "renglones": ren, "t0": _num(opts, "--desde"), "t1": _num(opts, "--hasta")}]
         items.append({"nombre": nom, "texto": texto, "estilo": estilo, "opts": opts, "fases": fases,
                       "fs": (d or {}).get("fs"), "video": video, "previo": base,
+                      "ancho_pct_png": None if (d or {}).get("fases") else (d or {}).get("ancho_pct"),
+                      "colores": (d or {}).get("colores"),       # 16-11: caja/letra quemadas (cartel_contraste.colores_caja)
                       "con_desde": _num(opts, "--desde") is not None or bool((d or {}).get("fases"))})
     return items, avisos
 
@@ -485,6 +488,13 @@ def medir_pieza(tdir, pieza, video=True, cuadros=4):
                 if estilo in CON_CAJA and r.get("caja"):      # T2: CON FONDO se mide la CAJA entera (sin fondo, la letra)
                     w = int(r["caja"][2] - r["caja"][0] + 1)
                     quien = "la CAJA"
+                    # (16-11, test_cartel_reflow_caja) caja clara sobre fondo claro: la diferencia mide la LETRA (H72-LEAN ad7 70,9 % vs
+                    # 74,4 % quemado). Nunca inventa caja → manda el mayor de video y PNG quemado.
+                    w_png = round(W * float(it["ancho_pct_png"]) / 100) if it.get("ancho_pct_png") else 0
+                    if w_png > w + 4:
+                        r["info"].append(f"caja: el video ve {100.0 * w / W:.1f} % (borde perdido contra el fondo); el PNG quemado mide "
+                                         f"{it['ancho_pct_png']} %")
+                        w = w_png
                 r["ancho_px"], r["ancho_pct"] = w, round(100.0 * w / W, 1)
                 tope = bool(r["cap_px"] and r["cap_px"] >= CAP_TOPE * 0.97)
                 lo, hi = rango_ancho(r.get("renglones"))

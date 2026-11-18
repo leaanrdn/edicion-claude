@@ -1,0 +1,170 @@
+[
+ {
+  "id": "c2-P01-SILLON-OREJA",
+  "titulo": "hombre de 50 en el sillón de noche se toca la oreja",
+  "para": "c2 [HOOK]",
+  "tramo": "Último momento. Para todos los que alguna vez dijeron",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, buzo gris, sentado en el sillón de noche, luz de tele, se toca la oreja; no mira a cámara, cansado. no text.",
+  "veo": "Static shot. He sits in the armchair, TV light on his face, and rubs his ear, tired. No dialogue.",
+  "nota": "NOTICIERO plano 1 · 0,0-4,8 s · pantalla completa · VIDEO. Función en la ref: el que siempre dice «el lunes empiezo», en el sillón → acá: el que dice «ya se me va a pasar», en el sillón tocándose la oreja. ZÓCALOS DE EDICIÓN: arriba «ÚLTIMO MOMENTO», abajo «YA SE ME VA A PASAR» (0,25-9,25 s)."
+ },
+ {
+  "id": "c2-P02-RUIDO-BLANCO",
+  "titulo": "máquina de ruido blanco en la mesa de luz",
+  "para": "c2 [HOOK]",
+  "tramo": "que no te pide aparatos de ruido",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Plano cinematográfico de stock, plano detalle: una máquina de ruido blanco encendida sobre la mesa de luz de un dormitorio a oscuras, luz azul tenue, nadie en cuadro. no text.",
+  "veo": "Slow dolly in on the white-noise machine glowing on the nightstand. No dialogue.",
+  "nota": "NOTICIERO plano 2 · 4,8-7,7 s · pantalla completa · VIDEO. Función en la ref: lo que el plan NO te pide (el gimnasio vacío) → acá: el aparato de ruido que no hace falta."
+ },
+ {
+  "id": "c2-P03-BLISTER",
+  "titulo": "blíster de pastillas para dormir",
+  "para": "c2 [HOOK]",
+  "tramo": "ni pastillas",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Plano cinematográfico de stock: primer plano de un blíster de pastillas para dormir sobre la mesa de luz, luz cálida tenue de velador. no text.",
+  "nota": "NOTICIERO plano 3 · 7,7-8,2 s · pantalla completa · IMAGEN fija (la ref es video de 0,5 s; ráfaga de 3, se ahorra el envío). Función en la ref: la dieta imposible (plato 1 de 3) → acá: la pastilla para dormir."
+ },
+ {
+  "id": "c2-P04-TAPONES",
+  "titulo": "tapones para los oídos sobre la almohada",
+  "para": "c2 [HOOK]",
+  "tramo": "pastillas para",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Plano cinematográfico de stock: primer plano de unos tapones para los oídos de espuma naranja apoyados sobre una almohada blanca, luz de mañana, nadie en cuadro. no text.",
+  "nota": "NOTICIERO plano 4 · 8,2-8,7 s · pantalla completa · IMAGEN fija. Función en la ref: plato 2 de 3 de la ráfaga → acá: los tapones, otra cosa que no hace falta."
+ },
+ {
+  "id": "c2-P05-TE-TILO",
+  "titulo": "taza de té de tilo en la mesa de luz",
+  "para": "c2 [HOOK]",
+  "tramo": "para dormir",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Plano cinematográfico de stock: primer plano de una taza de té de tilo humeante sobre la mesa de luz de noche, luz cálida de velador. no text.",
+  "nota": "NOTICIERO plano 5 · 8,7-9,2 s · pantalla completa · IMAGEN fija. Función en la ref: plato 3 de 3 de la ráfaga → acá: el té de tilo para dormir."
+ },
+ {
+  "id": "c2-P06-SUBLINGUAL-3D",
+  "titulo": "3D: gotitas abajo de la lengua pasan a la sangre",
+  "para": "c2 [PRODUCTO 1/4]",
+  "tramo": "No lleva ni dos minutos por día: gotitas abajo de la lengua",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: animación médica, corte de perfil de la boca, gotitas abajo de la lengua que pasan a los vasos sanguíneos y suben por la sangre en un flujo rojo brillante; fondo azul oscuro. no text.",
+  "veo": "Slow push in. Drops absorb under the tongue into the vessels and a red flow rises into the bloodstream. No dialogue.",
+  "nota": "NOTICIERO plano 6 · 9,2-13,0 s · pantalla completa · VIDEO. Función en la ref: el mecanismo (el aparato manda pulsos por la piel) → acá: el sublingual 3D (el de la pieza). ZÓCALOS DE EDICIÓN (9,25-15,75 s): arriba «7 ACTIVOS» + «ABAJO DE LA LENGUA», abajo «SIN APARATOS NI PASTILLAS»."
+ },
+ {
+  "id": "c2-P07-VENITAS-OIDO-3D",
+  "titulo": "3D: las venitas del oído interno se abren",
+  "para": "c2 [PRODUCTO 1/4]",
+  "tramo": "con siete activos que trabajan para tus oídos",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Render 3d: animación médica, el oído interno con la cóclea en espiral y venitas rojas finitas que se abren y llevan más sangre, flujo rojo brillante; fondo azul oscuro. no text.",
+  "veo": "Slow push in. The thin vessels around the cochlea widen and fill with a bright red flow. No dialogue.",
+  "nota": "NOTICIERO plano 7 · 13,0-16,0 s · pantalla completa · VIDEO. Función en la ref: el resultado del mecanismo en el tejido (fibras que se contraen) → acá: la sangre que llega al oído interno."
+ },
+ {
+  "id": "c2-P08-PRONOSTICO-6-SEMANAS",
+  "titulo": "gráfico de pronóstico del clima de 6 semanas",
+  "para": "c2 [PRODUCTO 1/4]",
+  "tramo": "Este es el pronóstico para tus oídos al usar Mentra durante las próximas seis semanas",
+  "org": "madre",
+  "estilo": "3D DIGITAL",
+  "nanobanana": "Gráfico animado de pronóstico del clima de noticiero, plano general centrado: globo terráqueo azul a la izquierda, seis íconos de clima en columna a la derecha, de lluvia a sol; fondo azul de estudio de TV. no text.",
+  "veo": "Static shot. The globe spins slowly while the six weather icons light up one by one, from rain clouds to sun. No dialogue.",
+  "nota": "NOTICIERO plano 8 · 16,0-21,6 s · pantalla completa · VIDEO. Función en la ref: el pronóstico de 6 semanas del clima → igual acá; los textos van en EDICIÓN. ZÓCALOS (16,25-21,75 s): arriba «PRONÓSTICO 6 SEMANAS», abajo «TUS OÍDOS ESTA SEMANA»."
+ },
+ {
+  "id": "c2-P09-S1-SOFA-RELAJADO",
+  "titulo": "semana 1: él relajado en el sofá",
+  "para": "c2 [PRODUCTO 2/4]",
+  "tramo": "Semana uno. Probabilidad alta de noches más tranquilas",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, plano medio, buzo gris, recostado en el sofá del living de noche, ojos cerrados, una mano sobre el pecho, tranquilo. no text.",
+  "veo": "Static shot. He rests on the sofa with his eyes closed, breathing slowly, calm. No dialogue.",
+  "nota": "NOTICIERO plano 9 · 21,6-27,8 s · pantalla completa · VIDEO. Función en la ref: semana 1 (dolor muscular en el sofá) → acá: semana 1, noches más tranquilas en el sofá. ZÓCALO abajo «NOCHES MÁS TRANQUILAS»."
+ },
+ {
+  "id": "c2-P10-S2-SALE-LABURO",
+  "titulo": "semana 2: él sale al laburo con energía",
+  "para": "c2 [PRODUCTO 2/4]",
+  "tramo": "Semana dos. Mejor descanso y una rutina que ya sale sola",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock, plano medio: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, camisa celeste, de pie bajando la escalera a la mañana, saco en la mano, contento; no mira a cámara. no text.",
+  "veo": "Tracking shot. He walks down the stairs with energy, putting on his jacket. No dialogue.",
+  "nota": "NOTICIERO plano 10 · 27,8-32,8 s · pantalla completa · VIDEO. Función en la ref: semana 2 (camina erguido de traje) → acá: semana 2, sale al laburo descansado. ZÓCALO abajo «MEJOR DESCANSO»."
+ },
+ {
+  "id": "c2-P11-S3-APAGA-VELADOR",
+  "titulo": "semana 3: él apaga el velador y se acuesta tranquilo",
+  "para": "c2 [PRODUCTO 3/4]",
+  "tramo": "Semana tres. Las noches empiezan a sentirse distintas",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, pijama azul, sentado en la cama de su dormitorio de noche, apaga el velador y se acuesta tranquilo; no mira a cámara. no text.",
+  "veo": "Static shot. He switches off the bedside lamp and lies down calmly. No dialogue.",
+  "nota": "NOTICIERO plano 11 · 32,8-35,7 s · pantalla completa · VIDEO. Función en la ref: semana 3 (la ropa le queda distinta) → acá: semana 3, la noche se siente distinta. ZÓCALO abajo «LAS NOCHES SE SIENTEN DISTINTAS»."
+ },
+ {
+  "id": "c2-P12-S4-OFICINA-CHARLA",
+  "titulo": "semana 4: él charla con un compañero y sonríen",
+  "para": "c2 [PRODUCTO 3/4]",
+  "tramo": "Semana cuatro. El pitido empieza a bajar",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock, plano medio: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, camisa clara, de pie en una oficina, café en la mano, charla con un compañero; contentos, mirándose, no a cámara. no text.",
+  "veo": "Static medium shot. He chats with a coworker in the office, both smiling. No dialogue.",
+  "nota": "NOTICIERO plano 12 · 35,7-40,0 s · pantalla completa · VIDEO. Función en la ref: semana 4, los comentarios de los demás (dos hombres charlando en la oficina) → igual acá («¿dormiste bien?»). ZÓCALO abajo «¿DORMISTE BIEN?»."
+ },
+ {
+  "id": "c2-P13-S5-ESPEJO",
+  "titulo": "semana 5: él frente al espejo a la mañana, descansado",
+  "para": "c2 [PRODUCTO 4/4]",
+  "tramo": "Semana cinco. Cielo despejado a la hora de dormir",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock, plano medio: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, remera blanca, de pie frente al espejo a la mañana, manos apoyadas en el lavatorio, mirando su reflejo, sonriente. no text.",
+  "veo": "Static shot. He looks at himself in the bathroom mirror, rested, and smiles. No dialogue.",
+  "nota": "NOTICIERO plano 13 · 40,0-43,3 s · pantalla completa · VIDEO. Función en la ref: semana 5 «despejado frente al espejo» → igual acá, descansado. ZÓCALO abajo «SEMANA 5 · CIELO DESPEJADO»."
+ },
+ {
+  "id": "c2-P14-S6-MESA-FAMILIA",
+  "titulo": "semana 6: él se ríe en la mesa con sus hijos",
+  "para": "c2 [PRODUCTO 4/4]",
+  "tramo": "Semana seis. Pitido en segundo plano",
+  "org": "madre",
+  "estilo": "ACTING",
+  "adjuntar": "avatar",
+  "nanobanana": "Plano cinematográfico de stock, plano medio: MISMO hombre de la foto adjunta PERO de 50 años, sin canas, camisa a cuadros, sentado a la mesa al mediodía, riéndose con sus dos hijos adolescentes, feliz; no mira a cámara. no text.",
+  "veo": "Static medium shot. He laughs at the family table with his two teenage kids. No dialogue.",
+  "nota": "NOTICIERO plano 14 · 43,3-46,5 s · pantalla completa · VIDEO. Función en la ref: semana 6, la meta cumplida (remera afuera en la pileta) → acá: el pitido en segundo plano, disfrutando con la familia. ZÓCALO abajo «PITIDO EN SEGUNDO PLANO»."
+ },
+ {
+  "id": "c2-P16-ALARMA-PRIMER-DIA",
+  "titulo": "celular con la alarma «TU PRIMER DÍA» y el frasco",
+  "para": "c2 [OFERTA 2/2]",
+  "tramo": "Mañana puede ser tu primer día",
+  "org": "madre",
+  "estilo": "PRODUCT",
+  "nanobanana": "Plano cinematográfico de stock: primer plano de un celular apoyado en la mesa de luz con la alarma de las 07:00 y el texto «TU PRIMER DÍA» (sin las comillas), al lado el frasco de gotero Mentra, luz de mañana. TEXTO SIEMPRE EN ESPAÑOL.",
+  "nota": "NOTICIERO plano 16 · 53,5-56,5 s · pantalla completa · IMAGEN fija (la ref es FOTO). Función en la ref: cierre «tu primer día» con la alarma → igual acá con el frasco. TEXTO EN B-ROLL DECLARADO (va en el prompt, en español). NOTICIERO plano 15 · 46,5-53,5 s · FOTO del producto · NO se genera: en EDICIÓN va la FOTO OFICIAL del frasco (`Downloads/AVATARS/productoMentra.png`), con ZÓCALOS «3 CUOTAS SIN INTERÉS» y «ENVÍO GRATIS · 60 DÍAS DE GARANTÍA» (46,75-53,75 s), bajo «Condiciones de compra…»."
+ }
+]

@@ -140,7 +140,7 @@ const E = {
   async 'lentenombres-ref-subcadena'() {
     const t = d.createElement('div');
     t.className = 'tile';
-    t.innerHTML = '<img data-media-id="suj2" src="https://flow.google.com/asb/suj2=s512" alt="sujeto2"><button aria-label="Eliminar favorito">favorite</button><button aria-label="Más opciones">more</button>';
+    t.innerHTML = '<img data-media-id="suj2" src="https://flow.google.com/asb/suj2=s512" alt="sujeto2"><button aria-label="' + L.favSi + '">favorite</button><button aria-label="Más opciones">more</button>';
     $('#grilla').appendChild(t);
     // la lista de recursos de la maqueta pega el ícono «favorite» sin espacio ("sujeto2favorite"): en Flow real el ícono es otro bloque; se le pone el espacio
     new W.MutationObserver(() => d.querySelectorAll('#lb [role=option] i').forEach((i) => { if (!(i.previousSibling && i.previousSibling.nodeType === 3)) i.before(' '); })).observe(d.body, { childList: true, subtree: true });

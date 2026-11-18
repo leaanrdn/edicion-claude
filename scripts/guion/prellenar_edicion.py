@@ -9,24 +9,34 @@ ya están en el json), agrega SÓLO las claves que faltan (ni en la pieza ni en 
   · `guion`    = si falta también en `_default`: el `.md` de `guiones/<TANDA>/` que tiene la sección `## n ·` (va a
                  `_default` si sirve para todas).
   · `music`    = la de SU referencia (`_referencias/_musica.json` `piezas`, Leandro 30-09); si la referencia no tiene
-                 música → la propuesta de `scripts/musica/elegir_musica.py <T> --todas` (tono × ánimo, sin repetir).
+                 música → la propuesta de `scripts/musica/elegir_musica.py <T> --todas` (tono × ánimo, sin repetir);
+                 si la tiene PARCIAL → "" = SIN música de fondo (Leandro 16-11, `comun/musica_ref_pendiente.pista_de_ref`).
   · `estilo`   = la regla de la casa (también en RÉPLICA, Leandro 03-10 noche): VO sobre b-roll o > 4 b-rolls →
                  `montserrat2` · 1-4 b-rolls → kbold = `"estilo": "5"` + `"karaoke_caja"` (naranja·azul·amarillo·
                  rosa·verde, ALTERNANDO con lo que ya usa la tanda; el contraste lo confirma `qa_contraste_render`)
                  · sin b-roll → karaoke `"estilo": "2"` naranja / `"1"` amarillo alternando, con `"karaoke": true`.
                  B-rolls = los del spec (`c<n>-…` en `broll`/`broll_files`) o los `inserts` del `edit/job.json`.
-  · `cartel`   = el «TEXTO HOOK» del guión de la pieza, VERBATIM; si el guión no lo trae, NADA (regla 28-09).
+  · `cartel`   = el «TEXTO HOOK» del guión de la pieza, VERBATIM. Si el guión no lo trae, no se inventa: AVISO ⛔
+                 «CARTEL OBLIGATORIO: falta texto → el coordinador lo completa en `_edicion.json`» (12-11: la regla vigente
+                 es cartel en TODOS los videos, SUBS-CARTELES-OVERLAYS § 29-10 20:2x; la de 28-09 está derogada;
+                 `scripts/comun/cartel_obligatorio.py`, la misma línea que la ficha).
                  Con `"cartel_auto": true` (lo mide y ubica `cartel_auto.py` dentro de `editar.py`) SÓLO cuando la
                  pieza no tiene `cartel_opts` hechos a mano: `cartel_auto --aplicar` los pisaría.
+  · `pausas_ref` = (16-11, Leandro) la pieza REPLICA una ref PAUSADA (`_referencias/_cadencia.json`) → `{"aparte_s": su
+                 `pausa_mediana_s`, "ref", "cadencia", "pausas_por_min"}`: el punto y aparte dura eso (costura y fin de
+                 frase dentro de la toma) en vez de 0,185; la coma no cambia. `null` a mano = apagado. `comun/costura.py`.
   · `eventual_a` = (02-11) la letra A del TEXTO DINÁMICO de la pieza (`eventual_tipografia.py`: una por video, sin repetir
                  en la renovada, determinista); no a las piezas ya editadas (`edit/final.mp4`).
-05-10 (R70/R71): · pieza SIN VOZ («(sin voz» en el título de su `## n ·` y sin bloques `[ETIQUETA]`) → `sin_voz`,
-`pieza`, `_formato`, `_cierre_orden`/`_cierre_subs` y `cartel_auto: false`, sin estilo/karaoke/cartel · música por la
+05-10 (R70/R71): · pieza SIN VOZ («(sin voz»/«MUDO» en el título de su `## n ·` y sin bloques `[ETIQUETA]` hablados) → `sin_voz`,
+`pieza`, `_formato` y `cartel_auto: false`, sin estilo/karaoke/cartel (12-11: ya NO `_cierre_orden`/`_cierre_subs`
+«ACEPTADO» a mano: `editar._cmds_pieza` no arma los gates de voz/sub con `comun/tipo_pieza.sin_voz`) · música por la
 línea `REFERENCIA: Gn` → `MUSIC/referencias/<T>-<Gn>-sin-aroll.wav` si existe, si no `referencias[Gn].archivo` de
 `_musica.json` (el mapa `piezas` de ese json usa otra numeración y mentía) · sin `<T>/_edicion.json` lo CREA con
 `_default` {guion con `# PARTE 1`, estilo montserrat2, fx `--every 0 --solo-apertura`}.
 Lo que contradice la regla vigente y ya está escrito NO se toca: se avisa (p. ej. `"estilo": "caja"` de réplica).
 `--seco` imprime lo que agregaría. Sin `--seco` escribe con backup en `<TANDA>/_backup/`.
+18-11: sin `--seco`/`--comparar` también ASEGURA la cola `<TANDA>/_SIGUIENTE-SESION.md` (`cola_actualizar.py --crear`):
+cada tanda tiene su cola desde el principio, y el relevo de `candados.py` (una tanda por sesión) abre el chat nuevo con ella.
 """
 import argparse
 import json
@@ -37,7 +47,10 @@ import sys
 import time
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+try:   # 12-11: lo importa comun/tipo_pieza.sin_voz desde el cierre, con stdout en un StringIO (sin reconfigure)
+    sys.stdout.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
 EDIC = Path(__file__).resolve().parents[2]
 DL = EDIC.parent
 PY = sys.executable
@@ -96,12 +109,21 @@ def titulo(md_txt, n):
     return m.group(0) if m else ""
 
 
+CARTEL_SOLO = re.compile(r"^`\[[^\]]+\]`\s*(?:«[^»]*»\s*/?\s*)+$")
+
+
 def es_sin_voz(md_txt, n):
-    """Pieza SIN VOZ (slideshow de textos, 05-10): «(sin voz» en el título y ningún bloque `[ETIQUETA]`."""
+    """Pieza SIN VOZ (slideshow de textos, 05-10): «(sin voz» o «MUDO» (12-11, H74 ad2 «TEXT-STACK MUDO») en el título
+    y ningún bloque `[ETIQUETA]` HABLADO: un bloque que es sólo carteles «…» / «…» es texto quemado, no voz.
+    Única regla: la consulta `scripts/comun/tipo_pieza.sin_voz` (declarado → si no, esto), y de ahí editar.py, cierre,
+    ficha_pieza, coherencia, voz_escondida y estado_reno. Test: scripts/verificar/test_prellenar_sin_voz.py."""
     sec = seccion(md_txt, n)
     if sec is None:
         return False
-    return bool(re.search(r"\(sin voz", titulo(md_txt, n), re.I)) and not re.search(r"^`\[[^\]]+\]`", sec, re.M)
+    tit = titulo(md_txt, n)
+    if not (re.search(r"\(sin voz", tit, re.I) or re.search(r"\bMUDO\b", tit)):
+        return False
+    return not [ln for ln in re.findall(r"^`\[[^\]]+\]`.*$", sec, re.M) if not CARTEL_SOLO.match(ln.strip())]
 
 
 def ref_de(sec):
@@ -114,6 +136,11 @@ def musica_de_ref(T, musica, gn):
     referencia), si no `referencias[Gn].archivo` de `_musica.json`. None si no hay (o no existe el archivo)."""
     if not gn:
         return None, ""
+    from comun import musica_ref_pendiente as MRP   # 16-11: ref PARCIAL → "" = sin música de fondo (Leandro, H77)
+    r = (musica.get("referencias") or {}).get(gn)
+    if r and MRP.pista_de_ref(r) == "":
+        return "", (f"{gn} tiene música sólo en {r.get('fraccion_con_musica')} de sus tramos (PARCIAL) → SIN música "
+                    "de fondo (Leandro 16-11)")
     sin = EDIC / "MUSIC" / "referencias" / f"{Path(T).name}-{gn}-sin-aroll.wav"
     if sin.exists():
         return f"referencias/{sin.name}", f"pista de {gn} SIN la voz de la referencia (`-sin-aroll.wav`)"
@@ -154,6 +181,19 @@ def musica_propuesta(T):
     return out
 
 
+def asegurar_cola(tdir):
+    """18-11 (sesión corta, Leandro «si a todo»): la tanda tiene su `_SIGUIENTE-SESION.md` desde el prellenado (H74-H77
+    no la tenían: el relevo a un chat nuevo no tenía qué leer). `cola_actualizar.py <tdir> --crear` la crea si falta y
+    actualiza sus filas; nunca frena el prellenado (forma copiada de `musica_propuesta`)."""
+    try:
+        r = subprocess.run([PY, str(EDIC / "scripts" / "estado" / "cola_actualizar.py"), str(tdir), "--crear"],
+                           capture_output=True, text=True, encoding="utf-8", timeout=120, cwd=str(EDIC))
+        ult = [ln for ln in (r.stdout or "").splitlines() if ln.strip()]
+        print(f"   cola: {ult[-1][:160] if ult else '(sin salida)'}" + (f" (rc {r.returncode})" if r.returncode else ""))
+    except Exception as ex:  # noqa: BLE001
+        print(f"   ⚠ cola_actualizar.py --crear no corrió ({ex})")
+
+
 def calcular(T, tdir, ecfg, piezas, sin_musica, prop_cache):
     """-> (agrega {pieza: {clave: (valor, por qué)}}, avisos)."""
     d = ecfg.setdefault("_default", {})
@@ -161,6 +201,12 @@ def calcular(T, tdir, ecfg, piezas, sin_musica, prop_cache):
     crs = sj.get("creativos") or {}
     musica = leer(tdir / "_referencias" / "_musica.json")
     agrega, avisos = {}, []
+    if str(EDIC / "scripts") not in sys.path:
+        sys.path.insert(0, str(EDIC / "scripts"))
+    from comun import cartel_obligatorio as CO   # 12-11: la línea del cartel obligatorio (también la usa la ficha)
+    from comun import musica_ref_pendiente as MRP  # 14-11: refs sin medir → el aviso sale ACÁ (también lo usa editar)
+    from comun import costura as COS               # 16-11: réplica de una ref PAUSADA → `pausas_ref` (el aparte de su ref)
+    ref_pend, falta_medir = bool(MRP.sin_medir(tdir)), []
     # guion a _default si falta
     if not d.get("guion"):
         g = guion_candidato(T, num(piezas[0])) if piezas else None
@@ -190,23 +236,29 @@ def calcular(T, tdir, ecfg, piezas, sin_musica, prop_cache):
         sv = bool(e.get("sin_voz"))
         if not sv and md_g and es_sin_voz(md_g, n):
             sv = True
-            add["sin_voz"] = (True, "título «(sin voz» y sin bloques `[ETIQUETA]` en el guión")
+            add["sin_voz"] = (True, "título «(sin voz»/«MUDO» y ningún bloque `[ETIQUETA]` hablado (sólo carteles «…»)")
             add["pieza"] = (p, "patrón sin voz")
             add["cartel_auto"] = (False, "sin voz: no hay cartel de hook automático")
             gref = ref_de(sec)
             add["_formato"] = (f"SLIDESHOW SIN VOZ (replica {gref or '?'}): scripts/componer/slideshow_sin_voz.py con {p}/slideshow.json. Correccion de textos: --solo texto.", "patrón R70 ad1")
-            add["_cierre_orden"] = (f"{p} qa_orden_bloques ACEPTADO: pieza sin voz: no hay bloques ni subtitulo.", "patrón R70 ad1")
-            add["_cierre_subs"] = (f"{p} subs_vs_guion ACEPTADO: pieza sin voz: no hay bloques ni subtitulo.", "patrón R70 ad1")
         e = dict(e, sin_voz=True) if sv else e
         # música
         if "music" not in e:
             gref = ref_de(sec)
             mref, porque = musica_de_ref(T, musica, gref)
-            if not mref and not gref:   # sin línea REFERENCIA: -> mapa viejo por pieza
-                mref = (musica.get("piezas") or {}).get(p) or (musica.get("piezas") or {}).get(f"ad{num(p)}")
-                porque = "la de SU referencia sin voz (`_musica.json` piezas)"
-            if mref:
+            if mref is None and not gref:   # sin línea REFERENCIA: -> mapa viejo por pieza
+                pz = MRP.piezas_musica(musica)   # 16-11: ref PARCIAL → "" (sin música de fondo), no su pista entera
+                mref = pz.get(p, pz.get(f"ad{num(p)}"))
+                porque = ("la de SU referencia sin voz (`_musica.json` piezas)" if mref else
+                          "SU referencia tiene música PARCIAL → SIN música de fondo (Leandro 16-11)")
+            if mref == "":
+                add["music"] = ("", porque)
+            elif mref:
                 add["music"] = (mref, porque + " (Leandro 30-09)")
+            elif ref_pend:
+                # 14-11 (revisión real B.7): con referencias SIN MEDIR no se elige del montón a ciegas — la "music"
+                # escrita gana para siempre y la de SU referencia no entraría nunca. Se avisa UNA vez (abajo).
+                falta_medir.append(p)
             elif not sin_musica and not e.get("sin_voz"):
                 if "m" not in prop_cache:
                     prop_cache["m"] = musica_propuesta(T)
@@ -242,7 +294,10 @@ def calcular(T, tdir, ecfg, piezas, sin_musica, prop_cache):
                 est = str(e["estilo"])
                 esperado = {"montserrat2": {"montserrat2", "poppins", "inter", "montserrat", "ugc-dinamico", "robles"},
                             "5": {"5"}, "karaoke": {"1", "2", "3"}}[regla[0]]
-                if est not in esperado:
+                if est == "caja":
+                    avisos.append(f"{p}: `\"estilo\": \"{est}\"` lleva FONDO detrás del sub — prohibido desde 11-11 "
+                                  "(Leandro); subs.py lo fuerza a montserrat2: cambialo en `_edicion.json`")
+                elif est not in esperado:
                     avisos.append(f"{p}: `\"estilo\": \"{est}\"` ya escrito y la regla dice {regla[0]} ({regla[2]}) — NO se pisa"
                                   + (" (estilo de la referencia: la regla 03-10 noche pide el ESTÁNDAR de la casa)" if est not in ESTILOS_CASA else ""))
         # cartel = TEXTO HOOK verbatim
@@ -258,8 +313,21 @@ def calcular(T, tdir, ecfg, piezas, sin_musica, prop_cache):
                 add["cartel_auto"] = (True, "hay cartel sin `cartel_opts`")
             elif hook and e.get("cartel") and isinstance(e["cartel"], str) and e["cartel"].strip() != hook.group(1).strip():
                 avisos.append(f"{p}: el `cartel` escrito NO es el TEXTO HOOK verbatim («{hook.group(1).strip()[:60]}») — no se pisa")
+            elif not hook and not CO.escrito(ecfg, p):
+                # 12-11: cartel en TODOS los videos (§ 29-10 20:2x); sin texto en el guión lo escribe el coordinador
+                avisos.append(f"{p}: ⛔ {CO.FALTA}" + (f" (tipo ya decidido: {CO.tipo(ecfg, p)})" if CO.tipo(ecfg, p) else
+                              " y su tipo en `_diversificacion.carteles`"))
+        # 16-11 (Leandro, H77 ad6): RÉPLICA de una ref PAUSADA → el punto y aparte dura la pausa de SU ref
+        # (`comun/costura.py`: el mismo valor que leen build.py, aire_bloques, build_av, cortar_entregable y la ficha).
+        if "pausas_ref" not in e and not e.get("sin_voz"):
+            pr = COS.pausas_ref_pieza(tdir, p)
+            if pr:
+                add["pausas_ref"] = (pr, f"ref {pr['ref']} PAUSADA ({pr.get('pausas_por_min')} pausas/min): punto y aparte "
+                                         f"{pr['aparte_s']:.2f} s en vez de 0,185 · coma 0,080 (Leandro 16-11)")
         if add:
             agrega[p] = add
+    if falta_medir:
+        avisos.append("⛔ " + MRP.linea(tdir, falta_medir) + " → después volver a correr este prellenado")
     # ⛔⛔ 02-11 (Leandro): letra A del TEXTO DINÁMICO (= eventual) — UNA por video, sin repetir en la renovada, determinista;
     # la aplica texto_pantalla.py sola. Pieza ya editada (edit/final.mp4) → sin A (sigue con su letra de antes).
     if str(EDIC / "scripts" / "comun") not in sys.path:
@@ -352,6 +420,7 @@ def main():
     if a.seco:
         print("(--seco: no se escribe nada)")
         return 0
+    asegurar_cola(tdir)            # 18-11: la cola existe desde el prellenado (relevo a sesión nueva)
     if not agrega and not creado:
         return 0
     if dst.exists():

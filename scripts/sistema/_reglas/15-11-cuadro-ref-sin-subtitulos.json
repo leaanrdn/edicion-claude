@@ -1,0 +1,11 @@
+{
+ "fecha": "15-11",
+ "quien": "Leandro",
+ "cita": "recuerda que debes sacarle los subtitulos a las imagenes que cargas",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔ Cuadro de la referencia que se SUBE a Flow = SIN subtítulos (15-11)",
+ "reglas_texto": "⛔⛔ (15-11, Leandro, H77 VELIA) Todo cuadro de una referencia que se sube a Flow como adjunto (madre «Recreá la foto adjunta tal cual», réplica Omni, Cola Flow o Claude in Chrome) se sube SIN el subtítulo quemado: `python -P scripts/flow/sin_subs_cuadro.py <cuadros…> --hoja <scratchpad>.jpg` → «… LIMPIO.jpg» al lado (RapidOCR busca el renglón con estilo de sub, centrado, en el 35–92 % de alto; borra placa blanca o trazos con contorno; inpaint TELEA; vuelve a leer y avisa «!! QUEDA TEXTO»). La etiqueta del producto y los rótulos del fondo quedan. La cola adjunta los LIMPIO, nunca los CUADRO. Medido H77: 9/9 limpios a la primera; las madres hechas con el cuadro sucio salieron sin sub (el prompt ya decía «sin subtítulos»), pero no se confía en eso.",
+ "skills": ["renovacion", "prompteo"],
+ "skill_texto": "(15-11, Leandro) cuadro de la ref que se sube a Flow = SIN subtítulo quemado: `scripts/flow/sin_subs_cuadro.py` → «… LIMPIO.jpg»; la cola adjunta los LIMPIO → reglas/PROMPTS-E-IMAGENES.md.",
+ "recordatorio": "15-11 (Leandro) cuadro de referencia que se SUBE a Flow = sin subtítulos: `scripts/flow/sin_subs_cuadro.py` → «… LIMPIO.jpg» → reglas/PROMPTS-E-IMAGENES.md."
+}

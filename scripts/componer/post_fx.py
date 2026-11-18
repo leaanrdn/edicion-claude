@@ -423,6 +423,29 @@ def quitar(tanda, folder, idx, nombre_fase="post_fx"):
     return 0
 
 
+def sincronizar_overlays(tanda, folder, nombre_fase="post_fx"):
+    """17-11 (XC consolidación): los `overlay_card` de las claves XC de la pieza (stickers · chips · collage · tachado · subrayado ·
+    contador; `comun/claves_xc.overlay_cards`) quedan en `[folder].post_fx` con `"_origen": "xc_overlays"`. Cada corrida REEMPLAZA las
+    de ese origen (idempotente; sin las claves se van); las declaradas a mano no se tocan. Toca SÓLO esa clave (EJ.actualizar)."""
+    F = fase(nombre_fase)
+    tanda = Path(tanda)
+    ed = json.loads((tanda / "_edicion.json").read_text(encoding="utf-8"))
+    pc = ed.get(folder) if isinstance(ed.get(folder), dict) else {}
+    from comun import claves_xc as XC
+    nuevos = XC.overlay_cards(tanda / folder / "edit", pc)
+    if nuevos:
+        validar(F, nuevos, {"tanda": tanda, "folder": folder, "edit": tanda / folder / "edit", "k": 0})
+    viejos = [p for p in (pc.get(F["clave_edicion_json"]) or []) if isinstance(p, dict) and p.get("_origen") == XC.ORIGEN]
+    if viejos == nuevos:
+        print(f"   {folder}.{F['clave_edicion_json']}: overlays XC al día ({len(nuevos)})")
+        return 0
+    EJ.actualizar(tanda, folder, F["clave_edicion_json"],
+                  lambda v: ([p for p in (v or []) if not (isinstance(p, dict) and p.get("_origen") == XC.ORIGEN)] + nuevos) or None)
+    print(f"   {folder}.{F['clave_edicion_json']}: overlays XC {len(viejos)} → {len(nuevos)} "
+          f"({', '.join(sorted({p['_de'] for p in nuevos})) or 'ninguno'})")
+    return 0
+
+
 def _val_cli(v):
     for f in (int, float):
         try:
@@ -443,6 +466,8 @@ def main(argv=None):
     g.add_argument("--agregar", metavar="PASO")
     g.add_argument("--quitar", type=int)
     g.add_argument("--limpiar", action="store_true")
+    g.add_argument("--sincronizar-overlays", action="store_true",
+                   help="17-11: los overlay_card de las claves XC (stickers/chips/collage/tachado/subrayado/contador) → post_fx")
     ap.add_argument("--out", help="entregable (default: el de editar.entregable)")
     ap.add_argument("--imagen"); ap.add_argument("--desde", type=float); ap.add_argument("--hasta", type=float)
     ap.add_argument("--ancho-pct", type=float); ap.add_argument("--y"); ap.add_argument("--fade", type=float)
@@ -498,6 +523,8 @@ def main(argv=None):
             EJ.actualizar(tanda, a.pieza, F["clave_edicion_json"], lambda v: None)
             print(f"   {a.pieza}.{F['clave_edicion_json']}: borrado")
             return 0
+        if a.sincronizar_overlays:
+            return sincronizar_overlays(tanda, a.pieza, a.fase)
         if not (a.plan or a.aplicar):
             ap.error("pedí --plan, --aplicar, --agregar, --quitar o --limpiar")
         return aplicar(tanda, a.pieza, a.fase, a.out, plan=a.plan)

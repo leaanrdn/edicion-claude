@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cola Flow v2</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <b>Cola Flow v2</b>
+    <span id="puente" class="chip" title="">puente</span>
+  </header>
+
+  <!-- cartel fijo arriba: ROJO = freno de cuenta · ÁMBAR = pausa sólo-panel o dudosos (los dos los resuelve Leandro) -->
+  <div id="cartel" class="cartel" role="alert" hidden>
+    <div id="cartelFilas"></div>
+    <div class="fila pie">
+      <span id="cartelAccion"></span>
+      <button id="cartelSeguir">Seguir</button>
+    </div>
+  </div>
+
+  <!-- (revisión UI 05-11) lo primero que se lee: el ESTADO (lámpara + palabra + motivo), qué pasa en Flow y qué te toca -->
+  <div id="estado" class="estado"></div>
+  <div id="enFlow" class="nota" hidden></div>
+  <div id="elegir"></div>
+
+  <div class="fila mando">
+    <button id="empezar" class="ok">Empezar</button>
+    <button id="pausa">Pausa</button>
+    <button id="seguir">Seguir</button>
+    <button id="frenar" class="mal">Frenar</button>
+    <label>A la vez <select id="aLaVez"><option>1</option><option>2</option><option>3</option></select></label>
+  </div>
+  <!-- «Claude elige» (Leandro 26-10): APAGADO por defecto; sólo se prende acá, nunca desde el puente -->
+  <div class="fila">
+    <button id="claudeElige" class="interruptor" aria-pressed="false" title="Apagado (estándar): elegís vos (❤ en Flow o el número). Prendido: Claude puede elegir la imagen.">Claude elige: no</button>
+    <!-- (0.6.1 v2q) «Bajar videos» · (0.7.1 parte B, regla 03-11) PRENDIDO por defecto: los videos los baja la extensión -->
+    <button id="bajarVideos" class="interruptor" aria-pressed="true" title="Prendido (estándar, regla 03-11): la extensión baja los videos (×1; en una cola de tanda, directo a su destino). Apagado: quedan en Flow y los bajás vos. Las imágenes elegidas NO se bajan (0.7.2.13): quedan en Flow y las derivadas y los videos las toman de ahí.">Bajar videos: sí</button>
+  </div>
+  <div id="msg" class="nota" role="status"></div>
+  <!-- (0.7.1 parte B) la cuenta de esta pestaña y cada cuenta (en orden): idioma, saldo, renovación, proyecto, «no está» -->
+  <div id="cuentas" class="nota cuentas"></div>
+
+  <nav class="tabs">
+    <button data-tab="broll" class="on">B-ROLL</button>
+    <button data-tab="ugc">UGC IA</button>
+  </nav>
+
+  <section id="tab-broll">
+    <textarea id="txtBroll" rows="7" placeholder="Nanobanana Pro: …&#10;Veo 3.1: … [4s]&#10;&#10;(un bloque por párrafo)"></textarea>
+    <div class="fila">
+      <label>Producto
+        <select id="producto"><option value="auto">Auto</option><option value="siempre">Siempre</option><option value="nunca">Nunca</option></select>
+      </label>
+      <label>Imagen <select id="modeloImagen"></select></label>
+    </div>
+  </section>
+
+  <section id="tab-ugc" hidden>
+    <textarea id="txtUgc" rows="7" placeholder="[UGC, FEMALE, 45, ARGENTINIAN.] … Audioline: «…»&#10;&#10;(un bloque de 8 s por párrafo)"></textarea>
+    <div class="fila">
+      <label>Imagen <input id="ugcNombre" placeholder="nombre en Flow"></label>
+      <label class="boton">Subir<input id="ugcArchivo" type="file" accept="image/*" hidden></label>
+      <span id="ugcSubida" class="nota"></span>
+    </div>
+    <div class="fila">
+      <label>Modo <select id="modo"><option>Ingredientes</option><option>Fotogramas</option></select></label>
+      <label>Producto
+        <select id="productoUgc"><option value="auto">Auto</option><option value="siempre">Siempre</option><option value="nunca">Nunca</option></select>
+      </label>
+    </div>
+  </section>
+
+  <div class="fila">
+    <label class="ancho">Carpeta <input id="carpeta" placeholder="H29/ad2 (opcional)"></label>
+    <button id="cargar" class="prim">Cargar</button>
+  </div>
+
+  <div id="resumen" class="nota"></div>
+  <ul id="lista"></ul>
+
+  <details id="registro"><summary>Registro</summary><pre id="log"></pre></details>
+
+  <details id="avanzado">
+    <summary>Avanzado</summary>
+    <div class="fila">
+      <label>Envío <input id="pEnvio" placeholder="8-25" size="6"></label>
+      <label>Acción <input id="pAccion" placeholder="1.2-3.5" size="6"></label>
+      <button id="guardarRitmo">Ritmo</button>
+    </div>
+    <div class="fila"><label class="ancho">Video preferido <input id="modeloVideo" value="Veo 3.1 - Lite [Lower Priority]" readonly title="El preferido: se prueba primero. Sale el más barato que cumple duración, resolución mínima y proporción (los costos se leen de Flow)"></label></div>
+    <!-- (0.7.1 parte B) las cuentas de Google de ESTE perfil, en orden (rotan por saldo) y la resolución mínima del video -->
+    <div class="fila">
+      <label class="ancho">Cuentas <input id="cuentasCfg" placeholder="a@gmail.com, b@gmail.com" autocomplete="off" title="Las cuentas con sesión en este perfil de Chrome, en orden. Se pasa de una a otra por /u/N/ (nunca un email en la dirección)"></label>
+      <label>Res. mínima <select id="resMin"><option>360p</option><option>720p</option></select></label>
+      <button id="guardarCuentas">Guardar</button>
+    </div>
+    <div class="fila">
+      <label><input type="checkbox" id="avisos" checked> Avisos</label>
+      <button id="reintentar">Reintentar fallados</button>
+      <button id="vaciar" class="mal">Vaciar</button>
+    </div>
+    <div class="fila">
+      <label class="ancho">Clave <input id="clave" placeholder="puente_flow.py clave" autocomplete="off"></label>
+      <button id="guardarClave">Guardar</button>
+    </div>
+  </details>
+
+  <script src="comun.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

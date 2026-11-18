@@ -23,6 +23,11 @@ assert LATINA.search("ugc, iphone shot. Médica latina 50 años") and not LATINA
     "ugc, iphone shot. Médica argentina 50 años, Argentinian Spanish"), "gate LATINA roto"
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.append(str(Path(__file__).resolve().parent / "scripts" / "comun"))   # 07-11: etiqueta_mentra
+import etiqueta_mentra as _EM  # noqa: E402
+import off_screen as _OS  # noqa: E402  (12-11: lo que queda FUERA DE CUADRO)
+import expresiones as _EX  # noqa: E402  (12-11: la línea fija de Expresiones y sus 2 excepciones)
+import manos as _MA  # noqa: E402  (16-11: «En cada mano: …», la guarda de las manos)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("-")]
 
 POSE = (r"(sentad|parad|de pie|acostad|dormid|de espaldas|apoyad|recostad|flotando|arrodillad|"
@@ -232,7 +237,8 @@ def prompts(texto, archivo, nombres_largos=False):
 
 todos = []
 for f in ARGS:
-    todos += prompts(Path(f).read_text(encoding="utf-8"), Path(f).name, nombres_largos=True)
+    # 07-11: sin la línea de la etiqueta del frasco (H74+): se audita aparte, al final
+    todos += prompts(_EM.sin_lineas(Path(f).read_text(encoding="utf-8")), Path(f).name, nombres_largos=True)
 
 # --- El DETERIORO es del ANTES, y la derivada lo hereda literalmente ---------------------
 # «Sobre «X»: el mismo hombre, misma cara…» arrastra las ojeras de la madre. Si la pieza
@@ -396,6 +402,10 @@ for arch, nombre, p in todos:
                                         p, re.I))
         if es_derivada:
             continue
+        # 06-11 (Leandro, pizarra FACELESS): la MADRE es la pizarra EN BLANCO — el dibujo y el color los traen sus
+        # derivadas. En mayúscula a propósito: «la etiqueta en blanco» del frasco dibujado no es una pizarra vacía.
+        if re.search(r"\bEN BLANCO\b", p):
+            continue
         if not re.search(r"(dibujad|dibujo|dibujit|trazo|mapa conceptual|esquema|croquis|ilustrad)",
                          p, re.I):
             mal += 1
@@ -543,8 +553,11 @@ for arch, nombre, p in todos:
         continue
     # un close-up de MANOS no tiene postura que declarar (01-10: «Close-up de unas manos que tipean…»)
     solo_manos = re.search(r"(close-up|primer plano) de (una|unas|la|las|dos) manos?\b", p, re.I)
-    tiene = [bool(re.search(POSE, p, re.I)) or bool(solo_manos),
-             bool(re.search(MIRADA, p, re.I)) or not hay_cara or bool(solo_manos),
+    # ⛔ 12-11 (Leandro, H74 c4: «no se ven ojos… 'super close-up en la boca, ojos off-screen'»): con ojos/cara FUERA de
+    # cuadro no hay postura ni mirada que declarar. Exigirla fue la causa raíz de «mirada baja» → ojos en 13 de 14 tomas.
+    sin_ojos = bool(_OS.CORTA_OJOS.search(p))
+    tiene = [bool(re.search(POSE, p, re.I)) or bool(solo_manos) or sin_ojos,
+             bool(re.search(MIRADA, p, re.I)) or not hay_cara or bool(solo_manos) or sin_ojos,
              bool(re.search(ENCUADRE, p, re.I)),
              bool(re.search(MANOS, p, re.I)) or not hay_cara
              or bool(re.search(SIN_MANOS, p, re.I))]            # sin persona despierta, no aplica
@@ -637,7 +650,13 @@ DICTADO = re.compile(
     r"|(texto siempre en espa[nñ]ol[^.]*\.)"
     r"|(texto solo en espa[nñ]ol[^.]*\.)"
     r"|(sin reemplazar[^.]*\.)"
-    r"|(no escribir[^.]*\.)", re.I)
+    r"|(no escribir[^.]*\.)"
+    # 06-11 (Leandro): la cola fija de toda imagen Pixar «NO BLUR, 9:16.» la pone armar_bloques; es guarda, no descripción
+    r"|(NO BLUR, 9:16\.)"
+    # 12-11 (H74 c4): la oración «Super close-up en la boca, ojos off-screen, sin manos en cuadro.» también (off_screen.py)
+    r"|(" + _OS.FRASE_RE.pattern + r")"
+    # 16-11 (H77 ad2): «En cada mano: su mano derecha … .» también (manos.py: la pone armar_bloques, es guarda)
+    r"|(" + _MA.FRASE_RE.pattern + r")", re.I)
 
 
 def _descripcion(p):
@@ -708,6 +727,15 @@ def _animado_sin_personaje(txt):
     for sec in re.split(r"^#{2,4} (?=\d+ ·)", txt, flags=re.M)[1:]:
         titulo = sec.split("\n")[0]
         if "ANIMADO" not in titulo.upper():
+            continue
+        # 13-11 (H76 c1, matriz aprobada por Leandro «va así»): RÉPLICA de una referencia que ES voz en
+        # off sobre b-roll 3D animado (ANIMADO2: un esqueleto mudo en su día, nadie habla en cuadro).
+        # Réplica = calco del formato de la ref, así que no hay a-roll ni personaje que hable: el
+        # «perfect lipsync» y el «un personaje por bloque» no tienen sujeto. Sólo con las DOS marcas que
+        # escribe armar_bloques: el bloque «EL VO» (spec `vo_sobre_broll`) y «> Referencia `X`» (spec
+        # `winner`). Un animado propio con VO, sin referencia, sigue cayendo (regla 06-11).
+        if (re.search(r"^### ▸ \*\*EL VO\b", sec, re.M)
+                and re.search(r"^> Referencia `[^`]+`", sec, re.M)):
             continue
         m = re.search(r"Nanobanana Pro:`\s*`([^`]+)`", sec)
         if not m:
@@ -805,6 +833,49 @@ def _gotero_sin_rosa(txt):
             out.append(" ".join(bloque.split())[:110])
     return out
 
+
+# ---- 3D ANATÓMICO COLOR REAL: subestilo del 3D DIGITAL (Leandro, 2026-11-07) ------------------
+# Sale del análisis de specs JSON ajenos (anuncios MenLab): render médico con el tejido en su COLOR
+# REAL, sobre fondo NEGRO neutro, en UNA de tres escalas — cuerpo translúcido (órgano) · atlas / en
+# corte (sistema) · microscopía (célula). Hermano del «ESTADO ENFERMO» del 29-10. Lo que lo separa
+# del 3D DIGITAL (fondo oscuro azulado, luminoso) y del GOLDEN (penumbra + dorado) es que NO lleva
+# esa luz: si el prompt pide tonos dorados/azulados o glow, el motor vuelve a uno de los otros dos y
+# el subestilo se pierde. El color de una SUSTANCIA (partículas doradas, gotas rosadas) sí vale: lo
+# que se veta es la luz o el fondo teñidos. Sólo mira prompts que se declaran «Render 3d anatómico»,
+# así que ningún doc anterior cambia de color.
+ANATOMICO = r"render 3d anat[oó]mic"
+ANAT_ESCALA = r"(transl[uú]cid|transparente|atlas|en corte|corte anat[oó]mic|microscop|c[eé]lula)"
+ANAT_TONO_AJENO = (r"(penumbra|glow|resplandor|luminos|ne[oó]n|bloom|"
+                   r"(fondo|tonos?|luz|gama)\s+(?:\w+\s+){0,2}?(azulad|dorad|golden))")
+ANAT_PRODUCTO = r"(mentra|frasco|gotero)"
+
+
+def _anatomico_incompleto(txt):
+    out = []
+    for m in re.finditer(r"Nanobanana Pro:`\s*`([^`]+)`", txt):
+        p = m.group(1)
+        if not re.search(ANATOMICO, p, re.I):
+            continue
+        falta = []
+        if not re.search(r"color real", p, re.I):
+            falta.append("«color real»")
+        if not re.search(r"fondo negro", p, re.I):
+            falta.append("«fondo negro neutro»")
+        if not re.search(ANAT_ESCALA, p, re.I):
+            falta.append("la escala (translúcido · atlas/en corte · microscopía/célula)")
+        # con el frasco Mentra en cuadro NO va «no text»: le borra la etiqueta (Leandro 27-09)
+        if not re.search(r"\b(no text|sin texto)\b", p, re.I) and not re.search(ANAT_PRODUCTO, p, re.I):
+            falta.append("«no text.»")
+        ajenos = []
+        for a in re.finditer(ANAT_TONO_AJENO, p, re.I):
+            if a.group(0) not in ajenos:
+                ajenos.append(a.group(0))
+        if ajenos:
+            lista = ", ".join("«" + a + "»" for a in ajenos)
+            falta.append(f"sobra {lista} (es la luz del 3D DIGITAL/GOLDEN)")
+        if falta:
+            out.append(f"{' · '.join(falta)} — «{p[:70]}…»")
+    return out
 
 # ---- ⛔ NINGUNA ESCENA SE AMBIENTA DE NOCHE (Leandro, 2026-08-18) --------------------------
 # «prohibido guiones en la noche». Lo nocturno se CUENTA («de noche queda solo y ahí lo escuchás
@@ -923,9 +994,10 @@ def _broll_pide_texto(txt):
 # fijo, pero los docs escritos A MANO (reels de calendario, one-offs) se llenan de direcciones
 # de actuación —«se le afloja la cara», «enuncia el mito con distancia»— y el motor las
 # SOBREACTÚA: un UGC sobreactuado deja de parecer una persona contando algo.
-# Se puede agregar algo DESPUÉS del default, nunca en su lugar.
+# 19-08: no es un default al que se le agrega algo, es LA línea (BLOQUES-Y-GENERACION); ver más abajo.
 raw = "\n".join(Path(a).read_text(encoding="utf-8", errors="ignore") for a in sys.argv[1:]
                 if Path(a).exists())
+raw = _EM.sin_lineas(raw)   # 07-11: la línea de la etiqueta del frasco no la miden los gates viejos (ver al final)
 
 sincam, veo_vistas = _veo_sin_camara(raw)
 # Se imprime SIEMPRE el denominador: «0 de 0» no es verde, es ciego — que es exactamente lo que
@@ -1009,16 +1081,31 @@ if sinrosa:
         print("   " + l)
     mal += len(sinrosa)
 
-malexp = [l.strip() for l in raw.splitlines()
-          if l.strip().startswith("Expresiones:")
-          and not re.match(r"Expresiones:\s*tono tranquilo\b", l.strip(), re.I)]
+anat = _anatomico_incompleto(raw)
+if anat:
+    print(f"\n!! {len(anat)} prompt(s) de 3D ANATÓMICO COLOR REAL incompletos (Leandro 07-11: color real del "
+          f"tejido · fondo negro neutro · una escala · sin la luz del DIGITAL/GOLDEN · no text):")
+    for l in anat:
+        print("   " + l)
+    mal += len(anat)
+
+# 12-11: se lee también el BLOQUE (`**[ET]** `… Expresiones: … ACCENT …``), no sólo el renglón propio, y la línea es
+# FIJA (no «arranca en tono tranquilo»): sus dos excepciones salen del spec de al lado → scripts/comun/expresiones.py
+malexp, totexp = [], 0
+for a in ARGS:
+    if Path(a).exists():
+        m_, n_ = _EX.revisar(_EM.sin_lineas(Path(a).read_text(encoding="utf-8", errors="ignore")), _EX.spec_de(a))
+        malexp, totexp = malexp + [(Path(a).name, *x) for x in m_], totexp + n_
 if malexp:
-    print(f"\n!! {len(malexp)} línea(s) de Expresiones que no arrancan en «tono tranquilo»:")
-    for l in malexp[:8]:
-        print("   " + l[:100])
+    print(f"\n!! {len(malexp)} Expresiones fuera de la línea fija «{_EX.FIJA}» (19-08; excepciones sólo desde el "
+          f"spec: `direccion_voz` en RÉPLICA y `off_screen`, 12-11):")
+    for arch, pz, img, e, mot in malexp[:8]:
+        print(f"   {arch} {f'c{pz} ' if pz else ''}{img or ''}: «{e[:70]}» — {mot}")
+    if len(malexp) > 8:
+        print(f"   … y {len(malexp) - 8} más")
     mal += len(malexp)
-elif raw.count("Expresiones:"):
-    print(f"Expresiones: {raw.count('Expresiones:')}/{raw.count('Expresiones:')} en «tono tranquilo»")
+elif totexp:
+    print(f"Expresiones: {totexp}/{totexp} en la línea fija")
 
 # ⛔ LA TOMA DEL SELFIE (Leandro, 2026-09-27). Selfie EN ESPEJO = **se ve el smartphone en el
 # encuadre sostenido por la mano** (el reflejo) → el prompt dice `selfie mirror shot` y el header
@@ -1163,5 +1250,39 @@ if sin_animo:
         mal += len(set(sin_animo))
     else:
         print("   (AVISO, no corta: tanda anterior a R70 — la regla es del 01-10)")
+
+
+# ⛔ ETIQUETA DEL FRASCO DICTADA (Leandro 07-11, desde H74 — `scripts/comun/etiqueta_mentra.py`). Todo prompt con el
+# frasco Mentra lleva la línea EXACTA de la etiqueta (Nanobanana) / «las letras no cambian» (Veo); la pone
+# `armar_bloques`. Corta si falta o si viene retocada (deriva = el motor vuelve a inventar letras). H70-H73 no se miden.
+# Los gates de arriba la ven SACADA (`raw`/`todos` sin la línea): no es descripción, ni texto en pantalla, ni rótulo.
+etq_mal, etq_vistos = [], 0
+for f in ARGS:
+    if not Path(f).exists():
+        continue
+    tx_ = Path(f).read_text(encoding="utf-8", errors="ignore")
+    if not (_EM.aplica(Path(f).resolve()) or _EM.aplica(tx_)):
+        continue
+    for _, nombre, p in prompts(tx_, Path(f).name, nombres_largos=True):
+        if _EM.con_frasco(p):
+            etq_vistos += 1
+            r = _EM.revisar(p)
+            if r:
+                etq_mal.append(f"{re.sub(r'[*#`▸]', '', nombre).strip()[:40]} · {r}: «{_EM.sin_lineas(p)[:50]}…»")
+    for m in re.finditer(r"`Veo 3\.1:`\s*`([^`]+)`", tx_):
+        if _EM.con_frasco(m.group(1)):
+            etq_vistos += 1
+            r = _EM.revisar(m.group(1), veo=True)
+            if r:
+                etq_mal.append(f"Veo · {r}: «{m.group(1)[:50]}…»")
+if etq_vistos or etq_mal:
+    print(f"\nEtiqueta del frasco Mentra dictada (H74+): {etq_vistos - len(etq_mal)}/{etq_vistos}")
+if etq_mal:
+    print(f"!! {len(etq_mal)} prompt(s) con el frasco Mentra SIN la línea exacta de la etiqueta — regenerar el doc con "
+          f"armar_bloques (la pone sola); no se retoca. Doc escrito a mano → copiar LINEA_NB / LINEA_VEO de "
+          f"scripts/comun/etiqueta_mentra.py. Foto a adjuntar: {_EM.FOTO}")
+    for l in etq_mal:
+        print("   " + l)
+    mal += len(etq_mal)
 
 sys.exit(1 if mal else 0)

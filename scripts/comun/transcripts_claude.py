@@ -51,11 +51,26 @@ def _meta(p):
         return {}
 
 
+# 06-11 (réplicas LEAN H70-H73): una sesión abierta desde la carpeta de usuario (VS Code en C:/Users/user) guarda su
+# transcripción en `C--Users-user`, no en la de EdicionClaude → costo_renovacion daba «ninguna transcripción la nombra»
+# y fijaba la base con H70 ≈ 0. Sin base explícita ni CLAUDE_TRANSCRIPTS_DIR se recorren las dos (la extra pesa ~0,6 GB).
+EXTRA_DIRS = [Path("C:/Users/user/.claude/projects/C--Users-user")]
+
+
+def _raices(base):
+    if base or os.environ.get("CLAUDE_TRANSCRIPTS_DIR"):
+        return [_base(base)]
+    return [BASE] + [d for d in EXTRA_DIRS if d != BASE]
+
+
 def iter_transcripts(base=None):
-    """Cada .jsonl bajo `base` clasificado por layout (ver docstring del módulo)."""
-    b = _base(base)
-    if not b.is_dir():
-        return
+    """Cada .jsonl bajo `base` clasificado por layout (ver docstring del módulo). Sin `base` ni env: BASE + EXTRA_DIRS."""
+    for b in _raices(base):
+        if b.is_dir():
+            yield from _iter_una(b)
+
+
+def _iter_una(b):
     for p in sorted(b.rglob("*.jsonl")):
         rel = p.relative_to(b).parts
         d = {"path": p, "tipo": "coordinador", "sesion": rel[0] if len(rel) > 1 else p.stem,

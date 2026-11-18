@@ -25,6 +25,13 @@ CÓMO MIDE (la misma vara que `qa_contraste_render.medir` / `contraste_capa.py`)
     4,4 vs 4,8). Modo «letra». Antes, una letra que OSCURECE el cuadro (dorado #C8941E sobre pared clara) caía en «caja»:
     tomaba la PARED entre letras (184) como letra y la letra dorada + sombra (153) como fondo. Si el color no aparece,
     sigue «caja» como siempre; estilos CON caja y letras que aclaran: sin cambios.
+  · 16-11 (test_cartel_contraste_caja; H72-LEAN ad7 2,5:1 y H71-LEAN ad6 2,2:1 = FALSOS ROJOS): en los estilos CON caja, si la
+    CAJA aclara la escena (naranja/roja/amarilla sobre fondo oscuro), «texto» agarraba la caja entera y medía caja contra escena
+    (y al revés: caja amarilla + letra roja 3,8:1 salía verde). Ahora CON caja la letra se ubica por SU color (sidecar `colores`
+    → `--letra-color` → el del estilo, `colores_caja`) y se mide contra lo que tiene atrás en el cuadro quemado, en RGB → modo
+    «letra-caja»; adentro de la caja la letra no tiene que cambiar la escena píxel a píxel (H75 ad4: letra negra sobre escena
+    oscura → medía sólo el acento rojo). Es la vara de la regla 28-10 de Leandro (blanco sobre caja verde = 3,3:1 → sólo cartel
+    grande). Si no se encuentra la letra, sigue la vara de antes.
 Salida del rojo (SUBS-CARTELES-OVERLAYS § CARTEL INICIAL): sombreado más fuerte (`--sombra fuerte`) o CARTEL CON FONDO.
   · 28-10 (H66 cuerpo): si el texto es EVENTUAL (misma vara que texto_pantalla: `--eventual`, o `--desde` > 0 sin `--cartel`) la
     caja está PROHIBIDA.
@@ -75,6 +82,13 @@ LETRA_SIN_CAJA = {"sombra": (255, 255, 255), "contorno": (255, 255, 255), "mayus
                   "renglon": (255, 255, 255)}
 COL_NOM = {"amarillo": (255, 216, 0), "dorado": (224, 156, 36), "blanco": (255, 255, 255), "rojo": (230, 32, 40),
            "negro": (16, 16, 16)}
+# 16-11 (test_cartel_contraste_caja): letra de los estilos CON caja (espejo de texto_pantalla.ESTILOS[estilo][2] y ACENTO) y la
+# PALETA de `--letra-color`/`--acento-color` (espejo de texto_pantalla.PALETA_MENTRA). Con caja la letra se lee contra la CAJA.
+LETRA_CON_CAJA = {"blanca": (16, 16, 16), "invertida": (255, 255, 255), "tintada": (16, 16, 16), "amarillo": (214, 22, 30),
+                  "roja": (255, 255, 255), "verde": (255, 255, 255), "negra": (255, 255, 255), "amarilla": (16, 16, 16)}
+ACENTO_CAJA = {"negra": (230, 32, 40)}
+PALETA_MENTRA = {"blanco": (255, 255, 255), "negro": (26, 26, 26), "rojo": (229, 57, 53), "dorado": (200, 148, 30),
+                 "verde": (67, 160, 71)}
 TOL_COLOR = 40       # distancia máx. por canal entre el píxel quemado y el color de la letra (compresión)
 TOL_SOMBRA = 14      # residuo RGB bajo el cual un píxel es «el fondo oscurecido» (sombra negra), no letra
 # 28-10 tarde — SOMBRA DE MÁS (calibrado H68: V2 `--sombra nube` 1,0 deja 0,47-0,65 del fondo a 6-15 px de la letra;
@@ -109,7 +123,11 @@ def colores_letra(estilo, opts):
     base = LETRA_SIN_CAJA.get((estilo or "").strip())
     if base is None:
         return []
-    cols = [base]
+    return _con_palabras([base], opts)
+
+
+def _con_palabras(cols, opts):
+    """`cols` + los colores de `--palabras-estilo` que no estén (16-11: lo usan colores_letra y colores_caja)."""
     o = opts or ""
     i = o.find("--palabras-estilo")
     for c in (re.findall(r"color\W+([0-9A-Fa-f]{6}\b|[A-Za-z]+)", o[i:]) if i >= 0 else []):
@@ -119,6 +137,32 @@ def colores_letra(estilo, opts):
         if rgb and rgb not in cols:
             cols.append(rgb)
     return cols
+
+
+def _color_opt(opts, flag):
+    """RGB de `--letra-color X` / `--acento-color X` (nombre de la PALETA o #RRGGBB) o None."""
+    m = re.search(rf"{flag}[ =]+#?([0-9A-Fa-f]{{6}}\b|[A-Za-z]+)", opts or "")
+    if not m:
+        return None
+    c = m.group(1)
+    if c.lower() in PALETA_MENTRA:
+        return PALETA_MENTRA[c.lower()]
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) if re.fullmatch(r"[0-9A-Fa-f]{6}", c) else None
+
+
+def colores_caja(estilo, opts, colores=None):
+    """16-11: colores RGB de la LETRA de un estilo CON caja (letra, acento, `--palabras-estilo`; se mide el DOMINANTE); [] sin caja.
+    Manda lo quemado: sidecar `colores` (texto_pantalla, 29-10) → `--letra-color`/`--acento-color` → el del estilo."""
+    e = (estilo or "").strip()
+    if e not in LETRA_CON_CAJA:
+        return []
+    sc = colores if isinstance(colores, dict) else {}
+    letra = tuple(sc["letra"][:3]) if sc.get("letra") else (_color_opt(opts, "--letra-color") or LETRA_CON_CAJA[e])
+    acento = tuple(sc["acento"][:3]) if sc.get("acento") else (_color_opt(opts, "--acento-color") or ACENTO_CAJA.get(e))
+    out = [tuple(int(x) for x in letra)]
+    if acento and tuple(int(x) for x in acento) != out[0]:
+        out.append(tuple(int(x) for x in acento))
+    return _con_palabras(out, opts)
 
 
 def _lum(rgb):
@@ -132,13 +176,17 @@ def _gris(rgb):
     return float(0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2])
 
 
-def letras_color(c0, c1, colores):
+def letras_color(c0, c1, colores, en_caja=False):
     """28-10: (letra del color DOMINANTE, todas las letras, rgb dominante) o None, sobre dos cuadros RGB float.
     Letra = píxel que cambió, a ≤ TOL_COLOR de un color de la letra y que NO es el fondo oscurecido (c1 ≈ s·c0, s ≤ 1:
-    eso es la sombra negra)."""
+    eso es la sombra negra). 16-11 `en_caja`: adentro de la caja la letra es letra aunque la escena tuviera su color (letra
+    negra sobre escena oscura: H75 ad4 medía sólo el acento rojo, 4,2:1) → «cambió» = la zona que cambió con los huecos
+    de las letras rellenos (cierre de 12 px)."""
     dif = np.abs(c1 - c0).max(axis=2) > UMBRAL
     if dif.sum() < MIN_PX:
         return None
+    if en_caja:
+        dif = ~_dil(~_dil(dif, 12), 12)
     n0 = (c0 * c0).sum(axis=2)
     s = (c1 * c0).sum(axis=2) / np.maximum(n0, 1.0)
     resid = np.sqrt(((c1 - s[..., None] * c0) ** 2).sum(axis=2))
@@ -155,10 +203,10 @@ def letras_color(c0, c1, colores):
     return capas[i], todas, tuple(colores[i])
 
 
-def medir_letra(c0, c1, colores):
+def medir_letra(c0, c1, colores, en_caja=False):
     """28-10: (contraste, gris núcleo, gris anillo, "letra") o None, sobre dos cuadros RGB float del MISMO recorte.
     Letra = `letras_color`. Anillo = 1-6 px alrededor de la letra en el cuadro quemado (lo que tiene atrás de verdad)."""
-    r = letras_color(c0, c1, colores)
+    r = letras_color(c0, c1, colores, en_caja)
     if r is None:
         return None
     letra, todas, _ = r
@@ -489,9 +537,9 @@ def umbral(edit, it, ev, minimo=4.5):
 
 
 def ventanas(tdir, pieza, minimo=4.5):
-    """[(nombre, texto, t0, t1, de_config, eventual, colores_letra, opts, (mínimo, motivo))]; sin t0/t1 en la config, los
+    """[(nombre, texto, t0, t1, de_config, eventual, colores_letra, opts, (mínimo, motivo), colores_caja)]; sin t0/t1 en la config, los
     tramos donde final_txt difiere de final. 28-10 tarde: suma los `"eventual": true` de la lista (`eventuales_lista`).
-    28-10: el último campo es el mínimo de ESE texto (`umbral`: 3:1 cartel grande · 4,5 el resto)."""
+    28-10: v[8] = el mínimo de ESE texto (`umbral`: 3:1 cartel grande · 4,5 el resto). 16-11: v[9] = letra del estilo CON caja."""
     items, avisos = CC.armar_items(tdir, pieza)
     items = list(items) + eventuales_lista(tdir, pieza)
     edit = Path(tdir) / pieza / "edit"
@@ -501,19 +549,20 @@ def ventanas(tdir, pieza, minimo=4.5):
         cols = colores_letra(it.get("estilo"), it.get("opts"))
         o = it.get("opts") or ""
         um = umbral(edit, it, ev, minimo)
+        lc = colores_caja(it.get("estilo"), o, it.get("colores"))
         for k, f in enumerate(it["fases"]):
             nom = it["nombre"] + (f" fase {k + 1}" if len(it["fases"]) > 1 else "")
             if f.get("t0") is not None and f.get("t1") is not None and f["t1"] > f["t0"]:
-                out.append((nom, f.get("texto") or it["texto"], float(f["t0"]), float(f["t1"]), True, ev, cols, o, um))
+                out.append((nom, f.get("texto") or it["texto"], float(f["t0"]), float(f["t1"]), True, ev, cols, o, um, lc))
             else:
-                sin_v.append((nom, f.get("texto") or it["texto"], ev, cols, o, um))
+                sin_v.append((nom, f.get("texto") or it["texto"], ev, cols, o, um, lc))
     if sin_v and items:
         segs = CC.detectar_segmentos(items[0]["previo"], items[0]["video"])
         usados = {(round(v[2], 1), round(v[3], 1)) for v in out}
         libres = [s for s in segs if not any(abs(s[0] - u[0]) < 0.5 for u in usados)]
-        for i, (nom, tx, ev, cols, o, um) in enumerate(sin_v):
+        for i, (nom, tx, ev, cols, o, um, lc) in enumerate(sin_v):
             if i < len(libres):
-                out.append((nom, tx, libres[i][0], libres[i][1], False, ev, cols, o, um))
+                out.append((nom, tx, libres[i][0], libres[i][1], False, ev, cols, o, um, lc))
             else:
                 avisos.append(f"{nom}: sin ventana (ni en la config ni en el video)")
     return out, avisos
@@ -559,7 +608,7 @@ def _precargar(base, video, vs, quietas):
     from concurrent.futures import ThreadPoolExecutor
     trabajos = []
     for v, (q0, q1) in zip(vs, quietas):
-        color = any(c != (255, 255, 255) for c in (v[6] or []))
+        color = any(c != (255, 255, 255) for c in (v[6] or [])) or bool(v[9] if len(v) > 9 else None)   # 16-11: con caja, RGB
         for fr in FRACS:
             t = q0 + fr * (q1 - q0)
             trabajos += [(CC._cuadro, base, t), (CC._cuadro, video, t)]
@@ -595,7 +644,7 @@ def medir_pieza(tdir, pieza, minimo=4.5, video=None, guardar=True):
     res["avisos"] += av
     quietas = tramos_quietos(vs)
     _precargar(base, video, vs, quietas)
-    for (nom, tx, t0, t1, de_cfg, ev, cols, o, (um, um_por)), (q0, q1) in zip(vs, quietas):
+    for (nom, tx, t0, t1, de_cfg, ev, cols, o, (um, um_por), lcaja), (q0, q1) in zip(vs, quietas):
         filas, malos = [], 0
         info = None
         for fr in FRACS:
@@ -624,6 +673,11 @@ def medir_pieza(tdir, pieza, minimo=4.5, video=None, guardar=True):
                     c0, c1 = _rgb()
                     if c0 is not None:
                         m = medir(a0[sl], a1[sl], c0[sl], c1[sl], cols)
+                if lcaja:    # 16-11 (test_cartel_contraste_caja): CON caja la letra se lee contra la CAJA, no la caja contra la
+                    c0, c1 = _rgb()   # escena («texto» agarraba la caja naranja/roja entera: H72-LEAN ad7 2,5:1 · H71-LEAN ad6 2,2:1)
+                    mc = medir_letra(c0[sl], c1[sl], lcaja, en_caja=True) if c0 is not None else None
+                    if mc is not None:
+                        m = mc[:3] + ("letra-caja",)
                 medidas.append((lado, m))
             if not medidas:
                 medidas = [("", None)]
