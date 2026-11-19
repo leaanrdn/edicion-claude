@@ -1,0 +1,15 @@
+{
+  "fecha": "19-11",
+  "quien": "COORDINADOR",
+  "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+  "reglas_seccion": "## Cola Flow: «espera — pestaña detrás» (Brave tapado) → subir la ventana SIN foco + `seguir` (19-11, H77)",
+  "reglas_texto": "(19-11, H77 chat 8). Con la ventana de Brave tapada por otra, Cola Flow queda en «espera — pestaña detrás» y el ítem vuelve a la cola cada vez. Se destraba SIN Leandro: `pwsh -NoProfile -File scripts/flow/subir_brave_sin_foco.ps1 [-Titulo Flow] [-Seco]` busca las ventanas visibles de brave.exe por título (si ninguna dice «Flow», las sube todas) y hace SetWindowPos TOPMOST→NOTOPMOST con SWP_NOACTIVATE: la ventana queda arriba sin robar el foco ni quedar fijada. Después, `seguir` (MCP cola-flow). Nunca activar la ventana ni pedirle a Leandro que la suba.",
+  "skills": ["renovacion"],
+  "skill_texto": "(19-11) Cola Flow en «espera — pestaña detrás» = Brave tapado → `pwsh -NoProfile -File scripts/flow/subir_brave_sin_foco.ps1` (sube sin foco) + `seguir`; sin Leandro → reglas/BLOQUES-Y-GENERACION.md § Cola Flow: pestaña detrás.",
+  "recordatorio": "(19-11) Cola Flow «pestaña detrás» → scripts/flow/subir_brave_sin_foco.ps1 (sube Brave sin foco) + `seguir`, sin Leandro",
+  "imprevisto": {
+    "sintoma": "Cola Flow en «espera — pestaña detrás»: el ítem (H77 T2s) vuelve a la cola cada vez",
+    "causa": "ventana de Brave tapada por otra",
+    "accion": "scripts/flow/subir_brave_sin_foco.ps1 (busca la ventana por título; TOPMOST→NOTOPMOST + SWP_NOACTIVATE) + `seguir`; sin Leandro"
+  }
+}

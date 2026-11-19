@@ -1,0 +1,16 @@
+{
+  "fecha": "19-11",
+  "quien": "Leandro (cliente VELIA)",
+  "cita": "cliente VELIA: «tendría que salir desde más arriba del sobre» — Leandro: «así es»",
+  "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+  "reglas_seccion": "## ⛔⛔ Volcar de un paquete/sobre = el polvo sale por la BOCA, paquete dado vuelta (19-11, H77 ad5)",
+  "reglas_texto": "⛔⛔ (19-11, cliente VELIA vía Leandro: «tendría que salir desde más arriba del sobre» — «así es»). Plano donde la persona VUELCA polvo de un paquete o sobre: la IMAGEN MADRE ya muestra el paquete DADO VUELTA, con la boca abierta abajo apuntando al vaso, y el prompt de video dice que el polvo cae SÓLO por esa boca y que el resto del paquete está cerrado, sin agujeros. Si la madre lo muestra de pie con la boca arriba, Veo inventa la salida por una esquina de abajo (H77 ad5 V2, Omni 7 s). Las letras del paquete al revés son esperables, no un error. Al elegir la toma: mirar 0-6 s que el chorro nazca de la boca.",
+  "skills": ["prompteo"],
+  "skill_texto": "(19-11, cliente VELIA) Volcar polvo de un paquete/sobre: madre con el paquete DADO VUELTA (boca abajo hacia el vaso) + prompt «el polvo cae SÓLO por la boca, el resto cerrado». Con la boca arriba Veo lo saca por una esquina → reglas/PROMPTS-E-IMAGENES.md § Volcar de un paquete.",
+  "recordatorio": "(19-11) Volcar de paquete/sobre = madre con el paquete DADO VUELTA y polvo SÓLO por la boca (si no, Veo lo saca por una esquina) → PROMPTS-E-IMAGENES",
+  "imprevisto": {
+    "sintoma": "H77 ad5 V2: el polvo salía por la esquina de abajo del paquete (lo marcó el cliente)",
+    "causa": "madre con el paquete de pie, boca arriba; el prompt sólo decía que vuelca",
+    "accion": "madre nueva con el paquete dado vuelta + prompt «sólo por la boca, resto cerrado» → T1s-1 OK (V3); PROMPTS-E-IMAGENES § Volcar"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fecha": "19-11",
+  "quien": "Leandro (cliente VELIA)",
+  "cita": "cliente VELIA marcó el vaso que aparece de golpe; Leandro: «hazlo» (regenerar también el DOLOR)",
+  "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+  "reglas_seccion": "## ⛔⛔ Objeto que tiene que estar desde el cuadro 0 → va EN LA MADRE; revisar cuadros 0-12 de cada a-roll (19-11, H77 ad5)",
+  "reglas_texto": "⛔⛔ (19-11, cliente VELIA vía Leandro). Veo NO respeta «está desde el primer cuadro» si el objeto no está en la imagen madre: lo agrega tarde. H77 ad5 DOLOR: el vaso con sorbete aparecía de golpe en el cuadro 10; regenerado ×2 con la misma madre + «el vaso está desde el primer cuadro, quieto», apareció en el cuadro 9 y en el ~48, y la mano lo movía. Regla: todo objeto que el plano necesita desde el arranque (vaso, producto, taza, celular) va DIBUJADO en la madre; el prompt sólo lo nombra. Al elegir la toma, mirar los cuadros 0-12 de cada a-roll: un objeto que aparece o desaparece = descartar. Si ya está generado y no se puede recortar (la frase arranca en 0,0): pegar el objeto del 1.er cuadro donde está sobre los anteriores (máscara = diferencia entre ese cuadro y el anterior; `Downloads/H77/_MEDICION/parche_vaso.py`) y verificar que no queden dedos ni restos.",
+  "skills": ["prompteo", "edicion-aroll"],
+  "skill_texto": "(19-11, cliente VELIA) Objeto que tiene que estar desde el cuadro 0 → DIBUJADO en la madre (Veo lo agrega tarde aunque el prompt diga «desde el primer cuadro»). Revisar cuadros 0-12 de cada a-roll; si no se puede recortar, parche = pegar el objeto del 1.er cuadro donde está → reglas/PROMPTS-E-IMAGENES.md § Objeto desde el cuadro 0.",
+  "recordatorio": "(19-11) Objeto necesario desde el cuadro 0 → en la MADRE (Veo lo agrega tarde); revisar cuadros 0-12 de cada a-roll → PROMPTS-E-IMAGENES",
+  "imprevisto": {
+    "sintoma": "H77 ad5 DOLOR: vaso con sorbete aparece de golpe en el cuadro 10; las 2 regeneraciones T2s igual (cuadros 9 y ~48, la mano lo mueve)",
+    "causa": "la madre «VL ref5 T2 MADRE» no tenía el vaso; el prompt solo no alcanza",
+    "accion": "parche: vaso del cuadro 10 pegado en 0-9 (H77/_MEDICION/parche_vaso.py) → c5-DOLOR__v1-vaso; objeto del cuadro 0 va en la madre"
+  }
+}

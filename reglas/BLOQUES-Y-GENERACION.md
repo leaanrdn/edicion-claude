@@ -248,3 +248,7 @@ Leandro 13-11 22:1x (H76, b-roll de ad1 «copia de» con el frasco salieron con 
 
 ## ⛔⛔ 16-11: el piso de 112 fonemas NO se escala hacia abajo por clip corto (H77, HERRAMIENTA F)
 Leandro 27-09: «que el mínimo sea 112 fonemas» (clip de 8 s). Medido en H77: toma Omni de 5 s con «piso» 70 → pidió 55-85 fonemas y el motor habló a 10,6 fon/s (ref a 13,6-15,4); con ≥ 100 habló a 14,6; H70-H75 (piso 112) a 15,2 plano. Regla: el piso de un a-roll es `rango_clip(max(8, clip_s))` (clip < 8 s no lo baja; 10 s = 140); una toma que no llega se junta con la vecina o se alarga con relleno. El objetivo de la pieza sale de la cadencia de SU ref (`cadencia_fonemas.objetivo`): una ref RÁPIDA lo sube, una PAUSADA no lo baja y las pausas se piden explícitas. Control: `cola.py <T> --revisar <cola>` (toda cola, la arme quien la arme).
+
+## Cola Flow: «espera — pestaña detrás» (Brave tapado) → subir la ventana SIN foco + `seguir` (19-11, H77)
+
+(19-11, H77 chat 8). Con la ventana de Brave tapada por otra, Cola Flow queda en «espera — pestaña detrás» y el ítem vuelve a la cola cada vez. Se destraba SIN Leandro: `pwsh -NoProfile -File scripts/flow/subir_brave_sin_foco.ps1 [-Titulo Flow] [-Seco]` busca las ventanas visibles de brave.exe por título (si ninguna dice «Flow», las sube todas) y hace SetWindowPos TOPMOST→NOTOPMOST con SWP_NOACTIVATE: la ventana queda arriba sin robar el foco ni quedar fijada. Después, `seguir` (MCP cola-flow). Nunca activar la ventana ni pedirle a Leandro que la suba. (COORDINADOR 19-11)

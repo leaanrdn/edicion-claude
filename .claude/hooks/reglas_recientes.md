@@ -637,3 +637,6 @@
 - (18-11) 18-11 (Leandro «si a todo»): EDICION/CORRECCION se lanza desde una sesión CORTA (una tanda, +60 k máx. sobre el piso, sin Flow/HERRAMIENTA/XC); si no, candados.py abre un chat nuevo con la cola de la tanda y rechaza el lanzamiento.
 - (18-11) 18-11 Leandro: a-roll con cadencia menor a la planeada → acelerar el clip fuente hasta ×1,06 (cualquier toma; medir con scripts/verificar/cadencia_tomas.py) → reglas/EDICION-CORTES-Y-MOTOR.md § Velocidad.
 - (18-11) 18-11 Leandro: b-roll que parte de la imagen/cuadro del a-roll = máx. 1-2 por video; el resto en espacio propio → reglas/BROLL.md § Origen del b-roll.
+- (19-11) (19-11) Cola Flow «pestaña detrás» → scripts/flow/subir_brave_sin_foco.ps1 (sube Brave sin foco) + `seguir`, sin Leandro
+- (19-11) (19-11) Objeto necesario desde el cuadro 0 → en la MADRE (Veo lo agrega tarde); revisar cuadros 0-12 de cada a-roll → PROMPTS-E-IMAGENES
+- (19-11) (19-11) Volcar de paquete/sobre = madre con el paquete DADO VUELTA y polvo SÓLO por la boca (si no, Veo lo saca por una esquina) → PROMPTS-E-IMAGENES
