@@ -22,6 +22,11 @@ Procesos (vara en `analisis/_costos/vara-procesos.json`; se recalcula con `scrip
     ventana; tiempo activo = huecos entre pasos topados en 5 min); RENOVADA = desde la 1.ª edición
     (coordinador + agentes con esa tanda).
 Avisos: una línea, sólo al CRUZAR un umbral (2× la vara; día 8 % y 12 %), una vez por sesión/agente.
+18-11 ALARMA EN VIVO del coordinador (H77: 1330 pasos del coordinador y 16 agentes para 6 piezas = 43,4 M eq):
+  · `estado["tandas"][T]` acumula (todas las sesiones, poda a 14 días) los PASOS del coordinador desde que su sesión
+    lanzó la 1.ª EDICION/CORRECCION de T, y los agentes EDICION/CORRECCION de T con su pieza.
+  · Avisa una vez por sesión con > `coord_pasos_max` (300) pasos o > `agentes_por_pieza_max` (1,5) agentes por pieza
+    (piezas = las del rótulo de los agentes o las carpetas adN de `Downloads/<T>`, la mayor). Vara: esas 2 claves.
 
 Uso a mano:
   python scripts/comun/medidor_uso.py                   barra + procesos de hoy (todas las sesiones)
@@ -54,8 +59,13 @@ NUEVO_H = 36                 # archivos creados hace ≤ 36 h se leen desde 0
 HUECO_ACTIVO_S = 300         # tiempo activo de preparación: huecos entre pasos topados en 5 min
 ACTIVO_MIN = 10              # «chat activo» = un paso en los últimos 10 min
 
+DOWNLOADS = Path(os.environ.get("MEDIDOR_DOWNLOADS") or REPO.parent)    # piezas de una tanda = sus carpetas adN
+TANDAS_DIAS = 14             # el acumulador por tanda (pasos del coordinador, agentes) se poda a los 14 días
+
 VARA_DEFECTO = {
     "plan_1pct_eq": PLAN_1PCT_EQ, "anota_x": 1.5, "aviso_x": 2.0, "dia_umbral_pct": [8, 12], "dia_barra_pct": 4,
+    # 18-11 (H77, DIAGNOSTICO-SUBA-COSTO-EDICION-1811): tanda barata = coordinador ≤ 270 pasos y ≤ 9 agentes / 6 piezas
+    "coord_pasos_max": 300, "agentes_por_pieza_max": 1.5,
     "procesos": {
         "RENOVADA": {"M": 15.6}, "EDICION-HOOK": {"M": 0.9, "min": 25}, "EDICION-CUERPO": {"M": 10, "min": 120},
         "EDICION-COMPLETO": {"M": 2.5, "min": 60}, "PREPARACION": {"M": 10, "min": 90},
@@ -161,10 +171,26 @@ def cargar_estado():
         with open(_ruta_estado(), encoding="utf-8") as f:
             e = json.load(f)
         if isinstance(e, dict) and e.get("v") == 1:
+            e.setdefault("tandas", {})
             return e
     except (OSError, ValueError):
         pass
-    return {"v": 1, "archivos": {}, "ult_scan": 0, "atrasado": False}
+    return {"v": 1, "archivos": {}, "ult_scan": 0, "atrasado": False, "tandas": {}}
+
+
+def _tanda_acum(tandas, t):
+    return tandas.setdefault(t, {"coord_pasos": 0, "agentes": {}, "t1": 0})
+
+
+def piezas_en_disco(t):
+    """Carpetas adN / cN de `Downloads/<T>` (o `<T>-*`): el divisor de «agentes por pieza» aunque falten agentes."""
+    d = DOWNLOADS / t
+    if not d.is_dir():
+        d = next(iter(sorted(DOWNLOADS.glob(f"{t}-*"))), d)
+    try:
+        return sum(1 for e in os.scandir(d) if e.is_dir() and re.fullmatch(r"(ad|c)\d+", e.name, re.I))
+    except OSError:
+        return 0
 
 
 def _guardar_json(ruta, datos):
@@ -300,8 +326,9 @@ def _script_workflow(inp):
     return s + " " + str(sp or "")
 
 
-def _co_paso(f, ts, eqm_msg, bloques, nuevo=True):
-    """Coordinador: señales de tanda/edición en los tool_use del paso + reloj de la preparación (1 vez por paso)."""
+def _co_paso(f, ts, eqm_msg, bloques, nuevo=True, tandas=None):
+    """Coordinador: señales de tanda/edición en los tool_use del paso + reloj de la preparación (1 vez por paso).
+    `tandas` (estado["tandas"], 18-11): cada paso nuevo con la tanda activa YA en edición suma 1 a sus coord_pasos."""
     co = f["co"] = f.get("co") or _co_vacio()
     for b in bloques:
         if not isinstance(b, dict) or b.get("type") != "tool_use":
@@ -340,9 +367,13 @@ def _co_paso(f, ts, eqm_msg, bloques, nuevo=True):
         if not td["ed_t"] and td.get("ult"):
             td["prep_seg"] += min(max(0, ts - td["ult"]), HUECO_ACTIVO_S)
         td["ult"] = ts
+        if td["ed_t"] and tandas is not None:
+            g = _tanda_acum(tandas, a)
+            g["coord_pasos"] += 1
+            g["t1"] = max(g["t1"], ts)
 
 
-def _leer(ruta, f, hasta_t):
+def _leer(ruta, f, hasta_t, tandas=None):
     """Lee desde f['off'] hasta EOF o hasta el reloj `hasta_t`. Devuelve True si llegó al final."""
     ids = f["ids"]
     with open(ruta, "rb") as fh:
@@ -383,7 +414,7 @@ def _leer(ruta, f, hasta_t):
                 f["t0"] = f["t0"] or ts
                 f["t1"] = ts
             if f["tipo"] == "coord":
-                _co_paso(f, ts, e, m.get("content") or [], nuevo)
+                _co_paso(f, ts, e, m.get("content") or [], nuevo, tandas)
         f["off"] = pos
     return True
 
@@ -429,10 +460,20 @@ def escanear(forzar=False):
                 atrasado = True
                 continue
             try:
-                if not _leer(ruta, f, hasta_t):
+                if not _leer(ruta, f, hasta_t, est["tandas"]):
                     atrasado = True
             except OSError:
                 continue
+        # 18-11: agentes EDICION/CORRECCION por tanda (con su pieza), acumulados aunque se poden sus archivos
+        for f in archivos.values():
+            ta = f.get("tarea") or {}
+            if f["tipo"] != "coord" and ta.get("tanda") and \
+                    str(ta.get("tipo") or "").upper().replace("Ó", "O") in ("EDICION", "CORRECCION"):
+                g = _tanda_acum(est["tandas"], ta["tanda"])
+                g["agentes"][f["aid"]] = ta.get("pieza") or "?"
+                g["t1"] = max(g["t1"], f.get("t1") or f.get("t0") or ahora)
+        for t in [t for t, g in est["tandas"].items() if g.get("t1", 0) < ahora - TANDAS_DIAS * 86400]:
+            del est["tandas"][t]
         # poda: archivos sin pasos de hoy ni de ayer
         ayer = (_dt.date.today() - _dt.timedelta(days=1)).isoformat()
         for rel in [r for r, f in archivos.items() if (f.get("t1") or 0) < m0 - 86400 and not f["dia"].get(_hoy())]:
@@ -531,6 +572,10 @@ def resumen(sid=None, est=None):
             c["ren_x"], c["ren_vara"], _ = _ratio(vara["procesos"].get("RENOVADA", {}), ren, 0)
         c["verif_n"] = sum(1 for f in arch.values() if f.get("tarea") and f["tarea"]["clave"] == "VERIFICACION"
                            and f["tarea"]["tanda"] == t)
+        g = (est.get("tandas") or {}).get(t) or {}          # 18-11: acumulado de la tanda (todas las sesiones)
+        ag = g.get("agentes") or {}
+        c["coord_pasos"], c["agentes_n"] = g.get("coord_pasos", 0), len(ag)
+        c["piezas_n"] = max(len({p for p in ag.values() if p != "?"}), piezas_en_disco(t))
         R["coord"] = c
     return R, vara
 
@@ -582,6 +627,26 @@ def _texto_proceso(d, vara):
     return f"⏱ {quien} lleva {d['medido_txt']} = {_x(d['x'])}× lo normal (vara {d['vara_txt']}): {accion}"
 
 
+def _alarma_coordinador(c, vara, ya):
+    """18-11: las 2 alarmas en vivo del coordinador en edición (una vez por sesión y tanda; marca en `ya`)."""
+    t, out = c["tanda"], []
+    tope_p = int(vara.get("coord_pasos_max") or 300)
+    if c.get("coord_pasos", 0) > tope_p and f"copasos:{t}" not in ya:
+        ya.add(f"copasos:{t}")
+        out.append(f"⏱ {t}: el coordinador ya lleva {c['coord_pasos']} pasos en la edición (vara ≤ {tope_p}; tanda "
+                   f"barata ≤ 270, H77 1330). Cada paso relee todo el contexto: decidí y delegá — UNA espera por "
+                   f"agente (`ram_commit.py --esperar 600`), nada de medir a mano (`estado_reno.py`, `pieza_info.py`) y, "
+                   f"si la sesión ya es larga, relevo con `_SIGUIENTE-SESION.md`.")
+    tope_a = float(vara.get("agentes_por_pieza_max") or 1.5)
+    if c.get("piezas_n") and c.get("agentes_n", 0) / c["piezas_n"] > tope_a and f"agxp:{t}" not in ya:
+        ya.add(f"agxp:{t}")
+        out.append(f"⏱ {t}: {c['agentes_n']} agentes EDICION/CORRECCION para {c['piezas_n']} piezas = "
+                   f"{_x(c['agentes_n'] / c['piezas_n'])} por pieza (vara ≤ {_x(tope_a)}; H77 2,7). Antes de otro: "
+                   f"TODAS las correcciones de la pieza en UN brief, y el editor vivo se reanuda (SendMessage), no se "
+                   f"relanza.")
+    return out
+
+
 def evaluar(sid, aid=None):
     """Texto (una o más líneas) a inyectar AHORA para esta sesión/agente, o ''. Escanea (con intervalo)."""
     est = escanear()
@@ -625,6 +690,7 @@ def evaluar(sid, aid=None):
             ya.add(f"verif:{t}")
             out.append(f"⏱ Ya van {c['verif_n']} agentes de verificación en {t} (vara: 0). El cierre y `qa_reno.py` "
                        f"verifican; lanzá 1 más sólo si queda un rojo que los gates no resuelven.")
+        out += _alarma_coordinador(c, vara, ya)
     umbrales = sorted(vara.get("dia_umbral_pct") or [8, 12])
     pct = R["dia_pct"]
     cruzados = [u for u in umbrales if pct >= u]

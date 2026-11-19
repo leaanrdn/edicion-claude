@@ -32,7 +32,7 @@ EDIC = Path(__file__).resolve().parents[2]
 DL = EDIC.parent
 sys.path.insert(0, str(EDIC / "scripts"))
 from sistema.sin_ventana import kwargs_sin_ventana  # noqa: E402  (sin ventanas de consola)
-from comun.ram_commit import UMBRAL_COMMIT_PCT, commit_pct  # noqa: E402,F401  (12-11: tope y medición ÚNICOS)
+from comun.ram_commit import UMBRAL_COMMIT_PCT, commit_pct, esperar  # noqa: E402,F401  (12-11: tope y medición ÚNICOS)
 STOP = DL / "_NOCHE-STOP"
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -101,11 +101,8 @@ def correr(t, p, a, logdir):
     tope = UMBRAL_COMMIT_PCT
     if (commit_pct() or 0) >= tope:
         print(f"   RAM comprometida {commit_pct() or 0:.0f} % (tope {tope:.0f}) — espero hasta 10 min")
-        for _ in range(10):
-            time.sleep(60)
-            if (commit_pct() or 0) < tope:
-                break
-        else:
+        # 18-11: la espera es la de ram_commit.esperar (la misma que usa el coordinador con --esperar)
+        if not esperar(600, cada=60, medir=lambda: commit_pct(), dormir=lambda s: time.sleep(s))[0]:
             return {"estado": f"SALTADA: RAM ≥ {tope:.0f} %"}
     claude = shutil.which("claude") or "claude"
     cmd = [claude, "-p", PROMPT.format(t=t, p=p), "--agent", "editor", "--model", a.model,

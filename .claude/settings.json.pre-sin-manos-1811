@@ -1,0 +1,198 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Google_Drive__*"
+    ]
+  },
+  "enabledPlugins": {
+    "sales@knowledge-work-plugins": false,
+    "finance@knowledge-work-plugins": false,
+    "marketing@knowledge-work-plugins": false,
+    "data@knowledge-work-plugins": false,
+    "product-management@knowledge-work-plugins": false,
+    "productivity@knowledge-work-plugins": false,
+    "design@knowledge-work-plugins": false,
+    "engineering@knowledge-work-plugins": false
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/medidor_status.py\"",
+    "refreshInterval": 30
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PYTHONUTF8=1 python \"C:/Users/user/Downloads/EdicionClaude/scripts/watcher/session_start_watcher.py\"",
+            "timeout": 60,
+            "statusMessage": "Estado de la tanda R61…"
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/registro_tokens.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/registro_tiempos.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/registro_tiempos.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/registro_tiempos.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 60,
+            "statusMessage": "Escribiendo checkpoint antes de compactar…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/no_editar_desde_shell.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/registro_tiempos.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/proteger_sistema.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Workflow|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/candados.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/links_videos.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/respaldo_github.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/chat_inactivo.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/protocolo_renovacion.py\"",
+            "timeout": 10,
+            "statusMessage": "Cargando protocolo de renovación…"
+          },
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/nombre_chat.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

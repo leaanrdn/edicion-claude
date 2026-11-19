@@ -25,6 +25,7 @@ con un match seguro; ante cualquier duda o error deja pasar (fail-open):
      → RELEVO: `cola_actualizar.py <T> --crear` arma la cola, se abre una pestaña NUEVA con su 1.ª línea precargada
      (`relevo_chat.abrir_pestana`, el mecanismo de `chat_inactivo.py`; una vez cada 10 min) y el lanzamiento se rechaza
      acá. Si no se puede: deny «sesión nueva: <ruta de _SIGUIENTE-SESION.md> — una tanda por sesión (18-11)».
+     QUÉ lanza: `tema_sesion.tareas_edicion` (el 1.er rótulo de los 3000 car. del prompt; antes 300, ver IMPREVISTOS 18-11).
      NO cuentan: SendMessage (reanudar un editor vivo), subagentes, el 2.º editor de la misma tanda en sesión limpia.
      Apagar sólo éste: SESION_CORTA_OFF=1. Test: `scripts/verificar/test_sesion_corta.py`.
 Cada rechazo queda en `~/.claude/control_contexto/candados.jsonl`.
@@ -356,15 +357,16 @@ def _costo():
 
 
 def _tags_edicion(tool, ti):
-    """Los `[TAREA: EDICION|CORRECCION · …]` que este Agent (al principio del prompt) o Workflow (en su script) LANZA."""
-    if tool == "Agent":
-        texto = str(ti.get("prompt") or "")[:300]
-    elif tool == "Workflow":
-        texto = _script_de(ti)[0]
-    else:
+    """Los `[TAREA: EDICION|CORRECCION · …]` que este Agent (su PRIMER rótulo) o Workflow (todo el script) LANZA —
+    `tema_sesion.tareas_edicion` (18-11: antes miraba prompt[:300] y en H77 el aviso «⚠ En paralelo…» corrió el rótulo
+    al car. 911/1953: «Editar H77 ad5 V2» y «Terminar H77 ad3 V3» pasaron sin control; y un brief HERRAMIENTA que citaba
+    un rótulo CORRECCION en sus 300 car. contaba como edición)."""
+    if tool not in ("Agent", "Workflow"):
         return []
-    return [m.group(0) for m in RE_TAREA.finditer(texto or "")
-            if m.group(1).upper().replace("Ó", "O") in ("EDICION", "CORRECCION")]
+    ts = _modulo("tema_sesion_cd", REPO / "scripts" / "comun" / "tema_sesion.py")
+    if tool == "Agent":
+        return ts.tareas_edicion(ti.get("prompt"))
+    return ts.tareas_edicion(_script_de(ti)[0], solo_primera=False)
 
 
 def _sesion_sucia(tr, objetivo, exentos=()):

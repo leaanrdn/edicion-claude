@@ -34,6 +34,10 @@ TRES UNIDADES, siempre juntas (auditoría 24-10; antes cada medidor decía una y
 - CUERPO (28-10): FOUNDER-H<NN>-R<n>-* suma solo su FOUNDER-CUERPO-H<NN>-* (agentes por rótulo; el coordinador UNA vez,
   en la misma pasada). El registro guarda `cuerpo.hasta`: otra R de la misma H lo cuenta sólo desde ahí. `--sin-cuerpo` lo saca.
 - piezas = adN/cN DISTINTOS (las correcciones de una pieza no suman pieza).
+- ⭐ 18-11 AGENTES POR PIEZA (H77: 16 agentes / 6 piezas = 2,7; tanda barata ≤ 1,5): línea propia con las PASADAS separadas —
+  «V<n>» de la descripción del Agent (`agent-<id>.meta.json`) o del rótulo; sin «V», un hueco > 6 h abre pasada nueva — con
+  fecha y piezas repetidas («V1 15-11: 7 agentes (ad6 ×2)»). Un agente reanudado (mismo agent_id en 2 archivos) cuenta UNA vez.
+  La vara es la del medidor en vivo (`medidor_uso.cargar_vara()["agentes_por_pieza_max"]`). Test: test_coordinador_sin_manos.py.
 - ⚠ CERO SOSPECHOSO: si la tanda tiene entregables (FINAL CLAUDE con mp4, ENTREGA/, alias) y el total da 0 → rc 2 y NO se guarda.
 Ventana: el registro (`analisis/_costos/registro-edicion.json`) separa la edición de la etapa de docs, que ocurre antes.
 """
@@ -320,6 +324,7 @@ def medir(info, desde, hasta, con=()):
     junto = info_junta(infos) if con else info
     extra = [(i, i.get("desde")) for i in con]
     ag = dict(n=0, piezas=defaultdict(float), piezas_set=set(), cat=defaultdict(float), msgs=[])
+    por_aid = {}                                   # 18-11: agentes por pieza (uno por agent_id) → ag["lista"]
     co = dict(sesiones=0, clase=defaultdict(float), cat=defaultdict(float), msgs=[], ids=[])
     verif = dict(n=0, msgs=[], rotulos=[])
     fuera = defaultdict(lambda: dict(n=0, tok=0, rotulos=[]))
@@ -360,6 +365,10 @@ def medir(info, desde, hasta, con=()):
             pref = dueno.get("etq", f"{dueno['h']}:" if con else "")
             pz = {pref + x for x in piezas_de(rotulo, pr)}
             ag["piezas_set"] |= pz
+            x = por_aid.setdefault(tr["agent_id"] or str(p), dict(t0=ms[0]["ts"], piezas=[], desc=""))
+            x["t0"] = min(x["t0"], min(m["ts"] for m in ms))
+            x["piezas"] = sorted(set(x["piezas"]) | pz)
+            x["desc"] = " · ".join([x["desc"]] * bool(x["desc"]) + [s for s in (_desc_agente(p), rotulo) if s and s not in x["desc"]])
             resto = dueno["rx_agente"].sub("", rotulo or "").strip(" ·-:") or "sin rótulo"   # «completos», «c2»…
             ag["piezas"]["/".join(sorted(x.upper() for x in pz)) or f"?({resto[:24]})"] += tok
             pasos, _ = analizar(p)
@@ -388,6 +397,7 @@ def medir(info, desde, hasta, con=()):
     co.update(tok=co["u"]["crudo"], eq=co["u"]["eq"], n=co["u"]["pasos"])
     verif.update(tok=verif["u"]["crudo"], pasos=verif["u"]["pasos"])
     ag["verif"], ag["fuera"] = verif, dict(fuera)
+    ag["lista"] = list(por_aid.values())
     return ag, co
 
 
@@ -403,6 +413,73 @@ def _v(ag):
 
 def pct(d, tot):
     return " · ".join(f"{k} {v / 1e6:.1f} M ({100 * v / tot:.0f} %)" for k, v in sorted(d.items(), key=lambda kv: -kv[1])) if tot else "—"
+
+
+RE_PASADA = re.compile(r"(?<![A-Za-z0-9])V(\d{1,2})(?![0-9])", re.I)   # «Editor V2 H77 ad6», «H77 ad3 V3»
+HUECO_PASADA_H = 6                                                       # sin «V<n>»: > 6 h sin agentes = pasada nueva
+
+
+def _desc_agente(p):
+    """La «description» del Agent (`agent-<id>.meta.json`): ahí el coordinador escribe «V2», «Terminar…». '' si no hay."""
+    try:
+        return json.loads(p.with_suffix(".meta.json").read_text(encoding="utf-8")).get("description") or ""
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+def _tope_agxp():
+    """La vara de agentes por pieza es la del medidor en vivo (una sola fuente: vara-procesos.json o 1,5)."""
+    try:
+        if str(RAIZ / "scripts") not in sys.path:
+            sys.path.append(str(RAIZ / "scripts"))
+        from comun import medidor_uso as MU
+        return float(MU.cargar_vara().get("agentes_por_pieza_max") or 1.5)
+    except Exception:  # noqa: BLE001 — el informe nunca se rompe por la vara
+        return 1.5
+
+
+def _coma(x):
+    return f"{x:.1f}".replace(".", ",")
+
+
+def pasadas(lista):
+    """[{v, n, fechas, rep}] de una lista de agentes {t0, piezas, desc}. La pasada sale de «V<n>» en la descripción; sin
+    «V», el agente sigue la pasada del anterior salvo un hueco > HUECO_PASADA_H (entonces abre la siguiente)."""
+    grupos, ult, actual, prev = defaultdict(list), 0, None, None
+    for x in sorted(lista, key=lambda x: x["t0"]):
+        if prev is None or x["t0"] - prev > dt.timedelta(hours=HUECO_PASADA_H):
+            actual = None
+        prev = x["t0"]
+        m = RE_PASADA.search(x.get("desc") or "")
+        actual = int(m.group(1)) if m else (actual if actual is not None else ult + 1)
+        ult = max(ult, actual)
+        grupos[actual].append(x)
+    out = []
+    for v in sorted(grupos):
+        xs = grupos[v]
+        cnt = defaultdict(int)
+        for x in xs:
+            for pz in x.get("piezas") or ():
+                cnt[pz] += 1
+        nat = lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]  # noqa: E731
+        out.append(dict(v=v, n=len(xs), fechas=list(dict.fromkeys(x["t0"].astimezone().strftime("%d-%m") for x in xs)),
+                        rep={k: cnt[k] for k in sorted(cnt, key=nat) if cnt[k] > 1}))
+    return out
+
+
+def linea_agentes_por_pieza(lista, piezas_n, tope=None):
+    """«agentes por pieza: 16 agentes / 6 piezas = 2,7 (alarma > 1,5) ⚠ · pasadas: V1 15-11: 7 agentes (ad6 ×2) · …»."""
+    tope = _tope_agxp() if tope is None else tope
+    n, pn = len(lista), max(1, int(piezas_n or 0))
+    r = n / pn
+    pas = []
+    for p in pasadas(lista):
+        s = f"V{p['v']} {'/'.join(p['fechas'])}: {p['n']} agente" + ("s" if p["n"] != 1 else "")
+        if p["rep"]:
+            s += " (" + ", ".join(f"{k} ×{c}" for k, c in p["rep"].items()) + ")"
+        pas.append(s)
+    return (f"agentes por pieza: {n} agente{'s' if n != 1 else ''} / {pn} pieza{'s' if pn != 1 else ''} = {_coma(r)} "
+            f"(alarma > {_coma(tope)}){' ⚠ ALARMA' if r > tope else ''}" + (" · pasadas: " + " · ".join(pas) if pas else ""))
 
 
 def informe(nombre, desde, hasta, ag, co, piezas_n=None, cuerpo=None):
@@ -421,8 +498,10 @@ def informe(nombre, desde, hasta, ag, co, piezas_n=None, cuerpo=None):
          f"  - unidades: {fmt_u(ag['u'])}",
          f"  - por modelo: {fmt_modelos(ag['u'])}",
          f"  - piezas ({len(ag['piezas_set'])} distintas: {', '.join(sorted(ag['piezas_set'])) or '—'}) · tokens por pieza: "
-         + " · ".join(f"{k} {v_ / 1e6:.1f}" for k, v_ in sorted(ag["piezas"].items())),
-         f"  - en qué: {pct(ag['cat'], ag['tok'])}"]
+         + " · ".join(f"{k} {v_ / 1e6:.1f}" for k, v_ in sorted(ag["piezas"].items()))]
+    if ag.get("lista"):
+        L += [f"  - {linea_agentes_por_pieza(ag['lista'], n)}"]
+    L += [f"  - en qué: {pct(ag['cat'], ag['tok'])}"]
     if v["n"]:
         L += [f"- VERIFICACIÓN (agentes ANALISIS que nombran la tanda; suma al TOTAL, no a «por pieza»): {v['tok'] / 1e6:.1f} M "
               f"(eq {v['u']['eq'] / 1e6:.1f} M · eq_modelo {v['u']['eq_modelo'] / 1e6:.1f} M) · {v['n']} agentes · {v['pasos']} pasos"]
@@ -586,6 +665,10 @@ def main():
                  verificacion_M=round(v["tok"] / 1e6, 1), verificacion_n=v["n"],
                  fuera_M=round(sum(f["tok"] for f in (ag.get("fuera") or {}).values()) / 1e6, 1),
                  fuera={k: dict(M=round(f["tok"] / 1e6, 1), n=f["n"]) for k, f in (ag.get("fuera") or {}).items()})
+        if ag.get("lista"):                          # 18-11: agentes por pieza + pasadas (V1 vs V2/V3)
+            pn = max(1, a.piezas or len(ag["piezas_set"]))
+            r.update(agentes_por_pieza=round(len(ag["lista"]) / pn, 2),
+                     pasadas={f"V{p['v']}": dict(n=p["n"], fechas=p["fechas"], repetidas=p["rep"]) for p in pasadas(ag["lista"])})
         if v["n"]:
             r["verificacion_u"] = u_json(v["u"])
         if cuerpo:

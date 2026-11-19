@@ -25,7 +25,7 @@
 ## 🔥 En curso
 - 02-10: análisis de referencias SIN Claude — `analisis/PREFLIGHT-DETERMINISTA-ALCANCE.md` · retro `analisis/RETRO-02-10-REPLICA-Y-ANALISIS.md`.
 - 08-10: «EL SONIDO QUE NO EXISTE» (Mentra, motion IA) va FUERA del sistema de ads: manda sólo su PDF; ninguna regla de acá le aplica.
-- 09-10: plan de tokens (piso fijo · corte de contexto · chequeos) — `~/.claude/plans/te-pregunto-por-las-piped-kazoo.md`; piloto = la próxima tanda editada. Se registra SOLO (piso al abrir sesión, mediciones por hook, costo al `--cerrar`); qué hacer con cada aviso: `reglas/SISTEMA-Y-PROTOCOLO.md` § Registro automático de tokens. Pendiente de LEANDRO: apagar los plugins en claude.ai › Plugins.
+- 09-10: plan de tokens (piso fijo · corte de contexto · chequeos) — `~/.claude/plans/te-pregunto-por-las-piped-kazoo.md`; piloto = la próxima tanda editada. Se registra SOLO (piso al abrir sesión, mediciones por hook, costo al `--cerrar`); qué hacer con cada aviso: `reglas/SISTEMA-Y-PROTOCOLO.md` § Registro automático de tokens. ✅ 18-11: los 9 plugins sincronizados de claude.ai (sales, finance, marketing, data, design, engineering, product-management, productivity, pdf-viewer) APAGADOS con `claude plugin disable <x>@synced` (volver: `enable`).
 
 ## ⛔ Protocolo (detalle: `reglas/SISTEMA-Y-PROTOCOLO.md`)
 - **Prioridad (24-10, Leandro): NO FALLAR (calidad y piezas DIFERENTES) > velocidad/volumen > tokens.** Toda propuesta dice tokens y tiempo (medido/derivado/estimado). Tokens en UNA unidad: `costo_edicion.py` / `costo_renovacion.py` / `costo_edicion_tanda.py` (el contador del arnés no se compara).

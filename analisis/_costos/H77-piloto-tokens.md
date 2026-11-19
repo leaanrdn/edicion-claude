@@ -1,12 +1,12 @@
 # H77 — piloto del plan de tokens (09-10)
 
-**VEREDICTO: ⚠ parcial (baja pero 15.0 M > 13 M por pieza)**
+**VEREDICTO: ⚠ parcial (baja pero 48.0 M > 13 M por pieza)**
 
 **QUE HACER:** Coordinador domina OTRO: comandos sueltos (ffmpeg/ffprobe/python -c): mirar analisis/_costos/mediciones-a-mano.md y convertir los repetidos en flags de scripts/estado/pieza_info.py. Agentes dominan OTRO: comandos sueltos (ffmpeg/ffprobe/python -c): mirar analisis/_costos/mediciones-a-mano.md y convertir los repetidos en flags de scripts/estado/pieza_info.py.
 
 | tanda | M/pieza | piezas | % coordinador | pasos/pieza | OTRO coord. | OTRO agentes |
 |---|---|---|---|---|---|---|
-| H77 | 15.0 | 6 | 50 % | 115 | 50 % | 34 % |
+| H77 | 48.0 | 6 | 67 % | 367 | 44 % | 41 % |
 | R70 (base) | 16.2 | 6 | 36 % | 75 | 31 % | 20 % |
 | R71 (base) | 23.9 | 6 | 74 % | 91 | 39 % | 23 % |
 

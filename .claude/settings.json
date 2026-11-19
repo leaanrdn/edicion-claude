@@ -121,6 +121,11 @@
             "type": "command",
             "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/registro_tiempos.py\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python \"C:/Users/user/Downloads/EdicionClaude/.claude/hooks/control_contexto.py\"",
+            "timeout": 10
           }
         ]
       },

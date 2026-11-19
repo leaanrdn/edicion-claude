@@ -16,6 +16,12 @@ Eventos (registrados en `.claude/settings.json`; el mismo script los despacha po
                       en el nivel 2, otra cada REPETIR pasos.
   · PreCompact        → escribe `<proyecto>/_CHECKPOINT-AUTO-<dd-mm-HHMM>.md` desde el disco.
   · SessionStart(compact) → le dice al modelo dónde quedó el checkpoint.
+  · PreToolUse Bash|PowerShell (18-11, SIN MANOS, Leandro «1, 4 y 5» tras `analisis/_costos/DIAGNOSTICO-SUBA-COSTO-
+    EDICION-1811.md`) → la sesión PRINCIPAL que lanzó una EDICION/CORRECCION (`tema_sesion.tareas_edicion`, como
+    candados.py punto 5) no corre editar.py/build/render ni ffmpeg/ffprobe/`python -c`/cat-tail de la tanda: RECHAZO
+    que dice qué script usar (`sin_manos`); cada uno en `sin_manos.jsonl`. Subagentes y sesiones sin edición, libres.
+    Apagar: SIN_MANOS_OFF=1 en el entorno de Claude Code / «env» de settings, o sacar control_contexto.py de la
+    entrada PreToolUse «Bash|PowerShell» de LOS DOS settings. Test: `scripts/verificar/test_coordinador_sin_manos.py`.
 
 28-10 (Leandro, «1 sí» y «2 b»; tarea control de gasto):
   · El umbral del COORDINADOR sale de la ventana de compactación de los settings (`umbrales_coord`): aviso = V − 65 k,
@@ -76,6 +82,35 @@ RE_MEDICION = re.compile(r"\bffprobe\b|\bffmpeg\b[^|&;]*\s-i\s|\bpython3?(\.exe)
 RE_LEER = re.compile(r"\b(cat|head|tail|type)\b[^|&;]*\.(json|log|ass|txt)\b|\bGet-Content\b", re.I)
 MEDICION_AVISOS = (3, 8, 15)
 RANKING_MD = "analisis/_costos/mediciones-a-mano.md"
+# 18-11 SIN MANOS (H77: el coordinador fue 2/3 del costo de editar, 1330 pasos, haciendo de editor; el aviso de arriba
+# salía y se ignoraba). PreToolUse Bash|PowerShell en la sesión PRINCIPAL que lanzó una EDICION/CORRECCION → RECHAZO.
+# Primero estos regex (sin abrir nada): el 99 % de los comandos sale acá. Después material de la tanda y la sesión.
+_PY = r"\bpython(?:3(?:\.\d+)?|w)?(?:\.exe)?[\"']?\s+(?:-(?:X\s*\S+|[A-Za-z]+)\s+)*"
+SM_EDITAR = re.compile(_PY + r"[\"']?(?:[^\s\"']*[/\\])?((?:editar|build|etapa_pieza|parche_ventana|render\w*)\.py)\b",
+                       re.I)
+SM_FF = re.compile(r"(?<![\w.-])(ffmpeg|ffprobe)(?:\.exe)?[\"']?\s", re.I)
+SM_PYC = re.compile(_PY + r"-c\s", re.I)
+SM_DATOS = re.compile(r"\.(json|log|ass|srt)\b", re.I)
+SM_LEER = re.compile(r"(?<![\w-])(cat|head|tail|type|less|more|grep|rg|findstr|Get-Content|gc|Select-String|sls)\b"
+                     r"[^|&;]*\.(json|log|ass|srt)\b", re.I)
+SM_MATERIAL = re.compile(r"FINAL CLAUDE|[/\\](?:edit|_logs|_cel|_PREVIEW)[/\\]|_INFORME|_FICHA|"
+                         r"(?<![A-Za-z0-9])ad\d{1,2}[/\\]", re.I)
+SM_LIBRE = re.compile(r"^\s*(?:cd\s+[^&;|]+?\s*(?:&&|;)\s*)*(?:git|echo|printf|Write-Output)\b", re.I)
+SM_PIEZA = re.compile(r"(?<![A-Za-z0-9])(ad\d{1,2})(?![0-9])", re.I)
+SM_QUE = {
+    "editar": "correr {s} es trabajo del EDITOR: brief a un agente `[TAREA: CORRECCION · {t} {p}]` (la ficha) o "
+              "SendMessage al editor vivo de esa pieza; estado: `estado_reno.py {t}`",
+    "ff": "medidas y cuadros ya tienen script: `pieza_info.py {t} {p} probe <archivo>` / `media` · cuadros de un rojo: "
+          "`muestra_rojo.py {t} {p} <gate>` · copia al celular: `entregar.py {t} {p} cel [--sufijo V2]` · final: "
+          "`entregar.py {t} {p} final`",
+    "pyc": "`pieza_info.py {t} {p} config|timeline|texto|informe|rojo|json <archivo>` · estado: `estado_reno.py {t}`",
+    "leer": "`pieza_info.py {t} {p} log [etapa]` (líneas marcadas + cola) · `pieza_info.py {t} {p} informe` · el rojo: "
+            "Read de `{t}/{p}/edit/_ROJO.md`",
+}
+MSG_SIN_MANOS = ("⛔ SIN MANOS (18-11): esta sesión COORDINA una edición ({tag}); el coordinador no corre esto a mano "
+                 "(H77: 2/3 del costo de editar fue el coordinador haciendo de editor). En su lugar: {que}. Si falta una "
+                 "medida, se pide a un script (`receta.py <término>`). Emergencia: SIN_MANOS_OFF=1 en el entorno de "
+                 "Claude Code o en «env» de settings (puesto en la línea del comando no le llega a este recordatorio).")
 
 PROYECTO_CC = os.path.expanduser(r"~/.claude/projects/c--Users-user-Downloads-EdicionClaude")
 DIR_ESTADO = os.environ.get("CONTROL_CONTEXTO_DIR") or os.path.expanduser(r"~/.claude/control_contexto")
@@ -180,7 +215,66 @@ def umbrales_coord(modelo=None):
 # ── lectura incremental del transcript ──────────────────────────────────────────────────────────
 def _estado_vacio():
     return {"offset": 0, "pasos": 0, "ctx": 0, "ultimo_id": None, "lanzados": [], "terminados": [],
-            "nivel_avisado": 0, "pasos_aviso": 0, "modelo": None, "pend": {}, "bg": {}}
+            "nivel_avisado": 0, "pasos_aviso": 0, "modelo": None, "pend": {}, "bg": {}, "edicion": None}
+
+
+_TS = []
+
+
+def _ts():
+    """`scripts/comun/tema_sesion.py` (TANDA, tareas_edicion), cargado una vez y sólo si hace falta; None si falla."""
+    if not _TS:
+        try:
+            _TS.append(_modulo("tema_sesion_cc", os.path.join(RAIZ, "scripts", "comun", "tema_sesion.py")))
+        except Exception:  # noqa: BLE001
+            _TS.append(None)
+    return _TS[0]
+
+
+def _tag_edicion(nombre, i):
+    """El `[TAREA: EDICION|CORRECCION · …]` que LANZA este Agent/Workflow (`tema_sesion.tareas_edicion`, la misma
+    función que candados.py punto 5) o «editor: <descripción>» si es un `subagent_type: editor` sin rótulo. None si no."""
+    try:
+        ts = _ts()
+        if not ts:
+            return None
+        if nombre == "Workflow":
+            script = str(i.get("script") or "")
+            if not script and i.get("scriptPath") and os.path.isfile(str(i["scriptPath"])):
+                with open(str(i["scriptPath"]), encoding="utf-8", errors="replace") as f:
+                    script = f.read()
+            tags = ts.tareas_edicion(script, solo_primera=False)
+        else:
+            tags = ts.tareas_edicion(i.get("prompt"))
+            if not tags and str(i.get("subagent_type") or "").lower() == "editor":
+                tags = [f"editor: {str(i.get('description') or '')[:60]}"]
+        return tags[0] if tags else None
+    except Exception:  # noqa: BLE001 — nunca rompe la lectura del transcript
+        return None
+
+
+def _edicion_previa(transcript, hasta):
+    """Estado guardado ANTES del 18-11 (sin la clave «edicion»): busca en lo ya leído [0, hasta) un lanzamiento de
+    edición. Sólo abre las líneas con tool_use y un rótulo EDICION/CORRECCION o `subagent_type` editor."""
+    tag = None
+    if not hasta:
+        return None
+    try:
+        with open(transcript, "rb") as f:
+            datos = f.read(hasta)
+    except OSError:
+        return None
+    for raw in datos.split(b"\n"):
+        if b'"tool_use"' in raw and (b"[TAREA: EDIC" in raw or b"[TAREA: CORREC" in raw
+                                     or b'"subagent_type":"editor"' in raw):
+            try:
+                x = json.loads(raw)
+            except ValueError:
+                continue
+            for b in (x.get("message") or {}).get("content") or []:
+                if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") in ("Agent", "Task", "Workflow"):
+                    tag = _tag_edicion(b.get("name"), b.get("input") or {}) or tag
+    return tag
 
 
 def _asegurar(est):
@@ -247,6 +341,8 @@ def _procesar_linea(raw, est, al_paso=None):
                 if not (isinstance(b, dict) and b.get("type") == "tool_use"):
                     continue
                 i = b.get("input") or {}
+                if b.get("name") in ("Agent", "Task", "Workflow"):              # 18-11: ¿lanza una edición?
+                    est["edicion"] = _tag_edicion(b.get("name"), i) or est.get("edicion")
                 if b.get("name") == "Workflow" or (
                         b.get("name") in ("Bash", "PowerShell") and i.get("run_in_background")
                         and RE_PESADO.search(str(i.get("command", "")))):
@@ -292,6 +388,8 @@ def _procesar_linea(raw, est, al_paso=None):
 
 def actualizar(transcript, al_paso=None, est=None):
     est = _asegurar(est or _leer_estado(transcript))
+    if "edicion" not in est:                                  # estado de antes del 18-11
+        est["edicion"] = _edicion_previa(transcript, est["offset"])
     try:
         tam = os.path.getsize(transcript)
     except OSError:
@@ -657,6 +755,60 @@ def _medidor(sid, agente):
         return ""
 
 
+# ── 18-11: SIN MANOS (PreToolUse Bash|PowerShell) ───────────────────────────────────────────────
+def _tanda_pieza(*textos):
+    ts, t, p = _ts(), None, None
+    for s in textos:
+        s = str(s or "")
+        m = ts.TANDA.search(s) if (ts and not t) else None
+        if m:
+            t = (f"R{m.group(1)}" if m.group(1) else f"H{m.group(2)}").upper()
+        m = None if p else SM_PIEZA.search(s)
+        if m:
+            p = m.group(1).lower()
+    return t or "<T>", p or "<p>"
+
+
+def sin_manos(d):
+    """None = pasa · str = por qué se rechaza. Rechaza SÓLO en la sesión PRINCIPAL (sin `agent_id`) que ya lanzó una
+    EDICION/CORRECCION (`est["edicion"]`): editar.py/build/render/parche_ventana/etapa_pieza; ffmpeg/ffprobe, `python -c`
+    sobre json/log y cat/tail/grep/Get-Content de json/log CON material de la tanda (H<NN>, FINAL CLAUDE, edit/, _logs/,
+    _cel/, _INFORME, adN/; en el comando o en el cwd). Libres: subagentes, sesiones sin edición (Flow, /analizar-anuncio,
+    HERRAMIENTA), git/echo, los scripts (entregar, pieza_info, estado_reno, muestra_rojo, ram_commit) y SIN_MANOS_OFF=1."""
+    if os.environ.get("SIN_MANOS_OFF") or d.get("agent_id") or d.get("tool_name") not in ("Bash", "PowerShell"):
+        return None
+    cmd = str((d.get("tool_input") or {}).get("command", ""))
+    if not cmd.strip() or SM_LIBRE.match(cmd):
+        return None
+    m = SM_EDITAR.search(cmd)
+    cat, s = ("editar", m.group(1)) if m else (None, "")
+    if not cat:
+        cat = ("ff" if SM_FF.search(cmd) else "pyc" if (SM_PYC.search(cmd) and SM_DATOS.search(cmd))
+               else "leer" if SM_LEER.search(cmd) else None)
+        if not cat:
+            return None
+        cwd, ts = str(d.get("cwd") or ""), _ts()
+        if not (SM_MATERIAL.search(cmd) or (ts and (ts.TANDA.search(cmd) or ts.TANDA.search(cwd)))):
+            return None
+    tr = d.get("transcript_path") or ""
+    tag = actualizar(tr).get("edicion") if tr and os.path.exists(tr) else None
+    if not tag:
+        return None
+    t, p = _tanda_pieza(cmd, d.get("cwd"), tag)
+    return MSG_SIN_MANOS.format(tag=tag, que=SM_QUE[cat].format(s=s, t=t, p=p))
+
+
+def _registrar_sin_manos(d, motivo):
+    try:
+        os.makedirs(DIR_ESTADO, exist_ok=True)
+        fila = {"t": _dt.datetime.now().isoformat(timespec="seconds"), "sesion": d.get("session_id", ""),
+                "cmd": str((d.get("tool_input") or {}).get("command", ""))[:300], "motivo": motivo[:200]}
+        with open(os.path.join(DIR_ESTADO, "sin_manos.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 # ── despacho del evento ─────────────────────────────────────────────────────────────────────────
 def hook():
     try:
@@ -667,6 +819,13 @@ def hook():
     tr = d.get("transcript_path") or ""
     sid = d.get("session_id", "")
     if not tr or not os.path.exists(tr):
+        return
+    if ev == "PreToolUse":                     # 18-11 SIN MANOS: rechazo con el formato de candados.hook
+        motivo = sin_manos(d)
+        if motivo:
+            _registrar_sin_manos(d, motivo)
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                                     "permissionDecisionReason": motivo}}, ensure_ascii=True))
         return
     marca_pc = os.path.join(DIR_ESTADO, f"_precompact-{sid}.txt")
     if ev == "PreCompact":

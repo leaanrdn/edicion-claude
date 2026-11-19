@@ -1722,47 +1722,53 @@
  },
  "H77": {
   "inicio": "2026-11-15 20:26:07",
-  "cierre": "2026-11-16 01:20:58",
-  "total_M": 90.2,
-  "agentes_M": 45.0,
-  "coordinador_M": 45.3,
+  "cierre": "2026-11-18 17:21:22",
+  "total_M": 288.1,
+  "agentes_M": 91.2,
+  "coordinador_M": 192.8,
   "ventana": [
    "2026-11-15 17:26",
-   "2026-11-16 01:20"
+   "2026-11-18 17:21"
   ],
   "agentes_u": {
-   "crudo": 44968023,
-   "eq": 6299835,
-   "eq_modelo": 6299835,
-   "pasos": 403,
-   "in": 824,
-   "cw": 891261,
-   "cr": 43917297,
-   "out": 158641,
+   "crudo": 91206155,
+   "eq": 13577934,
+   "eq_modelo": 13577934,
+   "pasos": 874,
+   "in": 1796,
+   "cw": 2583348,
+   "cr": 88317980,
+   "out": 303031,
    "por_modelo": {
     "claude-sonnet-5-5": {
-     "pasos": 403,
-     "crudo": 44968023,
-     "eq": 6299835,
-     "eq_modelo": 6299835
+     "pasos": 874,
+     "crudo": 91206155,
+     "eq": 13577934,
+     "eq_modelo": 13577934
     }
    }
   },
   "coordinador_u": {
-   "crudo": 45254555,
-   "eq": 6071593,
-   "eq_modelo": 10923100,
-   "pasos": 287,
-   "in": 728,
-   "cw": 643023,
-   "cr": 44446313,
-   "out": 164491,
+   "crudo": 192761534,
+   "eq": 29035804,
+   "eq_modelo": 53978188,
+   "pasos": 1330,
+   "in": 3110,
+   "cw": 4468145,
+   "cr": 187347731,
+   "out": 942548,
    "por_modelo": {
     "claude-opus-5-5": {
-     "pasos": 287,
-     "crudo": 45254555,
-     "eq": 6071593,
-     "eq_modelo": 10923100
+     "pasos": 1329,
+     "crudo": 192761534,
+     "eq": 29035804,
+     "eq_modelo": 53978188
+    },
+    "<synthetic>": {
+     "pasos": 1,
+     "crudo": 0,
+     "eq": 0,
+     "eq_modelo": 0
     }
    }
   },
@@ -1775,13 +1781,36 @@
    "ad5",
    "ad6"
   ],
-  "total_crudo": 90222578,
-  "total_eq": 12371428,
-  "total_eq_modelo": 17222935,
-  "total_pasos": 690,
-  "verificacion_M": 0.0,
-  "verificacion_n": 0,
-  "fuera_M": 0.0,
-  "fuera": {}
+  "total_crudo": 288141214,
+  "total_eq": 43399154,
+  "total_eq_modelo": 68341539,
+  "total_pasos": 2244,
+  "verificacion_M": 4.2,
+  "verificacion_n": 1,
+  "fuera_M": 17.2,
+  "fuera": {
+   "HERRAMIENTA": {
+    "M": 17.2,
+    "n": 1
+   }
+  },
+  "verificacion_u": {
+   "crudo": 4173525,
+   "eq": 785416,
+   "eq_modelo": 785416,
+   "pasos": 40,
+   "in": 80,
+   "cw": 149004,
+   "cr": 3984311,
+   "out": 40130,
+   "por_modelo": {
+    "claude-sonnet-5-5": {
+     "pasos": 40,
+     "crudo": 4173525,
+     "eq": 785416,
+     "eq_modelo": 785416
+    }
+   }
+  }
  }
 }

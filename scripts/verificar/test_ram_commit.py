@@ -53,6 +53,35 @@ if RC:
     chk("CLI: una línea «commit N % · OK lanzar (< 90)» y rc 0/1 coherente",
         bool(ok_fmt) and r.returncode == (0 if "OK lanzar" in out else 1), f"→ «{out}» rc {r.returncode}")
 
+    # 1b · --esperar <seg> (18-11, H77): UNA espera en primer plano que vuelve cuando commit < 90. Antes el coordinador
+    #      armaba loops de RAM en segundo plano y cada vuelta lo despertaba (24 % de sus pasos en H77 fueron avisos).
+    esperar = getattr(RC, "esperar", None)
+    chk("existe ram_commit.esperar(seg, …)", callable(esperar))
+    if callable(esperar):
+        serie, dormidas = [95, 93, 88], []
+
+        def medir_falso():
+            return serie.pop(0) if len(serie) > 1 else serie[0]
+
+        ok, pct, seg = esperar(600, cada=30, medir=medir_falso, dormir=dormidas.append)
+        chk("esperar: 95 → 93 → 88 vuelve OK con 88 tras 2 siestas de 30 s",
+            ok and pct == 88 and dormidas == [30, 30] and seg == 60, f"→ ok={ok} pct={pct} dormidas={dormidas} seg={seg}")
+        dormidas.clear()
+        ok, pct, seg = esperar(100, cada=30, medir=lambda: 95, dormir=dormidas.append)
+        chk("esperar: 95 fijo con tope 100 s → no OK y duerme justo 100 s (30+30+30+10)",
+            (not ok) and pct == 95 and dormidas == [30, 30, 30, 10], f"→ ok={ok} pct={pct} dormidas={dormidas}")
+        dormidas.clear()
+        ok, pct, seg = esperar(600, medir=lambda: 50, dormir=dormidas.append)
+        chk("esperar: ya bajo el tope → vuelve al toque sin dormir", ok and not dormidas)
+        ok, pct, seg = esperar(600, medir=lambda: None, dormir=dormidas.append)
+        chk("esperar: sin medición no frena (como puede_lanzar)", ok and not dormidas)
+    r = subprocess.run([sys.executable, str(EDIC / "scripts" / "comun" / "ram_commit.py"), "--esperar", "2"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+    out = r.stdout.strip()
+    chk("CLI --esperar 2: una línea con «esperó» y rc 0/1 coherente",
+        len(out.splitlines()) == 1 and "esperó" in out and r.returncode == (0 if "OK lanzar" in out else 1),
+        f"→ «{out}» rc {r.returncode}")
+
 # ---------------------------------------------------------------- 2 · noche.py con commit 87 % (bajo el tope)
 import noche as N  # noqa: E402
 

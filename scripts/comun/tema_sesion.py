@@ -7,7 +7,9 @@ Fuente ÚNICA (18-11, «una tanda por sesión corta», Leandro «si a todo») de
     tandas_en_disco/_canon para `costo_clips_tropiezos.py`).
   · `costo_renovacion.py` — el costo de los docs (TANDA, OTRA_COSA).
   · `.claude/hooks/candados.py` — SESIÓN CORTA: lanzar EDICION/CORRECCION en una sesión que ya trabajó OTRA tanda o
-    tema → relevo a chat nuevo (`huella`).
+    tema → relevo a chat nuevo (`huella`; y `tareas_edicion` para saber QUÉ lanza un Agent/Workflow).
+  · `.claude/hooks/control_contexto.py` — SIN MANOS (18-11): la sesión principal que lanzó una EDICION/CORRECCION no
+    corre editar.py/ffmpeg/`python -c` sobre la tanda (`tareas_edicion`).
 Forma copiada de `costo_total_renovada.py` (los mismos regex, mudados acá sin cambiar los de antes).
 
     TANDA, RANGO            H<NN>/R<NN> y «H70-H73» (un H pegado a «R<NN>-» o «FOUNDER-» es etiqueta, no tanda)
@@ -19,6 +21,11 @@ Forma copiada de `costo_total_renovada.py` (los mismos regex, mudados acá sin c
     temas(texto) -> {etiqueta}   incluye FLOW (generar en Google Flow: claude-in-chrome, mcp__cola-flow__, scripts/flow/
                             salvo desempacar_aroll/ordenar_ads). FLOW NO es «fuera»: es la etapa FLOW de la renovada.
     huella(leido, validas, objetivo, exentos) -> {etiqueta: n}   cuántos pedidos/pasos hablan de OTRA tanda o tema
+    RE_TAREA                el rótulo «[TAREA: <TIPO> · <pieza>]» (era el de candados.py, mudado sin cambiarlo)
+    tareas_edicion(texto, solo_primera=True) -> [«[TAREA: EDICION · …]»]   lo que LANZA un brief: el PRIMER rótulo de
+                            los 3000 car. si es EDICION/CORRECCION (un brief HERRAMIENTA que cita uno no es edición; un
+                            aviso «⚠ En paralelo…» antes del rótulo sí se salta: en H77 lo corrió al car. 911/1953 y
+                            candados, que miraba 300, no lo vio) · solo_primera=False: todos (script de un Workflow)
 """
 import re
 import sys
@@ -46,6 +53,22 @@ _TEMAS_RX = [(e, re.compile(rx, re.I), fuera) for e, rx, fuera in TEMAS]
 OTRA_COSA = re.compile("|".join(f"(?:{rx})" for _e, rx, fuera in TEMAS if fuera), re.I)
 TRABAJO_SISTEMA = {"HERRAMIENTA", "XC", "COLA FLOW"}
 _RECORDATORIO = re.compile(r"<system-reminder>[\s\S]*?</system-reminder>")
+RE_TAREA = re.compile(r"\[TAREA:\s*([A-ZÁÉÍÓÚÑ_]+)\s*[·\-]\s*([^\]]*?)\s*\]")
+TIPOS_EDICION = ("EDICION", "CORRECCION")
+VENTANA_TAREA = 3000          # la misma ventana del medidor (`medidor_uso.RE_TAREA_TXT` sobre prompt[:3000])
+
+
+def _es_edicion(m):
+    return m.group(1).upper().replace("Ó", "O") in TIPOS_EDICION
+
+
+def tareas_edicion(texto, solo_primera=True):
+    """Los rótulos EDICION/CORRECCION que un brief LANZA (ver docstring del módulo)."""
+    texto = str(texto or "")
+    if not solo_primera:
+        return [m.group(0) for m in RE_TAREA.finditer(texto) if _es_edicion(m)]
+    m = RE_TAREA.search(texto[:VENTANA_TAREA])
+    return [m.group(0)] if m and _es_edicion(m) else []
 
 
 def _alias():

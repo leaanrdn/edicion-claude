@@ -344,3 +344,20 @@
 {"ts": "2026-11-15 21:39:34", "quien": "qa_final_video [qa_final_video.py pid 15248]", "dev": "cuda", "espera_s": 8.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\FINAL CLAUDE\\H77-ad4.mp4", "pieza": null}
 {"ts": "2026-11-16 03:20:00", "quien": "tvc-E-test [gpu_lock.py pid 12492]", "dev": "cuda", "espera_s": 210.5, "motivo": "gpu", "tanda": "tvc-E-test", "pieza": null}
 {"ts": "2026-11-16 03:24:59", "quien": "tvc-E-test [gpu_lock.py pid 13668]", "dev": "cuda", "espera_s": 120.7, "motivo": "gpu", "tanda": "tvc-E-test", "pieza": null}
+{"ts": "2026-11-18 16:16:02", "quien": "transcribir transcribir.py [transcribir.py pid 21136]", "dev": "cuda", "espera_s": 8.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad6"}
+{"ts": "2026-11-18 16:34:16", "quien": "transcribir transcribir.py [transcribir.py pid 13480]", "dev": "cuda", "espera_s": 6.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad2"}
+{"ts": "2026-11-18 16:38:33", "quien": "qa_final_video [qa_final_video.py pid 31428]", "dev": "cuda", "espera_s": 13.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\FINAL CLAUDE\\H77-V2\\H77-ad4.mp4", "pieza": null}
+{"ts": "2026-11-18 16:41:41", "quien": "transcribir transcribir.py [transcribir.py pid 35416]", "dev": "cuda", "espera_s": 8.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad5"}
+{"ts": "2026-11-18 16:41:50", "quien": "voz_pedacitos [voz_escondida.py pid 26952]", "dev": "cuda", "espera_s": 4.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad2"}
+{"ts": "2026-11-18 16:52:02", "quien": "qa_final_video [qa_final_video.py pid 5824]", "dev": "cuda", "espera_s": 437.6, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\H77\\ad5\\edit\\av_nosubs.mp4", "pieza": null}
+{"ts": "2026-11-18 16:52:11", "quien": "qa_final_video [qa_final_video.py pid 17732]", "dev": "cuda", "espera_s": 99.2, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77\\ad2\\edit\\av_nosubs.mp4", "pieza": null}
+{"ts": "2026-11-18 16:52:20", "quien": "transcribir coherencia.py [coherencia.py pid 5652]", "dev": "cuda", "espera_s": 7.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad5"}
+{"ts": "2026-11-18 16:52:29", "quien": "transcribir coherencia.py [coherencia.py pid 33656]", "dev": "cuda", "espera_s": 7.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad2"}
+{"ts": "2026-11-18 16:52:39", "quien": "voz_pedacitos [voz_escondida.py pid 27468]", "dev": "cuda", "espera_s": 8.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad5"}
+{"ts": "2026-11-18 16:52:52", "quien": "voz_pedacitos [voz_escondida.py pid 5772]", "dev": "cuda", "espera_s": 12.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad2"}
+{"ts": "2026-11-18 17:06:29", "quien": "qa_final_video [qa_final_video.py pid 18120]", "dev": "cuda", "espera_s": 369.2, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\FINAL CLAUDE\\H77-V2\\H77-ad5.mp4", "pieza": null}
+{"ts": "2026-11-18 17:06:40", "quien": "qa_final_video [qa_final_video.py pid 13228]", "dev": "cuda", "espera_s": 352.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77\\ad3\\edit\\av_nosubs.mp4", "pieza": null}
+{"ts": "2026-11-18 17:07:08", "quien": "transcribir coherencia.py [coherencia.py pid 35488]", "dev": "cuda", "espera_s": 12.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad3"}
+{"ts": "2026-11-18 17:07:26", "quien": "voz_pedacitos [voz_escondida.py pid 24068]", "dev": "cuda", "espera_s": 12.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad5"}
+{"ts": "2026-11-18 17:07:48", "quien": "voz_pedacitos [voz_escondida.py pid 21700]", "dev": "cuda", "espera_s": 17.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad3"}
+{"ts": "2026-11-18 17:16:48", "quien": "qa_final_video [qa_final_video.py pid 37580]", "dev": "cuda", "espera_s": 406.7, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\H77\\ad3\\edit\\av_nosubs.mp4", "pieza": null}

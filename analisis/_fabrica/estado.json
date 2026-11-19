@@ -122,42 +122,10 @@
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h76-produccion.json": "b0e49a1a339d6589aa54ff6849237e94d843b47e",
   "c:\\users\\user\\downloads\\revision-edicion-flowhunt-2026-11-14.md": "01d0d3f1fd63a2ad7d06629cdbc10a982ecd0016",
   "c:\\users\\user\\downloads\\revision-edicion-real-2026-11-14.md": "c30d55e1358e74898a64f3f7cadce217014a6a4c",
-  "c:\\users\\user\\downloads\\final claude\\h77-v2": "7ea8086dda0af763061402cf669c3904ecb2700f"
+  "c:\\users\\user\\downloads\\final claude\\h77-v2": "50d0beba03d4498746335988159f959965504b7c"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "06-11 13:46",
-   "receta": "produccion",
-   "fuente": "_pdf-h73-produccion.json",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H73-PRODUCCION.pdf"
-  },
-  {
-   "t": "06-11 13:50",
-   "receta": "produccion",
-   "fuente": "_pdf-h72-produccion.json",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
-  },
-  {
-   "t": "06-11 19:00",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
-  },
-  {
-   "t": "06-11 19:13",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
-  },
   {
    "t": "06-11 19:27",
    "receta": "informe",
@@ -603,6 +571,38 @@
    "receta": "foco-renovada",
    "fuente": "H77-V2",
    "seg": 484,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
+  },
+  {
+   "t": "18-11 16:18",
+   "receta": "foco-renovada",
+   "fuente": "H77-V2",
+   "seg": 13,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
+  },
+  {
+   "t": "18-11 16:52",
+   "receta": "foco-renovada",
+   "fuente": "H77-V2",
+   "seg": 1548,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
+  },
+  {
+   "t": "18-11 17:27",
+   "receta": "foco-renovada",
+   "fuente": "H77-V2",
+   "seg": 1991,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
+  },
+  {
+   "t": "18-11 17:45",
+   "receta": "foco-renovada",
+   "fuente": "H77-V2",
+   "seg": 971,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
   }

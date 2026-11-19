@@ -29,6 +29,8 @@ ENV = {**os.environ, "PYTHONUTF8": "1", "CANDADOS_DIR": str(EST), "RELEVO_DIR": 
        "NONSTOP_FLAG": str(tmp / "nonstop.json"), "CONTROL_CONTEXTO_DOWNLOADS": str(DL), "RELEVO_DOWNLOADS": str(DL),
        "CONTROL_CONTEXTO_SETTINGS": str(SETTINGS), "MEDIDOR_DIR": str(tmp / "medidor"),
        "MEDIDOR_PROYECTOS": str(tmp / "projects"), "MEDIDOR_OFF": "1", "RELEVO_NO_ABRIR": "1",
+       # 18-11: vara y Downloads de prueba (la real calibró 1 % = 11,7 M el 13-11 y el «8 %» daba 10 %)
+       "MEDIDOR_VARA": str(tmp / "vara-no-existe.json"), "MEDIDOR_DOWNLOADS": str(DL),
        "CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL": "sonnet"}
 for k in ("CANDADOS_OFF", "CHAT_INACTIVO_OFF", "CHAT_INACTIVO_MIN"):
     ENV.pop(k, None)
