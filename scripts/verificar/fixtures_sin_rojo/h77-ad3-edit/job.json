@@ -1,0 +1,180 @@
+{
+ "type": "aroll",
+ "root": "C:\\Users\\user\\Downloads\\H77\\ad3",
+ "clips_dir": ".",
+ "music": "monton/HappyTimeStores.WAV",
+ "music_lufs": -32,
+ "broll_dir": "C:\\Users\\user\\Downloads\\BANCO CLIPS MENTRA LABS",
+ "takes": [
+  {
+   "m": "c3-HOOK__v1",
+   "g": "Es una locura, porque lo dice literalmente en el paquete: activador del metabolismo. O sea, más saciedad y menos antojos.",
+   "seccion": "HOOK"
+  },
+  {
+   "m": "c3-OFERTA-1__v2",
+   "g": "¿Me dijeron que era muy caro? Entonces les respondimos así.",
+   "seccion": "OFERTA 1",
+   "start": 1.27,
+   "removed": [
+    [
+     4.4,
+     30.0
+    ]
+   ]
+  },
+  {
+   "m": "c3-OFERTA-2__v1",
+   "g": "Ahora mismo nuestro activador del metabolismo está en descuento, por tiempo limitado.",
+   "seccion": "OFERTA 2"
+  },
+  {
+   "m": "c3-OFERTA-3__v1_x106",
+   "g": "¿No alcanza? Bueno: encima, el envío es gratis. ¿Todavía no alcanza?",
+   "seccion": "OFERTA 3"
+  },
+  {
+   "m": "c3-OFERTA-4__v1_x1052",
+   "g": "Listo, también te cubrimos con nuestra garantía de treinta días: si no es para vos, te devolvemos la plata.",
+   "seccion": "OFERTA 4"
+  },
+  {
+   "m": "c3-PRODUCTO-1__v1_x106",
+   "g": "Pero, ¿qué tiene adentro? H2OSlim, un champiñón blanco que se estudió durante noventa días, y donde más se nota es en la cintura.",
+   "seccion": "PRODUCTO 1"
+  },
+  {
+   "m": "c3-PRODUCTO-2__v1_x1033",
+   "g": "Menos panza, menos cintura. Eso está acá adentro.",
+   "seccion": "PRODUCTO 2"
+  },
+  {
+   "m": "c3-PRODUCTO-3__v1",
+   "g": "También tiene inulina de achicoria, una fibra que ayuda a que tu cuerpo se sienta lleno cuando corresponde.",
+   "seccion": "PRODUCTO 3"
+  },
+  {
+   "m": "c3-PRODUCTO-4__v1_x106",
+   "g": "Sin estimulantes, sin bajón, sin rutinas de diez pasos.",
+   "seccion": "PRODUCTO 4",
+   "removed": [
+    [
+     4.68,
+     30.0
+    ]
+   ]
+  },
+  {
+   "m": "c3-PRODUCTO-5__v1",
+   "g": "Solo una medida por día en un vaso de agua fría, antes de almorzar. Ideal para los días a las apuradas o para llevarlo a todos lados.",
+   "seccion": "PRODUCTO 5",
+   "removed": [
+    [
+     5.58,
+     6.36
+    ],
+    [
+     7.4,
+     30.0
+    ]
+   ]
+  },
+  {
+   "m": "c3-OFERTA-CTA__v1",
+   "g": "Está en descuento, con envío gratis, y si no es para vos te devolvemos la plata. Así que agarrá el tuyo antes de que se agote.",
+   "seccion": "OFERTA + CTA"
+  }
+ ],
+ "broll": {},
+ "inserts": {},
+ "transitions": false,
+ "trans_dur": 0.15,
+ "sub": 134,
+ "subw": 1400,
+ "maxw": 3,
+ "subcap": 13,
+ "estilo": "poppins",
+ "proper": [
+  "ginkgo",
+  "biloba",
+  "hesperidina",
+  "mentra",
+  "labs",
+  "teanina"
+ ],
+ "concepts": [
+  "microcirculación",
+  "tinnitus"
+ ],
+ "fix": {
+  "jingo": "ginkgo",
+  "jinggo": "ginkgo",
+  "gingo": "ginkgo",
+  "shingo": "ginkgo",
+  "djingo": "ginkgo",
+  "xingo": "ginkgo",
+  "chingo": "ginkgo",
+  "gingoviloba": "Ginkgo Biloba",
+  "ginkgoviloba": "Ginkgo Biloba",
+  "esperidina": "hesperidina",
+  "eletianina": "L-Teanina",
+  "eleteanina": "L-Teanina",
+  "etanina": "L-Teanina",
+  "-tanina": "L-Teanina",
+  "-teanina": "L-Teanina",
+  "-tianina": "L-Teanina",
+  "tanina": "L-Teanina",
+  "l": "",
+  "fosfatidinserina": "Fosfatidilserina",
+  "fosfatidilserina": "Fosfatidilserina",
+  "fosfatidilcerina": "Fosfatidilserina",
+  "fosfatidilserina,": "Fosfatidilserina",
+  "caula": "causa",
+  "b12": "B12",
+  "b6": "B6",
+  "b9": "B9",
+  "d3": "D3",
+  "zinc": "Zinc",
+  "melisa": "Melisa",
+  "melissa": "Melisa",
+  "selenio": "Selenio",
+  "selenium": "Selenio",
+  "tenéis": "tenés",
+  "teneis": "tenés",
+  "tenés": "tenés",
+  "podéis": "podés",
+  "queréis": "querés",
+  "sabéis": "sabés",
+  "vais": "vas",
+  "notas": "notás",
+  "recomendas": "recomendás",
+  "escuchas": "escuchás",
+  "necesitas": "necesitás",
+  "sentis": "sentís",
+  "vivis": "vivís"
+ },
+ "tracking_pct": 0,
+ "karaoke": false,
+ "mv_zonas": [
+  [
+   0.0,
+   53.762,
+   797
+  ]
+ ],
+ "cortes_forzados": [
+  2.067,
+  2.833,
+  14.733,
+  15.9,
+  25.2,
+  26.333,
+  29.0,
+  30.5,
+  32.567,
+  34.1,
+  35.333,
+  43.433,
+  44.733
+ ]
+}

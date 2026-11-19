@@ -59,13 +59,15 @@ if _n_num:
 # 0,00 s (subs_vs_guion INVISIBLE + EXTRA) y el editor la pegaba a mano con `fix_seq`. Se funde con su vecina del mismo take
 # (`presets_texto.fundir_ceros`, junto a `cortada`: una corrida ≥ 3 de un `removed` no se toca). Sin palabras de duración
 # cero no se importa nada y master.ass queda igual. Test: EdicionClaude/scripts/verificar/test_sin_rojo_1811.py subs.
-if any(w["e"]-w["s"]<=0.001 for w in words):
+# 19-11 (H77 ad3 «a todos lados. lados»): también DESCARTA el pedacito < 40 ms que un corte dejó al lado de su gemela
+# dicha (timelines de antes de build.resto_del_corte) → la guarda mira < 40 ms. Test: test_sin_rojo_1811.py resto.
+if any(w["e"]-w["s"]<0.040 for w in words):
     sys.path.insert(0, r"C:\Users\user\Downloads\EdicionClaude\scripts\presets")
     import presets_texto as _PT0
     _nw,_n0=_PT0.fundir_ceros(words)
     if _n0:
         words=_nw; tl["words"]=words
-        print(f"duración cero: {_n0} palabra(s) fundida(s) con su vecina")
+        print(f"duración cero / resto de corte: {_n0} palabra(s) fundida(s) con su vecina o descartada(s)")
 # ⚠ 2026-08-20: la fuente estaba FIJA en Poppins en cuatro lugares (el Style del ASS, la
 # auto-provisión de EDIT/fonts y las dos mediciones de PIL). Pedir otra obligaba a parchear el
 # script, así que ahora sale del job (`"font": "Montserrat"`). El default no cambia.

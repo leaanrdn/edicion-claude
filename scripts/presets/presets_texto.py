@@ -1178,10 +1178,22 @@ def fundir_ceros(words):
     0,00 s: `subs_vs_guion` INVISIBLE + EXTRA (2 rojos en H77) y el editor la pegaba a mano con `fix_seq` {"mmm está": "Mmm,
     está"}. Hace lo mismo que ese parche (forma copiada de `fix_seq` de subs.py: s del primero, e del último, take del
     primero): va con la SIGUIENTE; si cierra oración («dinero.») o no hay siguiente con duración en su take, con la ANTERIOR.
-    Una corrida ≥ 3 en el mismo instante (`cortada`, un `removed`) no se toca. La usan subs.py y ugc_dinamico.cargar."""
-    dur0 = lambda j: words[j].get("e", 1) - words[j].get("s", 0) <= 0.001 and not cortada(words, j)   # noqa: E731
+    Una corrida ≥ 3 en el mismo instante (`cortada`, un `removed`) no se toca. La usan subs.py y ugc_dinamico.cargar.
+    19-11 (H77 ad3 «a todos lados. lados», «Ideal para · para llevarlo»): ANTES de fundir, la palabra de < 40 ms (no
+    `cortada`) cuyo texto (`norm`) es el de su vecina del MISMO take y esa vecina dura MÁS se DESCARTA: es el pedacito
+    que un corte dejó de una palabra repetida (la que el audio dice es la gemela). Red para timelines armados antes de
+    `build.resto_del_corte` (que ya no la deja nacer). Cuenta en `n`. Límite: si anclar_bloques insertara en 0 s la 2.ª
+    de un «muy muy» que Whisper oyó una vez, también saldría (0 casos en disco; subs_vs_guion lo marcaría)."""
     tk = lambda w: w.get("take", 0)   # noqa: E731
-    out, i, n = [], 0, 0
+    dur = lambda x: x.get("e", 1) - x.get("s", 0)   # noqa: E731
+    gemela = lambda j, k: 0 <= k < len(words) and tk(words[k]) == tk(words[j]) \
+        and norm(words[k]["text"]) == norm(words[j]["text"]) and dur(words[k]) > dur(words[j])   # noqa: E731
+    fuera = {j for j in range(len(words)) if dur(words[j]) < 0.040 and norm(words[j]["text"])
+             and not cortada(words, j) and (gemela(j, j - 1) or gemela(j, j + 1))}
+    if fuera:
+        words = [x for j, x in enumerate(words) if j not in fuera]
+    dur0 = lambda j: words[j].get("e", 1) - words[j].get("s", 0) <= 0.001 and not cortada(words, j)   # noqa: E731
+    out, i, n = [], 0, len(fuera)
     while i < len(words):
         w = words[i]
         if not dur0(i):

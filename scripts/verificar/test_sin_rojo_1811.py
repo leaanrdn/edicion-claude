@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Pruebas de «herramientas de edición sin rojo» (18-11, HERRAMIENTA B): cada arreglo con el caso REAL de H77.
 
-    python -P scripts/verificar/test_sin_rojo_1811.py [costura|vueltas|placeholder|subs|contraste|tamano]
+    python -P scripts/verificar/test_sin_rojo_1811.py [costura|vueltas|placeholder|subs|resto|contraste|tamano]
 
 ⛔ POR QUÉ EXISTE: H77 editó con 67 comandos fallidos y 94 min de vueltas (`tasa_rojos_gates.py H77`, sección PASOS).
 Cada sección reproduce un rojo medido y demuestra el arreglo en la HERRAMIENTA que hace la cosa (no en el gate):
@@ -15,6 +15,8 @@ Cada sección reproduce un rojo medido y demuestra el arreglo en la HERRAMIENTA 
   placeholder  `<SECCIÓN>_INI/_FIN` (HOOK_FIN…) se resuelven contra timeline.json; sin resolver (o «HASTA») frenan
                ANTES de texto_pantalla.py con un mensaje claro (H77 ad4/ad1: 6 rc=2 «invalid float value»).
   subs         subs.py: una palabra de duración 0 («Mmm») no arma un sub invisible: se une a la vecina.
+  resto        (19-11) build.py no deja en el timeline el pedacito (< 40 ms) que un `removed`/a1 dejó de una palabra más
+               larga (H77 ad3 «lados. lados», «para para»); la red de `fundir_ceros` lo saca si el timeline ya lo trae.
   contraste    editar paso subs: `qa_contraste_render --aplicar` elige la sombra ANTES de quemar (H77 ad2: 3 rojos
                iguales «silueta 60 %») y el sello verde evita re-medir en qa_subs.
   tamano       la etapa `texto` lee la declaración `_cierre_tamano` con la MISMA función que el cierre (y la clave sola vale).
@@ -259,6 +261,107 @@ def t_subs(subs_py=None):
        "ugc_dinamico.cargar funde igual que subs.py (los desde/hasta de los presets se buscan en esas palabras)")
 
 
+# ───────────────────────── resto ─────────────────────────
+# H77 ad3 take 9 (c3-PRODUCTO-5__v1), copiado de la pieza ENTREGADA (meta de timeline.json + transcripts/): el test no lee
+# Downloads. `removed` [5,58–6,36] (a mano) se lleva «los días a las apuradas o» y deja 20 ms de la 1.ª «para» (5,56–5,70);
+# [7,4–8,455] se lleva la repetición «Llevarlo a todos lados.», pero su «lados.» (8,10–8,72) pasa el a1 → el filtro 29-09
+# (palabra ENTERA dentro del recorte) no la ve y queda en 0 ms. Sub entregado: «Ideal para» · «para llevarlo» · «a todos lados. lados».
+T9 = {"i": 9, "file": "c3-PRODUCTO-5__v1.mp4", "out0": 41.833, "a1": 8.455, "corte_s": None, "cut0": 0.33,
+      "removed": [[0.0, 0.33], [2.99, 3.19], [4.129104, 5.03], [5.58, 6.36], [7.4, 8.455]]}
+TR9 = [("Solo", 0.0, 0.7), ("una", 0.7, 1.0), ("medida", 1.0, 1.26), ("por", 1.26, 1.52), ("día", 1.52, 1.72),
+       ("en", 1.72, 1.94), ("un", 1.94, 2.06), ("vaso", 2.06, 2.34), ("de", 2.34, 2.4), ("agua", 2.4, 2.54),
+       ("fría", 2.54, 3.18), ("antes", 3.18, 3.6), ("de", 3.6, 3.72), ("almorzar.", 3.72, 4.0), ("Ideal", 5.24, 5.56),
+       ("para", 5.56, 5.7), ("los", 5.7, 5.82), ("días", 5.82, 6.06),
+       ("a", 6.06, 6.06), ("las", 6.06, 6.06), ("apuradas", 6.06, 6.06),          # insertadas por anclar_bloques (0 s)
+       ("o", 6.06, 6.38), ("para", 6.38, 6.54), ("llevarlo", 6.54, 6.84), ("a", 6.84, 6.94), ("todos", 6.94, 7.08),
+       ("lados.", 7.08, 7.4), ("Llevarlo", 7.58, 7.82), ("a", 7.82, 7.94), ("todos", 7.94, 8.1), ("lados.", 8.1, 8.72)]
+# = timeline.json entregado, palabras 130–150 SIN la #145 («para» 45,962–45,982) ni la #151 («lados.» 47,022–47,022)
+ESP9 = [("Solo", 41.833, 42.203), ("una", 42.203, 42.503), ("medida", 42.503, 42.763), ("por", 42.763, 43.023),
+        ("día", 43.023, 43.223), ("en", 43.223, 43.443), ("un", 43.443, 43.563), ("vaso", 43.563, 43.843),
+        ("de", 43.843, 43.903), ("agua", 43.903, 44.043), ("fría", 44.043, 44.493), ("antes", 44.493, 44.903),
+        ("de", 44.903, 45.023), ("almorzar.", 45.023, 45.303), ("Ideal", 45.642, 45.962), ("para", 46.002, 46.162),
+        ("llevarlo", 46.162, 46.462), ("a", 46.462, 46.562), ("todos", 46.562, 46.702), ("lados.", 46.702, 47.022)]
+# H77 ad4 take 8 (c4-OFERTA-CTA__v1): el «Mmm,» que anclar_bloques insertó en 1,5–1,5 SÍ se dice → tiene que seguir llegando
+T8_AD4 = {"i": 8, "file": "c4-OFERTA-CTA__v1.mp4", "out0": 44.5, "a1": 6.5, "corte_s": 6.51, "cut0": 1.125,
+          "removed": [[0.0, 1.125], [1.87, 2.03], [3.67, 4.07]]}
+TR8_AD4 = [("Mmm,", 1.5, 1.5), ("está", 1.5, 2.22), ("riquísimo", 2.22, 2.9), ("así", 2.9, 3.26), ("que", 3.26, 3.48),
+           ("bueno", 3.48, 3.86), ("te", 3.86, 4.28), ("dejo", 4.28, 4.52), ("el", 4.52, 4.68), ("link", 4.68, 4.92),
+           ("ahora", 4.92, 5.24), ("mismo", 5.24, 5.44), ("está", 5.44, 5.64), ("en", 5.64, 5.78), ("descuento", 5.78, 6.5)]
+
+
+def t_resto(subs_py=None):
+    print("\n=== resto: el pedacito que un corte deja de una palabra («lados. lados», «para para», H77 ad3 46,46 s) no llega al sub")
+    import contextlib
+    import io
+    import os
+    import shutil
+    import tempfile
+    tr = lambda xs: [{"text": t, "start": s, "end": e} for t, s, e in xs]   # noqa: E731
+    src = BUILD.read_text(encoding="utf-8")
+    ns = {}
+    tiene_regla = extraer(src, "resto_del_corte", ns) is not None
+    pt = extraer(src, "palabras_take", ns)
+    if pt is None:
+        ok(False, "build.py no tiene `palabras_take` (las palabras del timeline se arman en línea dentro de build_aroll)")
+        return
+    with contextlib.redirect_stdout(io.StringIO()):
+        got = [(w["text"], w["s"], w["e"]) for w in pt(T9, tr(TR9), T9["out0"])]
+        got8 = [(w["text"], w["s"], w["e"]) for w in pt(T8_AD4, tr(TR8_AD4), T8_AD4["out0"])]
+    cortas = [(t, round((e - s) * 1000)) for t, s, e in got if e - s < 0.040]
+    ok(not cortas, f"build ad3 take 9: ninguna palabra con < 40 ms que en el transcript duraba más (hoy: {cortas})")
+    ok(got == ESP9, "build ad3 take 9: el resto = el timeline entregado, idéntico (golden; sólo salen los 2 pedacitos)")
+    ok(got8[0] == ("Mmm,", 44.875, 44.875) and len(got8) == len(TR8_AD4),
+       "build ad4 take 8: el «Mmm,» insertado (0 s en el transcript) sigue en el timeline (44,875–44,875) y nada más cambia")
+    ok(tiene_regla and "resto_del_corte(" in src.split("def build_animated", 1)[1].split("\ndef ", 1)[0],
+       "build_animated (VO/animado) usa la MISMA `resto_del_corte` que build_aroll")
+
+    sys.path.insert(0, str(EDIC / "scripts" / "presets"))
+    import presets_texto as PT
+    w = lambda t, s, e, k=0: {"text": t, "s": s, "e": e, "take": k}   # noqa: E731
+    # red en subs.py (timeline YA armado, como el entregado de ad3): palabras 143–152 reales
+    a3 = [w("almorzar.", 45.023, 45.303, 9), w("Ideal", 45.642, 45.962, 9), w("para", 45.962, 45.982, 9),
+          w("para", 46.002, 46.162, 9), w("llevarlo", 46.162, 46.462, 9), w("a", 46.462, 46.562, 9),
+          w("todos", 46.562, 46.702, 9), w("lados.", 46.702, 47.022, 9), w("lados.", 47.022, 47.022, 9),
+          w("Está", 47.167, 47.402, 10)]
+    o, n = PT.fundir_ceros(a3)
+    ok(n == 2 and [x["text"] for x in o] == ["almorzar.", "Ideal", "para", "llevarlo", "a", "todos", "lados.", "Está"]
+       and o[2]["s"] == 46.002 and o[6]["e"] == 47.022,
+       f"fundir_ceros ad3: descarta la «para» de 20 ms y la «lados.» de 0 ms (gemelas más largas al lado) → n={n}")
+    a4 = [w("antojos.", 43.998, 44.333, 7), w("Mmm,", 44.875, 44.875, 8), w("está", 44.875, 45.435, 8),
+          w("riquísimo", 45.435, 46.115, 8)]
+    o, n = PT.fundir_ceros(a4)
+    ok(n == 1 and [x["text"] for x in o] == ["antojos.", "Mmm, está", "riquísimo"],
+       "fundir_ceros ad4 (real): el «Mmm,» de 0 s se sigue fundiendo con «está» (no se descarta)")
+    o, n = PT.fundir_ceros([w("muy", .5, .5), w("muy", .5, .5), w("bien", .5, .9)])
+    ok(n == 1 and o[0]["text"] == "muy muy bien", "dos gemelas de 0 s (ninguna más larga): se funden, no se descarta ninguna")
+    rep = [w("para", 0, .05), w("para", .05, .3)]
+    ok(PT.fundir_ceros(rep) == (rep, 0), "repetición real ≥ 40 ms («para para» dicho): intacta")
+    o, n = PT.fundir_ceros([w("lados.", 0, .3, 1), w("lados.", .3, .3, 2), w("Y", .3, .6, 2)])
+    ok(len(o) == 3, "la gemela de OTRO take no cuenta (no se descarta a través de una costura)")
+
+    # subs.py de punta a punta sobre el timeline ENTREGADO de ad3 (con los 2 pedacitos): la red los saca
+    subs_py = Path(subs_py or SKILL / "subs.py")
+    fx = AQUI / "fixtures_sin_rojo" / "h77-ad3-edit"
+    tmp = Path(tempfile.mkdtemp()) / "ad3" / "edit"
+    tmp.mkdir(parents=True)
+    job = json.loads((fx / "job.json").read_text(encoding="utf-8"))
+    job["root"] = str(tmp.parent)        # no lee el _edicion.json de Downloads
+    (tmp / "job.json").write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+    shutil.copy(fx / "timeline.json", tmp)
+    env = {**os.environ, "SUBS_SIN_QUEMAR": "1", "PYTHONPATH": str(SKILL)}
+    r = subprocess.run([sys.executable, "-P", str(subs_py), str(tmp / "job.json")], cwd=str(tmp), env=env,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    ass = (tmp / "master.ass").read_text(encoding="utf-8") if (tmp / "master.ass").exists() else ""
+    shutil.rmtree(tmp.parents[1], ignore_errors=True)
+    evs = [m.group(1) for m in re.finditer(r"^Dialogue: 1,[^,]+,[^,]+,Sub,[^\n]*?\}([^{\n]*)$", ass, re.M)]
+    toks = [PT.norm(t) for e in evs for t in e.split() if PT.norm(t)]
+    rep2 = sorted({toks[k] for k in range(1, len(toks)) if toks[k] == toks[k - 1]})
+    ok(r.returncode == 0 and len(evs) > 50, f"subs.py (SUBS_SIN_QUEMAR) escribe el master.ass de ad3 (rc={r.returncode}, {len(evs)} subs)")
+    ok(evs and not rep2, f"master.ass de ad3: ninguna palabra repetida seguida (antes: «para para», «lados. lados»; hoy: {rep2})")
+    ok("ideal para llevarlo a todos lados esta en descuento" in " ".join(toks),
+       "la frase sale entera y una sola vez: «Ideal para llevarlo a todos lados.» → «Está en descuento» (las palabras dichas quedan)")
+
+
 # ───────────────────────── contraste ─────────────────────────
 def t_contraste(qcr=None, editar_mod=None):
     print("\n=== contraste: H77 ad2 «2.6:1 con lo que tiene -> silueta 60 % da 5.9:1» (3 rojos iguales de qa_subs) se elige ANTES de quemar")
@@ -395,7 +498,7 @@ def t_tamano(cp=None):
 
 SELLO_C = "_contraste_verde.json"
 SECCIONES = {"costura": t_costura, "vueltas": t_vueltas, "placeholder": t_placeholder, "subs": t_subs,
-             "contraste": t_contraste, "tamano": t_tamano}
+             "resto": t_resto, "contraste": t_contraste, "tamano": t_tamano}
 
 
 def main():
