@@ -122,50 +122,11 @@
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h76-produccion.json": "b0e49a1a339d6589aa54ff6849237e94d843b47e",
   "c:\\users\\user\\downloads\\revision-edicion-flowhunt-2026-11-14.md": "01d0d3f1fd63a2ad7d06629cdbc10a982ecd0016",
   "c:\\users\\user\\downloads\\revision-edicion-real-2026-11-14.md": "c30d55e1358e74898a64f3f7cadce217014a6a4c",
-  "c:\\users\\user\\downloads\\final claude\\h77-v2": "3e7367a77abc841cd714c5f013481f61f78158d1"
+  "c:\\users\\user\\downloads\\final claude\\h77-v2": "3e7367a77abc841cd714c5f013481f61f78158d1",
+  "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "06-11 20:15",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
-  },
-  {
-   "t": "06-11 20:24",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AROLL.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AROLL.pdf"
-  },
-  {
-   "t": "06-11 20:24",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
-  },
-  {
-   "t": "06-11 20:40",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AVATARES-ESTRELLA.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AVATARES-ESTRELLA.pdf"
-  },
-  {
-   "t": "06-11 21:46",
-   "receta": "config",
-   "fuente": "_pdf-h70-h73-falta.json",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
-  },
   {
    "t": "06-11 22:15",
    "receta": "config",
@@ -605,6 +566,46 @@
    "seg": 1013,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
+  },
+  {
+   "t": "19-11 21:30",
+   "receta": "foco-renovada",
+   "fuente": "SOLVIS",
+   "seg": 1385,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
+  },
+  {
+   "t": "19-11 21:44",
+   "receta": "foco-renovada",
+   "fuente": "SOLVIS",
+   "seg": 748,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
+  },
+  {
+   "t": "19-11 22:18",
+   "receta": "foco-renovada",
+   "fuente": "SOLVIS",
+   "seg": 1639,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
+  },
+  {
+   "t": "19-11 22:46",
+   "receta": "foco-renovada",
+   "fuente": "SOLVIS",
+   "seg": 1556,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
+  },
+  {
+   "t": "19-11 23:01",
+   "receta": "foco-renovada",
+   "fuente": "SOLVIS",
+   "seg": 811,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
   }
  ],
  "recetas": [
