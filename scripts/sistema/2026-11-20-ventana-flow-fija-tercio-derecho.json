@@ -1,0 +1,10 @@
+{
+  "fecha": "20-11",
+  "quien": "Leandro",
+  "cita": "que la ventana de google Flow SIEMPRE esté adelante de todo, no completa, sino redimensionada a 1/3 (dividido horizontalmente) de la pantalla del lado derecho. ponlo en cola flow",
+  "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+  "nota": "(20-11 tarde, Leandro: «perfecto; esta reorganización que sea SOLO cuando debas generar en google flow con colaflow») el «SIEMPRE» pasó a «sólo mientras Cola Flow genera»; el párrafo nuevo está a mano en la sección (no re-correr para agregarlo).",
+  "reglas_seccion": "## Cola Flow: ventana de Flow adelante sólo mientras Cola Flow genera, en el tercio derecho (20-11)",
+  "reglas_texto": "(20-11, Leandro) La ventana de Brave con la pestaña de Flow de Cola Flow va encima de todo, sólo mientras Cola Flow genera (TOPMOST fijado, no el bump TOPMOST→NOTOPMOST), y en estado normal, pegada a la DERECHA del área de trabajo con ancho = 1/3 + 100 px (Leandro 20-11: «que no sea 1/3 solo, sino que ocupe 100px más») y todo el alto (hoy 1920×1032 → x=1180, y=0, 740×1032). ⛔ La pestaña de Flow vive en una VENTANA PROPIA que crea Cola Flow (sola en esa ventana); NUNCA se agarra, mueve ni fija una ventana ya abierta (Leandro 20-11: «NUNCA agarrar una ventana ya abierta»): si la pestaña quedó en otra ventana, se abre la propia y la corrida se muda. Lo hace Cola Flow sola (puente + extensión, `ajustes --ventana-fija si`, default), nunca a mano ni pidiéndoselo a Leandro; sin robar el foco. Reemplaza el parche manual `subir_brave_sin_foco.ps1` (19-11) como camino normal: queda sólo de emergencia si el ajuste no está desplegado. Motivo: en SOLVIS la ventana tapada pausaba la corrida («pestaña detrás») y el coordinador gastó ~2 M EQ moviéndola.",
+  "recordatorio": "(20-11) Ventana de Flow adelante (+ franja) SÓLO mientras Cola Flow genera; sin corrida, suelta. A la derecha 1/3 + 100 px, en VENTANA PROPIA (nunca una ya abierta) → lo hace Cola Flow (`ajustes --ventana-fija si`), nunca a mano → BLOQUES-Y-GENERACION"
+}

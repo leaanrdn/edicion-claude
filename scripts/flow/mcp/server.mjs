@@ -200,7 +200,7 @@ const HERRAMIENTAS = [
   },
   {
     name: "ajustes",
-    description: "Los ajustes del panel (a la vez, ritmo, modelos, producto, pieza, avisos, bajar videos, cuentas, resolución mínima).",
+    description: "Los ajustes del panel (a la vez, ritmo, modelos, producto, pieza, avisos, bajar videos, cuentas, resolución mínima, ventana fija).",
     inputSchema: {
       type: "object",
       properties: {
@@ -210,6 +210,7 @@ const HERRAMIENTAS = [
         avisos: s("", { enum: ["si", "no"] }), bajar_videos: s("", { enum: ["si", "no"] }),
         cuentas: s("cuentas de Google del perfil, EN ORDEN, separadas por coma"),
         resolucion_minima: s("", { enum: ["360p", "720p"] }), olvidar_proyecto: s("EMAIL: borra el proyecto anotado de esa cuenta"),
+        ventana_fija: s("(0.7.2.23/24) la ventana PROPIA de Flow SIEMPRE arriba, a la derecha 1/3 + 100 px (si, por defecto) o suelta (no)", { enum: ["si", "no"] }),
         lo_pidio_leandro: b("(0.7.2.20) bajar_videos con la corrida viva: sólo si Leandro lo pidió en el chat"),
         ...ESPERAR,
       },
@@ -218,7 +219,7 @@ const HERRAMIENTAS = [
       ["modelo_imagen", "--modelo-imagen", "v"], ["modelo_video", "--modelo-video", "v"], ["producto", "--producto", "v"],
       ["pieza", "--pieza", "v"], ["avisos", "--avisos", "v"], ["bajar_videos", "--bajar-videos", "v"], ["cuentas", "--cuentas", "v"],
       ["resolucion_minima", "--resolucion-minima", "v"], ["olvidar_proyecto", "--olvidar-proyecto", "v"],
-      ["lo_pidio_leandro", "--lo-pidio-leandro", "b"]]),
+      ["ventana_fija", "--ventana-fija", "v"], ["lo_pidio_leandro", "--lo-pidio-leandro", "b"]]),
   },
   {
     name: "tiempos",
@@ -247,8 +248,8 @@ const HERRAMIENTAS = [
   {
     name: "pestanas",
     description: "Las pestañas de Flow: listar · f5 (con algo en vuelo sólo con forzar; con freno o desafío, nunca) · enfocar · "
-      + "abrir: SIN url abre el proyecto «Mentra Labs» (con url, sólo https://flow.google.com/…); ventana = en una ventana nueva "
-      + "(sola si el perfil no tiene ninguna); cerrar_huerfanas = después cierra las pestañas de Flow que no contestan, SÓLO con "
+      + "abrir: SIN url abre el proyecto «Mentra Labs» (con url, sólo https://flow.google.com/…), SIEMPRE en una ventana PROPIA "
+      + "nueva, sin foco (0.7.2.24, Leandro 20-11: nunca en una ventana ya abierta; forzar = con foco); cerrar_huerfanas = después cierra las pestañas de Flow que no contestan, SÓLO con "
       + "nada en vuelo y la nueva contestando; con el puente apagado lo prende (espera ≤ 35 s la 1.ª consulta). Si la extensión NO "
       + "contesta (Brave cerrado), lanza el navegador FIJADO A MANO en navegador_flow.json (hoy Brave «Google Chrome Lea», "
       + "Leandro 17-11; nadie lee ni lista perfiles) y espera que se conecte (tope 90 s). Con FRENO DE CUENTA, «actividad "
@@ -258,7 +259,7 @@ const HERRAMIENTAS = [
       properties: {
         accion: s("qué hacer", { enum: ["listar", "f5", "enfocar", "abrir"] }),
         pestana: n("id (de listar)"), todas: b("f5: todas"), url: s("abrir: https://flow.google.com/… (sin url: «Mentra Labs»)"),
-        ventana: b("abrir: en una ventana nueva"), cerrar_huerfanas: b("abrir: después cierra las huérfanas (sólo con nada en vuelo)"),
+        ventana: b("abrir: (compatibilidad; desde 0.7.2.24 siempre es una ventana propia nueva)"), cerrar_huerfanas: b("abrir: después cierra las huérfanas (sólo con nada en vuelo)"),
         seco: b("abrir: dice qué haría (prender el puente / lanzar el navegador) sin hacerlo"),
         forzar: b("f5 con algo en vuelo / enfocar dejando atrás la de la corrida / abrir al frente"), ...ESPERAR,
       },

@@ -234,8 +234,13 @@ try:
     ok(r.returncode == 0 and dd.get("ventana") is True and dd.get("cerrar_huerfanas") is True and "ventana nueva" in r.stdout
        and "huérfana" in r.stdout and "11" in r.stdout,
        "CLI abrir --ventana --cerrar-huerfanas: " + r.stdout[-300:] + r.stderr[-300:] + " · " + json.dumps(dd))
+    n0 = len(vistas("abrir"))
     st, d, _ = pedir("POST", "/api/abrir", {}, K)
     ok(st == 202, f"POST abrir SIN url → 202: {st} {d}")
+    for _ in range(100):   # 20-11: con la máquina cargada la «extensión» lo veía DESPUÉS de contar n (abajo) → falso «--seco encargó»
+        if len(vistas("abrir")) > n0:
+            break
+        time.sleep(0.1)
     st, d, _ = pedir("POST", "/api/abrir", {"url": ""}, K)
     ok(st == 409 and "Sólo abro" in d.get("error", ""), f"POST abrir url vacía → 409: {st} {d}")
     st, d, _ = pedir("POST", "/api/abrir", {"url": "https://evil.com/x", "ventana": True}, K)
@@ -245,7 +250,8 @@ try:
     n = len(vistas("abrir"))
     r = cli("abrir", "--seco")
     ok(r.returncode == 0 and "no lanzo nada" in r.stdout and len(vistas("abrir")) == n,
-       "--seco con la extensión contestando → «no lanzo nada», nada encargado: " + r.stdout[-300:] + r.stderr[-300:])
+       f"--seco con la extensión contestando → «no lanzo nada», nada encargado (código {r.returncode}, abrir vistos {n}→{len(vistas('abrir'))}): "
+       + r.stdout[-300:] + r.stderr[-300:])
     ok(lanzados() == [], f"con la extensión contestando se lanzó algo: {lanzados()}")
     time.sleep(1.5)
 

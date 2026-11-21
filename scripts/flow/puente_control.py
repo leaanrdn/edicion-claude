@@ -7,8 +7,9 @@
   enfocar N [--forzar]                      esa pestaña al frente
   abrir [url] [--ventana] [--cerrar-huerfanas] [--forzar] [--seco]
                                             SÓLO https://flow.google.com/… (otro host, http, puerto o usuario: rechazo) ·
-                                            (17-11) sin url = «Mentra Labs» (la extensión pone el proyecto) · --ventana = en una
-                                            ventana nueva (sola si el perfil no tiene ninguna) · --cerrar-huerfanas = después
+                                            (17-11) sin url = «Mentra Labs» (la extensión pone el proyecto) · (0.7.2.24,
+                                            Leandro 20-11) SIEMPRE en una VENTANA PROPIA nueva, sin foco, a la derecha 1/3 +
+                                            100 px (--ventana queda por compatibilidad; --forzar = con foco) · --cerrar-huerfanas = después
                                             cierra las pestañas de Flow que no contestan (SÓLO con nada en vuelo) · puente
                                             apagado → lo prende · la extensión sin consultar → lanza el navegador FIJADO A
                                             MANO en navegador_flow.json (Leandro 17-11, opción A; nunca con FRENO DE CUENTA ni
@@ -205,12 +206,13 @@ def agregar(sub, con_espera) -> None:
     p = con_espera(sub.add_parser("enfocar", help="esa pestaña de Flow al frente"))
     p.add_argument("pestana", type=int)
     p.add_argument("--forzar", action="store_true", help="aunque deje atrás la pestaña donde corre la cola")
-    p = con_espera(sub.add_parser("abrir", help="abre https://flow.google.com/… (sin url: «Mentra Labs») en una pestaña nueva "
-                                                "(--ventana: en una ventana nueva); con el puente apagado, lo prende; si la "
+    p = con_espera(sub.add_parser("abrir", help="abre https://flow.google.com/… (sin url: «Mentra Labs») SIEMPRE en una ventana "
+                                                "PROPIA nueva, sin foco (0.7.2.24, Leandro 20-11: nunca en una ventana ya abierta); "
+                                                "con el puente apagado, lo prende; si la "
                                                 "extensión no contesta, lanza el navegador fijado a mano (navegador_flow.json)"))
     p.add_argument("url", nargs="?", help="default: el proyecto «Mentra Labs» (el anotado de la cuenta)")
-    p.add_argument("--forzar", action="store_true", help="al frente aunque la cola corra (si no, se abre atrás)")
-    p.add_argument("--ventana", action="store_true", help="en una ventana nueva (sola si el perfil no tiene ninguna)")
+    p.add_argument("--forzar", action="store_true", help="con foco (al frente); sin esto, la ventana nueva nace sin foco")
+    p.add_argument("--ventana", action="store_true", help="(compatibilidad: desde 0.7.2.24 siempre es una ventana propia nueva)")
     p.add_argument("--cerrar-huerfanas", dest="cerrar_huerfanas", action="store_true",
                    help="después cierra las pestañas de Flow que no contestan (sólo con nada en vuelo y la nueva contestando)")
     p.add_argument("--seco", action="store_true", help="dice qué haría (prender el puente / lanzar el navegador) sin hacerlo ni abrir nada")
@@ -357,6 +359,6 @@ def correr(a, pf) -> None:
         elif getattr(a, "cerrar_huerfanas", False) and not res.get("no_cerre"):
             hu = " · no había huérfanas"
         hu += f" · ⚠ {sin_urls(res['no_cerre'])}" if res.get("no_cerre") else ""
-        print(f"✓ abrí {sin_urls(res.get('ruta') or '')}" + (" en una ventana nueva" if res.get("ventana_nueva") else "")
-              + f" (pestaña {res.get('pestana')}, " + ("al frente" if res.get("al_frente") else "en segundo plano: la cola corre")
+        print(f"✓ abrí {sin_urls(res.get('ruta') or '')}" + (f" en una ventana nueva (propia: {res.get('ventana')})" if res.get("ventana_nueva") else "")
+              + f" (pestaña {res.get('pestana')}, " + ("al frente" if res.get("al_frente") else "sin foco")
               + ")" + hu + nota)

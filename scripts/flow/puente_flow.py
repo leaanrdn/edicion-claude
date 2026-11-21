@@ -28,6 +28,7 @@ Uso:
   python scripts/flow/puente_flow.py ajustes --bajar-videos si|no   # 0.7.1: PRENDIDO por defecto (regla 03-11: los baja la extensión); con la corrida viva, sólo el panel
   python scripts/flow/puente_flow.py ajustes --bajar-videos si|no --lo-pidio-leandro   # 0.7.2.20: con la corrida viva, si Leandro lo pidió en el chat
   python scripts/flow/puente_flow.py ajustes --cuentas a@gmail.com,b@gmail.com [--resolucion-minima 360p|720p] [--olvidar-proyecto a@gmail.com]   # 0.7.1 parte B
+  python scripts/flow/puente_flow.py ajustes --ventana-fija si|no   # 0.7.2.23/24 (Leandro 20-11): la ventana PROPIA de Flow arriba de todo, a la derecha 1/3 + 100 px, + la franja, SÓLO durante las corridas de Cola Flow (sí por defecto; no = nunca; ventana_flow.py)
   python scripts/flow/puente_flow.py tiempos [H29 | COLA-FLOW/2026-10-26_1330 | manifiesto.json] [--pieza c6]
   python scripts/flow/puente_flow.py tarea <task_id> · clave · apagar · servidor (primer plano)
   python scripts/flow/puente_flow.py recargar [--esperar 60]   # 27-10: la extensión relee sus archivos del disco + F5 de Flow
@@ -124,13 +125,22 @@ MAX_IMAGEN = 15 * 1000 * 1000
 TANDA_RX = re.compile(r"^[^\W_][\w\- ]{0,40}$")   # «H29», «R71-LUNES»: sin barras ni puntos (ni «..»)
 
 
-def _control():   # 0.6.0 (v2l): mirar · captura · pestanas · f5 · enfocar · abrir · huellas · modelo de video fijo
-    try:          # en puente_control.py, al lado (con -I la carpeta no está en sys.path); si falta, el puente anda igual
+def _al_lado(nombre: str):   # un módulo AL LADO (con -I la carpeta no está en sys.path); si falta o falla, el puente anda igual
+    try:
         import importlib.util
-        spec = importlib.util.spec_from_file_location("puente_control", AQUI / "puente_control.py")
+        spec = importlib.util.spec_from_file_location(nombre, AQUI / f"{nombre}.py")
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        m.configurar(DOWNLOADS, EXT2)
+        return m
+    except Exception:
+        return None
+
+
+def _control():   # 0.6.0 (v2l): mirar · captura · pestanas · f5 · enfocar · abrir · huellas · modelo de video fijo
+    m = _al_lado("puente_control")
+    try:
+        if m:
+            m.configurar(DOWNLOADS, EXT2)
         return m
     except Exception:
         return None
@@ -139,6 +149,13 @@ def _control():   # 0.6.0 (v2l): mirar · captura · pestanas · f5 · enfocar �
 PC = _control()
 if PC:
     ACCIONES |= PC.ACCIONES
+# (0.7.2.23, Leandro 20-11) la ventana de Flow arriba, a la derecha (1/3 + 100 px): la ubica y la fija un hilo del servidor
+# (user32, sin activarla nunca); la extensión sólo dice cuál es (foto.ventana_corrida). `ajustes --ventana-fija no` la suelta.
+# (20-11 tarde, «que sea SOLO cuando debas generar en google flow con colaflow») fija + franja SÓLO con una corrida viva
+# (ventana_flow.corrida); sin corrida o con el puente apagado, las dos sueltas.
+# (0.7.2.24, «NUNCA agarrar una ventana ya abierta») sólo la ventana PROPIA de Cola Flow (la crea `abrir`; 1 pestaña): /api/pendientes
+# le pasa a la extensión dónde nacer (ventana_objetivo, DIP)
+VF = _al_lado("ventana_flow")
 
 
 def raices_subir(foto: dict | None) -> list[Path]:
@@ -635,7 +652,9 @@ class Manejador(BaseHTTPRequestHandler):
                     if t["estado"] == "en_cola" and len(out) < 10:
                         t.update(estado="entregada", entregada=time.time())
                         out.append({"task_id": t["task_id"], "accion": t["accion"], "datos": t["datos"]})
-            return self._json(200, {"tareas": out})
+            # (0.7.2.24, Leandro 20-11 «ventana particular») dónde nace la ventana PROPIA de Flow (DIP; None = --ventana-fija no)
+            F = getattr(self.server, "F", None)
+            return self._json(200, {"tareas": out, "ventana_objetivo": F.objetivo() if F else None})
         if ruta == "/api/estado":
             with E.lock:
                 E.vencer()
@@ -647,7 +666,8 @@ class Manejador(BaseHTTPRequestHandler):
                                          if E.otra and time.time() - E.otra["t"] < 300 else None),
                       # (0.7.1 ronda 2) la última extensión SIN id rechazada (< 0.7.1), si fue hace < 5 min
                       "sin_id": ({"hace_s": E.hace(E.sin_id)} if E.sin_id and time.time() - E.sin_id < 300 else None),
-                      "tarea_trabada": tarea_trabada(E.tareas.values())}   # (0.7.2.20)
+                      "tarea_trabada": tarea_trabada(E.tareas.values()),   # (0.7.2.20)
+                      "ventana": self.server.F.resumen() if getattr(self.server, "F", None) else None}   # (0.7.2.23)
                 foto = dict(E.foto or {"sin_foto": True})
                 foto["alerta"] = {k: E.alerta[k] for k in ("que_hacer", "t")} if E.alerta else None   # (0.7.2.18)
             foto["puente_ext"] = foto.pop("puente", None)   # 27-10: la foto trae su «puente» y pisaba éste («nunca vista»)
@@ -760,10 +780,34 @@ def servidor() -> None:
     srv.origen_ext = "chrome-extension://" + srv.id_ext
     srv.hosts = {f"127.0.0.1:{PUERTO}", f"localhost:{PUERTO}"}
     escribir_log(f"puente prendido en 127.0.0.1:{PUERTO} · extensión {srv.id_ext} · pid {os.getpid()}")
+    srv.F = None
+    if VF and os.name == "nt":   # (0.7.2.23) la ventana de Flow fija: un hilo que mira cada 1,5 s y sólo toca si algo está mal
+        try:   # (franja reservada, 20-11) + el proceso que reserva su columna (AppBar): Franja lo lanza / para con la ventana
+            w = VF.Win32()
+            srv.F = VF.Fijador(w, franja=VF.Franja(w, lanzar_franja))
+        except Exception as e:
+            escribir_log(f"ventana: sin user32 ({e!r})"[:200])
+    parar_v = threading.Event()
+    hilo_v = None
+    if srv.F:
+        def foto_actual():
+            with srv.E.lock:
+                return srv.E.foto
+        hilo_v = threading.Thread(target=VF.vigilar, args=(srv.F, foto_actual, escribir_log), kwargs={"parar": parar_v},
+                                  daemon=True, name="ventana-fija")
+        hilo_v.start()
     try:
         srv.serve_forever(poll_interval=0.5)
     finally:
         srv.server_close()
+        if srv.F:   # (Leandro 20-11 «SOLO cuando debas generar») sin puente nadie la maneja: suelta la ventana y la franja
+            parar_v.set()   # primero frena el hilo (si no, la volvería a fijar)
+            if hilo_v is not None:
+                hilo_v.join(VF.CADA_S + 3)
+            try:
+                escribir_log(VF.linea(srv.F.soltar_todo("el puente se apaga")))
+            except Exception as e:
+                escribir_log(f"ventana: no pude soltarla al apagar ({e!r})"[:200])
         escribir_log("puente apagado")
 
 
@@ -867,17 +911,33 @@ def avisar_selectores() -> None:
         print("⚠ no pude comparar los selectores:", e)
 
 
+def lanzar_fondo(args: list) -> None:
+    """Un proceso de este mismo Python en el fondo, sin ventana (pythonw), que sobrevive al que lo lanza y escribe en puente.log:
+    el servidor (`prender`) y la franja reservada (lanzar_franja)."""
+    CASA.mkdir(parents=True, exist_ok=True)
+    exe = Path(sys.executable)
+    pyw = exe.with_name("pythonw.exe")
+    cmd = [str(pyw if pyw.exists() else exe), "-I", "-X", "utf8", *(str(x) for x in args)]
+    with open(LOG_P, "a", encoding="utf-8") as log:
+        subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=log, cwd=str(CASA), **kwargs_fondo())
+
+
+def lanzar_franja(hwnd: int) -> None:
+    """(Leandro 20-11 «que las demás ventanas ocupen el resto disponible únicamente») el proceso que reserva la columna de la
+    ventana de Flow (AppBar, ventana_flow.py franja): vive atado a ESA ventana y a este puente (--puente: si el puente muere de golpe,
+    suelta la reserva y el TOPMOST solo). Su registro va con --log (abre y agrega por línea): por la salida heredada pisaba las
+    líneas del puente (vivo 20-11 15:41)."""
+    escribir_log(f"franja: lanzo la reserva de la columna de la ventana {int(hwnd)}")
+    lanzar_fondo([AQUI / "ventana_flow.py", "franja", "--guarda", int(hwnd), "--log", LOG_P, "--puente", os.getpid()])
+
+
 def cmd_prender(a) -> None:
     st, _ = llamar("GET", "/api/health", con_clave=False, timeout=2)
     if st == 200:
         print(f"El puente ya está prendido (127.0.0.1:{PUERTO})")
         return avisar_selectores()
     clave()
-    exe = Path(sys.executable)
-    pyw = exe.with_name("pythonw.exe")
-    cmd = [str(pyw if pyw.exists() else exe), "-I", "-X", "utf8", str(Path(__file__).resolve()), "servidor"]
-    with open(LOG_P, "a", encoding="utf-8") as log:
-        subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=log, cwd=str(CASA), **kwargs_fondo())
+    lanzar_fondo([Path(__file__).resolve(), "servidor"])
     for _ in range(40):
         time.sleep(0.25)
         st, _ = llamar("GET", "/api/health", con_clave=False, timeout=1)
@@ -1139,6 +1199,15 @@ def lineas_trabada(f: dict) -> list[str]:
     return out
 
 
+def lineas_ventana(f: dict) -> list[str]:
+    """(0.7.2.23) el renglón de la ventana fija (lo arma ventana_flow.linea con el resumen del hilo del servidor)."""
+    v = (f.get("puente") or {}).get("ventana")
+    if not (VF and v):
+        return []
+    lf = VF.linea_franja(v.get("franja")) if hasattr(VF, "linea_franja") else None   # (20-11) «franja reservada: 1180–1920 …»
+    return [VF.linea(v)] + ([lf] if lf else [])
+
+
 def cmd_estado(a) -> None:
     st, f = llamar("GET", "/api/estado")
     if st is None:
@@ -1156,6 +1225,8 @@ def cmd_estado(a) -> None:
     for linea in lineas_trabada(f):   # (0.7.2.20) una tarea sin contestar hace más de TRABADA_S: cuál y desde cuándo
         print(linea)
     for linea in lineas_instancia(f):   # (0.7.1 parte B) otra Cola Flow (otro perfil de Chrome) o (ronda 2) una sin id
+        print(linea)
+    for linea in lineas_ventana(f):   # (0.7.2.23/24) «ventana: fija arriba de todo · derecha, 1/3 + 100 px · 1180,0 740×1032» o por qué no
         print(linea)
     if f.get("sin_foto"):
         print("Sin foto todavía: la extensión no mandó su estado (¿Chrome abierto con la v2?)")
@@ -1457,6 +1528,8 @@ def cmd_ajustes(a) -> None:
         d["resolucion_minima"] = a.resolucion_minima
     if a.olvidar_proyecto is not None:
         d["olvidar_proyecto"] = a.olvidar_proyecto.strip().lower()
+    if a.ventana_fija is not None:   # (0.7.2.23) lo pidió Leandro explícito: sin llave, también con la corrida viva
+        d["ventana_fija"] = a.ventana_fija == "si"
     if not d:
         sys.exit("Nada para ajustar")
     if a.lo_pidio_leandro:   # (0.7.2.20) con la corrida viva pasa lo que el panel cambia en vivo (bajar videos, a la vez, ritmo); modelo / cuentas, no
@@ -1634,6 +1707,8 @@ def main() -> None:
     p.add_argument("--cuentas", help="0.7.1: las cuentas de Google del perfil, EN ORDEN, separadas por coma")
     p.add_argument("--resolucion-minima", dest="resolucion_minima", choices=["360p", "720p"], help="0.7.1: la resolución mínima del video")
     p.add_argument("--olvidar-proyecto", dest="olvidar_proyecto", metavar="EMAIL", help="0.7.1: borra el proyecto anotado de esa cuenta")
+    p.add_argument("--ventana-fija", dest="ventana_fija", choices=["si", "no"],
+                   help="0.7.2.23/24 (Leandro 20-11): la ventana PROPIA de Flow arriba de todo, a la derecha 1/3 + 100 px, + la franja, SÓLO durante las corridas de Cola Flow (sí por defecto); «no» = nunca: la suelta y no la mueve más")
     p.add_argument("--lo-pidio-leandro", dest="lo_pidio_leandro", action="store_true",
                    help="0.7.2.20: con la corrida viva, --bajar-videos/--a-la-vez/--pausa-* (lo que el panel cambia en vivo) SÓLO si Leandro lo pidió en el chat")
     p = sub.add_parser("tiempos", help="minutos por ítem y por clip (manifiestos o el estado en vivo)")

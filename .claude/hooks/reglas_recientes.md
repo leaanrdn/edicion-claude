@@ -640,3 +640,4 @@
 - (19-11) (19-11) Cola Flow «pestaña detrás» → scripts/flow/subir_brave_sin_foco.ps1 (sube Brave sin foco) + `seguir`, sin Leandro
 - (19-11) (19-11) Objeto necesario desde el cuadro 0 → en la MADRE (Veo lo agrega tarde); revisar cuadros 0-12 de cada a-roll → PROMPTS-E-IMAGENES
 - (19-11) (19-11) Volcar de paquete/sobre = madre con el paquete DADO VUELTA y polvo SÓLO por la boca (si no, Veo lo saca por una esquina) → PROMPTS-E-IMAGENES
+- (20-11) (20-11) Ventana de Flow adelante (+ franja) SÓLO mientras Cola Flow genera; sin corrida, suelta. A la derecha 1/3 + 100 px, en VENTANA PROPIA (nunca una ya abierta) → lo hace Cola Flow (`ajustes --ventana-fija si`), nunca a mano → BLOQUES-Y-GENERACION

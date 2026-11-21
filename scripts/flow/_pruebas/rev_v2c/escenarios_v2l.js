@@ -18,7 +18,8 @@ const baratoSinLP = (dur) => {
   const c = V.costoDe('Omni 1.1 Flash', '360p', dur);
   return { modelo: 'Omni 1.1 Flash', costo: c, txt: 'Omni 1.1 Flash 360p · ' + c + ' ' + L.unidad, re: new RegExp('🎬 video .*Omni 1\\.1 Flash 360p · ' + c + ' ' + L.unidad) };
 };
-const TABS_EXTRA = [{ id: 9, windowId: 1, active: false, url: 'https://www.google.com/search?q=secreto9', title: 'secreto9 - Buscar con Google' }];
+// (0.7.2.24) la 9 vive en OTRA ventana (la 2, de Leandro): la ventana 1 es la PROPIA de Cola Flow con su única pestaña, la 7
+const TABS_EXTRA = [{ id: 9, windowId: 2, active: false, url: 'https://www.google.com/search?q=secreto9', title: 'secreto9 - Buscar con Google' }];
 const CREADAS = [];      // chrome.tabs.create
 const ENFOCADAS = [];    // chrome.tabs.update(…, {active: true})
 const DBGL = [];          // attach / detach / Page.* del depurador (0.7.2.13: DBGL; DBG es del arnés desde la revisión B6 y el choque no dejaba cargar la maqueta)
@@ -29,6 +30,9 @@ const F5_CALLADAS = [];       // F5 pedidos a esas pestañas (no recargan la pá
 const VENTANAS = [];          // (17-11, HERRAMIENTA I) chrome.windows.create (lo que se pidió: url, focused, type)
 const CERRADAS = [];          // (17-11) chrome.tabs.remove
 const NORMALES = [{ id: 1, type: 'normal' }];   // (17-11) las ventanas normales del perfil (vacío = ninguna: abrir crea una)
+const WUPD = [];              // (0.7.2.24) chrome.windows.update (mover / enfocar una ventana: nunca la de otro)
+const LUGARES = {};           // (0.7.2.24) bounds pedidos a windows.create, por id de ventana (windows.get los devuelve)
+let TAB7_VENTANA = 1;         // (0.7.2.24) la ventana de la pestaña 7 (la página): windows.create({tabId: 7}) la muda
 
 // ---- parche 1: la instancia carga mirar.js después de content.js (mismo «mundo aislado», mismo chrome)
 const nuevaInstancia0 = nuevaInstancia;
@@ -56,11 +60,12 @@ aContenido = function (msg) {   // eslint-disable-line no-func-assign
 };
 // ---- parche 3: el SW con pestañas de verdad (url + título), depurador con Page.*, crypto y fetch de sus archivos
 const globRx = (g) => new RegExp('^' + String(g).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
-const tab7 = () => ({ id: 7, windowId: 1, active: true, url: W.location.href, title: d.title || 'Google Flow' });
+const tab7 = () => ({ id: 7, windowId: TAB7_VENTANA, active: true, url: W.location.href, title: d.title || 'Google Flow' });
 const todasTabs = () => [tab7(), ...TABS_EXTRA.map(clone)];
 function parcharSW(C) {
   const ch = C.ctx.chrome;
-  ch.tabs.query = async (q = {}) => todasTabs().filter((t) => (!q.url || [].concat(q.url).some((u) => globRx(u).test(t.url))) && (q.active === undefined || t.active === q.active));
+  ch.tabs.query = async (q = {}) => todasTabs().filter((t) => (!q.url || [].concat(q.url).some((u) => globRx(u).test(t.url))) && (q.active === undefined || t.active === q.active)
+    && (q.windowId === undefined || t.windowId === q.windowId));
   ch.tabs.get = async (id) => { const t = todasTabs().find((x) => x.id === id); if (!t) throw new Error('No tab with id: ' + id + '.'); return t; };
   ch.tabs.create = async (o) => { const t = { id: 100 + CREADAS.length, windowId: 1, active: !!o.active, url: o.url, title: '' }; CREADAS.push(clone(t)); TABS_EXTRA.push(t); return t; };
   ch.tabs.update = async (id, o) => { if (o && o.active) ENFOCADAS.push(id); return ch.tabs.get(id); };
@@ -69,13 +74,24 @@ function parcharSW(C) {
   ch.tabs.reload = async (id) => { if (CALLADAS.has(id)) { F5_CALLADAS.push(id); return; } return rl0(id); };
   // (17-11, HERRAMIENTA I) ventanas: getAll (las normales) · create (con su pestaña) · tabs.remove (sólo las extra: la 7 es la página)
   ch.windows.getAll = async () => NORMALES.map(clone);
+  // (0.7.2.24) create con url = ventana nueva con su pestaña (200+) · con tabId = MUDA esa pestaña (mismo id, sin recargar)
   ch.windows.create = async (o) => {
     const id = 50 + VENTANAS.length;
-    const t = { id: 200 + VENTANAS.length, windowId: id, active: true, url: o.url, title: '' };
+    let t = null;
+    if (o.tabId !== undefined) {
+      if (o.tabId === 7) { TAB7_VENTANA = id; t = tab7(); }
+      else { t = TABS_EXTRA.find((x) => x.id === o.tabId); if (!t) throw new Error('No tab with id: ' + o.tabId + '.'); t.windowId = id; }
+    } else { t = { id: 200 + VENTANAS.length, windowId: id, active: true, url: o.url, title: '' }; TABS_EXTRA.push(t); }
     VENTANAS.push(clone(o));
-    TABS_EXTRA.push(t);
+    if (['left', 'top', 'width', 'height'].every((k) => Number.isFinite(o[k]))) LUGARES[id] = { left: o.left, top: o.top, width: o.width, height: o.height };
     return { id, focused: !!o.focused, type: 'normal', tabs: [clone(t)] };
   };
+  ch.windows.get = async (id) => {   // existe mientras tenga alguna pestaña (como Chrome: la última que se va la cierra)
+    if (!todasTabs().some((t) => t.windowId === id)) throw new Error('No window with id: ' + id + '.');
+    return { id, ...(LUGARES[id] || { left: 0, top: 0, width: 1600, height: 900 }), state: 'normal', focused: false, type: 'normal' };
+  };
+  const wu0 = ch.windows.update;
+  ch.windows.update = async (id, o) => { WUPD.push([id, clone(o)]); return wu0 ? wu0(id, o) : {}; };
   ch.tabs.remove = async (id) => {
     const k = TABS_EXTRA.findIndex((x) => x.id === id);
     if (k < 0) throw new Error('No tab with id: ' + id + '.');
@@ -280,6 +296,8 @@ const E = {
     r = await puente('abrir', { url: 'https://flow.google.com/project/nuevo' });   // no toca la pestaña 7: va, y dice que no pudo mirarla
     chequeo(r && r.ok && (r.sin_mirar || []).join() === '7' && /no pude mirar/.test(r.nota || ''), 'abrir con una pestaña sin contestar: ' + JSON.stringify(r).slice(0, 300));
     CREADAS.length = 0;
+    const iNueva = TABS_EXTRA.findIndex((t) => t.id === r.pestana);   // (0.7.2.24) la nueva vive en su ventana PROPIA (pestana() la elige): se cierra, como antes CREADAS
+    if (iNueva >= 0) TABS_EXTRA.splice(iNueva, 1);
     I.onMsg.push(...ls);   // la pestaña vuelve a contestar (Leandro la recargó o el content cargó)
     r = await puente('f5');
     chequeo(r && r.ok && (r.f5 || []).join() === '7' && !(r.sin_mirar || []).length, 'f5 con la pestaña contestando: ' + JSON.stringify(r).slice(0, 300));
@@ -371,11 +389,13 @@ const E = {
     return 'rechazos OK · freno «' + store.frenoCuenta.motivo + '»';
   },
   async 'v2l-enfocar-corriendo'() {   // con la cola corriendo: enfocar otra pestaña de la misma ventana se rechaza (--forzar sí); abrir va ATRÁS
-    TABS_EXTRA.push({ id: 8, windowId: 1, active: false, url: 'https://flow.google.com/project/otro', title: 'Otro — Flow' });
     await cargar({ ugc: 2 });
     FLOW.alEnviar = (g) => (g === 1 ? { dura: 12000 } : null);
     await panel('empezar');
     await hasta(() => ENVIOS.length >= 1, 40e3, '1 envío');
+    // (0.7.2.24) la 8 aparece con la corrida YA andando (al Empezar la 7 estaba sola en su ventana propia: no se mudó nada)
+    TABS_EXTRA.push({ id: 8, windowId: 1, active: false, url: 'https://flow.google.com/project/otro', title: 'Otro — Flow' });
+    chequeo(!VENTANAS.length, 'Empezar con la 7 sola en su ventana propia mudó algo: ' + JSON.stringify(VENTANAS));
     await rechaza('enfocar', { pestana: 8 }, /quedaría atrás/, 'enfocar 8');
     await rechaza('enfocar', {}, /falta el número/, 'enfocar sin número');
     chequeo(!ENFOCADAS.length, 'se enfocó sin --forzar: ' + ENFOCADAS.join());
@@ -383,32 +403,36 @@ const E = {
     chequeo(r && r.ok && r.pestana === 8 && ENFOCADAS.join() === '8', 'enfocar 8 --forzar: ' + JSON.stringify(r) + ' · ' + ENFOCADAS.join());
     chequeo(logTiene(/Al frente la pestaña 8 \/project\/otro \(Claude, puente\)/), 'registro sin «Al frente la pestaña 8»');
     r = await puente('abrir', { url: 'https://flow.google.com/project/nuevo' });
-    chequeo(r && r.ok && r.al_frente === false && CREADAS.length === 1 && CREADAS[0].active === false, 'abrir con la cola corriendo (atrás): ' + JSON.stringify(r) + ' · ' + JSON.stringify(CREADAS));
-    chequeo(logTiene(/Abrí https:\/\/flow\.google\.com\/project\/nuevo en segundo plano \(la cola corre\) \(Claude, puente\)/), 'registro sin «Abrí … en segundo plano»');
+    // (0.7.2.24, Leandro 20-11 «ventana particular») abrir = SIEMPRE una ventana propia nueva, sin foco (nunca una pestaña en otra)
+    chequeo(r && r.ok && r.al_frente === false && r.ventana_nueva === true && !CREADAS.length && VENTANAS.length === 1 && VENTANAS[0].focused === false && VENTANAS[0].state === 'normal',
+      'abrir con la cola corriendo (ventana propia sin foco): ' + JSON.stringify(r) + ' · ' + JSON.stringify({ CREADAS, VENTANAS }));
+    chequeo(logTiene(/Abrí https:\/\/flow\.google\.com\/project\/nuevo en una ventana propia nueva \(sin foco\) \(Claude, puente\)/), 'registro sin «Abrí … en una ventana propia nueva (sin foco)»');
     await hasta(() => estado() === 'terminado', 150e3, 'terminado');
     chequeo(RECARGAS.f5.length === 0, 'F5: ' + JSON.stringify(RECARGAS.f5));
     verdadOk();
-    return 'enfocadas ' + ENFOCADAS.join() + ' · creadas ' + CREADAS.map((t) => t.id + (t.active ? '▶' : '·')).join();
+    return 'enfocadas ' + ENFOCADAS.join() + ' · ventanas ' + VENTANAS.map((v) => String(v.url).split('?')[0].slice(-12) + (v.focused ? '▶' : '·')).join();
   },
   async 'v2l-abrir'() {   // abrir SÓLO https://flow.google.com (sin puerto, sin usuario); sin texto de costo, F5 y abrir van (decisión 1)
     $('#costo').textContent = '';
     const malas = ['https://evil.com/project/x', 'http://flow.google.com/project/x', 'https://flow.google.com.evil.com/x', 'https://user@flow.google.com/x', 'https://user:pw@flow.google.com/x',
       'https://flow.google.com:444/x', 'https://flow.google.com:8443/x', 'javascript:alert(1)', 'chrome://extensions', 'file:///C:/x', 'flow.google.com/project/x', '', 'https://labs.google/fx/tools/flow'];
     for (const u of malas) await rechaza('abrir', { url: u }, /Sólo abro https:\/\/flow\.google\.com/, 'abrir «' + u + '»');
-    chequeo(!CREADAS.length, 'se abrió una URL mala: ' + JSON.stringify(CREADAS));
+    chequeo(!CREADAS.length && !VENTANAS.length, 'se abrió una URL mala: ' + JSON.stringify({ CREADAS, VENTANAS }));
     let r = await puente('abrir', { url: 'https://flow.google.com/project/nuevo?token=SECRETO7#x' });
-    chequeo(r && r.ok && r.ruta === 'https://flow.google.com/project/nuevo' && r.al_frente === true && CREADAS.length === 1 && CREADAS[0].active === true, 'abrir Flow: ' + JSON.stringify(r) + ' · ' + JSON.stringify(CREADAS));
+    // (0.7.2.24) ventana PROPIA nueva, SIN foco (nunca robarle el foco a Leandro; al frente sólo con --forzar)
+    chequeo(r && r.ok && r.ruta === 'https://flow.google.com/project/nuevo' && r.al_frente === false && r.ventana_nueva === true && !CREADAS.length && VENTANAS.length === 1
+      && VENTANAS[0].focused === false && VENTANAS[0].url === 'https://flow.google.com/project/nuevo?token=SECRETO7#x', 'abrir Flow: ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
     sinRastros(JSON.stringify(r) + (store.log || []).join('\n'), 'abrir');
-    chequeo(logTiene(/Abrí https:\/\/flow\.google\.com\/project\/nuevo \(Claude, puente\)/), 'registro sin «Abrí …»');
-    const txt = await mirarTxt('sin costo');
+    chequeo(logTiene(/Abrí https:\/\/flow\.google\.com\/project\/nuevo en una ventana propia nueva \(sin foco\) \(Claude, puente\)/), 'registro sin «Abrí … en una ventana propia nueva»');
+    const txt = await mirarTxt('sin costo', { pestana: 7 });
     dice(txt, /costo SIN TEXTO de costo/, 'sin costo');
-    r = await puente('f5');
+    r = await puente('f5', { pestana: 7 });   // sin número iría a la PROPIA más nueva (la de recién)
     chequeo(r && r.ok && (r.f5 || []).join() === '7', 'f5 sin texto de costo (decisión 1: va): ' + JSON.stringify(r).slice(0, 300));
     await esperar(1500);
     chequeo(RECARGAS.f5.length === 1, 'F5: ' + JSON.stringify(RECARGAS.f5));
     r = await puente('enfocar', { pestana: 7 });
     chequeo(r && r.ok && ENFOCADAS.join() === '7', 'enfocar 7 sin costo: ' + JSON.stringify(r));
-    return malas.length + ' URLs malas rechazadas · abrió ' + JSON.stringify(CREADAS.map((t) => t.id));
+    return malas.length + ' URLs malas rechazadas · abrió ventana ' + VENTANAS.length + (VENTANAS[0] && VENTANAS[0].focused ? ' (con foco)' : ' (sin foco)');
   },
   // ---- (17-11, HERRAMIENTA I, Leandro «que cola flow (mcp) pueda abrir directamente la pestaña (ventana también si es necesario)»)
   async 'v2l-abrir-mentra'() {   // abrir SIN url = el proyecto «Mentra Labs» (el anotado de la cuenta; si no, CF.PROYECTO_MENTRA) con ?hl=es
@@ -416,20 +440,20 @@ const E = {
     const MENTRA = 'https://flow.google.com/project/' + ID;
     chequeo(CF.PROYECTO_MENTRA === ID, 'CF.PROYECTO_MENTRA = ' + CF.PROYECTO_MENTRA + ' (esperaba ' + ID + ')');
     let r = await puente('abrir', {});
-    chequeo(r && r.ok && r.ruta === MENTRA && r.al_frente === true && CREADAS.length === 1 && CREADAS[0].url === MENTRA + '?hl=es' && CREADAS[0].active === true && !VENTANAS.length,
-      'abrir sin url: ' + JSON.stringify(r) + ' · ' + JSON.stringify(CREADAS));
-    chequeo(logTiene(new RegExp('Abrí ' + MENTRA.replace(/[./]/g, '\\$&') + ' \\(Claude, puente\\)')), 'registro sin «Abrí ' + MENTRA + ' (Claude, puente)»: ' + (store.log || []).slice(-4).join(' | '));
+    chequeo(r && r.ok && r.ruta === MENTRA && r.al_frente === false && VENTANAS.length === 1 && VENTANAS[0].url === MENTRA + '?hl=es' && VENTANAS[0].focused === false && !CREADAS.length,
+      'abrir sin url: ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
+    chequeo(logTiene(new RegExp('Abrí ' + MENTRA.replace(/[./]/g, '\\$&') + ' en una ventana propia nueva \\(sin foco\\) \\(Claude, puente\\)')), 'registro sin «Abrí ' + MENTRA + ' en una ventana propia nueva»: ' + (store.log || []).slice(-4).join(' | '));
     // con una pestaña de Mentra Labs en /u/1/ (otra sesión de Google; la de recién se cerró): la nueva va a la MISMA /u/1/ y sin la query de la vieja
-    TABS_EXTRA.splice(TABS_EXTRA.findIndex((t) => t.id === 100), 1);
+    TABS_EXTRA.splice(TABS_EXTRA.findIndex((t) => t.id === 200), 1);
     TABS_EXTRA.push({ id: 12, windowId: 1, active: false, url: 'https://flow.google.com/u/1/project/' + ID + '?hl=es&token=SECRETO8', title: 'Mentra Labs — Flow' });
     r = await puente('abrir', {});
-    chequeo(r && r.ok && CREADAS.length === 2 && CREADAS[1].url === 'https://flow.google.com/u/1/project/' + ID + '?hl=es', 'abrir sin url con una /u/1/: ' + JSON.stringify(r) + ' · ' + JSON.stringify(CREADAS[1]));
+    chequeo(r && r.ok && VENTANAS.length === 2 && VENTANAS[1].url === 'https://flow.google.com/u/1/project/' + ID + '?hl=es', 'abrir sin url con una /u/1/: ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS[1]));
     // el proyecto ANOTADO de la cuenta (cfg.proyectos, el que usa la cola; la 1.ª de CF.cuentasDe) manda sobre la constante
     const OTRO = '11111111-2222-4333-8444-555555555555';
     const CTA = CF.cuentasDe(store.cfg)[0];
     await S.set({ cfg: { ...store.cfg, proyectos: { [CTA]: OTRO } } });
     r = await puente('abrir', {});
-    chequeo(r && r.ok && r.ruta === 'https://flow.google.com/project/' + OTRO && CREADAS.length === 3 && CREADAS[2].url === 'https://flow.google.com/project/' + OTRO + '?hl=es', 'abrir sin url con proyecto anotado: ' + JSON.stringify(r));
+    chequeo(r && r.ok && r.ruta === 'https://flow.google.com/project/' + OTRO && VENTANAS.length === 3 && VENTANAS[2].url === 'https://flow.google.com/project/' + OTRO + '?hl=es', 'abrir sin url con proyecto anotado: ' + JSON.stringify(r));
     await S.set({ cfg: { ...store.cfg, proyectos: { [CTA]: '../../x?@' } } });   // un anotado raro no se usa
     r = await puente('abrir', {});
     chequeo(r && r.ok && r.ruta === 'https://flow.google.com/u/1/project/' + ID, 'anotado raro → la constante (en la /u/1/ donde ya está abierta): ' + JSON.stringify(r));
@@ -437,22 +461,28 @@ const E = {
     chequeo(r && r.ok && r.ruta === 'https://flow.google.com/project/nuevo', 'abrir con url: ' + JSON.stringify(r));
     await rechaza('abrir', { url: '' }, /Sólo abro https:\/\/flow\.google\.com/, 'url vacía (≠ sin url)');
     sinRastros(JSON.stringify(r) + (store.log || []).join('\n'), 'abrir sin url');
-    return 'creadas ' + CREADAS.map((t) => String(t.url).split('?')[0].slice(-20)).join(' · ');
+    return 'ventanas ' + VENTANAS.map((v) => String(v.url).split('?')[0].slice(-20)).join(' · ');
   },
-  async 'v2l-abrir-ventana'() {   // ventana:true → chrome.windows.create · sin ninguna ventana normal → ventana nueva sola · con ventana → pestaña
+  // (0.7.2.24, Leandro 20-11 «que la pestaña de Flow sea en una ventana particular. NUNCA agarrar una ventana ya abierta») abrir =
+  // SIEMPRE chrome.windows.create (con o sin --ventana, con o sin ventanas normales), sin foco salvo --forzar, y la anota como PROPIA
+  async 'v2l-abrir-ventana'() {
     const MENTRA = 'https://flow.google.com/project/' + CF.PROYECTO_MENTRA;
     await rechaza('abrir', { url: 'https://evil.com/x', ventana: true }, /Sólo abro https:\/\/flow\.google\.com/, 'ventana con url mala');
     chequeo(!VENTANAS.length && !CREADAS.length, 'url mala con ventana: se abrió algo: ' + JSON.stringify({ VENTANAS, CREADAS }));
     let r = await puente('abrir', { ventana: true });
-    chequeo(r && r.ok && r.ventana_nueva === true && r.pestana === 200 && r.ventana === 50 && r.ruta === MENTRA && VENTANAS.length === 1 && VENTANAS[0].url === MENTRA + '?hl=es' && VENTANAS[0].focused === true && !CREADAS.length,
+    chequeo(r && r.ok && r.ventana_nueva === true && r.pestana === 200 && r.ventana === 50 && r.ruta === MENTRA && VENTANAS.length === 1 && VENTANAS[0].url === MENTRA + '?hl=es' && VENTANAS[0].focused === false && !CREADAS.length,
       'abrir ventana:true: ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
-    chequeo(logTiene(/Abrí https:\/\/flow\.google\.com\/project\/\S+ en una ventana nueva \(Claude, puente\)/), 'registro sin «… en una ventana nueva (Claude, puente)»: ' + (store.log || []).slice(-3).join(' | '));
-    NORMALES.length = 0;   // ninguna ventana normal (el SW vive, el perfil no tiene ventanas): una pestaña no tiene dónde ir → ventana
+    chequeo(logTiene(/Abrí https:\/\/flow\.google\.com\/project\/\S+ en una ventana propia nueva \(sin foco\) \(Claude, puente\)/), 'registro sin «… en una ventana propia nueva (sin foco) (Claude, puente)»: ' + (store.log || []).slice(-3).join(' | '));
+    chequeo((store.ventanasPropias || []).some((x) => x.id === 50), 'la ventana 50 no quedó anotada como propia: ' + JSON.stringify(store.ventanasPropias));
+    NORMALES.length = 0;   // ninguna ventana normal: igual una ventana
     r = await puente('abrir', {});
     chequeo(r && r.ok && r.ventana_nueva === true && VENTANAS.length === 2 && !CREADAS.length, 'abrir sin ventanas normales: ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
     NORMALES.push({ id: 1, type: 'normal' });
-    r = await puente('abrir', { url: 'https://flow.google.com/project/nuevo' });
-    chequeo(r && r.ok && !r.ventana_nueva && CREADAS.length === 1 && VENTANAS.length === 2, 'abrir con una ventana normal → pestaña: ' + JSON.stringify(r));
+    r = await puente('abrir', { url: 'https://flow.google.com/project/nuevo' });   // CON una ventana normal: igual ventana propia (antes: pestaña ahí)
+    chequeo(r && r.ok && r.ventana_nueva === true && !CREADAS.length && VENTANAS.length === 3, 'abrir con una ventana normal → ventana propia igual: ' + JSON.stringify(r));
+    r = await puente('abrir', { forzar: true });   // --forzar = al frente (lo pidió Leandro)
+    chequeo(r && r.ok && r.al_frente === true && VENTANAS.length === 4 && VENTANAS[3].focused === true, 'abrir --forzar → al frente: ' + JSON.stringify(r));
+    chequeo(!WUPD.length, 'abrir movió o enfocó una ventana existente: ' + JSON.stringify(WUPD));
     return 'ventanas ' + VENTANAS.length + ' · pestañas ' + CREADAS.length;
   },
   async 'v2l-abrir-traba'() {   // con FRENO DE CUENTA o un DESAFÍO a la vista no se abre nada (ni pestaña, ni ventana) ni se cierra una huérfana
@@ -483,19 +513,20 @@ const E = {
     let r = await rechaza('f5', { pestana: 11 }, /no pude MIRAR la pestaña 11/, 'huérfana');
     chequeo(/cerrar.huerfanas/.test(r.error || ''), 'el rechazo por huérfana no ofrece «abrir una nueva y cerrar la huérfana»: ' + r.error);
     r = await puente('abrir', {});
-    chequeo(r && r.ok && (r.sin_mirar || []).join() === '11' && CREADAS.length === 1 && !CERRADAS.length && !(r.cerradas || []).length, 'abrir con una huérfana (sin cerrar_huerfanas): ' + JSON.stringify(r));
+    chequeo(r && r.ok && (r.sin_mirar || []).join() === '11' && VENTANAS.length === 1 && !CERRADAS.length && !(r.cerradas || []).length, 'abrir con una huérfana (sin cerrar_huerfanas): ' + JSON.stringify(r));
     r = await puente('abrir', { cerrar_huerfanas: true });
-    chequeo(r && r.ok && CREADAS.length === 2 && (r.cerradas || []).join() === '11' && CERRADAS.join() === '11', 'abrir + cerrar_huerfanas: ' + JSON.stringify(r) + ' · cerradas ' + CERRADAS.join());
+    chequeo(r && r.ok && VENTANAS.length === 2 && (r.cerradas || []).join() === '11' && CERRADAS.join() === '11', 'abrir + cerrar_huerfanas: ' + JSON.stringify(r) + ' · cerradas ' + CERRADAS.join());
     chequeo(logTiene(/Cerré la pestaña huérfana 11 \/project\/\S+ \(no contestaba; nada en vuelo\) \(Claude, puente\)/), 'registro sin «Cerré la pestaña huérfana 11 …»: ' + (store.log || []).slice(-3).join(' | '));
     const p = await puente('pestanas');
     chequeo(p && p.ok && !(p.pestanas || []).some((x) => x.id === 11), 'la huérfana sigue en pestanas: ' + JSON.stringify(p).slice(0, 300));
     r = await puente('abrir', { cerrar_huerfanas: true });   // sin huérfanas: abre y no cierra nada
     chequeo(r && r.ok && !(r.cerradas || []).length && CERRADAS.length === 1, 'cerrar_huerfanas sin huérfanas: ' + JSON.stringify(r));
     sinRastros(JSON.stringify(r) + (store.log || []).join('\n'), 'huérfana');
-    return 'cerradas ' + CERRADAS.join() + ' · creadas ' + CREADAS.length;
+    return 'cerradas ' + CERRADAS.join() + ' · ventanas ' + VENTANAS.length;
   },
   async 'v2l-abrir-huerfana-vuelo'() {   // con algo EN VUELO la huérfana NO se cierra (abrir va igual, atrás); ventana:true con la cola corriendo = sin foco
-    TABS_EXTRA.push({ id: 11, windowId: 1, active: false, url: 'https://flow.google.com/project/' + CF.PROYECTO_MENTRA, title: 'Mentra Labs — Flow' });
+    // (0.7.2.24) la huérfana en OTRA ventana (la 3): la 7 sigue sola en su ventana propia y Empezar no muda nada
+    TABS_EXTRA.push({ id: 11, windowId: 3, active: false, url: 'https://flow.google.com/project/' + CF.PROYECTO_MENTRA, title: 'Mentra Labs — Flow' });
     CALLADAS.add(11);
     await cargar({ ugc: 2 });
     FLOW.alEnviar = (g) => (g === 1 ? { dura: 12000 } : null);
@@ -504,11 +535,102 @@ const E = {
     let r = await puente('abrir', { cerrar_huerfanas: true });
     chequeo(r && r.ok && r.al_frente === false && !(r.cerradas || []).length && !CERRADAS.length && /en vuelo/.test(r.no_cerre || ''), 'abrir + cerrar_huerfanas con algo en vuelo: ' + JSON.stringify(r).slice(0, 400));
     r = await puente('abrir', { ventana: true });
-    chequeo(r && r.ok && r.al_frente === false && VENTANAS.length === 1 && VENTANAS[0].focused === false, 'ventana con la cola corriendo (sin foco): ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
+    chequeo(r && r.ok && r.al_frente === false && VENTANAS.length === 2 && VENTANAS.every((v) => v.focused === false && v.url), 'ventana con la cola corriendo (sin foco): ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
     await hasta(() => estado() === 'terminado', 150e3, 'terminado');
     chequeo(!CERRADAS.length, 'se cerró la huérfana con algo en vuelo: ' + CERRADAS.join());
     verdadOk();
     return 'no cerré: «' + String((r && r.no_cerre) || '').slice(0, 60) + '» · ventanas ' + VENTANAS.length + ' · estado ' + estado();
+  },
+  // (0.7.2.24, Leandro 20-11 «que la pestaña de Flow sea en una ventana particular. NUNCA agarrar una ventana ya abierta») hay una
+  // ventana AJENA de Brave (la 1: la de Leandro, con su búsqueda, la 9) con la pestaña de Flow → no se toca (ni windows.update), se
+  // CREA una propia en el lugar del puente (ventanaObjetivo, DIP), sin foco; al Empezar la pestaña de la corrida se MUDA a una
+  // propia (con nada en vuelo); con algo en vuelo, NO se muda (lo dice)
+  async 'v2l-ventana-ajena'() {
+    const MENTRA = 'https://flow.google.com/project/' + CF.PROYECTO_MENTRA;
+    const vc = async () => (await SW.actual.ctx.foto()).ventana_corrida || {};
+    let v = await vc();
+    chequeo(v.windowId === 1 && v.propia === false && v.pestanas === 2, 'foto: la ventana de Leandro no se dice ajena: ' + JSON.stringify(v));
+    let r = await puente('abrir', {});
+    const o = VENTANAS[0] || {};
+    chequeo(r && r.ok && r.ventana_nueva === true && r.ventana === 50 && VENTANAS.length === 1 && o.url === MENTRA + '?hl=es' && o.focused === false && o.state === 'normal'
+      && o.left === 1173 && o.top === 0 && o.width === 754 && o.height === 1039, 'abrir con una ventana ajena: ' + JSON.stringify(r) + ' · ' + JSON.stringify(VENTANAS));
+    chequeo(!WUPD.length && !ENFOCADAS.length && !CREADAS.length, 'se tocó una ventana/pestaña existente: ' + JSON.stringify({ WUPD, ENFOCADAS, CREADAS }));
+    chequeo((store.ventanasPropias || []).some((x) => x.id === 50), 'la 50 no quedó anotada como propia: ' + JSON.stringify(store.ventanasPropias));
+    v = await vc();
+    chequeo(v.windowId === 50 && v.propia === true && v.pestanas === 1 && v.left === 1173 && v.width === 754, 'foto tras abrir: la de Cola Flow no es la propia nueva: ' + JSON.stringify(v));
+    // Leandro cierra la propia; Empezar con la pestaña de la corrida (la 7) en SU ventana → se muda a una propia nueva, sin foco
+    TABS_EXTRA.splice(TABS_EXTRA.findIndex((t) => t.id === 200), 1);
+    await cargar({ ugc: 1 });
+    FLOW.alEnviar = (g) => (g === 1 ? { dura: 12000 } : null);
+    await panel('empezar');
+    await hasta(() => ENVIOS.length >= 1, 40e3, '1 envío');
+    const m = VENTANAS[1] || {};
+    chequeo(VENTANAS.length === 2 && m.tabId === 7 && m.focused === false && m.state === 'normal' && m.left === 1173 && !m.url && TAB7_VENTANA === 51, 'Empezar no mudó la 7 a una propia: ' + JSON.stringify(VENTANAS) + ' · ventana de la 7 ' + TAB7_VENTANA);
+    chequeo(logTiene(/Mudé la pestaña 7 \S+ a una ventana propia \(51\)/), 'registro sin «Mudé la pestaña 7 … a una ventana propia (51)»: ' + (store.log || []).slice(-5).join(' | '));
+    chequeo(TABS_EXTRA.find((t) => t.id === 9).windowId === 1 && !WUPD.length, 'la ventana de Leandro cambió: ' + JSON.stringify({ WUPD, t9: TABS_EXTRA.find((t) => t.id === 9) }));
+    v = await vc();
+    chequeo(v.windowId === 51 && v.propia === true && v.pestanas === 1, 'foto tras mudar: ' + JSON.stringify(v));
+    const aPropia = (id) => vm.runInContext('self.ColaFlowControl.aPropia(' + Number(id) + ')', SW.actual.ctx);
+    chequeo((await aPropia(7)) === null && VENTANAS.length === 2, 'ya sola en su propia: aPropia no debía hacer nada: ' + JSON.stringify(VENTANAS.length));
+    TABS_EXTRA.push({ id: 13, windowId: 51, active: false, url: 'https://www.google.com/search?q=otra', title: 'otra' });   // alguien abre otra pestaña ahí
+    const no = await aPropia(7);
+    chequeo(typeof no === 'string' && /en vuelo/.test(no) && VENTANAS.length === 2, 'con algo en vuelo se mudó (o no lo dijo): ' + JSON.stringify(no) + ' · ' + VENTANAS.length);
+    await hasta(() => estado() === 'terminado', 150e3, 'terminado');
+    verdadOk();
+    return 'propia ' + o.left + ',' + o.top + ' ' + o.width + '×' + o.height + ' · mudó la 7 a ' + TAB7_VENTANA + ' · en vuelo: «' + String(no).slice(0, 50) + '»';
+  },
+  // (20-11, Leandro «esta reorganización que sea SOLO cuando debas generar en google flow con colaflow») las fotos REALES de cada
+  // fase de una corrida → MAQ_FOTOS (json); test_ventana_solo_corrida.py las clasifica con ventana_flow.corrida y las pasa al
+  // Fijador. Acá sólo que cada fase llegue y que la pausa pedida (panel y puente) sea la que corrida() reconoce (sin cartel,
+  // msg «En pausa (pedida)…»). El freno de cuenta: como frenaYSigue (escenarios_avisos.js): aviso → frenado → Leandro sigue.
+  async 'v2l-corrida-ventana'() {
+    const FOTOS = [];
+    const sacar = async (fase) => {
+      const f = await SW.actual.ctx.foto();
+      FOTOS.push({ fase, run: f.run || null, freno_cuenta: f.freno_cuenta || null, inusual: f.inusual || null, necesita_mano: f.necesita_mano || null, solo_panel: f.solo_panel || null });
+    };
+    const pedida = (que) => chequeo(estado() === 'pausa' && !run().cartel && /^En pausa \(pedida\)/.test(run().msg || ''), que + ': la pausa pedida no es «En pausa (pedida)…» sin cartel: ' + JSON.stringify(run()).slice(0, 300));
+    await sacar('antes');
+    await cargar({ ugc: 4, aLaVez: 1 });
+    await panel('empezar');
+    await hasta(() => estado() === 'corriendo' && ENVIOS.length >= 1, 40e3, 'corriendo');
+    await sacar('corriendo');
+    await panel('pausa');
+    await hasta(() => estado() === 'pausa', 10e3, 'pausa del panel');
+    pedida('panel');
+    await sacar('pausa_panel');
+    let r = await panel('seguir');
+    chequeo(r && r.ok, 'Seguir del panel: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'corriendo', 10e3, 'corriendo tras Seguir del panel');
+    await sacar('seguir');
+    r = await puente('pausa');
+    chequeo(r && r.ok, 'Pausa del puente: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'pausa', 10e3, 'pausa del puente');
+    pedida('puente');
+    await sacar('pausa_puente');
+    r = await puente('seguir');
+    chequeo(r && r.ok, 'Seguir del puente: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'corriendo', 10e3, 'corriendo tras Seguir del puente');
+    await sacar('seguir_puente');
+    const a = aviso('alertdialog', DESAFIO_TXT);
+    await hasta(() => estado() === 'frenado' && store.frenoCuenta, 15e3, 'freno de cuenta');
+    await sacar('freno_cuenta');
+    a.el.remove();
+    r = await panel('seguir');   // lo levanta Leandro, desde el panel
+    chequeo(r && r.ok, 'Seguir del panel tras el freno: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'terminado' && !store.frenoCuenta, 150e3, 'terminado');
+    await sacar('terminado');
+    verdadOk();
+    const n = ENVIOS.length;
+    await cargar({ ugc: 2, aLaVez: 1 });
+    await panel('empezar');
+    await hasta(() => estado() === 'corriendo' && ENVIOS.length > n, 40e3, 'corriendo (2.ª corrida)');
+    await sacar('empezar2');
+    await panel('frenar');
+    await hasta(() => estado() === 'frenado', 10e3, 'frenada');
+    await sacar('frenado');
+    if (process.env.MAQ_FOTOS) fs.writeFileSync(process.env.MAQ_FOTOS, JSON.stringify(FOTOS, null, 1), 'utf8');
+    return FOTOS.map((x) => x.fase + ':' + ((x.run || {}).estado || '-') + (x.freno_cuenta ? '+freno' : '')).join(' ');
   },
   async 'v2l-costo'() {   // costo ≠ 0 en la pestaña: f5 / enfocar de ESA pestaña no; mirar lo marca ⚠
     $('#costo').textContent = L.costo(20);
@@ -770,6 +892,11 @@ const E = {
   },
 };
 ANTES['v2l-modelo-cfg-viejo'] = () => { store.cfg.modeloVideo = 'Veo 3.1 - Fast'; };
+ANTES['v2l-ventana-ajena'] = () => {   // ninguna ventana propia; la 7 y la 9 en la ventana 1 de Leandro; el puente ya dio el lugar
+  store.ventanasPropias = [];
+  TABS_EXTRA[0].windowId = 1;
+  store.ventanaObjetivo = { left: 1173, top: 0, width: 754, height: 1039 };
+};
 
 (async () => {
   let resumen = '';
@@ -777,6 +904,7 @@ ANTES['v2l-modelo-cfg-viejo'] = () => { store.cfg.modeloVideo = 'Veo 3.1 - Fast'
     if (!E[MODO]) throw new Error('escenario desconocido: ' + MODO);
     CF = require(EXT + 'comun.js');
     store.cfg = { pausaAccion: [0, 0], pausaEnvio: [0, 0] };
+    store.ventanasPropias = [{ id: 1, t: 0 }];   // (0.7.2.24) la ventana 1 (la de la página, la 7) la abrió Cola Flow
     if (ANTES[MODO]) ANTES[MODO]();
     arrancarSW();
     nuevaInstancia();

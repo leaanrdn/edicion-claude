@@ -10,8 +10,8 @@
 //     vuelo lo dice el storage). mirar, captura y estado siguen andando.
 //     Claude NUNCA resuelve ni esquiva un desafío.
 //   · HUELLAS (SHA-256) de los archivos de la extensión en la foto: `puente_flow.py estado` avisa si Chrome corre otra carpeta.
-//   · (17-11, HERRAMIENTA I) `abrir` SIN url = el proyecto «Mentra Labs» · en una VENTANA nueva si se pide o si el perfil no tiene
-//     ninguna ventana normal · `cerrar_huerfanas`: tras abrir, cierra las pestañas de Flow cuyo content no contesta, SÓLO con
+//   · (17-11, HERRAMIENTA I) `abrir` SIN url = el proyecto «Mentra Labs» · (0.7.2.24, Leandro 20-11) SIEMPRE en una VENTANA PROPIA
+//     nueva, sin foco, en el lugar del puente; nunca una pestaña en una ventana ya abierta · `cerrar_huerfanas`: tras abrir, cierra las pestañas de Flow cuyo content no contesta, SÓLO con
 //     nada en vuelo y con la nueva contestando sin desafío. Con la extensión sin consultar, puente_control lanza Brave SÓLO con el perfil fijado a mano en
 //     navegador_flow.json (Leandro 17-11, opción A): nadie lee ni lista perfiles (regla 03-11 e, punto 7).
 (function (G) {
@@ -122,9 +122,46 @@
     const ya = (await flowTabs()).find((t) => CF.proyectoDe(t.url) === 'https://flow.google.com/project/' + id);
     return CF.urlFlow({ base: ya ? sinQuery(ya.url) : 'https://flow.google.com/', proyecto: id });
   }
-  // las ventanas normales del perfil · null = no sé (sin la API o falló): se abre pestaña, como siempre
-  async function ventanasNormales() {
-    try { const ws = await chrome.windows.getAll({ windowTypes: ['normal'] }); return Array.isArray(ws) ? ws : null; } catch (e) { return null; }
+  // ---- (0.7.2.24, Leandro 20-11 «que la pestaña de Flow sea en una ventana particular. NUNCA agarrar una ventana ya abierta»)
+  // VENTANAS PROPIAS = las que creó Cola Flow (abrir / aPropia), anotadas en storage `ventanasPropias` [{id, t}]; los id de Chrome no
+  // sobreviven a un reinicio de Brave (background.js las olvida en onStartup). Sólo ésas se ubican y se fijan (puente: ventana_flow.py)
+  const hayVentanas = () => !!(chrome.windows && chrome.windows.get && chrome.windows.create);
+  async function propias() {   // ids de las propias VIVAS, la más nueva primero (las cerradas se borran de la lista)
+    if (!hayVentanas()) return [];
+    const { ventanasPropias: vp } = await S.get('ventanasPropias');
+    if (!Array.isArray(vp) || !vp.length) return [];
+    const vivas = [];
+    for (const x of vp) if (x && Number.isInteger(x.id) && (await chrome.windows.get(x.id).catch(() => null))) vivas.push(x);
+    if (vivas.length !== vp.length) await S.set({ ventanasPropias: vivas });
+    return vivas.sort((a, b) => (b.t || 0) - (a.t || 0)).map((x) => x.id);
+  }
+  async function anotarPropia(id) {
+    const { ventanasPropias: vp } = await S.get('ventanasPropias');
+    await S.set({ ventanasPropias: [...(Array.isArray(vp) ? vp : []).filter((x) => x && x.id !== id), { id, t: Date.now() }].slice(-10) });
+  }
+  // dónde nace: el lugar que calcula el puente (ventana_flow.objetivo, DIP con los bordes invisibles; /api/pendientes →
+  // `ventanaObjetivo`). Con --ventana-fija no o sin dato: donde Chrome quiera ({}). state 'normal' sí se combina con bounds
+  async function limites() {
+    const { cfg = {}, ventanaObjetivo: o } = await S.get(['cfg', 'ventanaObjetivo']);
+    if ((cfg || {}).ventanaFija === false || !o || ![o.left, o.top, o.width, o.height].every(Number.isFinite) || o.width < 300 || o.height < 300) return {};
+    return { left: o.left, top: o.top, width: o.width, height: o.height };
+  }
+  // la pestaña de la corrida a una ventana PROPIA (Empezar / Seguir): si ya está sola en una propia, nada. Si no, SÓLO con nada en
+  // vuelo: chrome.windows.create({tabId}) la MUDA (mismo id, sin recargar; la ventana vieja queda con lo suyo, Chrome activa otra
+  // pestaña ahí), sin foco. Devuelve null (lista) o el motivo por el que no la mudó (va al registro)
+  async function aPropia(tabId) {
+    if (!hayVentanas()) return null;
+    const t = await chrome.tabs.get(tabId).catch(() => null);
+    if (!t || !ES_FLOW(t.url)) return null;
+    if ((await propias()).includes(t.windowId) && (await chrome.tabs.query({ windowId: t.windowId })).length === 1) return null;
+    const m = [...(await ocupadoAhora())];
+    const { run } = await S.get('run');
+    if (run && CF.corriendo(run) && !m.length) m.push('la corrida está ' + run.estado);
+    if (m.length) return 'no mudé ' + nombre(t) + ' a una ventana propia: hay algo en vuelo — ' + [...new Set(m)].join(' · ').slice(0, 300);
+    const w = await chrome.windows.create({ tabId: t.id, focused: false, type: 'normal', state: 'normal', ...(await limites()) });
+    await anotarPropia(w.id);
+    await registrar('Mudé ' + nombre(t) + ' a una ventana propia (' + w.id + ') (Claude)');
+    return null;
   }
   // (17-11) «abrir una nueva y cerrar la huérfana» (Leandro: SÓLO con nada en vuelo). Huérfana = pestaña de Flow cuyo content no
   // contesta (tras recargar la extensión): no se la puede mirar ni le llega una orden. Se cierra recién cuando la NUEVA contesta sin
@@ -253,18 +290,18 @@
         if (!u || u.protocol !== 'https:' || u.hostname !== 'flow.google.com' || u.username || u.password || u.port) return { ok: false, error: 'Sólo abro https://flow.google.com/… (otro host, http, puerto o usuario: no)' };
         const tr = await traba([]);
         if (typeof tr === 'string') return { ok: false, error: 'No abro: ' + tr, traba: true };
-        const { run } = await S.get('run');
-        const alFrente = !(run && CF.corriendo(run)) || !!d.forzar;   // con la cola corriendo, atrás (no le saco el frente)
-        // (17-11) VENTANA nueva: pedida, o el perfil no tiene ninguna normal (una pestaña no tendría dónde ir)
-        const enVentana = !!d.ventana || ((await ventanasNormales()) || [1]).length === 0;
+        // (0.7.2.24, Leandro 20-11 «ventana particular · NUNCA agarrar una ventana ya abierta · nunca robar el foco») SIEMPRE una
+        // ventana PROPIA nueva (d.ventana queda por compatibilidad), en el lugar del puente, SIN foco: al frente sólo con --forzar
+        const alFrente = !!d.forzar;
         let t2 = null;
         let w = null;
-        if (enVentana) {
-          w = await chrome.windows.create({ url: u.href, focused: alFrente, type: 'normal' });
+        if (hayVentanas()) {
+          w = await chrome.windows.create({ url: u.href, focused: alFrente, type: 'normal', state: 'normal', ...(await limites()) });
           t2 = (w && w.tabs && w.tabs[0]) || null;
-        } else t2 = await chrome.tabs.create({ url: u.href, active: alFrente });
-        await registrar('Abrí ' + u.origin + u.pathname + (enVentana ? ' en una ventana nueva' : '') + (alFrente ? '' : ' en segundo plano (la cola corre)') + ' (Claude, puente)');
-        const res = { ok: true, pestana: t2 && t2.id, ruta: u.origin + u.pathname, al_frente: alFrente, ...(enVentana ? { ventana_nueva: true, ventana: w && w.id } : {}), ...nota(tr) };
+          if (w && Number.isInteger(w.id)) await anotarPropia(w.id);
+        } else t2 = await chrome.tabs.create({ url: u.href, active: alFrente });   // sin la API de ventanas (no pasa en Brave)
+        await registrar('Abrí ' + u.origin + u.pathname + (w ? ' en una ventana propia nueva' : '') + (alFrente ? ' (al frente)' : ' (sin foco)') + ' (Claude, puente)');
+        const res = { ok: true, pestana: t2 && t2.id, ruta: u.origin + u.pathname, al_frente: alFrente, ...(w ? { ventana_nueva: true, ventana: w.id } : {}), ...nota(tr) };
         return d.cerrar_huerfanas ? { ...res, ...(await cerrarHuerfanas(tr, t2 && t2.id)) } : res;
       }
       default:
@@ -293,5 +330,6 @@
     return { archivos };
   }
 
-  G.ColaFlowControl = Object.freeze({ ACCIONES, ejecutar, foto, traba });   // (0.6.1 F3) traba: también la usa `recargar` (background.js)
+  // (0.6.1 F3) traba: también la usa `recargar` · (0.7.2.24) aPropia (Empezar / Seguir) y propias (pestana, ventanaCorrida): background.js
+  G.ColaFlowControl = Object.freeze({ ACCIONES, ejecutar, foto, traba, aPropia, propias });
 })(typeof self !== 'undefined' ? self : globalThis);

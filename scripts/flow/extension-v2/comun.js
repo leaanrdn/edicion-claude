@@ -988,6 +988,9 @@
     }
     if (o.olvidar_proyecto !== undefined) { const e = String(o.olvidar_proyecto || '').trim().toLowerCase(); if (cfg.proyectos) delete cfg.proyectos[e]; }
     if (o.pieza !== undefined) cfg.filtroPieza = String(o.pieza || '');
+    // (0.7.2.23/24, Leandro 20-11) la ventana PROPIA de Flow SIEMPRE arriba, a la derecha 1/3 + 100 px (sí por defecto): la ubica el PUENTE
+    // (ventana_flow.py, user32 sin activar); acá sólo vive el interruptor. Se cambia también con la corrida viva (no está en `toca`)
+    if (o.ventana_fija !== undefined) { if (typeof o.ventana_fija !== 'boolean') return { ok: false, error: 'ventana_fija: true o false' }; cfg.ventanaFija = o.ventana_fija; }
     await S.set({ cfg });
     return { ok: true, cfg };
   };

@@ -23,7 +23,9 @@ function alarma() {
   chrome.alarms.get('puente').then((a) => { if (!a) chrome.alarms.create('puente', { periodInMinutes: 0.5 }); }).catch(() => {});
 }
 chrome.runtime.onInstalled.addListener(() => { panelAlClic(); alarma(); });
-chrome.runtime.onStartup.addListener(() => { panelAlClic(); alarma(); });
+// (0.7.2.24) los id de ventana no sobreviven a un reinicio de Brave: las ventanasPropias anotadas se olvidan (una vieja podría
+// coincidir con una ventana de Leandro)
+chrome.runtime.onStartup.addListener(() => { panelAlClic(); alarma(); S.remove('ventanasPropias').catch(() => {}); });
 panelAlClic();
 alarma();
 
@@ -430,6 +432,11 @@ async function tickPuente() {
     if (r.status !== 200) throw new Error('HTTP ' + r.status);
     if ((await S.get('otraInstancia')).otraInstancia) await S.remove('otraInstancia');
     await marcarPuente(true);
+    // (0.7.2.24) dónde nace la ventana PROPIA (DIP; null = --ventana-fija no): lo calcula el puente (ventana_flow.objetivo)
+    if (r.d && 'ventana_objetivo' in r.d) {
+      const { ventanaObjetivo: vo } = await S.get('ventanaObjetivo');
+      if (JSON.stringify(vo || null) !== JSON.stringify(r.d.ventana_objetivo || null)) await S.set({ ventanaObjetivo: r.d.ventana_objetivo || null });
+    }
     const tareas = r.d.tareas || [];
     for (const t of tareas) {   // (0.7.2.20) sin await: ninguna tarea traba el sondeo (ver RAPIDAS)
       if (RAPIDAS.has(t.accion)) correrTarea(t);
@@ -473,12 +480,19 @@ async function pestana(conInicio) {   // (0.7.2 T7) conInicio: Empezar / Seguir 
     const t = await chrome.tabs.get(run.tabId).catch(() => null);
     if (t) return t.id;
   }
+  // (0.7.2.24, Leandro 20-11 «ventana particular») primero la de una ventana PROPIA de Cola Flow (la más nueva; su activa)
+  const pv = self.ColaFlowControl && self.ColaFlowControl.propias ? await self.ColaFlowControl.propias() : [];
+  const enPropia = (ts) => { for (const w of pv) { const x = ts.filter((t) => t.windowId === w); if (x.length) return (x.find((t) => t.active) || x[0]).id; } return null; };
   const flows = await chrome.tabs.query({ url: CF.URLS_PROYECTO });   // (0.7.0) también /u/N/project/<id>
+  const fp = enPropia(flows);
+  if (fp != null) return fp;
   if (flows.length === 1) return flows[0].id;
   const act = flows.find((t) => t.active);
   if (act || flows.length || !conInicio) return act ? act.id : null;
   // (0.7.2 T7) sin pestaña de proyecto: la del INICIO de Flow (la lista de proyectos), donde Empezar busca «MentraLabs»
   const inicio = (await chrome.tabs.query({ url: 'https://flow.google.com/*' })).filter((t) => /^https:\/\/flow\.google\.com\/(u\/\d+\/?)?([?#]|$)/.test(t.url || ''));
+  const ip = enPropia(inicio);
+  if (ip != null) return ip;
   if (inicio.length === 1) return inicio[0].id;
   const ia = inicio.find((t) => t.active);
   return ia ? ia.id : null;
@@ -664,6 +678,12 @@ async function ejecutar(t) {
         if (t.accion === 'frenar') { const { run = {} } = await S.get('run'); await S.set({ run: { ...run, estado: 'frenado', msg: '' } }); return { ok: true }; }
         return { ok: false, error: 'No hay una pestaña de Flow abierta (abrí el proyecto y dejala al frente)' };
       }
+      // (0.7.2.24, Leandro 20-11 «ventana particular · NUNCA agarrar una ventana ya abierta») la corrida en una ventana PROPIA: si su
+      // pestaña está en otra (la de Leandro, o la propia con más pestañas), se MUDA a una nueva, sin foco, SÓLO con nada en vuelo
+      if (['empezar', 'seguir'].includes(t.accion) && self.ColaFlowControl && self.ColaFlowControl.aPropia) {
+        const no = await self.ColaFlowControl.aPropia(tab).catch((e) => 'no mudé la pestaña a una ventana propia: ' + String((e && e.message) || e).slice(0, 120));
+        if (no) await CF.anotar(S, '🪟 ' + no + ' (el puente no la fija: queda donde está)');
+      }
       const r = await aTab(tab, { tipo: t.accion, item: d.item, n: d.n, origen, ...(t.accion === 'elegir' && d.de_leandro === true ? { de_leandro: true } : {}), ...(['empezar', 'seguir'].includes(t.accion) && origen !== 'panel' && d.lo_pidio_leandro === true ? { lo_pidio_leandro: true } : {}) });
       if ((t.accion === 'pausa' || t.accion === 'frenar') && r && !r.ok && (r.sinContent || r.cargando)) return (await ordenEnNavegacion(tab, t.accion, origen)) || r;
       return r;
@@ -681,6 +701,25 @@ function dudosoDe(p) {
   const c = p.g_vid && p.g_vid.clic && !p.g_vid.llegada ? 'g_vid' : p.g_img && p.g_img.clic && !p.g_img.llegada ? 'g_img' : p.g_vid ? 'g_vid' : p.g_img ? 'g_img' : null;
   const g = c ? p[c] : {};
   return { tipo: c ? (c === 'g_img' ? 'imagen' : 'video') : null, desde: g.clic || null, motivo: p.error || null, avisado: g.avisado || null };
+}
+// (0.7.2.23, Leandro 20-11 «la ventana de google Flow SIEMPRE adelante de todo … 1/3 … del lado derecho») QUÉ ventana es la de
+// Cola Flow: la de la pestaña que usa (run.tabId, o la que usaría sin corrida: pestana(true)). Sólo la DICE (bounds en DIP, como
+// chrome.windows; estado; título de la pestaña activa para desempatar): el puente (ventana_flow.py) la busca entre las de Brave por
+// este lugar y la ubica + fija con user32 SIN activarla. Acá no se mueve: chrome.windows.update con state restaura con SC_RESTORE (activa).
+// (0.7.2.24, Leandro 20-11 «NUNCA agarrar una ventana ya abierta») + si es PROPIA (la creó Cola Flow) y cuántas pestañas tiene: el
+// puente fija SÓLO una propia con 1 pestaña; de otra no manda el lugar (no hay nada que buscar: no se toca)
+async function ventanaCorrida() {
+  try {
+    const id = await pestana(true);
+    if (id == null) return null;
+    const t = await chrome.tabs.get(id);
+    const w = await chrome.windows.get(t.windowId);
+    const ts = await chrome.tabs.query({ windowId: t.windowId });
+    const act = ts.find((x) => x.active);
+    const propia = (self.ColaFlowControl && self.ColaFlowControl.propias ? await self.ColaFlowControl.propias() : []).includes(w.id);
+    return { windowId: w.id, tabId: t.id, state: w.state, focused: !!w.focused, propia, pestanas: ts.length,
+      ...(propia ? { left: w.left, top: w.top, width: w.width, height: w.height, titulo: String((act && act.title) || '').slice(0, 120) } : {}) };
+  } catch (e) { return null; }
 }
 async function foto() {
   const todo = await S.get(['cola', 'prog', 'run', 'log', 'cfg', 'opciones', 'resumen', 'puente', 'frenoCuenta', 'claudeElige', 'cuentas', 'otraInstancia', 'inuRun', ...CF.CLAVES_OCUPADO]);
@@ -727,7 +766,9 @@ async function foto() {
     run: { ...run, cortado: ['corriendo', 'espera'].includes(run.estado) && !CF.vivo(run) },
     // (0.7.1 parte B) bajarVideos PRENDIDO por defecto (regla 03-11) · modeloVideo = el PREFERIDO (sale el más barato que cumple)
     cfg: { aLaVez: cfg.aLaVez || null, pausaEnvio: cfg.pausaEnvio || null, pausaAccion: cfg.pausaAccion || null, modeloImagen: cfg.modeloImagen || null, modeloVideo: CF.MODELO_VIDEO, producto: cfg.producto || 'auto', avisos: cfg.avisos !== false, bajarVideos: cfg.bajarVideos !== false,
-      resolucionMinima: cfg.resolucionMinima || '360p', cuentas: CF.cuentasDe(cfg).map(CF.usuario) },
+      resolucionMinima: cfg.resolucionMinima || '360p', cuentas: CF.cuentasDe(cfg).map(CF.usuario), ventanaFija: cfg.ventanaFija !== false },
+    // (0.7.2.23/24) cuál es la ventana de Cola Flow (el puente la busca por este lugar y la fija a la derecha, 1/3 + 100 px, si es PROPIA)
+    ventana_corrida: await ventanaCorrida(),
     cuenta: run.cuenta ? CF.usuario(run.cuenta) : null, cuentas: listaCuentas,
     instancia: String(await instancia()).slice(0, 8), otra_instancia: otra || null,
     items, opciones: opciones || null,
@@ -781,7 +822,7 @@ async function insignia() {
   } catch (e) { /* sin ícono no se rompe nada */ }
 }
 insignia();
-const INTERNAS = new Set(['puente', 'puenteClave', 'nombres', 'bajadas', 'ugcImagen', 'borrador', 'productoSubido', 'navegacion', 'instanciaId', 'otraInstancia']);
+const INTERNAS = new Set(['puente', 'puenteClave', 'nombres', 'bajadas', 'ugcImagen', 'borrador', 'productoSubido', 'navegacion', 'instanciaId', 'otraInstancia', 'ventanaObjetivo', 'ventanasPropias']);   // (0.7.2.24) + las 2 de la ventana propia
 chrome.storage.onChanged.addListener((ch, area) => {
   if (area === 'local' && (ch.run || ch.frenoCuenta)) { insignia(); cuidarDescarte(); }   // (0.7.2.13) + autoDiscardable
   if (area === 'local' && Object.keys(ch).some((k) => !INTERNAS.has(k))) { sucio = true; empujarPronto(); }
