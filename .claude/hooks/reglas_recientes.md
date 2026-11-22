@@ -643,3 +643,4 @@
 - (20-11) (20-11) Ventana de Flow adelante (+ franja) SÓLO mientras Cola Flow genera; sin corrida, suelta. A la derecha 1/3 + 100 px, en VENTANA PROPIA (nunca una ya abierta) → lo hace Cola Flow (`ajustes --ventana-fija si`), nunca a mano → BLOQUES-Y-GENERACION
 - (21-11) 21-11: FOUNDER cuerpo compartido = SIN texto dinámico (sub básico + cartel estático, una sola A por completo) · énfasis que sigue la voz fuera de eso = dinámico puntual con --eventual desde la ficha.
 - (22-11) 22-11: HERRAMIENTA (scripts, extensiones, visuales con código) = Opus 5.5 effort HIGH, nunca xhigh/max.
+- (22-11) (22-11) TODA pieza = UNA idea específica dentro del nicho, nunca el tema general («¿qué UNA cosa recuerda?»); texto del cliente general → avisar a Leandro con la idea propuesta antes de producir → GUION-Y-COPY
