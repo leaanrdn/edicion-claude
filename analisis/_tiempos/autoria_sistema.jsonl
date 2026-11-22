@@ -724,3 +724,5 @@
 {"ts": "2026-11-20 16:22:14", "quien": "agente", "agent_id": "a2f6e49735be29e1d", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_ventana_solo_corrida.py", "tool": "Edit", "resultado": "permitido"}
 {"ts": "2026-11-20 16:22:22", "quien": "agente", "agent_id": "a2f6e49735be29e1d", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_ventana_solo_corrida.py", "tool": "Edit", "resultado": "permitido"}
 {"ts": "2026-11-20 16:28:17", "quien": "agente", "agent_id": "a2f6e49735be29e1d", "archivo": "c:/users/user/downloads/edicionclaude/.claude/hooks/reglas_recientes.md", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-22 03:23:43", "quien": "coordinador", "agent_id": "", "archivo": "c:/users/user/downloads/edicionclaude/.claude/agents/herramienta-max.md", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-22 03:23:44", "quien": "coordinador", "agent_id": "", "archivo": "c:/users/user/downloads/edicionclaude/.claude/agents/herramienta-max.md", "tool": "Edit", "resultado": "permitido"}
