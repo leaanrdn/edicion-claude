@@ -12,8 +12,8 @@ Repos (PRIVADOS, cuenta leaanrdn):
      (24-10, Leandro eligió «a»: el repo 1 los ignora por *.mp4/*.jpg). Repo bare ~/.edicion-recursos.git sobre
      Downloads/EdicionClaude; info/exclude = «/*» y se agrega con `add -f` sólo RECURSOS. Recurso nuevo con media →
      su carpeta va a RECURSOS (ningún archivo > 100 MB: GitHub lo rechaza).
-  4. leaanrdn/segundo-cerebro = Documents/SEGUNDO-CEREBRO (21-11: el segundo cerebro de Leandro, notas markdown que
-     muestra Baalda; skill `cerebro`). Repo bare ~/.segundo-cerebro.git afuera para que no haya un .git adentro que
+  4. leaanrdn/segundo-cerebro = «Documents/Baalda Vaults/lean» (21-11: el segundo cerebro de Leandro, notas markdown
+     que muestra Baalda; skill `cerebro`; la ruta tiene un espacio: va como un solo argumento de la lista). Repo bare ~/.segundo-cerebro.git afuera para que no haya un .git adentro que
      Baalda indexe; info/exclude saca `.context/` (índice de Baalda), `*.sqlite*` y `cerebro.log`.
 Cuándo: al cerrar cada sesión (hook SessionEnd `.claude/hooks/respaldo_github.py`) y ANTES de cada cambio al motor
 (reemplaza las copias a mano de `_backup-motor/`). Si otra sesión está commiteando (index.lock), se saltea sin error.
@@ -29,7 +29,7 @@ from pathlib import Path
 
 HOME = Path.home()
 EDIC = Path(__file__).resolve().parents[2]
-CEREBRO = HOME / "Documents" / "SEGUNDO-CEREBRO"
+CEREBRO = HOME / "Documents" / "Baalda Vaults" / "lean"
 RECURSOS = ["analisis/refs-edicion-2026-10-23"]
 REPOS = [  # (nombre, git, add, lock)
     ("edicion-claude", ["git", "-C", str(EDIC)], ["add", "-A"], EDIC / ".git" / "index.lock"),
