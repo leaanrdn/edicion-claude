@@ -72,7 +72,7 @@
 - **Mentra Labs** (gotero sublingual, tinnitus 30+) · **Zilvora** (auriculares traductores IA) · **MimoPet** (saco-cama para gatos). Hechos: `/marcas`. No inventar datos.
 - Skills: `/marcas` · `/estructura-guion-lalanne` · `ugc-hook-generator` · `ugc-microsegmentacion` · `/prompteo` · `/edicion-aroll` · `/ugc-broll-ad` · `/croma-pip` · `/composicion` · `/ritmo` · `/subtitulos-lumina` · `/analizar-anuncio` · `meta-ad-analyzer` (alias viejos: `reglas/SISTEMA-Y-PROTOCOLO.md`).
 - Una tanda = `guiones/H<NN>/` (nombre = su H de Gonza, 16-10; viejas `R<NN>-<DIA>`; resolvedor `scripts/comun/tanda_nombre.py`) · clips y proyectos `Downloads/<PROYECTO>/adN/` · PDF de presentación a `Downloads/` con su `.md` gemelo · tandas cerradas: se borran sólo los MEDIOS, queda el texto, con OK de Leandro por tanda (AJUSTADO 24-10; re-editar = bajar del Drive).
-- Mapas: `ARQUITECTURA.md` · `SISTEMA.md` · `TOOLING.md` · `scripts/_RECETAS.md` · `RENOVACIONES-ESTADO.md` · `FEEDBACK-GONZA.md` · `MENTRA-METRICAS.md` · grafo de código: MCP `codebase-memory`.
+- Mapas: `ARQUITECTURA.md` · `SISTEMA.md` · `TOOLING.md` · `scripts/_RECETAS.md` · `RENOVACIONES-ESTADO.md` · `FEEDBACK-GONZA.md` · `MENTRA-METRICAS.md` · grafo: MCP `graphify` (bóveda+memoria+repo; `~/.claude/skills/cerebro/grafo.py`) · código también MCP `codebase-memory`.
 
 # Compact instructions
 Resumen CORTO (28-10, Leandro): ruta de la cola `_SIGUIENTE-SESION.md` + el paso en curso · respuestas de Leandro con su hora y las preguntas abiertas · agentes/workflows vivos (id, pieza, rama) · archivos tocados sin commitear · rojos abiertos. Nada de salidas de herramientas, logs ni contenido de archivos: lo que está en disco se relee.
