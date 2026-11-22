@@ -1,0 +1,36 @@
+# graphify (22-11, Leandro: «reemplazá la bóveda con graphify», grafo sobre TODO)
+# El CÓDIGO entra entero (AST local, gratis). Los DOCS pasan por Gemini (lectura semántica):
+# acá se dejan afuera los ~58 MB de markdown histórico/medios que no valen la lectura.
+# Constructor: ~/.claude/skills/cerebro/grafo.py (no correr `graphify extract` a mano).
+
+# históricos, respaldos y copias
+_viejos/
+**/_viejos/
+_archivo/
+**/_archivo/
+_backup-motor/
+_respaldo-downloads*/
+_recursos-xception/
+skills-claude-app/
+IMPREVISTOS-ARCHIVO.md
+
+# material de tandas y análisis (texto de producción, no del sistema)
+guiones/
+analisis/
+
+# salidas y logs
+graphify-out/
+**/_logs/
+**/__pycache__/
+*.jsonl
+*.log
+
+# docs sueltos de scripts (lo vigente es scripts/_RECETAS.md)
+scripts/**/*.md
+!scripts/_RECETAS.md
+scripts/**/*.txt
+scripts/**/*.html
+
+# texto plano / html sueltos
+*.txt
+*.html

@@ -80,3 +80,6 @@ remotion/public/
 .gemini_key*
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+
+# graphify (22-11): el grafo se regenera, no va a git
+graphify-out/
