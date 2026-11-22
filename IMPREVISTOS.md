@@ -19,6 +19,10 @@ mueve sola (≥ 7 días; `diagnostico_rojo`/`recetas` la siguen viendo). Qué ar
 ⚠ **Este doc NO se carga en cada request** (a diferencia de `CLAUDE.md`, que son ~38k tokens que
 viajan 2.700 veces por sesión). Se BUSCA, no se abre entero: abierto entero cuesta caro (medido 28-09: 42 k tokens antes de la poda).
 
+| (22-11, COORDINADOR · graphify) `graphify` (instalado con uv) muere al arrancar con «OPENSSL_Applink» / error de OpenSSL | la variable de entorno `SSLKEYLOGFILE` (la deja el antivirus/inspección HTTPS) tira el OpenSSL que trae uv; mismo síntoma que RVC | quitar `SSLKEYLOGFILE` del env del subproceso (`grafo.py` ya hace `env.pop`); a mano: `env -u SSLKEYLOGFILE graphify …` | `~/.claude/skills/cerebro/grafo.py` | — | ✅ 22-11 |
+| (22-11, COORDINADOR · graphify) `graphify extract --backend gemini` da 402 en todas las claves | su modelo por defecto `gemini-3-flash-preview` cobra (créditos prepagos agotados), no es cuota | pasar `--model gemini-3.8-flash` (el MEDIDO de `scripts/comun/gemini.py`); `grafo.py` lo fija en `MODELO` (env `GRAPHIFY_GEMINI_MODEL` lo cambia) | `grafo.py` | — | ✅ 22-11 |
+| (22-11, COORDINADOR · graphify) Armar la memoria/docs por Gemini: 429 en 32/34 tandas, la 5.ª clave 403; quedan 41/623 notas | `--max-concurrency 2` vacía el tope gratis diario (~20 pedidos/modelo/clave) de las 5 claves en minutos | `grafo.py` corre con `--max-concurrency 1` y rota claves; es incremental: si el día ya gastó la cuota, NO insistir, re-correr `grafo.py --armar memoria` al día siguiente (sigue donde quedó). Si vuelve el 429 con cuota nueva → modelo local | `grafo.py` | — | ⏳ |
+
 ⛔ **Regla que ordena todas las demás:** *un resultado que cambia al mover un parámetro de
 detección es un bug del instrumento, no un hallazgo.* Antes de explicar un número raro,
 **verificá que lo estás midiendo bien**. Medido: tres conteos distintos del mismo b-roll (3, 14,
