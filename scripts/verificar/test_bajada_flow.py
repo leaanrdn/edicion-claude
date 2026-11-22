@@ -127,6 +127,12 @@ with tempfile.TemporaryDirectory() as td:
     rc, out = correr(["HTEST", "ad5", "b2", "--dia", dia])
     chk("5. el siguiente llamado se lleva el que quedó", rc == 0 and not p2.exists() and (a / "ad5-b2-1.mp4").exists())
 
+    # 5b. (22-11) la bajada en 1080p de la Flow nueva se llama `<Palabras>_<8 hex>_1080p.mp4` (medido: Man_describing_gout_pain_4556f33d_1080p.mp4)
+    p3 = flow_mp4(dl, "Man_describing_gout_pain_4556f33d_1080p.mp4")
+    rc, out = correr(["HTEST", "ad5", "B7", "--dia", dia, "--espera", "0.4"])
+    chk("5b. el mp4 de Flow en 1080p (sufijo _1080p) también es candidato", rc == 0 and not p3.exists() and (b / "ad5-B7.mp4").exists(),
+        f"(rc {rc} · {out.strip()[:90]})")
+
     # 6. demasiados candidatos → exit 2 sin mover
     antes = todos(dl)
     raros = [flow_mp4(dl, f"Stray_clip_{i}{i}{i}{i}abcd.mp4") for i in range(4)]

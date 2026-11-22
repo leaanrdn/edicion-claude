@@ -102,6 +102,10 @@
   "descarga_calidad_imagen_regex": "original|1k|2k",
   "descarga_calidad_video_regex_sustitutos": ["720p"],
   "descarga_excluir_regex": "punto|credito|gif|actualizar",
+  "descarga_video_preferida_regex": "(^|\\s)1080p\\b",
+  "descarga_video_sin_preferida": "pausa",
+  "timeout_descarga_mejorada_s": 270,
+  "_nota_descarga_1080p": "0.7.2.25 (Leandro 22-11: «que se descargue el 1080p y no en 720»): el VIDEO baja en la 1080p del submenú (es «1080p Resolución mejorada», es-419 «1080p Reescalado»). Flow la reescala al pedirla (aviso «Mejorando la resolución del vídeo…»; medido 22-11 Veo 3.1 - Lite [Lower Priority] 8 s: ~42 s, 0 puntos) y baja <Título>_<8 hex>_1080p.mp4. Se espera timeout_descarga_mejorada_s (270 < los 5 min de vida del nombre en el SW). La 1080p que COBRA (Omni 1.2 Flash 12 s: «· 2 créditos»), gris/«Actualizar» o ausente → PAUSA con lo que se vio, nunca la 720p en silencio. descarga_video_sin_preferida = \"original\" baja el original de siempre (las reglas de abajo) con un ⚠ en el registro. Imagen: sin cambio.",
   "_nota_descarga": "0.7.0: la calidad = el original (720p / original|1k|2k); si no está, los sustitutos; si tampoco, la resolución más alta; siempre sin costo ni GIF. Si el submenú no trae ninguna → pausa con lo que se vio. 05-11 (REAL, lang es, video 360p): «270p GIF animado · 360p Tamaño original · 720p Resolución mejorada» con la 720p GRIS + botón «Actualizar» → el original del video es «Tamaño original» (720p queda de sustituto) y nunca una opción deshabilitada ni con «Actualizar».",
   "favorito_menu_regex": "^(\\S+ )?marcar como favorito$",
   "favorito_menu_regex_sustitutos": ["^(\\S+ )?agregar a favoritos$"],
@@ -131,7 +135,7 @@
   "tarjeta_video": {"css": "flow-video-tile", "titulo": "primer [aria-label] del contenedor que no sea favorito/petición/opciones", "id": "no expuesto en el DOM (sale en flow-content.google/video/<uuid> al descargar)"},
   "favorito": {"si": "button[aria-label=\"Eliminar favorito\"]", "no": "button[aria-label=\"Marcar como favorito\"]", "si_sustitutos": ["button[aria-label=\"Quitar de favoritos\"]"], "no_sustitutos": ["button[aria-label=\"Agregar a Favoritos\"]"]},
   "menu_tarjeta": {"css": "button[aria-label=\"Más opciones\"]", "items": "[role=menuitem]", "js": true},
-  "descargar": {"item": "Descargar", "calidad": "720p Tamaño original", "js": true, "renombrar": "parche HTMLAnchorElement.prototype.click → this.download = <id>__vK.mp4", "item_sustitutos": ["Descargar ▸ (es-419: submenú en cascada, sin ver)"], "nunca": "el «Descargar» de flow-batch-info (baja el lote, sin menú)"},
+  "descargar": {"item": "Descargar", "calidad": "1080p Resolución mejorada (es-419 «1080p Reescalado»; 22-11, antes «720p Tamaño original»)", "js": true, "renombrar": "parche HTMLAnchorElement.prototype.click → this.download = <id>__vK.mp4", "item_sustitutos": ["Descargar ▸ (es-419: submenú en cascada, sin ver)"], "nunca": "el «Descargar» de flow-batch-info (baja el lote, sin menú)"},
   "progreso": {"regex": "\\b\\d{1,3} ?%"},
   "subir": {"metodo": "DragEvent drop sintético con File (fetch a servir_cors)"}
  }

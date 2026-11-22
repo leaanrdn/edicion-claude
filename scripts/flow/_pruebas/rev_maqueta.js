@@ -260,7 +260,7 @@ function menuTarjeta(tile) {
     $('#mt').hidden = true;
   });
   $('#de').addEventListener('click', () => {
-    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : '<div role="menuitem">720p Tamaño original</div>';
+    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : V.calidadesVideo().map((q) => '<div role="menuitem">' + q + '</div>').join('');   // (22-11) el submenú REAL de hoy (con la 1080p)
     $('#mt').querySelectorAll('[role=menuitem]').forEach((q) => q.addEventListener('click', () => {
       $('#mt').hidden = true;
       const k = claveDeSrc(img ? img.src : vid && vid.getAttribute('src'));

@@ -41,7 +41,7 @@ const L = V.L;
 const EXT = path.join(__dirname, '..', 'extension-v2') + path.sep;
 const PUENTE = path.join(__dirname, '..', 'puente_flow.py');
 const MODO = process.argv[2] || 'paralelo';
-const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'iniciar', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'panel-abierto', 'cola-v2', 'cola-v2-falta', 'cola-v2-inicio', 'cola-v2-caja', 'cola-v2-419', 'cola-v2-angosto', 'cola-v2-tarjeta', 'cola-v2-mano', 'cola-v2-ren'];   // (0.7.2.20) cola-v2-mano: la mano + el puente (deadlock 15-11) · cola-v2-ren: el ✓ no guarda y el renombre sube la tarjeta   // (14-11) cola-v2-419/-angosto/-tarjeta: las 3 puertas al «sin sonido» · (0.7.2.18, captura 13-11) cola-v2-inicio: «Inicio» por su nombre EXACTO (la búsqueda es por pedazo) · (13-11 23:10) cola-v2-caja: la memoria de la caja
+const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'iniciar', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'panel-abierto', 'cola-v2', 'cola-v2-falta', 'cola-v2-inicio', 'cola-v2-caja', 'cola-v2-419', 'cola-v2-angosto', 'cola-v2-tarjeta', 'cola-v2-mano', 'cola-v2-ren', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080'];   // (0.7.2.25, Leandro 22-11 «1080p y no 720») descarga-1080-*: la 1080p que cobra / gris → pausa · la que tarda (Flow la reescala) → se espera · descarga-sin-1080: con descarga_video_sin_preferida = original, el original + ⚠   // (0.7.2.20) cola-v2-mano: la mano + el puente (deadlock 15-11) · cola-v2-ren: el ✓ no guarda y el renombre sube la tarjeta   // (14-11) cola-v2-419/-angosto/-tarjeta: las 3 puertas al «sin sonido» · (0.7.2.18, captura 13-11) cola-v2-inicio: «Inicio» por su nombre EXACTO (la búsqueda es por pedazo) · (13-11 23:10) cola-v2-caja: la memoria de la caja
 // (0.7.2.18) cola-v2 (la cola del doc: adjuntos por nombre, renombrar, Iniciar, ×2/×1, pizarra Omni, sin sonido, ritmo, nombres de bajada) y cola-v2-falta (el adjunto que no está: mano, sin subir) · (0.7.2.17) cuenta-fuera (A1) y panel-abierto (A4) · (0.6.1 v2q) cola-en-flow: «bajar videos» apagado (0.7.1: a mano; viene prendido) · (0.7.0) los 5 del final · (0.7.2.16) caja-lenta y caja-trunca: la revisión del prompt
 
 if (MODO === 'todos') {
@@ -63,8 +63,8 @@ if (MODO === 'todos') {
 
 const REHACE = MODO.startsWith('rehace');
 const REUT = MODO === 'rehace' || MODO === 'paralelo';
-const CORTOS = ['error', 'costo', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'cuenta-fuera', 'panel-abierto'];   // (0.7.0) un b-roll + un UGC
-const PAUSA = ['descarga-nada', 'sin-modelo', 'caja-trunca', 'caja-error', 'cuenta-fuera'].includes(MODO);   // (0.7.2.17 A5: b-roll 8 s, Leandro/procedimiento 10-11) sin-4s ya no pausa: TERMINA   // (0.7.0) terminan en PAUSA (a propósito) · (0.7.2.16) sin-modelo y sin-4s, en los dos idiomas: sólo el LP · caja-trunca (con los 3 b-roll: con 2 ítems la lista TERMINA tras la pausa)
+const CORTOS = ['error', 'costo', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'cuenta-fuera', 'panel-abierto', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080'];   // (0.7.0) un b-roll + un UGC
+const PAUSA = ['descarga-nada', 'sin-modelo', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-360', 'descarga-mejorada'].includes(MODO);   // (0.7.2.25) sin 1080p sin costo = pausa   // (0.7.2.17 A5: b-roll 8 s, Leandro/procedimiento 10-11) sin-4s ya no pausa: TERMINA   // (0.7.0) terminan en PAUSA (a propósito) · (0.7.2.16) sin-modelo y sin-4s, en los dos idiomas: sólo el LP · caja-trunca (con los 3 b-roll: con 2 ítems la lista TERMINA tras la pausa)
 const V2C = MODO.startsWith('cola-v2');   // (0.7.2.18) la cola armada desde el doc (cola.py --doc)
 const FALTA = MODO === 'cola-v2-falta';
 // (0.7.2.20, deadlock real 15-11 esp11-CASA: la corrida pidió la mano, el puente mandó `alternar esp11-CASA` y después `pausa`/`seguir`
@@ -443,7 +443,10 @@ if (V2C) {
 // (captura 13-11) la búsqueda es por PEDAZO y preselecciona la 1.ª fila: el señuelo va ANTES del bueno («Copia de h DANIEL(36).png»,
 // «H75c4 B50», «H75c4 B5 copia»): sólo vale la opción cuyo nombre es IGUAL
 const ACTIVOS = V2C ? [{ src: 'https://flow.google.com/asb/dan36c=s512', t: 'Copia de h DANIEL(36).png' }, { src: 'https://flow.google.com/asb/dan36=s512', t: 'h DANIEL(36).png' },
-  { src: 'https://flow.google.com/asb/b50=s512', t: 'H75c4 B50' }, { src: 'https://flow.google.com/asb/b5c=s512', t: 'H75c4 B5 copia' }, { src: 'https://flow.google.com/asb/b5=s512', t: 'H75c4 B5' }] : [];
+  { src: 'https://flow.google.com/asb/b50=s512', t: 'H75c4 B50' }, { src: 'https://flow.google.com/asb/b5c=s512', t: 'H75c4 B5 copia' },
+  // (22-11, Flow nueva) la lista del «+» trae también VIDEOS: el video de ese a-roll se llama IGUAL que su imagen y sale antes
+  { src: 'https://flow.google.com/asb/b5v=s512', t: 'H75c4 B5', tipo: L.video },
+  { src: 'https://flow.google.com/asb/b5=s512', t: 'H75c4 B5' }] : [];
 function chip(src) {
   const c = d.createElement('flow-image-ingredient-chip');
   // 27-10: como la Flow real (la «×» es un mat-icon «cancel» transparente hasta el hover, no un img[alt=cancel])
@@ -490,7 +493,7 @@ function abrirLista(e) {
   lb.setAttribute('role', 'listbox');
   // (captura 13-11) cola-v2: cada opción = un genérico con el NOMBRE entero y otro con el tipo («Imagen»/«Vídeo»)
   const fila = (r) => (V2C ? `<div role="option"><img src="${r.src.replace('=s512', '=s128')}"><div><div>${r.t}</div>
-<div>Imagen</div></div>${r.fav ? '<i>favorite</i>' : ''}</div>`
+<div>${r.tipo || 'Imagen'}</div></div>${r.fav ? '<i>favorite</i>' : ''}</div>`
     : `<div role="option"><img src="${r.src.replace('=s512', '=s128')}"><span>${r.t}</span>${r.fav ? '<i>favorite</i>' : ''}</div>`);
   lb.innerHTML = `<input placeholder="Buscar recursos">` + recursos.map(fila).join('');
   d.body.appendChild(lb);
@@ -548,14 +551,25 @@ const CALIDADES = (img) => (img ? ['1K Tamaño original', '4K 50 ' + L.unidad]
       // · descarga-mejorada = la misma 720p HABILITADA (una cuenta que sí la tenga): igual va el ORIGINAL, «Tamaño original»
       : MODO === 'descarga-360' ? ['270p GIF animado', '360p Tamaño original', '!720p Resolución mejorada']
       : MODO === 'descarga-mejorada' ? ['270p GIF animado', '360p Tamaño original', '720p Resolución mejorada']
-      : L.nueva ? ['270p GIF animado', 'Tamaño original', '4K 50 ' + L.unidad] : ['270p GIF animado', '720p Tamaño original', '4K 50 ' + L.unidad]);
+      // (22-11, REAL es y es-419) la de hoy (V.calidadesVideo): 270p GIF · 720p Tamaño original · 1080p (gratis en Veo Lite LP) ·
+      // 4K que cobra · descarga-1080-cobra = la de Omni 1.2 Flash 12 s («· 2 créditos») · -gris = deshabilitada con «Actualizar»
+      : MODO === 'descarga-1080-cobra' ? V.calidadesVideo({ cobra1080: 2 })
+      : MODO === 'descarga-1080-gris' ? ['270p GIF animado', '720p Tamaño original', '!' + L.q1080]
+      : MODO === 'descarga-sin-1080' ? ['270p GIF animado', '720p Tamaño original', '4K 50 ' + L.unidad]
+      : V.calidadesVideo());
+// (22-11, REAL) la 1080p no baja en el acto: Flow la REESCALA (~42 s en 8 s Veo Lite LP); acá 4 s, y en descarga-1080-lenta
+// timeout_descarga_s = 2: si la extensión no espera timeout_descarga_mejorada_s, la da por fallada
+const DEMORA_1080_MS = 4000;
+if (MODO === 'descarga-1080-lenta') SELJ.ext.timeout_descarga_s = 2;
+if (MODO === 'descarga-sin-1080') SELJ.ext.descarga_video_sin_preferida = 'original';
 function menuTarjeta(tile) {
   const img = tile.querySelector('img[data-media-id]');
   const vid = tile.querySelector('video');
   const elegir = (q) => {   // la calidad pulsada → la descarga (con la VERDAD de la tarjeta)
     nota('calidad ' + (img ? 'img ' : 'vid ') + q);
     const k = claveDeSrc(img ? img.src : vid && vid.getAttribute('src'));
-    setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), 120);
+    const es1080 = !img && /1080p/.test(q);
+    setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : es1080 ? 'Woman_4556f33d_1080p.mp4' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), es1080 ? DEMORA_1080_MS : 120);
   };
   const anadir = () => {
     chip(img.src);
@@ -1322,18 +1336,29 @@ const manoMaqueta = async () => {
       chequeo(run.estado === 'pausa' && /No hay una calidad de descarga que sirva/.test(msg) && msg.includes('«270p GIF animado»') && msg.includes('«4K 50 ' + L.unidad + '»'), 'descarga-nada: ' + run.estado + ' ' + msg);
       chequeo(!BAJADO.some((b) => /\.mp4$/.test(b.final)) && !NOTAS.some((n) => n.startsWith('calidad vid')), 'descarga-nada: bajó/tocó ' + NOTAS.filter((n) => n.startsWith('calidad')).join(','));
     }
-    if (MODO === 'descarga-alta') {   // sin «720p» ni «Tamaño original»: la más alta SIN costo (1080p), nunca el GIF ni la 4K que cobra
+    if (MODO === 'descarga-alta') {   // sin «720p» ni «Tamaño original»: la 1080p (0.7.2.25: la PREFERIDA), nunca el GIF ni la 4K que cobra
       const cal = NOTAS.filter((n) => n.startsWith('calidad vid'));
       chequeo(run.estado === 'terminado', 'descarga-alta: no terminó: ' + run.estado + ' ' + msg);
       chequeo(BAJADO.filter((b) => /\.mp4$/.test(b.final)).length === 6 && cal.length === 6 && cal.every((n) => n === 'calidad vid 1080p'), 'descarga-alta: ' + cal.join(',') + ' · ' + BAJADO.length + ' archivos');
-      chequeo(todoLog().some((l) => l.includes('ext.descarga_calidad_video_regex: la resolución más alta (1080p)')), 'descarga-alta: el registro no dice «la resolución más alta»');
+      chequeo(todoLog().some((l) => l.includes('ext.descarga_video_preferida_regex: original')), 'descarga-alta: la 1080p no salió por ext.descarga_video_preferida_regex');
     }
-    if (MODO === 'descarga-360' || MODO === 'descarga-mejorada') {   // (05-11, REAL) el ORIGINAL «360p Tamaño original»; nunca la 720p (gris o mejorada)
+    // (0.7.2.25, Leandro 22-11 «1080p y no 720») el submenú sin una 1080p que sirva (360p de la cuenta gratis 05-11; la que cobra; la gris):
+    // PAUSA nombrando lo que vio, CERO videos bajados y ninguna calidad pulsada (antes: el original 360p/720p, en silencio)
+    const SIN1080 = { 'descarga-360': /No hay una calidad de descarga que sirva \(1080p sin costo\)/, 'descarga-mejorada': /No hay una calidad de descarga que sirva \(1080p sin costo\)/,
+      'descarga-1080-cobra': /la 1080p COBRA \(«[^»]*2 (puntos|créditos)»\)/, 'descarga-1080-gris': /la 1080p está deshabilitada/ };
+    if (SIN1080[MODO]) {
+      chequeo(run.estado === 'pausa' && SIN1080[MODO].test(msg) && msg.includes('«270p GIF animado»'), MODO + ': ' + run.estado + ' ' + msg);
+      chequeo(!BAJADO.some((b) => /\.mp4$/.test(b.final)) && !NOTAS.some((n) => n.startsWith('calidad vid')), MODO + ': bajó/tocó ' + NOTAS.filter((n) => n.startsWith('calidad')).join(','));
+    }
+    if (MODO === 'descarga-1080-lenta') {   // Flow tarda 4 s en reescalar y timeout_descarga_s = 2: igual baja la 1080p (espera timeout_descarga_mejorada_s)
       const cal = NOTAS.filter((n) => n.startsWith('calidad vid'));
-      const mp4 = BAJADO.filter((b) => /\.mp4$/.test(b.final)).length;
-      chequeo(run.estado === 'terminado', MODO + ': no terminó: ' + run.estado + ' ' + msg);
-      chequeo(mp4 === 6 && cal.length === 6 && cal.every((n) => n === 'calidad vid 360p Tamaño original'), MODO + ': ' + cal.join(',') + ' · ' + mp4 + ' videos');
-      chequeo(todoLog().some((l) => l.includes('ext.descarga_calidad_video_regex: original')), MODO + ': la calidad no salió por el original');
+      chequeo(run.estado === 'terminado' && BAJADO.filter((b) => /\.mp4$/.test(b.final)).length === 6 && cal.length === 6 && cal.every((n) => n === 'calidad vid ' + L.q1080), MODO + ': ' + run.estado + ' ' + msg + ' · ' + cal.join(','));
+      chequeo(todoLog().some((l) => /⏳ 1080p: Flow mejora la resolución/.test(l)) && todoLog().some((l) => /Bajado .*\(1080p, \d+ s\)/.test(l)), MODO + ': sin «⏳ 1080p…» o sin «Bajado … (1080p, N s)» en el registro');
+    }
+    if (MODO === 'descarga-sin-1080') {   // descarga_video_sin_preferida = original: el original de siempre, CON el ⚠ en el registro (nunca en silencio)
+      const cal = NOTAS.filter((n) => n.startsWith('calidad vid'));
+      chequeo(run.estado === 'terminado' && cal.length === 6 && cal.every((n) => n === 'calidad vid 720p Tamaño original'), MODO + ': ' + run.estado + ' ' + msg + ' · ' + cal.join(','));
+      chequeo(todoLog().filter((l) => /⚠ DESCARGA: .* sin 1080p: bajo «720p Tamaño original»/.test(l)).length === 6, MODO + ': sin el ⚠ por cada video');
     }
     // (0.7.0) ORIGINAL primero: en es, ningún sustituto; en es-419, el idioma anotado UNA vez y los sustitutos que tocan
     const LOGS = todoLog();
@@ -1345,8 +1370,10 @@ const manoMaqueta = async () => {
     else {
       if (MODO !== 'cuenta-fuera') chequeo(LOGS.some((l) => l.includes('🔎 sel.ajustes.css: sustituto n.º 1')), 'es-419: el botón de ajustes no salió por su sustituto');   // (0.7.2.17 A1) cuenta-fuera no abre los ajustes
       if (ENVIOS.length) chequeo(LOGS.some((l) => l.includes('🔎 ext.costo_regex: sustituto n.º 1')), 'es-419: el costo no salió por su sustituto');
-      if (BAJADO.some((b) => /\.mp4$/.test(b.final)) && !['descarga-alta', 'descarga-360', 'descarga-mejorada'].includes(MODO)) chequeo(NOTAS.filter((n) => n.startsWith('calidad vid')).every((n) => n === 'calidad vid Tamaño original'), 'es-419: calidad ' + NOTAS.filter((n) => n.startsWith('calidad vid')).join(','));
+      if (BAJADO.some((b) => /\.mp4$/.test(b.final)) && !['descarga-alta', 'descarga-sin-1080'].includes(MODO)) chequeo(NOTAS.filter((n) => n.startsWith('calidad vid')).every((n) => n === 'calidad vid ' + L.q1080), 'es-419: calidad ' + NOTAS.filter((n) => n.startsWith('calidad vid')).join(','));
     }
+    // (0.7.2.25) en es, todo video bajado por la vía de siempre sale en 1080p («1080p Resolución mejorada»), nunca «720p Tamaño original»
+    if (!L.nueva && BAJADO.some((b) => /\.mp4$/.test(b.final)) && !['descarga-alta', 'descarga-sin-1080'].includes(MODO)) chequeo(NOTAS.filter((n) => n.startsWith('calidad vid')).every((n) => n === 'calidad vid ' + L.q1080), 'es: calidad ' + NOTAS.filter((n) => n.startsWith('calidad vid')).join(','));
     chequeo(!NOTAS.some((n) => /^TRAMPA/.test(n)), 'tocó una trampa: ' + NOTAS.filter((n) => /^TRAMPA/.test(n)).join(' | '));
     chequeo(!NOTAS.some((n) => /NO REAL/.test(n)), 'clic no real: ' + NOTAS.filter((n) => /NO REAL/.test(n)).join(','));
     chequeo(malos === 0, malos + ' archivos equivocados');

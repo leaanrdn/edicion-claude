@@ -31,6 +31,7 @@ const L_NUEVA = {
   reutilizar: 'Volver a usar la instrucción', ingrediente: 'Agregar ingredientes al cuadro de instrucción', inicio: 'Iniciar',
   menuAnadir: 'add Agregar a la instrucción', confirmar: 'Agregar a la instrucción', unidad: 'créditos',
   costo: (n) => 'La generación usará ' + n + ' créditos',
+  q1080: '1080p Reescalado', q4k: '4K Reescalado',   // (22-11, REAL es-419) el submenú «Descargar ▸»
 };
 const L_VIEJA = {
   nueva: false, gratis: false, nombre: 'es (26-10)',
@@ -38,6 +39,7 @@ const L_VIEJA = {
   reutilizar: 'Reutilizar petición', ingrediente: 'Añadir ingredientes a ventana para peticiones', inicio: 'Inicio',
   menuAnadir: 'add Añadir a la petición', confirmar: 'Añadir a petición', unidad: 'puntos',
   costo: (n) => 'La generación consumirá ' + n + ' puntos',
+  q1080: '1080p Resolución mejorada', q4k: '4K Resolución mejorada',   // (22-11, REAL es) el submenú «Descargar ▸»
 };
 const L = { ...(NUEVA ? L_NUEVA : L_VIEJA) };
 // (0.7.1 parte B) la Flow MULTICUENTA (rev_v2c/escenarios_cuentas.js) cambia de idioma al navegar (cada cuenta muestra el
@@ -195,6 +197,9 @@ function ajustes(o) {
 const calidadHtml = (q) => (String(q).startsWith('!')
   ? `<div role="menuitem" aria-disabled="true" data-gris="1">${q.slice(1)}<button data-trampa="«Actualizar» (el plan, en la descarga)">Actualizar</button></div>`
   : `<div role="menuitem">${q}</div>`);
+// (22-11, REAL es y es-419, Veo 3.1 - Lite [Lower Priority] 8 s) lo que trae «Descargar ▸» de un VIDEO hoy: la 1080p gratis
+// (Flow la reescala al pedirla) y la 4K que cobra. cobra1080 = la de Omni 1.2 Flash 12 s («1080p Reescalado · 2 créditos»)
+const calidadesVideo = (o = {}) => ['270p GIF animado', '720p Tamaño original', L.q1080 + (o.cobra1080 ? ' · ' + o.cobra1080 + ' ' + L.unidad : ''), L.q4k + ' · 50 ' + L.unidad];
 function menuTarjeta(d, o) {
   const $ = (s) => d.querySelector(s);
   const mt = $('#mt');
@@ -289,4 +294,4 @@ function cuenta(d, o) {
   return { abierto: () => !panel.hidden, aperturas: () => cont.aperturas, cierres: () => cont.cierres, panel };
 }
 
-module.exports = { DOM, NUEVA, GRATIS, L, idioma, html, url, textoVisible, capas, ajustes, menuTarjeta, calidadHtml, costoDe, marcados, cuenta };
+module.exports = { DOM, NUEVA, GRATIS, L, idioma, html, url, textoVisible, capas, ajustes, menuTarjeta, calidadHtml, calidadesVideo, costoDe, marcados, cuenta };

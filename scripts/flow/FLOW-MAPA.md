@@ -158,6 +158,27 @@ de B (`avisos_leandro.py` en el scratchpad de la sesión; nodo de texto por nodo
     El original es siempre «Tamaño original» (no «720p»): `ext.descarga_calidad_video_regex` = «tamano original» (720p de
     sustituto), `descarga_excluir_regex` + «actualizar» y la opción deshabilitada nunca es candidata. Al bajar, Flow muestra
     los avisos «Descargando tu vídeo…» y «¡Tu vídeo se ha descargado!» (informativos, no frenan).
+  - **22-11 (REAL, Brave, leaaroldan Ultra, es y es-419; HERRAMIENTA, Claude in Chrome en pestaña propia, 0 generaciones):**
+    submenú de un video Veo 3.1 - Lite [Lower Priority] 8 s: `270p GIF animado` · `720p Tamaño original` · **`1080p Resolución
+    mejorada`** (es-419 **`1080p Reescalado`**) · `4K Resolución mejorada · 50 puntos` (es-419 «4K Reescalado · 50 créditos»).
+    Video **Omni 1.2 Flash 12 s**: `1080p Reescalado · 2 créditos` · `4K Reescalado · 60 créditos` → **la 1080p cobra según el
+    modelo**. Al pedir la 1080p: snackbar `mat-snack-bar-container › div[aria-live=polite] › flow-snackbar` «Mejorando la
+    resolución del vídeo. Este proceso puede tardar varios minutos…» → a los ~42 s `fetch(flow-content.google/video/<uuid>)` →
+    blob → `<a download="<Título>_<8 hex>_1080p.mp4">.click()` → «check_circle Se ha completado la mejora de resolución. El vídeo
+    se ha descargado. Cerrar». Saldo igual (23.180) = 0 puntos. No agrega tarjetas. Cola Flow 0.7.2.25 baja esa 1080p
+    (`ext.descarga_video_preferida_regex`, espera `timeout_descarga_mejorada_s` 270); la que cobra/gris/ausente = pausa.
+    ⚠ Al recorrer varias tarjetas por JS, el submenú de la ANTERIOR seguía abierto y se leyó como de la siguiente: cerrar antes.
+- **22-11 — lo demás de la interfaz nueva (sólo leído):** composer igual (prompt, «Añadir ingredientes…» / «Agregar
+  ingredientes al cuadro de instrucción», «Activador de ajustes» / «Botón de configuración» con resumen «Vídeo · 720p · 8 s
+  crop_9_16 x2», «Iniciar generación») + botón nuevo **«Agente de Flow»**. Panel de ajustes igual (radios, «Seleccionar familia
+  de modelos», «La generación consumirá 0 puntos»). Menú de modelos: Omni 1.2 Flash · Omni 1.1 Flash · Veo 3.1 - Lite · Fast ·
+  Quality · **Veo 3.1 - Lite [Lower Priority]**; Omni 1.1, Fast y Quality con «Dejará de estar disponible el 5 dic»; sin el
+  prefijo «volume_up». Menú de tarjeta: + «Denunciar resultado» (es) / «Marcar resultado» (es-419). **Barra lateral fija** de
+  232 px (Todo el contenido multimedia · Imágenes · Vídeos · Caracteres · Escenas · Favoritos · Subidas · Biblioteca ·
+  Herramientas · Crear herramienta · Papelera · «Ocultar» → riel de 64 px); no tapa las tarjetas. **Lista de recursos del «+»**
+  (`cdk-overlay-pane`): «Seleccionar proyecto» · pestañas Todo · Imágenes · Vídeos · Voces · Caracteres · Avatares · Subidas ·
+  «Subir archivo multimedia» · «Buscar recursos» · «Ordenar recursos» · `listbox` «Lista de recursos» que **ahora trae VIDEOS**
+  («<título> Vídeo» / «<título> Imagen») → `opcionDe` descarta el video en un empate de nombre (0.7.2.25).
 - **Bajar con el id de la cola (26-10, anda)**: parchear `HTMLAnchorElement.prototype.click` para poner
   `this.download = window.__nombre` antes del clic original → el archivo cae en `Downloads/` como `<id>__vK.mp4`.
   Programa de cola en la página: tarjeta → menú → Descargar → 720p → esperar al `__dl` → pausa 2-4,5 s. ⚠ En pestaña

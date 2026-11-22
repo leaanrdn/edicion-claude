@@ -55,6 +55,9 @@ SELJ.ext.espera_arranque_s = 10;
 // (0.7.1 parte B) los grupos viejos: video ×3 (crean 3 tarjetas siempre) y sin la recarga ?hl=es (su página es SIEMPRE la
 // misma). escenarios_cuentas.js los vuelve a los de fábrica (×1 y forzar hl) para la Flow multicuenta
 Object.assign(SELJ.ext, { variantes_video: 3, forzar_hl: false });
+// (0.7.2.25) el video baja en 1080p (la Flow falsa la trae, abajo) y esa espera usa timeout_descarga_mejorada_s: acá ES la de
+// timeout_descarga_s, así los grupos que la achican para probar la descarga que se rinde (lentenombres, bajadaadv) siguen midiendo lo mismo
+Object.defineProperty(SELJ.ext, 'timeout_descarga_mejorada_s', { get() { return SELJ.ext.timeout_descarga_s; }, enumerable: true, configurable: true });
 const V2J = JSON.parse(fs.readFileSync(EXT + 'selectores-v2.json', 'utf8'));
 const V2_REAL = clone(V2J);
 Object.assign(V2J, { llegada_estable_ms: 150, llegada_parcial_s: 3, eleccion_aviso_s: 1, tarjeta_rara_s: 3, puente: { url: 'http://127.0.0.1:1', reintento_s: 999, tick_s: 1, empuje_s: 0.3 } });
@@ -687,7 +690,7 @@ function menuTarjeta(tile) {
     if (FLOW.alCalidad) FLOW.alCalidad(++nCalidad); setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), FLOW.demoraBajada ? FLOW.demoraBajada(nCalidad) : 120);
   };
   if (L.nueva) {   // (0.7.0) es-419: el menú medido; «Descargar ▸» abre un SUBMENÚ aparte (SIN VER: lo que trae; variante_flow.js)
-    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : ['270p GIF animado', 'Tamaño original', '4K 50 ' + L.unidad], anadir, alElegir: elegir,
+    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : V.calidadesVideo(), anadir, alElegir: elegir,   // (22-11) el submenú REAL de hoy (con la 1080p)
       fav: () => { const b = tile.querySelector('[aria-label="' + L.favNo + '"]'); if (b) { MAQ++; b.click(); MAQ--; } } });
     return;
   }
@@ -695,7 +698,7 @@ function menuTarjeta(tile) {
   $('#mt').hidden = false;
   if (img) $('#an').addEventListener('click', () => { anadir(); $('#mt').hidden = true; });
   $('#de').addEventListener('click', () => {
-    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : '<div role="menuitem">720p Tamaño original</div>';
+    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : V.calidadesVideo().map((q) => '<div role="menuitem">' + q + '</div>').join('');   // (22-11) con la 1080p
     $('#mt').querySelectorAll('[role=menuitem]').forEach((q) => q.addEventListener('click', () => {
       $('#mt').hidden = true;
       elegir();

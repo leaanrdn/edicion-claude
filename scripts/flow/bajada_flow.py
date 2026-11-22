@@ -10,7 +10,7 @@ batch de la siguiente (siguiente → zoom al prompt → ⬇ → «720p»). Regla
         bK (minúscula) = a-roll → bajadas-<ddmm>/aroll/ad<N>-b<K>-<j>.mp4 (j libre siguiente: un par = n 2)
         BK (mayúscula) = b-roll → bajadas-<ddmm>/broll/ad<N>-B<K>.mp4 (ocupado → -2, -3… y lo avisa)
 
-Qué archivo es: los mp4 con nombre de Flow (`<Palabras>_<8 hex>.mp4`) y los `.crdownload` en curso de Downloads,
+Qué archivo es: los mp4 con nombre de Flow (`<Palabras>_<8 hex>.mp4`; 22-11: la 1080p, `<Palabras>_<8 hex>_1080p.mp4`) y los `.crdownload` en curso de Downloads,
 modificados en los últimos 5 min, por ORDEN DE CREACIÓN (= orden de los clics; Chrome conserva la creación al
 renombrar el .crdownload). Se lleva los `n` más viejos; si el más viejo todavía se está bajando, espera su turno
 (nunca se adelanta uno más nuevo). Más de n+2 candidatos (n de éste + un par en curso de la siguiente) = hay algo
@@ -30,7 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bitacora_flow as B  # noqa: E402
 from cupos_flow import carpeta_flow  # noqa: E402
 
-FLOW_MP4 = re.compile(r"^\w[\w\-'…]*_[0-9a-f]{8}\.mp4$")
+# (22-11) la bajada «1080p» de la Flow nueva agrega `_1080p` (medido: Man_describing_gout_pain_4556f33d_1080p.mp4); 4K, `_4k`/`_2160p`
+FLOW_MP4 = re.compile(r"^\w[\w\-'…]*_[0-9a-f]{8}(_(\d{3,4}p|4k))?\.mp4$", re.I)
 VENTANA_S = 300
 ESTABLE_S = 1.0
 SOBRA = 2                     # candidatos de más tolerados: la descarga siguiente ya en curso (un par de a-roll)

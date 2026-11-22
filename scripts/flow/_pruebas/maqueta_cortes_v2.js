@@ -328,7 +328,7 @@ function menuTarjeta(tile) {
     setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), 120);
   };
   if (L.nueva) {   // (0.7.0) es-419: el menú medido; «Descargar ▸» abre un SUBMENÚ aparte (SIN VER: lo que trae; variante_flow.js)
-    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : ['270p GIF animado', 'Tamaño original', '4K 50 ' + L.unidad], anadir, alElegir: elegir,
+    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : V.calidadesVideo(), anadir, alElegir: elegir,   // (22-11) el submenú REAL de hoy (con la 1080p)
       fav: () => { const b = tile.querySelector('[aria-label="' + L.favNo + '"]'); if (b) { MAQ++; b.click(); MAQ--; } } });
     return;
   }
@@ -336,7 +336,7 @@ function menuTarjeta(tile) {
   $('#mt').hidden = false;
   if (img) $('#an').addEventListener('click', () => { anadir(); $('#mt').hidden = true; });
   $('#de').addEventListener('click', () => {
-    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : '<div role="menuitem">720p Tamaño original</div>';
+    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : V.calidadesVideo().map((q) => '<div role="menuitem">' + q + '</div>').join('');   // (22-11) con la 1080p
     $('#mt').querySelectorAll('[role=menuitem]').forEach((q) => q.addEventListener('click', () => {
       $('#mt').hidden = true;
       elegir();
@@ -480,7 +480,7 @@ function verdadOk() {   // cada archivo bajado es de SU ítem y cada prompt sali
 // del aviso) puede terminar después, 0,1 s o 1 s: Chrome ya la tiene y no se cancela (26-10, revisor H1: antes esto
 // contaba archivos TERMINADOS y fallaba por carrera en cuenta-vuelo3). Cada descarga sale de un clic de calidad, así que
 // «archivos bajados ≤ clics de calidad anteriores al aviso» + «0 clics nuevos» = ninguna descarga nueva.
-const calidades = (hasta) => CLICS.slice(0, hasta).filter((c) => /Tamaño original/.test(c.que)).length;
+const calidades = (hasta) => CLICS.slice(0, hasta).filter((c) => /Tamaño original|1080p/.test(c.que)).length;   // (22-11) el video baja en 1080p
 const quietoTras = (a, que) => {
   chequeo(CLICS.length === a.nClic, que + ': ' + (CLICS.length - a.nClic) + ' clic(s) DESPUÉS del aviso: ' + CLICS.slice(a.nClic).map((c) => c.que).join(','));
   chequeo(ENVIOS.length === a.nEnvio, que + ': ' + (ENVIOS.length - a.nEnvio) + ' envío(s) después del aviso');

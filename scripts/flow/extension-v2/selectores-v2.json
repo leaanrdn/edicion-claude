@@ -57,7 +57,8 @@
   "pasajero": ["oops, something went wrong", "something went wrong", "sorry, this video failed to generate", "failed to generate", "generation failed", "couldn't generate", "could not generate", "no se pudo generar", "no se ha podido generar", "no pudimos generar", "error al generar", "algo salio mal", "se produjo un error"],
   "no_cobro": ["you have not been charged", "no se te cobro", "no se te ha cobrado"],
   "_informativos": "0.7.2 (prueba real 05-11, lang es): avisos de Flow que sólo informan (al bajar: «Descargando tu vídeo… Cerrar», «check_circle ¡Tu vídeo se ha descargado! Cerrar»). Un aviso que dice una de estas frases no es aviso: nunca pausa, nunca es pasajero / límite / cuenta, no se anota.",
-  "informativos": ["descargando tu video", "tu video se ha descargado"]
+  "_informativos_1080p": "0.7.2.25 (real 22-11, lang es, al bajar en 1080p): «Mejorando la resolución del vídeo. Este proceso puede tardar varios minutos…» y «check_circle Se ha completado la mejora de resolución. El vídeo se ha descargado. Cerrar». es-419 sin ver: «mejorando la resolucion» cubre las dos variantes de «mejorar», «reescalando» la de «Reescalado».",
+  "informativos": ["descargando tu video", "tu video se ha descargado", "mejorando la resolucion", "se ha completado la mejora de resolucion", "el video se ha descargado", "reescalando"]
  },
  "_limite_tiempos": "27-10 v2j · 0.7.2 T5: limite_nada_s = sin NINGUNA tarjeta nueva en tantos s desde el clic, con el aviso de límite a la vista (o visto tras el clic) → no salió: es un RECHAZO (cupos o bloqueo) · limite_max_reintentos = el tope de reenvíos de UN ítem por los cupos (el bloqueo tiene el suyo): pasado, queda PARADO (error) en vez de reenviarse para siempre. El LIM de 0.7.1 (limite_esperas_s, limite_cartel_s, limite_tope_s, limite_olvido_s, limite_ritmo) ya no existe.",
  "limite_nada_s": 60,

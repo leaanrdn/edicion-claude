@@ -1687,9 +1687,12 @@
     // (0.7.2.18, captura 13-11) ref.exacto (adjuntos e «Iniciar» de la cola del doc): la búsqueda de Flow es por PEDAZO y deja
     // preseleccionada la 1.ª fila; cada opción trae un genérico con el NOMBRE entero (en pantalla, cortado) y otro con el tipo.
     // Vale sólo la opción con un texto (hoja), alt o aria-label IGUAL al nombre; ninguna o más de una = null (→ la mano)
+    // (0.7.2.25, Flow nueva 22-11) la lista del «+» trae también VIDEOS (pestañas Todo · Imágenes · Vídeos…; el genérico del tipo
+    // dice «Vídeo»/«Video»): un video con el MISMO nombre que la imagen no la deja en empate → se descarta (sólo si hay empate)
+    const sinVideos = (m) => { if (m.length < 2) return m; const f = m.filter((o) => !qsa('*', o).some((e) => !e.children.length && /^video$/.test(norm(e.textContent)))); return f.length ? f : m; };
     if (ref.exacto) {
       const igual = (o) => [o, ...qsa('*', o)].some((e) => (!e.children.length && norm(e.textContent) === t) || norm(e.getAttribute('aria-label') || '') === t || norm(e.getAttribute('alt') || '') === t);
-      const m = ops.filter(igual);
+      const m = sinVideos(ops.filter(igual));
       return m.length === 1 ? m[0] : null;
     }
     const cat = (o) => norm(txt(o) + ' ' + (o.getAttribute('aria-label') || '') + ' ' + qsa('img[alt]', o).map((i) => i.getAttribute('alt')).join(' '));
@@ -1698,6 +1701,7 @@
       const ex = m.filter((o) => (' ' + cat(o) + ' ').includes(' ' + t + ' '));
       if (ex.length) m = ex;
     }
+    m = sinVideos(m);
     if (m.length > 1) {
       const f = m.filter((o) => /(^| )favorite( |$)/.test(norm(txt(o))));
       if (f.length) m = f;
@@ -3673,19 +3677,42 @@
   // con la 720p GRIS y un botón «Actualizar»: se pulsaba esa (el «720p» de antes) y no bajaba nada (120 s → error). El original
   // del video es «Tamaño original» (720p = sustituto) y una opción DESHABILITADA (o con «Actualizar») nunca es candidata
   const deshabilitada = (e) => !!e.closest('[aria-disabled="true"],[disabled]');
+  // (0.7.2.25, Leandro 22-11: «que se descargue el 1080p y no en 720») VIDEO = la «1080p» del submenú (es «1080p Resolución
+  // mejorada», es-419 «1080p Reescalado»; ext.descarga_video_preferida_regex). Flow la REESCALA al pedirla (aviso «Mejorando la
+  // resolución del vídeo…», medido 22-11 en Veo 3.1 - Lite [Lower Priority] 8 s: ~42 s y 0 puntos) y recién ahí baja
+  // `<Título>_<8 hex>_1080p.mp4`. Si la 1080p COBRA (medido: Omni 1.2 Flash 12 s «1080p Reescalado · 2 créditos»), está gris /
+  // con «Actualizar» o no está → PAUSA nombrando lo que vio: nunca la 720p en silencio. ext.descarga_video_sin_preferida =
+  // "original" (no es el default) baja el original de siempre CON un ⚠ en el registro. La imagen, como antes.
+  const cobra = (e) => /\b(punto|credito)s?\b/.test(norm(txt(e)));
+  let prefVista = null;   // {el, t, ms}: la 1080p se pide recién estable (≥ 400 ms con el mismo texto: un costo que llega tarde no se saltea)
   function calidadDescarga(d, esImagen) {
+    let sinPref = false;
+    if (!esImagen && X.descarga_video_preferida_regex) {
+      const pref = rx(X.descarga_video_preferida_regex);
+      const p = itemsMenu().find((e) => e !== d && pref.test(norm(txt(e))));
+      if (!p) { prefVista = null; if ((X.descarga_video_sin_preferida || 'pausa') !== 'original') return null; sinPref = true; }   // pausa: → «ninguna» a los 1,5 s
+      else {
+        if (cobra(p)) return { pausa: 'la 1080p COBRA («' + txt(p) + '»): no la pido (el costo lo decide Leandro)' };
+        if (deshabilitada(p) || /actualizar/.test(norm(txt(p)))) return { pausa: 'la 1080p está deshabilitada («' + txt(p) + '»)' };
+        if (!prefVista || prefVista.el !== p || prefVista.t !== txt(p)) { prefVista = { el: p, t: txt(p), ms: Date.now() }; return null; }
+        if (Date.now() - prefVista.ms < 400) return null;
+        prefVista = null;
+        notaClave('ext.descarga_video_preferida_regex', 0);
+        return { el: p, mejorada: true };
+      }
+    }
     const campo = esImagen ? 'descarga_calidad_imagen_regex' : 'descarga_calidad_video_regex';
     const lista = conSust(X, campo, esImagen ? 'original' : 'tamano original');
     const malo = rx(X.descarga_excluir_regex || 'punto|credito|gif|actualizar');
     const ops = itemsMenu().filter((e) => e !== d && !deshabilitada(e) && !malo.test(norm(txt(e))) && !/punto/.test(norm(txt(e))));
     for (let k = 0; k < lista.length; k++) {
       const q = ops.find((e) => rx(lista[k]).test(norm(txt(e))));
-      if (q) { notaClave('ext.' + campo, k); return q; }
+      if (q) { notaClave('ext.' + campo, k); return { el: q, sinPref }; }
     }
     const alto = (e) => { const t = norm(txt(e)); const m = /\b(\d{3,4})p\b/.exec(t) || /\b(\d)k\b/.exec(t); return !m ? 0 : /k$/.test(m[0]) ? +m[1] * 1000 : +m[1]; };
     const q = ops.filter((e) => alto(e) > 0).sort((a, c) => alto(c) - alto(a))[0];
     if (q) notaClave('ext.' + campo, 'la resolución más alta (' + txt(q) + ')');
-    return q || null;
+    return q ? { el: q, sinPref } : null;
   }
   // lo que mostró el submenú (los ítems fuera del menú de «Descargar»; si el submenú REEMPLAZÓ al menú, todos)
   const submenuDe = (d) => { const m = d.isConnected ? d.closest('[role=menu]') : null; return itemsMenu().filter((e) => e !== d && !(m && m.contains(e))); };
@@ -3707,6 +3734,7 @@
       pulsar(mb);
       const d = await esperar(() => itemMenu(conSust(X, 'descargar_regex', '^(\\S+ )?descargar\\b'), 'ext.descargar_regex'), T.timeout_selector_s || 15, '«Descargar»');
       pulsar(d);
+      prefVista = null;
       // (0.7.0) el submenú apareció y NINGUNA calidad sirve (1,5 s seguidos) → pausa con lo que se vio; nunca otra cosa
       let visto = 0;
       let vi = [];
@@ -3719,22 +3747,29 @@
         if (!visto) visto = Date.now();
         return Date.now() - visto > 1500 ? 'ninguna' : null;
       }, T.timeout_selector_s || 15, 'la calidad de descarga');
-      if (q === 'ninguna') {
-        const motivo = 'No hay una calidad de descarga que sirva para ' + corto(nombre) + ' (vi: ' + vi.map((e) => '«' + txt(e) + '»').join(' · ')
-          + '): no bajo otra cosa. Mirá Flow y tocá Seguir';
+      if (q === 'ninguna' || (q && q.pausa)) {
+        const vio = (q && q.pausa ? submenuDe(d) : vi).map((e) => '«' + txt(e) + '»').join(' · ');
+        const motivo = (q && q.pausa ? 'No bajo ' + corto(nombre) + ': ' + q.pausa + ' (vi: ' + vio + ')'
+          : 'No hay una calidad de descarga que sirva' + (!esImagen && X.descarga_video_preferida_regex ? ' (1080p sin costo)' : '') + ' para ' + corto(nombre) + ' (vi: ' + vio + ')')
+          + ': no bajo otra cosa. Mirá Flow y tocá Seguir';
         await log('⏸ DESCARGA: ' + motivo);
         pausaBajada = motivo;
         pausarSuave(motivo, 'descarga');
         throw new Aplazar('descarga');
       }
-      if (q !== 'directa') pulsar(q);
+      const mejorada = !!(q && q.mejorada);
+      if (q && q.sinPref) await log('⚠ DESCARGA: ' + corto(nombre) + ' sin 1080p: bajo «' + txt(q.el) + '» (ext.descarga_video_sin_preferida = original)');
+      if (q !== 'directa') pulsar(q.el);
       pedida = true;
+      const t0 = Date.now();
+      if (mejorada) await log('⏳ 1080p: Flow mejora la resolución de ' + corto(nombre) + ' antes de bajarlo (~1 min)');
       const fin = await esperar(async () => { const b = await estado(); return b && b.estado === 'listo' ? b : null; },
-        X.timeout_descarga_s || 120, 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
+        mejorada ? (X.timeout_descarga_mejorada_s || 270) : (X.timeout_descarga_s || 120),
+        mejorada ? 'la descarga en 1080p (Flow mejora la resolución; ¿Chrome pregunta dónde guardar?)' : 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
       if (!fin.ok) throw new Error('La descarga de ' + corto(nombre) + ' falló: ' + fin.error);
       if (anotar) await anotar(fin.archivo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
       pedida = false;
-      await log('Bajado ' + corto(fin.archivo));
+      await log('Bajado ' + corto(fin.archivo) + (mejorada ? ' (1080p, ' + Math.round((Date.now() - t0) / 1000) + ' s)' : ''));
       await dormir(azar(T.pausa_entre_descargas_s) * 1000);
       return fin.archivo;
     } catch (e) {
