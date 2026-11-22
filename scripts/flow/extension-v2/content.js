@@ -3685,20 +3685,29 @@
   // "original" (no es el default) baja el original de siempre CON un ⚠ en el registro. La imagen, como antes.
   const cobra = (e) => /\b(punto|credito)s?\b/.test(norm(txt(e)));
   let prefVista = null;   // {el, t, ms}: la 1080p se pide recién estable (≥ 400 ms con el mismo texto: un costo que llega tarde no se saltea)
-  function calidadDescarga(d, esImagen) {
+  // (0.7.2.26, Leandro 22-11 18:15 «1-si») la 1080p de un video OMNI que cobra EXACTAMENTE ext.descarga_1080_omni_costo_autorizado
+  // (2; null/0 = apagado) se pide igual. Sólo ese caso: otro costo, un Veo que cobre o el 4K siguen en pausa.
+  const costoDe1080 = (e) => { const m = norm(txt(e)).match(/(\d+)\s*(punto|credito)s?\b/); return m ? +m[1] : null; };
+  function calidadDescarga(d, esImagen, omni) {
     let sinPref = false;
+    let autorizada = '';
     if (!esImagen && X.descarga_video_preferida_regex) {
       const pref = rx(X.descarga_video_preferida_regex);
       const p = itemsMenu().find((e) => e !== d && pref.test(norm(txt(e))));
       if (!p) { prefVista = null; if ((X.descarga_video_sin_preferida || 'pausa') !== 'original') return null; sinPref = true; }   // pausa: → «ninguna» a los 1,5 s
       else {
-        if (cobra(p)) return { pausa: 'la 1080p COBRA («' + txt(p) + '»): no la pido (el costo lo decide Leandro)' };
+        const aut = X.descarga_1080_omni_costo_autorizado === undefined ? 2 : X.descarga_1080_omni_costo_autorizado;
+        if (cobra(p)) {
+          const c = costoDe1080(p);
+          if (!(omni && aut && c === aut)) return { pausa: 'la 1080p COBRA («' + txt(p) + '»)' + (omni && aut ? ' y no es lo autorizado (Omni ' + aut + ')' : '') + ': no la pido (el costo lo decide Leandro)' };
+          autorizada = '1080p · ' + c + ' créditos (Omni, autorizado 22-11)';
+        }
         if (deshabilitada(p) || /actualizar/.test(norm(txt(p)))) return { pausa: 'la 1080p está deshabilitada («' + txt(p) + '»)' };
         if (!prefVista || prefVista.el !== p || prefVista.t !== txt(p)) { prefVista = { el: p, t: txt(p), ms: Date.now() }; return null; }
         if (Date.now() - prefVista.ms < 400) return null;
         prefVista = null;
         notaClave('ext.descarga_video_preferida_regex', 0);
-        return { el: p, mejorada: true };
+        return { el: p, mejorada: true, autorizada };
       }
     }
     const campo = esImagen ? 'descarga_calidad_imagen_regex' : 'descarga_calidad_video_regex';
@@ -3717,7 +3726,7 @@
   // lo que mostró el submenú (los ítems fuera del menú de «Descargar»; si el submenú REEMPLAZÓ al menú, todos)
   const submenuDe = (d) => { const m = d.isConnected ? d.closest('[role=menu]') : null; return itemsMenu().filter((e) => e !== d && !(m && m.contains(e))); };
   let pausaBajada = null;   // el motivo de la pausa «sin calidad»: hasta que Leandro siga, esa bajada no se reintenta sola
-  async function bajar(o, nombre, esImagen, anotar) {
+  async function bajar(o, nombre, esImagen, anotar, omni) {
     if (pausa && pausaBajada && pausa.motivo === pausaBajada) throw new Aplazar('descarga');
     await despejarPendientes(nombre);
     const r0 = await bg({ type: 'nombre', name: nombre, tipo: esImagen ? 'imagen' : 'video' });
@@ -3740,7 +3749,7 @@
       let vi = [];
       const q = await esperar(async () => {
         if (await estado()) return 'directa';
-        const c = calidadDescarga(d, esImagen);
+        const c = calidadDescarga(d, esImagen, omni);
         if (c) return c;
         vi = submenuDe(d);
         if (!vi.length) { visto = 0; return null; }
@@ -3762,14 +3771,14 @@
       if (q !== 'directa') pulsar(q.el);
       pedida = true;
       const t0 = Date.now();
-      if (mejorada) await log('⏳ 1080p: Flow mejora la resolución de ' + corto(nombre) + ' antes de bajarlo (~1 min)');
+      if (mejorada) await log('⏳ ' + (q.autorizada || '1080p') + ': Flow mejora la resolución de ' + corto(nombre) + ' antes de bajarlo (~1 min)');
       const fin = await esperar(async () => { const b = await estado(); return b && b.estado === 'listo' ? b : null; },
         mejorada ? (X.timeout_descarga_mejorada_s || 270) : (X.timeout_descarga_s || 120),
         mejorada ? 'la descarga en 1080p (Flow mejora la resolución; ¿Chrome pregunta dónde guardar?)' : 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
       if (!fin.ok) throw new Error('La descarga de ' + corto(nombre) + ' falló: ' + fin.error);
       if (anotar) await anotar(fin.archivo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
       pedida = false;
-      await log('Bajado ' + corto(fin.archivo) + (mejorada ? ' (1080p, ' + Math.round((Date.now() - t0) / 1000) + ' s)' : ''));
+      await log('Bajado ' + corto(fin.archivo) + (mejorada ? ' (' + (q.autorizada || '1080p') + ', ' + Math.round((Date.now() - t0) / 1000) + ' s)' : ''));
       await dormir(azar(T.pausa_entre_descargas_s) * 1000);
       return fin.archivo;
     } catch (e) {
@@ -3812,7 +3821,7 @@
     }
     const nombre = nombreFijo || `${item.ruta}__v${await siguienteK(item)}${ext}`;
     if (k0 !== 'x') await setProg(item.id, { bajando: { ...((await prog(item.id)).bajando || {}), [k0]: nombre } });
-    return bajar(o, nombre, esImagen, anotar);
+    return bajar(o, nombre, esImagen, anotar, esOmni(item));
   }
   async function siguienteK(item) {
     const p = await prog(item.id);

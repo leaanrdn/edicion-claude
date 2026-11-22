@@ -206,13 +206,17 @@ SIEMPRE, con INGREDIENTS; NUNCA FOTOGRAMA CON A-ROLL». La madre/derivada va com
 ⛔ **11-11 ~09:00 (H73): la vista «Vídeos» YA NO TIENE FILAS con ⬇ «Descargar lote».** Es una grilla de miniaturas y
 cada clip es una tarjeta suelta (los ×2 de un a-roll = dos tarjetas). Se baja **de a un mp4 desde el editor**:
 abrir la tarjeta → zoom al prompt (panel derecho, `[1360,300,1554,560]`; en a-roll se lee el audioline) → ⬇
-«Descargar contenido multimedia» (1326,23) → **«720p · Tamaño original»** (nunca 1080p/4K: reescalan, 4K gasta 50
-créditos) → `bajada_flow.py` (espera, mueve y anota; 12-11). Siguiente tarjeta = la miniatura a la derecha de la actual en la tira de arriba
+«Descargar contenido multimedia» (1326,23) → **«1080p Resolución mejorada»** (es-419 «1080p Reescalado»; ⛔ Leandro 22-11:
+1080p SIEMPRE, antes 720p). Flow la REESCALA: aviso «Mejorando la resolución del vídeo…» y ~42 s después baja
+`<Título>_<8 hex>_1080p.mp4` (Veo 3.1 - Lite [Lower Priority] = 0 créditos). **Omni = «· 2 créditos» AUTORIZADOS** (Leandro
+22-11 18:15); cualquier otro costo en la 1080p (o un Veo que cobre) → no se pide, se avisa. Nunca 4K. 1080p gris, ausente o
+con otro costo → NO se baja la 720p en silencio: se avisa a Leandro → `bajada_flow.py` (espera hasta 180 s, mueve y anota; 12-11). Siguiente tarjeta = la miniatura a la derecha de la actual en la tira de arriba
 (x≈660–900, y=23), sin volver a la grilla. Destinos: a-roll `bajadas-*/aroll/ad<N>-b<K>-<j>.mp4` (j = 1, 2…;
 `desempacar_aroll.py` los agrupa por K igual que un zip) · b-roll `bajadas-*/broll/ad<N>-B<K>.mp4`.
 
 **Método por tarjeta (consolidado 12-11 de los briefs de H73/H29, guardados en `_viejos/brief-flow-h*-descargas*-1111.md`):**
-- Coordenadas que cambian con la pantalla: ⬇ (1326–1338, 23) · «720p · Tamaño original» (1345–1357, 88–90). Confirmalas
+- Coordenadas que cambian con la pantalla: ⬇ (1326–1338, 23) · la 1080p = el renglón DEBAJO de «720p · Tamaño original»
+  (1345–1357, 88–90; 22-11: SIN MEDIR la y exacta de la 1080p → zoom y leer el texto antes del clic). Confirmalas
   con zoom `[1316, 40, 1436, 180]` la primera vez. Nunca ♥, compartir, 🗑, «Ocultar historial», «Listo», el composer ni la línea de tiempo.
 - **La grilla «Vídeos» NO se actualiza sola** con lo que generan las otras pestañas: `navigate` a
   `https://flow.google.com/project/909da10e-2bbb-4588-99c0-b3ee45161f45` en TU pestaña y volvé a «Vídeos» (nada de F5).
@@ -224,7 +228,7 @@ créditos) → `bajada_flow.py` (espera, mueve y anota; 12-11). Siguiente tarjet
   nueva sin sufijo. «No hay audio generado»: b-roll = se baja · a-roll = NO se baja, `NOTA "desc: adN bK sin voz"`.
 - **Ciclo (12-11, costo por clip): UN mensaje por tarjeta, con DOS cosas en este orden:** 1) `python -P
   scripts/flow/bajada_flow.py <T> ad<N> b<K>` (a-roll) o `… ad<N> B<K>` (b-roll) de la tarjeta ANTERIOR; 2) el batch de
-  la siguiente (clic «siguiente» + wait 1 + zoom al prompt; ⬇ + «720p»). El script espera el mp4 de Flow (sin
+  la siguiente (clic «siguiente» + wait 1 + zoom al prompt; ⬇ + «1080p»). El script espera el mp4 de Flow (sin
   `.crdownload`, tamaño estable), se lleva el más viejo de los últimos 5 min (= el de tu clic anterior), lo mueve al
   nombre libre siguiente (`-1`, `-2`… / b-roll ocupado → `-2` y avisa) y anota `DESCARGA`. ⛔ Nada de `sleep`, `ls -t`,
   `mv` ni `bitacora_flow.py DESCARGA` a mano: en H74 eso era una llamada entera por par sólo para leer el nombre (~17 k

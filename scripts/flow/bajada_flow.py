@@ -4,9 +4,10 @@
 12-11 (costo por clip): en H74 el agente gastaba, por cada par descargado, una llamada entera de `sleep 5; ls -t |
 head -3` sólo para ver el nombre que puso Flow (`Man_talking_about_tinnitus_d53a1812.mp4`) y otra escribiendo el
 `mv` largo a mano (~17 k por video). Con esto, en el MISMO mensaje van `bajada_flow.py` de la tarjeta anterior y el
-batch de la siguiente (siguiente → zoom al prompt → ⬇ → «720p»). Reglas de nombres: PROCEDIMIENTO-FLOW-CHROME.md §4.
+batch de la siguiente (siguiente → zoom al prompt → ⬇ → «1080p», Leandro 22-11; Flow la reescala ~42 s antes de bajarla,
+por eso `--espera` es 180 por defecto). Reglas de nombres: PROCEDIMIENTO-FLOW-CHROME.md §4.
 
-    python -P scripts/flow/bajada_flow.py <T> <adN> <bK|BK> [n=1] [--dia ddmm] [--espera 60]
+    python -P scripts/flow/bajada_flow.py <T> <adN> <bK|BK> [n=1] [--dia ddmm] [--espera 180]
         bK (minúscula) = a-roll → bajadas-<ddmm>/aroll/ad<N>-b<K>-<j>.mp4 (j libre siguiente: un par = n 2)
         BK (mayúscula) = b-roll → bajadas-<ddmm>/broll/ad<N>-B<K>.mp4 (ocupado → -2, -3… y lo avisa)
 
@@ -83,7 +84,7 @@ def main(argv=None):
     ap.add_argument("bloque")
     ap.add_argument("n", nargs="?", type=int, default=1)
     ap.add_argument("--dia", default=datetime.now().strftime("%d%m"))
-    ap.add_argument("--espera", type=float, default=60.0)
+    ap.add_argument("--espera", type=float, default=180.0)   # 22-11: la 1080p se reescala (~42 s) antes de bajar
     a = ap.parse_args(argv)
     T = a.T.upper().removesuffix("-LEAN")
     pieza = a.pieza.lower()

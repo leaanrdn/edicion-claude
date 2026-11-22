@@ -644,3 +644,4 @@
 - (21-11) 21-11: FOUNDER cuerpo compartido = SIN texto dinámico (sub básico + cartel estático, una sola A por completo) · énfasis que sigue la voz fuera de eso = dinámico puntual con --eventual desde la ficha.
 - (22-11) 22-11: HERRAMIENTA (scripts, extensiones, visuales con código) = Opus 5.5 effort HIGH, nunca xhigh/max.
 - (22-11) (22-11) TODA pieza = UNA idea específica dentro del nicho, nunca el tema general («¿qué UNA cosa recuerda?»); texto del cliente general → avisar a Leandro con la idea propuesta antes de producir → GUION-Y-COPY
+- (22-11) Flow: bajada = 1080p SIEMPRE (Veo Lite gratis, Omni 2 créditos autorizados; nunca 720p en silencio) → reglas/BLOQUES-Y-GENERACION.md § 22-11
