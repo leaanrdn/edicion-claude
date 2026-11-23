@@ -155,7 +155,7 @@ def letra_a(eventual_a, fuente, out):
     av = []
     if fuente and Path(str(fuente)).name.casefold() != Path(e["archivo"]).name.casefold():
         av.append(f"--fuente {Path(str(fuente)).name} IGNORADO → la A del video")
-    return e, str(ET.ruta(e["archivo"])), origen, av
+    return e, str(ET.ttf_a(e)), origen, av
 
 
 def textos_tachado(texto, reemplazo):

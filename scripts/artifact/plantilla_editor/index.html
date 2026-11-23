@@ -2246,6 +2246,9 @@ function ratioDe(fam, peso) {
   const t = k.map(x => [Math.abs(+x.split("|")[1] - peso), x]).sort((a, b) => a[0] - b[0])[0][1];
   return RAT[t];
 }
+// (22-11, Inter −74) px de pantalla por % de tracking, como `subs._TRK_PANT`: Montserrat 0,642 (su em); otra fuente = SU proporción
+// (antes toda fuente usaba la de Montserrat y el −7,4 de `inter` se veía al −6,8 % del em)
+const trkPant = est => /^Montserrat/.test(est.font || "") ? SUB_PIL_A_PANT : ratioDe(est.font, pesoCss(est));
 let _cvSub = null, _gfsPx = null;
 const cvSub = () => _cvSub || (_cvSub = document.createElement("canvas").getContext("2d"));
 // el canvas aplica kerning como libass (PIL no): cada fuente se calibra con SU canvas contra el ancho que libass dibujó para 4 textos de prueba
@@ -2269,7 +2272,7 @@ function gfsSub() {
     if (!tx) return;
     cv.font = `${pe} ${fs.toFixed(2)}px ${famSub(f)}`;
     const pil = cv.measureText(tx).width * esc, huecos = Math.max(0, tx.length - 1);
-    const real = pil * ratioDe(f, pe) + (est.tracking_pct ? fs * SUB_PIL_A_PANT * est.tracking_pct / 100 * huecos : 0);
+    const real = pil * ratioDe(f, pe) + (est.tracking_pct ? fs * trkPant(est) * est.tracking_pct / 100 * huecos : 0);
     const k = Math.min(1, real > SUB_BUD ? SUB_BUD / real : 1, pil + (est.tracking_pct ? fs * est.tracking_pct / 100 * huecos : 0) > 1400 ? 1400 / (pil + fs * (est.tracking_pct || 0) / 100 * huecos) : 1);
     if (k < 1) m = Math.min(m, Math.max(56, Math.floor(fs * k)));
   }));
@@ -2287,7 +2290,7 @@ function anchoTrozoSub(toks, s) {
     if (k < toks.length - 1) { cv.font = `${pesoCss(est)} ${(fs * ratioDe(est.font, pesoCss(est))).toFixed(2)}px ${famSub(est.font)}`; w += cv.measureText(" ").width; chars++; }
   });
   const huecos = Math.max(0, chars - 1 - (toks.length - 1));
-  return w + (est.tracking_pct ? fs * SUB_PIL_A_PANT * est.tracking_pct / 100 * huecos : 0);
+  return w + (est.tracking_pct ? fs * trkPant(est) * est.tracking_pct / 100 * huecos : 0);
 }
 function partirUnRenglon(toks, s) {
   if (toks.length < 2 || anchoTrozoSub(toks, s) <= SUB_BUD) return [toks];
@@ -2322,7 +2325,7 @@ function dibujarSub(tx, s, H, esc, ext) {   // V21: `ext` = renglón extra {lado
   d.style.left = (subX(s) * escX) + "px"; d.style.top = (subY(s) * esc) + "px"; d.style.fontSize = (gfs * rBase * subEsc(s) * esc) + "px";
   d.style.fontFamily = famCss(est.font); d.style.fontWeight = pesoCss(est);
   if (est.mayus) d.style.textTransform = "uppercase";
-  if (est.tracking_pct) d.style.letterSpacing = (est.tracking_pct / 100 * SUB_PIL_A_PANT / rBase) + "em";
+  if (est.tracking_pct) d.style.letterSpacing = (est.tracking_pct / 100 * trkPant(est) / rBase) + "em";
   const L8 = lookEf(est), k8 = sombraK();   // V8a
   if (L8.caja) {
     d.style.color = oscuro(L8.cajaCol) ? "#fff" : "#111"; d.style.background = L8.cajaCol; d.style.padding = (Math.round((est.caja ? est.sub_bord : 14) * CAJA_K) * esc) + "px"; d.style.borderRadius = (H * 0.01) + "px";

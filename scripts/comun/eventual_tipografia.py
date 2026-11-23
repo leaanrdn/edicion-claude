@@ -12,6 +12,8 @@ La A la ELIGE el sistema (`prellenar_edicion.py` / `ficha_pieza.py --decisiones-
 02-11 noche, choque D). El editor escribe SÓLO el texto y marca la B con «_»:
 `¿Y si el silencio\\n_no existiera?_` (renglón) · `_sin fuente_ EXTERNA.` (palabras). Lo aplican `texto_pantalla.py`,
 `eventual_barra.py`, `textos_renglones.py` y LUMINA: sin gate que corrija después (Leandro 02-11).
+El .ttf con que se DIBUJA la A sale SIEMPRE de `ttf_a(e)` (22-11: trae el interletrado de la A, p. ej. Inter −7,4 % del em);
+`ruta(e["archivo"])` = la A sin apretar (cartel del letterbox, mínimo de tamaño).
 
 ⛔⛔ (02-11 noche, choque C) la A VARÍA en TODA LA H, no sólo en la carpeta: una H puede traer VARIAS renovadas (H66 = 4
 carpetas `FOUNDER-H66-R1…R4` + el cuerpo `FOUNDER-CUERPO-H66-FR`). Las A «usadas» = las de TODAS las carpetas de tanda de la
@@ -95,6 +97,83 @@ def resolver_a(valor):
             return e
     vc = v.casefold()
     return next((e for e in lista_a() if e["nombre"].casefold() == vc), None)
+
+
+# ─────────────── interletrado de la A (22-11, Leandro: Inter −74 = `tracking_pct` −7,4) ───────────────
+# ⛔ La UNA función que da el .ttf de la A para DIBUJAR un texto dinámico: `ttf_a`. El tracking vive en los DATOS (`tracking_pct`
+# de la entrada en decisiones/eventual_tipografia_a.json, % del em = la convención de subs.py) y se METE EN EL ARCHIVO (copia
+# derivada con `fuente_apretada.apretar`, como MontserratApretada del cartel `mayuscula`): así entra en la MEDICIÓN (fit, renglones,
+# 75 %) y en el QUEMADO de los cuatro dibujantes (texto_pantalla · eventual_barra · textos_renglones · marca_texto) y de LUMINA
+# (libass) sin tocar su layout. Los ESPACIOS conservan su avance (subs.py: «EL TRACKING NO SE LE APLICA AL ESPACIO ENTRE
+# PALABRAS»). `ruta()` sigue dando el archivo SIN apretar: la usan el cartel del letterbox (texto básico: sin tracking) y
+# `minimo_tipografia` mide la A sin apretar (`sin_tracking`): la vara del mínimo no cambia (regla 22-10).
+DIR_TRK = EDIC / "fonts" / "EventualA" / "_tracking"
+
+
+def tracking_pct(valor):
+    """`tracking_pct` (% del em) de la A `valor` (entrada, ruta, nombre o n.º); 0.0 si no tiene o no es A."""
+    e = valor if isinstance(valor, dict) else resolver_a(valor)
+    try:
+        return float((e or {}).get("tracking_pct") or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _etiqueta_trk(e, pct):
+    return f"EventualA-{int(e['n']):02d};tracking{pct:+.2f}pct;sin-espacios"
+
+
+def _familia_trk(e, pct):
+    return f"{e['nombre']} Trk{abs(pct):g}".replace(".", "")
+
+
+def ttf_a(valor):
+    """Ruta del .ttf con que se DIBUJA la A `valor` en un texto dinámico. Sin `tracking_pct` = `ruta(archivo)` (igual que antes);
+    con tracking = `fonts/EventualA/_tracking/<mismo nombre>` (mismo nombre de archivo: `resolver_a` lo sigue reconociendo),
+    generada sola si falta o quedó vieja (otro tracking o fuente más nueva), escritura atómica (varios editores a la vez).
+    `valor` = entrada de la lista o lo que acepta `resolver_a`. Lo que no es A → `ruta(valor)` tal cual."""
+    e = valor if isinstance(valor, dict) else resolver_a(valor)
+    if not e:
+        return ruta(valor)
+    src = ruta(e["archivo"])
+    pct = tracking_pct(e)
+    if not pct:
+        return src
+    dst = DIR_TRK / Path(e["archivo"]).name
+    etq = _etiqueta_trk(e, pct)
+    if not _trk_al_dia(dst, src, etq):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import os
+        from fuente_apretada import apretar
+        DIR_TRK.mkdir(parents=True, exist_ok=True)
+        tmp = dst.with_name(f".{dst.stem}.{os.getpid()}.{time.time_ns()}.tmp.ttf")
+        try:
+            apretar(src, tmp, pct / 100.0, _familia_trk(e, pct), sin_espacios=True, etiqueta=etq)
+            os.replace(tmp, dst)
+        finally:
+            if tmp.exists():
+                tmp.unlink()
+    return dst
+
+
+def _trk_al_dia(dst, src, etq):
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+        return False
+    try:
+        from fontTools.ttLib import TTFont
+        return TTFont(str(dst), lazy=True)["name"].getDebugName(3) == etq
+    except Exception:  # noqa: BLE001 — ilegible = se regenera
+        return False
+
+
+def sin_tracking(path):
+    """La A SIN apretar de una copia de `DIR_TRK` (para medir lo que no lleva tracking: el mínimo de tamaño); otra ruta → igual."""
+    p = Path(str(path))
+    if p.parent.name == DIR_TRK.name and p.parent.parent.name == DIR_TRK.parent.name:
+        e = resolver_a(p.name)
+        if e:
+            return ruta(e["archivo"])
+    return p
 
 
 # ─────────────────────────────── elegir la A ───────────────────────────────

@@ -87,9 +87,24 @@ def ancho_por_l(fuente):
     return v
 
 
+def sin_tracking(fuente):
+    """(22-11, Inter −74) una A del texto dinámico APRETADA (copia de fonts/EventualA/_tracking/, `eventual_tipografia.ttf_a`) se
+    mide SIN apretar: el interletrado del estilo no mueve el mínimo (la vara = Inter Bold sin apretar, regla 22-10)."""
+    p = Path(str(fuente))
+    if p.parent.name != "_tracking":
+        return fuente
+    try:
+        if str(RAIZ / "scripts" / "comun") not in sys.path:
+            sys.path.insert(0, str(RAIZ / "scripts" / "comun"))
+        import eventual_tipografia as _ET
+        return _ET.sin_tracking(p)
+    except Exception:  # noqa: BLE001 — sin el módulo: se mide la que vino
+        return fuente
+
+
 def ancho_relativo(fuente):
-    """1,00 = tan ancha como Inter Bold; < 1 = más angosta."""
-    return ancho_por_l(fuente) / ancho_por_l(REF)
+    """1,00 = tan ancha como Inter Bold; < 1 = más angosta. El tracking de una A apretada no cuenta (`sin_tracking`)."""
+    return ancho_por_l(sin_tracking(fuente)) / ancho_por_l(REF)
 
 
 def factor(fuente):

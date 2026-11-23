@@ -326,7 +326,7 @@ def main():
     sys.path.insert(0, str(EDIC / "scripts" / "comun"))
     import eventual_tipografia as ET
     ea = ET.a_de_cfg(pieza)
-    fuente_a = ET.ruta(ea["archivo"]) if ea else None
+    fuente_a = ET.ttf_a(ea) if ea else None
     if ea:
         print(f"   TEXTO DINÁMICO (02-11): RENGLÓN en la A del video = {ea['n']:02d} {ea['nombre']} {ea['peso']} (sin B: un renglón por elemento)")
     else:
@@ -626,7 +626,7 @@ def main_script(tanda, ad, edit, ed_txt, pieza, aplicar, sombra_cli):
     sombra = sombra_cli or D.get("sombra", "fuerte")
     ratio, rmin, gap = float(D["ratio"]), float(D["ratio_min"]), float(D["gap_x1"])
     ea = ET.a_de_cfg(pieza)
-    fa = Path(ET.ruta(ea["archivo"])) if ea else TP.RG_FONT
+    fa = Path(ET.ttf_a(ea)) if ea else TP.RG_FONT
     if ea:
         print(f"   DINÁMICO-SCRIPT (P13): renglón 1 en la A del video = {ea['n']:02d} {ea['nombre']} {ea['peso']}")
     else:

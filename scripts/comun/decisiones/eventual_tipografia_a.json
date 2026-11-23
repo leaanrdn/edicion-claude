@@ -6,6 +6,7 @@
   "lee": []
  },
  "_uso": "--fuente <archivo> (estático, ya en su peso). UNA A por video (todos sus textos dinámicos con esa misma) y la A varía en la tanda (no se repite entre videos de la misma tanda). Texto de una sola tipografía → SIEMPRE A (en MAYÚSCULAS), nunca B, tampoco todo en B con una palabra de color. Mezcla A+B sólo en 2+ renglones; en 1 renglón nada de B (31-10). Mayúsculas en la mezcla, como el video (02-11): renglón A en oración, palabra A dentro de un renglón B en MAYÚSCULAS, B en oración. Una tipografía fuera de la lista → muestra a Leandro antes.",
+ "_tracking": "22-11 (Leandro, reglas/SUBS-CARTELES-OVERLAYS.md § INTER = INTERLETRADO −74): `tracking_pct` de una A = interletrado en % del em (convención de subs.py: −7,4 = −74/1000) del TEXTO DINÁMICO con esa A. Lo aplica `eventual_tipografia.ttf_a` (copia derivada en fonts/EventualA/_tracking/, espacios sin tocar; entra en la medición y en el quemado). NO aplica a carteles (letterbox usa `ruta`) ni al mínimo de tamaño (minimo_tipografia mide la A sin apretar).",
  "tipografia_b": {
   "nombre": "Instrument Serif Italic",
   "archivo": "fonts/InstrumentSerif/InstrumentSerif-Italic.ttf",
@@ -210,7 +211,8 @@
    "archivo": "fonts/EventualA/24-inter.ttf",
    "origen": "fonts/Inter/static/Inter_24pt-ExtraBold.ttf",
    "ancho": 100,
-   "grosor": 100
+   "grosor": 100,
+   "tracking_pct": -7.4
   },
   {
    "n": 25,

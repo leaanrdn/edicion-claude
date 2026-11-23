@@ -281,6 +281,28 @@ for est, ttf in (("poppins", FONTS / "Poppins" / "Poppins-Bold.ttf"), ("montserr
     filas = np.nonzero((blanco(fk_) | amarillo(fk_)).any(axis=1))[0]
     chk(f"tracking por palabra [{est}]: UN renglón", filas.size and np.diff(filas).max() < 8 if filas.size > 1 else False)
 
+# ─────────────────────── 4b) 22-11 INTER −74: el estilo `inter` trae tracking −7,4 % del em DE INTER ───────────────────────
+# (antes: sin tracking; y `_fsp_ass` pasaba % → px con el em de Montserrat 0,642 para toda fuente → Inter salía a −6,8 %)
+rc, out, Ai, edi = correr("inter74", {"estilo": "inter", "mv": 470})
+rc0, out0, Ai0, edi0 = correr("inter74_cero", {"estilo": "inter", "mv": 470, "tracking_pct": 0})
+chk("inter −74: subs.py corre (preset y con tracking_pct 0 explícito)", rc == 0 and rc0 == 0, (out + out0)[-400:])
+if rc == 0 and rc0 == 0:
+    g = gfs(Ai)
+    ttf_i = next((p for p in sorted((edi / "fonts").glob("*.ttf")) if "Inter" in TTFont(str(p))["name"].getDebugName(1)), None)
+    Pi = g * -7.4 / 100.0 * em(ttf_i) if ttf_i else None
+    chk(f"inter −74: \\fsp = GFS·(−7,4 %)·em(Inter) = {Pi:.1f} (no la de Montserrat {g * -7.4 / 100 * 0.642:.1f})" if Pi else
+        "inter −74: la Inter está en edit/fonts", Pi is not None and "\\fsp%.1f" % Pi in Ai and "\\fsp%.1f" % (g * -7.4 / 100 * 0.642) not in Ai,
+        (ttf_i, re.findall(r"\\fsp-?[\d.]+", Ai)[:4]))
+    chk("inter −74: tracking_pct explícito del job manda (0 → sin \\fsp negativo)", not re.search(r"\\fsp-\d", Ai0),
+        re.findall(r"\\fsp-?[\d.]+", Ai0)[:4])
+    fi, fi0 = cuadros(edi / "master.ass", edi / "fonts", [1.2])[0], cuadros(edi0 / "master.ass", edi0 / "fonts", [1.2])[0]
+    ci, ci0 = caja(blanco(fi)), caja(blanco(fi0))
+    d = (ci0[1] - ci0[0]) - (ci[1] - ci[0]) if (ci and ci0) else None
+    # el sub dice «No es normal» (el punto final no se dibuja): 12 caracteres − 1 − 2 espacios = 9 huecos con \fsp (convención
+    # de subs.py); el espacio no se aprieta. Con el em de Montserrat (bug viejo) serían 9·6,4 = 57 px: ±3 los separa.
+    chk(f"inter −74: el renglón se angosta ≈ 9·|\\fsp| = {9 * abs(Pi or 0):.0f} px (±3) y los espacios no",
+        d is not None and Pi is not None and abs(d - 9 * abs(Pi)) <= 3, (d, Pi))
+
 # ─────────────────────────────── 5) itálicas con la derecha en la carpeta ───────────────────────────────
 CASOS_I = [   # (estilo base, [(s, font pedida, color, ttf, itálica?)])
     ("poppins", [(0.85, "Poppins BoldItalic", "amarillo", FONTS / "Poppins" / "Poppins-BoldItalic.ttf", True)]),
@@ -326,6 +348,8 @@ _extra = {"colores": [{"s": 0.30, "color": "dorado"}], "palabras_estilo": [{"s":
           "mv_zonas": [[0, 2, 470, 500], [2, 4.5, 520]]}
 for est in ("1", "2", "3", "4", "5", "poppins", "montserrat2", "inter", "palabra"):
     for k, extra in (("pelado", {"mv": 470}), ("v4", _extra)):
+        if est == "inter":   # 22-11: `inter` trae −7,4 (cambio pedido, 4b); con tracking 0 explícito sigue byte a byte
+            extra = {**extra, "tracking_pct": 0}
         _, o_v, A_v, _ = correr(f"g_v_{est}_{k}", {"estilo": est, **extra}, skill=VS)
         _, o_n, A_n, _ = correr(f"g_n_{est}_{k}", {"estilo": est, **extra})
         chk(f"golden sintético estilo «{est}» ({k}): master.ass byte a byte igual", A_v and A_v == A_n, (len(A_v), len(A_n)))

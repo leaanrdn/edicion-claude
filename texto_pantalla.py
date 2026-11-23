@@ -2093,7 +2093,7 @@ def _tipografia_ab(a, palabras=None):
         pal[k] = {"i": k, "font": ET.ARCH_B, "escala": ab["escala_b"], **{c: v for c, v in pal.get(k, {}).items() if c != "i"}}
     for k in ab["iam"]:
         pal[k] = {"i": k, "escala": ET.ESC_A_MAYUS_EN_B, **{c: v for c, v in pal.get(k, {}).items() if c != "i"}}
-    ab.update(a=e, ttf=str(ET.ruta(e["archivo"])), origen=origen, avisos=av + ab["avisos"], palabras=pal or None,
+    ab.update(a=e, ttf=str(ET.ttf_a(e)), origen=origen, avisos=av + ab["avisos"], palabras=pal or None,
               renglon=renglon, texto_pedido=a.texto, arch_b=ET.ARCH_B)
     return ab
 

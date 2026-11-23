@@ -93,8 +93,11 @@ ESTILOS={
  # INTER — blanco pelado: sin sombra, sin contraste, SIN contorno y SIN karaoke.
  # ⚠ Es el único sin ninguna defensa de legibilidad: sobre un fondo claro el blanco se pierde.
  # Va en piezas de fondo oscuro o parejo, y se mira por frame antes de entregar.
+ # ⛔ (22-11, Leandro) INTERLETRADO −74/1000 del em = `tracking_pct` −7,4 como ESTÁNDAR (PISA el «sin tracking» de antes):
+ # es la letra del reel instagram.com/reels/Df_DgQvgHOd (SF Pro Display Bold muy apretada; Inter Bold a −74 iguala su ancho).
+ # reglas/SUBS-CARTELES-OVERLAYS.md § INTER = INTERLETRADO −74. El `\fsp` se pasa a px con el em de INTER (`_fsp_ass`).
  "inter":     {"font":"Inter",      "sub_bord":0, "sub_shadow":0, "shadow_style":"off",
-               "karaoke":False},
+               "karaoke":False, "tracking_pct":-7.4},
  # ─── LOS TRES ESTILOS DE KARAOKE, numerados (Leandro, 2026-08-30) ────────────────────────────
  # Se piden por número (`"estilo": "1"`) y son los tres que se alternan dentro de una tanda. Los
  # tres LLEVAN KARAOKE: lo que cambia es la fuente y el color de la palabra activa.
@@ -545,8 +548,12 @@ TRACK_PCT=cfg("tracking_pct",0)
 # Sin convertir, el mismo «−12 %» sale 1,56x más apretado en el video que en cualquier cálculo.
 # Se re-mide con `scratchpad/medir_em.py`; si algún día se cambia de fuente, hay que re-medirlo.
 PIL_A_PANTALLA=0.642
+# ⛔ (22-11, Inter −74) el 0,642 es el em de MONTSERRAT (UPM/(winAscent+winDescent) = 0,640): con otra fuente el mismo «−7,4 %»
+# salía al −6,8 % del em de Inter (0,699). Montserrat sigue con 0,642 (montserrat2/palabra: master.ass byte a byte igual); toda
+# otra fuente pasa a px con SU em (`_em_ratio`, la convención de `presets_texto._px_trk`). La MEDICIÓN (`_fsp`, espacio PIL) no cambia.
+_TRK_PANT=PIL_A_PANTALLA if str(FONT).startswith("Montserrat") else _em_ratio(_MF)   # FONT = familia interna («Montserrat SemiBold»)
 def _fsp(fs): return fs*TRACK_PCT/100.0                    # espacio PIL: para MEDIR
-def _fsp_ass(fs): return _fsp(fs)*PIL_A_PANTALLA           # px de pantalla: para el \fsp
+def _fsp_ass(fs): return _fsp(fs)*_TRK_PANT                # px de pantalla: para el \fsp
 def _huecos(txt): return max(0,len(txt)-1-txt.count(" "))
 def ancho(txt):
     """Ancho del cartel a fs SUB, con el tracking del estilo. <= subw = entra en UNA linea."""

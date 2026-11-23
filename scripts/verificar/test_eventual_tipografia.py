@@ -11,6 +11,8 @@
 (4) `eventual_barra.letra_y_texto` · `textos_renglones` (A de la pieza) · `ficha_pieza.decisiones_auto` asigna y escribe la A ·
 (5) LUMINA (skill, fuera del repo; se saltea si no está): sin A = Montserrat (igual que la copia previa si existe) · con A =
     familias LuminaEventualA/B.
+(7) 22-11 INTER −74: la A 24 (Inter) se dibuja con `ttf_a` = copia apretada −7,4 % del em (espacios intactos) en los 4
+    dibujantes y LUMINA; mide más ajustado; el mínimo compensado y el cartel del letterbox NO leen el tracking.
 Uso: python scripts/verificar/test_eventual_tipografia.py   (exit 0 = pasa; todo en carpetas temporales)
 """
 import importlib.util
@@ -347,6 +349,58 @@ try:
     l_a = TPm.rg_layout("y si el silencio", "NO EXISTIERA", 600, font=ET.ruta(A29))
     chk("rg_layout con la A: mide con esa letra (otro tamaño que Poppins) y entra en el ancho",
         abs(l_pop["fs2"] - l_a["fs2"]) > 0.5 and l_a["fs2"] > 20, (l_pop["fs2"], l_a["fs2"]))
+
+    # ───────── (7) 22-11 INTER −74: la A = Inter (24) lleva tracking −7,4 % del em (medición + quemado; espacios no) ─────────
+    from fontTools.ttLib import TTFont  # noqa: E402
+    A24 = ET.resolver_a("24")
+    chk("(7) la A 24 es 24-inter.ttf con tracking_pct −7,4; la 25 (Inter Tight) y la 8 sin tracking",
+        A24 and A24["archivo"].endswith("24-inter.ttf") and ET.tracking_pct(A24) == -7.4
+        and ET.tracking_pct("25") == 0.0 and ET.tracking_pct(A8) == 0.0, A24)
+    t24 = Path(ET.ttf_a(A24))
+    chk("(7) ttf_a(24) = copia apretada en fonts/EventualA/_tracking/ con el MISMO nombre (resolver_a la reconoce)",
+        t24.parent == ET.DIR_TRK and t24.name == "24-inter.ttf" and t24.exists()
+        and (ET.resolver_a(t24.name) or {}).get("n") == 24, t24)
+    fo, fn_ = TTFont(str(ET.ruta(A24["archivo"]))), TTFont(str(t24))
+    upm = fo["head"].unitsPerEm
+    dA = fo["hmtx"][fo.getBestCmap()[ord("A")]][0] - fn_["hmtx"][fn_.getBestCmap()[ord("A")]][0]
+    esp = [(fo["hmtx"][fo.getBestCmap()[c]][0], fn_["hmtx"][fn_.getBestCmap()[c]][0]) for c in (0x20, 0xA0) if c in fo.getBestCmap()]
+    chk("(7) la copia aprieta cada letra 7,4 % del em (A: −round(UPM·0,074)) y los ESPACIOS conservan su avance",
+        dA == round(upm * 0.074) and esp and all(a == b for a, b in esp), (upm, dA, esp))
+    chk("(7) ttf_a de una A SIN tracking (8, 29) = ruta() de siempre", Path(ET.ttf_a(A8)) == Path(ET.ruta(A8))
+        and Path(ET.ttf_a(A29)) == Path(ET.ruta(A29)))
+    chk("(7) sin_tracking: la copia → la original; otra ruta → igual",
+        Path(ET.sin_tracking(t24)) == Path(ET.ruta(A24["archivo"])) and Path(ET.sin_tracking(ET.ruta(A8))) == Path(ET.ruta(A8)))
+    MT = cargar("minimo_tipografia_t", EDIC / "scripts" / "comun" / "minimo_tipografia.py")
+    chk("(7) el MÍNIMO compensado NO lee el tracking: ancho_relativo(copia apretada) == ancho_relativo(original)",
+        abs(MT.ancho_relativo(str(t24)) - MT.ancho_relativo(str(ET.ruta(A24["archivo"])))) < 1e-9,
+        (MT.ancho_relativo(str(t24)), MT.ancho_relativo(str(ET.ruta(A24["archivo"])))))
+    _td = [p for p in MT._todas() if p.name.lower() == "24-inter.ttf"]
+    chk("(7) minimo_tipografia --todas lista la 24 UNA vez y es la original (no la de _tracking/)",
+        len(_td) == 1 and _td[0].parent.name == "EventualA", _td)
+    l_o = TPm.rg_layout("y si el silencio", "NO EXISTIERA", 600, font=str(ET.ruta(A24["archivo"])))
+    l_t = TPm.rg_layout("y si el silencio", "NO EXISTIERA", 600, font=str(t24))
+    chk("(7) la MEDICIÓN usa el tracking: con la copia apretada el renglón entra MÁS GRANDE en el mismo ancho",
+        l_t["fs2"] > l_o["fs2"] + 0.5, (l_o["fs2"], l_t["fs2"]))
+    ttf, tx, ab, av = EB.letra_y_texto("en una semana", eventual_a="24")
+    chk("(7) eventual_barra con la A 24 dibuja con la copia apretada", Path(ttf) == t24, ttf)
+    _dir0 = ET.DIR_TRK
+    try:
+        ET.DIR_TRK = TMP / "trk"
+        g1 = Path(ET.ttf_a(A24)); m1 = g1.stat().st_mtime_ns
+        g2 = Path(ET.ttf_a(A24))
+        chk("(7) ttf_a genera la copia si falta (nameID 3 = etiqueta) y no la regenera si está al día",
+            g1 == TMP / "trk" / "24-inter.ttf" and g2.stat().st_mtime_ns == m1
+            and TTFont(str(g1))["name"].getDebugName(3) == ET._etiqueta_trk(A24, -7.4)
+            and not [x for x in (TMP / "trk").iterdir() if x.name.endswith(".tmp.ttf")], list((TMP / "trk").iterdir()))
+    finally:
+        ET.DIR_TRK = _dir0
+    fuentes_dib = {"texto_pantalla.py": 1, "scripts/componer/eventual_barra.py": 1, "scripts/componer/textos_renglones.py": 2,
+                   "scripts/componer/marca_texto.py": 1}
+    cuenta = {k: (EDIC / k).read_text(encoding="utf-8").count("ET.ttf_a(") for k in fuentes_dib}
+    cxc = (EDIC / "scripts" / "comun" / "claves_xc.py")
+    chk("(7) los 4 dibujantes del texto dinámico usan ET.ttf_a; el cartel del letterbox (claves_xc) NO",
+        all(cuenta[k] >= n for k, n in fuentes_dib.items()) and (not cxc.exists() or "ttf_a(" not in cxc.read_text(encoding="utf-8")),
+        cuenta)
     sys.path.insert(0, str(EDIC / "scripts" / "guion"))
     FP = cargar("ficha_pieza_t", EDIC / "scripts" / "guion" / "ficha_pieza.py")
     F = TMP / "H96-FICHA"
@@ -380,6 +434,9 @@ try:
             and not any("Montserrat" in ln for ln in ass.splitlines() if ln.startswith("Dialogue")), ass[-400:])
         dd = LU.fontsdir_ab(fa, TMP / "lumina_fonts")
         chk("LUMINA: fontsdir con las 2 copias renombradas", sorted(p.stem for p in dd.iterdir()) == ["LuminaEventualA", "LuminaEventualB"])
+        chk("(7) LUMINA con la A 24 (Inter) usa la copia apretada; con la 8, la de siempre",
+            Path(LU.resolver_fuente_a({"fuente_a": "24"})) == Path(ET.ttf_a("24")) and Path(ET.ttf_a("24")).parent == ET.DIR_TRK
+            and Path(fa) == Path(ET.ruta(A8)), (LU.resolver_fuente_a({"fuente_a": "24"}), fa))
     else:
         print("SALTA LUMINA (la skill no está en este equipo)")
 

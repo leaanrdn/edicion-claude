@@ -55,7 +55,7 @@ def letra_y_texto(texto, fuente=None, eventual_a=None, out=None):
     tx = " ".join(w for f in lineas for w, _ in f).upper()
     ab = {"a": e["archivo"], "a_n": e["n"], "a_nombre": e["nombre"], "origen": origen, "b": None, "renglones": 1,
           "avisos": av + av0}
-    return str(ET.ruta(e["archivo"])), tx, ab, av + av0
+    return str(ET.ttf_a(e)), tx, ab, av + av0
 
 
 def hexrgb(h):

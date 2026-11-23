@@ -126,8 +126,16 @@ for _rel, _fam, _b in (("Montserrat/static/Montserrat-SemiBold.ttf", "Montserrat
     chk(f"ratio_fuente re-mide {_f.name} igual que antes (sin cache)", _g is not None and _RF._medir(str(_f), _fam, _b) == _g, _k)
 
 # D17: nada nuevo en EventualA (lista cerrada de 54)
-_ea = [p.name.lower() for p in (FONTS / "EventualA").iterdir()]
-chk("EventualA sigue con 54 archivos", len(_ea) == 54, len(_ea))
+_ea = [p.name.lower() for p in (FONTS / "EventualA").iterdir() if p.is_file()]   # 22-11: `_tracking/` = copias apretadas
+chk("EventualA sigue con 54 archivos", len(_ea) == 54, len(_ea))                    # de la MISMA A (Inter −74), no fuentes nuevas
+_trk = FONTS / "EventualA" / "_tracking"
+chk("EventualA/_tracking (22-11): sólo copias de archivos que ya están en la lista A",
+    not _trk.exists() or all(p.name.lower() in _ea for p in _trk.iterdir() if p.suffix.lower() == ".ttf"),
+    [p.name for p in _trk.iterdir()] if _trk.exists() else None)
+# 22-11: el homónimo de `_tracking/` no le gana a la original en las búsquedas POR NOMBRE de fonts/** (cartel = sin tracking)
+_hit = next(iter(FONTS.rglob("24-inter.ttf")), None)
+chk("rglob por nombre «24-inter.ttf» da la ORIGINAL (no la copia apretada de _tracking/)",
+    _hit is not None and _hit.parent.name == "EventualA", _hit)
 chk("EventualA sin las familias nuevas", not any(x in n for n in _ea for x in FAMILIAS_NUEVAS))
 _dec = (REPO / "scripts" / "comun" / "decisiones" / "eventual_tipografia_a.json").read_text(encoding="utf-8").lower()
 chk("eventual_tipografia_a.json sin las familias nuevas", not any(x in _dec for x in FAMILIAS_NUEVAS))
