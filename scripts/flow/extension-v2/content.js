@@ -5426,16 +5426,21 @@
       + (pausa ? ' · en pausa: no mando nada nuevo' : ''));
   }
   function dependencia(it) {   // true = lista · false = esperar · string = no se puede
-    const dep = it.tipo === 'video_aroll' && it.origen !== 'ugc' ? (it.depende_de || [])[0] : it.derivada_de;
+    const aroll = it.tipo === 'video_aroll' && it.origen !== 'ugc';
     // (0.7.2.18, cola del doc) con «Iniciar» = un recurso que ya está en el proyecto (no de esta cola), no espera a nadie: refVideo lo busca por su nombre exacto
-    if (it.tipo === 'video_aroll' && it.origen !== 'ugc' && !dep) return it.iniciar ? true : 'a-roll sin imagen (depende_de vacío)';
-    if (!dep) return true;
-    const d = ITEMS.find((i) => i.id === dep);
-    if (!d) return true;   // fuera de la lista: se busca por su nombre
-    const pd = PROG[dep] || {};
-    if (pd.elegida || pd.ref_aprendida || ['hecho', 'en disco', 'salteado', 'saltear'].includes(pd.estado)) return true;
-    if (['inválido', 'error'].includes(pd.estado) || pd.ambiguo) return 'su imagen (' + dep + ') no salió';
-    return false;
+    if (aroll && !(it.depende_de || [])[0]) return it.iniciar ? true : 'a-roll sin imagen (depende_de vacío)';
+    // (0.7.2.27, 22-11 FORMATOS-13) espera a TODAS sus dependencias (depende_de + derivada_de), en cualquier tipo:
+    // antes una imagen miraba sólo derivada_de → p10-IMG-PRODSTICK salió antes que «F13 p10 PRODUCTO» y pidió la mano
+    const deps = [...new Set([...(it.depende_de || []), ...(it.derivada_de ? [it.derivada_de] : [])])].filter((x) => x && x !== it.id);
+    let esperar = false;
+    for (const dep of deps) {
+      if (!ITEMS.some((i) => i.id === dep)) continue;   // fuera de la lista: se busca por su nombre
+      const pd = PROG[dep] || {};
+      if (pd.elegida || pd.ref_aprendida || ['hecho', 'en disco', 'salteado', 'saltear'].includes(pd.estado)) continue;
+      if (['inválido', 'error'].includes(pd.estado) || pd.ambiguo) return 'su imagen (' + dep + ') no salió';
+      esperar = true;
+    }
+    return !esperar;
   }
   // (0.7.2 T2, BRIEF §2.2) un ítem que espera su reintento del fallo pasajero (prog.reintento.ms en el futuro)
   const esperaReintento = (p) => !!(p && p.estado === 'pendiente' && p.reintento && p.reintento.ms > Date.now());
