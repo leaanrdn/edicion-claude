@@ -1,0 +1,6 @@
+{"fecha":"22-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"Imagen DERIVADA (derivada_de = la madre): la madre NO va repetida en `adjuntos` (Cola Flow pedía la mano: la adjuntaba 2 veces). `unir_colas.py` ya la saca (22-11, FORMATOS-13 p03 LISA / p11 LIVING). Una imagen vieja que Flow no encuentra por nombre («No encuentro F13 …») está muy abajo en la grilla (la búsqueda de Flow no busca por nombre): bajarla (⋮ › Descargar › 1K) a `_flow/resubir/` y `subir` con pausa y nada en vuelo; queda arriba.",
+ "imprevisto":{"sintoma":"Cola Flow NECESITA LA MANO en una derivada (p03 LISA, p11 LIVING) o «No encuentro F13 pNN MADRE …» aunque la imagen existe con ese nombre en Flow",
+  "causa":"(a) la madre iba en derivada_de Y en adjuntos → doble adjunto; (b) la imagen elegida hace horas quedó muy abajo en la grilla y la búsqueda de Flow no busca por nombre",
+  "accion":"(a) unir_colas.py saca la madre de adjuntos (hecho 22-11) + recargar cola --reemplazar --estado; (b) bajarla a _flow/resubir/ y `subir` (pausa, nada en vuelo) → queda arriba"}}

@@ -262,3 +262,7 @@ Leandro 27-09: «que el mínimo sea 112 fonemas» (clip de 8 s). Medido en H77: 
 ## ⛔⛔ 22-11: Bajada de Flow = 1080p SIEMPRE (Cola Flow y Claude in Chrome)
 
 Bajada de Flow = 1080p SIEMPRE (Leandro 22-11): «1080p Resolución mejorada» (es-419 «1080p Reescalado»); Flow la reescala ~42 s y baja `<Título>_<8 hex>_1080p.mp4`. Veo 3.1 - Lite [Lower Priority] = gratis; Omni = 2 créditos AUTORIZADOS (Leandro 22-11 18:15, sólo ese costo: otro costo, un Veo que cobre o el 4K → pausa/aviso). Nunca cae a 720p en silencio (1080p gris/ausente/con otro costo → pausa y aviso). Cola Flow 0.7.2.26: `ext.descarga_1080_omni_costo_autorizado` (2, encendido) · a mano: `scripts/flow/PROCEDIMIENTO-FLOW-CHROME.md` §4 · `bajada_flow.py --espera` 180 por defecto. (Leandro 22-11: «que se descargue el 1080p y no en 720 · 1-si. 2-si»)
+
+## Cola Flow — imprevistos de la cola (22-11)
+
+Imagen DERIVADA (derivada_de = la madre): la madre NO va repetida en `adjuntos` (Cola Flow pedía la mano: la adjuntaba 2 veces). `unir_colas.py` ya la saca (22-11, FORMATOS-13 p03 LISA / p11 LIVING). Una imagen vieja que Flow no encuentra por nombre («No encuentro F13 …») está muy abajo en la grilla (la búsqueda de Flow no busca por nombre): bajarla (⋮ › Descargar › 1K) a `_flow/resubir/` y `subir` con pausa y nada en vuelo; queda arriba. (COORDINADOR 22-11)
