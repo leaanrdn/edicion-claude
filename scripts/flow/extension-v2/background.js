@@ -183,7 +183,12 @@ chrome.downloads.onChanged.addListener((d) => {
       const [it] = await chrome.downloads.search({ id: d.id });
       const base = it && it.filename ? it.filename.split(/[\\/]/).pop() : e.final.split('/').pop();
       const dir = e.final.includes('/') ? e.final.slice(0, e.final.lastIndexOf('/') + 1) : '';
-      bajadas[e.name] = { estado: 'listo', ok: true, archivo: dir + base, t: Date.now() };   // relativo a Descargas
+      // (0.7.2.38, CHIARA 23-11) si Chrome la dejó en OTRA carpeta (rechazó la ruta pedida y cayó al default), se anota DÓNDE
+      // quedó de verdad + fuera/pedida: content.js lo avisa en el log (antes se anotaba «pedida + nombre real», una ruta que no existe)
+      const f = CF.bajadaFuera(e.final, it && it.filename);
+      bajadas[e.name] = f.fuera
+        ? { estado: 'listo', ok: true, archivo: f.archivo || base, fuera: true, pedida: e.final, t: Date.now() }
+        : { estado: 'listo', ok: true, archivo: dir + base, t: Date.now() };   // relativo a Descargas
     } else {
       bajadas[e.name] = { estado: 'listo', ok: false, error: (d.error && d.error.current) || 'interrumpida', t: Date.now() };
     }

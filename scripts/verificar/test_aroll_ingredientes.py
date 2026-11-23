@@ -48,6 +48,18 @@ if (typeof CF.adjuntosDe === 'function') cargado.adjuntos = CF.adjuntosDe(crudo)
 out.cargado_modo = CF.modoVideo(cargado);
 out.cargado_adjuntos = cargado.adjuntos;
 out.adjuntos_gana = typeof CF.adjuntosDe === 'function' ? CF.adjuntosDe({ adjuntos: ['a.png'], ingredientes: ['b'] }) : null;
+// (23-11, CHIARA ch-B1..B10) la madre por depende_de[0] (SIN iniciar) y además en `ingredientes`: enviarVideo ya la pone como «la
+// imagen de la pieza»; como adjunto se buscaba OTRA vez y la lista ya no la ofrecía → «No encuentro «CH MADRE FAMILIA»… agregalo vos»
+const ITS = [{ id: 'ch-IMG-FAMILIA', tipo: 'imagen', ren: 'CH MADRE FAMILIA' }, { id: 'ch-IMG-OTRA', tipo: 'imagen', ren: 'CH OTRA' }];
+const sinPieza = (it) => typeof CF.adjuntosSinLaPieza === 'function' ? CF.adjuntosSinLaPieza(it, ITS) : 'NO_EXISTE';
+out.chiara = sinPieza({ tipo: 'video_aroll', modelo: 'omni', modo: 'Ingredientes', depende_de: ['ch-IMG-FAMILIA'], iniciar: null, adjuntos: ['CH MADRE FAMILIA.png', 'productoMentra.png'] });
+out.chiara_otra_dep = sinPieza({ tipo: 'video_aroll', depende_de: ['ch-IMG-FAMILIA', 'ch-IMG-OTRA'], adjuntos: ['CH OTRA'] });   // la 2.ª dependencia SÍ va
+out.iniciar_nombre = sinPieza({ tipo: 'video_aroll', iniciar: 'H75c4 B5', depende_de: [], adjuntos: ['H75c4 B5', 'productoMentra.png'] });
+out.imagen_derivada = sinPieza({ tipo: 'imagen', derivada_de: 'ch-IMG-FAMILIA', depende_de: ['ch-IMG-FAMILIA'], adjuntos: ['CH MADRE FAMILIA', 'x.png'] });
+out.imagen_dep_adjunto = sinPieza({ tipo: 'imagen', derivada_de: null, depende_de: ['ch-IMG-FAMILIA'], adjuntos: ['CH MADRE FAMILIA'] });   // sin derivada: el adjunto ES la madre
+out.broll_adj = sinPieza({ tipo: 'video_broll', depende_de: ['ch-IMG-FAMILIA'], adjuntos: ['CH MADRE FAMILIA'] });
+// (23-11, CHIARA ch-IMG-CHIARA: «modelo_imagen»: «Nano Banana Pro» salió con 2.1) CF.CAMPOS tiraba `modelo_imagen` al cargar la cola
+out.campos_modelo_imagen = CF.CAMPOS.includes('modelo_imagen');
 console.log(JSON.stringify(out));
 """
 
@@ -72,6 +84,19 @@ chk("cargarCola · Omni con modo Ingredientes SIGUE en Ingredientes tras cargarl
 chk("cargarCola · `ingredientes` sin adjuntos → adjuntos = ingredientes menos el iniciar",
     r.get("cargado_adjuntos") == ["F13 p02 MADRE RAYOS X"], repr(r.get("cargado_adjuntos")))
 chk("CF.adjuntosDe · si trae `adjuntos`, mandan esos", r.get("adjuntos_gana") == ["a.png"], repr(r.get("adjuntos_gana")))
+
+# 23-11 CHIARA: la madre de depende_de[0] (sin iniciar) no se vuelve a buscar como adjunto
+chk("CF.adjuntosSinLaPieza · Omni con la madre por depende_de[0] y en ingredientes → sin la madre (CHIARA ch-B1)",
+    r.get("chiara") == ["productoMentra.png"], repr(r.get("chiara")))
+chk("CF.adjuntosSinLaPieza · la 2.ª dependencia sí va como adjunto", r.get("chiara_otra_dep") == ["CH OTRA"], repr(r.get("chiara_otra_dep")))
+chk("CF.adjuntosSinLaPieza · con iniciar por nombre (no es ren de la cola) → sin el iniciar", r.get("iniciar_nombre") == ["productoMentra.png"],
+    repr(r.get("iniciar_nombre")))
+chk("CF.adjuntosSinLaPieza · imagen derivada → sin la madre de derivada_de", r.get("imagen_derivada") == ["x.png"], repr(r.get("imagen_derivada")))
+chk("CF.adjuntosSinLaPieza · imagen SIN derivada_de: el adjunto de depende_de va (es la única vía)", r.get("imagen_dep_adjunto") == ["CH MADRE FAMILIA"],
+    repr(r.get("imagen_dep_adjunto")))
+chk("CF.adjuntosSinLaPieza · b-roll: no toca", r.get("broll_adj") == ["CH MADRE FAMILIA"], repr(r.get("broll_adj")))
+chk("CF.CAMPOS lleva `modelo_imagen` (CHIARA ch-IMG-CHIARA salió con el default)", r.get("campos_modelo_imagen") is True,
+    repr(r.get("campos_modelo_imagen")))
 
 content = (EXT / "content.js").read_text(encoding="utf-8")
 chk("content.js · enviarVideo decide el modo con CF.modoVideo", "const modo = CF.modoVideo(item);" in content)

@@ -1886,14 +1886,18 @@
   // grilla; con «Favoritos» si hace falta) · (3) sólo si la lista falla → el menú trayendo la tarjeta (centrar/hover): la vista de
   // Leandro vuelve al terminar el paso (conVista) con su renglón «↕ … (nosotros: …)» si saltó. Después, la subida / la mano
   const COMO_PUSE = { menu: 'el menú de la tarjeta', lista: 'la lista', favoritos: 'la lista (filtrada por «Favoritos»)', lejos: 'el menú de la tarjeta (no se veía: la traje a la vista)', abajo: 'el menú de la tarjeta (estaba abajo en la grilla: bajé a buscarla)' };
+  // (0.7.2.38, en vivo 23-11 CHIARA: «la encontré bajando… su menú no la puso en la petición» → «No encuentro «CH MADRE FAMILIA»»)
+  // true = la TARJETA apareció y su menú no la puso (no es que no esté): la mano lo dice así (ponerImagen, op.mano como función)
+  let TARJETA_SIN_PONER = false;
   async function ponerDeGrilla(t, ref, antes, modo) {   // → 'menu' | 'lista' | 'favoritos' | 'lejos' | 'abajo' | false
+    TARJETA_SIN_PONER = false;
     const ve = !!t && tarjetaSeVe(t);
     if (ve && (await blando(porMenu(t, antes, modo), false))) return 'menu';
     const l = await blando(porLista(ref, antes, modo), false);
     if (l) return l === 'favoritos' ? 'favoritos' : 'lista';
-    if (ve) return false;   // su menú ya falló con la tarjeta a la vista
+    if (ve) { TARJETA_SIN_PONER = true; return false; }   // su menú ya falló con la tarjeta a la vista
     const t2 = buscarTarjeta(ref) || (t && t.tile.isConnected ? t : null);
-    if (t2) return (await blando(porMenu(t2, antes, modo), false)) ? 'lejos' : false;
+    if (t2) { const r = await blando(porMenu(t2, antes, modo), false); if (!r) TARJETA_SIN_PONER = true; return r ? 'lejos' : false; }
     return (await desdeAbajo(ref, antes, modo)) ? 'abajo' : false;   // (0.7.2.31) no está en el DOM: la grilla es perezosa
   }
   // (0.7.2.31, FORMATOS-13 23-11 «F13 p02 PRODUCTO» / «MADRE HOMBRE») la grilla de Flow es PEREZOSA y VIRTUAL (`mirar`: 7 tarjetas
@@ -1980,7 +1984,7 @@
       if (!t) await blando(log('↓ no encontré «' + nom + '»' + (ref.key ? ' (' + ref.key.slice(0, 14) + '…)' : '') + ' bajando la grilla (' + pasos + ' pasos, ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, cortó ' + motivo
         + ' · llegué a ' + dondeAntes + ' · ' + vistas.size + ' tarjetas vistas' + (ultima ? ', la última «' + ultima.slice(0, 50) + '»' : '') + ')'
         + (r === 'leandro' ? ': la moviste vos, no la devuelvo' : ': te devolví la vista')));
-      else if (!ok && !hacer) await blando(log('↓ la encontré abajo pero su menú no la puso en la petición: te devolví la vista'));
+      else if (!ok && !hacer) { TARJETA_SIN_PONER = true; await blando(log('↓ la encontré abajo pero su menú no la puso en la petición: te devolví la vista')); }
     }
   }
   // op (0.7.2.18, los adjuntos de la cola del doc) = {sinSubir, mano}: sinSubir = nunca la subida automática (aunque sea el
@@ -2000,7 +2004,7 @@
     else {
       if (sub && !sub.ok) await log('· ' + que + ': no lo subí solo (' + sub.motivo + '): te pido la mano');
       await pedirMano(sub && sub.chipPuesto && esProducto ? 'Subí ' + X.producto_nombre + ' y lo puse, pero no pude confirmar que el ingrediente sea ése: revisalo en la petición y tocá Seguir'
-        : (op && op.mano) || 'Poné ' + que + (ref.titulo ? ' («' + ref.titulo + '»)' : '') + ' y tocá Seguir');
+        : (op && (typeof op.mano === 'function' ? op.mano(TARJETA_SIN_PONER) : op.mano)) || 'Poné ' + que + (ref.titulo ? ' («' + ref.titulo + '»)' : '') + ' y tocá Seguir');
       if (chips().length <= antes) throw new Error('No quedó ' + que + ' en la petición');
       como = 'tu mano';
     }
@@ -3942,6 +3946,7 @@
       if (anotar) await anotar(fin.archivo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
       pedida = false;
       await log('Bajado ' + corto(fin.archivo) + (mejorada ? ' (' + (q.autorizada || '1080p') + ', ' + Math.round((Date.now() - t0) / 1000) + ' s)' : ''));
+      await avisarFuera(fin);
       await dormir(azar(T.pausa_entre_descargas_s) * 1000);
       return fin.archivo;
     } catch (e) {
@@ -3979,16 +3984,21 @@
         await anotar(b.archivo);
         await bg({ type: 'olvidar', name: pend });
         await log('Bajado ' + corto(b.archivo) + ' (empezado antes de recargar)');
+        await avisarFuera(b);
         return b.archivo;
       }
     }
-    const nombre = nombreFijo || `${item.ruta}__v${await siguienteK(item)}${ext}`;
+    const nombre = nombreFijo || `${CF.rutaLimpia(item.ruta)}__v${await siguienteK(item)}${ext}`;   // (0.7.2.38) sin «./» (CHIARA)
     if (k0 !== 'x') await setProg(item.id, { bajando: { ...((await prog(item.id)).bajando || {}), [k0]: nombre } });
     return bajar(o, nombre, esImagen, anotar, esOmni(item));
   }
+  // (0.7.2.38, CHIARA 23-11) la bajada que Chrome dejó en otra carpeta (background: CF.bajadaFuera) se AVISA, no se calla
+  async function avisarFuera(b) {
+    if (b && b.fuera) await log('⚠ BAJADA FUERA DEL DESTINO: pedí «' + b.pedida + '» y Chrome la dejó en «' + b.archivo + '» (relativo a Descargas). Movela a mano o corré el ordenador de bajadas');
+  }
   async function siguienteK(item) {
     const p = await prog(item.id);
-    const r = await bg({ type: 'mayorK', id: item.ruta });
+    const r = await bg({ type: 'mayorK', id: CF.rutaLimpia(item.ruta) });
     const ya = Object.values(p.bajados || {}).map((a) => /__v(\d+)/.exec(a)).filter(Boolean).map((m) => +m[1]);
     return Math.max(p.k0 || 0, (r.ok && r.k) || 0, ...ya) + 1;
   }
@@ -4127,7 +4137,17 @@
   // error (y cada imagen de esa cuenta, igual, con otro libre). Ahora queda salteado ACÁ modelo_no_ofrece_s (6 h: no es el día del
   // límite; si Flow lo vuelve a ofrecer, vuelve solo) con la nota «no lo ofrece», el ítem vuelve como estaba (no salió nada) y la
   // vuelta siguiente sale con el siguiente. Sin ninguno libre: la pausa (o la rotación) de los modelos, como con el aviso 5
+  // (0.7.2.38, 23-11 CHIARA ch-IMG-CHIARA) el `modelo_imagen` que pide EL ÍTEM (la cola) y Flow no ofrece → PAUSA nombrándolo y lo que
+  // sí hay: nunca otro modelo en silencio (el salteo de 6 h y el siguiente quedan para el modelo del panel / selectores)
   async function modeloNoOfrecido(item, nombre, cuales, antes) {
+    if (item.modelo_imagen && norm(item.modelo_imagen) === norm(nombre)) {
+      await setProg(item.id, { estado: (antes && antes.estado) || 'pendiente', error: (antes && antes.error) || null, t_inicio: (antes && antes.t_inicio) || null });
+      const motivo = item.id + ' pide «' + nombre + '» (modelo_imagen de la cola) y Flow no lo ofrece en ' + CF.usuario(CUENTA) + ' (' + (cuales || '?')
+        + '): no la mando con otro modelo. Corregí el nombre en la cola (o el ítem) y tocá Seguir';
+      await log('⏸ MODELO: ' + motivo);
+      pausarSuave(motivo, 'modelo');
+      throw new Aplazar('modelo');
+    }
     const s = Number(V.modelo_no_ofrece_s) || 21600;
     await limitarModelo(CUENTA, nombre, Date.now() + s * 1000);
     await setCuenta(CUENTA, { modelos_nota: { ...((CTAS[CUENTA] || {}).modelos_nota || {}), [nombre]: 'no lo ofrece · ' + hora() } });
@@ -4160,13 +4180,21 @@
     const dep = (item.depende_de || []).map((id) => otros.find((o) => o.id === id)).filter(Boolean);
     return otros.find((o) => o.ren === nom) || dep.find((o) => sinExt(o.ren) === sinExt(nom)) || otros.find((o) => sinExt(o.ren) === sinExt(nom)) || null;
   }
+  // (0.7.2.38, en vivo 23-11 CHIARA ch-B1..B10) sin «la imagen de la pieza» (CF.adjuntosSinLaPieza): la madre de depende_de[0] que
+  // la cola trae también en `ingredientes` ya está en la petición y la lista de Flow no la vuelve a ofrecer → antes, la mano «No encuentro»
   async function ponerAdjuntos(item, modo) {
-    for (const nom of item.adjuntos) {
+    const lista = CF.adjuntosSinLaPieza(item, ITEMS);
+    const fuera = item.adjuntos.filter((n) => !lista.includes(n));
+    if (fuera.length) await log('· ' + item.id + ': ' + fuera.map((n) => '«' + n + '»').join(', ') + ' ya va como la imagen de la pieza: no lo pongo otra vez');
+    for (const nom of lista) {
       const de = itemDeAdjunto(item, nom);
       const ref = de ? await refDe(de.id) : { titulo: String(nom), exacto: true };   // (captura 13-11) el nombre entero, con la extensión
       await ponerImagen(ref, modo, 'el adjunto «' + nom + '»', null, {
         sinSubir: true,
-        mano: 'No encuentro «' + nom + '» en el proyecto «' + MARCA() + '» (lo busqué por su nombre; no subo nada): agregalo vos a la petición y tocá Seguir',
+        // (0.7.2.38) si la tarjeta apareció y su menú no la puso, la mano dice ESO (no «no encuentro»: en CHIARA la madre estaba)
+        mano: (vista) => (vista
+          ? 'Encontré «' + nom + '» en Flow pero su menú no la puso en la petición (¿ya está puesta? Flow no repite una imagen en la misma petición): revisá la petición, agregala vos si falta y tocá Seguir'
+          : 'No encuentro «' + nom + '» en el proyecto «' + MARCA() + '» (lo busqué por su nombre; no subo nada): agregalo vos a la petición y tocá Seguir'),
       });
     }
   }
@@ -4353,7 +4381,9 @@
   }
   async function refVideo(item) {
     // (0.7.2.18) «Iniciar» por nombre (cola del doc): la elegida de la imagen de esta cola que se llama así; si no, por su nombre
-    if (item.iniciar && !ITEMS.some((o) => o.ren === item.iniciar && (item.depende_de || []).includes(o.id)) && item.tipo !== 'video_broll') return { titulo: item.iniciar, exacto: true };
+    // (0.7.2.38) la decisión vive en CF.imagenDeLaPieza (la misma que saca la madre de los adjuntos: ponerAdjuntos)
+    const pieza = CF.imagenDeLaPieza(item, ITEMS);
+    if (pieza && !pieza.id) return { titulo: pieza.nombre, exacto: true };
     if (item.tipo === 'video_broll') return (await prog(item.id)).elegida;
     if (item.origen === 'ugc') return item.imagen && item.imagen.subida ? subirSujeto() : { titulo: (item.imagen || {}).titulo };
     return refDe((item.depende_de || [])[0]);

@@ -16,15 +16,43 @@
     'ren', 'adjuntos', 'iniciar', 'copias', 'modelo', 'dur', 'etiqueta',
     // (23-11, FORMATOS-13: todos los Omni salieron en Fotogramas) modo = 'Ingredientes' en un Omni (CF.modoVideo, regla H77) · ingredientes
     // = la lista que trae una cola hecha a mano en vez de `adjuntos` (CF.adjuntosDe la pasa a adjuntos). Antes se perdían al cargar
-    'modo', 'ingredientes'];
+    'modo', 'ingredientes',
+    // (23-11, CHIARA ch-IMG-CHIARA: pidió «Nano Banana Pro» y salió con 2.1, el default) el modelo de imagen POR ÍTEM: se perdía al
+    // cargar la cola (sólo la lista pegada lo copiaba). Lo leen modeloImagenPara / modelosDe / modeloNoOfrecido (content.js)
+    'modelo_imagen'];
+  const nomAdj = (s) => CF.norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));   // sin «.png»: como itemDeAdjunto (content.js)
   // (23-11) los adjuntos de un ítem de la cola: `adjuntos` si trae; si no, `ingredientes` SIN el `iniciar` (enviarVideo ya lo pone
   // como «la imagen de la pieza»; comparado sin «.png», como itemDeAdjunto). Test: verificar/test_aroll_ingredientes.py
   CF.adjuntosDe = (i) => {
-    const nom = (s) => CF.norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));
     if (Array.isArray(i && i.adjuntos) && i.adjuntos.length) return i.adjuntos;
     const ing = Array.isArray(i && i.ingredientes) ? i.ingredientes.filter((n) => typeof n === 'string' && n.trim()) : [];
     if (!ing.length) return (i && i.adjuntos) ?? null;
-    return ing.filter((n) => !i.iniciar || nom(n) !== nom(i.iniciar));
+    return ing.filter((n) => !i.iniciar || nomAdj(n) !== nomAdj(i.iniciar));
+  };
+  // (23-11, CHIARA ch-B1..B10, en vivo 2 veces) «LA IMAGEN DE LA PIEZA»: la que enviarImagen / enviarVideo ponen ANTES de los adjuntos
+  // → {id (el ítem de la cola, o null si va por nombre), nombre (su `ren` / el `iniciar`)} o null. Imagen: su derivada_de · video
+  // (refVideo, mismo orden): el `iniciar` por nombre si no es el `ren` de una dependencia; si no, depende_de[0] · b-roll / UGC: null
+  // (su imagen no es de la cola). Única fuente: refVideo (content.js) y CF.adjuntosSinLaPieza
+  CF.imagenDeLaPieza = (i, items) => {
+    if (!i) return null;
+    const lista = (Array.isArray(items) ? items : []).filter((o) => o && typeof o === 'object');
+    const deLaCola = (id) => { const o = lista.find((x) => x.id === id); return { id, nombre: (o && o.ren) || null }; };
+    if (i.tipo === 'imagen') return i.derivada_de ? deLaCola(i.derivada_de) : null;
+    if (i.tipo === 'video_broll') return null;
+    const deps = Array.isArray(i.depende_de) ? i.depende_de : [];
+    if (i.iniciar && !lista.some((o) => o.ren === i.iniciar && deps.includes(o.id))) return { id: null, nombre: i.iniciar };
+    if (i.origen === 'ugc' || !deps[0]) return null;
+    return deLaCola(deps[0]);
+  };
+  // (23-11, CHIARA) los adjuntos SIN la imagen de la pieza: la madre que entra por depende_de[0] (sin `iniciar`) y además viene en
+  // `ingredientes`/`adjuntos` se ponía 2 veces; la 2.ª, la lista de Flow ya no la ofrece (está en la petición) → la mano «No encuentro
+  // «CH MADRE FAMILIA»… agregalo vos» con la tarjeta ahí. Misma causa que H77 (15-11), que se había arreglado sólo en la cola
+  // (armar_cola_h77.py); ahora en la extensión, para toda cola. Consumidor: ponerAdjuntos (content.js). Test: test_aroll_ingredientes.py
+  CF.adjuntosSinLaPieza = (i, items) => {
+    const adj = Array.isArray(i && i.adjuntos) ? i.adjuntos : [];
+    const p = CF.imagenDeLaPieza(i, items);
+    if (!p || !p.nombre) return adj;
+    return adj.filter((n) => nomAdj(n) !== nomAdj(p.nombre));
   };
   // (0.6.0 v2l, Leandro 27-10 14:25: «siempre pero siempre Veo 3.1 Lite [Lower Priority]») el modelo de VIDEO es FIJO y
   // vive SÓLO acá (el puente lo lee de este archivo). cfg.modeloVideo se ignora; nunca hay otro (ni Fast, ni Quality, ni Lite a secas)
@@ -113,6 +141,32 @@
     s = partes.join('/');
     if (/(^|\/)_variantes$/i.test(s)) return { ok: false, error: '«_variantes» es de la cola: elegí otra carpeta' };
     return { ok: true, carpeta: s };
+  };
+
+  // (0.7.2.38, CHIARA 23-11) el prefijo de las variantes de un ítem de cola: «carpeta»: "." (o vacía) = la raíz de la tanda.
+  // Antes `${tanda}/${carpeta}/_variantes/…` → «T/./_variantes/…»: Chrome rechaza el «./» y la bajada caía en la raíz de
+  // Descargas con el nombre de Flow, sin aviso
+  CF.rutaItem = (tanda, carpeta, id) => {
+    const t = CF.carpetaLimpia(tanda).carpeta || String(tanda || '');
+    const lc = CF.carpetaLimpia(carpeta);
+    const c = lc.ok ? lc.carpeta : '';
+    return [t, c, '_variantes', id].filter(Boolean).join('/');
+  };
+  // la misma limpieza sobre una ruta ya armada (una cola cargada antes de 0.7.2.38 guarda «T/./_variantes/…» en el storage)
+  CF.rutaLimpia = (r) => String(r || '').replace(/\\/g, '/').split('/').filter((x) => x && x !== '.').join('/');
+  // (0.7.2.38) ¿la bajada quedó donde se pidió? pedida = relativa a Descargas («T/_variantes/x__v1.mp4»); real = la ruta absoluta
+  // que da Chrome. → {fuera, archivo}: archivo = la real relativa a Descargas (si se puede), para anotar DÓNDE está de verdad.
+  // Sólo compara la CARPETA (el nombre puede cambiar por uniquify « (1)» o por la extensión de la imagen)
+  CF.bajadaFuera = (pedida, real) => {
+    const r = String(real || '').replace(/\\/g, '/');
+    if (!r) return { fuera: false, archivo: null };
+    const i = r.toLowerCase().lastIndexOf('/downloads/');
+    const rel = i >= 0 ? r.slice(i + '/downloads/'.length) : null;
+    const dirDe = (s) => { const k = s.lastIndexOf('/'); return k < 0 ? '' : s.slice(0, k); };
+    const dp = dirDe(String(pedida || '').replace(/\\/g, '/')).toLowerCase();
+    const dr = dirDe(r).toLowerCase();
+    const fuera = !(dp ? dr === dp || dr.endsWith('/' + dp) : true);
+    return { fuera, archivo: rel };
   };
 
   // ---------------------------------------------------------------- B-ROLL FACTORY
@@ -634,7 +688,7 @@
         items: c.items.map((i) => {
           const it = Object.fromEntries(CF.CAMPOS.map((k) => [k, i[k] ?? null]));
           it.adjuntos = CF.adjuntosDe(i);   // (23-11) `ingredientes` → adjuntos (sin el iniciar)
-          it.ruta = `${c.tanda}/${i.carpeta}/_variantes/${i.id}`;
+          it.ruta = CF.rutaItem(c.tanda, i.carpeta, i.id);   // (0.7.2.38) «carpeta»: "." = la raíz de la tanda (antes «T/./_variantes»)
           return it;
         }),
       };

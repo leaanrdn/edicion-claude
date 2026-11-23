@@ -41,7 +41,7 @@ const L = V.L;
 const EXT = path.join(__dirname, '..', 'extension-v2') + path.sep;
 const PUENTE = path.join(__dirname, '..', 'puente_flow.py');
 const MODO = process.argv[2] || 'paralelo';
-const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'iniciar', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'panel-abierto', 'cola-v2', 'cola-v2-falta', 'cola-v2-inicio', 'cola-v2-caja', 'cola-v2-419', 'cola-v2-angosto', 'cola-v2-tarjeta', 'cola-v2-mano', 'cola-v2-ren', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080', 'cola-v2-omni1080', 'cola-v2-omni1080-caro', 'cola-v2-omni-lon'];   // (23-11, FORMATOS-13) cola-v2-omni-lon: Omni Ingredientes 11 s con `ingredientes` y la «Longitud» cuyo value no es lo que dice   // (0.7.2.26, Leandro 22-11 18:15) cola-v2-omni1080: la pizarra Omni con su 1080p «· 2» → BAJA (autorizado) · -caro: «· 3» → pausa   // (0.7.2.25, Leandro 22-11 «1080p y no 720») descarga-1080-*: la 1080p que cobra / gris → pausa · la que tarda (Flow la reescala) → se espera · descarga-sin-1080: con descarga_video_sin_preferida = original, el original + ⚠   // (0.7.2.20) cola-v2-mano: la mano + el puente (deadlock 15-11) · cola-v2-ren: el ✓ no guarda y el renombre sube la tarjeta   // (14-11) cola-v2-419/-angosto/-tarjeta: las 3 puertas al «sin sonido» · (0.7.2.18, captura 13-11) cola-v2-inicio: «Inicio» por su nombre EXACTO (la búsqueda es por pedazo) · (13-11 23:10) cola-v2-caja: la memoria de la caja
+const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'iniciar', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'panel-abierto', 'cola-v2', 'cola-v2-falta', 'cola-v2-inicio', 'cola-v2-caja', 'cola-v2-419', 'cola-v2-angosto', 'cola-v2-tarjeta', 'cola-v2-mano', 'cola-v2-ren', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080', 'cola-v2-omni1080', 'cola-v2-omni1080-caro', 'cola-v2-omni-lon', 'cola-v2-omni-madre', 'cola-v2-modelo-no'];   // (23-11, FORMATOS-13) cola-v2-omni-lon: Omni Ingredientes 11 s con `ingredientes` y la «Longitud» cuyo value no es lo que dice   // (0.7.2.26, Leandro 22-11 18:15) cola-v2-omni1080: la pizarra Omni con su 1080p «· 2» → BAJA (autorizado) · -caro: «· 3» → pausa   // (0.7.2.25, Leandro 22-11 «1080p y no 720») descarga-1080-*: la 1080p que cobra / gris → pausa · la que tarda (Flow la reescala) → se espera · descarga-sin-1080: con descarga_video_sin_preferida = original, el original + ⚠   // (0.7.2.20) cola-v2-mano: la mano + el puente (deadlock 15-11) · cola-v2-ren: el ✓ no guarda y el renombre sube la tarjeta   // (14-11) cola-v2-419/-angosto/-tarjeta: las 3 puertas al «sin sonido» · (0.7.2.18, captura 13-11) cola-v2-inicio: «Inicio» por su nombre EXACTO (la búsqueda es por pedazo) · (13-11 23:10) cola-v2-caja: la memoria de la caja
 // (0.7.2.18) cola-v2 (la cola del doc: adjuntos por nombre, renombrar, Iniciar, ×2/×1, pizarra Omni, sin sonido, ritmo, nombres de bajada) y cola-v2-falta (el adjunto que no está: mano, sin subir) · (0.7.2.17) cuenta-fuera (A1) y panel-abierto (A4) · (0.6.1 v2q) cola-en-flow: «bajar videos» apagado (0.7.1: a mano; viene prendido) · (0.7.0) los 5 del final · (0.7.2.16) caja-lenta y caja-trunca: la revisión del prompt
 
 if (MODO === 'todos') {
@@ -64,7 +64,7 @@ if (MODO === 'todos') {
 const REHACE = MODO.startsWith('rehace');
 const REUT = MODO === 'rehace' || MODO === 'paralelo';
 const CORTOS = ['error', 'costo', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'cuenta-fuera', 'panel-abierto', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080'];   // (0.7.0) un b-roll + un UGC
-const PAUSA = ['descarga-nada', 'sin-modelo', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-360', 'descarga-mejorada', 'cola-v2-omni1080-caro'].includes(MODO);   // (0.7.2.25) sin 1080p sin costo = pausa   // (0.7.2.17 A5: b-roll 8 s, Leandro/procedimiento 10-11) sin-4s ya no pausa: TERMINA   // (0.7.0) terminan en PAUSA (a propósito) · (0.7.2.16) sin-modelo y sin-4s, en los dos idiomas: sólo el LP · caja-trunca (con los 3 b-roll: con 2 ítems la lista TERMINA tras la pausa)
+const PAUSA = ['descarga-nada', 'sin-modelo', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-360', 'descarga-mejorada', 'cola-v2-omni1080-caro', 'cola-v2-modelo-no'].includes(MODO);   // (0.7.2.25) sin 1080p sin costo = pausa   // (0.7.2.17 A5: b-roll 8 s, Leandro/procedimiento 10-11) sin-4s ya no pausa: TERMINA   // (0.7.0) terminan en PAUSA (a propósito) · (0.7.2.16) sin-modelo y sin-4s, en los dos idiomas: sólo el LP · caja-trunca (con los 3 b-roll: con 2 ítems la lista TERMINA tras la pausa)
 const V2C = MODO.startsWith('cola-v2');   // (0.7.2.18) la cola armada desde el doc (cola.py --doc)
 const FALTA = MODO === 'cola-v2-falta';
 // (0.7.2.20, deadlock real 15-11 esp11-CASA: la corrida pidió la mano, el puente mandó `alternar esp11-CASA` y después `pausa`/`seguir`
@@ -80,6 +80,14 @@ const INI = MODO === 'cola-v2-inicio';
 // cola-v2-omni-lon: la «Longitud» de Omni dice (el «N s» de al lado y el botón cerrado) value + 3: lo que vale es lo que DICE. Y el
 // ítem como el de la cola hecha a mano: modo «Ingredientes» (regla H77) e `ingredientes` en vez de `adjuntos`
 const LON = MODO === 'cola-v2-omni-lon';
+// (23-11, CHIARA ch-B1..B10 en vivo, 2 veces) cola-v2-omni-madre: la cola de armar_cola.py (Chiara): la madre (hoja de personajes)
+// con `ren` y `modelo_imagen` «Nano Banana 2 Lite» (ni el del botón ni el default: si sale con él es porque se aplicó) y el Omni
+// «Ingredientes» con depende_de = [madre], SIN `iniciar` e `ingredientes` = [el ren de la madre]. Antes: la madre entraba como «la
+// imagen de la pieza» y otra vez como adjunto → «No encuentro «… MADRE FAMILIA»… agregalo vos»; y el modelo de la imagen salía con
+// el default (CF.CAMPOS tiraba `modelo_imagen` al cargar la cola). cola-v2-modelo-no: el `modelo_imagen` que el menú NO ofrece →
+// PAUSA con el aviso (nunca otro modelo en silencio), 0 imágenes enviadas
+const OMADRE = MODO === 'cola-v2-omni-madre';
+const MNO = MODO === 'cola-v2-modelo-no';
 const LON_OFF = LON ? 3 : 0;   // (captura 13-11) un a-roll con «Iniciar» = un recurso del proyecto que no es de esta cola
 // (Leandro 13-11 23:10 «que la extensión tenga conciencia de la configuración de la caja de prompt … no cambia a menos que vos lo
 // cambies») cola-v2-caja: cuántas veces se ABRE el panel de ajustes por envío. Como la Flow real (captura 23:15): el costo vive DENTRO
@@ -751,6 +759,11 @@ const COLA_V2I = { tanda: 'H98', origen: 'doc', piezas: { c4: 'ad4' }, bajarVide
 const COLA_V2L = { tanda: 'H98', origen: 'doc', piezas: { c6: 'ad6' }, bajarVideos: true, items: [
   { id: 'c6-aroll-o1', pieza: 'c6', carpeta: 'ad6', tipo: 'video_aroll', titulo: 'o1', etiqueta: 'o1', prompt_imagen: null, prompt_video: '[UGC, FEMALE, 40, ARGENTINIAN.] Audioline: "Esto me cambió las noches."', iniciar: 'H75c4 B5', ingredientes: ['H75c4 B5', 'productoMentra.png'], adjuntos: [], copias: 1, modelo: 'omni', modo: 'Ingredientes', dur: '11 s', depende_de: [], derivada_de: null, destino: BAJ + 'aroll/ad6-o1-1.mp4' },
 ] };
+// (23-11, CHIARA) cola-v2-omni-madre / cola-v2-modelo-no: copia de ch-IMG-FAMILIA + ch-B1 (Downloads/CHIARA-…/_flow/cola.json)
+const COLA_V2M = { tanda: 'H98', origen: 'doc', piezas: { c7: 'ad7' }, bajarVideos: true, items: [
+  { id: 'c7-IMG-FAMILIA', pieza: 'c7', carpeta: 'ad7', tipo: 'imagen', titulo: 'H98c7 MADRE FAMILIA', etiqueta: 'c7-IMG-FAMILIA', prompt_imagen: 'Hoja de personajes vertical: tres personajes de cuerpo entero sobre fondo gris.', ren: 'H98c7 MADRE FAMILIA', modelo_imagen: MNO ? 'Nano Banana 9 Ultra' : 'Nano Banana 2 Lite', adjuntos: [], depende_de: [], derivada_de: null, destino: 'Downloads/H98/ad7/c7-IMG-FAMILIA.jpg' },
+  { id: 'c7-B1', pieza: 'c7', carpeta: 'ad7', tipo: 'video_aroll', titulo: 'c7 B1', etiqueta: 'B1', prompt_imagen: null, prompt_video: 'Living de noche. SHOT 1: el papá furioso con el celular: «¿Dos mil dólares?» HARD CUT. perfect lipsync.', iniciar: null, ingredientes: ['H98c7 MADRE FAMILIA'], adjuntos: [], copias: 1, modelo: 'omni', modo: 'Ingredientes', dur: '10 s', depende_de: ['c7-IMG-FAMILIA'], derivada_de: null, destino: BAJ + 'aroll/ad7-B1-1.mp4' },
+] };
 // (13-11) cola-v2-caja (copia de COLA_V2I): 2 imágenes iguales (con productoMentra.png) y 4 a-roll LP 8 s con «Iniciar» (el 4.º ×2;
 // 0.7.2.19: en «Ingredientes», el `iniciar` = el ingrediente b5);
 // después de la recarga, COLA_V2C2: 2 a-roll ×2 (entre los dos, Leandro cambia la duración a mano)
@@ -880,7 +893,7 @@ const manoMaqueta = async () => {
       chequeo(r.code === 0, 'CLI empezar: ' + r.out.trim().slice(0, 200));
     } else {
       if (MODO === 'cola' || MODO === 'cola-en-flow' || V2C) {
-        await CF.cargarCola(S, { cola: LON ? COLA_V2L : INI || OMNI1080 ? COLA_V2I : CAJA_M ? COLA_V2C : V2C ? COLA_V2 : COLA });
+        await CF.cargarCola(S, { cola: OMADRE || MNO ? COLA_V2M : LON ? COLA_V2L : INI || OMNI1080 ? COLA_V2I : CAJA_M ? COLA_V2C : V2C ? COLA_V2 : COLA });
       } else {
         await CF.cargarPegado(S, { tipo: 'broll', texto: CORTOS.includes(MODO) ? BROLL.split('\n\n')[0] : BROLL, carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
         await CF.cargarPegado(S, { tipo: 'ugc', texto: UGC.split('\n\n')[0], imagen: 'sujeto', carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
@@ -1096,7 +1109,7 @@ const manoMaqueta = async () => {
     // (no omni) → Vídeo · «Ingredientes», «Inicio» vacío y su imagen como chip en la caja · b-roll y pizarra (omni) → «Fotogramas» con su
     // imagen en «Inicio» · «Inicio» no se toca fuera de Vídeo · Fotogramas. La regla escrita acá, no la de CF.modoVideo (la que se prueba)
     if (V2C) {
-      const deCola = new Map([COLA_V2, COLA_V2I, COLA_V2C, COLA_V2C2, COLA_V2A2, COLA_V2L].flatMap((c) => c.items).filter((i) => i.prompt_video).map((i) => [i.prompt_video, i]));
+      const deCola = new Map([COLA_V2, COLA_V2I, COLA_V2C, COLA_V2C2, COLA_V2A2, COLA_V2L, COLA_V2M].flatMap((c) => c.items).filter((i) => i.prompt_video).map((i) => [i.prompt_video, i]));
       for (const e of ENVIOS.filter((x) => x.video)) {
         const it = deCola.get(e.prompt);
         if (!it) { chequeo(false, 'R1 un video que no es de la cola: ' + JSON.stringify(e).slice(0, 200)); continue; }
@@ -1107,7 +1120,7 @@ const manoMaqueta = async () => {
       }
       chequeo(!NOTAS.includes('tocó «Inicio» fuera de Vídeo · Fotogramas'), 'R1 tocó «Inicio» fuera de Vídeo · Fotogramas ×' + NOTAS.filter((n) => n === 'tocó «Inicio» fuera de Vídeo · Fotogramas').length);
     }
-    if (V2C && !FALTA && !INI && !OMNI1080 && !CAJA_M && !MANO_PU && !LON) {   // (0.7.2.18) la cola del doc, de punta a punta (0.7.2.20: cola-v2-ren también)
+    if (V2C && !FALTA && !INI && !OMNI1080 && !CAJA_M && !MANO_PU && !LON && !OMADRE && !MNO) {   // (0.7.2.18) la cola del doc, de punta a punta (0.7.2.20: cola-v2-ren también)
       const I = Object.fromEntries(COLA_V2.items.map((i) => [i.id.split('-').slice(-1)[0], i]));   // Profe, Sangre, b1, b2, B1
       // (14-11) cola-v2-angosto: esto mira la FASE 1 (la cola del doc); la fase 2 (el a-roll tras la recarga) se mira aparte (A2)
       const [runF, progF, itemsF] = ANGOSTO ? [{ estado: FASE1.estado, msg: '' }, FASE1.prog, FASE1.items.filter((i) => i.tipo !== 'imagen_fija')] : [run, prog, items];
@@ -1192,6 +1205,20 @@ const manoMaqueta = async () => {
       chequeo(o && JSON.stringify([...o.chips].sort()) === '["b5","prod1"]', 'L2 los 2 ingredientes de `ingredientes` (H75c4 B5 + productoMentra), nada más: ' + JSON.stringify(o ? o.chips : null));
       chequeo(o && o.dur === '11 s', 'L3 la «Longitud» DICE 11 s al enviar (pedido 11 s; el value no es lo que manda Flow): dur ' + (o && o.dur) + ' · value ' + (o && o.lonValue));
       chequeo(o && o.modelo === 'Omni 1.2 Flash', 'L4 Omni 1.2 Flash: ' + (o && o.modelo));
+    }
+    if (OMADRE) {   // (23-11, CHIARA) la madre entra UNA vez (la imagen de la pieza) y la imagen sale con SU modelo_imagen
+      const [M, B] = COLA_V2M.items;
+      const im = ENVIOS.find((e) => !e.video && e.prompt === M.prompt_imagen);
+      const [o] = ENVIOS.filter((e) => e.video && e.prompt === B.prompt_video);
+      chequeo(run.estado === 'terminado', 'no terminó: ' + run.estado + ' ' + (run.msg || ''));
+      chequeo(!todoLog().some((l) => /^Falta tu mano|No encuentro «H98c7 MADRE FAMILIA»/.test(l)), 'M1 pidió la mano por la madre: ' + todoLog().filter((l) => /mano|No encuentro/.test(l)).join(' | ').slice(0, 300));
+      chequeo(im && im.modelo === M.modelo_imagen, 'M2 la imagen salió con ' + (im && im.modelo) + ' (pedí `modelo_imagen` ' + M.modelo_imagen + ')');
+      chequeo(o && o.modo === 'Ingredientes' && JSON.stringify(o.chips) === JSON.stringify([ELEGIDA.get(M.prompt_imagen)]), 'M3 el Omni con la madre UNA vez como ingrediente: ' + JSON.stringify(o ? o.chips : null) + ' (elegida ' + ELEGIDA.get(M.prompt_imagen) + ')');
+      chequeo(ENVIOS.filter((e) => e.video).length === 1, 'M4 un solo video: ' + ENVIOS.length);
+    }
+    if (MNO) {   // (23-11, CHIARA ch-IMG-CHIARA: pidió Pro y salió con 2.1) el modelo_imagen que Flow no ofrece → PAUSA, nada con otro
+      chequeo(run.estado === 'pausa' && /Nano Banana 9 Ultra/.test(run.msg || ''), 'N1 sin pausa nombrando el modelo pedido: ' + run.estado + ' ' + (run.msg || ''));
+      chequeo(!ENVIOS.some((e) => !e.video), 'N2 mandó la imagen con otro modelo: ' + ENVIOS.filter((e) => !e.video).map((e) => e.modelo).join(','));
     }
     if (OMNI1080) {   // (0.7.2.26, Leandro 22-11 18:15 «1-si») la 1080p de la pizarra Omni «· 2» se BAJA (autorizado) · «· 3» → pausa
       const cal = NOTAS.filter((n) => n.startsWith('calidad vid'));
