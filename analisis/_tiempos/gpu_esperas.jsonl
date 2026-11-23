@@ -366,3 +366,4 @@
 {"ts": "2026-11-19 03:05:52", "quien": "voz_pedacitos [voz_escondida.py pid 28512]", "dev": "cuda", "espera_s": 8.5, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad1"}
 {"ts": "2026-11-19 03:06:04", "quien": "voz_pedacitos [voz_escondida.py pid 24780]", "dev": "cuda", "espera_s": 9.0, "motivo": "turno", "tanda": "C:\\Users\\user\\Downloads\\H77", "pieza": "ad3"}
 {"ts": "2026-11-23 13:35:45", "quien": "transcribir transcribir_clips.py [transcribir_clips.py pid 2824]", "dev": "cuda", "espera_s": 15.5, "motivo": "turno", "tanda": "p04-b1.mp4", "pieza": null}
+{"ts": "2026-11-23 18:48:18", "quien": "transcribir whisper_chiara.py [whisper_chiara.py pid 26856]", "dev": "cuda", "espera_s": 92.7, "motivo": "gpu", "tanda": "C:/Users/user/Downloads/FINAL CLAUDE/CHIARA/chiara-clase-sinmusicaclips-x105.mp4", "pieza": "C:/Users/user/Downloads/CHIARA-MARCA-PERSONAL-2026-11-23/_work/whisper_x105.txt"}
