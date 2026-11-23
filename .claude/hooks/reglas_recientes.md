@@ -645,3 +645,4 @@
 - (22-11) 22-11: HERRAMIENTA (scripts, extensiones, visuales con código) = Opus 5.5 effort HIGH, nunca xhigh/max.
 - (22-11) (22-11) TODA pieza = UNA idea específica dentro del nicho, nunca el tema general («¿qué UNA cosa recuerda?»); texto del cliente general → avisar a Leandro con la idea propuesta antes de producir → GUION-Y-COPY
 - (22-11) Flow: bajada = 1080p SIEMPRE (Veo Lite gratis, Omni 2 créditos autorizados; nunca 720p en silencio) → reglas/BLOQUES-Y-GENERACION.md § 22-11
+- (22-11) 22-11 Inter Bold = −74/1000 en subs (`inter`) y eventuales; no en carteles ni en la vara del mínimo → SUBS-CARTELES-OVERLAYS § INTER −74.
