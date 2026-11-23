@@ -1,0 +1,41 @@
+C:\Users\user\Downloads\FINAL CLAUDE\CHIARA
+falló: juntar · 23-11 18:17
+
+── foco chiara-clase-subs-celestes.mp4 (rc 1)
+Traceback (most recent call last):
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 266, in <module>
+    main()
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 214, in main
+    fps, size, geom, s_frames, a_frames = read_inputs(src, kinds)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 135, in read_inputs
+    return fps, size, geom, stack(s_frames), stack(a_frames)
+                                             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 134, in <lambda>
+    stack = lambda fr: torch.from_numpy(np.stack(fr)) if fr else None
+                                        ^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Roaming\Python\Python312\site-packages\numpy\_core\shape_base.py", line 465, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 794. MiB for an array with shape (2376, 256, 456, 3) and data type uint8
+
+── foco chiara-clase.mp4 (rc 1)
+Traceback (most recent call last):
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 266, in <module>
+    main()
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 214, in main
+    fps, size, geom, s_frames, a_frames = read_inputs(src, kinds)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 135, in read_inputs
+    return fps, size, geom, stack(s_frames), stack(a_frames)
+                                             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\tools\saliency\scripts\vinet_saliency.py", line 134, in <lambda>
+    stack = lambda fr: torch.from_numpy(np.stack(fr)) if fr else None
+                                        ^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Roaming\Python\Python312\site-packages\numpy\_core\shape_base.py", line 465, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 794. MiB for an array with shape (2376, 256, 456, 3) and data type uint8
+
+── juntar (rc 1)
+ningún video con su foco (ver los pasos de arriba)
