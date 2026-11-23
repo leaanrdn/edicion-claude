@@ -266,3 +266,13 @@ Bajada de Flow = 1080p SIEMPRE (Leandro 22-11): «1080p Resolución mejorada» (
 ## Cola Flow — imprevistos de la cola (22-11)
 
 Imagen DERIVADA (derivada_de = la madre): la madre NO va repetida en `adjuntos` (Cola Flow pedía la mano: la adjuntaba 2 veces). `unir_colas.py` ya la saca (22-11, FORMATOS-13 p03 LISA / p11 LIVING). Una imagen vieja que Flow no encuentra por nombre («No encuentro F13 …») está muy abajo en la grilla (la búsqueda de Flow no busca por nombre): bajarla (⋮ › Descargar › 1K) a `_flow/resubir/` y `subir` con pausa y nada en vuelo; queda arriba. (COORDINADOR 22-11)
+
+B-roll SIN imagen propia (sólo prompt de video + ingredientes) = ítem `video_aroll` (Omni con ingredientes, como FORMATOS-13 p02-b1), nunca `video_broll`: Cola Flow lo marca «inválido · sin prompt de imagen». `unir_colas.py` ya lo convierte (22-11, chat 5: 16 ítems p01/p03/p11/p12/p13). (COORDINADOR 22-11)
+
+`elegir` sólo se aplica con la corrida ANDANDO o en PAUSA: con la corrida FRENADA queda «pedido» y no se aplica (y un F5 borra las elecciones en memoria). Si la tarjeta de la candidata ya no se dibuja (Flow virtualiza la grilla por última modificación; `ver` da «no tiene candidatas a la vista»): imagen → `alternar` a pendiente y se regenera (0 créditos). (COORDINADOR 22-11)
+
+Video que Flow generó pero Cola Flow dice «No veo las tarjetas» (FORMATOS-13 p01-a2, Omni 13 s): `alternar` a pendiente y se regenera por Cola Flow. NUNCA bajarlo a mano ni con Claude in Chrome (Leandro 22-11 22:56: «solo usar cola flow»; el 720p bajado a mano queda apartado en `_flow/_manual/`, no se usa). (COORDINADOR 22-11)
+
+«No encuentro «F13 … » … agregalo vos» con una imagen RECIENTE y «hecha» (FORMATOS-13 p12-img-d2, 23:01): el selector de adjuntos de Flow da «No se han encontrado recursos» → la elegida nunca quedó con su nombre. Sin Claude in Chrome: `alternar` el que la pide a saltear → `reintentar <madre> --todo --de-nuevo` (imagen = 0 créditos) → `alternar` el que la pide a pendiente (espera por depende_de). Tras varios `ver` fallidos la pestaña puede quedar HUÉRFANA («CORTADO: recargá la pestaña»): `abrir --cerrar-huerfanas` (nada en vuelo) → re-`elegir` lo que esperaba → `seguir`. (COORDINADOR 22-11)
+
+(Leandro 22-11 23:3x) Los b-roll generados con Omni que ACOMPAÑAN UN A-ROLL se generan de 3 s (aunque sean 3D); las piezas ANIMADAS enteras (todo b-roll) y las MUDAS sin a-roll quedan con su duración. Omni no baja de 4 s (barra Longitud 4-15): se piden a 4 s (`dur` 3 s en la cola, `unir_colas.py` sube a 4) y se recortan a 3 al editar. Prompt de 1 solo plano y 1 acción (sin «SHOT 1/2»). (COORDINADOR 22-11)

@@ -171,9 +171,13 @@ def al_resultado(t: dict | None, d: dict) -> None:
 def avisos_estado(f: dict) -> list[str]:
     """⚠ si las huellas que manda la extensión no son las de extension-v2/ (otra carpeta cargada, o cambió el disco)."""
     arch = (f.get("control") or {}).get("archivos") if isinstance(f.get("control"), dict) else None
+    # (0.7.2.34, en vivo 23-11) 2+ capturas seguidas sin respuesta de Chrome (getLayoutMetrics / captureScreenshot): GPU de Brave
+    # colgada. Sólo el aviso con la receta; matar el proceso de GPU lo hace Leandro a mano
+    nd = (f.get("control") or {}).get("no_dibuja") if isinstance(f.get("control"), dict) else None
+    gpu = [f"⚠ {nd.get('aviso')} ({nd.get('n')} capturas seguidas sin respuesta: {nd.get('que')})"] if isinstance(nd, dict) and nd.get("aviso") else []
     ext2 = _CFG["ext2"]
     if not isinstance(arch, dict) or not ext2:
-        return []
+        return gpu
     dif = []
     for n in ARCHIVOS:
         h = arch.get(n)
@@ -185,8 +189,8 @@ def avisos_estado(f: dict) -> list[str]:
         elif hashlib.sha256(p.read_bytes()).hexdigest() != h.lower():
             dif.append(n)
     if not dif:
-        return []
-    return ["⚠ Chrome corre archivos distintos de la carpeta viva (¿cargada desde una copia? mirá chrome://extensions › "
+        return gpu
+    return gpu + ["⚠ Chrome corre archivos distintos de la carpeta viva (¿cargada desde una copia? mirá chrome://extensions › "
             "Cargado desde): " + ", ".join(dif),
             f"   carpeta viva: {ext2} · si es ésa y cambió el disco: puente_flow.py recargar"]
 

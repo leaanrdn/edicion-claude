@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-process.env.MAQ_ESCS = 'm13-img-sin-bajar,m13-img-opt-item,m13-img-opt-cola,m13-img-repuesta,m13-img-lista-fuera,m13-img-lista-visible,m13-img-lista-favoritos,m13-vista-hover,m13-vista-clic-corazon,m13-vista-barra,m13-vista-rebase,m13-oculto-rapido,m13-oculto-falla,m13-oculto-eco,m13-min-tic,m13-min-descarte,m13-inestable-quieto';   // la lista de «todos» de ESTA maqueta
+process.env.MAQ_ESCS = 'm13-img-sin-bajar,m13-img-opt-item,m13-img-opt-cola,m13-img-repuesta,m13-img-lista-fuera,m13-img-lista-visible,m13-img-lista-favoritos,m13-img-abajo-perezosa,m13-img-abajo-larga,m13-orden-por-pieza,m13-vista-hover,m13-vista-clic-corazon,m13-vista-barra,m13-vista-rebase,m13-oculto-rapido,m13-oculto-falla,m13-oculto-eco,m13-min-tic,m13-min-descarte,m13-inestable-quieto,m13-baja-ya-costo,m13-dudoso-f5-reintentar,m13-dudoso-f5-salio,m13-img-dep-de-nuevo-salteada,m13-img-dep-solo-id,m13-img-abajo-tope,m13-dudoso-auto-ajenas,m13-img-elegida-resube';   // la lista de «todos» de ESTA maqueta
 const src = fs.readFileSync(path.join(__dirname, 'arnes_v2c.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'escenarios_m13.js'), 'utf8');
 // eslint-disable-next-line no-new-func
 new Function('require', '__filename', '__dirname', 'process', 'module', src)(require, __filename, __dirname, process, module);

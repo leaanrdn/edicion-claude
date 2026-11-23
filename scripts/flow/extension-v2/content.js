@@ -1662,12 +1662,19 @@
       await pausaAccion();
     }
   }
-  function buscarTarjeta(ref) {
+  // (0.7.2.31) + la HUELLA (srcH, la que guarda en_flow.elegida) después de la clave · soloClave (desdeAbajo): con clave o huella,
+  // SÓLO por ellas — bajando la grilla aparecen otras imágenes con el mismo nombre (una regenerada); sin las dos, el nombre como siempre
+  function buscarTarjeta(ref, soloClave) {
     const ts = tarjetasImagen();
     if (ref.key) {
       const t = ts.find((o) => o.key === ref.key);
       if (t) return t;
     }
+    if (ref.srcH) {
+      const m = ts.filter((o) => o.srcH === ref.srcH);
+      if (m.length === 1) return m[0];
+    }
+    if (soloClave && (ref.key || ref.srcH)) return null;
     if (ref.titulo) {
       const t = norm(ref.titulo);
       const m = ts.filter((o) => (ref.exacto ? norm(tituloTarjeta(o.tile)) === t || norm(o.el.getAttribute('alt') || '') === t
@@ -1878,15 +1885,101 @@
   // práctica»): (1) la tarjeta ya se ve → su menú, como siempre · (2) no se ve o no está cargada → la lista del «+» (no mueve la
   // grilla; con «Favoritos» si hace falta) · (3) sólo si la lista falla → el menú trayendo la tarjeta (centrar/hover): la vista de
   // Leandro vuelve al terminar el paso (conVista) con su renglón «↕ … (nosotros: …)» si saltó. Después, la subida / la mano
-  const COMO_PUSE = { menu: 'el menú de la tarjeta', lista: 'la lista', favoritos: 'la lista (filtrada por «Favoritos»)', lejos: 'el menú de la tarjeta (no se veía: la traje a la vista)' };
-  async function ponerDeGrilla(t, ref, antes, modo) {   // → 'menu' | 'lista' | 'favoritos' | 'lejos' | false
+  const COMO_PUSE = { menu: 'el menú de la tarjeta', lista: 'la lista', favoritos: 'la lista (filtrada por «Favoritos»)', lejos: 'el menú de la tarjeta (no se veía: la traje a la vista)', abajo: 'el menú de la tarjeta (estaba abajo en la grilla: bajé a buscarla)' };
+  async function ponerDeGrilla(t, ref, antes, modo) {   // → 'menu' | 'lista' | 'favoritos' | 'lejos' | 'abajo' | false
     const ve = !!t && tarjetaSeVe(t);
     if (ve && (await blando(porMenu(t, antes, modo), false))) return 'menu';
     const l = await blando(porLista(ref, antes, modo), false);
     if (l) return l === 'favoritos' ? 'favoritos' : 'lista';
     if (ve) return false;   // su menú ya falló con la tarjeta a la vista
     const t2 = buscarTarjeta(ref) || (t && t.tile.isConnected ? t : null);
-    return t2 && (await blando(porMenu(t2, antes, modo), false)) ? 'lejos' : false;
+    if (t2) return (await blando(porMenu(t2, antes, modo), false)) ? 'lejos' : false;
+    return (await desdeAbajo(ref, antes, modo)) ? 'abajo' : false;   // (0.7.2.31) no está en el DOM: la grilla es perezosa
+  }
+  // (0.7.2.31, FORMATOS-13 23-11 «F13 p02 PRODUCTO» / «MADRE HOMBRE») la grilla de Flow es PEREZOSA y VIRTUAL (`mirar`: 7 tarjetas
+  // y «Cargando…» con ~120 en el proyecto; Flow ordena por última modificación): una elegida de hace horas no está en el DOM, ni en
+  // la lista del «+», y la búsqueda de recursos no busca por nombre → antes, la mano (un F5 no alcanza). Ahora se baja la grilla
+  // de a pasos (ponerPos: cuenta como movimiento nuestro, observar no lo toma por «grilla inestable») hasta que su tarjeta se
+  // dibuja — por su CLAVE / huella si las tiene (soloClave), si no por su nombre —, se pone por su menú (porMenu, como 'lejos') y
+  // la grilla VUELVE a donde estaba ANTES del envío (aunque devolver_vista sea false: con la grilla abajo y virtual, la llegada no
+  // vería las tarjetas nuevas de arriba). Patrón: conBarra (vistaAhora → ponerPos → devolverVista en el finally + su renglón).
+  // Tope: ext.buscar_abajo_s (90 s) · paso = ext.buscar_abajo_paso (0,8 × la altura de la grilla) · en el fondo espera
+  // ext.buscar_abajo_carga_s (4 s) a que cargue más; si no crece = el final de la grilla. buscar_abajo: false = como antes (la mano)
+  // (0.7.2.34, 02:09 en vivo: 481 pasos, 183 s, 3244 tarjetas buscando el ID CRUDO de una imagen pedida DE NUEVO → «actividad
+  // inusual», FRENO TOTAL) tope BAJO por defecto (25 pasos / 30 s) y NUNCA por el id de la cola (ref.soloId de refDe: sin clave,
+  // huella ni nombre en Flow no hay nada que reconocer; buscarlo recorría la grilla entera)
+  async function desdeAbajo(ref, antes, modo) {
+    if (X.buscar_abajo === false || !(ref.key || ref.srcH || ref.titulo)) return false;
+    if (ref.soloId) { await log('↓ no bajo la grilla a buscar «' + ref.titulo + '»: no tengo su tarjeta (ni clave, ni huella, ni su nombre en Flow; sólo el id de la cola)'); return false; }
+    const v = vistaAhora();
+    if (!v.sc && !paginaScrollea()) return false;
+    const nom = ref.titulo || ref.key || ref.srcH;
+    const busca = () => { const o = buscarTarjeta(ref, true); return o && o.tile && o.tile.isConnected ? o : null; };
+    const tope = (Number(X.buscar_abajo_s) || 30) * 1000;   // (0.7.2.34) era 180
+    const carga = Number(X.buscar_abajo_carga_s) || 4;
+    const frac = Number(X.buscar_abajo_paso) || 0.8;
+    const quieto = Number(X.buscar_abajo_quieto_ms) || 250;   // (0.7.2.32) el paso sigue cuando la grilla dejó de cambiar
+    const cadaLog = Number(X.buscar_abajo_log_pasos) || 25;
+    const y0 = v.sc ? v.y : v.wy;
+    const t0 = Date.now();
+    await log('↓ «' + nom + '» no está cargada en la grilla: la bajo a buscarla (' + (ref.key ? 'por su clave' : ref.srcH ? 'por su huella' : 'por su nombre')
+      + ', hasta ' + Math.round(tope / 1000) + ' s; después vuelve a donde estaba)');
+    pararVigiaVista();
+    if (SALTO) SALTO.callar = true;   // este salto lo cuentan los renglones «↓» (como conBarra)
+    let pasos = 0;
+    let t = null;
+    let motivo = 'el tope de ' + Math.round(tope / 1000) + ' s';
+    let ok = false;
+    let trabada = 0;
+    // (0.7.2.32, en vivo 23-11: 96 pasos en 90 s sin llegar) lo que se recorrió, para el renglón: claves distintas vistas, la última
+    // tarjeta (su nombre dice hasta qué hora de Flow llegó) y dónde quedó la barra
+    const vistas = new Set();
+    let ultima = '';
+    const sc0 = () => (v.sc && v.sc.isConnected ? v.sc : scroller());
+    const dondeTx = () => { const s = sc0(); const se = document.scrollingElement; return Math.round(posDe(s)) + ' de ' + Math.round(s ? s.scrollHeight : se ? se.scrollHeight : 0) + ' px'; };
+    const anotar = () => { for (const o of tiles()) if (o.key && !vistas.has(o.key)) { vistas.add(o.key); ultima = tituloTarjeta(o.tile) || ultima; } };
+    const firma = () => tiles().map((o) => o.key || '?').join(',');
+    // (0.7.2.32) antes se esperaban 0,8 s FIJOS por paso aunque no estuviera (96 × 0,94 s): ahora se sigue apenas la grilla deja de
+    // cambiar (las tarjetas dibujadas iguales durante `quieto` ms; tope 1,2 s). Una tarjeta que se sigue dibujando no se saltea
+    const asentada = () => { let f = null, desde = 0; return () => { if (busca()) return true; const g = firma(); const ahora = Date.now(); if (g !== f) { f = g; desde = ahora; return false; } return ahora - desde >= quieto; }; };
+    try {
+      for (;;) {
+        await gate();   // pausa / frenar / alarma: corta acá (Corte)
+        anotar();
+        if ((t = busca())) break;
+        if (Date.now() - t0 > tope) break;
+        if (pasos >= (Number(X.buscar_abajo_pasos) || 25)) { motivo = pasos + ' pasos'; break; }   // (0.7.2.34) era 600
+        const sc = sc0();
+        const se = document.scrollingElement;
+        const pos = posDe(sc);
+        const alto = sc ? sc.clientHeight : innerHeight;
+        const total = sc ? sc.scrollHeight : se ? se.scrollHeight : 0;
+        if (pos + alto >= total - 4) {   // el fondo: que cargue más (o que aparezca), si no = el final de la grilla
+          const mas = await blando(esperar(() => busca() || (sc ? sc.scrollHeight : se ? se.scrollHeight : 0) > total + 4, carga, 'más tarjetas abajo', 200), null);
+          if (!mas) { motivo = 'el final de la grilla'; break; }
+          continue;
+        }
+        ponerPos(sc, pos + Math.max(150, Math.round(alto * frac)), 'buscar «' + nom + '» abajo');
+        pasos++;
+        // (0.7.2.32) la barra no bajó (otro contenedor, la grilla la frena): 3 seguidas = no sigo gastando el tope
+        if (Math.abs(posDe(sc) - pos) < 2) { if (++trabada >= 3) { motivo = 'la grilla no baja (la barra queda en ' + Math.round(pos) + ' px)'; break; } } else trabada = 0;
+        await blando(esperar(asentada(), 1.2, '«' + nom + '» en la grilla', 80), null);   // que se dibuje lo nuevo
+        if (pasos % cadaLog === 0) { anotar(); await log('↓ … sigo bajando: ' + pasos + ' pasos (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s) · ' + dondeTx() + ' · ' + vistas.size + ' tarjetas vistas' + (ultima ? ' · la última «' + ultima.slice(0, 50) + '»' : '')); }
+      }
+      if (!t) return false;
+      await log('↓ la encontré bajando ' + pasos + ' paso' + (pasos === 1 ? '' : 's') + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s): la pongo por su menú');
+      ok = !!(await blando(porMenu(t, antes, modo), false));
+      return ok;
+    } finally {
+      const dondeAntes = dondeTx();   // hasta dónde bajó (antes de volver)
+      const r = devolverVista(v);
+      const sc = v.sc && v.sc.isConnected ? v.sc : v.sc ? scroller() : null;
+      if (r !== 'leandro' && !huerfano && Math.abs(posDe(sc) - y0) >= 2) ponerPos(sc, y0, 'devolver la vista');   // aunque devolver_vista sea false
+      if (!t) await blando(log('↓ no encontré «' + nom + '»' + (ref.key ? ' (' + ref.key.slice(0, 14) + '…)' : '') + ' bajando la grilla (' + pasos + ' pasos, ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, cortó ' + motivo
+        + ' · llegué a ' + dondeAntes + ' · ' + vistas.size + ' tarjetas vistas' + (ultima ? ', la última «' + ultima.slice(0, 50) + '»' : '') + ')'
+        + (r === 'leandro' ? ': la moviste vos, no la devuelvo' : ': te devolví la vista')));
+      else if (!ok) await blando(log('↓ la encontré abajo pero su menú no la puso en la petición: te devolví la vista'));
+    }
   }
   // op (0.7.2.18, los adjuntos de la cola del doc) = {sinSubir, mano}: sinSubir = nunca la subida automática (aunque sea el
   // producto); mano = el texto de la PAUSA cuando no está en el proyecto. Sin op, como siempre
@@ -1901,9 +1994,10 @@
     const por = await ponerDeGrilla(t, ref, antes, modo);   // (0.7.2.13) los 3 puntitos sólo si la tarjeta ya se ve; si no, la lista
     if (por) como = COMO_PUSE[por];
     else if (esProducto && !(op && op.sinSubir) && (sub = await subirProducto(modo, antes)).ok) como = 'la subida automática (' + V.producto_archivo + ')';
+    else if (!esProducto && idRef && !(op && op.sinSubir) && (sub = await resubirElegida(idRef, modo, antes)).ok) como = 'la re-subida del disco (' + sub.ruta + ')';   // (0.7.2.35 B)
     else {
       if (sub && !sub.ok) await log('· ' + que + ': no lo subí solo (' + sub.motivo + '): te pido la mano');
-      await pedirMano(sub && sub.chipPuesto ? 'Subí ' + X.producto_nombre + ' y lo puse, pero no pude confirmar que el ingrediente sea ése: revisalo en la petición y tocá Seguir'
+      await pedirMano(sub && sub.chipPuesto && esProducto ? 'Subí ' + X.producto_nombre + ' y lo puse, pero no pude confirmar que el ingrediente sea ése: revisalo en la petición y tocá Seguir'
         : (op && op.mano) || 'Poné ' + que + (ref.titulo ? ' («' + ref.titulo + '»)' : '') + ' y tocá Seguir');
       if (chips().length <= antes) throw new Error('No quedó ' + que + ' en la petición');
       como = 'tu mano';
@@ -1925,7 +2019,9 @@
     // (0.7.2.13) la elegida que quedó en Flow (no se baja): si el `prog` se repuso del manifiesto (`cola --estado`, otra lista) sólo
     // queda en en_flow.elegida (clave + huella): con eso la derivada / el a-roll la buscan por su tarjeta, sin archivo en disco
     const ef = p.en_flow && p.en_flow.elegida && (p.en_flow.elegida.key || p.en_flow.elegida.srcH) ? { ...p.en_flow.elegida, titulo: p.en_flow.elegida.titulo || id } : null;
-    return p.elegida || p.ref_aprendida || ef || { titulo: id };
+    const base = p.elegida || p.ref_aprendida;
+    if (base && !base.key && !base.srcH && ef) return { ...base, key: ef.key, srcH: ef.srcH || '' };   // (0.7.2.32) sin clave → la de en_flow
+    return base || ef || { titulo: id, soloId: true };   // (0.7.2.34) soloId: desdeAbajo NO recorre la grilla por el id crudo
   }
 
   // ------------------------------------------------------------------ (27-10 v2g) SUBIR una imagen del disco (la da el puente)
@@ -2196,6 +2292,37 @@
     }
     PRODUCTO.falta = false;
     return { ok: true };
+  }
+  // (0.7.2.35 B, Leandro 23-11 «Cola Flow AUTÓNOMA» paso 5) la ELEGIDA de un ítem que no aparece en la grilla (desdeAbajo cortó en su
+  // tope de 25 pasos, o se movió a otra cuenta) se RE-SUBE sola desde el disco (<tanda>/_flow/elegidas/<id>.png, la bajó
+  // elegidaADisco al elegirla) con su nombre y sigue, en vez de «Poné la imagen madre» (la mano). ALINEADO con subirProducto: el
+  // mismo /api/archivo del puente + soltarYEsperar (por su NOMBRE) + ponerDeGrilla; la tarjeta subida se anota como subida
+  // (anotarSubida: nunca es la salida de un envío) y queda como la elegida del ítem (key/srcH nuevas) para el próximo que la pida
+  async function resubirElegida(id, modo, antes) {
+    if (X.elegidas_a_disco === false) return { ok: false, motivo: 'elegidas a disco apagado (ext.elegidas_a_disco)' };
+    const p = await prog(id);
+    const ruta = (p.en_flow && p.en_flow.disco) || (p.elegida && p.elegida.disco) || null;
+    if (!ruta) return { ok: false, motivo: 'no la tengo en disco (' + id + ' se eligió antes de la 0.7.2.35 o no se pudo bajar)' };
+    const a = await bg({ type: 'archivo', ruta });
+    if (!a || !a.ok) return { ok: false, motivo: 'no pude traer ' + ruta + ': ' + ((a && a.error) || 'sin respuesta') };
+    const nombre = String(ruta).split('/').pop();
+    a.nombre = nombre;
+    ocupadoEn = 'subiendo ' + nombre;
+    let r;
+    try { r = await soltarYEsperar(a, { corrida: true, nombre }); } finally { ocupadoEn = ''; }
+    if (r.error) return { ok: false, motivo: r.error };
+    await anotarSubida(r.t.key, nombre);
+    const ref = { key: r.t.key, srcH: r.t.srcH, titulo: tituloTarjeta(r.t.tile) || nombre, como: 'subida', disco: ruta };
+    await setProg(id, { elegida: { ...(p.elegida || (p.en_flow && p.en_flow.elegida) || {}), ...ref }, ...(p.en_flow ? { en_flow: { ...p.en_flow, elegida: { ...(p.en_flow.elegida || {}), key: ref.key, srcH: ref.srcH } } } : {}) });
+    await log('· ' + id + ': no estaba en la grilla → la re-subí del disco (' + corto(ruta) + ', ' + (r.porNombre ? 'por su nombre' : 'la única imagen nueva') + ')');
+    await raw(1500);
+    let puesto = chips().length > antes;
+    if (!puesto) {
+      const tt = tiles().find((x) => x.clase === 'imagen' && x.key === ref.key);
+      puesto = !!(await ponerDeGrilla(tt || null, ref, antes, modo));
+    }
+    if (!puesto) return { ok: false, motivo: 'la re-subí pero no la pude poner en la petición' };
+    return { ok: true, ruta: corto(ruta) };
   }
 
   // ------------------------------------------------------------------ prompt y costo — v1
@@ -3686,7 +3813,7 @@
   const cobra = (e) => /\b(punto|credito)s?\b/.test(norm(txt(e)));
   let prefVista = null;   // {el, t, ms}: la 1080p se pide recién estable (≥ 400 ms con el mismo texto: un costo que llega tarde no se saltea)
   // (0.7.2.26, Leandro 22-11 18:15 «1-si») la 1080p de un video OMNI que cobra EXACTAMENTE ext.descarga_1080_omni_costo_autorizado
-  // (2; null/0 = apagado) se pide igual. Sólo ese caso: otro costo, un Veo que cobre o el 4K siguen en pausa.
+  // (2; null/0 = apagado; 0.7.2.28 Leandro 22-11 22:5x «autorizar 3»: también una LISTA [2, 3] — Omni de 13 s cobra 3) se pide igual. Sólo ese caso: otro costo, un Veo que cobre o el 4K siguen en pausa.
   const costoDe1080 = (e) => { const m = norm(txt(e)).match(/(\d+)\s*(punto|credito)s?\b/); return m ? +m[1] : null; };
   function calidadDescarga(d, esImagen, omni) {
     let sinPref = false;
@@ -3699,7 +3826,7 @@
         const aut = X.descarga_1080_omni_costo_autorizado === undefined ? 2 : X.descarga_1080_omni_costo_autorizado;
         if (cobra(p)) {
           const c = costoDe1080(p);
-          if (!(omni && aut && c === aut)) return { pausa: 'la 1080p COBRA («' + txt(p) + '»)' + (omni && aut ? ' y no es lo autorizado (Omni ' + aut + ')' : '') + ': no la pido (el costo lo decide Leandro)' };
+          if (!(omni && (Array.isArray(aut) ? aut.includes(c) : (aut && c === aut)))) return { pausa: 'la 1080p COBRA («' + txt(p) + '»)' + (omni && aut ? ' y no es lo autorizado (Omni ' + aut + ')' : '') + ': no la pido (el costo lo decide Leandro)' };
           autorizada = '1080p · ' + c + ' créditos (Omni, autorizado 22-11)';
         }
         if (deshabilitada(p) || /actualizar/.test(norm(txt(p)))) return { pausa: 'la 1080p está deshabilitada («' + txt(p) + '»)' };
@@ -3725,9 +3852,12 @@
   }
   // lo que mostró el submenú (los ítems fuera del menú de «Descargar»; si el submenú REEMPLAZÓ al menú, todos)
   const submenuDe = (d) => { const m = d.isConnected ? d.closest('[role=menu]') : null; return itemsMenu().filter((e) => e !== d && !(m && m.contains(e))); };
-  let pausaBajada = null;   // el motivo de la pausa «sin calidad»: hasta que Leandro siga, esa bajada no se reintenta sola
+  // (0.7.2.34, Leandro 23-11: p02-b2 «listo 23:40 · bajado 00:06») la pausa «sin calidad» traba SÓLO a su ítem: «id:campo» →
+  // `levantadas` del momento; plan() lo saltea hasta el próximo Seguir y los DEMÁS terminados se bajan al instante. Antes una
+  // guarda GLOBAL acá (`pausa.motivo === pausaBajada` → Aplazar) + el `find` de plan() dejaban toda bajada detrás de la decisión
+  const BAJA_ESPERA = new Map();
+  const bajaEspera = (a) => BAJA_ESPERA.get(a.item.id + ':' + a.campo) === levantadas;
   async function bajar(o, nombre, esImagen, anotar, omni) {
-    if (pausa && pausaBajada && pausa.motivo === pausaBajada) throw new Aplazar('descarga');
     await despejarPendientes(nombre);
     const r0 = await bg({ type: 'nombre', name: nombre, tipo: esImagen ? 'imagen' : 'video' });
     if (!r0.ok) throw new Error('No pude preparar el nombre: ' + r0.error);
@@ -3762,7 +3892,6 @@
           : 'No hay una calidad de descarga que sirva' + (!esImagen && X.descarga_video_preferida_regex ? ' (1080p sin costo)' : '') + ' para ' + corto(nombre) + ' (vi: ' + vio + ')')
           + ': no bajo otra cosa. Mirá Flow y tocá Seguir';
         await log('⏸ DESCARGA: ' + motivo);
-        pausaBajada = motivo;
         pausarSuave(motivo, 'descarga');
         throw new Aplazar('descarga');
       }
@@ -3987,9 +4116,19 @@
   // (0.7.2.18, cola del doc: PROCEDIMIENTO-FLOW-CHROME «adjuntos») los ADJUNTOS por su nombre, en su orden. El de otra imagen de esta
   // cola (su `ren`) = su elegida, por su tarjeta; el resto se busca en el proyecto como cualquier recurso (ponerImagen: grilla →
   // lista → búsqueda por nombre EXACTO, opcionDe). No está → PAUSA con la mano nombrándolo. NUNCA se sube nada (ni el producto)
+  // (0.7.2.32, en vivo 23-11 p02-img-madre-dormitorio) el adjunto que es la imagen de un ítem de `depende_de` va SIEMPRE por su
+  // elegida (clave + huella, refDe), aunque el nombre no calce letra por letra (mayúsculas, «.jpg» que Flow le agrega): el nombre en
+  // Flow puede no ser el `ren` (renombre fallido → título automático) y por nombre no se encuentra. Primero los de depende_de
+  // (patrón: refVideo, iniciar ↔ depende_de). No se adivina por posición: un adjunto que no es ningún `ren` es un recurso del proyecto
+  const sinExt = (s) => norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));
+  function itemDeAdjunto(item, nom) {
+    const otros = ITEMS.filter((o) => o.id !== item.id && o.ren);
+    const dep = (item.depende_de || []).map((id) => otros.find((o) => o.id === id)).filter(Boolean);
+    return otros.find((o) => o.ren === nom) || dep.find((o) => sinExt(o.ren) === sinExt(nom)) || otros.find((o) => sinExt(o.ren) === sinExt(nom)) || null;
+  }
   async function ponerAdjuntos(item, modo) {
     for (const nom of item.adjuntos) {
-      const de = ITEMS.find((o) => o.id !== item.id && o.ren && o.ren === nom);
+      const de = itemDeAdjunto(item, nom);
       const ref = de ? await refDe(de.id) : { titulo: String(nom), exacto: true };   // (captura 13-11) el nombre entero, con la extensión
       await ponerImagen(ref, modo, 'el adjunto «' + nom + '»', null, {
         sinSubir: true,
@@ -4301,11 +4440,33 @@
       n: 1, imagen: true, tarjetas: /^[mu]:/.test(el.key || '') ? [el.key] : [], favorito: 1, de: (a.g && a.g.n) || null,
       elegida: { key: el.key || null, srcH: el.srcH || '', titulo: el.titulo || null, como: el.como || null }, proyecto: idProyecto() || null, t: hora(),
     };
+    const disco = await elegidaADisco(item, el);   // (0.7.2.35 B) además, a disco (para re-subirla si después no aparece)
+    if (disco) enFlow.disco = disco;
     await setProg(item.id, { en_flow: enFlow, estado: 'hecho', fase: 'hecho', t_fin: hora() });
     if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: [], en_flow: enFlow });
     else await manifiestosCorrida(false);
-    await log('✓ Listo · ' + item.id + ' · imagen elegida en Flow — no la bajo');
+    await log('✓ Listo · ' + item.id + ' · imagen elegida en Flow — no la bajo');   // (0.7.2.35) «no la bajo» como variante: la copia de B la dice elegidaADisco
     await log(CF.finTexto(item.id, await prog(item.id)));   // ✓ TERMINÓ BIEN · <id>: 2 de 2 imágenes · la elegida queda en Flow (no la bajo)
+  }
+  // (0.7.2.35 B, Leandro 23-11 «Cola Flow AUTÓNOMA» paso 5: «toda imagen elegida se BAJA a disco al elegirla»; pisa el «no la bajes»
+  // del 05-11 SÓLO en esto) la elegida sigue LISTA EN FLOW (la derivada y el video la toman de la grilla primero) y además queda una
+  // copia con nombre fijo en <tanda>/_flow/elegidas/<id>.png: si después no aparece en la grilla, resubirElegida la sube de ahí.
+  // Sólo con la cola de tanda (la pegada no tiene carpeta). Falla → un renglón y sigue (nunca frena el «listo»).
+  // ext.elegidas_a_disco false = como 0.7.2.34. Devuelve la ruta bajada (relativa a Downloads) o null
+  async function elegidaADisco(item, el) {
+    if (X.elegidas_a_disco === false || !COLA || COLA.origen !== 'cola' || !COLA.tanda) return null;
+    const o = el && (el.key || el.srcH) ? buscarTarjeta(el) : null;
+    if (!o) { await log('· ' + item.id + ': no veo la elegida para guardar su copia en disco (sigue en Flow)'); return null; }
+    let arch = null;
+    try {
+      await bajarUna(item, 'x', o, '.png', true, async (a) => { arch = a; }, COLA.tanda + '/_flow/elegidas/' + item.id + '.png');
+    } catch (e) {
+      if (e instanceof Corte || e instanceof Stop) throw e;
+      await log('· ' + item.id + ': no pude guardar la copia de la elegida en disco (' + String((e && e.message) || e).slice(0, 120) + '): sigue en Flow');
+      return null;
+    }
+    if (arch) await log('· ' + item.id + ': copia de la elegida en disco → ' + corto(arch) + ' (para re-subirla si no aparece en la grilla)');
+    return arch;
   }
   async function bajarImagen(a) {
     const item = a.item;
@@ -5436,6 +5597,10 @@
     for (const dep of deps) {
       if (!ITEMS.some((i) => i.id === dep)) continue;   // fuera de la lista: se busca por su nombre
       const pd = PROG[dep] || {};
+      // (0.7.2.34, en vivo 23-11 p05-b1) su imagen se pidió DE NUEVO (`reintentar --todo --de-nuevo`: en_flow → en_flow_antes, sin
+      // elegida) y después quedó SALTEADA: la vieja ya no es la suya y la nueva no existe → no sale (ni la busca por su id: 481 pasos)
+      if (['salteado', 'saltear'].includes(pd.estado) && pd.en_flow_antes && !pd.elegida && !pd.ref_aprendida && !(pd.en_flow && pd.en_flow.elegida))
+        return 'su imagen (' + dep + ') se pidió DE NUEVO y quedó salteada: no salgo con la vieja. Reintentá ' + dep + ' (o sacala de depende_de) y después éste';
       if (pd.elegida || pd.ref_aprendida || ['hecho', 'en disco', 'salteado', 'saltear'].includes(pd.estado)) continue;
       if (['inválido', 'error'].includes(pd.estado) || pd.ambiguo) return 'su imagen (' + dep + ') no salió';
       esperar = true;
@@ -5448,10 +5613,10 @@
     CUPO_ESP = null;   // (0.7.2 T5) lo que espera un cupo lo vuelve a decir esta vuelta
     const grupos = gruposActivos().filter((a) => !parado(a.p));   // (hallazgo 6) error/dudoso no vuelven solos
     // 1) bajar lo terminado (asegura el resultado y libera la grilla) — también en PAUSA
-    const v = grupos.find((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado);
+    const v = grupos.find((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !bajaEspera(a));   // (0.7.2.34) el que espera SU decisión no tapa a los demás
     // (0.6.1 v2q) «bajar videos» apagado (por defecto) → el ítem queda LISTO EN FLOW, sin bajar nada
     if (v) return { que: 'bajar', a: v, fn: () => (CFG.bajarVideos ? bajarVideos(v) : listoEnFlow(v)) };
-    const im = grupos.find((a) => a.campo === 'g_img' && a.g.completo && a.p.elegida && a.item.tipo === 'imagen' && !Object.keys(a.p.bajados || {}).length && !a.p.en_flow);
+    const im = grupos.find((a) => a.campo === 'g_img' && a.g.completo && a.p.elegida && a.item.tipo === 'imagen' && !Object.keys(a.p.bajados || {}).length && !a.p.en_flow && !bajaEspera(a));
     // (0.7.2.13) la elegida NO se baja (por defecto): «lista en Flow», sin hover ni scroll; bajarla sólo si la cola o el ítem lo piden
     if (im) return { que: 'bajar', a: im, fn: () => (bajaImagen(im.item) ? bajarImagen(im) : listoEnFlowImagen(im)) };
     if (pausa) return null;   // PAUSA SUAVE: nada nuevo (tampoco «Reutilizar petición», que usa la caja del prompt)
@@ -5539,6 +5704,17 @@
     // ORDEN (Leandro 26-10, v2d): PRIMERO las imágenes de TODOS los ítems (b-roll + el IMG del que dependen los a-roll),
     // DESPUÉS los videos de lo ya elegido. Nunca «imagen → esperar la elección → video → siguiente» (proceso tardío).
     // 3a) imágenes: la que más dependientes tiene primero (el IMG de una tanda), después en orden de cola
+    // (0.7.2.33, Leandro 23-11 ~01:50: PISA el «primero todas las imágenes» del 26-10) ORDEN POR PIEZA: apenas una imagen queda
+    // elegida, SU video (el b-roll del mismo ítem o el a-roll que depende de ella) sale ANTES que las imágenes siguientes → la imagen
+    // está arriba de la grilla (Flow ordena por modificación y la grilla es virtual: una vieja no se encuentra, en vivo 23-11).
+    // Salvaguarda: hayDudoso (un envío con el clic y SIN sus tarjetas identificadas) sigue frenando TODO envío nuevo, así un video y
+    // una imagen nunca tienen tarjetas sin dueño a la vez. ext.orden_por_pieza false = como antes
+    // Y una imagen nueva NO sale mientras otra ya lista espera su elección y tiene un video por salir (la grilla real muestra ~7
+    // tarjetas: 3 imágenes nuevas encima ya la dejarían fuera). Los videos en curso no frenan nada (el paralelismo sigue ahí)
+    const porPieza = X.orden_por_pieza !== false;
+    if (porPieza && !hayDudoso) { const v0 = videoAhora(); if (v0) return v0; }
+    const conVideo = (id) => ITEMS.some((i) => { const q = PROG[i.id] || {}; return !q.g_vid && corre(q) && ((i.id === id && i.tipo === 'video_broll') || (i.tipo === 'video_aroll' && (i.depende_de || []).includes(id))); });
+    const esperaEleccion = porPieza && ITEMS.some((i) => { const q = PROG[i.id] || {}; return q.g_img && q.g_img.completo && !q.g_img.fallo && !q.elegida && corre(q) && conVideo(i.id); });
     const dependientes = (id) => ITEMS.filter((i) => (i.depende_de || []).includes(id) || i.derivada_de === id).length;
     const imgs = ITEMS.filter((it) => { const p = PROG[it.id] || {}; return (!solo || it.id === solo) && ['video_broll', 'imagen'].includes(it.tipo) && !p.g_img && !p.g_vid && !p.elegida && corre(p) && !esperaReintento(p); })
       .map((it, i) => ({ it, i, d: dependientes(it.id) })).sort((x, y) => y.d - x.d || x.i - y.i);
@@ -5548,6 +5724,7 @@
       if (dep === false) continue;   // espera la elección de su madre: eso no frena los videos
       if (typeof dep === 'string') return invalido(it, dep);
       if (hayDudoso) break;   // un DUDOSO (de imagen o de video) frena las imágenes y los videos (abajo)
+      if (esperaEleccion) { faltaImagen = true; break; }   // (0.7.2.33) orden por pieza: primero la elección y el video de la anterior
       if (bloqNoSale('imagen')) break;   // (0.7.2 T3) BLOQUEO de las imágenes en esta cuenta: esperan, y los videos SÍ siguen (Leandro #3; un inusual los traba en libre)
       if (CUENTA && modelosTodos(CUENTA)) break;   // (revisión T4 #7) los 3 Nano Banana limitados acá (también con "pausa"): los videos que puedan salir, primero; la pausa, al final
       faltaImagen = true;
@@ -5565,6 +5742,10 @@
     // (los marcadores «NN %» no dicen su tipo): los videos esperan a que Leandro la resuelva en su fila o a que sus
     // tarjetas lleguen y se identifiquen sin ambigüedad (y un video dudoso frena igual, v2d)
     if (faltaImagen || hayDudoso || vuelo.some((a) => a.g.tipo === 'imagen' && !parado(a.p)) || !libre('video')) return null;
+    return videoAhora();
+    // (0.7.2.33) el video que puede salir YA (orden de cola), o null: lo usan el orden por pieza (arriba) y el de siempre (acá)
+    function videoAhora() {
+    if (!libre('video')) return null;
     // en ORDEN DE COLA; lo que espera una elección no frena a los demás (al elegirla, su video entra a la cola)
     const subidaHecha = !!(PROG._subida && PROG._subida.ref && PROG._subida.t === SUBIDA_T);
     // (0.7.2 T5) el primero de la cola que puede salir espera un cupo · (0.7.2.18) cada uno pide SUS copias (a-roll ×2, b-roll ×1) y,
@@ -5593,6 +5774,7 @@
       return vid(it);
     }
     return null;
+    }
     }
   }
   const porTipoR = (r) => !!r && (r.motivo === 'limite' || r.motivo === 'modelos');   // (0.7.2 T4) la rotación por tipo: límite general o los Nano Banana
@@ -5680,6 +5862,7 @@
     cerrando = false;
     parar = null;
     pausa = null;
+    BAJA_ESPERA.clear();   // (0.7.2.34) Empezar = nueva decisión: lo que esperaba su calidad se vuelve a mirar
     rotar = null;   // (0.7.1 parte B)
     const porNav = entrada;   // (0.7.1 parte B) arrancó sola tras navegar (hl / cambio de cuenta / vuelta): no adopta a la fuerza
     entrada = null;
@@ -5835,6 +6018,7 @@
               continue;
             }
             if (e instanceof Aplazar) {   // pausa (o error nuevo) ANTES del clic: no salió nada; vuelve al seguir
+              if (e.message === 'descarga' && paso.a) BAJA_ESPERA.set(paso.a.item.id + ':' + paso.a.campo, levantadas);   // (0.7.2.34) sólo ÉL espera el Seguir
               await limpiar();
               await log('· ' + (id || paso.que) + (e.message === 'producto' ? ' espera la subida de ' + X.producto_nombre + ' (no salió nada)'
                 : e.message === 'cupo' ? ' espera un cupo de Flow (no salió nada)'
@@ -5871,6 +6055,7 @@
         }
         const vuelo = enVuelo();
         const dudosos = gruposActivos().filter((a) => a.g.clic && !a.g.llegada);
+        if (!pausa && !vuelo.length && (await autoDudosos(dudosos))) continue;   // (0.7.2.35 A) los resuelve la corrida sola
         const pendientes = ITEMS.some((x) => { const p = PROG[x.id] || {}; return !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo && x.tipo !== 'imagen_fija'; });
         if (pausa && ultimoEstado !== 'pausa:' + pausa.motivo) {
           ultimoEstado = 'pausa:' + pausa.motivo;
@@ -6570,7 +6755,7 @@
       return 'en Flow se está generando (' + fin + ' de ' + n + ' listas por ahora)';
     }
     const ajenas = anclasAjenas(it.id, v.tipo);
-    const nuevas = ts.filter((x) => !m.snap.has(x.root) && !ajenas.some((A) => ligado(A, x.root))).length;
+    const nuevas = ts.filter((x) => !m.snap.has(x.root) && !ajenas.some((A) => ligado(A, x.root)) && !noPuedeSer(x, v.tipo, it.id, promptDe(it, v.tipo))).length;   // (0.7.2.35 A)
     if (nuevas) return '⚠ no sé (hay ' + nuevas + ' tarjeta(s) nueva(s) que no confirmé como suyas: mirá Flow)';
     // (0.6.1 F2b) «no salió nada» usa el MISMO detector que no vio las tarjetas: si es ciego no vale. Control: (a) de las tarjetas
     // que había al enviar (g.snapKeys, claves firmes) tiene que ver alguna (grilla ilegible, scroll, selector roto → «no sé») y
@@ -6613,13 +6798,104 @@
     const sc = señalCuenta();
     return sc ? 'un desafío o aviso de cuenta a la vista (' + sc.motivo + ')' : null;
   }
-  function miradaDudoso(it, dg) {   // → {que: 'nada' | 'salieron' | 'no_se', texto} · sólo mira
+  // (0.7.2.34, coordinador 23-11: GPU de Brave colgada → clics que no salen → 5 dudosos; tras el F5, `reintentar` decía «no tengo sus
+  // tarjetas en memoria» PARA SIEMPRE) la mirada SIN la memoria del envío (MEM se pierde al recargar), sólo con lo guardado en `prog`:
+  // «no salió nada» si (a) ninguna tarjeta de la grilla está generando, (b) toda tarjeta más nueva que la más nueva que había al
+  // enviar (g.snapNueva, el orden de la grilla = más nueva primero, nuevaDe) es de ANTES (g.snapKeys) o de otro ítem (sus keys), y
+  // (c) se ve todo lo que hay entre su envío y lo de después: g.snapNueva a la vista y, encima, una tarjeta de un envío POSTERIOR o
+  // la grilla arriba del todo. Sin (c) → «no sé», salvo `no_salio` (`reintentar ID --no-salio`: Claude VIO que no salió, p. ej. el
+  // prompt seguía en la caja): entonces alcanzan (a) y (b) sobre lo que se ve
+  // (0.7.2.35 A, en vivo 23-11: `reintentar --no-salio` se negaba por «2-6 tarjetas más nuevas sin dueño» que eran imágenes SUBIDAS por
+  // el puente («F13 p04 MADRE RUBEN.jpg», «F13 p03 MADRE MUJER.jpg») y tarjetas con ERROR de otro ítem («actividad inusual» de
+  // p04-img-madre-marta-tomi)) una tarjeta que NUNCA puede ser la salida de un envío: con error (un envío que salió deja su medio o
+  // su «NN %»; el error de un envío propio = no salió nada), una SUBIDA (su clave anotada al subir —puente `subir`, re-subida de una
+  // elegida, producto/sujeto— o su nombre con extensión de archivo, como Flow nombra lo subido), del OTRO tipo (imagen para un video y
+  // al revés) o con texto legible (≥3 cuaternas) que no comparte NINGUNA con su prompt. Consumidores: miradaSinMemoria, vistazoDe
+  // (y, por ellos, `reintentar` del puente y autoDudosos de la corrida)
+  const EXT_ARCHIVO = /\.(jpe?g|png|webp|gif|heic|avif|bmp)$/i;
+  const SUBIDAS_K = new Set();
+  async function cargarSubidas() {
+    const [m, ps] = [(await leer('subidas')) || {}, (await leer('productoSubido')) || {}];
+    for (const k of Object.keys(m)) SUBIDAS_K.add(k);
+    for (const v of Object.values(ps)) if (v && v.ref && v.ref.key) SUBIDAS_K.add(v.ref.key);
+  }
+  async function anotarSubida(key, nombre) {
+    if (!key) return;
+    SUBIDAS_K.add(key);
+    const m = (await leer('subidas')) || {};
+    m[key] = { nombre: String(nombre || ''), t: hora() };
+    const ks = Object.keys(m);
+    for (const k of ks.slice(0, Math.max(0, ks.length - 400))) delete m[k];
+    await S.set({ subidas: m });
+  }
+  function esSubida(x) {
+    if (x.key && (SUBIDAS_K.has(x.key) || (((PROG || {})._subida || {}).keys || []).includes(x.key))) return true;
+    return x.clase === 'imagen' && EXT_ARCHIVO.test(String(tituloTarjeta(x.root) || '').trim());
+  }
+  // «otro prompt» = la tarjeta se ATRIBUYE por su texto a OTRO ítem (el mismo dueñoPorPrompt de observar). Un texto que no se
+  // parece al prompt NO alcanza (Flow muestra «Veo 3.1 - Lite»…: m13-dudoso-f5-salio descartaba sus propias 3 tarjetas)
+  function noPuedeSer(x, tipo, id, prompt) {
+    if (x.clase === 'error') return 'con error';
+    if (x.clase === (tipo === 'video' ? 'imagen' : 'video')) return 'de otro tipo';
+    if (esSubida(x)) return 'subida';
+    if (prompt && id && x.clase !== 'curso') {
+      const d = dueñoPorPrompt(x.root, [{ id, prompt }, ...otrosPrompts(id)]);
+      if (d && d !== id) return 'otro prompt';
+    }
+    return null;
+  }
+  function miradaSinMemoria(id, g, tipo, P, noSalio, prompt) {
+    if (g.clicMs && Date.now() - g.clicMs < (V.vistazo_nada_s || 60) * 1000) return '⚠ no sé (todavía no aparece ninguna tarjeta)';
+    const ts = tiles();
+    if (!ts.length) return '⚠ no sé (no veo ninguna tarjeta en la grilla: ¿cargó Flow?)';
+    const curso = ts.filter((x) => x.clase === 'curso').length;
+    if (curso) return '⚠ no sé (sin memoria tras recargar y hay ' + curso + ' tarjeta(s) generando en Flow: puede ser una suya)';
+    const antes = new Set(Array.isArray(g.snapKeys) ? g.snapKeys : []);
+    const otras = new Map();   // key → clicMs del envío (de otro ítem) que la tomó
+    for (const [oid, op] of Object.entries(P || {})) {
+      if (oid === id) continue;
+      for (const c of ['g_img', 'g_vid']) { const o = (op || {})[c]; if (o && Array.isArray(o.keys)) o.keys.forEach((k) => otras.set(k, o.clicMs || 0)); }
+    }
+    const S = g.snapNueva ? ts.find((x) => x.key === g.snapNueva) : null;
+    const arriba = S ? ts.filter((x) => x !== S && (x.root.compareDocumentPosition(S.root) & Node.DOCUMENT_POSITION_FOLLOWING)) : ts;
+    const libres = arriba.filter((x) => !(x.key && (antes.has(x.key) || otras.has(x.key))));
+    const motivo = new Map(libres.map((x) => [x, noPuedeSer(x, tipo, id, prompt)]));
+    const sinDueno = libres.filter((x) => !motivo.get(x));   // (0.7.2.35 A) subidas, errores, otro tipo u otro prompt: no son suyas
+    if (sinDueno.length) return '⚠ no sé (hay ' + sinDueno.length + ' tarjeta(s) más nueva(s) que su envío que no son de ningún otro ítem: pueden ser suyas; mirá Flow)';
+    const descartes = libres.length ? ' · descarté ' + libres.length + ' que no pueden ser su salida (' + [...new Set(motivo.values())].join(', ') + ')' : '';
+    if (!noSalio) {
+      if (!S) return '⚠ no sé (sin memoria tras recargar y no veo la tarjeta más nueva que había al enviarlo: la grilla vino corta o abajo). Si VISTE que no salió (el prompt seguía en la caja), `reintentar ' + id + ' --no-salio`';
+      const despues = arriba.some((x) => (otras.get(x.key) || 0) > (g.clicMs || 0));
+      if (!despues && posDe(scroller()) > 4) return '⚠ no sé (sin memoria tras recargar y la grilla no está arriba: subila y probá de nuevo)';
+    }
+    return 'no salió nada (sin memoria tras recargar: en Flow ninguna tarjeta generando ni ninguna sin dueño más nueva que su envío de las ' + CF.hhmm(g.clic) + (noSalio ? '; --no-salio' : '') + descartes + ')';
+  }
+  function miradaDudoso(it, dg, sinMem) {   // → {que: 'nada' | 'salieron' | 'no_se', texto} · sólo mira · sinMem = {P, noSalio} (sólo `reintentar`)
     const g = dg && dg.g;
     if (!g || !g.clic) return { que: 'no_se', texto: '⚠ no sé (no tengo anotado su envío)' };
     const tipo = g.tipo || (dg.campo === 'g_img' ? 'imagen' : 'video');
+    const m0 = MEM.get(it.id + ':' + tipo);
+    if (sinMem && !g.llegada && (!m0 || !m0.snapOk)) {
+      const t0 = miradaSinMemoria(it.id, g, tipo, sinMem.P, sinMem.noSalio, promptDe(it, tipo));
+      return { que: /^no salió nada/.test(t0) ? 'nada' : 'no_se', texto: t0 };
+    }
     const v = { tipo, n: g.pedidas || g.n, desde: g.clic, ms: g.clicMs };
     const t = vistazoDe(it, { [tipo === 'imagen' ? 'g_img' : 'g_vid']: g }, v);
     return { que: /^no salió nada/.test(t) ? 'nada' : /^en Flow salieron /.test(t) ? 'salieron' : 'no_se', texto: t };
+  }
+  // (0.7.2.35 A, Leandro 23-11 «que la propia corrida resuelva sola sus dudosos») cada ext.dudoso_auto_s (30 s), con la corrida sin
+  // nada en vuelo, la corrida hace la MISMA mirada que `reintentar` del puente sobre sus dudosos —y sobre los que el puente salteó
+  // (exDudoso, por ≠ panel; ext.dudoso_auto_salteados)— y reenvía los que «no salió nada». Un desafío/costo (trabaCuentaDudoso) no
+  // se toca. ext.dudoso_auto false = como antes (Claude con `reintentar`). → true si reenvió alguno
+  const AUTO_DUD = { ms: 0, dicho: new Map() };
+  async function autoDudosos(dudosos) {
+    if (X.dudoso_auto === false || Date.now() - AUTO_DUD.ms < (Number(X.dudoso_auto_s) || 30) * 1000) return false;
+    const salt = X.dudoso_auto_salteados === false ? [] : ITEMS.filter((it) => { const p = PROG[it.id] || {}; return ['saltear', 'salteado'].includes(p.estado) && p.exDudoso && p.exDudoso.por !== 'panel'; }).map((it) => it.id);
+    const ids = [...new Set(dudosos.map((a) => a.item.id).concat(salt))];
+    if (!ids.length) return false;
+    AUTO_DUD.ms = Date.now();
+    const r = await reintentarPuente({ items: ids, origen: 'corrida' });
+    return !!(r && (r.reintentar || []).length);
   }
   async function reintentarPuente(c) {
     if (c.origen === 'panel' || c.fallados) return CF.reintentar(S, c);
@@ -6641,15 +6917,19 @@
     const traba = await trabaCuentaDudoso();
     const mirados = [];
     const miradas = {};
+    const auto = c.origen === 'corrida';   // (0.7.2.35 A) autoDudosos: la corrida sola (nadie llamó a reintentar)
+    const quien = auto ? 'la corrida, sola' : 'Claude, puente';
+    await cargarSubidas();
     for (const id of dud) {
       const it = cola.items.find((i) => i.id === id) || { id };
       if (traba) { no.push(id + ' (dudoso con ' + traba + ': no lo toco; sigue Leandro, desde el panel)'); continue; }
-      const m = miradaDudoso(it, CF.dudosoG(P[id]));
+      const m = miradaDudoso(it, CF.dudosoG(P[id]), { P, noSalio: c.no_salio === true });   // (0.7.2.34) + sin memoria tras un F5
       miradas[id] = m.texto;
-      if (m.que === 'nada') { mirados.push(id); await log('Dudoso ' + id + ' reenviado (Claude, puente): miré Flow: ' + m.texto); continue; }
+      if (m.que === 'nada') { mirados.push(id); AUTO_DUD.dicho.delete(id); await log('Dudoso ' + id + ' reenviado (' + quien + '): miré Flow: ' + m.texto); continue; }
       const motivo = m.que === 'salieron' ? m.texto : m.texto + (corriendo ? '' : ' — si son suyas, las tomo al seguir');
       no.push(id + ' (dudoso, no lo reenvío: ' + motivo + ')');
-      await log('Dudoso ' + id + ': no lo reenvío (Claude, puente): ' + motivo);
+      if (!auto || AUTO_DUD.dicho.get(id) !== m.texto) await log('Dudoso ' + id + ': no lo reenvío (' + quien + '): ' + motivo);   // la corrida lo dice UNA vez por motivo
+      if (auto) AUTO_DUD.dicho.set(id, m.texto);
     }
     const resto = pedidos.filter((id) => mirados.includes(id) || (!dud.includes(id) && !no.some((x) => x.startsWith(id + ' '))));
     const r = resto.length ? await CF.reintentar(S, { items: resto, todo: !!c.todo, origen: c.origen }, mirados) : { ok: true, reintentar: [], no: [] };
@@ -7007,6 +7287,7 @@
             m[proyecto()] = { ref, t: Date.now(), subiendo: null };
             await S.set({ productoSubido: m });
           }
+          await anotarSubida(r.t.key, c.nombre);   // (0.7.2.35 A) una subida nunca es la salida de un envío
           await log('· subida ' + c.nombre + ' (' + (r.porNombre ? 'por su nombre' : 'la única imagen nueva') + ')');
           return { ok: true, titulo: ref.titulo, por_nombre: r.porNombre, segundos: Math.round((Date.now() - t0) / 1000) };
         } catch (e) {

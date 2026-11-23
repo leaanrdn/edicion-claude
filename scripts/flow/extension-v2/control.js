@@ -25,6 +25,12 @@
   const corta = (u) => sinQuery(u).replace(/^https:\/\/flow\.google\.com/, '') || '/';
   const nombre = (t) => 'la pestaña ' + t.id + ' ' + corta(t.url);
   const hasta = (p, ms, def) => Promise.race([p, new Promise((ok) => setTimeout(() => ok(def), ms))]);
+  // (0.7.2.34) capturas seguidas sin respuesta de Chrome (n se pone en 0 con una que sale). En memoria del SW: si se reinicia, cuenta de nuevo
+  const noDibuja = { n: 0, t: null, que: null };
+  // (0.7.2.35, Leandro 23-11 «Cola Flow AUTÓNOMA») lo resuelve el PUENTE solo (autonomia_flow.Vigia): mata sólo el proceso de GPU y hace F5
+  const NO_DIBUJA = 'Brave no dibuja (¿GPU colgada?): la grilla queda en «Cargando…» y los clics no salen. Lo resuelve el puente solo: '
+    + 'mata sólo el proceso de GPU de Brave (brave --type=gpu; Brave lo vuelve a crear) y hace F5 de la pestaña de la corrida '
+    + '(selectores.json autonomia.gpu_auto=false = sólo este aviso; a mano: Shift+Esc › «Proceso de GPU» › Finalizar proceso)';
 
   async function preguntar(tabId, que, extra, ms) {   // a mirar.js de esa pestaña (null = no contestó)
     try { return await hasta(chrome.tabs.sendMessage(tabId, { ...(extra || {}), que, type: 'cf_mirar' }), ms || 4000, null); } catch (e) { return null; }
@@ -233,6 +239,8 @@
         try {
           await adjuntar(id);
           const cdp = async (m, p) => { const x = await hasta(chrome.debugger.sendCommand({ tabId: id }, m, p), 10000, '__tarde'); if (x === '__tarde') throw new Error(m + ' no contestó en 10 s (¿pestaña en segundo plano? `puente_flow.py enfocar ' + id + '`)'); return x; };
+          // (0.7.2.35) la SONDA del puente (cada ~2 min con la corrida corriendo): sólo getLayoutMetrics, sin imagen; cuenta igual
+          if (d.sonda) { await cdp('Page.getLayoutMetrics', {}); noDibuja.n = 0; return { ok: true, pestana: id, sonda: true }; }
           const med = await preguntar(id, 'medidas', null, 1500);
           const lm = (await cdp('Page.getLayoutMetrics', {})) || {};
           const vv = lm.cssVisualViewport || lm.visualViewport || {};
@@ -242,9 +250,15 @@
           const scale = Math.min(1, ANCHO_MAX / (w * dpr));
           const shot = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 70, clip: { x: vv.pageX || 0, y: vv.pageY || 0, width: w, height: h, scale }, captureBeyondViewport: false });
           if (!shot || !shot.data) throw new Error('Chrome no dio la imagen');
+          noDibuja.n = 0;
           return { ok: true, pestana: id, jpg_b64: shot.data, ancho: Math.round(w * dpr * scale), alto: Math.round(h * dpr * scale) };
         } catch (e) {
-          return { ok: false, error: 'captura: ' + String((e && e.message) || e) };
+          const msg = String((e && e.message) || e);
+          // (0.7.2.34, en vivo 23-11) GPU de Brave colgada: getLayoutMetrics / captureScreenshot no contestan → `estado` avisa a las 2
+          // seguidas (puente_control.avisos_estado). Sólo el AVISO: matar el proceso de GPU lo hace Leandro (nunca automático)
+          if (/^Page\.(getLayoutMetrics|captureScreenshot) no contestó/.test(msg)) Object.assign(noDibuja, { n: noDibuja.n + 1, t: Date.now(), que: msg.split(' ')[0] });
+          if (noDibuja.n >= 2) return { ok: false, error: 'captura: ' + msg + ' · ' + NO_DIBUJA, gpu_colgada: true };
+          return { ok: false, error: 'captura: ' + msg };
         } finally {
           if (!ya) await soltar(id);
         }
@@ -327,7 +341,7 @@
     }
     let archivos = null;
     try { archivos = await huellas; } catch (e) { /* sin huellas */ }
-    return { archivos };
+    return { archivos, ...(noDibuja.n >= 2 ? { no_dibuja: { n: noDibuja.n, t: noDibuja.t, que: noDibuja.que, aviso: NO_DIBUJA } } : {}) };
   }
 
   // (0.6.1 F3) traba: también la usa `recargar` · (0.7.2.24) aPropia (Empezar / Seguir) y propias (pestana, ventanaCorrida): background.js

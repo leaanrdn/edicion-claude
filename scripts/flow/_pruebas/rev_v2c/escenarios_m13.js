@@ -14,6 +14,8 @@
 //   m13-img-lista-favoritos: (captura de Leandro) dos «Glass of water with ice», sólo una con ❤, ninguna entre las que trae la lista
 //       ni a la vista en la grilla → el respaldo ordena por «Favoritos» + pestaña «Imágenes», elige la del ❤ SIN escribir en la
 //       búsqueda, y el orden y la pestaña vuelven a «Recientes» / «Todo»
+//   m13-img-abajo-perezosa: (0.7.2.31, FORMATOS-13 23-11) la madre MUY ABAJO y la grilla PEREZOSA (fuera del DOM y de la lista) →
+//       la extensión baja la grilla de a pasos hasta que carga, la pone por su menú y la vista vuelve arriba ANTES del envío
 //   («↕», coordinador 05-11) la bajada de una imagen (el arnés prende «bajar imágenes») con la grilla que scrollea y la elegida FUERA
 //       de la vista de Leandro: el hover de la bajada la trae (centrar, 250-300 px)
 //   m13-vista-hover: el renglón «↕ … (nosotros: acercar el ratón): la devolví…» (antes: sólo más de 300 px) y la vista vuelve
@@ -49,6 +51,11 @@ if (/^m13-(oculto|min)-/.test(MODO)) V2J.mandar_oculta = true;
 // (0.7.2.13, 06-11) m13-oculto-eco con el SW «dormido» (TIC_N.apagado): con el tic (500 ms) cada espera oculta se despierta antes de
 // 1 s y el eco «por vueltas» también bajaría de 600 ms → no distinguiría el eco por EVENTO (el caso: Chrome durmió el SW)
 if (MODO === 'm13-oculto-eco') TIC_N.apagado = true;
+if (MODO === 'm13-img-abajo-larga') Object.assign(SELJ.ext, { buscar_abajo_s: 25, buscar_abajo_pasos: 600 });   // (0.7.2.34) el tope de pasos de antes
+if (process.env.M13_SIN_ELEGIDAS) SELJ.ext.elegidas_a_disco = false;   // (0.7.2.35 B) DEMOSTRAR: sin la copia en disco, m13-img-elegida-resube pide la mano
+const PNG_M13 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+if (process.env.M13_SIN_AUTO) SELJ.ext.dudoso_auto = false;   // (0.7.2.35 A) DEMOSTRAR: sin la mirada de la corrida, m13-dudoso-auto-ajenas queda en «Dudoso» para siempre
+if (process.env.M13_ORDEN_VIEJO) SELJ.ext.orden_por_pieza = false;   // (0.7.2.33) DEMOSTRAR: el orden de antes (v2d) hace fallar m13-orden-por-pieza   // (0.7.2.32) el tope corto: la espera fija por paso no llega
 if (MODO === 'm13-oculto-eco') { V2J.clic_oculto_rapido = false; FLOW.ecoTarde = 30;   /* < el raw(40) del acercamiento: el eco del 1.er mover llega antes del ultimoMov = null */ }
 if (MODO === 'm13-img-sin-bajar' || MODO === 'm13-img-repuesta' || MODO === 'm13-img-lista-favoritos') BAJAR_EN_ARRANQUE = 'no';   // los videos también quedan en Flow: 0 bajadas en toda la corrida
 
@@ -86,6 +93,7 @@ const pedidosTx = () => CORAZON.pedidos.map((p) => p.t + ' ' + p.id).join(' · '
 const LISTO = (id) => '✓ Listo · ' + id + ' · imagen elegida en Flow — no la bajo';
 const nListo = (id) => LOG().filter((l) => l === LISTO(id)).length;
 const imgsBajadas = () => BAJADO.filter((b) => /\.(png|jpe?g|webp)$/i.test(b.final));
+const variantesImg = () => imgsBajadas().filter((b) => !/\/_flow\/elegidas\//.test(b.final));   // (0.7.2.35 B) sin las copias de las elegidas
 // el manifiesto <T>/_flow/extension/<id>.json (el último que bajó: data:application/json)
 function manif(id) {
   const x = [...descargas].reverse().find((y) => String(y.url || '').startsWith('data:application/json') && String(y.filename || y.__pedido || '').replace(/\\/g, '/').endsWith('/_flow/extension/' + id + '.json'));
@@ -271,12 +279,16 @@ const E = {
     chequeo(estado() === 'terminado', 'no terminó: ' + estado() + ' · «' + String(run().msg || '').slice(0, 200) + '» · ' + ultimas(6));
     for (const x of its) chequeo(prog(x.id).estado === 'hecho', x.id + ': ' + prog(x.id).estado);
     for (const id of ['m13-M', 'm13-I2', 'm13-D']) enFlowOk(id);
-    chequeo(!imgsBajadas().length, 'bajó imágenes: ' + imgsBajadas().map((b) => b.final).join(' '));
-    chequeo(!BAJADO.length, 'bajó algo (los videos también quedan en Flow): ' + BAJADO.map((b) => b.final).join(' '));
+    // (0.7.2.35 B, Leandro 23-11 «toda imagen elegida se BAJA a disco al elegirla») lo ÚNICO que se baja es la copia de cada elegida
+    // con nombre fijo en <T>/_flow/elegidas/<id>.png (una vez; sigue «en Flow»: ni variante, ni bajados); los videos, nada
+    const copias = ['m13-M', 'm13-I2', 'm13-D'].map((id) => 'M13A/_flow/elegidas/' + id + '.png');
+    chequeo(JSON.stringify(imgsBajadas().map((b) => b.final).sort()) === JSON.stringify([...copias].sort()), 'las imágenes bajadas no son las 3 copias de las elegidas: ' + imgsBajadas().map((b) => b.final).join(' '));
+    chequeo(BAJADO.length === 3, 'bajó algo más que las 3 copias (los videos quedan en Flow): ' + BAJADO.map((b) => b.final).join(' '));
     const desc = CLICS.filter((c) => /descargar|download/i.test(c.que));
-    chequeo(!desc.length, 'tocó «Descargar»: ' + desc.map((c) => c.t + ' ' + c.que).join(' · '));
-    chequeo(!HOVERS.length, HOVERS.length + ' hover(s) a una tarjeta (esperaba 0: no hay nada que bajar): ' + HOVERS.slice(0, 5).map((h) => h.t + ' ' + h.que).join(' · '));
-    chequeo(!LOG().some((l) => /^Bajado /.test(l)), 'renglón «Bajado …»: ' + LOG().filter((l) => /^Bajado /.test(l)).join(' | '));
+    chequeo(desc.length === 3, 'tocó «Descargar» ' + desc.length + ' veces (esperaba 3, una por copia): ' + desc.map((c) => c.t + ' ' + c.que).join(' · '));
+    chequeo(!HOVERS.length, HOVERS.length + ' hover(s) a una tarjeta (esperaba 0): ' + HOVERS.slice(0, 5).map((h) => h.t + ' ' + h.que).join(' · '));
+    for (const id of ['m13-M', 'm13-I2', 'm13-D']) chequeo((prog(id).en_flow || {}).disco === 'M13A/_flow/elegidas/' + id + '.png', id + ': en_flow.disco ' + JSON.stringify((prog(id).en_flow || {}).disco));
+    chequeo(LOG().filter((l) => /^Bajado /.test(l)).every((l) => /^Bajado m13-(M|I2|D)\.png/.test(l)), 'renglón «Bajado …» de otra cosa: ' + LOG().filter((l) => /^Bajado /.test(l)).join(' | '));
     // la derivada y los dos videos toman la madre (o su imagen) por el menú de la tarjeta, sin archivo en disco
     chequeo(LOG().includes('· la imagen madre: por el menú de la tarjeta'), 'la derivada no tomó la madre por el menú: ' + LOG().filter((l) => /^· la imagen madre/.test(l)).join(' | '));
     const eD = ENVIOS.find((e) => !e.video && e.prompt === P_DER);
@@ -339,7 +351,7 @@ const E = {
     const eD = ENVIOS.slice(e0).find((e) => !e.video && e.prompt === P_DER);
     chequeo(eD && k && eD.chips.includes(k), 'la derivada no salió con la madre (' + k + '): ' + JSON.stringify(eD && eD.chips));
     chequeo(ENVIOS.slice(e0).every((e) => e.prompt !== P_MAD), 'la madre salió DE NUEVO: ' + ENVIOS.slice(e0).map((e) => e.prompt.slice(0, 20)).join(' · '));
-    chequeo(!imgsBajadas().length, 'bajó imágenes: ' + imgsBajadas().map((b) => b.final).join(' '));
+    chequeo(!variantesImg().length, 'bajó imágenes (fuera de las copias de _flow/elegidas, 0.7.2.35 B): ' + variantesImg().map((b) => b.final).join(' '));
     return 'madre ' + k + ' (repuesta sin elegida) → D chips ' + JSON.stringify(eD && eD.chips) + ' · ' + prog('m13-D').estado;
   },
 
@@ -349,8 +361,11 @@ const E = {
     chequeo(o.madreTop != null && o.madreTop + SCR.fila <= 0, '(precondición) la madre debía quedar FUERA de la vista: a ' + o.madreTop + ' px del borde de arriba de la grilla · vista ' + o.vista);
     chequeo(o.madre.length === 1 && o.madre[0] === '· la imagen madre: por la lista', 'la madre (fuera de la vista) no entró por «la lista»: ' + o.madre.join(' | '));
     chequeo(!o.antesEnvio.length, 'la grilla se movió antes del envío de la derivada (esperaba 0 px): ' + movsTx(o.antesEnvio));
-    chequeo(!o.siv.length, 'la extensión centró una tarjeta (scrollIntoView): ' + movsTx(o.siv));
-    chequeo(HOVERS.length === o.h0, (HOVERS.length - o.h0) + ' hover(s) a una tarjeta en la 2.ª corrida (esperaba 0): ' + HOVERS.slice(o.h0, o.h0 + 4).map((h) => h.t + ' ' + h.que).join(' · '));
+    // (0.7.2.35 B) DESPUÉS del envío, la copia en disco de la elegida de m13-D (nueva, arriba, fuera de la vista de Leandro) la centra y
+    // le hace hover para «Descargar» (hasta 2 hovers) y la vista vuelve a donde estaba; para poner la MADRE, nada de eso
+    const copiaD = LOG().some((l) => /^· m13-D: copia de la elegida en disco → /.test(l));
+    chequeo(!o.siv.length || copiaD, 'la extensión centró una tarjeta (scrollIntoView) sin bajar una copia: ' + movsTx(o.siv));
+    chequeo(HOVERS.length === o.h0 || (copiaD && HOVERS.length - o.h0 <= 2), (HOVERS.length - o.h0) + ' hover(s) a una tarjeta en la 2.ª corrida (esperaba 0, o ≤ 2 de la copia de m13-D): ' + HOVERS.slice(o.h0, o.h0 + 4).map((h) => h.t + ' ' + h.que).join(' · '));
     chequeo(vistaTx() === o.vista, 'la vista de Leandro: ' + o.vista + ' → ' + vistaTx());
     return 'vista ' + o.vista + ' → ' + vistaTx() + ' · ' + o.madre.join(' | ') + ' · movs antes del envío ' + o.antesEnvio.length + ' · hovers ' + (HOVERS.length - o.h0);
   },
@@ -397,6 +412,142 @@ const E = {
     const antes = SCR.movs.slice(0, iEnv == null ? undefined : iEnv);
     chequeo(!antes.length, 'la grilla se movió antes del envío: ' + movsTx(antes));
     return (ln[0] || '—') + ' · ' + nn.join(' > ') + ' · inicio ' + (e && e.inicio) + ' · búsqueda ' + BUSCO.length;
+  },
+  // (0.7.2.31, FORMATOS-13 23-11) la madre elegida hace horas quedó MUY ABAJO y la grilla es PEREZOSA (la real: 7 tarjetas en el
+  // DOM y «Cargando…»): ni a la vista, ni en la lista, ni en el DOM → antes «Poné la imagen madre» (la mano). Ahora la extensión
+  // baja la grilla de a pasos hasta que su tarjeta carga (por su CLAVE), la pone por su menú y la vista vuelve arriba
+  async 'm13-img-abajo-perezosa'() { return E._abajoPerezosa(30); },
+  // (0.7.2.32, en vivo 23-11: «↓ no encontré … 96 pasos, 90.6 s, cortó el tope») la madre debajo de 150 tarjetas más nuevas y un tope
+  // de 25 s (ext.buscar_abajo_s): con la espera FIJA de 0,8 s por paso no llega (FALLA, la mano); con la espera hasta que la grilla
+  // deja de cambiar, sí. Más el renglón «↓ … sigo bajando» cada 25 pasos. (0.7.2.34) con buscar_abajo_pasos 600 a mano (el de antes):
+  // el tope por defecto bajó a 25 pasos / 30 s (en vivo 23-11 02:09: 481 pasos → «actividad inusual»)
+  async 'm13-img-abajo-larga'() { return E._abajoPerezosa(150); },
+  // (0.7.2.34) la misma madre debajo de 150 tarjetas con el tope POR DEFECTO: corta a los 25 pasos, la vista vuelve arriba, la mano
+  async 'm13-img-abajo-tope'() { return E._abajoPerezosa(150, true); },
+  // (0.7.2.35 B, Leandro 23-11 «Cola Flow AUTÓNOMA» paso 5) la misma madre debajo de 150 tarjetas: el tope corta a los 25 pasos y, en
+  // vez de «Poné la imagen madre» (la mano), la extensión la RE-SUBE sola de su copia en disco (M13P/_flow/elegidas/m13-M.png, bajada
+  // al elegirla) por el /api/archivo del puente, con su nombre, y la derivada sale con la subida. DEMOSTRAR: M13_SIN_ELEGIDAS=1 (=
+  // ext.elegidas_a_disco false, como 0.7.2.34) → FALLA (la mano)
+  async 'm13-img-elegida-resube'() { return E._abajoPerezosa(150, 'resube'); },
+  async _resube(e0, i0) {
+    const ARCH = [];
+    const DROPS = [];
+    FLOW.alFetch = (url, body) => {
+      if (url !== '/api/archivo') return null;
+      ARCH.push(body && body.ruta);
+      return respuesta(200, { nombre: String((body && body.ruta) || 'x.png').split(/[\\/]/).pop(), mime: 'image/png', b64: PNG_M13, bytes: 68 });
+    };
+    d.addEventListener('drop', (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      DROPS.push({ t: seg(), nombre: f && f.name });
+      NOTAS.push(seg() + ' DROP ' + (f && f.name));
+      setTimeout(() => {
+        const t = d.createElement('div');
+        t.className = 'tile';
+        t.innerHTML = `<img data-media-id="up1" src="https://flow.google.com/asb/up1=s512" alt="${String(f && f.name).replace(/\.[^.]+$/, '')}">${botones()}`;
+        $('#grilla').prepend(t);
+      }, 900);
+    });
+    const copia = 'M13P/_flow/elegidas/m13-M.png';
+    const cop = imgsBajadas().filter((b) => b.final === copia);
+    if (!process.env.M13_SIN_ELEGIDAS) chequeo(cop.length === 1, '(precondición) la madre no dejó su copia en disco (' + copia + '): ' + imgsBajadas().map((b) => b.final).join(' '));
+    await panel('empezar');
+    await hasta(() => fin() || run().mano || nListo('m13-D') > 2, 200e3, 'la derivada (o la mano)');
+    await esperar(2500);
+    const bj = LOG().filter((l) => /^↓ /.test(l));
+    chequeo(bj.some((l) => /^↓ no encontré .*cortó 25 pasos/.test(l)), '(precondición) el tope de 25 pasos no cortó: ' + bj.join(' | '));
+    chequeo(SCR.top === 0, 'la vista quedó abajo: ' + SCR.top);
+    chequeo(!LOG().some((l) => /^Falta tu mano/.test(l)) && !run().mano, 'pidió la mano en vez de re-subirla del disco: ' + ultimas(6));
+    chequeo(ARCH.length === 1 && ARCH[0] === copia, 'pidió al puente ' + JSON.stringify(ARCH) + ' (esperaba sólo ' + copia + ')');
+    chequeo(DROPS.length === 1 && DROPS[0].nombre === 'm13-M.png', 'drops ' + JSON.stringify(DROPS) + ' (esperaba uno, «m13-M.png»)');
+    chequeo(LOG().some((l) => /^· m13-M: no estaba en la grilla → la re-subí del disco \(.*por su nombre\)$/.test(l)), 'sin el renglón de la re-subida: ' + ultimas(6));
+    chequeo(estado() === 'terminado' && prog('m13-D').estado === 'hecho', 'no terminó: ' + estado() + ' · D ' + prog('m13-D').estado + ' · ' + ultimas(6));
+    const eD = ENVIOS.slice(e0).find((e) => !e.video && e.prompt === P_DER);
+    chequeo(eD && eD.chips.includes('up1'), 'la derivada no salió con la re-subida (up1): ' + JSON.stringify(eD && eD.chips));
+    chequeo(ENVIOS.slice(e0).filter((e) => e.prompt === P_DER).length === 1, 'la derivada salió ' + ENVIOS.slice(e0).filter((e) => e.prompt === P_DER).length + ' veces');
+    chequeo((prog('m13-M').elegida || {}).como === 'subida' || ((prog('m13-M').en_flow || {}).elegida || {}).key === 'm:up1', 'la madre no quedó apuntando a la re-subida: ' + JSON.stringify(prog('m13-M').elegida || (prog('m13-M').en_flow || {}).elegida));
+    return 'pasos ↓ ' + SCR.movs.slice(i0).filter((x) => x.de === 'ext' && x.a > x.desde).length + ' · /api/archivo ' + ARCH.join(',') + ' · drops ' + DROPS.map((x) => x.nombre).join(',') + ' · D chips ' + JSON.stringify(eD && eD.chips);
+  },
+  // (0.7.2.33, Leandro 23-11 ~01:50, pisa el v2d del 26-10) ORDEN POR PIEZA: la imagen de B1, su video, la imagen de B2, su video.
+  // Antes: las dos imágenes y después los dos videos (la imagen de B1 quedaba abajo en la grilla cuando salía su video)
+  async 'm13-orden-por-pieza'() {
+    const V2 = V_BR + ' Segunda toma, más cerca.';
+    await colaM13('M13OP', [
+      { id: 'm13-B1', tipo: 'video_broll', prompt_imagen: P_BR, prompt_video: V_BR },
+      { id: 'm13-B2', tipo: 'video_broll', prompt_imagen: P_I2, prompt_video: V2 },
+    ]);
+    FAV.add(P_BR); FAV.add(P_I2);
+    await panel('empezar');
+    await hasta(() => fin(), 300e3, 'terminado');
+    await esperar(1000);
+    const orden = ENVIOS.map((e) => (e.video ? 'vid ' : 'img ') + (e.prompt === P_BR || e.prompt === V_BR ? 'B1' : 'B2'));
+    chequeo(estado() === 'terminado' && prog('m13-B1').estado === 'hecho' && prog('m13-B2').estado === 'hecho', 'no terminó: ' + estado() + ' · ' + ultimas(6));
+    chequeo(orden.join(' > ') === 'img B1 > vid B1 > img B2 > vid B2', 'el orden de los envíos: ' + orden.join(' > ') + ' (esperaba img B1 > vid B1 > img B2 > vid B2)');
+    return orden.join(' > ');
+  },
+  async _abajoPerezosa(nuevas, tope) {
+    scrActivar({ menuHover: true });
+    const its = [{ id: 'm13-M', prompt_imagen: P_MAD }, { id: 'm13-D', derivada_de: 'm13-M', prompt_imagen: P_DER }].map((x) => ({ pieza: 'm13', carpeta: 'm13', tipo: 'imagen', ...x }));
+    await colaM13('M13P', [its[0]]);
+    FAV.add(P_MAD);
+    await panel('empezar');
+    await hasta(() => fin() || nListo('m13-M') > 2, 150e3, 'la madre hecha');
+    await esperar(1500);
+    chequeo(estado() === 'terminado' && prog('m13-M').estado === 'hecho', '(precondición) la madre: ' + estado() + ' · ' + JSON.stringify(prog('m13-M')).slice(0, 200));
+    const k = clave('m13-M');
+    // 30 tarjetas más nuevas arriba (otras corridas) y la grilla perezosa: sólo las 7 primeras en el DOM, de a 7 al tocar el fondo
+    const G = d.getElementById('grilla');
+    for (let i = 10 + nuevas; i >= 11; i--) {
+      const t = d.createElement('div');
+      t.className = 'tile';
+      t.innerHTML = `<img data-media-id="n${i}" src="https://flow.google.com/asb/n${i}=s512" alt="Generated image">${botones()}`;
+      G.prepend(t);
+    }
+    SCR.top = 0;
+    SCR.pend = filasScr().slice(7);
+    SCR.pend.forEach((t) => t.remove());
+    SCR.perezosa = { lote: 7, ms: 400 };
+    FLOW.listaMax = 4;
+    chequeo(k && !d.querySelector('#grilla img[data-media-id="' + k + '"]') && SCR.pend.some((t) => mid(t) === k), '(precondición) la madre (' + k + ') debía quedar FUERA del DOM, abajo: pend ' + SCR.pend.length);
+    const i0 = SCR.movs.length;
+    let iEnv = null;
+    FLOW.alEnviar = (g, info) => { if (info.prompt === P_DER && iEnv == null) iEnv = SCR.movs.length; return null; };
+    const r = await puente('cargar_cola', { cola: { tanda: 'M13P', piezas: { m13: {} }, items: its } });
+    chequeo(r && r.ok, 'cargar_cola (2.ª, la misma tanda): ' + JSON.stringify(r));
+    FAV.add(P_DER);
+    const e0 = ENVIOS.length;
+    if (tope === 'resube') return E._resube(e0, i0);
+    await panel('empezar');
+    if (tope) {   // (0.7.2.34) el tope por defecto (25 pasos): corta, devuelve la vista arriba y pide la mano; nunca sigue bajando
+      await hasta(() => fin() || run().mano || nListo('m13-D') > 2, 120e3, 'el corte del tope');
+      await esperar(2000);
+      const bj = LOG().filter((l) => /^↓ /.test(l));
+      const fin1 = bj.find((l) => /^↓ no encontré /.test(l)) || '';
+      const pasosN = +((/\((\d+) pasos,/.exec(fin1) || [])[1] || 0);
+      const bajo = SCR.movs.slice(i0).filter((x) => x.de === 'ext' && x.a > x.desde);
+      chequeo(/cortó 25 pasos/.test(fin1) && pasosN === 25, 'el corte no fue el tope de 25 pasos: ' + (fin1 || bj.join(' | ')));
+      chequeo(bajo.length <= 26, bajo.length + ' pasos de la extensión hacia abajo (tope 25)');
+      chequeo(SCR.top === 0, 'la vista quedó abajo: ' + SCR.top);
+      chequeo(!ENVIOS.slice(e0).some((e) => e.prompt === P_DER), 'la derivada salió sin su madre');
+      chequeo(LOG().some((l) => /^Falta tu mano/.test(l)) || run().mano, 'no pidió la mano: ' + ultimas(5));
+      return fin1.slice(0, 160) + ' · pasos ↓ ' + bajo.length + ' · vista ' + SCR.top;
+    }
+    await hasta(() => fin() || nListo('m13-D') > 2, 200e3, 'la derivada');
+    await esperar(3500);
+    chequeo(estado() === 'terminado' && prog('m13-D').estado === 'hecho', 'no terminó: ' + estado() + ' · D ' + prog('m13-D').estado + ' · «' + String(run().msg || '').slice(0, 200) + '» · ' + ultimas(6));
+    chequeo(!LOG().some((l) => /^Falta tu mano/.test(l)) && !run().mano, 'pidió la mano: ' + ultimas(6));
+    const ln = LOG().filter((l) => /^· la imagen madre/.test(l));
+    chequeo(ln.length === 1 && ln[0] === '· la imagen madre: por el menú de la tarjeta (estaba abajo en la grilla: bajé a buscarla)', 'la madre no entró bajando la grilla: ' + ln.join(' | '));
+    const eD = ENVIOS.slice(e0).find((e) => !e.video && e.prompt === P_DER);
+    chequeo(eD && eD.chips.includes(k), 'la derivada no salió con la madre (' + k + '): ' + JSON.stringify(eD && eD.chips));
+    const sigo = LOG().filter((l) => /^↓ … sigo bajando: /.test(l));   // (0.7.2.32) el avance cada 25 pasos
+    const baj = LOG().filter((l) => /^↓ /.test(l) && !sigo.includes(l));
+    chequeo(baj.length === 2 && /^↓ «.+» no está cargada en la grilla: la bajo a buscarla/.test(baj[0]) && /^↓ la encontré bajando \d+ paso/.test(baj[1]), 'los renglones «↓»: ' + baj.join(' | '));
+    chequeo(iEnv != null, 'sin el clic de envío de la derivada');
+    const antes = SCR.movs.slice(i0, iEnv == null ? undefined : iEnv);
+    chequeo(antes.some((x) => x.de === 'ext' && x.a > x.desde) && SCR.movs[(iEnv || SCR.movs.length) - 1].a === 0, 'la grilla no bajó o no volvió arriba antes del envío: ' + movsTx(antes));
+    chequeo(SCR.top === 0, 'la vista quedó abajo: ' + SCR.top);
+    return baj.join(' | ') + ' · ' + ln[0] + ' · movs antes del envío ' + antes.length + ' · al final ' + SCR.top + (sigo.length ? ' · ' + sigo.length + ' «sigo bajando»: ' + sigo[sigo.length - 1] : '');
   },
 
   // (0.7.2.13 ↕) el hover de la bajada trae la tarjeta 250-300 px: el renglón (antes: sólo más de 300) y la vista vuelve
@@ -569,6 +720,181 @@ const E = {
     chequeo(!['m13-Q1', 'm13-Q2'].some((id) => prog(id).ambiguo), 'prog ambiguo: ' + JSON.stringify(['m13-Q1', 'm13-Q2'].map((id) => prog(id).estado)));
     return 'grilla ' + r.grilla + ' · ' + estado() + ' · ' + ['m13-Q1', 'm13-Q2'].map((id) => prog(id).estado).join('/') + ' · centrar sin ver ' + NULOS;
   },
+
+  // (0.7.2.34, Leandro 23-11: p02-b2 «listo 23:40 · bajado 00:06») la 1080p del 1.er video COBRA (4, no autorizado) → pausa «⏸ DESCARGA»
+  // que espera a Leandro. El 2.º video termina DURANTE esa pausa: se baja AL INSTANTE (antes: la guarda global de bajar() y el
+  // `find` de plan() lo dejaban detrás del 1.º hasta el Seguir). Al Seguir (1080p ya gratis) baja el 1.º: 6 archivos, cada uno suyo
+  async 'm13-baja-ya-costo'() {
+    await cargar({ ugc: 2, aLaVez: 3 });
+    let cara = null;
+    let libre = false;
+    FLOW.cobra1080 = (k) => { if (!cara && k) cara = k; return k === cara && !libre ? 4 : 0; };
+    let nv = 0;
+    FLOW.alEnviar = (g, info) => (info.video ? (++nv === 1 ? null : { dura: 20000 }) : null);   // el 2.º termina con la pausa ya puesta
+    try {
+      await panel('empezar');
+      await hasta(() => estado() === 'pausa' && /COBRA/.test(run().msg || ''), 150e3, 'pausa por el costo de la 1080p del 1.er video');
+      const n0 = BAJADO.length;
+      chequeo(nv === 2, '(precondición) el 2.º video no salió antes de la pausa (videos enviados ' + nv + ')');
+      await hasta(() => BAJADO.length >= n0 + 3, 60e3, 'el 2.º video se baja con la pausa del costo del 1.º puesta');
+      chequeo(estado() === 'pausa' && /COBRA/.test(run().msg || ''), 'la pausa del costo se levantó sola: ' + estado() + ' · ' + String(run().msg || '').slice(0, 120));
+      chequeo(!BAJADO.some((b) => (b.verdad || {}).clave === cara), 'bajó la tarjeta que COBRA sin la decisión de Leandro');
+      libre = true;
+      const r = await panel('seguir');
+      chequeo(r && r.ok, 'Seguir: ' + JSON.stringify(r));
+      await hasta(() => estado() === 'terminado', 120e3, 'terminado');
+    } finally { FLOW.cobra1080 = null; FLOW.alEnviar = null; }
+    chequeo(BAJADO.length === 6, 'archivos ' + BAJADO.length + ' (esperaba 6)');
+    verdadOk();
+    return 'archivos ' + BAJADO.length + ' · ' + LOG().filter((l) => /⏸ DESCARGA/.test(l)).length + ' pausa(s) de descarga';
+  },
+
+  // (0.7.2.34, coordinador 23-11 02:0x: GPU de Brave colgada → clics que no salen → 5 dudosos; tras F5 `reintentar` decía «no tengo sus
+  // tarjetas en memoria» para siempre) el clic del 1.er video NO deja nada en Flow y la pestaña se RECARGA → dudoso sin memoria →
+  // `alternar` (saltear) → termina lo demás → `reintentar` desde el puente MIRA la grilla sin la memoria (ninguna tarjeta generando,
+  // ninguna sin dueño más nueva que su envío, la más nueva de su envío a la vista) y lo REENVÍA; sale y queda «hecho»
+  // (0.7.2.34, en vivo 23-11 02:09 «actividad inusual») la madre M quedó en Flow; `reintentar M --todo --de-nuevo` le borra en_flow y
+  // elegida (van a en_flow_antes) y después M queda SALTEADA. El a-roll A (depende_de M) antes salía igual: refDe(M) caía al id crudo
+  // y desdeAbajo bajaba la grilla buscándolo (481 pasos, 3244 tarjetas) y/o salía con la vieja. Ahora: A inválido con «se pidió DE
+  // NUEVO», 0 envíos, 0 renglones «↓», sin pedir la mano. Más: desdeAbajo con una ref de sólo-id no baja la grilla (soloId)
+  async 'm13-img-dep-de-nuevo-salteada'() {   // «img-»: «bajar imágenes» como viene (apagado) → la madre queda en Flow (en_flow)
+    const its = [{ id: 'm13-M', prompt_imagen: P_MAD }, { id: 'm13-A', tipo: 'video_aroll', depende_de: ['m13-M'], prompt_video: V_AR }].map((x) => ({ pieza: 'm13', carpeta: 'm13', tipo: 'imagen', ...x }));
+    await colaM13('M13N', [its[0]]);
+    FAV.add(P_MAD);
+    await panel('empezar');
+    await hasta(() => fin() || nListo('m13-M') > 2, 150e3, 'la madre hecha');
+    await esperar(1500);
+    chequeo(estado() === 'terminado' && prog('m13-M').estado === 'hecho' && prog('m13-M').en_flow, '(precondición) la madre no quedó en Flow: ' + estado() + ' · ' + JSON.stringify(prog('m13-M')).slice(0, 200));
+    let r = await puente('reintentar', { items: ['m13-M'], todo: true, de_nuevo: true });
+    chequeo(r && r.ok && (r.reintentar || []).includes('m13-M'), 'reintentar --todo --de-nuevo: ' + JSON.stringify(r));
+    r = await puente('alternar', { item: 'm13-M' });
+    chequeo(r && r.ok, 'alternar: ' + JSON.stringify(r));
+    const pm = prog('m13-M') || {};
+    chequeo(['saltear', 'salteado'].includes(pm.estado) && pm.en_flow_antes && !pm.elegida && !pm.en_flow, '(precondición) M de nuevo y salteada: ' + JSON.stringify(pm).slice(0, 300));
+    r = await puente('cargar_cola', { cola: { tanda: 'M13N', piezas: { m13: {} }, items: its } });
+    chequeo(r && r.ok, 'cargar_cola (2.ª, la misma tanda): ' + JSON.stringify(r));
+    const e0 = ENVIOS.length;
+    const l0 = LOG().length;
+    await panel('empezar');
+    await hasta(() => fin() || ['inválido', 'hecho', 'error'].includes((prog('m13-A') || {}).estado), 120e3, 'el a-roll decide');
+    await esperar(2500);
+    const pa = prog('m13-A') || {};
+    const nuevos = LOG().slice(l0);
+    chequeo(!ENVIOS.slice(e0).length, 'salió algo con la madre de nuevo y salteada: ' + ENVIOS.slice(e0).map((e) => (e.video ? 'VIDEO ' : 'IMG ') + String(e.prompt).slice(0, 30) + ' ' + JSON.stringify({ inicio: e.inicio, chips: e.chips })).join(' · '));
+    chequeo(pa.estado === 'inválido' && /se pidió DE NUEVO/.test(String(pa.error || pa.motivo || pa.msg || JSON.stringify(pa))), 'el a-roll: ' + JSON.stringify(pa).slice(0, 300));
+    chequeo(!nuevos.some((l) => /^↓ /.test(l)), 'bajó la grilla a buscar: ' + nuevos.filter((l) => /^↓ /.test(l)).join(' | '));
+    chequeo(!nuevos.some((l) => /^Falta tu mano/.test(l)) && !run().mano, 'pidió la mano: ' + ultimas(6));
+    return 'A ' + pa.estado + ' · «' + String(pa.error || pa.motivo || '').slice(0, 110) + '» · envíos ' + ENVIOS.slice(e0).length;
+  },
+  // (0.7.2.34) la ref de SÓLO-ID (refDe sin elegida, ni en_flow, ni ref_aprendida: {titulo: id, soloId}) NO baja la grilla: la madre
+  // salteada sin generar nunca y la grilla PEREZOSA de 150 tarjetas → antes «↓ «m13-M» no está cargada…: la bajo a buscarla» (en vivo:
+  // 481 pasos → «actividad inusual»); ahora 0 movimientos de la extensión y el renglón «↓ no bajo la grilla…»
+  async 'm13-img-dep-solo-id'() {
+    scrActivar({ menuHover: true });
+    const G = d.getElementById('grilla');
+    for (let i = 160; i >= 11; i--) {
+      const t = d.createElement('div');
+      t.className = 'tile';
+      t.innerHTML = `<img data-media-id="n${i}" src="https://flow.google.com/asb/n${i}=s512" alt="Generated image">${botones()}`;
+      G.prepend(t);
+    }
+    SCR.top = 0;
+    SCR.pend = filasScr().slice(7);
+    SCR.pend.forEach((t) => t.remove());
+    SCR.perezosa = { lote: 7, ms: 400 };
+    FLOW.listaMax = 4;
+    await colaM13('M13S', [{ id: 'm13-M', prompt_imagen: P_MAD }, { id: 'm13-A', tipo: 'video_aroll', depende_de: ['m13-M'], prompt_video: V_AR }]);
+    let r = await puente('alternar', { item: 'm13-M' });
+    chequeo(r && r.ok && ['saltear', 'salteado'].includes((prog('m13-M') || {}).estado), '(precondición) M salteada: ' + JSON.stringify(r) + ' · ' + JSON.stringify(prog('m13-M')));
+    const i0 = SCR.movs.length;
+    await panel('empezar');
+    await hasta(() => fin() || run().mano || ['inválido', 'hecho', 'error'].includes((prog('m13-A') || {}).estado), 150e3, 'el a-roll decide');
+    await esperar(2500);
+    const baja = LOG().filter((l) => /^↓ /.test(l));
+    const ext = SCR.movs.slice(i0).filter((x) => x.de === 'ext' && x.a > x.desde);
+    chequeo(!baja.some((l) => /la bajo a buscarla|la encontré bajando|no encontré/.test(l)), 'bajó la grilla buscando el id crudo: ' + baja.join(' | '));
+    chequeo(!ext.length, ext.length + ' movimiento(s) de la extensión hacia abajo: ' + movsTx(ext.slice(0, 6)));
+    chequeo(baja.some((l) => /^↓ no bajo la grilla a buscar «m13-M»/.test(l)), 'sin el renglón «↓ no bajo la grilla…»: ' + (baja.join(' | ') || ultimas(5)));
+    chequeo(!ENVIOS.some((e) => e.video), 'el a-roll salió: ' + JSON.stringify(ENVIOS.filter((e) => e.video).map((e) => ({ inicio: e.inicio, chips: e.chips }))));
+    return (baja[0] || '—').slice(0, 120) + ' · movs ext ↓ ' + ext.length + ' · A ' + (prog('m13-A') || {}).estado;
+  },
+  async 'm13-dudoso-f5-reintentar'() { return E._dudosoF5(false); },
+  // (0.7.2.35 A, en vivo 23-11: «reintentar --no-salio» se negaba por «2-6 tarjetas más nuevas sin dueño» que eran imágenes SUBIDAS por
+  // el puente («F13 p04 MADRE RUBEN.jpg») y una tarjeta con ERROR de otro ítem) el clic del 1.er video no deja nada, la pestaña se
+  // recarga y ENCIMA de la grilla aparecen una subida (nombre con extensión) y una tarjeta de error. NADIE llama a reintentar ni a
+  // alternar: la corrida mira sola (una subida, un error o una tarjeta del otro tipo nunca son la salida de su envío), lo reenvía y
+  // termina «hecho». Antes: «Dudoso: …» para siempre
+  async 'm13-dudoso-auto-ajenas'() {
+    await cargar({ ugc: 2, aLaVez: 1 });
+    const [u1] = items();
+    let rec = false;
+    let nv = 0;
+    FLOW.alEnviar = (g, info) => (info.video && ++nv === 1 ? { sinNada: true, alClic: () => { if (!rec) { rec = true; setTimeout(() => recargar().catch(() => {}), 300); } } } : null);
+    const l0 = LOG().length;
+    try {
+      await panel('empezar');
+      await hasta(() => rec, 90e3, 'recarga tras el clic del 1.er video');
+      await esperar(2500);
+      const G = d.getElementById('grilla');
+      const sub = d.createElement('div');
+      sub.className = 'tile';
+      sub.innerHTML = `<img data-media-id="subidaRuben" src="https://flow.google.com/asb/subidaRuben=s512" alt="F13 p04 MADRE RUBEN.jpg">${botones()}`;
+      const err = d.createElement('div');
+      err.className = 'tile';
+      err.innerHTML = `<div><span>Something went wrong</span></div>${botones()}`;
+      G.prepend(err);
+      G.prepend(sub);
+      const r = await panel('empezar');
+      chequeo(r && r.ok, 'empezar tras recargar: ' + JSON.stringify(r));
+      await hasta(() => prog(u1.id).estado === 'dudoso', 40e3, 'video dudoso por recarga');
+      RELOJ.off += 61e3;
+      NOTAS.push(seg() + ' reloj +61 s');
+      await hasta(() => estado() === 'terminado' || (prog(u1.id) || {}).estado === 'hecho', 200e3, 'la corrida resuelve sola el dudoso y termina');
+      await hasta(() => estado() === 'terminado', 120e3, 'terminado');
+    } finally { FLOW.alEnviar = null; }
+    chequeo(prog(u1.id).estado === 'hecho', u1.id + ' ' + prog(u1.id).estado + ' (esperaba hecho): ' + ultimas(6));
+    chequeo(envDe(u1, true) === 2, 'envíos del video ' + envDe(u1, true) + ' (esperaba 2: el que no salió + el reenvío)');
+    const auto = LOG().slice(l0).filter((l) => /^Dudoso .* reenviado \(la corrida/.test(l));
+    chequeo(auto.length === 1, 'sin el renglón «Dudoso … reenviado (la corrida…)»: ' + ultimas(6));
+    return u1.id + ' ' + prog(u1.id).estado + ' · ' + String(auto[0] || '').slice(0, 170);
+  },
+  // control: el clic SÍ salió (sus tarjetas aparecen después de la recarga, sin dueño) → `reintentar` NO lo reenvía, ni con --no-salio
+  async 'm13-dudoso-f5-salio'() { return E._dudosoF5(true); },
+  async _dudosoF5(salio) {
+    await cargar({ ugc: 2, aLaVez: 1 });
+    const [u1] = items();
+    let rec = false;
+    let nv = 0;
+    FLOW.alEnviar = (g, info) => (info.video && ++nv === 1 ? { ...(salio ? { marcadores: 3000 } : { sinNada: true }), alClic: () => { if (!rec) { rec = true; setTimeout(() => recargar().catch(() => {}), 300); } } } : null);
+    try {
+      await panel('empezar');
+      await hasta(() => rec, 90e3, 'recarga tras el clic del 1.er video');
+      await esperar(2500);
+      let r = await panel('empezar');
+      chequeo(r && r.ok, 'empezar tras recargar: ' + JSON.stringify(r));
+      await hasta(() => prog(u1.id).estado === 'dudoso', 40e3, 'video dudoso por recarga');
+      r = await puente('alternar', { item: u1.id });
+      chequeo(r && r.ok, 'alternar: ' + JSON.stringify(r));
+      await hasta(() => estado() === 'terminado', 150e3, 'terminado (el dudoso salteado)');
+      RELOJ.off += 61e3;
+      NOTAS.push(seg() + ' reloj +61 s');
+      const n0 = envDe(u1, true);
+      r = await puente('reintentar', { items: [u1.id] });
+      if (salio) {
+        chequeo(!(r && (r.reintentar || []).includes(u1.id)), 'lo REENVÍA y sus tarjetas salieron: ' + JSON.stringify(r));
+        const r2 = await puente('reintentar', { items: [u1.id], no_salio: true });
+        chequeo(!(r2 && (r2.reintentar || []).includes(u1.id)), 'con --no-salio lo REENVÍA y hay tarjetas sin dueño: ' + JSON.stringify(r2));
+        chequeo(envDe(u1, true) === n0, 'salió otro envío del video');
+        return 'rechazado: ' + String((r && (r.error || (r.no || []).join(' · '))) || '').slice(0, 160);
+      }
+      chequeo(r && r.ok && (r.reintentar || []).includes(u1.id), 'reintentar no lo reenvía: ' + JSON.stringify(r));
+      r = await panel('empezar');
+      chequeo(r && r.ok, 'empezar del reenvío: ' + JSON.stringify(r));
+      await hasta(() => estado() === 'terminado' && prog(u1.id).estado === 'hecho', 150e3, 'el reenviado termina');
+      chequeo(envDe(u1, true) === n0 + 1, 'envíos del video ' + envDe(u1, true) + ' (esperaba ' + (n0 + 1) + ')');
+      return u1.id + ' ' + prog(u1.id).estado + ' · ' + String((r && (r.miradas || {})[u1.id]) || LOG().filter((l) => /Dudoso .* reenviado/.test(l)).pop() || '').slice(0, 160);
+    } finally { FLOW.alEnviar = null; }
+  },
 };
 // X baja (UNA vez, su .png) e Y queda en Flow
 function optFin(x, y) {
@@ -578,7 +904,8 @@ function optFin(x, y) {
   chequeo(bx.length === 1 && Object.keys(px.bajados || {}).length === 1 && px.estado === 'hecho' && !px.en_flow, x + ' (lo pide): ' + bx.length + ' bajada(s) · ' + JSON.stringify(px.bajados) + ' · ' + px.estado + ' · en_flow ' + JSON.stringify(px.en_flow));
   chequeo(nListo(x) === 0, x + ': dijo «no la bajo» y la pidieron');
   enFlowOk(y);
-  chequeo(imgsBajadas().length === 1, 'imágenes bajadas: ' + imgsBajadas().map((b) => b.final).join(' ') + ' (esperaba sólo la de ' + x + ')');
+  chequeo(variantesImg().length === 1, 'imágenes bajadas: ' + variantesImg().map((b) => b.final).join(' ') + ' (esperaba sólo la de ' + x + ')');
+  chequeo(imgsBajadas().filter((b) => /\/_flow\/elegidas\//.test(b.final)).every((b) => b.final.endsWith('/_flow/elegidas/' + y + '.png')), '(0.7.2.35 B) copia en _flow/elegidas de otra que ' + y + ' (la que queda en Flow): ' + imgsBajadas().map((b) => b.final).join(' '));
   return x + ' bajó ' + (bx[0] && bx[0].final) + ' · ' + y + ' en Flow (' + JSON.stringify(prog(y).en_flow.tarjetas) + ')';
 }
 

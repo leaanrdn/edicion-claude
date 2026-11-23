@@ -1,0 +1,6 @@
+{"fecha":"22-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"(Leandro 22-11 23:3x) Los b-roll generados con Omni que ACOMPAÑAN UN A-ROLL se generan de 3 s (aunque sean 3D); las piezas ANIMADAS enteras (todo b-roll) y las MUDAS sin a-roll quedan con su duración. Omni no baja de 4 s (barra Longitud 4-15): se piden a 4 s (`dur` 3 s en la cola, `unir_colas.py` sube a 4) y se recortan a 3 al editar. Prompt de 1 solo plano y 1 acción (sin «SHOT 1/2»).",
+ "imprevisto":{"sintoma":"b-roll de inserto sobre a-roll generado a 8-10 s (sobra metraje, costo)",
+  "causa":"la cola copiaba la duración de los b-roll de piezas animadas",
+  "accion":"b-roll con a-roll = dur 3 s (Flow 4 s mínimo), un solo plano; recortar a 3 al editar"}}

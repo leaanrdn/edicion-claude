@@ -372,7 +372,18 @@ function moverGrilla(v, de) {
   SCR.top = y;
   barraScr();
   setTimeout(() => { const G = d.getElementById('grilla'); if (G) G.dispatchEvent(new W.Event('scroll')); }, 0);
+  perezosaCargar();
   return true;
+}
+// (0.7.2.31, FORMATOS-13 23-11) SCR.perezosa = {lote, ms}: la grilla PEREZOSA de la Flow real (`mirar`: 7 tarjetas y «Cargando…»
+// con ~120 en el proyecto). SCR.pend = las tarjetas que todavía NO están en el DOM (en orden, la más nueva primero): llegan de a
+// `lote`, `ms` después de que la grilla toca el fondo. Sin SCR.perezosa, igual byte a byte
+function perezosaCargar() {
+  const P = SCR.perezosa;
+  if (!P || !SCR.pend || !SCR.pend.length || SCR.cargando) return;
+  if (SCR.top + SCR.alto < filasScr().length * SCR.fila - 1) return;
+  SCR.cargando = true;
+  setTimeout(() => { SCR.cargando = false; const G = d.getElementById('grilla'); if (G) G.append(...SCR.pend.splice(0, P.lote || 7)); }, P.ms || 400);
 }
 W.Element.prototype.scrollIntoView = function () {
   if (!SCR.on || !enGrilla(this) || this.id === 'grilla') return;
@@ -680,6 +691,8 @@ let nMenu = 0;
 let nCalidad = 0;
 const TECLAS = [];
 d.addEventListener('keydown', (e) => { if (!MAQ) TECLAS.push({ t: seg(), key: e.key }); }, true);
+// (0.7.2.34, Leandro 23-11) FLOW.cobra1080(clave) = cuánto cobra la 1080p de ESA tarjeta de video (0/null = gratis, como siempre)
+const cobraDe = (vid) => { const c = FLOW.cobra1080 && vid ? FLOW.cobra1080(claveDeSrc(vid.getAttribute('src'))) : 0; return c ? { cobra1080: c } : {}; };
 function menuTarjeta(tile) {
   const img = tile.querySelector('img[data-media-id]');
   const vid = tile.querySelector('video');
@@ -690,7 +703,7 @@ function menuTarjeta(tile) {
     if (FLOW.alCalidad) FLOW.alCalidad(++nCalidad); setTimeout(() => bajar({ url: 'blob:https://flow.google.com/abc', mime: img ? 'image/png' : 'video/mp4', filename: img ? 'Woman.png' : 'Woman_20261026.mp4', __verdad: { clave: k, ...(VERDAD.get(k) || {}) } }), FLOW.demoraBajada ? FLOW.demoraBajada(nCalidad) : 120);
   };
   if (L.nueva) {   // (0.7.0) es-419: el menú medido; «Descargar ▸» abre un SUBMENÚ aparte (SIN VER: lo que trae; variante_flow.js)
-    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : V.calidadesVideo(), anadir, alElegir: elegir,   // (22-11) el submenú REAL de hoy (con la 1080p)
+    V.menuTarjeta(d, { img: !!img, calidades: img ? ['1K Tamaño original', '4K 50 ' + L.unidad] : V.calidadesVideo(cobraDe(vid)), anadir, alElegir: elegir,   // (22-11) el submenú REAL de hoy (con la 1080p)
       fav: () => { const b = tile.querySelector('[aria-label="' + L.favNo + '"]'); if (b) { MAQ++; b.click(); MAQ--; } } });
     return;
   }
@@ -698,7 +711,7 @@ function menuTarjeta(tile) {
   $('#mt').hidden = false;
   if (img) $('#an').addEventListener('click', () => { anadir(); $('#mt').hidden = true; });
   $('#de').addEventListener('click', () => {
-    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : V.calidadesVideo().map((q) => '<div role="menuitem">' + q + '</div>').join('');   // (22-11) con la 1080p
+    $('#mt').innerHTML = img ? '<div role="menuitem">1K Tamaño original</div>' : V.calidadesVideo(cobraDe(vid)).map((q) => '<div role="menuitem">' + q + '</div>').join('');   // (22-11) con la 1080p
     $('#mt').querySelectorAll('[role=menuitem]').forEach((q) => q.addEventListener('click', () => {
       $('#mt').hidden = true;
       elegir();

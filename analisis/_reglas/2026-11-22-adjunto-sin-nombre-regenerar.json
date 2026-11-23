@@ -1,0 +1,6 @@
+{"fecha":"22-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"«No encuentro «F13 … » … agregalo vos» con una imagen RECIENTE y «hecha» (FORMATOS-13 p12-img-d2, 23:01): el selector de adjuntos de Flow da «No se han encontrado recursos» → la elegida nunca quedó con su nombre. Sin Claude in Chrome: `alternar` el que la pide a saltear → `reintentar <madre> --todo --de-nuevo` (imagen = 0 créditos) → `alternar` el que la pide a pendiente (espera por depende_de). Tras varios `ver` fallidos la pestaña puede quedar HUÉRFANA («CORTADO: recargá la pestaña»): `abrir --cerrar-huerfanas` (nada en vuelo) → re-`elegir` lo que esperaba → `seguir`.",
+ "imprevisto":{"sintoma":"Cola Flow pide la mano: «No encuentro F13 pNN DERIVADA …» de una imagen hecha hace minutos",
+  "causa":"la elegida no quedó renombrada en Flow (el selector de adjuntos no la encuentra por nombre)",
+  "accion":"saltear el que la pide → `reintentar <img> --todo --de-nuevo` (0 créditos) → volverlo a pendiente; pestaña huérfana → `abrir --cerrar-huerfanas`"}}

@@ -1,0 +1,6 @@
+{"fecha":"22-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"B-roll SIN imagen propia (sólo prompt de video + ingredientes) = ítem `video_aroll` (Omni con ingredientes, como FORMATOS-13 p02-b1), nunca `video_broll`: Cola Flow lo marca «inválido · sin prompt de imagen». `unir_colas.py` ya lo convierte (22-11, chat 5: 16 ítems p01/p03/p11/p12/p13).",
+ "imprevisto":{"sintoma":"Cola Flow: b-rolls «inválido · sin prompt de imagen» (16 en FORMATOS-13)",
+  "causa":"eran `video_broll` sin imagen propia; video_broll exige prompt_imagen",
+  "accion":"pasarlos a `video_aroll` (Omni con ingredientes); unir_colas.py lo hace solo (22-11) + `cola --reemplazar --estado`"}}

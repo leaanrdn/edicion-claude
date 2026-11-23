@@ -18,7 +18,7 @@ Uso:
   python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2   # SÓLO con «Claude elige» prendido (estándar: no)
   python scripts/flow/puente_flow.py claude-elige si|no   # 0.7.2.16 (Leandro 12-11 «claude hace todo»): lo prende o apaga Claude (queda en el registro)
   python scripts/flow/puente_flow.py elegir bf-01-mujer-cocina 2 --de-leandro   # 27-10 v2j: la elección de LEANDRO dicha en el chat («P02 la 2») = el número del panel
-  python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen] [--de-nuevo = un «listo en Flow», sólo si Leandro lo pide]   # un RECHAZADO por Flow, no: lo reintenta Leandro en el panel · un DUDOSO: sólo si al mirar Flow no salió nada
+  python scripts/flow/puente_flow.py reintentar ID [ID…] | --fallados  [--todo = también la imagen] [--de-nuevo = un «listo en Flow», sólo si Leandro lo pide] [--no-salio = dudoso tras F5 que VISTE que no salió, 0.7.2.34]   # un RECHAZADO por Flow, no: lo reintenta Leandro en el panel · un DUDOSO: sólo si al mirar Flow no salió nada
   python scripts/flow/puente_flow.py ver ID [N]                    # 13-11: centra en Flow las candidatas de ID (la del medio o la N; sin clic) → después `captura`
   python scripts/flow/puente_flow.py alternar ID                   # como la fila del panel: pendiente ↔ saltear · un DUDOSO = saltear · el que espera la mano = saltear + mano resuelta (0.7.2.20)
   python scripts/flow/puente_flow.py alternar ID --lo-pidio-leandro   # 0.7.2.20: un RECHAZADO por Flow, sólo si Leandro lo pidió en el chat
@@ -29,6 +29,10 @@ Uso:
   python scripts/flow/puente_flow.py ajustes --bajar-videos si|no --lo-pidio-leandro   # 0.7.2.20: con la corrida viva, si Leandro lo pidió en el chat
   python scripts/flow/puente_flow.py ajustes --cuentas a@gmail.com,b@gmail.com [--resolucion-minima 360p|720p] [--olvidar-proyecto a@gmail.com]   # 0.7.1 parte B
   python scripts/flow/puente_flow.py ajustes --ventana-fija si|no   # 0.7.2.23/24 (Leandro 20-11): la ventana PROPIA de Flow arriba de todo, a la derecha 1/3 + 100 px, + la franja, SÓLO durante las corridas de Cola Flow (sí por defecto; no = nunca; ventana_flow.py)
+  python scripts/flow/puente_flow.py rebajar-1080 [--tanda T] [--aplicar]   # 0.7.2.35 E: lista los clips bajados < 1080 (ffprobe); --aplicar los vuelve a bajar en 1080p (reintentar rebajar)
+  python scripts/flow/puente_flow.py regenerar p05 [--tanda T]   # 0.7.2.35 F: rehace la pieza: sus imágenes (madre → derivada) y después sus videos; reabre su PIEZA COMPLETA
+  # 0.7.2.35 (autonomia_flow.py, selectores «autonomia»): con el puente prendido, solo: PIEZA COMPLETA pNN → _flow/piezas_completas.jsonl + `estado` (I) ·
+  #   GPU de Brave colgada → mata SÓLO brave.exe --type=gpu-process + F5 (D) · FRENO del inusual sin desafío ni costo → Seguir a los 10 min (C)
   python scripts/flow/puente_flow.py tiempos [H29 | COLA-FLOW/2026-10-26_1330 | manifiesto.json] [--pieza c6]
   python scripts/flow/puente_flow.py tarea <task_id> · clave · apagar · servidor (primer plano)
   python scripts/flow/puente_flow.py recargar [--esperar 60]   # 27-10: la extensión relee sus archivos del disco + F5 de Flow
@@ -78,7 +82,7 @@ import threading
 import time
 import uuid
 from collections import OrderedDict
-from datetime import datetime
+from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib import error as urlerr
@@ -156,6 +160,39 @@ if PC:
 # (0.7.2.24, «NUNCA agarrar una ventana ya abierta») sólo la ventana PROPIA de Cola Flow (la crea `abrir`; 1 pestaña): /api/pendientes
 # le pasa a la extensión dónde nacer (ventana_objetivo, DIP)
 VF = _al_lado("ventana_flow")
+# (0.7.2.35, Leandro 23-11 «Cola Flow AUTÓNOMA») el hilo «autonomia»: PIEZA COMPLETA (I), GPU de Brave colgada → matar el proceso de
+# GPU + F5 (D), la sonda; y `rebajar-1080` (E) / `regenerar` (F). Si el módulo falta, el puente anda igual (sin eso)
+AU = _al_lado("autonomia_flow")
+
+
+def retoma_sola() -> bool:
+    """(0.7.2.35 C) ¿el puente levanta solo el FRENO TOTAL del inusual? (selectores.json autonomia.inusual_retoma, por defecto sí)."""
+    try:
+        return bool(AU and AU.config(AQUI / "selectores.json")["inusual_retoma"])
+    except Exception:
+        return False
+
+
+def encolar_interna(E, accion: str, datos: dict) -> str:
+    """Una tarea que encarga el PROPIO puente (sin HTTP ni clave): la misma forma que POST /api/<acción>."""
+    with E.lock:
+        tid = uuid.uuid4().hex[:12]
+        E.tareas[tid] = {"task_id": tid, "accion": accion, "datos": datos, "estado": "en_cola", "creada": time.time(),
+                         "entregada": None, "terminada": None, "error": None, "resultado": None, "interna": True}
+    if not datos.get("sonda"):
+        escribir_log(f"tarea {tid} {accion} (el puente, solo)")
+    return tid
+
+
+def vigia_autonomia(srv, parar: threading.Event) -> None:
+    v = AU.Vigia(DOWNLOADS, escribir_log, lambda a, d: encolar_interna(srv.E, a, d), cfg=AU.config(AQUI / "selectores.json"))
+    while not parar.wait(2.0):
+        try:
+            with srv.E.lock:
+                foto = srv.E.foto
+            v.tic(foto)
+        except Exception as e:
+            escribir_log(f"autonomía: {e!r}"[:200])
 
 
 def raices_subir(foto: dict | None) -> list[Path]:
@@ -252,7 +289,9 @@ def que_hacer(foto) -> tuple[str, str] | None:
     if isinstance(fc, dict) and fc:
         return "freno " + str(fc.get("t")), SEGUIR_PANEL
     inu = foto.get("inusual")
-    if isinstance(inu, dict) and inu.get("espera"):
+    # (0.7.2.35 C/G, Leandro 23-11 «RETOMA SIEMPRE TÚ») el FRENO TOTAL del inusual sin desafío ni costo lo levanta el puente solo
+    # (autonomia_flow.Vigia): no es de Leandro, no suena. La pausa «no cambio de cuenta sola» sí sigue siendo suya
+    if isinstance(inu, dict) and inu.get("espera") and not (inu.get("espera") == "freno" and retoma_sola()):
         return "inusual " + str(inu.get("t")), SEGUIR_PANEL
     m = foto.get("necesita_mano")
     if isinstance(m, str) and m.strip():
@@ -796,9 +835,13 @@ def servidor() -> None:
         hilo_v = threading.Thread(target=VF.vigilar, args=(srv.F, foto_actual, escribir_log), kwargs={"parar": parar_v},
                                   daemon=True, name="ventana-fija")
         hilo_v.start()
+    parar_a = threading.Event()
+    if AU:   # (0.7.2.35) pieza completa · GPU colgada · sonda
+        threading.Thread(target=vigia_autonomia, args=(srv, parar_a), daemon=True, name="autonomia").start()
     try:
         srv.serve_forever(poll_interval=0.5)
     finally:
+        parar_a.set()
         srv.server_close()
         if srv.F:   # (Leandro 20-11 «SOLO cuando debas generar») sin puente nadie la maneja: suelta la ventana y la franja
             parar_v.set()   # primero frena el hilo (si no, la volvería a fijar)
@@ -1097,9 +1140,18 @@ def alertas(f: dict) -> list[str]:
     inu = f.get("inusual") or {}
     if inu.get("espera") and not fc:   # 0.7.2.15: el inusual con FRENO TOTAL espera un Seguir (Leandro, o Claude tras avisarle)
         que = "FRENO TOTAL (no manda nada en ninguna cuenta)" if inu.get("espera") == "freno" else "no cambia de cuenta sola"
-        out.append(f"🛑 ACTIVIDAD INUSUAL ({str(inu.get('t') or '?')[11:16]} en {inu.get('cuenta') or '?'}): {que} — espera un Seguir")
-        out.append("   Sigue Leandro desde el panel, o Claude con `seguir --avisado` DESPUÉS de avisarle en el chat. Durante 2 h"
-                   " desde el inusual, cada cambio de cuenta pide su Seguir.")
+        if inu.get("espera") == "freno" and retoma_sola():   # (0.7.2.35 C) sigue sola: una línea, sin pedirle nada a nadie
+            s = AU.config(AQUI / "selectores.json")["inusual_retoma_s"]
+            try:
+                a_las = (datetime.strptime(str(inu.get("t")), "%Y-%m-%d %H:%M:%S") + timedelta(seconds=s)).strftime("%H:%M")
+            except ValueError:
+                a_las = "?"
+            out.append(f"⏸ ACTIVIDAD INUSUAL ({str(inu.get('t') or '?')[11:16]} en {inu.get('cuenta') or '?'}): {que} — sin desafío ni "
+                       f"costo: sigo sola a las {a_las} (espera prudente de {round(s / 60)} min)")
+        else:
+            out.append(f"🛑 ACTIVIDAD INUSUAL ({str(inu.get('t') or '?')[11:16]} en {inu.get('cuenta') or '?'}): {que} — espera un Seguir")
+            out.append("   Sigue Leandro desde el panel, o Claude con `seguir --avisado` DESPUÉS de avisarle en el chat. Durante 2 h"
+                       " desde el inusual, cada cambio de cuenta pide su Seguir.")
     cu = run.get("cupos") or {}
     if cu and not fc:   # (0.7.2 T5) CUPOS de Flow: lo que espera porque Flow acepta N generaciones a la vez en esa cuenta (el LIM de 0.7.1 ya no existe)
         que = {"imagen": "imágenes", "video": "videos"}.get(cu.get("tipo") or "", "generaciones (imágenes y videos)")
@@ -1147,7 +1199,9 @@ def lineas_cuentas(f: dict) -> list[str]:
     if not cs:
         return []
     cfg = f.get("cfg") or {}
-    out = [f"Cuenta: {f.get('cuenta') or '(no la veo)'} · resolución mínima del video {cfg.get('resolucionMinima') or '360p'}"]
+    # (0.7.2.35, E) `resolucionMinima` es la de GENERACIÓN (Flow); la BAJADA es siempre 1080p (Veo Lite gratis; Omni hasta 4 puntos
+    # autorizado): el rótulo viejo «resolución mínima del video 720p» se leía como «bajó en 720p» (FORMATOS-13: estaban en 1080)
+    out = [f"Cuenta: {f.get('cuenta') or '(no la veo)'} · generación ≥ {cfg.get('resolucionMinima') or '360p'} · bajada 1080p"]
     for c in cs:
         if c.get("no_esta"):
             det = "no está en el perfil de Chrome (la salteo)"
@@ -1245,6 +1299,8 @@ def cmd_estado(a) -> None:
               + (f" · pieza {li['pieza']}" if li.get("pieza") else "") + f" · a la vez {cfg.get('aLaVez') or 3}"
               + f" · bajar videos: {'sí' if cfg.get('bajarVideos', True) else 'no (los bajás vos)'}")   # 0.7.1: sí por defecto
     for linea in lineas_cuentas(f):   # (0.7.1 parte B)
+        print(linea)
+    for linea in (AU.lineas_piezas(AU.base_de_foto(f, DOWNLOADS)) if AU else []):   # (0.7.2.35 I) lo escucha la vigía de Claude
         print(linea)
     msg = run.get("msg") or ""
     r0 = f.get("resumen") or {}
@@ -1605,6 +1661,50 @@ def cmd_recargar(a) -> None:
     sys.exit(1)
 
 
+def _base_tanda(a_tanda: str | None) -> Path:
+    if a_tanda:
+        t = Path(a_tanda)
+        return t if t.is_absolute() else DOWNLOADS / a_tanda
+    st, f = llamar("GET", "/api/estado")
+    b = AU.base_de_foto(f, DOWNLOADS) if (AU and st == 200) else None
+    if not b:
+        sys.exit("¿Qué tanda? Pasala (`--tanda FORMATOS-13-…`) o cargá su cola en la extensión")
+    return b
+
+
+def cmd_rebajar(a) -> None:
+    """(0.7.2.35 E) Mide (ffprobe, sin ventana) los videos bajados de la tanda y lista los < 1080; con --aplicar los vuelve a BAJAR
+    (las mismas tarjetas de Flow: no se genera nada; lo bajado antes no se pisa)."""
+    if not AU:
+        sys.exit("Falta scripts/flow/autonomia_flow.py")
+    base = _base_tanda(a.tanda)
+    malos = AU.bajo_1080(base, DOWNLOADS)
+    if not malos:
+        return print(f"✓ {base.name}: todos los videos bajados tienen ≥ 1080 de lado corto")
+    for m in malos:
+        print(f"  {m['id']:<28} {m['ancho'] or '?'}x{m['alto'] or '?'}  {m['archivo']}")
+    ids = list(dict.fromkeys(m["id"] for m in malos if m.get("id")))
+    if not a.aplicar:
+        return print(f"{len(ids)} ítem(s) por debajo de 1080 → `puente_flow.py rebajar-1080 --aplicar` los vuelve a bajar en 1080p")
+    mostrar(encargar("reintentar", {"items": ids, "rebajar": True}, a.esperar))
+
+
+def cmd_regenerar(a) -> None:
+    """(0.7.2.35 F) «regenerar p05»: rehace TODA la pieza — sus imágenes y después sus videos (orden_por_pieza + las dependencias
+    hacen que un video espere a su imagen NUEVA). Es la orden de Leandro: va con --todo --de-nuevo. Reabre su PIEZA COMPLETA."""
+    base = _base_tanda(a.tanda)
+    if not AU:
+        sys.exit("Falta scripts/flow/autonomia_flow.py")
+    ids = AU.ids_regenerar(json.loads((base / "_flow" / "cola.json").read_text(encoding="utf-8")), a.pieza)
+    if not ids:
+        sys.exit(f"{a.pieza}: no hay ítems de esa pieza en {base / '_flow' / 'cola.json'}")
+    escribir_log(f"regenerar {a.pieza}: {', '.join(ids)}")
+    t = encargar("reintentar", {"items": ids, "todo": True, "de_nuevo": True}, a.esperar)
+    if t and t.get("estado") == "hecha" and (t.get("resultado") or {}).get("ok", True) and AU:
+        AU.reabrir(base, a.pieza)
+    mostrar(t)
+
+
 def cmd_subir(a) -> None:
     p = Path(a.archivo)
     if not p.is_absolute():
@@ -1693,6 +1793,15 @@ def main() -> None:
                    help="0.6.1 G2: con --todo, un «listo en Flow» se genera DE NUEVO (sólo si Leandro lo pide; sin esto se niega)")
     p.add_argument("--lo-pidio-leandro", dest="lo_pidio_leandro", action="store_true",
                    help="13-11: un RECHAZADO por Flow lo reintenta Claude SÓLO si Leandro lo pidió en el chat (sin esto se niega)")
+    p.add_argument("--no-salio", dest="no_salio", action="store_true",
+                   help="0.7.2.34: un DUDOSO sin memoria tras un F5 que Claude VIO que no salió (el prompt seguía en la caja): la extensión "
+                        "igual exige 0 tarjetas generando y ninguna sin dueño más nueva que su envío")
+    p = con_espera(sub.add_parser("rebajar-1080", help="0.7.2.35: mide los videos bajados y lista los < 1080; --aplicar los vuelve a bajar en 1080p"))
+    p.add_argument("--tanda", help="carpeta de la tanda (por defecto, la cola cargada)")
+    p.add_argument("--aplicar", action="store_true", help="volver a bajarlos (las mismas tarjetas: no se genera nada)")
+    p = con_espera(sub.add_parser("regenerar", help="0.7.2.35: rehace una pieza entera (imágenes y después videos) — orden de Leandro"))
+    p.add_argument("pieza", help="p05")
+    p.add_argument("--tanda", help="carpeta de la tanda (por defecto, la cola cargada)")
     p = con_espera(sub.add_parser("ajustes"))
     p.add_argument("--a-la-vez", dest="a_la_vez", type=int, choices=[1, 2, 3])
     p.add_argument("--pausa-envio", dest="pausa_envio", help="desde-hasta en s, p. ej. 8-25")
@@ -1763,6 +1872,10 @@ def main() -> None:
         return cmd_recargar(a)
     if a.cmd == "subir":
         return cmd_subir(a)
+    if a.cmd == "rebajar-1080":
+        return cmd_rebajar(a)
+    if a.cmd == "regenerar":
+        return cmd_regenerar(a)
     if a.cmd == "elegir":
         return mostrar(encargar("elegir", {"item": a.item, "n": a.n, **({"de_leandro": True} if a.de_leandro else {})}, a.esperar))
     if a.cmd == "alternar":
@@ -1783,7 +1896,8 @@ def main() -> None:
         if a.lo_pidio_leandro:
             escribir_log(f"reintentar --lo-pidio-leandro: {', '.join(a.items) or '(ninguno)'}")
         return mostrar(encargar("reintentar", {"items": a.items, "fallados": a.fallados, "todo": a.todo, "de_nuevo": a.de_nuevo,
-                                               "lo_pidio_leandro": bool(a.lo_pidio_leandro)}, a.esperar))
+                                               "lo_pidio_leandro": bool(a.lo_pidio_leandro),
+                                               **({"no_salio": True} if a.no_salio else {})}, a.esperar))
     # empezar · pausa · seguir · frenar (0.7.2.20: + --lo-pidio-leandro en empezar / seguir)
     if getattr(a, "lo_pidio_leandro", False):
         escribir_log(f"{a.cmd} --lo-pidio-leandro")

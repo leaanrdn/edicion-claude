@@ -902,6 +902,15 @@
       if (dg) { no.push(id + ' (' + (dg.ex ? 'fue dudoso: antes de reenviarlo miro Flow (`reintentar` con la pestaña de Flow abierta)' : CF.sinCompletar(p) || 'dudoso') + ')'); continue; }
       const sc = mir.has(id) ? (CF.sinCompletar(p) === 'está generando' ? 'está generando' : null) : CF.sinCompletar(p);
       if (sc) { no.push(id + ' (' + sc + ')'); continue; }
+      // (0.7.2.35 E, `puente_flow.py rebajar-1080 --aplicar`) un video ya BAJADO por debajo de 1080 se vuelve a BAJAR de sus tarjetas
+      // (las mismas: no se genera nada) → «vid_lista» con bajados vacío; la numeración __vK sigue (lo bajado antes no se pisa)
+      if (o.rebajar) {
+        if (!(p.g_vid && p.g_vid.completo && !p.g_vid.fallo)) { no.push(id + ' (no tiene videos generados que volver a bajar)'); continue; }
+        const k = Math.max(p.k0 || 0, ...Object.values(p.bajados || {}).map((a) => +((/__v(\d+)/.exec(a) || [0, 0])[1])));
+        prog[id] = { k0: k, g_vid: p.g_vid, fase: 'vid_lista', bajados: {}, rebajar: true, t_vid_enviada: p.t_vid_enviada, t_vid_listos: p.t_vid_listos, puntos_video: p.puntos_video, ...(p.elegida ? { elegida: p.elegida } : {}), ...(p.g_img ? { g_img: p.g_img } : {}) };
+        hechos.push(id);
+        continue;
+      }
       // (0.6.1 G2) LISTO EN FLOW desde el puente = generarlo DE NUEVO (videos duplicados en Flow, cuota): sólo con «de_nuevo»
       // explícito (`--todo --de-nuevo`, si Leandro lo pide); y las huellas de lo que ya está en Flow quedan en `en_flow_antes`.
       // (fusión G, revisión RC F1) también SIN `--todo`: uno repuesto del manifiesto (G2 `cola --estado`) no tiene nada que conservar

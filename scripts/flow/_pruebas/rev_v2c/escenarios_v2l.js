@@ -22,7 +22,8 @@ const baratoSinLP = (dur) => {
 const TABS_EXTRA = [{ id: 9, windowId: 2, active: false, url: 'https://www.google.com/search?q=secreto9', title: 'secreto9 - Buscar con Google' }];
 const CREADAS = [];      // chrome.tabs.create
 const ENFOCADAS = [];    // chrome.tabs.update(…, {active: true})
-const DBGL = [];          // attach / detach / Page.* del depurador (0.7.2.13: DBGL; DBG es del arnés desde la revisión B6 y el choque no dejaba cargar la maqueta)
+let CAPTURA_MUDA = false;   // (0.7.2.34) getLayoutMetrics que nunca contesta (la GPU de Brave colgada, en vivo 23-11)
+const DBGL = [];        // attach / detach / Page.* del depurador (0.7.2.13: DBGL; DBG es del arnés desde la revisión B6 y el choque no dejaba cargar la maqueta)
 const SIN_ATRAPAR = [];  // (huérfano) rechazos y errores que NADIE atajó en la página
 const ANTES = {};        // lo que un escenario necesita ANTES de arrancar el SW y el content script
 const CALLADAS = new Set();   // (0.6.1 G3) pestañas extra cuyo content script no contesta (descartada o huérfana); vacío = como siempre
@@ -103,6 +104,7 @@ function parcharSW(C) {
   dbg.attach = async (t, v) => { DBGL.push('attach:' + t.tabId); return at0(t, v); };
   dbg.detach = async (t) => { DBGL.push('detach:' + t.tabId); return de0(t); };
   dbg.sendCommand = async (t, m, p) => {
+    if (m === 'Page.getLayoutMetrics' && CAPTURA_MUDA) { DBGL.push(m + ':muda'); return new Promise(() => {}); }   // (0.7.2.34) GPU colgada
     if (m === 'Page.getLayoutMetrics') { DBGL.push(m); return { cssVisualViewport: { clientWidth: 1600, clientHeight: 900, pageX: 0, pageY: 0 }, visualViewport: { clientWidth: 1600, clientHeight: 900 } }; }
     if (m === 'Page.captureScreenshot') { DBGL.push(m + ':' + JSON.stringify(p)); return { data: JPG_B64 }; }
     return sc0(t, m, p);
@@ -720,6 +722,27 @@ const E = {
     chequeo(videos().length === 2 && videos().every((e) => e.dur === '8 s'), 'videos: ' + JSON.stringify(videos().map((e) => [e.modelo, e.dur])));
     verdadOk();
     return 'pausas ' + (store.log || []).filter((l) => /⏸ DURACIÓN/.test(l)).length + ' · videos ' + videos().map((e) => e.modelo + ' ' + e.dur).join(' · ');
+  },
+  // (0.7.2.34, en vivo 23-11: la GPU de Brave colgada → captura y getLayoutMetrics sin respuesta, grilla «Cargando…», clics que no
+  // salen) a las 2 capturas SEGUIDAS sin respuesta: el error y la foto (→ `estado`) dicen «Brave no dibuja (¿GPU colgada?)» con la
+  // receta; 1 sola no avisa; una captura que sale lo apaga. Nada automático (ningún proceso se toca)
+  async 'v2l-captura-no-dibuja'() {
+    await cargar({ ugc: 1 });
+    await esperar(800);
+    const nd = async () => ((await SW.actual.ctx.foto()).control || {}).no_dibuja;
+    CAPTURA_MUDA = true;
+    const c1 = await puente('captura');
+    chequeo(c1 && !c1.ok && /getLayoutMetrics no contestó/.test(c1.error || '') && !/Brave no dibuja/.test(c1.error || ''), '1.ª captura muda: ' + JSON.stringify(c1).slice(0, 220));
+    chequeo(!(await nd()), 'avisó con UNA sola captura muda: ' + JSON.stringify(await nd()));
+    const c2 = await puente('captura');
+    chequeo(c2 && !c2.ok && /Brave no dibuja \(¿GPU colgada\?\)/.test(c2.error || '') && /Proceso de GPU/.test(c2.error || '') && c2.gpu_colgada === true, '2.ª captura muda sin el aviso: ' + JSON.stringify(c2).slice(0, 260));
+    const a = await nd();
+    chequeo(a && a.n === 2 && /Brave no dibuja/.test(a.aviso || '') && a.que === 'Page.getLayoutMetrics', 'la foto (→ estado) sin no_dibuja: ' + JSON.stringify(a));
+    CAPTURA_MUDA = false;
+    const c3 = await puente('captura');
+    chequeo(c3 && c3.ok, 'la captura que sale: ' + JSON.stringify(c3).slice(0, 160));
+    chequeo(!(await nd()), 'el aviso sigue tras una captura que salió: ' + JSON.stringify(await nd()));
+    return String(c2.error || '').slice(0, 140) + ' · foto n=' + (a && a.n);
   },
   async 'v2l-huellas'() {   // foto().control.archivos = SHA-256 de cada archivo de la extensión (los que faltan: null)
     const f = await SW.actual.ctx.foto();

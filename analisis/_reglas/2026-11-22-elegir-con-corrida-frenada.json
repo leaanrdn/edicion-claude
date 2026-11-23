@@ -1,0 +1,6 @@
+{"fecha":"22-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"`elegir` sólo se aplica con la corrida ANDANDO o en PAUSA: con la corrida FRENADA queda «pedido» y no se aplica (y un F5 borra las elecciones en memoria). Si la tarjeta de la candidata ya no se dibuja (Flow virtualiza la grilla por última modificación; `ver` da «no tiene candidatas a la vista»): imagen → `alternar` a pendiente y se regenera (0 créditos).",
+ "imprevisto":{"sintoma":"Cola Flow: `elegir` responde ok pero la imagen sigue en «Esperan elección» (p04-doctor, p05-espejo)",
+  "causa":"corrida FRENADA (la elección queda pedida sin aplicar) o la tarjeta vieja no está en el DOM (grilla virtualizada)",
+  "accion":"elegir con corrida andando o en pausa; tarjeta que no se dibuja → `alternar` a pendiente y regenerar (imagen = 0 créditos)"}}

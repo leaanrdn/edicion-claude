@@ -1,0 +1,6 @@
+{"fecha":"22-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"Video que Flow generó pero Cola Flow dice «No veo las tarjetas» (FORMATOS-13 p01-a2, Omni 13 s): `alternar` a pendiente y se regenera por Cola Flow. NUNCA bajarlo a mano ni con Claude in Chrome (Leandro 22-11 22:56: «solo usar cola flow»; el 720p bajado a mano queda apartado en `_flow/_manual/`, no se usa).",
+ "imprevisto":{"sintoma":"Cola Flow: video generado en Flow pero «No veo las tarjetas» (p01-a2)",
+  "causa":"la tarjeta del video no quedó a la vista de la extensión (grilla virtualizada / orden por modificación)",
+  "accion":"`alternar` a pendiente → se regenera; nada de bajarlo a mano (Leandro 22-11: sólo Cola Flow)"}}

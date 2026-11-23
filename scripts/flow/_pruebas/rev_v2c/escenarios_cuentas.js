@@ -617,7 +617,8 @@ const E = {
     chequeo(estado() === 'terminado', 'no terminó: ' + estado() + ' · «' + String(run().msg || '').slice(0, 200) + '»');
     const img = ENVIOS.filter((e) => !e.video), v = videosE();
     chequeo(img.length === 2 && img.every((e) => e.cuenta === CU[0]) && v.length === 1 && v[0].cuenta === CU[1], 'envíos: ' + ENVIOS.map((e) => (e.video ? 'vid' : 'img') + '@' + CF.usuario(e.cuenta)).join(' · '));
-    const png = BAJADO.filter((b) => /\.(png|jpe?g|webp)$/i.test(b.final));
+    // (0.7.2.35 B) la copia de la elegida que queda en Flow (CUR/_flow/elegidas/r1-IMG.png) no cuenta como «a disco»
+    const png = BAJADO.filter((b) => /\.(png|jpe?g|webp)$/i.test(b.final) && b.final !== 'CUR/_flow/elegidas/r1-IMG.png');
     chequeo(png.length === 1 && png[0].final === 'COLA-FLOW/_entre-cuentas/r1-BR.png', 'imágenes a disco: ' + (png.map((b) => b.final).join(' ') || 'ninguna') + ' (esperaba SÓLO COLA-FLOW/_entre-cuentas/r1-BR.png)');
     chequeo(ARCHIVO_PEDIDO.length === 1 && /COLA-FLOW[\\/]_entre-cuentas[\\/]r1-BR\.png$/.test(ARCHIVO_PEDIDO[0] || ''), 'pedido al puente: ' + JSON.stringify(ARCHIVO_PEDIDO));
     chequeo(v[0] && (v[0].inicio === 'up1' || (v[0].chips || []).includes('up1')), 'el video no llevó la imagen subida: ' + JSON.stringify(v[0]));
