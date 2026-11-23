@@ -885,6 +885,36 @@ KBOLD_ESTILOS = ("4", "5")
 # estilos cuyo PRESET de subs.py prende el karaoke (sin la clave en el job): la caja k-bold necesita karaoke prendido
 KARAOKE_PRESET = ("montserrat", "1", "2", "3", "4", "5")
 SACADA = "(sacada)"       # `después` de una clave que el sync BORRA del job
+# (22-11, Leandro) «Inter −74 LE GANA» a la regla 21-10/24-10 «sub sin espaciado negativo»: estos estilos llevan por default
+# el `tracking_pct` DE SU PRESET en subs.py (inter = −7,4 % del em). El resto sigue en 0 como hasta hoy (montserrat2 y
+# palabra traen −12 en el preset y se queman en 0 por la regla 21-10: NO cambian). Pieza ya editada/entregada
+# (`edit/final.mp4`, misma vara que la letra A de `eventual_tipografia`): queda con el tracking con que se quemó.
+TRACKING_DEL_ESTILO = ("inter",)
+_TRK_PRESET = {}
+
+
+def tracking_preset(estilo):
+    """`tracking_pct` del PRESET `estilo` en `subs.ESTILOS` (leído con ast, como `exportar_editor.estilos_sub`); 0 si no está."""
+    if not _TRK_PRESET:
+        import ast
+        try:
+            tree = ast.parse((SKILL / "subs.py").read_text(encoding="utf-8"))
+            lit = next(n.value for n in tree.body if isinstance(n, ast.Assign)
+                       and any(isinstance(t, ast.Name) and t.id == "ESTILOS" for t in n.targets))
+            _TRK_PRESET.update({str(k): float(v.get("tracking_pct", 0) or 0) for k, v in ast.literal_eval(lit).items()})
+        except Exception as ex:  # noqa: BLE001
+            print(f"   !! no pude leer ESTILOS de {SKILL / 'subs.py'} ({ex}): tracking por default 0")
+            _TRK_PRESET["_"] = 0.0
+    return _TRK_PRESET.get(str(estilo), 0.0)
+
+
+def tracking_default(estilo, jj, editada=False):
+    """`tracking_pct` que el sync escribe cuando `_edicion.json` no trae uno explícito (ver TRACKING_DEL_ESTILO)."""
+    if str(estilo) not in TRACKING_DEL_ESTILO:
+        return 0
+    if editada:
+        return jj.get("tracking_pct", 0)     # lo editado/entregado no se pisa (antes del 22-11 se quemaba en 0)
+    return tracking_preset(estilo)
 
 
 def es_kbold(jj):
@@ -893,13 +923,14 @@ def es_kbold(jj):
     return est in KBOLD_ESTILOS or "bold" in est.lower() or bool(jj.get("karaoke_caja"))
 
 
-def sync_sub_job(jj, cfg, folder):
-    """Función PURA (no lee ni escribe disco): devuelve `(nuevo, cambios, avisos)`.
+def sync_sub_job(jj, cfg, folder, editada=False):
+    """Función PURA (no lee ni escribe disco): devuelve `(nuevo, cambios, avisos)`. `editada` = la pieza tiene edit/final.mp4.
     `nuevo` = el job con las claves de sub de `_edicion.json`; `cambios` = [(clave, antes, después, motivo)], uno por clave
     (`después` = `SACADA` si la clave se borra); `avisos` = líneas sueltas (no cambian el job).
     · claves de `CLAVES_SUB_JOB`: `cfg.get` (pieza > `_default`; `karaoke` cae al `_mapa.json` como `cfg.karaoke`).
     · `estilo`: el de `_edicion.json` (con su alias); ugc-dinámico/robles no son estilos de subs.py → sólo silueta.
-    · `tracking_pct`: 0 salvo uno explícito en `_edicion.json` (24-10: sin espaciado negativo por default).
+    · `tracking_pct`: 0 salvo uno explícito en `_edicion.json` (24-10: sin espaciado negativo por default) · (22-11) EXCEPCIÓN
+      `inter`: el de su preset (−7,4), salvo pieza `editada` (queda el del job) → `tracking_default`.
     · `font`/`peso`: los de la PIEZA pisan; los del `_default` sólo si el job no trae (28-10). «Fjalla One» = «Fjalla_One».
     · `silueta_fuerza`: sólo la de la PIEZA, normalizada a 0-1 (`silueta_normal`, 04-10).
     · `ocultar_sub`: se SUMAN las ventanas de `_edicion.json` a las del job (24-10).
@@ -936,7 +967,7 @@ def sync_sub_job(jj, cfg, folder):
     if est and est not in (UGC_DINAMICO, ROBLES):
         if str(nuevo.get("estilo")) != str(est):
             poner("estilo", est)
-        poner("tracking_pct", cfg.get(folder, "tracking_pct", 0))
+        poner("tracking_pct", cfg.get(folder, "tracking_pct", tracking_default(est, jj, editada)))
         for k in CLAVES_SUB_JOB:
             v = valor(k)
             if v is not None:
@@ -990,7 +1021,7 @@ def sincronizar_sub_job(job, cfg, folder, dry=False):
     except Exception as ex:  # noqa: BLE001
         print(f"   !! {folder}: no pude leer {job} para sincronizar el sub ({ex})")
         return []
-    nuevo, cambios, avisos = sync_sub_job(jj, cfg, folder)
+    nuevo, cambios, avisos = sync_sub_job(jj, cfg, folder, editada=(job.parent / "final.mp4").exists())
     for a in avisos:
         print(f"   ⚠ {folder}: {a}")
     if not cambios:

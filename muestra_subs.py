@@ -26,6 +26,13 @@ def run(c, **kw):
     return r
 
 
+def _tracking_nueva(estilo):
+    """`tracking_pct` de `editar.sync_sub_job` para una pieza nueva sin uno explícito (una sola fuente: `editar.tracking_default`)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import editar
+    return editar.tracking_default(estilo, {}, editada=False)
+
+
 def dur(p):
     return float(run(["ffprobe", "-v", "error", "-select_streams", "v:0",
                       "-show_entries", "stream=duration", "-of", "csv=p=0", str(p)]).stdout.strip())
@@ -111,6 +118,9 @@ def main(proj, seg, desde, out, negro=False, estilos=None):
             j.pop(k, None)          # (07-10) tiempos de la pieza ENTERA: en un tramo recortado apuntan a palabras que no están
                                     # (05-11) + ocultar_sub: con el tramo corrido a 0 escondía subs que sí van (y la muestra no trae carteles)
         j.pop("presets", None)     # (07-10) con presets subs.py fuerza el estilo `presets`: la muestra compara ESTILOS, no la pieza
+        # (22-11) el tracking que `editar.py` le da a una pieza NUEVA de ese estilo (no el `tracking_pct` del job de la pieza:
+        # el de un montserrat2 dejaba a `inter` en 0) → inter −7,4 (Leandro: le gana al «sin espaciado negativo»), resto 0
+        j["tracking_pct"] = _tracking_nueva(j["estilo"])
         if est.startswith("kbold"):  # kbold = estilo «5» + color de caja de la paleta (nunca "estilo": "kbold")
             j["estilo"] = "5"; j["karaoke_caja"] = est.split("-", 1)[1] if "-" in est else "naranja"
         (tmp / "edit" / "job.json").write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -68,7 +68,8 @@ def real(nombre, base):
     # ---- (1) en seco sobre la tanda real ----
     for p in piezas_de(t):
         jj = rj(t / p / "edit" / "job.json")
-        (nuevo, cambios, avisos), out = callado(editar.sync_sub_job, jj, cfg, p)
+        (nuevo, cambios, avisos), out = callado(editar.sync_sub_job, jj, cfg, p,
+                                                editada=(t / p / "edit" / "final.mp4").exists())   # como sincronizar_sub_job
         chk(f"(1) {nombre} {p}: sync en seco = 0 cambios", not cambios,
             "; ".join(f"{k}: {a!r} → {d!r}" for k, a, d, _ in cambios))
         for a in avisos:
@@ -91,6 +92,8 @@ def real(nombre, base):
             roto.update({"karaoke": False, "karaoke_color": "&H00FFFF"})   # lo que dejaba el armado viejo / la línea ~1009
         job = tc / p / "edit" / "job.json"
         wj(job, roto)
+        if (t / p / "edit" / "final.mp4").exists():      # (22-11) editada/entregada: el sync no le pisa el tracking
+            (job.parent / "final.mp4").write_bytes(b"0")
         cambios, out = callado(editar.sincronizar_sub_job, job, cfgc, p)
         quedo = rj(job)
         dif = {k: (orig.get(k), quedo.get(k)) for k in set(orig) | set(quedo) if orig.get(k) != quedo.get(k)}
@@ -108,10 +111,13 @@ def sinteticos(base):
     t = base / "R99"
     job = t / "ad1" / "edit" / "job.json"
 
-    def corrida(ed, jj, dry=False):
+    def corrida(ed, jj, dry=False, editada=False):
         wj(t / "_edicion.json", ed)
         wj(job, jj)
         shutil.rmtree(job.parent / "_viejos", ignore_errors=True)
+        (job.parent / "final.mp4").unlink(missing_ok=True)
+        if editada:
+            (job.parent / "final.mp4").write_bytes(b"0")
         cfg, _ = callado(editar.Cfg, t)
         cambios, out = callado(editar.sincronizar_sub_job, job, cfg, "ad1", dry)
         return rj(job), cambios, out
@@ -164,6 +170,27 @@ def sinteticos(base):
     # ugc-dinámico: sólo silueta
     J, c, _ = corrida({"ad1": {"estilo": "ugc-dinamico", "mayus": True, "silueta_fuerza": 0.5}}, {"estilo": "presets"})
     chk("(3) ugc-dinámico: sólo silueta (ni estilo ni mayus)", J == {"estilo": "presets", "silueta_fuerza": 0.5}, J)
+    # (22-11, Leandro) INTER −74 le gana a «sin espaciado negativo»: default = el del PRESET de inter; el resto sigue en 0
+    chk("(4) tracking_preset lee subs.ESTILOS: inter −7,4 · montserrat2/palabra −12 (en el preset) · 5 = 0",
+        editar.tracking_preset("inter") == -7.4 and editar.tracking_preset("montserrat2") == -12
+        and editar.tracking_preset("palabra") == -12 and editar.tracking_preset("5") == 0,
+        {e: editar.tracking_preset(e) for e in ("inter", "montserrat2", "palabra", "5")})
+    J, c, _ = corrida({"ad1": {"estilo": "inter"}}, {"estilo": "montserrat2", "tracking_pct": 0})
+    chk("(4) pieza NUEVA estilo inter sin tracking en _edicion.json → job con tracking_pct −7,4 (antes 0)",
+        J.get("estilo") == "inter" and J.get("tracking_pct") == -7.4, J)
+    J, c, _ = corrida({"ad1": {"estilo": "inter"}}, {"estilo": "inter"})
+    chk("(4) inter nueva con job SIN la clave → −7,4", J.get("tracking_pct") == -7.4, J)
+    J, c, _ = corrida({"ad1": {"estilo": "inter", "tracking_pct": 0}}, {"estilo": "inter"})
+    chk("(4) tracking_pct EXPLÍCITO en _edicion.json manda (inter con 0 → 0)", J.get("tracking_pct") == 0, J)
+    J, c, _ = corrida({"_default": {"tracking_pct": -3}, "ad1": {"estilo": "inter"}}, {"estilo": "inter"})
+    chk("(4) tracking_pct del _default también manda (−3)", J.get("tracking_pct") == -3, J)
+    J, c, _ = corrida({"ad1": {"estilo": "inter"}}, {"estilo": "inter", "tracking_pct": 0}, editada=True)
+    chk("(4) inter YA EDITADA (edit/final.mp4) con 0 en el job → queda 0 (lo entregado no se pisa)", not c and J["tracking_pct"] == 0, c)
+    J, c, _ = corrida({"ad1": {"estilo": "inter"}}, {"estilo": "inter", "tracking_pct": -7.4}, editada=True)
+    chk("(4) inter editada después del 22-11 (−7,4 en el job) → queda −7,4", not c and J["tracking_pct"] == -7.4, c)
+    for e in ("montserrat2", "palabra", "5", "1", "poppins"):
+        J, c, _ = corrida({"ad1": {"estilo": e}}, {"estilo": e})
+        chk(f"(4) estilo {e} (nueva, sin la clave): tracking_pct 0 como hasta hoy", J.get("tracking_pct") == 0, J)
     # -n: dice y no escribe
     J, c, out = corrida({"ad1": {"estilo": "5", "karaoke_caja": "verde"}}, {"estilo": "5", "karaoke": False}, dry=True)
     chk("(3) -n: imprime los cambios y NO escribe ni hace backup",
