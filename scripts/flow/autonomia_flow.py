@@ -243,6 +243,99 @@ def reabrir(base: Path, pieza: str, motivo: str = "regenerar") -> None:
     anotar(base, {"pieza": pieza, "reabierta": hora(), "motivo": motivo})
 
 
+# ------------------------------------------------------------------ REELEGIR (0.7.2.36, Leandro 23-11 «Monje = la 1, rehacé»)
+def _norm(s: str) -> str:
+    """Gemela de CF.norm (comun.js): sin tildes, guiones/comillas tipográficas parejas, minúscula, espacios colapsados."""
+    import unicodedata
+    s = "".join(c for c in unicodedata.normalize("NFD", str(s or "")) if unicodedata.category(c) != "Mn")
+    s = re.sub("[‐-―−]", "-", s)
+    s = re.sub("[‘’‛ʼ´`]", "'", s)
+    s = re.sub("[“”]", '"', s)
+    return re.sub(r"\s+", " ", s.lower()).strip()
+
+
+def dependientes(cola: dict, item_id: str) -> list[str]:
+    """Gemela de CF.dependientesDe (comun.js): los ítems que USAN a item_id, directo o en cadena (depende_de · derivada_de · su
+    `ren` en «Iniciar», adjuntos o ingredientes), en el orden de la cola. reelegir los manda de nuevo a pendiente."""
+    its = [i for i in cola.get("items") or [] if isinstance(i, dict) and i.get("id")]
+    nom = lambda s: _norm(re.sub(r"\.(png|jpe?g|webp)$", "", str(s or ""), flags=re.I))
+    ya, frente = {item_id}, [item_id]
+    while frente:
+        sig = []
+        for f in frente:
+            fi = next((i for i in its if i["id"] == f), None)
+            ren = nom(fi["ren"]) if fi and fi.get("ren") else ""
+            for i in its:
+                if i["id"] in ya:
+                    continue
+                nombres = [i.get("iniciar"), *(i.get("adjuntos") or []), *(i.get("ingredientes") or [])]
+                usa = (f in (i.get("depende_de") or []) or i.get("derivada_de") == f
+                       or (bool(ren) and any(isinstance(n, str) and nom(n) == ren for n in nombres)))
+                if usa:
+                    ya.add(i["id"])
+                    sig.append(i["id"])
+        frente = sig
+    return [i["id"] for i in its if i["id"] != item_id and i["id"] in ya]
+
+
+def mover_a_old(p: Path) -> Path | None:
+    """Mueve p a <su carpeta>/_old/ (nunca pisa: «nombre__HHMMSS» si ya hay uno). Devuelve el destino, o None si p no está."""
+    if not p.is_file():
+        return None
+    d = p.parent / "_old"
+    d.mkdir(exist_ok=True)
+    q = d / p.name
+    if q.exists():
+        q = d / f"{p.stem}__{datetime.now().strftime('%H%M%S')}{p.suffix}"
+    n = 1
+    while q.exists():
+        q = d / f"{p.stem}__{datetime.now().strftime('%H%M%S')}-{n}{p.suffix}"
+        n += 1
+    p.replace(q)
+    return q
+
+
+def copias_elegida(base: Path, item_id: str) -> list[Path]:
+    """La copia de la elegida que deja elegidaADisco (`_flow/elegidas/<id>.png|.jpg`: la extensión la baja con el tipo de Flow)."""
+    d = base / "_flow" / "elegidas"
+    return sorted(x for x in d.glob(f"{item_id}.*") if x.is_file()) if d.is_dir() else []
+
+
+def bajadas_del_destino(destino: Path) -> list[Path]:
+    """El destino y sus copias de Chrome (`uniquify`: «x (1).mp4», «x (2).mp4»; la numeración __vK): todo lo bajado de ESE ítem
+    aunque el manifiesto ya no lo nombre (en vivo 23-11 p13-a3: el manifiesto dice «p13-a3 (1).mp4» y «p13-a3.mp4» también es
+    del monje viejo). «p13-a10» no es de «p13-a1»."""
+    if not destino.parent.is_dir():
+        return []
+    rx = re.compile(r"^" + re.escape(destino.stem) + r"(__v\d+)?( \(\d+\))?" + re.escape(destino.suffix) + r"$", re.I)
+    return sorted(x for x in destino.parent.iterdir() if x.is_file() and rx.match(x.name))
+
+
+def viejos_de_reelegir(base: Path, downloads: Path, cola: dict, item_id: str) -> dict[str, list[Path]]:
+    """Lo que pasa a `_old/` cuando la elegida de item_id cambia: su copia en _flow/elegidas/ y su `destino` si está (bajo la
+    clave item_id) · de cada dependiente: lo bajado (en_disco del manifiesto), su copia de elegida y su manifiesto (si no, `cola
+    --estado` lo repondría «listo» con lo de antes). Sólo lo que existe."""
+    out: dict[str, list[Path]] = {}
+    it = next((i for i in cola.get("items") or [] if isinstance(i, dict) and i.get("id") == item_id), {}) or {}
+    propio = copias_elegida(base, item_id)
+    if it.get("destino") and ruta_de(it["destino"], downloads).is_file():
+        propio.append(ruta_de(it["destino"], downloads))
+    out[item_id] = propio
+    for d in dependientes(cola, item_id):
+        m = manifiesto(base, d)
+        ps = [ruta_de(v, downloads) for v in (en_disco(m, downloads)[0] if m else [])]
+        di = next((i for i in cola.get("items") or [] if isinstance(i, dict) and i.get("id") == d), {}) or {}
+        dest = (m or {}).get("destino") or di.get("destino")
+        if dest:
+            ps += bajadas_del_destino(ruta_de(dest, downloads))
+        ps += copias_elegida(base, d)
+        mp = base / "_flow" / "extension" / f"{d}.json"
+        if mp.is_file():
+            ps.append(mp)
+        out[d] = [p for p in dict.fromkeys(ps) if p.is_file()]
+    return out
+
+
 def lineas_piezas(base: Path | None) -> list[str]:
     if not base:
         return []

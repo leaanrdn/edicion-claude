@@ -41,7 +41,7 @@ const L = V.L;
 const EXT = path.join(__dirname, '..', 'extension-v2') + path.sep;
 const PUENTE = path.join(__dirname, '..', 'puente_flow.py');
 const MODO = process.argv[2] || 'paralelo';
-const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'iniciar', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'panel-abierto', 'cola-v2', 'cola-v2-falta', 'cola-v2-inicio', 'cola-v2-caja', 'cola-v2-419', 'cola-v2-angosto', 'cola-v2-tarjeta', 'cola-v2-mano', 'cola-v2-ren', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080', 'cola-v2-omni1080', 'cola-v2-omni1080-caro'];   // (0.7.2.26, Leandro 22-11 18:15) cola-v2-omni1080: la pizarra Omni con su 1080p «· 2» → BAJA (autorizado) · -caro: «· 3» → pausa   // (0.7.2.25, Leandro 22-11 «1080p y no 720») descarga-1080-*: la 1080p que cobra / gris → pausa · la que tarda (Flow la reescala) → se espera · descarga-sin-1080: con descarga_video_sin_preferida = original, el original + ⚠   // (0.7.2.20) cola-v2-mano: la mano + el puente (deadlock 15-11) · cola-v2-ren: el ✓ no guarda y el renombre sube la tarjeta   // (14-11) cola-v2-419/-angosto/-tarjeta: las 3 puertas al «sin sonido» · (0.7.2.18, captura 13-11) cola-v2-inicio: «Inicio» por su nombre EXACTO (la búsqueda es por pedazo) · (13-11 23:10) cola-v2-caja: la memoria de la caja
+const MODOS = ['paralelo', 'cola', 'abajo', 'rehace', 'rehace-prompt', 'rehace-sin', 'costo', 'error', 'cola-en-flow', 'sin-modelo', 'sin-4s', 'descarga-alta', 'descarga-nada', 'iniciar', 'descarga-360', 'descarga-mejorada', 'caja-lenta', 'caja-trunca', 'caja-error', 'cuenta-fuera', 'panel-abierto', 'cola-v2', 'cola-v2-falta', 'cola-v2-inicio', 'cola-v2-caja', 'cola-v2-419', 'cola-v2-angosto', 'cola-v2-tarjeta', 'cola-v2-mano', 'cola-v2-ren', 'descarga-1080-cobra', 'descarga-1080-gris', 'descarga-1080-lenta', 'descarga-sin-1080', 'cola-v2-omni1080', 'cola-v2-omni1080-caro', 'cola-v2-omni-lon'];   // (23-11, FORMATOS-13) cola-v2-omni-lon: Omni Ingredientes 11 s con `ingredientes` y la «Longitud» cuyo value no es lo que dice   // (0.7.2.26, Leandro 22-11 18:15) cola-v2-omni1080: la pizarra Omni con su 1080p «· 2» → BAJA (autorizado) · -caro: «· 3» → pausa   // (0.7.2.25, Leandro 22-11 «1080p y no 720») descarga-1080-*: la 1080p que cobra / gris → pausa · la que tarda (Flow la reescala) → se espera · descarga-sin-1080: con descarga_video_sin_preferida = original, el original + ⚠   // (0.7.2.20) cola-v2-mano: la mano + el puente (deadlock 15-11) · cola-v2-ren: el ✓ no guarda y el renombre sube la tarjeta   // (14-11) cola-v2-419/-angosto/-tarjeta: las 3 puertas al «sin sonido» · (0.7.2.18, captura 13-11) cola-v2-inicio: «Inicio» por su nombre EXACTO (la búsqueda es por pedazo) · (13-11 23:10) cola-v2-caja: la memoria de la caja
 // (0.7.2.18) cola-v2 (la cola del doc: adjuntos por nombre, renombrar, Iniciar, ×2/×1, pizarra Omni, sin sonido, ritmo, nombres de bajada) y cola-v2-falta (el adjunto que no está: mano, sin subir) · (0.7.2.17) cuenta-fuera (A1) y panel-abierto (A4) · (0.6.1 v2q) cola-en-flow: «bajar videos» apagado (0.7.1: a mano; viene prendido) · (0.7.0) los 5 del final · (0.7.2.16) caja-lenta y caja-trunca: la revisión del prompt
 
 if (MODO === 'todos') {
@@ -75,7 +75,12 @@ const MANO_PU = MODO === 'cola-v2-mano';
 // tarjeta arriba de la grilla REUSANDO los nodos: el nodo de antes sigue conectado y muestra OTRA imagen (la de arriba)
 const REN = MODO === 'cola-v2-ren';
 const OMNI1080 = MODO.startsWith('cola-v2-omni1080');   // (0.7.2.26) la cola de cola-v2-inicio (a-roll LP ×2 + pizarra Omni ×1); el menú de la pizarra cobra la 1080p
-const INI = MODO === 'cola-v2-inicio';   // (captura 13-11) un a-roll con «Iniciar» = un recurso del proyecto que no es de esta cola
+const INI = MODO === 'cola-v2-inicio';
+// (23-11, FORMATOS-13 real: pedido 11 s, el botón «Vídeo · 720p · 14 s · x1», el mp4 de 14 s; ffprobe: TODOS los Omni salieron +3 s)
+// cola-v2-omni-lon: la «Longitud» de Omni dice (el «N s» de al lado y el botón cerrado) value + 3: lo que vale es lo que DICE. Y el
+// ítem como el de la cola hecha a mano: modo «Ingredientes» (regla H77) e `ingredientes` en vez de `adjuntos`
+const LON = MODO === 'cola-v2-omni-lon';
+const LON_OFF = LON ? 3 : 0;   // (captura 13-11) un a-roll con «Iniciar» = un recurso del proyecto que no es de esta cola
 // (Leandro 13-11 23:10 «que la extensión tenga conciencia de la configuración de la caja de prompt … no cambia a menos que vos lo
 // cambies») cola-v2-caja: cuántas veces se ABRE el panel de ajustes por envío. Como la Flow real (captura 23:15): el costo vive DENTRO
 // del panel y el botón cerrado resume la caja («Vídeo · 720p · 8 s · ▯ · x1»). 2 imágenes + 4 a-roll (el 4.º ×2), una recarga (F5:
@@ -264,7 +269,7 @@ const dom = new JSDOM(V.html(`<!doctype html><html><body>
  <div role="radio" g="r" aria-checked="false">crop_16_9 16:9</div><div role="radio" g="r" aria-checked="false">crop_9_16 9:16</div>
  <div role="radio" g="d" aria-checked="false">4 s</div><div role="radio" g="d" aria-checked="false">6 s</div><div role="radio" g="d" aria-checked="true">8 s</div>
  <div role="radio" g="x" aria-checked="false">x1</div><div role="radio" g="x" aria-checked="false">x3</div>${V2C ? '<div role="radio" g="x" aria-checked="false">x2</div>' : ''}
- ${V2C ? '<div class="om" role="radio" g="p" aria-checked="false" hidden>360p info</div><div class="om" role="radio" g="p" aria-checked="true" hidden>720p</div><div class="om" hidden><input type="range" aria-label="Longitud" min="4" max="15" step="1" value="8"><span id="lon">8 s</span></div>' : ''}
+ ${V2C ? '<div class="om" role="radio" g="p" aria-checked="false" hidden>360p info</div><div class="om" role="radio" g="p" aria-checked="true" hidden>720p</div><div class="om" hidden><input type="range" aria-label="Longitud" min="4" max="15" step="1" value="' + (LON ? 10 : 8) + '"><span id="lon">' + (LON ? 10 + LON_OFF : 8) + ' s</span></div>' : ''}
  <button aria-label="Seleccionar familia de modelos">Nano Banana Pro</button>
  ${CAJA_M ? '<div id="costo">La generación consumirá 0 puntos</div>' : ''}
 </div>${V2C ? `${ANGOSTO || TARJ ? '<button aria-label="Más opciones" id="masTop">more_vert</button><div id="mtop" role="menu" hidden></div>' : `<button aria-label="${CFG419 ? 'Configuración' : 'Ajustes'}">settings</button>`}<div id="cfgp" hidden>${SWS.map((s) => s.split('|')).map(([t, v]) => `<button role="switch" aria-label="${SW_PRE}${t}" aria-checked="${v}">${t}</button>`).join('')}</div>` : ''}
@@ -349,7 +354,7 @@ let modelo = 'Nano Banana Pro';
 // 15 s=20 (lo del medio y 720p, SIN VER: la maqueta los inventa crecientes)
 const OMNI12 = (res, s) => { const c = s <= 10 ? s : 10 + (s - 10) * 2; return /360/.test(String(res)) ? c : c * 2; };
 const omniV2 = () => V2C && /^Omni/.test(modelo);
-const costo = () => setTimeout(() => { const r = V.marcados(d); if (omniV2()) r.dur = $('[aria-label=Longitud]').value + ' s';
+const costo = () => setTimeout(() => { const r = V.marcados(d); if (omniV2()) r.dur = LON ? $('#lon').textContent : $('[aria-label=Longitud]').value + ' s';
   $('#costo').textContent = L.costo(V2C && /^Omni 1\.2/.test(modelo) ? OMNI12(r.res, +r.dur.split(' ')[0]) : V.costoDe(modelo, r.res, r.dur, { imagen: MODO === 'costo' ? 10 : 0 })); }, 0);
 d.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[role=radio]')) costo(); });
 // (0.7.1 parte B) la cuenta de la pestaña y su panel (saldo de sobra: estas pruebas no rotan); tocar lo prohibido = TRAMPA
@@ -430,7 +435,7 @@ if (V2C) {
   }));
   // «Longitud» (Omni 1.2): el clic real le da el foco (y, en la pista, lo mueve: acá a 9 s, SIN VER en Flow); ←/→ reales, de a 1 s
   const sl = $('[aria-label=Longitud]');
-  const poner = (v) => { sl.value = String(Math.max(4, Math.min(15, v))); $('#lon').textContent = sl.value + ' s'; costo(); };
+  const poner = (v) => { sl.value = String(Math.max(4, Math.min(15, v))); $('#lon').textContent = (+sl.value + LON_OFF) + ' s'; costo(); if (LON) pintarResumen(); };
   sl.addEventListener('click', (e) => { if (!e.__cdp) return nota('longitud: CLIC NO REAL'); sl.focus(); poner(9); });
   sl.addEventListener('keydown', (e) => {
     if (!/^Arrow(Left|Right)$/.test(e.key)) return;
@@ -481,7 +486,7 @@ const resumenCaja = () => {
   const res = marcado('720p') ? '720p' : marcado('360p info') ? '360p' : '';
   return ['Vídeo', res, dur, rel, x].filter(Boolean).join(' · ');
 };
-const pintarResumen = () => { if (CAJA_M) $('[aria-label="Activador de ajustes"]').textContent = resumenCaja(); };
+const pintarResumen = () => { if (CAJA_M || LON) $('[aria-label="Activador de ajustes"]').textContent = resumenCaja(); };
 pintarResumen();
 d.addEventListener('click', () => setTimeout(pintarResumen, 0));
 function abrirLista(e) {
@@ -662,7 +667,7 @@ $('[aria-label="Iniciar generación"]').addEventListener('click', (e) => {
   const sinAudio = V2C && video && /push-in on the ear/.test(prompt) && !SIN_SONIDO();
   // (captura 13-11) Omni 1.2: la duración es la «Longitud» (el texto «N s» de al lado) y la resolución, la marcada (360p trae «ⓘ»)
   if (V2C) Object.assign(ENVIOS[ENVIOS.length - 1], { x: xs, sinSonido: SIN_SONIDO(), audioFalla: sinAudio, otros: otrosInterruptores(),
-    ...(omniV2() ? { dur: $('#lon').textContent, res: marcado('360p info') ? '360p' : marcado('720p') ? '720p' : null } : {}) });
+    ...(omniV2() ? { dur: $('#lon').textContent, lonValue: $('[aria-label=Longitud]').value, res:marcado('360p info') ? '360p' : marcado('720p') ? '720p' : null } : {}) });
   // (13-11) cola-v2-caja: LEANDRO cambia la duración A MANO justo después de la toma 5 (8 s → 6 s). Sin clic de la extensión: lo único
   // que lo dice, con el panel cerrado, es el resumen del botón. La toma 6 tiene que salir igual a 8 s
   if (CAJA_M && /Toma 5 de la caja/.test(prompt)) {
@@ -740,6 +745,11 @@ const COLA_V2 = { tanda: 'H98', origen: 'doc', piezas: { c1: 'ad1' }, bajarVideo
 const COLA_V2I = { tanda: 'H98', origen: 'doc', piezas: { c4: 'ad4' }, bajarVideos: true, items: [
   { id: 'c4-aroll-b5', pieza: 'c4', carpeta: 'ad4', tipo: 'video_aroll', titulo: 'b5', etiqueta: 'b5', prompt_imagen: null, prompt_video: '[UGC, MALE, 50, ARGENTINIAN.] Audioline: "Y el pitido se fue."', iniciar: 'H75c4 B5', copias: 1, modelo: 'lp', dur: '8 s', adjuntos: [], depende_de: [], derivada_de: null, destino: BAJ + 'aroll/ad4-b5-1.mp4' },
   { id: 'c4-aroll-b6', pieza: 'c4', carpeta: 'ad4', tipo: 'video_aroll', titulo: 'b6', etiqueta: 'b6', prompt_imagen: null, prompt_video: 'Pizarra: la mano señala el oído dibujado. VO: "El pitido nace en el oído."', iniciar: 'H75c4 B5', copias: 1, modelo: 'omni', dur: '10 s', adjuntos: [], depende_de: [], derivada_de: null, destino: BAJ + 'aroll/ad4-b6-1.mp4' },
+] };
+// (23-11) cola-v2-omni-lon (copia de COLA_V2I b6, como p03-V1-aroll / p02-b3 de FORMATOS-13): Omni con modo «Ingredientes», 11 s y la
+// lista `ingredientes` (cola hecha a mano, sin `adjuntos`): la 1.ª = su `iniciar`
+const COLA_V2L = { tanda: 'H98', origen: 'doc', piezas: { c6: 'ad6' }, bajarVideos: true, items: [
+  { id: 'c6-aroll-o1', pieza: 'c6', carpeta: 'ad6', tipo: 'video_aroll', titulo: 'o1', etiqueta: 'o1', prompt_imagen: null, prompt_video: '[UGC, FEMALE, 40, ARGENTINIAN.] Audioline: "Esto me cambió las noches."', iniciar: 'H75c4 B5', ingredientes: ['H75c4 B5', 'productoMentra.png'], adjuntos: [], copias: 1, modelo: 'omni', modo: 'Ingredientes', dur: '11 s', depende_de: [], derivada_de: null, destino: BAJ + 'aroll/ad6-o1-1.mp4' },
 ] };
 // (13-11) cola-v2-caja (copia de COLA_V2I): 2 imágenes iguales (con productoMentra.png) y 4 a-roll LP 8 s con «Iniciar» (el 4.º ×2;
 // 0.7.2.19: en «Ingredientes», el `iniciar` = el ingrediente b5);
@@ -870,7 +880,7 @@ const manoMaqueta = async () => {
       chequeo(r.code === 0, 'CLI empezar: ' + r.out.trim().slice(0, 200));
     } else {
       if (MODO === 'cola' || MODO === 'cola-en-flow' || V2C) {
-        await CF.cargarCola(S, { cola: INI || OMNI1080 ? COLA_V2I : CAJA_M ? COLA_V2C : V2C ? COLA_V2 : COLA });
+        await CF.cargarCola(S, { cola: LON ? COLA_V2L : INI || OMNI1080 ? COLA_V2I : CAJA_M ? COLA_V2C : V2C ? COLA_V2 : COLA });
       } else {
         await CF.cargarPegado(S, { tipo: 'broll', texto: CORTOS.includes(MODO) ? BROLL.split('\n\n')[0] : BROLL, carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
         await CF.cargarPegado(S, { tipo: 'ugc', texto: UGC.split('\n\n')[0], imagen: 'sujeto', carpeta: MODO === 'abajo' ? 'H29/ad2' : '' });
@@ -1086,17 +1096,18 @@ const manoMaqueta = async () => {
     // (no omni) → Vídeo · «Ingredientes», «Inicio» vacío y su imagen como chip en la caja · b-roll y pizarra (omni) → «Fotogramas» con su
     // imagen en «Inicio» · «Inicio» no se toca fuera de Vídeo · Fotogramas. La regla escrita acá, no la de CF.modoVideo (la que se prueba)
     if (V2C) {
-      const deCola = new Map([COLA_V2, COLA_V2I, COLA_V2C, COLA_V2C2, COLA_V2A2].flatMap((c) => c.items).filter((i) => i.prompt_video).map((i) => [i.prompt_video, i]));
+      const deCola = new Map([COLA_V2, COLA_V2I, COLA_V2C, COLA_V2C2, COLA_V2A2, COLA_V2L].flatMap((c) => c.items).filter((i) => i.prompt_video).map((i) => [i.prompt_video, i]));
       for (const e of ENVIOS.filter((x) => x.video)) {
         const it = deCola.get(e.prompt);
         if (!it) { chequeo(false, 'R1 un video que no es de la cola: ' + JSON.stringify(e).slice(0, 200)); continue; }
-        const fotos = it.tipo === 'video_broll' || CF.norm(String(it.modelo || '')) === 'omni';
+        // (15-11 H77 VELIA) Omni con modo «Ingredientes» = Ingredientes; sin modo (la pizarra faceless), Fotogramas
+        const fotos = it.tipo === 'video_broll' || (CF.norm(String(it.modelo || '')) === 'omni' && CF.norm(String(it.modo || '')) !== 'ingredientes');
         chequeo(fotos ? e.modo === 'Fotogramas' && !!e.inicio : e.modo === 'Ingredientes' && !e.inicio && e.chips.length > 0,
           'R1 ' + it.id + (fotos ? ' (b-roll/pizarra: Fotogramas con «Inicio»)' : ' (a-roll: Ingredientes, chip en la caja, «Inicio» vacío)') + ': ' + JSON.stringify(e).slice(0, 260));
       }
       chequeo(!NOTAS.includes('tocó «Inicio» fuera de Vídeo · Fotogramas'), 'R1 tocó «Inicio» fuera de Vídeo · Fotogramas ×' + NOTAS.filter((n) => n === 'tocó «Inicio» fuera de Vídeo · Fotogramas').length);
     }
-    if (V2C && !FALTA && !INI && !OMNI1080 && !CAJA_M && !MANO_PU) {   // (0.7.2.18) la cola del doc, de punta a punta (0.7.2.20: cola-v2-ren también)
+    if (V2C && !FALTA && !INI && !OMNI1080 && !CAJA_M && !MANO_PU && !LON) {   // (0.7.2.18) la cola del doc, de punta a punta (0.7.2.20: cola-v2-ren también)
       const I = Object.fromEntries(COLA_V2.items.map((i) => [i.id.split('-').slice(-1)[0], i]));   // Profe, Sangre, b1, b2, B1
       // (14-11) cola-v2-angosto: esto mira la FASE 1 (la cola del doc); la fase 2 (el a-roll tras la recarga) se mira aparte (A2)
       const [runF, progF, itemsF] = ANGOSTO ? [{ estado: FASE1.estado, msg: '' }, FASE1.prog, FASE1.items.filter((i) => i.tipo !== 'imagen_fija')] : [run, prog, items];
@@ -1172,6 +1183,15 @@ const manoMaqueta = async () => {
       chequeo(v && v.modo === 'Ingredientes' && v.inicio === '' && JSON.stringify(v.chips) === '["b5"]', 'C1 a-roll: el ingrediente por su nombre exacto (H75c4 B5, no «H75c4 B50» ni «H75c4 B5 copia»; Ingredientes, «Inicio» vacío): ' + JSON.stringify(v || null) + ' · ' + busc);
       chequeo(pz && pz.modo === 'Fotogramas' && pz.inicio === 'b5' && JSON.stringify(pz.chips) === '["b5"]', 'C1 pizarra (omni, Fotogramas): «Inicio» por su nombre exacto (H75c4 B5): ' + JSON.stringify(pz || null) + ' · ' + busc);
       chequeo(!NOTAS.some((n) => /^drop /.test(n)), 'C1 subió un archivo (nunca)');
+    }
+    if (LON) {   // (23-11, FORMATOS-13) el Omni Ingredientes de la cola hecha a mano sale como se pidió: Ingredientes con sus 2 imágenes, 11 s
+      const [o] = ENVIOS.filter((e) => e.video && e.prompt === COLA_V2L.items[0].prompt_video);
+      chequeo(run.estado === 'terminado', 'no terminó: ' + run.estado + ' ' + (run.msg || ''));
+      chequeo(ENVIOS.filter((e) => e.video).length === 1, 'L0 un solo envío de video: ' + ENVIOS.length);
+      chequeo(o && o.modo === 'Ingredientes' && o.inicio === '', 'L1 modo «Ingredientes» (H77: Omni con modo Ingredientes), «Inicio» vacío: ' + JSON.stringify(o || null).slice(0, 300));
+      chequeo(o && JSON.stringify([...o.chips].sort()) === '["b5","prod1"]', 'L2 los 2 ingredientes de `ingredientes` (H75c4 B5 + productoMentra), nada más: ' + JSON.stringify(o ? o.chips : null));
+      chequeo(o && o.dur === '11 s', 'L3 la «Longitud» DICE 11 s al enviar (pedido 11 s; el value no es lo que manda Flow): dur ' + (o && o.dur) + ' · value ' + (o && o.lonValue));
+      chequeo(o && o.modelo === 'Omni 1.2 Flash', 'L4 Omni 1.2 Flash: ' + (o && o.modelo));
     }
     if (OMNI1080) {   // (0.7.2.26, Leandro 22-11 18:15 «1-si») la 1080p de la pizarra Omni «· 2» se BAJA (autorizado) · «· 3» → pausa
       const cal = NOTAS.filter((n) => n.startsWith('calidad vid'));

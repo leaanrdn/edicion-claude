@@ -63,6 +63,13 @@ const out = {
     igual: CF.cajaContradice(MEM, MEM.resumen),
     sin_memoria: CF.cajaContradice(null, CF.cajaResumen('Vídeo · 720p · 6 s · x1')),
   },
+  // (23-11, FORMATOS-13) el botón contra LO PEDIDO: pedí 11 s y dice 14 s (p02-b3 real)
+  desacuerdo: typeof CF.cajaDesacuerdo !== 'function' ? null : {
+    omni14: CF.cajaDesacuerdo(['Vídeo', 'Ingredientes', '9:16', '11 s', 'x1'], CF.cajaResumen('Vídeo · 720p · 14 s · x1')),
+    igual: CF.cajaDesacuerdo(['Vídeo', 'Ingredientes', '9:16', '11 s', 'x1'], CF.cajaResumen('Vídeo · 720p · 11 s · crop_9_16 · x1')),
+    mudo: CF.cajaDesacuerdo(['Vídeo', 'Ingredientes', '9:16', '11 s', 'x1'], CF.cajaResumen('tune')),
+    x2: CF.cajaDesacuerdo(['Vídeo', 'Fotogramas', '9:16', '8 s', 'x2'], CF.cajaResumen('Vídeo · 8 s · crop_16_9 · x1')),
+  },
 };
 console.log(JSON.stringify(out));
 """
@@ -107,6 +114,12 @@ chk("a mano la duración, el motor sigue: los míos se sacan directo", P["mano_c
 chk("a mano el MOTOR → por Imagen", P["motor_mano"]["completa"] and "motor" in P["motor_mano"]["contradice"] and P["motor_mano"]["chips"] == "por-imagen", pl("motor_mano"))
 C = r["contradice"]
 chk("cajaContradice: igual → nada · sin memoria → nada", C["igual"] == [] and C["sin_memoria"] == [], json.dumps(C))
+D = r.get("desacuerdo")
+chk("cajaDesacuerdo existe (el botón contra lo pedido, 23-11)", D is not None, "comun.js no tiene CF.cajaDesacuerdo")
+if D is not None:
+    chk("cajaDesacuerdo: pedí 11 s, el botón dice 14 s → ['dur'] (FORMATOS-13 p02-b3)", D["omni14"] == ["dur"], json.dumps(D["omni14"]))
+    chk("cajaDesacuerdo: igual → nada · botón mudo → nada", D["igual"] == [] and D["mudo"] == [], json.dumps([D["igual"], D["mudo"]]))
+    chk("cajaDesacuerdo: ×2 y 9:16 pedidos, dice ×1 y 16:9 → rel y x", sorted(D["x2"]) == ["rel", "x"], json.dumps(D["x2"]))
 
 print("\n✓ todo pasa" if not fallas else f"\n✗ {len(fallas)} falla(s)")
 sys.exit(1 if fallas else 0)

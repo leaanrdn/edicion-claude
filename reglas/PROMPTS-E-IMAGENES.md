@@ -857,3 +857,7 @@ acercar) → 📌🥤 sólo para marcas que se toman diluidas (`se_diluye`: VELI
 ## ⛔⛔ Volcar de un paquete/sobre = el polvo sale por la BOCA, paquete dado vuelta (19-11, H77 ad5)
 
 ⛔⛔ (19-11, cliente VELIA vía Leandro: «tendría que salir desde más arriba del sobre» — «así es»). Plano donde la persona VUELCA polvo de un paquete o sobre: la IMAGEN MADRE ya muestra el paquete DADO VUELTA, con la boca abierta abajo apuntando al vaso, y el prompt de video dice que el polvo cae SÓLO por esa boca y que el resto del paquete está cerrado, sin agujeros. Si la madre lo muestra de pie con la boca arriba, Veo inventa la salida por una esquina de abajo (H77 ad5 V2, Omni 7 s). Las letras del paquete al revés son esperables, no un error. Al elegir la toma: mirar 0-6 s que el chorro nazca de la boca. (Leandro (cliente VELIA) 19-11: «cliente VELIA: «tendría que salir desde más arriba del sobre» — Leandro: «así es»»)
+
+## Flow rechaza por «menores de edad» (23-11)
+
+23-11 (FORMATOS-13 p09, Pixar papá+nena de 5 en el baño): Flow rechaza el VIDEO por «contenido dañino relacionado con menores» aunque sea animación 3D y la imagen haya pasado. Gatillos medidos: adulto sentado en la bañadera / arrodillado cerca de la nena, «voz baja/susurro», nena sacando la lengua, pijama+baño. Pasaron: nena cepillándose sola frente al espejo, familia en la puerta del baño, pasillo. Con un menor: escena en la PUERTA del baño o con luz del pasillo, adulto a un paso, tono teatral (nunca susurro), sin bañadera, sin lengua. (COORDINADOR 23-11)

@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/PROMPTS-E-IMAGENES.md","reglas_seccion":"## Flow rechaza por «menores de edad» (23-11)",
+ "reglas_texto":"23-11 (FORMATOS-13 p09, Pixar papá+nena de 5 en el baño): Flow rechaza el VIDEO por «contenido dañino relacionado con menores» aunque sea animación 3D y la imagen haya pasado. Gatillos medidos: adulto sentado en la bañadera / arrodillado cerca de la nena, «voz baja/susurro», nena sacando la lengua, pijama+baño. Pasaron: nena cepillándose sola frente al espejo, familia en la puerta del baño, pasillo. Con un menor: escena en la PUERTA del baño o con luz del pasillo, adulto a un paso, tono teatral (nunca susurro), sin bañadera, sin lengua.",
+ "imprevisto":{"sintoma":"Cola Flow en PAUSA «podría infringir nuestras políticas … menores de edad» fuera de una tarjeta nuestra; o un ítem queda «generándose» 8+ min y en Flow su tarjeta está en error con el nombre de OTRO ítem (p05-b1)",
+  "causa":"prompt de video con menor en el baño (bañadera, susurro, lengua); la extensión no ata la tarjeta de error al ítem que la mandó",
+  "accion":"`mirar`; reescribir el prompt (PROMPTS-E-IMAGENES § menores) en cola-pNN + _flow/cola.json; `alternar` a saltear + `seguir`; sin nada en vuelo, `cola --reemplazar --estado`"}}

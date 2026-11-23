@@ -112,12 +112,13 @@ ACCIONES = {"cargar_cola", "cargar_broll", "cargar_ugc", "ajustes", "reintentar"
             "empezar", "seguir", "pausa", "frenar", "elegir", "claude_elige",   # claude_elige: 0.7.2.16, también el puente
             "ver",                                                               # 13-11: centra las candidatas (sólo la vista)
             "vaciar",                                                            # 0.7.2.20: el «Vaciar lista» del panel (--lo-pidio-leandro)
+            "reelegir",                                                          # 0.7.2.36: cambia una elección ya hecha (--de-leandro)
             "recargar", "subir"}                                                 # 27-10 v2g: sólo sin nada en vuelo
 # (0.6.1 G3) lo que ESCRIBE el storage de la extensión o MANDA (a Flow / a Chrome): sin foto todavía → 409 «sin_foto» (la CLI
 # espera la 1.ª foto y reintenta); con la extensión de Chrome en otra versión que la del disco → 409 «primero recargar»
 # (`recargar` no: es la salida). Nunca se traban: pausa / frenar (frenan) ni lo que sólo lee (estado, mirar, captura, pestanas)
 NECESITAN_FOTO = {"cargar_cola", "cargar_broll", "cargar_ugc", "ajustes", "reintentar", "alternar",
-                  "empezar", "seguir", "elegir", "subir", "recargar", "claude_elige", "vaciar"}
+                  "empezar", "seguir", "elegir", "subir", "recargar", "claude_elige", "vaciar", "reelegir"}
 TRABA_VERSION = NECESITAN_FOTO - {"recargar"}
 SIN_FOTO = ("La extensión todavía no mandó su foto a este puente (recién prendido o Chrome sin Flow / el panel abierto): "
             "no sé qué versión corre ni qué hay en vuelo, no encargo nada que escriba o mande")
@@ -470,6 +471,14 @@ def traba_puente(foto: dict | None, accion: str, d: dict) -> str | None:
         return None
     if accion == "elegir" and not foto.get("claude_elige") and d.get("de_leandro") is not True:
         return "Claude elige: apagado en el panel (si lo eligió Leandro en el chat: `elegir <id> <n> --de-leandro`)"
+    if accion == "reelegir":
+        # (0.7.2.36) cambiar una elección YA HECHA es siempre de Leandro (lo dijo en el chat), con «Claude elige» prendido o no;
+        # con un FRENO DE CUENTA, nada (toca la grilla de Flow)
+        if d.get("de_leandro") is not True:
+            return f"cambiar una elección ya hecha lo pide Leandro en el chat: `reelegir {d.get('item') or '<id>'} <n> --de-leandro`"
+        fc = foto.get("freno_cuenta")
+        if fc:
+            return f"FRENO DE CUENTA puesto ({fc.get('motivo') or 'aviso de Flow'}): no toco la grilla. Lo levanta Leandro, desde el panel"
     if accion in ("empezar", "seguir"):
         # 27-10 v2j: sólo estos dos frenan al puente (recarga, cambio de página, error nuevo, corte y límite de uso, ya no)
         fc = foto.get("freno_cuenta")
@@ -1699,9 +1708,67 @@ def cmd_regenerar(a) -> None:
     if not ids:
         sys.exit(f"{a.pieza}: no hay ítems de esa pieza en {base / '_flow' / 'cola.json'}")
     escribir_log(f"regenerar {a.pieza}: {', '.join(ids)}")
-    t = encargar("reintentar", {"items": ids, "todo": True, "de_nuevo": True}, a.esperar)
+    # (0.7.2.36) "regenerar": sus DUDOSOS entran con la prueba de --no-salio (antes quedaban afuera con «no sé» y sus dependientes, inválidos)
+    t = encargar("reintentar", {"items": ids, "todo": True, "de_nuevo": True, "regenerar": True}, a.esperar)
     if t and t.get("estado") == "hecha" and (t.get("resultado") or {}).get("ok", True) and AU:
         AU.reabrir(base, a.pieza)
+    mostrar(t)
+
+
+def cmd_reelegir(a) -> None:
+    """(0.7.2.36, Leandro 23-11 11:4x «Monje = la 1, rehacé») cambia la elección YA HECHA de una imagen: la candidata N de ESE
+    envío pasa a ser la elegida en Flow (❤ y su nombre «F13 …»; la vieja pierde los dos), su copia en _flow/elegidas/ se rehace y
+    los que la usan (derivadas, adjuntos, «Iniciar», videos — en cadena) vuelven a PENDIENTE de nuevo. Lo de antes va a `_old/`
+    (nunca se borra): la copia vieja de la elegida ANTES de encargar (elegidaADisco no pisa: si estuviera, la nueva saldría «(1)»;
+    se repone si la extensión se niega) y lo bajado de los dependientes DESPUÉS (con la orden aceptada). Reabre la pieza."""
+    if not AU:
+        sys.exit("Falta scripts/flow/autonomia_flow.py")
+    if not a.de_leandro:
+        sys.exit("✗ reelegir: cambiar una elección ya hecha lo pide Leandro en el chat → `reelegir " + a.item + " " + str(a.n) + " --de-leandro`")
+    base = _base_tanda(a.tanda)
+    cola = json.loads((base / "_flow" / "cola.json").read_text(encoding="utf-8"))
+    it = next((i for i in cola.get("items") or [] if isinstance(i, dict) and i.get("id") == a.item), None)
+    if not it:
+        sys.exit(f"✗ reelegir: {a.item} no está en {base / '_flow' / 'cola.json'}")
+    viejos = AU.viejos_de_reelegir(base, DOWNLOADS, cola, a.item)
+    deps = [d for d in viejos if d != a.item]
+    movidos: list[tuple[Path, Path]] = []
+    for p in viejos.get(a.item) or []:
+        q = AU.mover_a_old(p)
+        if q:
+            movidos.append((p, q))
+    escribir_log(f"reelegir {a.item} {a.n}: dependientes {', '.join(deps) or '-'}")
+    aceptada = False
+    t = None
+    try:
+        t = encargar("reelegir", {"item": a.item, "n": a.n, "de_leandro": True}, a.esperar)
+        res = (t or {}).get("resultado") or {}
+        aceptada = (t is None and a.esperar <= 0) or (bool(t) and t.get("estado") == "hecha" and res.get("ok", True))
+    except SystemExit as e:
+        if e.code == 3:   # sin respuesta todavía: puede aplicarse (no repongo la copia: la nueva la necesita libre)
+            aceptada = True
+            print("… la orden sigue en la extensión: muevo lo viejo igual (si después sale ✗, lo de antes está en _old/)")
+        else:
+            raise
+    finally:
+        if not aceptada:
+            for p, q in movidos:
+                if q.exists() and not p.exists():
+                    q.replace(p)
+    if not aceptada:
+        mostrar(t)   # ✗ con el motivo de la extensión (sale 1): nada movido
+        sys.exit(1)
+    for p, q in movidos:
+        print(f"  {a.item}: {p.name} → _old/{q.name}")
+    for d in deps:
+        for p in viejos[d]:
+            q = AU.mover_a_old(p)
+            if q:
+                print(f"  {d}: {p.name} → {q.parent.parent.name}/_old/{q.name}")
+    if it.get("pieza"):
+        AU.reabrir(base, it["pieza"], "reelegir " + a.item)
+    if deps:
+        print(f"  de nuevo a pendiente: {', '.join(deps)}")
     mostrar(t)
 
 
@@ -1776,6 +1843,13 @@ def main() -> None:
     p.add_argument("n", type=int)
     p.add_argument("--de-leandro", action="store_true",
                    help="27-10 v2j: la eligió LEANDRO (lo dijo en el chat): va con «Claude elige» apagado, como el número del panel")
+    p = con_espera(sub.add_parser("reelegir", help="0.7.2.36: cambia la elección YA HECHA de una imagen a la candidata N de ese envío; "
+                                                   "sus dependientes vuelven a pendiente y lo viejo va a _old/ (Leandro lo pidió en el chat)"))
+    p.set_defaults(esperar=240)   # (la pestaña tiene 170 s: hasta 3 búsquedas bajando la grilla + 2 renombres + la copia)
+    p.add_argument("item")
+    p.add_argument("n", type=int)
+    p.add_argument("--de-leandro", action="store_true", help="obligatorio: Leandro cambió la elección en el chat")
+    p.add_argument("--tanda", help="carpeta de la tanda (por defecto, la cola cargada)")
     p = con_espera(sub.add_parser("alternar", help="como el clic en la fila: pendiente ↔ saltear, o volver a pendiente · un DUDOSO = saltear · el ítem que espera la mano = saltear y la mano queda resuelta"))
     p.add_argument("item")
     p.add_argument("--lo-pidio-leandro", dest="lo_pidio_leandro", action="store_true",
@@ -1795,7 +1869,8 @@ def main() -> None:
                    help="13-11: un RECHAZADO por Flow lo reintenta Claude SÓLO si Leandro lo pidió en el chat (sin esto se niega)")
     p.add_argument("--no-salio", dest="no_salio", action="store_true",
                    help="0.7.2.34: un DUDOSO sin memoria tras un F5 que Claude VIO que no salió (el prompt seguía en la caja): la extensión "
-                        "igual exige 0 tarjetas generando y ninguna sin dueño más nueva que su envío")
+                        "igual exige 0 tarjetas GENERANDO que puedan ser suyas (0.7.2.36: no cuentan las de ítems en vuelo ni las del "
+                        "otro tipo); las TERMINADAS sin dueño se ignoran y se nombran en el registro (0.7.2.36). `regenerar` usa la misma prueba")
     p = con_espera(sub.add_parser("rebajar-1080", help="0.7.2.35: mide los videos bajados y lista los < 1080; --aplicar los vuelve a bajar en 1080p"))
     p.add_argument("--tanda", help="carpeta de la tanda (por defecto, la cola cargada)")
     p.add_argument("--aplicar", action="store_true", help="volver a bajarlos (las mismas tarjetas: no se genera nada)")
@@ -1878,6 +1953,8 @@ def main() -> None:
         return cmd_regenerar(a)
     if a.cmd == "elegir":
         return mostrar(encargar("elegir", {"item": a.item, "n": a.n, **({"de_leandro": True} if a.de_leandro else {})}, a.esperar))
+    if a.cmd == "reelegir":
+        return cmd_reelegir(a)
     if a.cmd == "alternar":
         if a.lo_pidio_leandro:   # (0.7.2.20) mismo patrón que `reintentar --lo-pidio-leandro`
             escribir_log(f"alternar --lo-pidio-leandro: {a.item}")

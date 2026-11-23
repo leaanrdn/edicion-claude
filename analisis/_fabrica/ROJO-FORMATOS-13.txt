@@ -1,5 +1,5 @@
 C:\Users\user\Downloads\FINAL CLAUDE\FORMATOS-13
-falló: juntar · 22-11 23:58
+falló: juntar · 23-11 13:58
 
 ── foco p01-oculia.mp4 (rc 3221225477)
 p01-oculia.mp4: 1080x1920 · 1306 frames · 30.00 fps · modelo e (dhf1k+diem) en cuda
@@ -23,23 +23,23 @@ p01-oculia.mp4: 1080x1920 · 1306 frames · 30.00 fps · modelo e (dhf1k+diem) e
   A: 1046/1306
   A: 1176/1306
   A: 1306/1306
-  dhf1k: mapas en 180.4s
-  S: 136/1306
-  S: 264/1306
-  S: 392/1306
-  S: 528/1306
-  S: 656/1306
-  S: 784/1306
-  S: 920/1306
-  S: 1048/1306
-  S: 1176/1306
-  S: 1306/1306
-  A: 132/1306
-  A: 262/1306
-  A: 392/1306
-  A: 524/1306
-  A: 654/1306
-  A: 784/1306
+
+── foco p02-noctamag.mp4 (rc 3221225477)
+p02-noctamag.mp4: 1080x1920 · 1229 frames · 30.00 fps · modelo e (dhf1k+diem) en cuda
+  S: 128/1229
+  S: 248/1229
+
+── foco p04-esqueleto.mp4 (rc 3221225477)
+p04-esqueleto.mp4: 1080x1920 · 1039 frames · 30.00 fps · modelo e (dhf1k+diem) en cuda
+  S: 104/1039
+  S: 208/1039
+  S: 312/1039
+  S: 416/1039
+  S: 520/1039
+  S: 624/1039
+  S: 728/1039
+  S: 832/1039
+  S: 936/1039
 
 ── juntar (rc 1)
 ningún video con su foco (ver los pasos de arriba)

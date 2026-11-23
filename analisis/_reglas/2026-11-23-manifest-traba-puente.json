@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"HERRAMIENTA",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"Un agente HERRAMIENTA que toca Cola Flow con una corrida EN VIVO NO sube `version` del manifest.json: la deja como está y en su informe dice «listo para subir a <versión>»; la sube el coordinador justo antes de recargar.",
+ "imprevisto":{"sintoma":"con una corrida en vivo, el puente se niega a mandar órdenes (disco ≠ Chrome)",
+  "causa":"un agente HERRAMIENTA subió `version` en extension-v2/manifest.json mientras Chrome seguía con la vieja cargada",
+  "accion":"la versión del manifest la sube el coordinador justo antes de `recargar`; el agente avisa «listo para subir a X»"}}

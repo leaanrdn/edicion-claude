@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"Recargar la cola de una tanda en curso (`puente_flow.py cola <T> --reemplazar`, p. ej. tras cambiar un prompt) sin `<T>/_flow/estado.json` deja PENDIENTES los videos ya bajados (`enDisco: 0`; sólo repone imágenes elegidas por manifiesto): antes de `empezar`, saltear cada video cuyo `destino` (o «destino (N)»/«-x»/«__vK») ya está en disco. Pendiente HERRAMIENTA: que `cola` mire el destino en disco solo.",
+ "imprevisto":{"sintoma":"tras recargar la cola, p01 (ya entregada) vuelve a generar p01-a1 y queda dudoso; 91 pendientes con 26 videos ya bajados",
+  "causa":"cargar_cola sin estado.json no cruza `destino` contra el disco (enDisco: 0); los manifiestos sólo reponen imágenes",
+  "accion":"frenar → listar destinos existentes → alternar a saltear → empezar (23-11 12:4x: 25 salteados, 1 video de p01 gastado)"}}

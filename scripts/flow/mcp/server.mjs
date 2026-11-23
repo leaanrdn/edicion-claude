@@ -164,6 +164,17 @@ const HERRAMIENTAS = [
     },
     run: correr("elegir", [["item", "", "p"], ["n", "", "p"], ["de_leandro", "--de-leandro", "b"]]),
   },
+  {   // (0.7.2.36) copia de «elegir»
+    name: "reelegir",
+    description: "Cambia la elección YA HECHA de una imagen a la candidata n de ese envío (Leandro la cambió en el chat: de_leandro obligatorio). Sus dependientes vuelven a pendiente y lo viejo va a _old/.",
+    inputSchema: {
+      type: "object", required: ["item", "n", "de_leandro"],
+      properties: { item: s("id de la imagen (p. ej. p13-img-monje)"), n: n("número de candidata de ese envío"),
+        de_leandro: b("obligatorio: Leandro la cambió en el chat"), tanda: s("carpeta de la tanda (default: la cola cargada)"), ...ESPERAR },
+    },
+    run: correr("reelegir", [["item", "", "p"], ["n", "", "p"], ["de_leandro", "--de-leandro", "b"], ["tanda", "--tanda", "v"]],
+      { tope: (a) => (a.esperar !== undefined ? a.esperar : 240) }),   // la CLI espera 240 s por defecto (no los 30 de las demás)
+  },
   {
     name: "ver",
     description: "Centra en Flow las candidatas de un ítem (sin clic). Después: captura.",

@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"HERRAMIENTA",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"(23-11, FORMATOS-13) Omni: la duración que vale es la que DICE Flow (el «N s» junto a la «Longitud» / el botón cerrado), nunca el value de la barra (todos los Omni salían +3 s: pedido 11 → 14 s). El botón cerrado se compara con LO PEDIDO antes del clic (CF.cajaDesacuerdo); distinto = se prepara de nuevo y a la 2.ª no se envía. Una cola a mano con `modo` / `ingredientes` ya se respeta (CF.CAMPOS + CF.adjuntosDe); lo normal sigue siendo `adjuntos`. Maqueta: cola-v2-omni-lon.",
+ "imprevisto":{"sintoma":"Omni a-roll «dudoso: no arrancó en 45 s» y los Omni bajados duran +3 s (11 s → 14 s; el botón «Vídeo · 720p · 14 s · x1»); salían en Fotogramas con sólo el iniciar",
+  "causa":"ponerLongitud/durMarcada leían input.value (no lo que manda Flow); el costo cuadraba con lo mal puesto; CF.CAMPOS tiraba `modo` e `ingredientes` al cargar",
+  "accion":"segLongitud (lo que dice) + cajaDesacuerdo antes del clic + CAMPOS modo/ingredientes → adjuntos; maqueta cola-v2-omni-lon"}}

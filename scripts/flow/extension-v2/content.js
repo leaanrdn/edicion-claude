@@ -1908,7 +1908,9 @@
   // (0.7.2.34, 02:09 en vivo: 481 pasos, 183 s, 3244 tarjetas buscando el ID CRUDO de una imagen pedida DE NUEVO → «actividad
   // inusual», FRENO TOTAL) tope BAJO por defecto (25 pasos / 30 s) y NUNCA por el id de la cola (ref.soloId de refDe: sin clave,
   // huella ni nombre en Flow no hay nada que reconocer; buscarlo recorría la grilla entera)
-  async function desdeAbajo(ref, antes, modo) {
+  // (0.7.2.36) `hacer` (opcional, reelegirPuente): lo que se hace con la tarjeta encontrada en vez de ponerla en la petición → su
+  // verdad = ok. Sin `hacer`, como siempre (porMenu)
+  async function desdeAbajo(ref, antes, modo, hacer) {
     if (X.buscar_abajo === false || !(ref.key || ref.srcH || ref.titulo)) return false;
     if (ref.soloId) { await log('↓ no bajo la grilla a buscar «' + ref.titulo + '»: no tengo su tarjeta (ni clave, ni huella, ni su nombre en Flow; sólo el id de la cola)'); return false; }
     const v = vistaAhora();
@@ -1967,8 +1969,8 @@
         if (pasos % cadaLog === 0) { anotar(); await log('↓ … sigo bajando: ' + pasos + ' pasos (' + ((Date.now() - t0) / 1000).toFixed(0) + ' s) · ' + dondeTx() + ' · ' + vistas.size + ' tarjetas vistas' + (ultima ? ' · la última «' + ultima.slice(0, 50) + '»' : '')); }
       }
       if (!t) return false;
-      await log('↓ la encontré bajando ' + pasos + ' paso' + (pasos === 1 ? '' : 's') + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s): la pongo por su menú');
-      ok = !!(await blando(porMenu(t, antes, modo), false));
+      await log('↓ la encontré bajando ' + pasos + ' paso' + (pasos === 1 ? '' : 's') + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)' + (hacer ? '' : ': la pongo por su menú'));
+      ok = !!(await blando(hacer ? hacer(t) : porMenu(t, antes, modo), false));
       return ok;
     } finally {
       const dondeAntes = dondeTx();   // hasta dónde bajó (antes de volver)
@@ -1978,7 +1980,7 @@
       if (!t) await blando(log('↓ no encontré «' + nom + '»' + (ref.key ? ' (' + ref.key.slice(0, 14) + '…)' : '') + ' bajando la grilla (' + pasos + ' pasos, ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, cortó ' + motivo
         + ' · llegué a ' + dondeAntes + ' · ' + vistas.size + ' tarjetas vistas' + (ultima ? ', la última «' + ultima.slice(0, 50) + '»' : '') + ')'
         + (r === 'leandro' ? ': la moviste vos, no la devuelvo' : ': te devolví la vista')));
-      else if (!ok) await blando(log('↓ la encontré abajo pero su menú no la puso en la petición: te devolví la vista'));
+      else if (!ok && !hacer) await blando(log('↓ la encontré abajo pero su menú no la puso en la petición: te devolví la vista'));
     }
   }
   // op (0.7.2.18, los adjuntos de la cola del doc) = {sinSubir, mano}: sinSubir = nunca la subida automática (aunque sea el
@@ -2378,7 +2380,13 @@
     if (!cajaOn()) { CAJA = null; return; }
     await raw(250);   // el botón cerrado redibuja su resumen
     CAJA = { donde: cajaDonde(), grupos: CF.cajaGrupos(etiquetas, VARIANTES()), modelo: nombreModelo || null, chips: [], resumen: cajaLeer(), costo, t: Date.now() };
+    // (23-11, FORMATOS-13) el botón dice OTRA cosa que lo pedido (pedí 11 s, dice 14 s): nada se anota (verificar abre y mira todo)
+    const d = desacuerdoCaja(etiquetas, CAJA.resumen);
+    if (d.length) { CAJA = null; await log('⚠ al cerrar los ajustes el botón dice otra cosa que lo pedido (' + d.join(', ') + '): no lo anoto, lo reviso antes del clic'); }
   }
+  // (23-11) los campos en que el botón cerrado contradice LO PEDIDO (CF.cajaDesacuerdo). Sólo video: es donde mintió (la «Longitud» de
+  // Omni); las imágenes, como antes
+  const desacuerdoCaja = (etiquetas, leido) => (CF.cajaGrupos(etiquetas, VARIANTES()).motor === 'video' ? CF.cajaDesacuerdo(etiquetas, leido, VARIANTES()) : []);
   // lo esperado de un envío ya está en la caja según la memoria (ajustes y modelo; lo demás lo mira difRapida sin abrir nada)
   function cajaTiene(esp) {
     const m = esp && cajaSabe();
@@ -2417,14 +2425,36 @@
   // paso 1, con «N s» al lado; selectores-v2 longitud). Sus duraciones cuentan como las de los radios (dursVideo → hayDurs y
   // masBarato), se pone con ponerLongitud (radiosVideo) y se re-chequea con durMarcada (verificar, antes del clic)
   const longitudEl = () => buscarCss('v2.longitud.css', conSust(V.longitud || {}, 'css', "input[type=range][aria-label='Longitud']"));
+  // (23-11, FORMATOS-13: ffprobe de TODOS los Omni = pedido + 3 s; p02-b3 pedido 11 s → el botón «Vídeo · 720p · 14 s · x1» y el mp4
+  // de 14 s) el value de la barra NO es lo que Flow manda: lo que vale es lo que DICE. Los segundos = aria-valuetext · si no, el ÚNICO
+  // «N s» junto a la barra (hasta 3 niveles arriba; dos distintos = no se sabe) · si no, el botón cerrado (cajaLeer) · recién al
+  // final el value (como antes). Maqueta: cola-v2-omni-lon (el «N s» = value + 3)
+  function segLongitud(el) {
+    el = el || longitudEl();
+    if (!el) return NaN;
+    const de = (t) => { const m = /^(\d{1,2}) ?s$/.exec(norm(t || '')); return m ? parseInt(m[1], 10) : NaN; };
+    const vt = de(el.getAttribute('aria-valuetext'));
+    if (Number.isFinite(vt)) return vt;
+    const propio = (x) => [...x.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ');   // su texto, sin el de los hijos
+    for (let p = el.parentElement, i = 0; p && i < 3; p = p.parentElement, i++) {
+      const ns = [...new Set([p, ...p.querySelectorAll('*')].filter((x) => x !== el).map((x) => de(propio(x))).filter(Number.isFinite))];
+      if (ns.length === 1) return ns[0];
+      if (ns.length > 1) break;
+    }
+    const b = parseInt(cajaLeer().dur, 10);
+    return Number.isFinite(b) ? b : parseInt(el.value, 10);
+  }
+  // lo que la barra dice menos su value (0 = dice su value): corre el rango de dursLongitud a lo que se ve
+  const desfaseLongitud = (el) => { const s = segLongitud(el); const v = parseInt(el.value, 10); return Number.isFinite(s) && Number.isFinite(v) ? s - v : 0; };
   function dursLongitud(el) {
     const n = (a, d) => { const v = parseFloat(el.getAttribute(a)); return Number.isFinite(v) ? v : d; };
+    const off = desfaseLongitud(el);
     const out = [];
-    for (let s = n('min', 0), p = n('step', 1) || 1; s <= n('max', 100) && out.length < 61; s += p) out.push(Math.round(s) + ' s');
+    for (let s = n('min', 0), p = n('step', 1) || 1; s <= n('max', 100) && out.length < 61; s += p) out.push(Math.round(s + off) + ' s');
     return out;
   }
   const dursVideo = () => { const d = durs(); if (d.length) return d; const l = longitudEl(); return l ? dursLongitud(l) : []; };
-  const durMarcada = (l) => { const e = !durs().length && clase(norm(l)) === 'd' ? longitudEl() : null; return !!e && parseInt(e.value, 10) === parseInt(l, 10); };
+  const durMarcada = (l) => { const e = !durs().length && clase(norm(l)) === 'd' ? longitudEl() : null; return !!e && segLongitud(e) === parseInt(l, 10); };
   // (0.7.1 ronda 2, §12.6) Flow redibuja la duración según el modelo: se le da un momento (1,5 s) antes de decir «no hay»
   const SIN_DURACION = 'No encuentro la duración del video: ¿cambió Flow?';
   // (0.7.2 T8, §2.9 y hallazgo 4) hayDurs recibe los ms: al LP (el de 0 créditos: MODELO_LP o el que dice «Lower Priority») se le
@@ -2478,11 +2508,12 @@
   // antes del Enter. Fuera de rango, sin foco o sin llegar → PAUSA ⏸ AJUSTE (nunca otra duración)
   async function ponerLongitud(dur, nombre) {
     const quiero = parseInt(dur, 10);
-    const val = () => { const e = longitudEl(); return e ? parseInt(e.value, 10) : NaN; };
+    const val = () => { const e = longitudEl(); return e ? segLongitud(e) : NaN; };   // (23-11) lo que DICE, no el value
     if (val() === quiero) return;
     const el = longitudEl();
     let por = '';
-    if (!dursLongitud(el).includes(quiero + ' s')) por = 'va de ' + el.getAttribute('min') + ' a ' + el.getAttribute('max') + ' s';
+    const rango = dursLongitud(el);
+    if (!rango.includes(quiero + ' s')) por = 'va de ' + rango[0] + ' a ' + rango[rango.length - 1];
     else {
       CAJA = null;   // (13-11) la duración cambia: la memoria se vuelve a anotar al cerrar (cajaCerrar)
       await clicReal(el, '«Longitud»');
@@ -2878,6 +2909,9 @@
     if (!ed || (a !== esp.prompt && !(a.startsWith(esp.prompt.slice(0, 40)) && a.endsWith(esp.prompt.slice(-20))))) dif.push('el prompt');
     if (huellasChips().join(',') !== esp.chips.join(',')) dif.push('las imágenes de la petición');
     if (esp.inicio !== null && esp.inicio !== !inicioVacio()) dif.push('«Inicio»');
+    // (23-11, FORMATOS-13: pedido 11 s, salió con «14 s» en el botón y nadie lo vio) el botón cerrado contra lo pedido, justo antes del clic
+    const bd = desacuerdoCaja(esp.etiquetas || [], cajaLeer());
+    if (bd.length) { const b = botonAjustes(); dif.push('el botón de ajustes («' + (b ? txt(b) : '').slice(0, 50) + '»: ' + bd.join(', ') + ')'); }
     return dif;
   }
   async function verificar(esp) {   // los ajustes y el modelo (abre y cierra el panel de ajustes) + lo rápido
@@ -4258,8 +4292,21 @@
   // nunca se toca). Y el renombre SUBE la tarjeta arriba de la grilla: Flow puede reusar los nodos, así que el `elegida.tile` de antes
   // sigue conectado pero muestra OTRA imagen (se miraba el título de la tarjeta equivocada → «⚠ no la renombré» con el nombre puesto).
   // La tarjeta se busca SIEMPRE por su clave (m: + data-media-id), esté donde esté; el nodo guardado vale sólo si sigue mostrando esa imagen
+  // (0.7.2.36) el procedimiento, para CUALQUIER tarjeta ({key, tile}) → '' (quedó con ese nombre) o el motivo. Consumidores:
+  // renombrarElegida (la elegida pasa a su `ren`) · reelegirPuente (la nueva pasa a su `ren`; la vieja deja de llamarse así)
   async function renombrarElegida(item, elegida, ref) {
     const ren = String(item.ren);
+    const por = await renombrarTarjeta(item.id, elegida, ren);
+    if (!por) {
+      ref.titulo = ren;
+      await setProg(item.id, { elegida: ref });
+      await log('✏ ' + item.id + ': la elegida se llama «' + ren + '» en Flow (⋮ › «Cambiar nombre»)');
+      return;
+    }
+    await log('⚠ ' + item.id + ': no la renombré a «' + ren + '» (' + por + '): «Iniciar» y los adjuntos la toman por su tarjeta');
+  }
+  async function renombrarTarjeta(id, elegida, nombre) {
+    const ren = String(nombre);
     const R = V.renombrar || {};
     const conImg = (t) => (t.matches && t.matches('img[data-media-id]') ? [t] : []).concat(qsa('img[data-media-id]', t));
     const mismaImg = (t) => !!t && !!t.isConnected && (!claveMedia(elegida.key) || conImg(t).some((i) => 'm:' + i.getAttribute('data-media-id') === elegida.key));
@@ -4274,7 +4321,7 @@
     const hecho = () => { const t = tile(); return !!t && (norm(tituloTarjeta(t)) === norm(ren) || (t.matches && t.matches('img[alt]') ? [t] : []).concat(qsa('img[alt]', t)).some((i) => norm(i.getAttribute('alt') || '') === norm(ren))); };
     let por;
     try {
-      por = await conVista('renombrar ' + item.id, async () => {
+      por = await conVista('renombrar ' + id, async () => {
         const t = tile();
         const mb = t && (await botonMenu({ ...elegida, tile: t }));
         if (!mb) return 'no veo el ⋮ de la tarjeta';
@@ -4299,15 +4346,10 @@
       if (e instanceof Corte) throw e;
       por = String((e && e.message) || e).slice(0, 120);
     }
-    if (!por) {
-      ref.titulo = ren;
-      await setProg(item.id, { elegida: ref });
-      await log('✏ ' + item.id + ': la elegida se llama «' + ren + '» en Flow (⋮ › «Cambiar nombre»)');
-      return;
-    }
+    if (!por) return '';
     escape();
     await cerrarFondo();
-    await log('⚠ ' + item.id + ': no la renombré a «' + ren + '» (' + por + '): «Iniciar» y los adjuntos la toman por su tarjeta');
+    return por;
   }
   async function refVideo(item) {
     // (0.7.2.18) «Iniciar» por nombre (cola del doc): la elegida de la imagen de esta cola que se llama así; si no, por su nombre
@@ -6830,7 +6872,50 @@
   }
   function esSubida(x) {
     if (x.key && (SUBIDAS_K.has(x.key) || (((PROG || {})._subida || {}).keys || []).includes(x.key))) return true;
-    return x.clase === 'imagen' && EXT_ARCHIVO.test(String(tituloTarjeta(x.root) || '').trim());
+    // (0.7.2.36) + el nombre en el alt / title de la tarjeta (una subida A MANO no pasa por anotarSubida: sólo la delata su nombre)
+    const nombres = [tituloTarjeta(x.root), ...qsa('img[alt],[title]', x.root).map((e) => e.getAttribute('alt') || e.getAttribute('title'))];
+    return x.clase === 'imagen' && nombres.some((s) => EXT_ARCHIVO.test(String(s || '').trim()));
+  }
+  // (0.7.2.36) el TIPO de una tarjeta: el de su medio; una en curso o con error, video si trae un <video> / flow-video-tile (la misma
+  // prueba que tipoDe de mirar.js), si no null (no se sabe: puede ser de cualquiera)
+  function tipoTarjeta(x) {
+    if (esFinal(x)) return x.clase;
+    const css = 'video, ' + (X.tile_video_css || 'flow-video-tile');
+    return x.root && ((x.root.matches && x.root.matches(css)) || x.root.querySelector(css)) ? 'video' : null;
+  }
+  // (0.7.2.36, en vivo 23-11 con la corrida ANDANDO: «sin memoria tras recargar y hay N tarjeta(s) generando: puede ser una suya» y
+  // eran de p07-img-producto, un ítem en vuelo) las tarjetas GENERANDO que pueden ser de `id`: fuera las ANCLADAS a otro ítem
+  // (anclasAjenas + ligado, como vistazoDe y observar: la memoria de esta carga), las del OTRO tipo (tipoTarjeta) y tantas como
+  // marcadores esperan los envíos en vuelo de otros ítems que todavía no anclaron (la cuenta de tardiasSinFoto: `ajenas`).
+  // → {n, ancladas, otroTipo, enVuelo}
+  function cursoQuePuedeSer(ts, id, tipo) {
+    const cur = ts.filter((x) => x.clase === 'curso');
+    const ajenasA = anclasAjenas(id, tipo);
+    const anc = cur.filter((x) => ajenasA.some((A) => ligado(A, x.root)));
+    const otro = cur.filter((x) => !anc.includes(x) && tipoTarjeta(x) === otroK(tipoK(tipo)));
+    const libres = cur.length - anc.length - otro.length;
+    const aj = { [tipoK(tipo)]: 0, [otroK(tipoK(tipo))]: 0 };
+    for (const a of gruposActivos()) {
+      if (a.item.id === id || a.p.estado === 'dudoso' || !a.g.clic || a.g.completo || a.m.anclas.some((A) => A.isConnected)) continue;
+      aj[tipoK(a.g.tipo)] += Math.max(0, (a.g.pedidas || a.g.n || 0) - (a.g.keys || []).length);
+    }
+    const enVuelo = aj[tipoK(tipo)] + Math.max(0, aj[otroK(tipoK(tipo))] - otro.length);
+    return { n: Math.max(0, libres - enVuelo), ancladas: anc.length, otroTipo: otro.length, enVuelo: Math.min(libres, enVuelo) };
+  }
+  // (0.7.2.36) las claves conocidas (CF.clavesDe, comun.js) de cada ítem: otras = de OTROS ítems (clave → clicMs de su envío, 0 si
+  // no se sabe) · viejas = las de `id` mismo menos las del envío que se mira (gEste: el suyo nunca trae claves; por las dudas)
+  function clavesConocidas(P, id, gEste) {
+    const otras = new Map();
+    const viejas = new Set();
+    const deEste = new Set((gEste && Array.isArray(gEste.keys)) ? gEste.keys : []);
+    for (const [oid, op] of Object.entries(P || {})) {
+      if (!op || typeof op !== 'object' || oid.startsWith('_')) continue;
+      for (const [k, ms] of CF.clavesDe(op)) {
+        if (oid !== id) otras.set(k, Math.max(otras.get(k) || 0, ms));
+        else if (!deEste.has(k)) viejas.add(k);
+      }
+    }
+    return { otras, viejas };
   }
   // «otro prompt» = la tarjeta se ATRIBUYE por su texto a OTRO ítem (el mismo dueñoPorPrompt de observar). Un texto que no se
   // parece al prompt NO alcanza (Flow muestra «Veo 3.1 - Lite»…: m13-dudoso-f5-salio descartaba sus propias 3 tarjetas)
@@ -6848,27 +6933,41 @@
     if (g.clicMs && Date.now() - g.clicMs < (V.vistazo_nada_s || 60) * 1000) return '⚠ no sé (todavía no aparece ninguna tarjeta)';
     const ts = tiles();
     if (!ts.length) return '⚠ no sé (no veo ninguna tarjeta en la grilla: ¿cargó Flow?)';
-    const curso = ts.filter((x) => x.clase === 'curso').length;
-    if (curso) return '⚠ no sé (sin memoria tras recargar y hay ' + curso + ' tarjeta(s) generando en Flow: puede ser una suya)';
-    const antes = new Set(Array.isArray(g.snapKeys) ? g.snapKeys : []);
-    const otras = new Map();   // key → clicMs del envío (de otro ítem) que la tomó
-    for (const [oid, op] of Object.entries(P || {})) {
-      if (oid === id) continue;
-      for (const c of ['g_img', 'g_vid']) { const o = (op || {})[c]; if (o && Array.isArray(o.keys)) o.keys.forEach((k) => otras.set(k, o.clicMs || 0)); }
-    }
+    // (0.7.2.36) noSalio: false · '--no-salio' (Claude VIO que no salió) · 'regenerar' (la orden de Leandro de rehacer la pieza; misma prueba)
+    const etiqueta = noSalio === true ? '--no-salio' : noSalio || '';
+    // (a) generando: sólo cuentan las que PUEDEN ser suyas (fuera las de ítems en vuelo y las del otro tipo; cursoQuePuedeSer)
+    const cq = cursoQuePuedeSer(ts, id, tipo);
+    const aparte = [cq.ancladas && cq.ancladas + ' anclada(s) a otro ítem', cq.otroTipo && cq.otroTipo + ' del otro tipo', cq.enVuelo && cq.enVuelo + ' de envíos en vuelo'].filter(Boolean);
+    if (cq.n) return '⚠ no sé (sin memoria tras recargar y hay ' + cq.n + ' tarjeta(s) generando en Flow que no son de ningún ítem en vuelo: puede ser una suya' + (aparte.length ? '; aparte ' + aparte.join(', ') : '') + ')';
+    // (b) las más nuevas que su envío: fuera las de antes (snapKeys + sus claves viejas), las de otros ítems (CF.clavesDe: también las
+    // de un prog rehecho por reintentar/regenerar —keys_antes— y lo que quedó en Flow) y las ancladas a otro ítem en esta carga
+    const kc = clavesConocidas(P, id, g);
+    const antes = new Set([...(Array.isArray(g.snapKeys) ? g.snapKeys : []), ...kc.viejas]);
+    const otras = kc.otras;   // key → clicMs del envío (de otro ítem) que la tomó
     const S = g.snapNueva ? ts.find((x) => x.key === g.snapNueva) : null;
     const arriba = S ? ts.filter((x) => x !== S && (x.root.compareDocumentPosition(S.root) & Node.DOCUMENT_POSITION_FOLLOWING)) : ts;
-    const libres = arriba.filter((x) => !(x.key && (antes.has(x.key) || otras.has(x.key))));
+    const ajenasA = anclasAjenas(id, tipo);
+    const libres = arriba.filter((x) => x.clase !== 'curso' && !(x.key && (antes.has(x.key) || otras.has(x.key))) && !ajenasA.some((A) => ligado(A, x.root)));
     const motivo = new Map(libres.map((x) => [x, noPuedeSer(x, tipo, id, prompt)]));
     const sinDueno = libres.filter((x) => !motivo.get(x));   // (0.7.2.35 A) subidas, errores, otro tipo u otro prompt: no son suyas
-    if (sinDueno.length) return '⚠ no sé (hay ' + sinDueno.length + ' tarjeta(s) más nueva(s) que su envío que no son de ningún otro ítem: pueden ser suyas; mirá Flow)';
-    const descartes = libres.length ? ' · descarté ' + libres.length + ' que no pueden ser su salida (' + [...new Set(motivo.values())].join(', ') + ')' : '';
-    if (!noSalio) {
+    const descartados = libres.filter((x) => motivo.get(x));
+    const descartes = descartados.length ? ' · descarté ' + descartados.length + ' que no pueden ser su salida (' + [...new Set(descartados.map((x) => motivo.get(x)))].join(', ') + ')' : '';
+    let ignore = '';
+    if (sinDueno.length) {
+      if (!etiqueta) return '⚠ no sé (hay ' + sinDueno.length + ' tarjeta(s) más nueva(s) que su envío que no son de ningún otro ítem: pueden ser suyas; mirá Flow. Si VISTE que no salió (el prompt seguía en la caja), `reintentar ' + id + ' --no-salio`)';
+      // (0.7.2.36, coordinador 23-11) con --no-salio / regenerar las TERMINADAS sin dueño no frenan (restos de otra franja): se ignoran
+      // y se nombran. Salvo que su texto sea el de SU prompt (dueñoPorPrompt): ésas son suyas → salió
+      const suyas = prompt ? sinDueno.filter((x) => dueñoPorPrompt(x.root, [{ id, prompt }, ...otrosPrompts(id)]) === id) : [];
+      if (suyas.length) return '⚠ no sé (hay ' + suyas.length + ' tarjeta(s) más nueva(s) que su envío con el texto de SU prompt: salió; mirá Flow)';
+      const desc = sinDueno.map((x) => x.clase + ' ' + String(tituloTarjeta(x.root) || x.key || '¿sin clave?').slice(0, 40));
+      ignore = '; ' + etiqueta + ': ignoré ' + sinDueno.length + ' tarjeta(s) terminada(s) sin dueño (' + desc.join(', ') + ')';
+    }
+    if (!etiqueta) {
       if (!S) return '⚠ no sé (sin memoria tras recargar y no veo la tarjeta más nueva que había al enviarlo: la grilla vino corta o abajo). Si VISTE que no salió (el prompt seguía en la caja), `reintentar ' + id + ' --no-salio`';
       const despues = arriba.some((x) => (otras.get(x.key) || 0) > (g.clicMs || 0));
       if (!despues && posDe(scroller()) > 4) return '⚠ no sé (sin memoria tras recargar y la grilla no está arriba: subila y probá de nuevo)';
     }
-    return 'no salió nada (sin memoria tras recargar: en Flow ninguna tarjeta generando ni ninguna sin dueño más nueva que su envío de las ' + CF.hhmm(g.clic) + (noSalio ? '; --no-salio' : '') + descartes + ')';
+    return 'no salió nada (sin memoria tras recargar: en Flow ninguna tarjeta suya generando' + (aparte.length ? ' (aparte ' + aparte.join(', ') + ')' : '') + (ignore ? '' : ' ni ninguna sin dueño más nueva que su envío') + ' de las ' + CF.hhmm(g.clic) + (etiqueta && !ignore ? '; ' + etiqueta : '') + descartes + ignore + ')';
   }
   function miradaDudoso(it, dg, sinMem) {   // → {que: 'nada' | 'salieron' | 'no_se', texto} · sólo mira · sinMem = {P, noSalio} (sólo `reintentar`)
     const g = dg && dg.g;
@@ -6923,7 +7022,8 @@
     for (const id of dud) {
       const it = cola.items.find((i) => i.id === id) || { id };
       if (traba) { no.push(id + ' (dudoso con ' + traba + ': no lo toco; sigue Leandro, desde el panel)'); continue; }
-      const m = miradaDudoso(it, CF.dudosoG(P[id]), { P, noSalio: c.no_salio === true });   // (0.7.2.34) + sin memoria tras un F5
+      // (0.7.2.34) + sin memoria tras un F5 · (0.7.2.36) `regenerar` (la orden de Leandro) usa la misma prueba que --no-salio
+      const m = miradaDudoso(it, CF.dudosoG(P[id]), { P, noSalio: c.no_salio === true ? '--no-salio' : c.regenerar === true ? 'regenerar' : false });
       miradas[id] = m.texto;
       if (m.que === 'nada') { mirados.push(id); AUTO_DUD.dicho.delete(id); await log('Dudoso ' + id + ' reenviado (' + quien + '): miré Flow: ' + m.texto); continue; }
       const motivo = m.que === 'salieron' ? m.texto : m.texto + (corriendo ? '' : ' — si son suyas, las tomo al seguir');
@@ -6936,6 +7036,94 @@
     const out = { ...r, no: no.concat(r.no || []), miradas };
     if (!(out.reintentar || []).length && no.length) return { ...out, ok: false, error: no.join(' · ') };
     return out;
+  }
+  // (0.7.2.36, Leandro 23-11 11:4x «Monje = la 1, rehacé»: cambió la elección de p13-img-monje de la 2 a la 1 y `elegir` decía «no
+  // espera elección») `puente_flow.py reelegir <id> <n> --de-leandro`: la candidata n DE ESE ENVÍO (g_img.ordenKeys = el orden de
+  // las insignias ·1…·n de revisarElecciones) pasa a ser la elegida. Orden: (1) la nueva, por su clave (si no está cargada, bajando
+  // la grilla: desdeAbajo con `hacer`), toma el ❤ — no está → ✗ sin tocar nada · (2) la vieja pierde el ❤ y su nombre («DESCARTADA
+  // <id>»: dos tarjetas con el mismo `ren` dejan a la lista del «+» en empate) · (3) la nueva toma su `ren` (renombrarTarjeta) ·
+  // (4) prog.elegida / en_flow / el manifiesto, la copia a _flow/elegidas/<id>.png (la vieja la movió el puente a _old/ antes) ·
+  // (5) los que la usan (CF.dependientesDe: derivadas, adjuntos, «Iniciar», videos) vuelven a PENDIENTE de nuevo (CF.reintentar
+  // todo + de_nuevo, la misma llave de `reintentar --todo --de-nuevo`). Un renombre que falla no frena (la cola toma la elegida por
+  // su clave: refDe): queda en `avisos` y en el registro. Nunca con un freno de cuenta
+  async function reelegirPuente(c) {
+    if (alarma || (await leer('frenoCuenta'))) return { ok: false, error: 'Freno de cuenta puesto: no toco nada (sigue Leandro, desde el panel)' };
+    if (c.origen !== 'panel' && c.de_leandro !== true) return { ok: false, error: 'cambiar una elección ya hecha lo pide Leandro: `reelegir ' + (c.item || '<id>') + ' <n> --de-leandro`' };
+    if (ocupadoEn) return { ok: false, error: 'Ya estoy ' + ocupadoEn };
+    const [cola, P] = [(await leer('cola')) || { items: [] }, (await leer('prog')) || {}];
+    const item = (cola.items || []).find((i) => i.id === c.item);
+    if (!item) return { ok: false, error: (c.item || '?') + ' no está en la lista' };
+    if (item.tipo !== 'imagen') return { ok: false, error: item.id + ' es ' + item.tipo + ': reelegir es para una imagen de la cola' };
+    const p = P[item.id] || {};
+    const vieja = elegidaDe(p);
+    if (!vieja) return { ok: false, error: item.id + ' todavía no tiene elegida: `elegir ' + item.id + ' <n> --de-leandro`' };
+    const sc = CF.sinCompletar(p);
+    if (sc) return { ok: false, error: item.id + ': ' + sc };
+    const orden = ((p.g_img || {}).ordenKeys || []).slice();
+    if (!orden.length) return { ok: false, error: item.id + ': no sé cuáles eran sus candidatas (su registro no guarda el orden del envío: se repuso del manifiesto o es de otra corrida)' };
+    const n = Math.round(Number(c.n));
+    if (!(n >= 1 && n <= orden.length)) return { ok: false, error: 'número 1 a ' + orden.length };
+    const key = orden[n - 1];
+    if (!/^[mu]:/.test(key || '')) return { ok: false, error: item.id + ': la candidata ' + n + ' no tiene clave firme («' + String(key).slice(0, 16) + '»): tras una recarga no la reconozco' };
+    if (key === vieja.key) return { ok: false, error: item.id + ': la ' + n + ' ya es la elegida' };
+    // (como `subir`) sin corrida: el resto de un Frenar viejo no corta esto · COLA (la carga sólo una corrida) prestada mientras dura:
+    // elegidaADisco y manifiestoItem la leen (tanda, origen); al terminar vuelve a null si nadie la cambió
+    const prestada = !corriendo && !COLA;
+    if (!corriendo) parar = null;
+    if (prestada) COLA = cola;
+    const conTarjeta = async (ref, fn) => { const o = buscarTarjeta(ref, true); return o ? !!(await fn(o)) : desdeAbajo(ref, 0, null, fn); };
+    const avisos = [];
+    const quien = c.origen === 'panel' ? 'panel' : 'chat (lo declaró Claude: --de-leandro)';
+    const ref = { key, srcH: '', titulo: null, como: 'reelegida · ' + quien };
+    ocupadoEn = 'cambiando la elegida de ' + item.id;
+    try {
+      await log('↺ ' + item.id + ': la elegida pasa a la ' + n + ' (' + quien + '; antes ' + String(vieja.key || vieja.srcH || '?').slice(0, 16) + ')');
+      const okN = await conTarjeta({ key }, async (o) => {
+        ref.srcH = o.srcH || '';
+        ref.titulo = tituloTarjeta(o.tile) || null;
+        if (!esFavorito(o)) {
+          const b = botonFav(o, 'no');
+          if (b) { pulsar(b); await raw(1200); } else await blando(favoritoPorMenu(o), false);
+        }
+        return true;
+      });
+      if (!okN) return { ok: false, error: item.id + ': no encuentro en la grilla la candidata ' + n + ' (' + key.slice(0, 16) + '…): no toqué nada' };
+      const okV = await conTarjeta(vieja, async (o) => {
+        const b = botonFav(o, 'si');
+        if (b) { pulsar(b); await raw(800); }
+        if (item.ren) { const por = await renombrarTarjeta(item.id, o, 'DESCARTADA ' + item.id); if (por) avisos.push('la vieja sigue llamándose «' + item.ren + '» (' + por + ')'); }
+        return true;
+      });
+      if (!okV) avisos.push('no encontré la vieja en la grilla' + (item.ren ? ' (sigue llamándose «' + item.ren + '»)' : '') + ': la cola toma la nueva por su clave');
+      if (item.ren) {
+        let por = 'no la encontré para renombrarla';
+        await conTarjeta({ key }, async (o) => { por = await renombrarTarjeta(item.id, o, item.ren); return true; });
+        if (por) avisos.push('la nueva no quedó con el nombre «' + item.ren + '» (' + por + ')'); else ref.titulo = String(item.ren);
+      }
+      const p2 = await prog(item.id);
+      const ef = p2.en_flow ? { ...p2.en_flow, tarjetas: [key], elegida: { key, srcH: ref.srcH, titulo: ref.titulo, como: ref.como }, t: hora() } : null;
+      if (ef) delete ef.disco;
+      await setProg(item.id, { elegida: ref, ...(ef ? { en_flow: ef } : {}), reelegida: { antes: vieja.key || vieja.srcH || null, n, t: hora(), quien } });
+      const disco = await elegidaADisco(item, ref);
+      if (ef) {
+        if (disco) ef.disco = disco;
+        await setProg(item.id, { en_flow: ef });
+        if (COLA && COLA.origen === 'cola') await manifiestoItem(item, { variantes: [], en_flow: ef });
+      } else if (Object.keys(p2.bajados || {}).length) avisos.push('la elegida de antes se había BAJADO como variante: la nueva queda en Flow' + (disco ? ' y en ' + corto(disco) : ''));
+      // (5) los que la usan, de nuevo
+      const deps = CF.dependientesDe(cola.items, item.id);
+      const bajadosViejos = {};
+      for (const d of deps) { ELECCION.delete(d); const b = Object.values((P[d] || {}).bajados || {}).filter(Boolean); if (b.length) bajadosViejos[d] = b; }
+      const r = deps.length ? await CF.reintentar(S, { items: deps, todo: true, de_nuevo: true, origen: c.origen === 'panel' ? 'panel' : 'puente' }) : { ok: true, reintentar: [], no: [] };
+      await log('✓ ' + item.id + ': elegida la ' + n + (ref.titulo ? ' «' + ref.titulo + '»' : '') + (disco ? ' · copia ' + corto(disco) : '')
+        + (deps.length ? ' · de nuevo: ' + ((r.reintentar || []).join(', ') || 'ninguno') + ((r.no || []).length ? ' · no: ' + r.no.join(' · ') : '') : ' · nadie la usa')
+        + (avisos.length ? ' · ⚠ ' + avisos.join(' · ') : ''));
+      return { ok: true, item: item.id, n, antes: vieja.key || null, elegida: key, titulo: ref.titulo, disco: disco || null,
+        dependientes: deps, de_nuevo: r.reintentar || [], no: r.no || [], bajados_viejos: bajadosViejos, avisos };
+    } finally {
+      ocupadoEn = '';
+      if (prestada && COLA === cola) COLA = null;
+    }
   }
   // (0.7.2.20) `c`: la orden entera (lo_pidio_leandro: un RECHAZADO por Flow también desde el puente, si Leandro lo pidió en el chat)
   async function alternarPuente(id, origen, c = {}) {
@@ -7232,6 +7420,10 @@
         sinEl();
         return corriendo ? enCola(() => { sinEl(); return reintentarPuente(c); }, 'reintentar ' + (c.fallados ? 'los fallados' : (c.items || []).join(', '))) : reintentarPuente(c);
       }
+      // (0.7.2.36) `puente_flow.py reelegir <id> <n> --de-leandro`: cambia la elección ya hecha (reelegirPuente) — con la corrida, entre pasos
+      case 'reelegir':
+        ELECCION.delete(c.item);
+        return corriendo ? enCola(() => reelegirPuente(c), 'reelegir ' + c.item) : reelegirPuente(c);
       // (13-11 H76 c1-B12/B16/B17) `puente_flow.py ver <id>`: centra en pantalla las candidatas de un ítem que espera elección
       // (la grilla va de la más nueva a la más vieja: las de antes quedan abajo y `captura` sólo ve la pantalla). Sin clic: sólo la vista
       case 'ver': {

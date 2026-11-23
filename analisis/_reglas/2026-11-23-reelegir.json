@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"HERRAMIENTA",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"Leandro cambia una imagen YA elegida («X = la 1, rehacé») → `puente_flow.py reelegir <id> <n> --de-leandro` (MCP `reelegir`): retoma la candidata n de ESE envío, mueve el ❤ y el nombre «F<NN> …», pisa la copia de `_flow/elegidas/` (la vieja y los bajados de los dependientes van a `_old/`) y devuelve a pendiente DE NUEVO a todo lo que depende de ella (depende_de/derivada_de/adjuntos/iniciar, transitivo). Lo que NO depende de ella se pide aparte con `alternar`. `elegir` no sirve: sólo contesta una elección pendiente.",
+ "imprevisto":{"sintoma":"`elegir <id> <n> --de-leandro` sobre una imagen ya elegida → «no espera elección»; no hay cómo cambiar la elegida",
+  "causa":"`elegir` sólo contesta una ELECCION pendiente; no existía orden para rehacer una elección hecha ni para devolver sus dependientes",
+  "accion":"`puente_flow.py reelegir <id> <n> --de-leandro` (0.7.2.36); probado en prueba_reelegir.py y la maqueta m13-img-reelegir"}}

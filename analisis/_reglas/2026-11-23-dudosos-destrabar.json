@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"HERRAMIENTA",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"(0.7.2.36) Un DUDOSO tras F5 que Claude VIO que no salió se destraba con `reintentar ID --no-salio` (o `regenerar pNN`, misma prueba): sólo frena una tarjeta GENERANDO que pueda ser suya (no cuentan las de ítems en vuelo ni las del otro tipo); las TERMINADAS sin dueño se ignoran y quedan nombradas en el registro. `reintentar`/`alternar`/`regenerar` guardan las claves viejas del ítem (`keys_antes`) para que sus tarjetas no queden «sin dueño».",
+ "imprevisto":{"sintoma":"`reintentar --no-salio` / `regenerar` dicen «hay 6-9 tarjeta(s) más nueva(s) sin dueño» o «hay N generando» PARA SIEMPRE; los dependientes, inválido",
+  "causa":"toda tarjeta generando frenaba (aunque fuera de un ítem en vuelo); reintentar/regenerar borraban las claves viejas del ítem; --no-salio seguía exigiendo 0 terminadas sin dueño",
+  "accion":"0.7.2.36: miradaSinMemoria con cursoQuePuedeSer + CF.clavesDe/keys_antes; --no-salio y regenerar ignoran las terminadas sin dueño"}}

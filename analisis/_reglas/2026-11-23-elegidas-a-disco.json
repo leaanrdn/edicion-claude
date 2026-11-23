@@ -1,0 +1,6 @@
+{"fecha":"23-11","quien":"COORDINADOR",
+ "reglas_archivo":"reglas/BLOQUES-Y-GENERACION.md","reglas_seccion":"## Cola Flow — imprevistos de la cola (22-11)",
+ "reglas_texto":"(Leandro 23-11 10:5x «Puedes guardar imagenes», PISA el «no se baja la imagen» del 05-11) Cola Flow baja a disco UNA copia de cada imagen ELEGIDA (`<tanda>/_flow/elegidas/<id>.png`, `ext.elegidas_a_disco: true`, 0.7.2.35) y, si no la encuentra en la grilla de Flow, la RE-SUBE sola de ahí en vez de recorrer la grilla.",
+ "imprevisto":{"sintoma":"imagen vieja que no aparece en la grilla de Flow → pide la mano o recorre miles de tarjetas («actividad inusual»)",
+  "causa":"la grilla de Flow es perezosa/virtual y no busca por nombre; la imagen elegida no estaba en disco",
+  "accion":"elegidas_a_disco true: copia a _flow/elegidas/ al elegir y re-subida automática si falta"}}

@@ -13,7 +13,19 @@
     // (0.7.2.18, 13-11) la cola desde el doc (cola.py --doc): ren = nombre que se le pone en Flow a la elegida · adjuntos = por
     // nombre («Buscar activos») · iniciar = el fotograma «Iniciar» por nombre · copias (a-roll 2, b-roll 1, pizarra 1) ·
     // modelo ('lp' | 'omni') · dur ('8 s' | '10 s')
-    'ren', 'adjuntos', 'iniciar', 'copias', 'modelo', 'dur', 'etiqueta'];
+    'ren', 'adjuntos', 'iniciar', 'copias', 'modelo', 'dur', 'etiqueta',
+    // (23-11, FORMATOS-13: todos los Omni salieron en Fotogramas) modo = 'Ingredientes' en un Omni (CF.modoVideo, regla H77) · ingredientes
+    // = la lista que trae una cola hecha a mano en vez de `adjuntos` (CF.adjuntosDe la pasa a adjuntos). Antes se perdían al cargar
+    'modo', 'ingredientes'];
+  // (23-11) los adjuntos de un ítem de la cola: `adjuntos` si trae; si no, `ingredientes` SIN el `iniciar` (enviarVideo ya lo pone
+  // como «la imagen de la pieza»; comparado sin «.png», como itemDeAdjunto). Test: verificar/test_aroll_ingredientes.py
+  CF.adjuntosDe = (i) => {
+    const nom = (s) => CF.norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));
+    if (Array.isArray(i && i.adjuntos) && i.adjuntos.length) return i.adjuntos;
+    const ing = Array.isArray(i && i.ingredientes) ? i.ingredientes.filter((n) => typeof n === 'string' && n.trim()) : [];
+    if (!ing.length) return (i && i.adjuntos) ?? null;
+    return ing.filter((n) => !i.iniciar || nom(n) !== nom(i.iniciar));
+  };
   // (0.6.0 v2l, Leandro 27-10 14:25: «siempre pero siempre Veo 3.1 Lite [Lower Priority]») el modelo de VIDEO es FIJO y
   // vive SÓLO acá (el puente lo lee de este archivo). cfg.modeloVideo se ignora; nunca hay otro (ni Fast, ni Quality, ni Lite a secas)
   CF.MODELO_VIDEO = 'Veo 3.1 - Lite [Lower Priority]';
@@ -244,6 +256,47 @@
     if (CF.SALTEAR.includes(p.estado) || p.rechazo) return null;
     for (const campo of ['g_vid', 'g_img']) if (sinLlegada(p[campo]) && !p[campo].fallo) return { campo, g: p[campo], ex: false };
     return p.estado === 'dudoso' ? { campo: null, g: null, ex: false } : null;
+  };
+  // (0.7.2.36, en vivo 23-11 FORMATOS-13: `reintentar`/`regenerar` dejan `prog[id]` nuevo y sus tarjetas de antes —g_img/g_vid.keys—
+  // quedaban SIN DUEÑO en la grilla: «hay 6-9 tarjeta(s) más nueva(s) que su envío que no son de ningún otro ítem» frenaba para
+  // siempre a los dudosos) TODAS las claves de tarjeta anotadas en un registro → [[clave, clicMs del envío (0 si no se sabe)]]: sus
+  // envíos, el dudoso salteado (exDudoso), el perdido por el límite, lo que dejó en Flow (en_flow, en_flow_antes, elegida) y lo que
+  // ya traía de antes (keys_antes). Consumidores: CF.reintentar y CF.alternar (las guardan en keys_antes al rehacer el registro) ·
+  // content.js clavesConocidas (miradaSinMemoria: reintentar, autoDudosos, regenerar)
+  CF.clavesDe = (p) => {
+    p = p || {};
+    const out = [];
+    for (const g of [p.g_img, p.g_vid, (p.exDudoso || {}).g, (p.perdido_img || {}).g, (p.perdido_vid || {}).g]) if (g && Array.isArray(g.keys)) g.keys.forEach((k) => out.push([k, g.clicMs || 0]));
+    for (const ef of [p.en_flow, ...(Array.isArray(p.en_flow_antes) ? p.en_flow_antes : [])]) if (ef) [...(ef.tarjetas || []), (ef.elegida || {}).key].forEach((k) => out.push([k, 0]));
+    if (p.elegida && p.elegida.key) out.push([p.elegida.key, 0]);
+    (Array.isArray(p.keys_antes) ? p.keys_antes : []).forEach((k) => out.push([k, 0]));
+    return out.filter(([k]) => typeof k === 'string' && /^[mu]:/.test(k));   // sólo claves firmes (la e: es de una carga)
+  };
+  const keysAntes = (p) => { const ks = [...new Set(CF.clavesDe(p).map(([k]) => k))]; return ks.length ? { keys_antes: ks.slice(-60) } : {}; };
+  // (0.7.2.36, Leandro 23-11 «Monje = la 1, rehacé») los que USAN la imagen de `id`, en cadena (la derivada de la derivada, el video
+  // de la derivada): depende_de · derivada_de · y por NOMBRE su `ren` en adjuntos / ingredientes / iniciar (sin «.png»: como
+  // content.js itemDeAdjunto). En el orden de la cola. Consumidores: content.js reelegirPuente · gemelo en Python:
+  // autonomia_flow.dependientes (puente_flow.py reelegir mueve sus archivos viejos a _old/) — los dos se prueban con la misma cola
+  CF.dependientesDe = (items, id) => {
+    const L = Array.isArray(items) ? items : [];
+    const nom = (s) => CF.norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));
+    const ya = new Set([id]);
+    let frente = [id];
+    while (frente.length) {
+      const sig = [];
+      for (const f of frente) {
+        const fi = L.find((i) => i.id === f);
+        const ren = fi && fi.ren ? nom(fi.ren) : '';
+        for (const i of L) {
+          if (!i || ya.has(i.id)) continue;
+          const usa = (i.depende_de || []).includes(f) || i.derivada_de === f
+            || (!!ren && [i.iniciar, ...(i.adjuntos || []), ...(i.ingredientes || [])].some((n) => typeof n === 'string' && nom(n) === ren));
+          if (usa) { ya.add(i.id); sig.push(i.id); }
+        }
+      }
+      frente = sig;
+    }
+    return L.filter((i) => i && i.id !== id && ya.has(i.id)).map((i) => i.id);
   };
   // una línea al registro desde fuera de la pestaña (el service worker, sin Flow abierto)
   CF.anotar = async (S, m) => {
@@ -580,6 +633,7 @@
         bajarImagenes: c.bajarImagenes === true,   // (0.7.2.13) la cola pide bajar las imágenes elegidas (por defecto quedan en Flow)
         items: c.items.map((i) => {
           const it = Object.fromEntries(CF.CAMPOS.map((k) => [k, i[k] ?? null]));
+          it.adjuntos = CF.adjuntosDe(i);   // (23-11) `ingredientes` → adjuntos (sin el iniciar)
           it.ruta = `${c.tanda}/${i.carpeta}/_variantes/${i.id}`;
           return it;
         }),
@@ -857,6 +911,14 @@
     if (!Object.keys(ahora).length) return ['resumen'];
     return ['motor', 'res', 'dur', 'rel', 'x'].filter((k) => (antes[k] || '') !== (ahora[k] || ''));
   };
+  // (23-11, FORMATOS-13: pedido 11 s, el botón «Vídeo · 720p · 14 s · x1» y el video de 14 s) gemelo de cajaContradice, pero contra
+  // LO PEDIDO: los campos que el botón cerrado dice DISTINTO de las etiquetas (sólo los que dicen los dos). [] = de acuerdo o no se sabe
+  CF.cajaDesacuerdo = (etiquetas, leido, variantes) => {
+    const g = CF.cajaGrupos(etiquetas, variantes);
+    const quiero = { motor: g.motor, res: g.p, dur: g.d, rel: g.r, x: g.x };
+    const ahora = leido || {};
+    return ['motor', 'res', 'dur', 'rel', 'x'].filter((k) => quiero[k] && ahora[k] && quiero[k] !== ahora[k]);
+  };
   // ¿abrir el panel? mem = lo que dejó la extensión (null = no se sabe: F5, otro proyecto, la mano, un aviso, un envío fallado…);
   // q = {etiquetas, modelo, chips (huellas de AHORA), leido (cajaResumen del botón), variantes}. → {abrir, completa, cambia,
   // contradice, chips, motivo}. completa = revisión entera (como antes de la memoria). chips: null (no hay) · 'quitar' (son todos de
@@ -917,7 +979,7 @@
       // y volvía a pendiente entero. 2.ª llave: traba_puente (puente_flow.py)
       if (p.en_flow && o.origen !== 'panel' && !o.de_nuevo) { no.push(id + ' (listo en Flow: ' + queEnFlow(p.en_flow) + '; está terminado. Generarlo DE NUEVO, sólo si Leandro lo pide: `reintentar ' + id + ' --todo --de-nuevo`)'); continue; }
       const k0 = Math.max(p.k0 || 0, ...Object.values(p.bajados || {}).map((a) => +((/__v(\d+)/.exec(a) || [0, 0])[1])));
-      const q = { k0 };
+      const q = { k0, ...keysAntes(p) };   // (0.7.2.36) sus tarjetas de antes no quedan «sin dueño» en la grilla
       if (p.en_flow || p.en_flow_antes) q.en_flow_antes = [...(p.en_flow_antes || []), ...(p.en_flow ? [p.en_flow] : [])].slice(-5);
       if (!o.todo && it.tipo === 'video_broll' && p.elegida) Object.assign(q, { elegida: p.elegida, fase: 'elegida', t_inicio: p.t_inicio, t_img_enviada: p.t_img_enviada, t_img_listas: p.t_img_listas, t_elegida: p.t_elegida, puntos_imagen: p.puntos_imagen });
       // lo YA GENERADO y sin bajar se conserva (se baja o se elige, no se vuelve a generar), salvo «todo» o rechazo
@@ -957,7 +1019,7 @@
     // un DUDOSO nunca vuelve a «pendiente» de un toque: 1.º toque = saltear (2.º = pendiente → se reenvía)
     const dg = sc || p.estado === 'dudoso' ? CF.dudosoG(p) : null;
     const sinEnvio = o.sinEnvio === true && p.estado === 'en curso' && !sc;
-    prog[id] = (p.estado || 'pendiente') === 'pendiente' || sc || p.estado === 'dudoso' || sinEnvio ? { k0, estado: 'saltear' } : { k0 };
+    prog[id] = { ...((p.estado || 'pendiente') === 'pendiente' || sc || p.estado === 'dudoso' || sinEnvio ? { k0, estado: 'saltear' } : { k0 }), ...keysAntes(p) };   // (0.7.2.36) keys_antes
     // (27-10 v2m) el salteado guarda su envío dudoso: el puente lo mira en Flow antes de un reenvío (el panel no lo necesita)
     if (dg && dg.g) prog[id].exDudoso = { campo: dg.campo, g: dg.g, t: CF.hora(), por: origen === 'panel' ? 'panel' : 'puente' };
     if (p.ref_aprendida) prog[id].ref_aprendida = p.ref_aprendida;

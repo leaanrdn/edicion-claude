@@ -40,6 +40,14 @@ const casos = {
 };
 const out = {};
 for (const [k, it] of Object.entries(casos)) out[k] = typeof CF.modoVideo === 'function' ? CF.modoVideo(it) : 'NO_EXISTE';
+// (23-11, FORMATOS-13) el ítem como queda TRAS cargarlo (CF.CAMPOS + CF.adjuntosDe, lo de cargarCola): la cola hecha a mano trae
+// modo «Ingredientes» e `ingredientes` (sin `adjuntos`)
+const crudo = { tipo: 'video_aroll', modelo: 'omni', modo: 'Ingredientes', dur: '11 s', iniciar: 'F13 p02 PRODUCTO', ingredientes: ['F13 p02 PRODUCTO.png', 'F13 p02 MADRE RAYOS X'], adjuntos: [] };
+const cargado = Object.fromEntries(CF.CAMPOS.map((k) => [k, crudo[k] ?? null]));
+if (typeof CF.adjuntosDe === 'function') cargado.adjuntos = CF.adjuntosDe(crudo);
+out.cargado_modo = CF.modoVideo(cargado);
+out.cargado_adjuntos = cargado.adjuntos;
+out.adjuntos_gana = typeof CF.adjuntosDe === 'function' ? CF.adjuntosDe({ adjuntos: ['a.png'], ingredientes: ['b'] }) : null;
 console.log(JSON.stringify(out));
 """
 
@@ -57,6 +65,13 @@ chk("CF.modoVideo · pizarra faceless (omni) → Fotogramas (pendiente de Leandr
 # 15-11 H77 VELIA (Leandro: «los vas a generar con OMNI INGREDIENTS estos videos ugc»): Omni con modo «Ingredientes» explícito
 chk("CF.modoVideo · omni con modo Ingredientes (H77 VELIA) → Ingredientes", r.get("omni_ingredientes") == "Ingredientes",
     repr(r.get("omni_ingredientes")))
+
+# 23-11 FORMATOS-13: CF.CAMPOS tiraba `modo` al cargar → todo Omni «Ingredientes» salía en Fotogramas con sólo su iniciar
+chk("cargarCola · Omni con modo Ingredientes SIGUE en Ingredientes tras cargarlo (CF.CAMPOS lleva modo)",
+    r.get("cargado_modo") == "Ingredientes", repr(r.get("cargado_modo")))
+chk("cargarCola · `ingredientes` sin adjuntos → adjuntos = ingredientes menos el iniciar",
+    r.get("cargado_adjuntos") == ["F13 p02 MADRE RAYOS X"], repr(r.get("cargado_adjuntos")))
+chk("CF.adjuntosDe · si trae `adjuntos`, mandan esos", r.get("adjuntos_gana") == ["a.png"], repr(r.get("adjuntos_gana")))
 
 content = (EXT / "content.js").read_text(encoding="utf-8")
 chk("content.js · enviarVideo decide el modo con CF.modoVideo", "const modo = CF.modoVideo(item);" in content)

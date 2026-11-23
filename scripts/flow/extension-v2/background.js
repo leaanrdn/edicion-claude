@@ -500,7 +500,8 @@ async function pestana(conInicio) {   // (0.7.2 T7) conInicio: Empezar / Seguir 
 // (0.7.2.20) con TOPE: la pestaña puede estar parada (la mano de Leandro, un paso largo) y el puente no espera para siempre. Pasado
 // el tope contesta la verdad: la orden LLEGÓ y puede aplicarse igual cuando la pestaña se destrabe (no repetirla). Copia del
 // Promise.race de ocupadoAhora. `subir` tarda (la CLI espera 120 s) y `reintentar` de un dudoso mira Flow antes de contestar
-const TOPE_TAB_MS = { subir: 110e3, reintentar: 60e3 };
+// (0.7.2.36) reelegir: hasta 3 búsquedas bajando la grilla (30 s c/u) + 2 renombres + la copia a disco
+const TOPE_TAB_MS = { subir: 110e3, reintentar: 60e3, reelegir: 170e3 };
 async function aTab(tab, cmd) {
   const ms = TOPE_TAB_MS[cmd.tipo] || 25e3;
   let to = null;
@@ -589,6 +590,17 @@ async function ejecutar(t) {
       if (dud.length && !tab) return { ok: false, error: dud.join(', ') + ': para reenviar un dudoso tengo que mirar Flow y no hay una pestaña de Flow abierta (abrí el proyecto y dejala al frente)' };
       const { mirados, ...dd } = d;   // (nunca del cuerpo del puente)
       return tab ? aTab(tab, { ...dd, tipo: 'reintentar', origen }) : CF.reintentar(S, { ...dd, origen });
+    }
+    // (0.7.2.36, Leandro 23-11 «Monje = la 1, rehacé») cambiar una elección ya hecha: siempre en la pestaña (toca la grilla de Flow:
+    // ❤, nombres, la copia a disco); los dependientes vuelven a pendiente allá mismo (reelegirPuente). Copia de `alternar` (el freno de
+    // cuenta lo corta acá también)
+    case 'reelegir': {
+      const { frenoCuenta } = await S.get('frenoCuenta');
+      const origen = t.origen === 'panel' ? 'panel' : 'puente';
+      if (frenoCuenta && origen !== 'panel') return { ok: false, error: 'Freno de cuenta puesto (' + frenoCuenta.motivo + '): no toco la grilla; sigue Leandro, desde el panel' };
+      const tab = await pestana();
+      if (!tab) return { ok: false, error: 'para cambiar la elegida tengo que tocar Flow y no hay una pestaña de Flow abierta (abrí el proyecto y dejala al frente)' };
+      return aTab(tab, { tipo: 'reelegir', item: d.item, n: d.n, de_leandro: d.de_leandro === true, origen });
     }
     case 'alternar': {
       const { run, prog = {}, frenoCuenta } = await S.get(['run', 'prog', 'frenoCuenta']);

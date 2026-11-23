@@ -1,0 +1,4 @@
+{"fecha":"23-11","quien":"HERRAMIENTA",
+ "imprevisto":{"sintoma":"maqueta_flow_v2 cola-v2-caja (M1 IMG-B abre 1 vez · M2 v4 toca «Vídeo») y cola-v2-omni1080-caro (baja la 1080p «· 3» y termina) en FALLA",
+  "causa":"ya fallan con la 0.7.2.36 sin tocar (misma salida en una copia previa al arreglo Omni del 23-11); sin investigar",
+  "accion":"pendiente: correr la suite `node maqueta_flow_v2.js todos` antes de subir de versión y arreglarlas en una tarea aparte"}}

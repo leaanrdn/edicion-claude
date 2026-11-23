@@ -124,18 +124,10 @@
   "c:\\users\\user\\downloads\\revision-edicion-real-2026-11-14.md": "c30d55e1358e74898a64f3f7cadce217014a6a4c",
   "c:\\users\\user\\downloads\\final claude\\h77-v2": "236e693ca413dd4b8e7f227580a9125244854f63",
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
-  "c:\\users\\user\\downloads\\final claude\\formatos-13": "f66735ce302def166134cc66087eca10a6cfb367"
+  "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "06-11 22:56",
-   "receta": "produccion",
-   "fuente": "_pdf-h71-produccion.json",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H71-PRODUCCION.pdf"
-  },
   {
    "t": "06-11 22:56",
    "receta": "produccion",
@@ -605,6 +597,14 @@
    "receta": "foco-renovada",
    "fuente": "FORMATOS-13",
    "seg": 325,
+   "ok": false,
+   "fallo": "juntar"
+  },
+  {
+   "t": "23-11 13:58",
+   "receta": "foco-renovada",
+   "fuente": "FORMATOS-13",
+   "seg": 339,
    "ok": false,
    "fallo": "juntar"
   }

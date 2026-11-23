@@ -55,6 +55,7 @@ if (MODO === 'm13-img-abajo-larga') Object.assign(SELJ.ext, { buscar_abajo_s: 25
 if (process.env.M13_SIN_ELEGIDAS) SELJ.ext.elegidas_a_disco = false;   // (0.7.2.35 B) DEMOSTRAR: sin la copia en disco, m13-img-elegida-resube pide la mano
 const PNG_M13 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 if (process.env.M13_SIN_AUTO) SELJ.ext.dudoso_auto = false;   // (0.7.2.35 A) DEMOSTRAR: sin la mirada de la corrida, m13-dudoso-auto-ajenas queda en «Dudoso» para siempre
+if (MODO === 'm13-dudoso-f5-curso-ajeno') SELJ.ext.dudoso_auto = false;   // (0.7.2.36) el reenvío lo tiene que hacer `reintentar --no-salio`, no la corrida sola
 if (process.env.M13_ORDEN_VIEJO) SELJ.ext.orden_por_pieza = false;   // (0.7.2.33) DEMOSTRAR: el orden de antes (v2d) hace fallar m13-orden-por-pieza   // (0.7.2.32) el tope corto: la espera fija por paso no llega
 if (MODO === 'm13-oculto-eco') { V2J.clic_oculto_rapido = false; FLOW.ecoTarde = 30;   /* < el raw(40) del acercamiento: el eco del 1.er mover llega antes del ultimoMov = null */ }
 if (MODO === 'm13-img-sin-bajar' || MODO === 'm13-img-repuesta' || MODO === 'm13-img-lista-favoritos') BAJAR_EN_ARRANQUE = 'no';   // los videos también quedan en Flow: 0 bajadas en toda la corrida
@@ -858,8 +859,107 @@ const E = {
     chequeo(auto.length === 1, 'sin el renglón «Dudoso … reenviado (la corrida…)»: ' + ultimas(6));
     return u1.id + ' ' + prog(u1.id).estado + ' · ' + String(auto[0] || '').slice(0, 170);
   },
-  // control: el clic SÍ salió (sus tarjetas aparecen después de la recarga, sin dueño) → `reintentar` NO lo reenvía, ni con --no-salio
+  // control: el clic SÍ salió (sus tarjetas aparecen después de la recarga, sin dueño) → `reintentar` NO lo reenvía. (0.7.2.36, coordinador
+  // 23-11) con --no-salio (Claude VIO que no salió) SÍ: las tarjetas sin dueño TERMINADAS no lo frenan; quedan nombradas en el registro
   async 'm13-dudoso-f5-salio'() { return E._dudosoF5(true); },
+  // (0.7.2.36, en vivo 23-11 10:5x FORMATOS-13: 4 dudosos de la franja 01:5x-02:0x —GPU de Brave colgada, el prompt quedó en la caja— y
+  // `reintentar --no-salio` decía «hay 6-9 tarjeta(s) más nueva(s) que su envío que no son de ningún otro ítem» PARA SIEMPRE: restos sin
+  // dueño de esa franja, del MISMO tipo) el dudoso salteado tras F5; ENCIMA de la grilla, 2 videos terminados sin dueño, 1 imagen sin
+  // dueño, una subida A MANO (no anotada por el puente: sólo su nombre con extensión) y 1 tarjeta GENERANDO sin dueño.
+  //   (a) `reintentar` → no (sin --no-salio, las terminadas sin dueño siguen frenando: como antes)
+  //   (b) `reintentar --no-salio` con la generando → no («generando»)
+  //   (c) se va la generando → `reintentar --no-salio` → lo REENVÍA y el registro nombra las 2 que ignoró; sale y queda «hecho»
+  async 'm13-dudoso-f5-restos'() { return E._dudosoRestos(false); },
+  // (0.7.2.36) lo mismo con `regenerar` (reintentar --todo --de-nuevo + regenerar: la orden de Leandro de rehacer la pieza): antes el
+  // dudoso quedaba AFUERA («no sé») y sus dependientes, «inválido» para siempre; ahora entra con la misma prueba que --no-salio
+  async 'm13-dudoso-f5-regenerar'() { return E._dudosoRestos(true); },
+  async _dudosoRestos(regen) {
+    await cargar({ ugc: 2, aLaVez: 1 });
+    const [u1, u2] = items();
+    let rec = false;
+    let nv = 0;
+    FLOW.alEnviar = (g, info) => (info.video && ++nv === 1 ? { sinNada: true, alClic: () => { if (!rec) { rec = true; setTimeout(() => recargar().catch(() => {}), 300); } } } : null);
+    try {
+      await panel('empezar');
+      await hasta(() => rec, 90e3, 'recarga tras el clic del 1.er video');
+      await esperar(2500);
+      let r = await panel('empezar');
+      chequeo(r && r.ok, 'empezar tras recargar: ' + JSON.stringify(r));
+      await hasta(() => prog(u1.id).estado === 'dudoso', 40e3, 'video dudoso por recarga');
+      r = await puente('alternar', { item: u1.id });
+      chequeo(r && r.ok, 'alternar: ' + JSON.stringify(r));
+      await hasta(() => estado() === 'terminado', 150e3, 'terminado (el dudoso salteado)');
+    } finally { FLOW.alEnviar = null; }
+    // los RESTOS de la franja, arriba de todo (lo más nuevo de la grilla)
+    const G = d.getElementById('grilla');
+    const tile = (html) => { const t = d.createElement('div'); t.className = 'tile'; t.innerHTML = html + botones(); G.prepend(t); return t; };
+    tile('<flow-video-tile><video src="https://flow.google.com/asb/restoV1=s512"></video></flow-video-tile>');
+    tile('<flow-video-tile><video src="https://flow.google.com/asb/restoV2=s512"></video></flow-video-tile>');
+    tile('<img data-media-id="restoI1" src="https://flow.google.com/asb/restoI1=s512" alt="Generated image">');
+    tile('<img data-media-id="subidaAMano" src="https://flow.google.com/asb/subidaAMano=s512" alt="F13 p04 MADRE RUBEN.jpg">');
+    const gen = tile('<flow-video-tile><span>41 %</span></flow-video-tile>');
+    RELOJ.off += 61e3;
+    NOTAS.push(seg() + ' reloj +61 s · restos arriba');
+    const n0 = envDe(u1, true);
+    const l0 = LOG().length;
+    let r = await puente('reintentar', { items: [u1.id] });
+    chequeo(!(r && (r.reintentar || []).includes(u1.id)), '(a) sin --no-salio lo REENVÍA con restos sin dueño a la vista: ' + JSON.stringify(r));
+    const pedido = regen ? { items: [u1.id, u2.id], todo: true, de_nuevo: true, regenerar: true } : { items: [u1.id], no_salio: true };
+    r = await puente('reintentar', pedido);
+    chequeo(!(r && (r.reintentar || []).includes(u1.id)), '(b) lo REENVÍA con una tarjeta sin dueño de su tipo GENERANDO: ' + JSON.stringify(r));
+    chequeo(/generando/.test(String(((r && r.miradas) || {})[u1.id] || '')), '(b) el motivo no dice «generando»: ' + JSON.stringify(r && r.miradas));
+    gen.remove();
+    r = await puente('reintentar', pedido);
+    chequeo(r && r.ok && (r.reintentar || []).includes(u1.id), '(c) no lo reenvía sin nada generando: ' + JSON.stringify(r));
+    if (regen) chequeo((r.reintentar || []).includes(u2.id), '(c) regenerar dejó afuera al hecho: ' + JSON.stringify(r));
+    const dicho = LOG().slice(l0).filter((l) => new RegExp('^Dudoso ' + u1.id + ' reenviado').test(l)).pop() || '';
+    chequeo(/ignoré 2 tarjeta\(s\) terminada\(s\) sin dueño/.test(dicho), '(c) el registro no nombra las 2 que ignoró: «' + dicho + '»');
+    chequeo(!/restoI1|subidaAMano/.test(dicho.split('ignoré')[1] || ''), '(c) ignoró (en vez de descartar) la imagen o la subida: «' + dicho + '»');
+    r = await panel('empezar');
+    chequeo(r && r.ok, 'empezar del reenvío: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'terminado' && prog(u1.id).estado === 'hecho', 150e3, 'el reenviado termina');
+    chequeo(envDe(u1, true) === n0 + 1, 'envíos del video ' + envDe(u1, true) + ' (esperaba ' + (n0 + 1) + ')');
+    return u1.id + ' ' + prog(u1.id).estado + ' · ' + dicho.slice(0, 230);
+  },
+  // (0.7.2.36, en vivo 23-11: con la corrida ANDANDO `reintentar --no-salio` decía «sin memoria tras recargar y hay N tarjeta(s)
+  // generando en Flow: puede ser una suya» y esas tarjetas eran de p07-img-producto, un ítem de la cola en vuelo) el dudoso salteado
+  // tras F5 y la corrida sigue con el 2.º video, que tarda: MIENTRAS sus tarjetas generan, `reintentar --no-salio` lo reenvía (las
+  // tarjetas generando de un ítem conocido en vuelo no son «puede ser suya»). Termina con los 2 «hecho»
+  async 'm13-dudoso-f5-curso-ajeno'() {
+    await cargar({ ugc: 2, aLaVez: 1 });
+    const [u1, u2] = items();
+    let rec = false;
+    let nv = 0;
+    FLOW.alEnviar = (g, info) => (!info.video ? null : ++nv === 1 ? { sinNada: true, alClic: () => { if (!rec) { rec = true; setTimeout(() => recargar().catch(() => {}), 300); } } }
+      : info.prompt === u2.prompt_video ? { dura: 45000 } : null);
+    try {
+      await panel('empezar');
+      await hasta(() => rec, 90e3, 'recarga tras el clic del 1.er video');
+      await esperar(2500);
+      let r = await panel('empezar');
+      chequeo(r && r.ok, 'empezar tras recargar: ' + JSON.stringify(r));
+      await hasta(() => prog(u1.id).estado === 'dudoso', 40e3, 'video dudoso por recarga');
+      // el reloj +61 s ANTES de que salga el 2.º video (el envío dudoso queda viejo); después, con el 2.º en vuelo, haría saltar
+      // «Pasaron 1 min y llegaron 0 de 3» (pausa) y la prueba no terminaría
+      RELOJ.off += 61e3;
+      NOTAS.push(seg() + ' reloj +61 s');
+      r = await puente('alternar', { item: u1.id });
+      chequeo(r && r.ok, 'alternar: ' + JSON.stringify(r));
+      await hasta(() => envDe(u2, true) >= 1, 90e3, 'sale el 2.º video');
+      await hasta(() => ((prog(u2.id).g_vid || {}).llegada), 30e3, 'llegan las tarjetas del 2.º video (generando)');
+      await esperar(1500);
+      chequeo(!(prog(u2.id).g_vid || {}).completo, '(precondición) el 2.º video ya terminó');
+      const l0 = LOG().length;
+      r = await puente('reintentar', { items: [u1.id], no_salio: true });
+      chequeo(r && r.ok && (r.reintentar || []).includes(u1.id), 'no lo reenvía con las tarjetas generando del 2.º video (ítem en vuelo): ' + JSON.stringify(r));
+      chequeo(!(prog(u2.id).g_vid || {}).completo, '(precondición) el 2.º video terminó antes de la mirada: la prueba no prueba nada');
+      const dicho = LOG().slice(l0).filter((l) => new RegExp('^Dudoso ' + u1.id + ' (reenviado|: no)').test(l)).pop() || '';
+      await hasta(() => estado() === 'terminado', 200e3, 'terminado');
+      chequeo(prog(u1.id).estado === 'hecho' && prog(u2.id).estado === 'hecho', 'estados ' + prog(u1.id).estado + ' / ' + prog(u2.id).estado + ': ' + ultimas(6));
+      chequeo(envDe(u1, true) === 2, 'envíos del 1.er video ' + envDe(u1, true) + ' (esperaba 2)');
+      return u1.id + ' ' + prog(u1.id).estado + ' · ' + dicho.slice(0, 200);
+    } finally { FLOW.alEnviar = null; }
+  },
   async _dudosoF5(salio) {
     await cargar({ ugc: 2, aLaVez: 1 });
     const [u1] = items();
@@ -882,10 +982,15 @@ const E = {
       r = await puente('reintentar', { items: [u1.id] });
       if (salio) {
         chequeo(!(r && (r.reintentar || []).includes(u1.id)), 'lo REENVÍA y sus tarjetas salieron: ' + JSON.stringify(r));
+        // (0.7.2.36, coordinador 23-11) --no-salio = Claude VIO que no salió: las terminadas sin dueño ya no frenan (sólo las que generan);
+        // el reenvío nombra en el registro las que ignoró. Antes (0.7.2.34-35) acá se negaba
+        const l0 = LOG().length;
         const r2 = await puente('reintentar', { items: [u1.id], no_salio: true });
-        chequeo(!(r2 && (r2.reintentar || []).includes(u1.id)), 'con --no-salio lo REENVÍA y hay tarjetas sin dueño: ' + JSON.stringify(r2));
+        chequeo(r2 && (r2.reintentar || []).includes(u1.id), 'con --no-salio (sólo terminadas sin dueño, ninguna generando) no lo reenvía: ' + JSON.stringify(r2));
+        const dicho = LOG().slice(l0).filter((l) => /^Dudoso .* reenviado/.test(l)).pop() || '';
+        chequeo(/ignoré \d+ tarjeta\(s\) terminada\(s\) sin dueño/.test(dicho), 'el reenvío con --no-salio no nombra lo que ignoró: «' + dicho + '»');
         chequeo(envDe(u1, true) === n0, 'salió otro envío del video');
-        return 'rechazado: ' + String((r && (r.error || (r.no || []).join(' · '))) || '').slice(0, 160);
+        return 'sin --no-salio: ' + String((r && (r.error || (r.no || []).join(' · '))) || '').slice(0, 110) + ' · con --no-salio: ' + dicho.slice(0, 120);
       }
       chequeo(r && r.ok && (r.reintentar || []).includes(u1.id), 'reintentar no lo reenvía: ' + JSON.stringify(r));
       r = await panel('empezar');
@@ -894,6 +999,62 @@ const E = {
       chequeo(envDe(u1, true) === n0 + 1, 'envíos del video ' + envDe(u1, true) + ' (esperaba ' + (n0 + 1) + ')');
       return u1.id + ' ' + prog(u1.id).estado + ' · ' + String((r && (r.miradas || {})[u1.id]) || LOG().filter((l) => /Dudoso .* reenviado/.test(l)).pop() || '').slice(0, 160);
     } finally { FLOW.alEnviar = null; }
+  },
+
+  // (0.7.2.36, Leandro 23-11 11:4x «Monje = la 1, rehacé»: cambió la elección de p13-img-monje de la 2 a la 1 y `elegir … --de-leandro`
+  // decía «no espera elección») `puente_flow.py reelegir m13-M 1 --de-leandro` con la corrida TERMINADA: la madre (❤ de Leandro en
+  // la 2) pasa a la 1 — su ❤ y la clave en prog.elegida / en_flow, una copia NUEVA en _flow/elegidas/m13-M.png y su manifiesto —; la
+  // vieja pierde el ❤; los que la usan (la derivada D y el a-roll A) vuelven a pendiente DE NUEVO y, al Empezar, salen con la NUEVA;
+  // la otra imagen (I2) ni se toca. Antes de 0.7.2.36: «acción desconocida: reelegir» → FALLA
+  async 'm13-img-reelegir'() {
+    const its = await colaM13('M13E', [
+      { id: 'm13-M', prompt_imagen: P_MAD },
+      { id: 'm13-I2', prompt_imagen: P_I2 },
+      { id: 'm13-D', derivada_de: 'm13-M', prompt_imagen: P_DER },
+      { id: 'm13-A', tipo: 'video_aroll', depende_de: ['m13-M'], prompt_video: V_AR },
+    ]);
+    its.filter((x) => x.prompt_imagen).forEach((x) => FAV.add(x.prompt_imagen));   // el ❤ de Leandro en su tarjeta 2
+    // Flow de verdad: el ❤ puesto se SACA con otro clic (el arnés sólo lo pone). En captura y sin seguir: el del arnés lo volvería a poner
+    d.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[aria-label="' + L.favSi + '"]'); if (b) { e.stopPropagation(); b.setAttribute('aria-label', L.favNo); b.textContent = 'favorite_border'; } }, true);
+    await panel('empezar');
+    await hasta(() => fin() || ['m13-M', 'm13-I2', 'm13-D'].some((id) => nListo(id) > 2), 300e3, 'terminado');
+    await esperar(1500);
+    chequeo(estado() === 'terminado' && its.every((x) => prog(x.id).estado === 'hecho'), '(precondición) la 1.ª corrida no terminó: ' + estado() + ' · ' + its.map((x) => x.id + ' ' + prog(x.id).estado).join(' · '));
+    const orden = ((prog('m13-M').g_img || {}).ordenKeys || []).slice();
+    const vieja = 'm:' + clave('m13-M');
+    chequeo(orden.length >= 2 && orden[1] === vieja, '(precondición) la elegida no es la 2 del envío: ' + vieja + ' · orden ' + JSON.stringify(orden));
+    const kI2 = clave('m13-I2');
+    const e0 = ENVIOS.length, b0 = BAJADO.length;
+    const r = await puente('reelegir', { item: 'm13-M', n: 1, de_leandro: true });
+    chequeo(r && r.ok, 'reelegir: ' + JSON.stringify(r).slice(0, 400));
+    const nueva = orden[0];
+    chequeo((prog('m13-M').elegida || {}).key === nueva, 'prog.elegida ' + JSON.stringify(prog('m13-M').elegida) + ' (esperaba ' + nueva + ')');
+    chequeo(JSON.stringify((prog('m13-M').en_flow || {}).tarjetas) === JSON.stringify([nueva]) && ((prog('m13-M').en_flow || {}).elegida || {}).key === nueva,
+      'en_flow ' + JSON.stringify(prog('m13-M').en_flow).slice(0, 300));
+    const fav = (k) => { const i = d.querySelector('img[data-media-id="' + k.replace(/^m:/, '') + '"]'); const t = i && i.closest('.tile'); return t ? !!t.querySelector('[aria-label="' + L.favSi + '"]') : null; };
+    chequeo(fav(nueva) === true, 'la nueva (la 1) no tiene el ❤: ' + fav(nueva));
+    chequeo(fav(vieja) === false, 'la vieja (la 2) sigue con el ❤: ' + fav(vieja));
+    const copias = BAJADO.slice(b0).map((b) => b.final);
+    chequeo(copias.length === 1 && /^M13E\/_flow\/elegidas\/m13-M( \(\d+\))?\.png$/.test(copias[0]) && BAJADO[b0].verdad && BAJADO[b0].verdad.clave === nueva.replace(/^m:/, ''),
+      'la copia nueva en disco (de la tarjeta NUEVA): ' + JSON.stringify(BAJADO.slice(b0).map((b) => ({ f: b.final, k: b.verdad && b.verdad.clave }))));
+    const m = manif('m13-M');
+    chequeo(m && m.en_flow && (m.en_flow.elegida || {}).key === nueva, 'el manifiesto de m13-M no dice la nueva: ' + JSON.stringify(m && m.en_flow).slice(0, 300));
+    chequeo(r && JSON.stringify([...(r.dependientes || [])].sort()) === JSON.stringify(['m13-A', 'm13-D']), 'dependientes ' + JSON.stringify(r && r.dependientes) + ' (esperaba D y A; I2 no)');
+    // pendiente = sin estado (CF.reintentar: un registro nuevo, con sus tarjetas de antes en keys_antes / en_flow_antes)
+    for (const id of ['m13-D', 'm13-A']) chequeo(!prog(id).estado && (r.de_nuevo || []).includes(id), id + ' no volvió a pendiente: ' + prog(id).estado + ' · de_nuevo ' + JSON.stringify(r && r.de_nuevo));
+    chequeo(prog('m13-I2').estado === 'hecho', 'I2 (no la usa) cambió: ' + prog('m13-I2').estado);
+    await panel('empezar');
+    await hasta(() => (fin() && ['m13-D', 'm13-A'].every((id) => prog(id).estado === 'hecho')) || nListo('m13-D') > 3, 300e3, 'D y A de nuevo');
+    await esperar(1500);
+    chequeo(estado() === 'terminado', 'la 2.ª corrida no terminó: ' + estado() + ' · «' + String(run().msg || '').slice(0, 200) + '» · ' + ultimas(6));
+    const k1 = nueva.replace(/^m:/, '');
+    const eD = ENVIOS.slice(e0).find((e) => !e.video && e.prompt === P_DER);
+    chequeo(eD && eD.chips.includes(k1) && !eD.chips.includes(vieja.replace(/^m:/, '')), 'la derivada no salió con la NUEVA madre (' + k1 + '): ' + JSON.stringify(eD && eD.chips));
+    const eA = ENVIOS.slice(e0).find((e) => e.video && e.prompt === V_AR);
+    chequeo(eA && (eA.inicio === k1 || eA.chips.includes(k1)), 'el a-roll no salió con la NUEVA madre (' + k1 + '): ' + JSON.stringify(eA && { inicio: eA.inicio, chips: eA.chips }));
+    chequeo(ENVIOS.slice(e0).every((e) => e.prompt !== P_MAD && e.prompt !== P_I2), 'la madre o I2 salieron DE NUEVO: ' + ENVIOS.slice(e0).map((e) => String(e.prompt).slice(0, 20)).join(' · '));
+    chequeo(clave('m13-I2') === kI2, 'I2 cambió de elegida');
+    return 'M ' + vieja + ' → ' + nueva + ' · deps ' + JSON.stringify(r && r.dependientes) + ' · D chips ' + JSON.stringify(eD && eD.chips) + ' · A ' + (eA && (eA.inicio || eA.chips.join(','))) + ' · copia ' + copias.join(',');
   },
 };
 // X baja (UNA vez, su .png) e Y queda en Flow
