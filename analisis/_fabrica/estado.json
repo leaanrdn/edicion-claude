@@ -126,42 +126,10 @@
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
   "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052",
   "c:\\users\\user\\downloads\\final claude\\chiara": "53087b6f45095b1fb55250e5fdb6412118bf6d85",
-  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "a9542a47148e2f00ac9d65e39512a27e4d4f873e"
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "40c4040839a3c4a02a0b86f51b63c60dd1f19c3a"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "06-11 23:16",
-   "receta": "produccion",
-   "fuente": "_pdf-h70-produccion.json",
-   "seg": 2,
-   "ok": false,
-   "fallo": "qa_reno"
-  },
-  {
-   "t": "06-11 23:17",
-   "receta": "produccion",
-   "fuente": "_pdf-h70-produccion.json",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
-  },
-  {
-   "t": "06-11 23:19",
-   "receta": "config",
-   "fuente": "_pdf-h70-h73-falta.json",
-   "seg": 1,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
-  },
-  {
-   "t": "06-11 23:22",
-   "receta": "config",
-   "fuente": "_pdf-h70-h73-falta.json",
-   "seg": 1,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
-  },
   {
    "t": "07-11 17:50",
    "receta": "produccion",
@@ -607,6 +575,38 @@
    "receta": "produccion",
    "fuente": "_pdf-h79-produccion.json",
    "seg": 37,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
+  },
+  {
+   "t": "24-11 14:47",
+   "receta": "produccion",
+   "fuente": "_pdf-h79-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "24-11 14:48",
+   "receta": "produccion",
+   "fuente": "_pdf-h79-produccion.json",
+   "seg": 5,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
+  },
+  {
+   "t": "24-11 14:48",
+   "receta": "produccion",
+   "fuente": "_pdf-h79-produccion.json",
+   "seg": 5,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
+  },
+  {
+   "t": "24-11 14:49",
+   "receta": "produccion",
+   "fuente": "_pdf-h79-produccion.json",
+   "seg": 5,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
   }

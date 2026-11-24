@@ -13,7 +13,7 @@ Réplica = calco del transcript de la ref; cambia sólo lo nuestro (producto, do
 | E06 | E06-dos-capsulas-para-desinflar-imposible.md | glov1 | VO sobre montaje UGC + 3D | VO mujer, varias mujeres 35-60 |
 | E07 | E07-la-hinchazon-habla-3d.md | glov2 | 3D Pixar, personajes que hablan | voces m/f |
 | E08 | E08-podcast-de-dos-amigas.md | ref-aqo1l | falso pódcast | 2 mujeres 30-38 |
-| E09 | E09-linea-de-tiempo-del-desinflarse.md | ref-aqp2 | línea de tiempo VO + 3D | VO mujer, varias 30-55 |
+| E09 | E09-linea-de-tiempo-del-desinflarse.md | ref-aqp2 | línea de tiempo VO + 3D · «Línea de tiempo del intestino trabado» (24-11: ángulo cambiado a ESTREÑIMIENTO, Leandro) | VO mujer, varias 30-55 |
 
 ## Qué sale de la tienda (usado tal cual)
 - Ingredientes y su función: achicoria = fibra prebiótica que nutre las bacterias buenas · anís estrellado = alivia gases · regaliz DGL = confort del revestimiento estomacal · berberina = equilibrio digestivo · quercetina = salud intestinal · resveratrol = equilibrio general.

@@ -658,7 +658,7 @@ Veo:
 Macro static shot. A water drop rolls slowly down a purple grape. No dialogue.
 ```
 
-**B-ROLL 21 · Mujer con una cápsula en la palma · va en el BLOQUE 8 · ■ MISMA PERSONA que el a-roll · ■ MISMA PERSONA: vuelve en B-ROLL 22 · ■ MISMO ESPACIO: vuelve en B-ROLL 22**
+**B-ROLL 21 · Mujer con una cápsula en la palma · va en el BLOQUE 8 · ■ MISMA PERSONA que el a-roll · ■ MISMA PERSONA: vuelve en B-ROLL 22**
 
 _adjuntá: `m (20).png` + `productoEmma.png`_ → renombrar «H79c2 B21»
 Nanobanana:
@@ -670,7 +670,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) una cápsula en la palma; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She lifts the capsule toward her mouth, smiling. No dialogue.
 ```
 
-**B-ROLL 22 · Mujer toma la cápsula con agua · va en el BLOQUE 8 · ■ MISMA PERSONA que B-ROLL 21 · ■ MISMO ESPACIO que B-ROLL 21**
+**B-ROLL 22 · Mujer toma la cápsula con agua · va en el BLOQUE 8 · ■ MISMA PERSONA que B-ROLL 21**
 
 _adjuntá: `m (20).png` + `productoEmma.png`_ → renombrar «H79c2 B22»
 Nanobanana:
@@ -694,7 +694,7 @@ Veo:
 Handheld POV. The camera drifts slowly over the plate. No dialogue.
 ```
 
-**B-ROLL 24 · Mujer de perfil en el patio · va en el BLOQUE 9 · ■ MISMA PERSONA que el a-roll · ■ MISMA PERSONA: vuelve en B-ROLL 25 · ■ MISMO ESPACIO: vuelve en B-ROLL 25**
+**B-ROLL 24 · Mujer de perfil en el patio · va en el BLOQUE 9 · ■ MISMA PERSONA que el a-roll · ■ MISMA PERSONA: vuelve en B-ROLL 25**
 
 _adjuntá: `m (26).jpeg`_ → renombrar «H79c2 B24»
 Nanobanana:
@@ -706,7 +706,7 @@ Veo:
 Handheld shot. She smooths her hair back with one hand, relaxed. No dialogue.
 ```
 
-**B-ROLL 25 · Mujer apoyada en el borde, manos en el pelo · va en el BLOQUE 9 · ■ MISMA PERSONA que B-ROLL 24 · ■ MISMO ESPACIO que B-ROLL 24**
+**B-ROLL 25 · Mujer apoyada en el borde, manos en el pelo · va en el BLOQUE 9 · ■ MISMA PERSONA que B-ROLL 24**
 
 _adjuntá: `m (26).jpeg`_ → renombrar «H79c2 B25»
 Nanobanana:
@@ -718,7 +718,7 @@ Veo:
 Handheld shot. She lifts both hands to her hair and lets out a calm breath. No dialogue.
 ```
 
-**B-ROLL 26 · Mujer con vestido amarillo en su dormitorio · va en el BLOQUE 9 · Que después de comer ya no se inflan como antes y que **la ropa les queda más cómoda**, sin cambiar nada más. · ■ MISMA PERSONA que el a-roll · ■ MISMA PERSONA: vuelve en B-ROLL 27 · ■ MISMO ESPACIO: vuelve en B-ROLL 27**
+**B-ROLL 26 · Mujer con vestido amarillo en su dormitorio · va en el BLOQUE 9 · Que después de comer ya no se inflan como antes y que **la ropa les queda más cómoda**, sin cambiar nada más. · ■ MISMA PERSONA que el a-roll · ■ MISMA PERSONA: vuelve en B-ROLL 27**
 
 _adjuntá: `m (17).jpeg`_ → renombrar «H79c2 B26»
 Nanobanana:
@@ -730,7 +730,7 @@ Veo:
 Handheld shot. She swings the skirt gently from side to side, smiling. No dialogue.
 ```
 
-**B-ROLL 27 · Mujer con vestido amarillo saluda · va en el BLOQUE 9 · ■ MISMA PERSONA que B-ROLL 26 · ■ MISMO ESPACIO que B-ROLL 26**
+**B-ROLL 27 · Mujer con vestido amarillo saluda · va en el BLOQUE 9 · ■ MISMA PERSONA que B-ROLL 26**
 
 _adjuntá: `m (17).jpeg`_ → renombrar «H79c2 B27»
 Nanobanana:
@@ -978,7 +978,7 @@ Llevás dos frascos por uno y el envío es gratis. Y si no te sirve, tenés sese
 
 ### B-ROLL A GENERAR · 10
 
-**B-ROLL 1 · Pizarrón con 3 dibujos, la tiza sobre el del medio · HOOK · ■ MISMO ESPACIO: vuelve en B-ROLL 2, B-ROLL 3, B-ROLL 4, B-ROLL 5, B-ROLL 6, B-ROLL 7, B-ROLL 8, B-ROLL 9, B-ROLL 10**
+**B-ROLL 1 · Pizarrón con 3 dibujos, la tiza sobre el del medio · HOOK**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B1»
 Nanobanana:
@@ -990,7 +990,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca sobre el dibujo del medio; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand draws one underline beneath the middle chalk drawing. No dialogue.
 ```
 
-**B-ROLL 2 · Los 3 dibujos terminados, la tiza señala el primero · DOLOR · Y **cuando entendés el horario, entendés qué necesitás. Es la misma digestión que se va trabando a lo largo del día**. · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 2 · Los 3 dibujos terminados, la tiza señala el primero · DOLOR · Y **cuando entendés el horario, entendés qué necesitás. Es la misma digestión que se va trabando a lo largo del día**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B2»
 Nanobanana:
@@ -1002,7 +1002,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca señalando el dibujo de la izquierda; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand moves the chalk slowly from the left drawing to the right one. No dialogue.
 ```
 
-**B-ROLL 3 · Segunda fila: planta de achicoria con raíz · PRODUCTO 1/5 · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 3 · Segunda fila: planta de achicoria con raíz · PRODUCTO 1/5**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B3»
 Nanobanana:
@@ -1014,7 +1014,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca dibujando las hojas de la achicoria; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand adds two chalk leaves to the chicory plant. No dialogue.
 ```
 
-**B-ROLL 4 · La fila de las 8 suma una cápsula dibujada · PRODUCTO 2/5 · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 4 · La fila de las 8 suma una cápsula dibujada · PRODUCTO 2/5**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B4»
 Nanobanana:
@@ -1026,7 +1026,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca apoyada debajo de la fila; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand draws a short chalk line under the second row. No dialogue.
 ```
 
-**B-ROLL 5 · Tercera fila: anís estrellado dibujado · PRODUCTO 3/5 · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 5 · Tercera fila: anís estrellado dibujado · PRODUCTO 3/5**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B5»
 Nanobanana:
@@ -1038,7 +1038,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca dibujando la punta del anís estrellado; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand draws the last point of the star anise. No dialogue.
 ```
 
-**B-ROLL 6 · La fila de las 15 suma raíz de regaliz · PRODUCTO 3/5 · Para eso, anís estrellado, que calma la sensación de gases, **y raíz de regaliz, que le da confort al revestimiento de tu estómago**. · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 6 · La fila de las 15 suma raíz de regaliz · PRODUCTO 3/5 · Para eso, anís estrellado, que calma la sensación de gases, **y raíz de regaliz, que le da confort al revestimiento de tu estómago**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B6»
 Nanobanana:
@@ -1050,7 +1050,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca levantándose del dibujo; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand lifts the chalk away from the licorice sticks. No dialogue.
 ```
 
-**B-ROLL 7 · Cuarta fila: cebolla morada cortada dibujada · PRODUCTO 4/5 · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 7 · Cuarta fila: cebolla morada cortada dibujada · PRODUCTO 4/5**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B7»
 Nanobanana:
@@ -1062,7 +1062,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca en el aire; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand holds the chalk still, then taps once below the onion. No dialogue.
 ```
 
-**B-ROLL 8 · Pizarrón completo: uvas, silueta de mujer, raya · PRODUCTO 5/5 · Y resveratrol, para el equilibrio de todo tu cuerpo. Seis ingredientes, uno para cada momento del día, en cápsulas que sumás a tu rutina**. · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 8 · Pizarrón completo: uvas, silueta de mujer, raya · PRODUCTO 5/5 · Y resveratrol, para el equilibrio de todo tu cuerpo. Seis ingredientes, uno para cada momento del día, en cápsulas que sumás a tu rutina**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B8»
 Nanobanana:
@@ -1074,7 +1074,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tiza blanca subrayando; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand underlines the bottom of the board with the chalk. No dialogue.
 ```
 
-**B-ROLL 9 · La mano borra el pizarrón con un borrador · PRUEBA SOCIAL · Los productos de siempre apuntan a una sola cosa. Este te acompaña todo el día. Más de cuarenta y cinco mil mujeres ya lo eligieron**. · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 9 · La mano borra el pizarrón con un borrador · PRUEBA SOCIAL · Los productos de siempre apuntan a una sola cosa. Este te acompaña todo el día. Más de cuarenta y cinco mil mujeres ya lo eligieron**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B9»
 Nanobanana:
@@ -1086,7 +1086,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) borrador blanco pasando sobre el pizarrón; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco en la mano, teléfono, tiza and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The right hand wipes the eraser across the board in one wide sweep. No dialogue.
 ```
 
-**B-ROLL 10 · Pizarrón limpio, la mano levanta el frasco Emma · OFERTA · ■ MISMO ESPACIO que B-ROLL 1**
+**B-ROLL 10 · Pizarrón limpio, la mano levanta el frasco Emma · OFERTA**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c4 B10»
 Nanobanana:
@@ -1259,7 +1259,7 @@ Veo:
 Handheld shot. She stands in profile and inhales deeply, chest lifting. No dialogue.
 ```
 
-**B-ROLL 3 · Insert: la vocera toma la cápsula con agua · va en el BLOQUE 2 · ■ MISMA PERSONA que el a-roll · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 3 · Insert: la vocera toma la cápsula con agua · va en el BLOQUE 2 · ■ MISMA PERSONA que el a-roll**
 
 _adjuntá: `m (55).jpeg`_ → renombrar «H79c5 B3»
 Nanobanana:
@@ -1489,7 +1489,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) stays empty, holding nothing; the left hand (frame right) dos cápsulas blancas en la palma abierta. This is the only object: there is no frasco en la mano (está apoyado detrás) and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The open palm tilts slightly, the two capsules roll toward the fingers. No dialogue.
 ```
 
-**B-ROLL 2 · mujer con anteojos mirándose la panza en el espejo del baño · HOOK · ¿Dos cápsulas al día para **desinflar la panza** y terminar con los gases de después de comer? · ■ MISMA PERSONA que B-ROLL 3 · ■ MISMA PERSONA: vuelve en B-ROLL 3, B-ROLL 11 · ■ MISMO ESPACIO: vuelve en B-ROLL 11**
+**B-ROLL 2 · mujer con anteojos mirándose la panza en el espejo del baño · HOOK · ¿Dos cápsulas al día para **desinflar la panza** y terminar con los gases de después de comer? · ■ MISMA PERSONA que B-ROLL 3 · ■ MISMA PERSONA: vuelve en B-ROLL 3, B-ROLL 11**
 
 _adjuntá: `m (13).jpeg`_ → renombrar «H79c6 B2»
 Nanobanana:
@@ -1513,7 +1513,7 @@ Veo:
 Handheld shot. She lets her head sink into her hand and exhales, eyes half closed. No dialogue.
 ```
 
-**B-ROLL 4 · selfie en el espejo del dormitorio, escéptica · HOOK · Imposible**. · ■ MISMA PERSONA que B-ROLL 26 · ■ MISMA PERSONA: vuelve en B-ROLL 26 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 4 · selfie en el espejo del dormitorio, escéptica · HOOK · Imposible**. · ■ MISMA PERSONA que B-ROLL 26 · ■ MISMA PERSONA: vuelve en B-ROLL 26**
 
 _adjuntá: `m (16).jpg`_ → renombrar «H79c6 B4»
 Nanobanana:
@@ -1549,7 +1549,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) frasco Emma; the left hand (frame right) frasco Emma (sostiene con las dos manos). These are the only two objects: there is no cápsulas sueltas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands tilt the bottle slightly toward the lens. No dialogue.
 ```
 
-**B-ROLL 7 · mujer en la cocina mirando un frasco de probióticos genérico · DOLOR · ■ MISMO ESPACIO: vuelve en B-ROLL 30**
+**B-ROLL 7 · mujer en la cocina mirando un frasco de probióticos genérico · DOLOR**
 
 _adjuntá: `m (7).jpeg`_ → renombrar «H79c6 B7»
 Nanobanana:
@@ -1597,7 +1597,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) borde de la remera; the left hand (frame right) borde de la remera. These are the only two objects: there is no frasco, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands press gently on the swollen belly, then pull the shirt back down. No dialogue.
 ```
 
-**B-ROLL 11 · la mujer de anteojos tirando de la remera en el espejo del baño · PRODUCTO 2/2 · Ayuda a que lo que comés **no se quede trabado en el medio**, y con el anís estrellado alivia los gases, para que la panza de la tarde quede tranquila. · ■ MISMA PERSONA que B-ROLL 2 · ■ MISMO ESPACIO que B-ROLL 2**
+**B-ROLL 11 · la mujer de anteojos tirando de la remera en el espejo del baño · PRODUCTO 2/2 · Ayuda a que lo que comés **no se quede trabado en el medio**, y con el anís estrellado alivia los gases, para que la panza de la tarde quede tranquila. · ■ MISMA PERSONA que B-ROLL 2**
 
 _adjuntá: `m (13).jpeg`_ → renombrar «H79c6 B11»
 Nanobanana:
@@ -1777,7 +1777,7 @@ Veo:
 Macro static shot. The two capsules sit still as warm light shifts over the table. No dialogue.
 ```
 
-**B-ROLL 26 · selfie en el espejo levantando la remera, sonriente · OFERTA 1/2 · ■ MISMA PERSONA que B-ROLL 4 · ■ MISMA PERSONA: vuelve en B-ROLL 4 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 26 · selfie en el espejo levantando la remera, sonriente · OFERTA 1/2 · ■ MISMA PERSONA que B-ROLL 4 · ■ MISMA PERSONA: vuelve en B-ROLL 4**
 
 _adjuntá: `m (16).jpg`_ → renombrar «H79c6 B26»
 Nanobanana:
@@ -1801,7 +1801,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) borde de la remera; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She looks down at her belly and smiles, lifting the shirt a little. No dialogue.
 ```
 
-**B-ROLL 28 · mujer ofreciendo el frasco Emma a cámara · OFERTA 1/2 · Sumate a las cuarenta y cinco mil mujeres que **ya la encontraron**. · ■ MISMO ESPACIO: vuelve en B-ROLL 31**
+**B-ROLL 28 · mujer ofreciendo el frasco Emma a cámara · OFERTA 1/2 · Sumate a las cuarenta y cinco mil mujeres que **ya la encontraron**.**
 
 _adjuntá: `m (16).jpg` + `productoEmma.png`_ → renombrar «H79c6 B28»
 Nanobanana:
@@ -1825,7 +1825,7 @@ Veo:
 Handheld shot. She looks down and rests both hands on her belly, thoughtful. No dialogue.
 ```
 
-**B-ROLL 30 · varios frascos Emma sobre una mesa de madera · OFERTA 1/2 · Y si tu cuerpo no responde, tenés **sesenta días de garantía**. · ■ MISMO ESPACIO que B-ROLL 7**
+**B-ROLL 30 · varios frascos Emma sobre una mesa de madera · OFERTA 1/2 · Y si tu cuerpo no responde, tenés **sesenta días de garantía**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c6 B30»
 Nanobanana:
@@ -1837,7 +1837,7 @@ Veo:
 Handheld shot. Slow push toward the bottle in the back as the front bottles drift out of frame. No dialogue.
 ```
 
-**B-ROLL 31 · la mujer del dormitorio sosteniendo el frasco a cámara, sonriendo · OFERTA 2/2 · Probá Emma hoy**, el link está abajo. · ■ MISMO ESPACIO que B-ROLL 28**
+**B-ROLL 31 · la mujer del dormitorio sosteniendo el frasco a cámara, sonriendo · OFERTA 2/2 · Probá Emma hoy**, el link está abajo.**
 
 _adjuntá: `m (16).jpg` + `productoEmma.png`_ → renombrar «H79c6 B31»
 Nanobanana:
@@ -2124,7 +2124,7 @@ _relleno (se corta al editar): Así de simple._
 
 ### B-ROLL A GENERAR · 1
 
-**B-ROLL 1 · Intestino triste y apretado · va en el BLOQUE 2 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 1 · Intestino triste y apretado · va en el BLOQUE 2**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c7 B1»
 Nanobanana:
@@ -2315,7 +2315,7 @@ _relleno (se corta al editar): No hay que darle más vueltas. No lo tomes a la l
 
 ---
 
-## H79 · c9 · 9 · de ref-aqp2 — Línea de tiempo del desinflarse · NIVEL SOLUCIÓN (Línea de tiempo con voz en off + 3D)
+## H79 · c9 · 9 · de ref-aqp2 — Línea de tiempo del intestino trabado · NIVEL SOLUCIÓN (Línea de tiempo con voz en off + 3D)
 
 Referencia **ref-aqp2** · Solución. · **48 CLIPS + VO**
 
@@ -2329,32 +2329,34 @@ Estos clips abren el video **solos** (la pieza no tiene a-roll que hable: el hoo
 
 _imagen: `C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/ref-aqp2-P02-RELOJ-ARENA.jpg`_ — **B-ROLL 2** · Reloj de arena con esferas · ref-aqp2 @ 2,95 s (2-3,9 s)
 
-_imagen: `C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/ref-aqp2-P03-PANZA-GLOBO.jpg`_ — **B-ROLL 3** · Vientre 3D de perfil, panza como globo · ref-aqp2 @ 5,1 s (3,9-6,3 s)
+_imagen: `C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/ref-aqp2-P03-PANZA-GLOBO.jpg`_ — **B-ROLL 3** · Vientre 3D de perfil, intestino cargado y quieto · ref-aqp2 @ 5,1 s (3,9-6,3 s)
 
 _imagen: `C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/ref-aqp2-P04-MANANA-CORTINAS.jpg`_ — **B-ROLL 4** · Mujer abre las cortinas, mañana liviana · ref-aqp2 @ 6,85 s (6,3-7,4 s)
 
-### EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 298 palabras · ≈ 93-115 s · termina en «Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.»
+### EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 300 palabras · ≈ 94-115 s · termina en «Probala sin riesgo y mirá cómo se siente tu cuerpo cuando vuelve a funcionar.»
 
 ```
-¿Qué tan rápido pueden unas cápsulas digestivas desinflar la panza que se te pone como un globo después de comer? Esta es la línea de tiempo.
+¿Qué tan rápido pueden unas cápsulas digestivas destrabar un intestino que pasa días sin ir al baño? Esta es la línea de tiempo.
 
 Desde la primera cápsula, le das a tu cuerpo seis ingredientes de origen natural.
 
 Raíz de achicoria, quercetina, berberina, resveratrol, anís estrellado y raíz de regaliz.
 
-Juntos empiezan a destrabar lo que lleva tiempo quieto en tu intestino, fermentando y haciéndose gas. Y acá es donde se pone interesante.
+Juntos empiezan a destrabar lo que lleva días quieto en tu intestino, acumulado y pesado. Y acá es donde se pone interesante.
 
-En los primeros días, la achicoria empieza a alimentar a tus bacterias buenas y el anís estrellado empieza a calmar los gases.
+En los primeros días, la achicoria, que es fibra prebiótica, empieza a alimentar a tus bacterias buenas.
 
-La pesadez de después de comer se empieza a ir. A la semana, tu digestión empieza a fluir en vez de quedarse trabada.
+Y el anís estrellado empieza a calmar los gases del intestino trabado.
 
-Muchas mujeres dicen que andan más livianas y que la panza amanece un poco más chata.
+Esa pesadez de sentirte llena todo el día se empieza a ir. A la semana, tu intestino empieza a moverse en vez de quedarse trabado.
 
-Y el regaliz va más profundo: suaviza tu estómago por dentro. Esa panza inflada que ves en el espejo cada noche se está yendo.
+Muchas mujeres cuentan que ya no pasan días esperando y que la panza amanece más liviana.
+
+Y el regaliz va más profundo: suaviza tu estómago por dentro. Esas mañanas en el baño sin poder ir se están quedando atrás.
 
 Tu energía cambia y ya no te arrastrás a la tarde.
 
-A las dos semanas, las mujeres notan cambios reales: comen y no se inflan, van al baño con regularidad y el cuerpo se siente más liviano.
+A las dos semanas, las mujeres notan cambios reales: van al baño con regularidad, sin esperar días, y el cuerpo se siente más liviano.
 
 La berberina sigue cuidando el equilibrio de tu digestión, mientras la quercetina cuida tu salud intestinal.
 
@@ -2362,12 +2364,12 @@ Y te sentís mejor en tu día, porque cuando tu digestión funciona, todo funcio
 
 Eso hacen seis ingredientes digestivos trabajando en equipo. Cuidate, por favor: apenas alguien lo recomienda, se agota rápido.
 
-Mientras el botón de compra siga abajo, hay stock, pero seguramente no por mucho tiempo. Viene dos frascos al precio de uno, y sesenta días de garantía.
+Mientras el botón de compra siga abajo, hay stock, pero seguramente no por mucho tiempo. Vienen dos frascos al precio de uno, y sesenta días de garantía.
 
-Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
+Probala sin riesgo y mirá cómo se siente tu cuerpo cuando vuelve a funcionar.
 ```
 
-**Al bajar el audio:** tiene que durar ≈ 93-115 s y terminar en «Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.
+**Al bajar el audio:** tiene que durar ≈ 94-115 s y terminar en «Probala sin riesgo y mirá cómo se siente tu cuerpo cuando vuelve a funcionar.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.
 
 ### B-ROLL A GENERAR · 48
 
@@ -2383,7 +2385,7 @@ Veo:
 Push in. The orange glow inside the gut pulses slowly. No dialogue.
 ```
 
-**B-ROLL 2 · Reloj de arena con esferas · HOOK · ■ MISMO ESPACIO: vuelve en B-ROLL 25**
+**B-ROLL 2 · Reloj de arena con esferas · HOOK**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B2»
 Nanobanana:
@@ -2395,19 +2397,19 @@ Veo:
 Push in. White and orange spheres fall slowly through the hourglass neck. No dialogue.
 ```
 
-**B-ROLL 3 · Vientre 3D de perfil, panza como globo · HOOK**
+**B-ROLL 3 · Vientre 3D de perfil, intestino cargado y quieto · HOOK**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B3»
 Nanobanana:
 ```
-Render 3d: vientre de mujer visto de perfil, la panza inflada como un globo con un halo amarillo de gas por dentro, silueta translúcida, fondo oscuro. no text.
+Render 3d: vientre de mujer visto de perfil, la panza tensa y el intestino grueso translúcido cargado y quieto por dentro, tonos apagados grises y ocres, silueta translúcida, fondo oscuro. no text.
 ```
 Veo:
 ```
-Push in. The swollen belly slowly expands and the yellow glow shimmers. No dialogue.
+Push in. The loaded colon stays still and its dull glow barely moves. No dialogue, no background music.
 ```
 
-**B-ROLL 4 · Mujer abre las cortinas, mañana liviana · PRODUCTO 1/7**
+**B-ROLL 4 · Mujer abre las cortinas, mañana liviana · PRODUCTO 1/8**
 
 _adjuntá: `m (72).jpeg`_ → renombrar «H79c9 B4»
 Nanobanana:
@@ -2419,7 +2421,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) borde de la cortina derecha; the left hand (frame right) borde de la cortina izquierda (al final, las suelta y estira los brazos). These are the only two objects: there is no frasco, celular and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She pulls the curtains open and stretches her arms toward the light. No dialogue.
 ```
 
-**B-ROLL 5 · Pared del intestino con luz dorada · PRODUCTO 1/7**
+**B-ROLL 5 · Pared del intestino con luz dorada · PRODUCTO 1/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B5»
 Nanobanana:
@@ -2431,7 +2433,7 @@ Veo:
 Push in. Golden light threads flow along the intestinal wall. No dialogue.
 ```
 
-**B-ROLL 6 · Manos con ramitas de berberis · PRODUCTO 2/7**
+**B-ROLL 6 · Manos con ramitas de berberis · PRODUCTO 2/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B6»
 Nanobanana:
@@ -2443,7 +2445,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) ramitas de berberis con bayas rojas; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cara and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand gently turns the berberis twig toward the camera. No dialogue.
 ```
 
-**B-ROLL 7 · Anís estrellado sobre tabla · PRODUCTO 2/7**
+**B-ROLL 7 · Anís estrellado sobre tabla · PRODUCTO 2/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B7»
 Nanobanana:
@@ -2455,7 +2457,7 @@ Veo:
 Macro static shot. A hand slides one star anise slightly into frame. No dialogue.
 ```
 
-**B-ROLL 8 · Raíces de regaliz sobre madera · PRODUCTO 2/7**
+**B-ROLL 8 · Raíces de regaliz sobre madera · PRODUCTO 2/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B8»
 Nanobanana:
@@ -2467,7 +2469,7 @@ Veo:
 Macro static shot. A hand nudges a licorice root into place. No dialogue.
 ```
 
-**B-ROLL 9 · Macro de cebolla morada · PRODUCTO 2/7**
+**B-ROLL 9 · Macro de cebolla morada · PRODUCTO 2/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B9»
 Nanobanana:
@@ -2479,7 +2481,7 @@ Veo:
 Macro static shot. A drop of water slides down the cut onion layers. No dialogue.
 ```
 
-**B-ROLL 10 · Achicoria con flores celestes · PRODUCTO 2/7**
+**B-ROLL 10 · Achicoria con flores celestes · PRODUCTO 2/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B10»
 Nanobanana:
@@ -2491,7 +2493,7 @@ Veo:
 Handheld shot. The camera moves slowly across the chicory leaves and blue flowers. No dialogue.
 ```
 
-**B-ROLL 11 · Racimo de uvas negras · PRODUCTO 2/7**
+**B-ROLL 11 · Racimo de uvas negras · PRODUCTO 2/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B11»
 Nanobanana:
@@ -2503,7 +2505,7 @@ Veo:
 Macro static shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tallo del racimo de uvas negras (entra desde el borde); the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cara and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. A hand slides the grape cluster slightly closer. No dialogue.
 ```
 
-**B-ROLL 12 · Torso azul con puntos de luz · PRODUCTO 3/7 · Juntos empiezan a destrabar lo que lleva tiempo quieto** en tu intestino, fermentando y haciéndose gas.**
+**B-ROLL 12 · Torso azul con puntos de luz · PRODUCTO 3/8 · Juntos empiezan a destrabar lo que lleva días quieto en tu intestino**, acumulado y pesado.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B12»
 Nanobanana:
@@ -2515,19 +2517,19 @@ Veo:
 Push in. Yellow points of light travel along the gut and break the knots. No dialogue.
 ```
 
-**B-ROLL 13 · Intestino con masa oscura y gas · PRODUCTO 3/7 · Juntos empiezan a destrabar lo que lleva tiempo quieto en tu intestino, **fermentando y haciéndose gas**.**
+**B-ROLL 13 · Intestino con masa oscura y quieta · PRODUCTO 3/8 · Juntos empiezan a destrabar lo que lleva días quieto en tu intestino, **acumulado y pesado**.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B13»
 Nanobanana:
 ```
-Render 3d: intestino grueso por dentro con una masa oscura de comida detenida que fermenta y suelta burbujas de gas doradas, vista de cerca, fondo oscuro. no text.
+Render 3d: intestino grueso por dentro con una masa oscura compacta y quieta de residuos acumulados y pesados que apenas se mueve, sin burbujas, vista de cerca, fondo oscuro. no text.
 ```
 Veo:
 ```
-Push in. Golden gas bubbles rise slowly from the dark mass. No dialogue.
+Push in. The dark compact mass stays still and heavy inside the gut. No dialogue, no background music.
 ```
 
-**B-ROLL 14 · Estómago e intestinos quietos color hielo · PRODUCTO 3/7 · Juntos empiezan a destrabar **lo que lleva tiempo quieto en tu intestino**, fermentando y haciéndose gas.**
+**B-ROLL 14 · Estómago e intestinos quietos color hielo · PRODUCTO 3/8 · Juntos empiezan a destrabar **lo que lleva días quieto en tu intestino, acumulado y pesado**.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B14»
 Nanobanana:
@@ -2539,7 +2541,7 @@ Veo:
 Push in. The frozen-looking gut barely moves, tiny bubbles tremble. No dialogue.
 ```
 
-**B-ROLL 15 · Mujer sorprendida, manos en las mejillas · PRODUCTO 4/7**
+**B-ROLL 15 · Mujer sorprendida, manos en las mejillas · PRODUCTO 4/8**
 
 _adjuntá: `m (53).jpeg`_ → renombrar «H79c9 B15»
 Nanobanana:
@@ -2551,7 +2553,7 @@ Veo:
 Handheld shot. She widens her eyes and raises her eyebrows in surprise. No dialogue.
 ```
 
-**B-ROLL 16 · Bacterias buenas verdes en el intestino · PRODUCTO 4/7**
+**B-ROLL 16 · Bacterias buenas verdes en el intestino · PRODUCTO 4/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B16»
 Nanobanana:
@@ -2563,7 +2565,7 @@ Veo:
 Push in. Green bacteria multiply and soft light rings spread outward. No dialogue.
 ```
 
-**B-ROLL 17 · Rostro de perfil, alivio · PRODUCTO 4/7**
+**B-ROLL 17 · Rostro de perfil, alivio · PRODUCTO 5/8**
 
 _adjuntá: `m (57).jpeg`_ → renombrar «H79c9 B17»
 Nanobanana:
@@ -2575,7 +2577,7 @@ Veo:
 Handheld shot. She breathes out slowly and her shoulders relax. No dialogue.
 ```
 
-**B-ROLL 18 · Intestino delgado con flujo rosado · PRODUCTO 5/7 · A la semana, tu digestión empieza a fluir en vez de quedarse trabada**.**
+**B-ROLL 18 · Intestino delgado con flujo rosado · PRODUCTO 6/8 · A la semana, tu intestino empieza a moverse en vez de quedarse trabado**.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B18»
 Nanobanana:
@@ -2587,7 +2589,7 @@ Veo:
 Push in. Pink contents flow smoothly along the coiled intestine. No dialogue.
 ```
 
-**B-ROLL 19 · Mujer sentada en el sofá, liviana · PRUEBA SOCIAL 1/5 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 19 · Mujer sentada en el sofá, liviana · PRUEBA SOCIAL 1/5 · Muchas mujeres cuentan que ya no pasan días esperando** y que la panza amanece más liviana.**
 
 _adjuntá: `m (73).jpeg`_ → renombrar «H79c9 B19»
 Nanobanana:
@@ -2599,19 +2601,19 @@ Veo:
 Handheld shot. She shifts her weight lightly and smiles toward the camera. No dialogue.
 ```
 
-**B-ROLL 20 · Mujer de perfil, panza más chata · PRUEBA SOCIAL 1/5 · Muchas mujeres dicen que andan más livianas y que **la panza amanece un poco más chata**.**
+**B-ROLL 20 · Mujer de perfil en la cocina, panza liviana · PRUEBA SOCIAL 1/5 · Muchas mujeres cuentan que ya no pasan días esperando y que **la panza amanece más liviana**.**
 
 _adjuntá: `m (54).jpeg`_ → renombrar «H79c9 B20»
 Nanobanana:
 ```
-ugc, iphone shot. Mujer argentina de 42 años de pie y de perfil en su living, top corto verde oscuro y jeans, se mira la panza chata, no mira a cámara, contenta. no text.
+ugc, iphone shot. Mujer argentina de 42 años de pie y de perfil en su cocina por la mañana, top corto verde oscuro y jeans, apoya una mano sobre la panza, no mira a cámara, relajada y sonriente. no text.
 ```
 Veo:
 ```
-Handheld shot. She glances down at her flat belly and smooths it with one hand. No dialogue.
+Handheld shot. She rests one hand on her belly and smiles softly, relaxed. No dialogue, no background music.
 ```
 
-**B-ROLL 21 · Estómago por dentro con capa protectora · PRODUCTO 6/7**
+**B-ROLL 21 · Estómago por dentro con capa protectora · PRODUCTO 7/8 · Y **el regaliz va más profundo: suaviza tu estómago por dentro**.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B21»
 Nanobanana:
@@ -2623,31 +2625,31 @@ Veo:
 Push in. A soft glossy layer spreads over the stomach lining. No dialogue.
 ```
 
-**B-ROLL 22 · Selfie en espejo de noche, panza inflada · PRODUCTO 6/7 · ■ MISMA PERSONA: vuelve en B-ROLL 23**
+**B-ROLL 22 · Mujer sentada en la cama mirando la hora, fastidiada · PRODUCTO 7/8 · ■ MISMA PERSONA: vuelve en B-ROLL 23**
 
 _adjuntá: `m (51).jpeg`_ → renombrar «H79c9 B22»
 Nanobanana:
 ```
-ugc, iphone selfie shot. Mujer argentina de 40 años de pie, de noche frente al espejo del baño, remera ajustada, se toca la panza inflada y mira a cámara, selfie mirror shot, agobiada. no text.
+ugc, iphone shot. Mujer argentina de 40 años sentada en el borde de su cama por la mañana, camisón claro, mira la hora en el celular que sostiene con las dos manos, no mira a cámara, fastidiada. no text.
 ```
 Veo:
 ```
-Handheld shot. She presses her swollen belly with one hand and sighs. No dialogue.
+Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) celular que mira; the left hand (frame right) apoyada sobre la rodilla. These are the only two objects: there is no frasco, inodoro and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She checks the time on her phone and sighs, annoyed. No dialogue, no background music.
 ```
 
-**B-ROLL 23 · Misma mujer, panza más chata y sonriente · PRODUCTO 6/7 · ■ MISMA PERSONA que B-ROLL 22**
+**B-ROLL 23 · Misma mujer sale del baño sonriente · PRODUCTO 7/8 · ■ MISMA PERSONA que B-ROLL 22**
 
 _adjuntá: `m (51).jpeg`_ → renombrar «H79c9 B23»
 Nanobanana:
 ```
-ugc, iphone selfie shot. Mujer argentina de 40 años de pie, de noche frente al espejo del baño, remera ajustada, apoya la mano suelta sobre la panza chata, mira a cámara, selfie mirror shot, aliviada y sonriente. no text.
+ugc, iphone shot. Mujer argentina de 40 años de pie en el pasillo junto a la puerta de su baño por la mañana, camisón claro, se seca las manos con una toalla, mira a cámara, aliviada y sonriente. no text.
 ```
 Veo:
 ```
-Handheld shot. She smiles and rests her hand loosely on her flat belly. No dialogue.
+Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) toalla con la que se seca; the left hand (frame right) apoyada sobre la toalla, sin objeto. These are the only two objects: there is no frasco, celular, inodoro and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She steps out of the bathroom drying her hands and smiles. No dialogue, no background music.
 ```
 
-**B-ROLL 24 · Selfie en el espejo del baño con celular · PRODUCTO 6/7 · Esa panza inflada que ves en el espejo cada noche se está yendo**.**
+**B-ROLL 24 · Selfie en el espejo del baño con celular · PRODUCTO 7/8 · Esas mañanas en el baño sin poder ir se están quedando atrás**.**
 
 _adjuntá: `m (69).jpeg`_ → renombrar «H79c9 B24»
 Nanobanana:
@@ -2659,7 +2661,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) celular que sostiene delante del espejo; the left hand (frame right) apoyada en la mejilla. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She tilts her head against her hand and smiles at the mirror. No dialogue.
 ```
 
-**B-ROLL 25 · Reloj de arena casi vacío, agua clara · PRODUCTO 6/7 · ■ MISMO ESPACIO que B-ROLL 2**
+**B-ROLL 25 · Reloj de arena casi vacío, agua clara · PRODUCTO 7/8**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B25»
 Nanobanana:
@@ -2671,16 +2673,16 @@ Veo:
 Push in. The last clear water drips through the hourglass neck. No dialogue.
 ```
 
-**B-ROLL 26 · Burbujas de gas que se disuelven · PRODUCTO 6/7**
+**B-ROLL 26 · Intestino grueso donde la masa avanza suave · PRODUCTO 7/8 · Esas mañanas en el baño sin poder ir **se están quedando atrás**.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B26»
 Nanobanana:
 ```
-Render 3d: tubo de vidrio con un racimo de burbujas oscuras de gas que se disuelve mientras una hoja verde luminosa lo libera, vista de cerca, fondo oscuro. no text.
+Render 3d: intestino grueso por dentro, la masa oscura avanza suavemente por el conducto y se aclara, luz cálida dorada, vista de cerca, fondo oscuro. no text.
 ```
 Veo:
 ```
-Push in. The dark gas bubbles dissolve around a glowing green leaf. No dialogue.
+Push in. The mass glides smoothly along the colon in warm light. No dialogue, no background music.
 ```
 
 **B-ROLL 27 · Mujer riendo en la cocina con una taza · PRUEBA SOCIAL 2/5 · Tu energía cambia** y ya no te arrastrás a la tarde.**
@@ -2707,7 +2709,7 @@ Veo:
 Handheld shot. She laughs with her eyes closed and leans back in the chair. No dialogue.
 ```
 
-**B-ROLL 29 · Selfie cercana, serena · PRUEBA SOCIAL 3/5 · A las dos semanas, las mujeres notan cambios reales**: comen y no se inflan, van al baño con regularidad y el cuerpo se siente más liviano. · ■ MISMA PERSONA que B-ROLL 28 · ■ MISMA PERSONA: vuelve en B-ROLL 28**
+**B-ROLL 29 · Selfie cercana, serena · PRUEBA SOCIAL 3/5 · A las dos semanas, las mujeres notan cambios reales**: van al baño con regularidad, sin esperar días, y el cuerpo se siente más liviano. · ■ MISMA PERSONA que B-ROLL 28 · ■ MISMA PERSONA: vuelve en B-ROLL 28**
 
 _adjuntá: `m (65).jpeg`_ → renombrar «H79c9 B29»
 Nanobanana:
@@ -2731,7 +2733,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) celular frente al espejo; the left hand (frame right) toca el mentón, sin objeto. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She touches her chin and smiles at her reflection. No dialogue.
 ```
 
-**B-ROLL 31 · Mujer girando en el living, liviana · PRUEBA SOCIAL 3/5 · A las dos semanas, las mujeres notan cambios reales: comen y no se inflan, van al baño con regularidad y **el cuerpo se siente más liviano**. · ■ MISMA PERSONA que B-ROLL 28 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 31 · Mujer girando en el living, liviana · PRUEBA SOCIAL 3/5 · A las dos semanas, las mujeres notan cambios reales: van al baño con regularidad, sin esperar días, y **el cuerpo se siente más liviano**. · ■ MISMA PERSONA que B-ROLL 28**
 
 _adjuntá: `m (65).jpeg`_ → renombrar «H79c9 B31»
 Nanobanana:
@@ -2743,7 +2745,7 @@ Veo:
 Handheld shot. She spins lightly to one side with a big smile. No dialogue.
 ```
 
-**B-ROLL 32 · Tubo de vidrio con esfera dorada · PRODUCTO 7/7 · La berberina sigue cuidando el equilibrio de tu digestión**, mientras la quercetina cuida tu salud intestinal. · ■ MISMO ESPACIO: vuelve en B-ROLL 33**
+**B-ROLL 32 · Tubo de vidrio con esfera dorada · PRODUCTO 8/8 · La berberina sigue cuidando el equilibrio de tu digestión**, mientras la quercetina cuida tu salud intestinal.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B32»
 Nanobanana:
@@ -2755,7 +2757,7 @@ Veo:
 Push in. The golden sphere glows as the white mass starts to dissolve. No dialogue.
 ```
 
-**B-ROLL 33 · Esfera luminosa que se resquebraja · PRODUCTO 7/7 · La berberina sigue cuidando el equilibrio de tu digestión, mientras **la quercetina cuida tu salud intestinal**. · ■ MISMO ESPACIO que B-ROLL 32**
+**B-ROLL 33 · Esfera luminosa que se resquebraja · PRODUCTO 8/8 · La berberina sigue cuidando el equilibrio de tu digestión, mientras **la quercetina cuida tu salud intestinal**.**
 
 _adjuntá: nada (sólo texto)_ → renombrar «H79c9 B33»
 Nanobanana:
@@ -2779,7 +2781,7 @@ Veo:
 Push in. The red inflamed area slowly fades into soft green. No dialogue.
 ```
 
-**B-ROLL 35 · Mujer se estira sentada en la cama · PRUEBA SOCIAL 4/5 · Y **te sentís mejor en tu día**, porque cuando tu digestión funciona, todo funciona mejor y tu cuerpo por fin vuelve a estar de tu lado. · ■ MISMA PERSONA: vuelve en B-ROLL 36 · ■ MISMO ESPACIO: vuelve en B-ROLL 36**
+**B-ROLL 35 · Mujer se estira sentada en la cama · PRUEBA SOCIAL 4/5 · Y **te sentís mejor en tu día**, porque cuando tu digestión funciona, todo funciona mejor y tu cuerpo por fin vuelve a estar de tu lado. · ■ MISMA PERSONA: vuelve en B-ROLL 36**
 
 _adjuntá: `m (71).jpeg`_ → renombrar «H79c9 B35»
 Nanobanana:
@@ -2791,7 +2793,7 @@ Veo:
 Handheld shot. She stretches her arms up and smiles with her eyes closed. No dialogue.
 ```
 
-**B-ROLL 36 · Misma mujer en la cama, mira a cámara · PRUEBA SOCIAL 4/5 · Y te sentís mejor en tu día, porque **cuando tu digestión funciona**, todo funciona mejor y tu cuerpo por fin vuelve a estar de tu lado. · ■ MISMA PERSONA que B-ROLL 35 · ■ MISMO ESPACIO que B-ROLL 35**
+**B-ROLL 36 · Misma mujer en la cama, mira a cámara · PRUEBA SOCIAL 4/5 · Y te sentís mejor en tu día, porque **cuando tu digestión funciona**, todo funciona mejor y tu cuerpo por fin vuelve a estar de tu lado. · ■ MISMA PERSONA que B-ROLL 35**
 
 _adjuntá: `m (71).jpeg`_ → renombrar «H79c9 B36»
 Nanobanana:
@@ -2803,7 +2805,7 @@ Veo:
 Handheld shot. She smiles at the camera and gives a small nod. No dialogue.
 ```
 
-**B-ROLL 37 · Selfie con auriculares en una galería · PRUEBA SOCIAL 4/5 · Y te sentís mejor en tu día, porque **cuando tu digestión funciona, todo funciona mejor** y tu cuerpo por fin vuelve a estar de tu lado. · ■ MISMA PERSONA: vuelve en B-ROLL 38 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 37 · Selfie con auriculares en una galería · PRUEBA SOCIAL 4/5 · Y te sentís mejor en tu día, porque **cuando tu digestión funciona, todo funciona mejor** y tu cuerpo por fin vuelve a estar de tu lado. · ■ MISMA PERSONA: vuelve en B-ROLL 38**
 
 _adjuntá: `m (56).jpeg`_ → renombrar «H79c9 B37»
 Nanobanana:
@@ -2815,7 +2817,7 @@ Veo:
 Handheld shot. She walks a step forward and smiles at the camera. No dialogue.
 ```
 
-**B-ROLL 38 · Misma mujer, más cerca, mira a cámara · PRUEBA SOCIAL 4/5 · Y te sentís mejor en tu día, porque cuando tu digestión funciona, todo funciona mejor y **tu cuerpo por fin vuelve a estar de tu lado**. · ■ MISMA PERSONA que B-ROLL 37 · ■ MISMO ESPACIO que el A-ROLL**
+**B-ROLL 38 · Misma mujer, más cerca, mira a cámara · PRUEBA SOCIAL 4/5 · Y te sentís mejor en tu día, porque cuando tu digestión funciona, todo funciona mejor y **tu cuerpo por fin vuelve a estar de tu lado**. · ■ MISMA PERSONA que B-ROLL 37**
 
 _adjuntá: `m (56).jpeg`_ → renombrar «H79c9 B38»
 Nanobanana:
@@ -2827,7 +2829,7 @@ Veo:
 Handheld shot. She stays still, raises her eyebrows and smiles warmly. No dialogue.
 ```
 
-**B-ROLL 39 · Frasco Emma rodeado de ingredientes · PRUEBA SOCIAL 5/5 · ■ MISMO ESPACIO: vuelve en B-ROLL 40, B-ROLL 48**
+**B-ROLL 39 · Frasco Emma rodeado de ingredientes · PRUEBA SOCIAL 5/5 · Eso hacen seis ingredientes digestivos trabajando en equipo**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B39»
 Nanobanana:
@@ -2839,7 +2841,7 @@ Veo:
 Macro static shot. Star anise and green leaves float up slightly around the bottle. No dialogue.
 ```
 
-**B-ROLL 40 · Manos sostienen el frasco Emma · PRUEBA SOCIAL 5/5 · ■ MISMO ESPACIO que B-ROLL 39**
+**B-ROLL 40 · Manos sostienen el frasco Emma · PRUEBA SOCIAL 5/5 · Cuidate, por favor: apenas alguien lo recomienda, se agota rápido**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B40»
 Nanobanana:
@@ -2851,7 +2853,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tapa del frasco Emma, sostenido desde arriba; the left hand (frame right) base del frasco Emma, sostenido desde abajo. These are the only two objects: there is no cápsulas, cara and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands turn the bottle slightly toward the camera. No dialogue.
 ```
 
-**B-ROLL 41 · Mujer toma una cápsula con agua · PRUEBA SOCIAL 5/5 · ■ MISMA PERSONA: vuelve en B-ROLL 42 · ■ MISMO ESPACIO: vuelve en B-ROLL 42**
+**B-ROLL 41 · Mujer toma una cápsula con agua · PRUEBA SOCIAL 5/5 · ■ MISMA PERSONA: vuelve en B-ROLL 42**
 
 _adjuntá: `m (62).jpeg` + `productoEmma.png`_ → renombrar «H79c9 B41»
 Nanobanana:
@@ -2863,7 +2865,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) una cápsula blanca entre los dedos, cerca de la boca; the left hand (frame right) vaso de agua. These are the only two objects: there is no frasco en la mano (está apoyado en la mesa) and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She places the capsule in her mouth and raises the glass. No dialogue.
 ```
 
-**B-ROLL 42 · Misma mujer bebe el vaso de agua · PRUEBA SOCIAL 5/5 · Cuidate, por favor: apenas alguien lo recomienda, **se agota rápido**. · ■ MISMA PERSONA que B-ROLL 41 · ■ MISMO ESPACIO que B-ROLL 41**
+**B-ROLL 42 · Misma mujer bebe el vaso de agua · PRUEBA SOCIAL 5/5 · Cuidate, por favor: apenas alguien lo recomienda, **se agota rápido**. · ■ MISMA PERSONA que B-ROLL 41**
 
 _adjuntá: `m (62).jpeg` + `productoEmma.png`_ → renombrar «H79c9 B42»
 Nanobanana:
@@ -2875,7 +2877,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) stays empty, holding nothing; the left hand (frame right) vaso de agua en la boca. This is the only object: there is no cápsula, frasco en la mano and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She drinks the water and lowers the glass slowly. No dialogue.
 ```
 
-**B-ROLL 43 · Manos muestran el frasco Emma · OFERTA 1/2 · ■ MISMO ESPACIO: vuelve en B-ROLL 44**
+**B-ROLL 43 · Manos muestran el frasco Emma · OFERTA 1/2**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B43»
 Nanobanana:
@@ -2887,7 +2889,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tapa del frasco Emma, desde arriba; the left hand (frame right) base del frasco Emma, desde abajo. These are the only two objects: there is no cara, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands present the bottle and tilt it slightly. No dialogue.
 ```
 
-**B-ROLL 44 · Frasco Emma más cerca de cámara · OFERTA 1/2 · Mientras el botón de compra siga abajo, hay stock, pero **seguramente no por mucho tiempo**. · ■ MISMO ESPACIO que B-ROLL 43**
+**B-ROLL 44 · Frasco Emma más cerca de cámara · OFERTA 1/2 · Mientras el botón de compra siga abajo, hay stock, pero **seguramente no por mucho tiempo**.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B44»
 Nanobanana:
@@ -2899,7 +2901,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tapa del frasco Emma; the left hand (frame right) base del frasco Emma. These are the only two objects: there is no cara, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands push the bottle slowly toward the camera. No dialogue.
 ```
 
-**B-ROLL 45 · Dos frascos Emma sobre el mármol · OFERTA 1/2 · ■ MISMO ESPACIO: vuelve en B-ROLL 46**
+**B-ROLL 45 · Dos frascos Emma sobre el mármol · OFERTA 1/2 · Vienen dos frascos al precio de uno**, y sesenta días de garantía.**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B45»
 Nanobanana:
@@ -2911,7 +2913,7 @@ Veo:
 Macro static shot. Soft daylight shifts slowly over the two bottles. No dialogue.
 ```
 
-**B-ROLL 46 · Mano levanta un frasco, otros dos detrás · OFERTA 1/2 · ■ MISMO ESPACIO que B-ROLL 45**
+**B-ROLL 46 · Mano levanta un frasco, otros dos detrás · OFERTA 1/2**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B46»
 Nanobanana:
@@ -2923,7 +2925,7 @@ Veo:
 Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) frasco Emma levantado, sujeto por la tapa; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no cara, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. A hand lifts the bottle from the table. No dialogue.
 ```
 
-**B-ROLL 47 · Mujer sostiene el frasco ante la cara · OFERTA 2/2 · Probala sin riesgo y mirá cómo se siente tu cuerpo** cuando no está inflado.**
+**B-ROLL 47 · Mujer sostiene el frasco ante la cara · OFERTA 2/2 · Probala sin riesgo y mirá cómo se siente tu cuerpo** cuando vuelve a funcionar.**
 
 _adjuntá: `m (68).jpeg` + `productoEmma.png`_ → renombrar «H79c9 B47»
 Nanobanana:
@@ -2935,7 +2937,7 @@ Veo:
 Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) frasco Emma sostenido a la altura de la cara; the left hand (frame right) puño cerrado apoyado cerca del hombro. These are the only two objects: there is no cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She lowers the bottle a little and smiles at the camera. No dialogue.
 ```
 
-**B-ROLL 48 · Frasco Emma solo, centrado · OFERTA 2/2 · ■ MISMO ESPACIO que B-ROLL 39**
+**B-ROLL 48 · Frasco Emma solo, centrado · OFERTA 2/2**
 
 _adjuntá: `productoEmma.png`_ → renombrar «H79c9 B48»
 Nanobanana:

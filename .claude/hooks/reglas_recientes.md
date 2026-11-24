@@ -648,3 +648,6 @@
 - (22-11) 22-11 Inter Bold = −74/1000 en subs (`inter`) y eventuales; no en carteles ni en la vara del mínimo → SUBS-CARTELES-OVERLAYS § INTER −74.
 - (22-11) 22-11 montserrat2/palabra = interletrado 0 (el −12 del preset NO se aplica; sólo `inter` usa el suyo, −74).
 - (23-11) ⛔ 23-11 Leandro: TODO prompt de video declara «sin música de fondo» (No background music) → reglas/PROMPTS-E-IMAGENES.md
+- (24-11) (24-11) Flow: mientras se baja SIEMPRE se sigue generando (tandas de 3 prompts superpuestas, ≤3 a la vez, 1 agente) → reglas/BLOQUES-Y-GENERACION.md § 24-11
+- (24-11) (24-11) Flow: imágenes a ×3 el ritmo de los videos (≤4 prompts de imagen a la vez; videos ≤3) → reglas/BLOQUES-Y-GENERACION.md § 24-11
+- (24-11) (24-11) Flow «No se pudo generar el audio» → ajustes: activar «sin sonido» y reenviar (sólo b-roll) → reglas/BLOQUES-Y-GENERACION.md § 24-11

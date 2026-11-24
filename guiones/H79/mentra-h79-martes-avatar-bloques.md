@@ -1667,32 +1667,34 @@ Probá Emma hoy, el link está abajo.
 
 ---
 
-## 9 · de ref-aqp2 — Línea de tiempo del desinflarse (voz en off + 3D)
+## 9 · de ref-aqp2 — Línea de tiempo del intestino trabado (voz en off + 3D)
 
-> Referencia `ref-aqp2` (GLOV Lymphatic Advanced): VOZ EN OFF de mujer (ElevenLabs, UNA lectura), sin presentadora: varias mujeres 30-55 en baño, dormitorio, cocina y living + 3D (intestino, flora, burbujas); cortes cada 1,5-3 s. Hook: 3D de torso semitransparente con la panza iluminada en naranja (gas acumulado) → reloj de arena de vidrio que se vacía. Cierre: mujer tomando la cápsula con agua junto al frasco; otra lo sostiene en la cocina; manos con varios frascos en mesada de mármol. Cada mujer realista del b-roll lleva su `adjuntar` (avatar de AVATARS). Endcard: RECICLADA al editar.
+> Referencia `ref-aqp2` (GLOV Lymphatic Advanced): VOZ EN OFF de mujer (ElevenLabs, UNA lectura), sin presentadora: varias mujeres 30-55 en baño, dormitorio, cocina y living + 3D (intestino, flora, burbujas); cortes cada 1,5-3 s. Hook: 3D de torso semitransparente con el intestino iluminado en naranja (lo acumulado) → reloj de arena de vidrio que se vacía. Cierre: mujer tomando la cápsula con agua junto al frasco; otra lo sostiene en la cocina; manos con varios frascos en mesada de mármol. Cada mujer realista del b-roll lleva su `adjuntar` (avatar de AVATARS). Endcard: RECICLADA al editar.
 
 ### ▸ **EL VO — una sola lectura, corrida**
 
 ```
-¿Qué tan rápido pueden unas cápsulas digestivas desinflar la panza que se te pone como un globo después de comer? Esta es la línea de tiempo.
+¿Qué tan rápido pueden unas cápsulas digestivas destrabar un intestino que pasa días sin ir al baño? Esta es la línea de tiempo.
 
 Desde la primera cápsula, le das a tu cuerpo seis ingredientes de origen natural.
 
 Raíz de achicoria, quercetina, berberina, resveratrol, anís estrellado y raíz de regaliz.
 
-Juntos empiezan a destrabar lo que lleva tiempo quieto en tu intestino, fermentando y haciéndose gas. Y acá es donde se pone interesante.
+Juntos empiezan a destrabar lo que lleva días quieto en tu intestino, acumulado y pesado. Y acá es donde se pone interesante.
 
-En los primeros días, la achicoria empieza a alimentar a tus bacterias buenas y el anís estrellado empieza a calmar los gases.
+En los primeros días, la achicoria, que es fibra prebiótica, empieza a alimentar a tus bacterias buenas.
 
-La pesadez de después de comer se empieza a ir. A la semana, tu digestión empieza a fluir en vez de quedarse trabada.
+Y el anís estrellado empieza a calmar los gases del intestino trabado.
 
-Muchas mujeres dicen que andan más livianas y que la panza amanece un poco más chata.
+Esa pesadez de sentirte llena todo el día se empieza a ir. A la semana, tu intestino empieza a moverse en vez de quedarse trabado.
 
-Y el regaliz va más profundo: suaviza tu estómago por dentro. Esa panza inflada que ves en el espejo cada noche se está yendo.
+Muchas mujeres cuentan que ya no pasan días esperando y que la panza amanece más liviana.
+
+Y el regaliz va más profundo: suaviza tu estómago por dentro. Esas mañanas en el baño sin poder ir se están quedando atrás.
 
 Tu energía cambia y ya no te arrastrás a la tarde.
 
-A las dos semanas, las mujeres notan cambios reales: comen y no se inflan, van al baño con regularidad y el cuerpo se siente más liviano.
+A las dos semanas, las mujeres notan cambios reales: van al baño con regularidad, sin esperar días, y el cuerpo se siente más liviano.
 
 La berberina sigue cuidando el equilibrio de tu digestión, mientras la quercetina cuida tu salud intestinal.
 
@@ -1700,9 +1702,9 @@ Y te sentís mejor en tu día, porque cuando tu digestión funciona, todo funcio
 
 Eso hacen seis ingredientes digestivos trabajando en equipo. Cuidate, por favor: apenas alguien lo recomienda, se agota rápido.
 
-Mientras el botón de compra siga abajo, hay stock, pero seguramente no por mucho tiempo. Viene dos frascos al precio de uno, y sesenta días de garantía.
+Mientras el botón de compra siga abajo, hay stock, pero seguramente no por mucho tiempo. Vienen dos frascos al precio de uno, y sesenta días de garantía.
 
-Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
+Probala sin riesgo y mirá cómo se siente tu cuerpo cuando vuelve a funcionar.
 ```
 
 
@@ -1716,7 +1718,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. The orange glow inside the gut pulses slowly. No dialogue.`
 
-> ⚠ ref-aqp2 plano 1 · 0,0-2,0 s · pantalla completa · VIDEO. Función en la ref: apertura, mostrar por dentro lo que se acumula (gancho) → acá: gas acumulado en el intestino, panza inflada (hook «la panza que se te pone como un globo»). EDICIÓN: subtítulo del sistema (la ref lleva subtítulo verde neón sobre fondo, es sub básico).
+> ⚠ ref-aqp2 plano 1 · 0,0-2,0 s · pantalla completa · VIDEO. Función en la ref: apertura, mostrar por dentro lo que se acumula (gancho) → acá: lo acumulado y quieto en el intestino trabado (hook «un intestino que pasa días sin ir al baño»). EDICIÓN: subtítulo del sistema (la ref lleva subtítulo verde neón sobre fondo, es sub básico).
 
 **▸ c9-P02-RELOJ-ARENA · Reloj de arena con esferas** (madre) — entra en [HOOK]
 
@@ -1726,19 +1728,19 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. White and orange spheres fall slowly through the hourglass neck. No dialogue.`
 
-> ⚠ ref-aqp2 plano 2 · 2,0-3,9 s · pantalla completa · VIDEO. Función en la ref: «qué tan rápido», el tiempo que pasa → acá: «qué tan rápido pueden desinflar» + «esta es la línea de tiempo» (toma pedida por Gonza: reloj de arena que se vacía; es el único símbolo y lo nombra la frase por «rápido/línea de tiempo»).
+> ⚠ ref-aqp2 plano 2 · 2,0-3,9 s · pantalla completa · VIDEO. Función en la ref: «qué tan rápido», el tiempo que pasa → acá: «qué tan rápido pueden destrabar» +«esta es la línea de tiempo» (toma pedida por Gonza: reloj de arena que se vacía; es el único símbolo y lo nombra la frase por «rápido/línea de tiempo»).
 
-**▸ c9-P03-PANZA-GLOBO · Vientre 3D de perfil, panza como globo** (madre) — entra en [HOOK]
+**▸ c9-P03-PANZA-GLOBO · Vientre 3D de perfil, intestino cargado y quieto** (madre) — entra en [HOOK]
 
 > **estilo:** 3D DIGITAL
 
-`Nanobanana Pro:` `Render 3d: vientre de mujer visto de perfil, la panza inflada como un globo con un halo amarillo de gas por dentro, silueta translúcida, fondo oscuro. no text.`
+`Nanobanana Pro:` `Render 3d: vientre de mujer visto de perfil, la panza tensa y el intestino grueso translúcido cargado y quieto por dentro, tonos apagados grises y ocres, silueta translúcida, fondo oscuro. no text.`
 
-`Veo 3.1:` `Push in. The swollen belly slowly expands and the yellow glow shimmers. No dialogue.`
+`Veo 3.1:` `Push in. The loaded colon stays still and its dull glow barely moves. No dialogue, no background music.`
 
-> ⚠ ref-aqp2 plano 3 · 3,9-6,3 s · pantalla completa · VIDEO. Función en la ref: rostro 3D con la zona hinchada resaltada = identificar el síntoma (hook) → acá: la panza inflada resaltada, como pide el hook (el síntoma es la panza, no la cara).
+> ⚠ ref-aqp2 plano 3 · 3,9-6,3 s · pantalla completa · VIDEO. Función en la ref: rostro 3D con la zona hinchada resaltada = identificar el síntoma (hook) → acá: el síntoma es el intestino trabado con la panza tensa (hook «un intestino que pasa días sin ir al baño»), no la cara.
 
-**▸ c9-P04-MANANA-CORTINAS · Mujer abre las cortinas, mañana liviana** (madre) — entra en [PRODUCTO 1/7]
+**▸ c9-P04-MANANA-CORTINAS · Mujer abre las cortinas, mañana liviana** (madre) — entra en [PRODUCTO 1/8]
 
 > **estilo:** ACTING
 
@@ -1750,7 +1752,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 4 · 6,3-7,4 s · pantalla completa · VIDEO. Función en la ref: «después de tu primera dosis», mañana de bienestar → acá: «con tu primera toma», la mañana en que el cuerpo se siente liviano.
 
-**▸ c9-P05-INTESTINO-LUZ · Pared del intestino con luz dorada** (madre) — entra en [PRODUCTO 1/7]
+**▸ c9-P05-INTESTINO-LUZ · Pared del intestino con luz dorada** (madre) — entra en [PRODUCTO 1/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1760,7 +1762,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 5 · 7,4-9,9 s · pantalla completa · VIDEO. Función en la ref: «tu cuerpo absorbe seis botánicos», lo que entra y circula → acá: tu cuerpo recibe los seis ingredientes (intestino por dentro).
 
-**▸ c9-P06-BERBERINA · Manos con ramitas de berberis** (madre) — entra en [PRODUCTO 2/7]
+**▸ c9-P06-BERBERINA · Manos con ramitas de berberis** (madre) — entra en [PRODUCTO 2/8]
 
 > **estilo:** PRODUCT
 
@@ -1770,7 +1772,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 6 · 9,9-10,5 s · insert (en el cuadro se ve a pantalla completa) · VIDEO. Función en la ref: 1.er ingrediente nombrado, planta real en la mano → acá: berberina. EDICIÓN: nombre «BERBERINA» en texto si el sub no lo cubre; clip ≥ 2,2 s por regla de b-roll aunque la ref dure 0,6 s.
 
-**▸ c9-P07-ANIS · Anís estrellado sobre tabla** (madre) — entra en [PRODUCTO 2/7]
+**▸ c9-P07-ANIS · Anís estrellado sobre tabla** (madre) — entra en [PRODUCTO 2/8]
 
 > **estilo:** PRODUCT
 
@@ -1780,7 +1782,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 7 · 10,5-11,4 s · pantalla completa · VIDEO. Función en la ref: 2.º ingrediente (raíz y flores sobre madera) → acá: anís estrellado.
 
-**▸ c9-P08-REGALIZ · Raíces de regaliz sobre madera** (madre) — entra en [PRODUCTO 2/7]
+**▸ c9-P08-REGALIZ · Raíces de regaliz sobre madera** (madre) — entra en [PRODUCTO 2/8]
 
 > **estilo:** PRODUCT
 
@@ -1790,7 +1792,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 8 · 11,4-12,1 s · pantalla completa · VIDEO. Función en la ref: 3.er ingrediente (raíces sobre tablón) → acá: raíz de regaliz.
 
-**▸ c9-P09-QUERCETINA · Macro de cebolla morada** (madre) — entra en [PRODUCTO 2/7]
+**▸ c9-P09-QUERCETINA · Macro de cebolla morada** (madre) — entra en [PRODUCTO 2/8]
 
 > **estilo:** PRODUCT
 
@@ -1800,7 +1802,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 9 · 12,1-12,9 s · pantalla completa · VIDEO. Función en la ref: 4.º ingrediente en macro sobre fondo oscuro → acá: quercetina (se muestra su fuente real, la cebolla morada).
 
-**▸ c9-P10-ACHICORIA · Achicoria con flores celestes** (madre) — entra en [PRODUCTO 2/7]
+**▸ c9-P10-ACHICORIA · Achicoria con flores celestes** (madre) — entra en [PRODUCTO 2/8]
 
 > **estilo:** PRODUCT
 
@@ -1810,7 +1812,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 10 · 12,9-13,5 s · pantalla completa · VIDEO. Función en la ref: 5.º ingrediente, planta en follaje → acá: raíz de achicoria (la planta).
 
-**▸ c9-P11-RESVERATROL · Racimo de uvas negras** (madre) — entra en [PRODUCTO 2/7]
+**▸ c9-P11-RESVERATROL · Racimo de uvas negras** (madre) — entra en [PRODUCTO 2/8]
 
 > **estilo:** PRODUCT
 
@@ -1820,7 +1822,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 11 · 13,5-14,3 s · pantalla completa · VIDEO. Función en la ref: 6.º ingrediente, raíces sobre mesa clara → acá: resveratrol (uvas negras, su fuente real).
 
-**▸ c9-P12-PUNTOS-LUZ · Torso azul con puntos de luz** (madre) — entra en [PRODUCTO 3/7]
+**▸ c9-P12-PUNTOS-LUZ · Torso azul con puntos de luz** (madre) — entra en [PRODUCTO 3/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1828,19 +1830,19 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. Yellow points of light travel along the gut and break the knots. No dialogue.`
 
-> ⚠ ref-aqp2 plano 12 · 14,3-15,7 s · pantalla completa · VIDEO. Función en la ref: «juntos empiezan a romper», actúan los botánicos → acá: «juntos empiezan a destrabar lo que lleva tiempo quieto».
+> ⚠ ref-aqp2 plano 12 · 14,3-15,7 s · pantalla completa · VIDEO. Función en la ref: «juntos empiezan a romper», actúan los botánicos → acá: «juntos empiezan a destrabar lo que lleva días quieto en tu intestino».
 
-**▸ c9-P13-MASA-FERMENTA · Intestino con masa oscura y gas** (madre) — entra en [PRODUCTO 3/7]
+**▸ c9-P13-MASA-FERMENTA · Intestino con masa oscura y quieta** (madre) — entra en [PRODUCTO 3/8]
 
 > **estilo:** 3D DIGITAL
 
-`Nanobanana Pro:` `Render 3d: intestino grueso por dentro con una masa oscura de comida detenida que fermenta y suelta burbujas de gas doradas, vista de cerca, fondo oscuro. no text.`
+`Nanobanana Pro:` `Render 3d: intestino grueso por dentro con una masa oscura compacta y quieta de residuos acumulados y pesados que apenas se mueve, sin burbujas, vista de cerca, fondo oscuro. no text.`
 
-`Veo 3.1:` `Push in. Golden gas bubbles rise slowly from the dark mass. No dialogue.`
+`Veo 3.1:` `Push in. The dark compact mass stays still and heavy inside the gut. No dialogue, no background music.`
 
-> ⚠ ref-aqp2 plano 13 · 15,7-17,7 s · pantalla completa · VIDEO. Función en la ref: lo acumulado que estaba detenido (barro de residuos) → acá: «fermentando y haciéndose gas».
+> ⚠ ref-aqp2 plano 13 · 15,7-17,7 s · pantalla completa · VIDEO. Función en la ref: lo acumulado que estaba detenido (barro de residuos) → acá: «acumulado y pesado» (la masa que lleva días quieta).
 
-**▸ c9-P14-ESTOMAGO-HIELO · Estómago e intestinos quietos color hielo** (madre) — entra en [PRODUCTO 3/7]
+**▸ c9-P14-ESTOMAGO-HIELO · Estómago e intestinos quietos color hielo** (madre) — entra en [PRODUCTO 3/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1848,9 +1850,9 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. The frozen-looking gut barely moves, tiny bubbles tremble. No dialogue.`
 
-> ⚠ ref-aqp2 plano 14 · 17,7-20,8 s · pantalla completa · VIDEO. Función en la ref: «lleva años estancado», todo quieto → acá: «lo que lleva tiempo quieto en tu intestino» + «y acá es donde se pone interesante» (remate).
+> ⚠ ref-aqp2 plano 14 · 17,7-20,8 s · pantalla completa · VIDEO. Función en la ref: «lleva años estancado», todo quieto → acá: «lo que lleva días quieto en tu intestino, acumulado y pesado» +«y acá es donde se pone interesante» (remate).
 
-**▸ c9-P15-SORPRESA · Mujer sorprendida, manos en las mejillas** (madre) — entra en [PRODUCTO 4/7]
+**▸ c9-P15-SORPRESA · Mujer sorprendida, manos en las mejillas** (madre) — entra en [PRODUCTO 4/8]
 
 > **estilo:** ACTING
 
@@ -1862,7 +1864,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 15 · 20,8-23,7 s · pantalla completa · VIDEO. Función en la ref: «y acá es donde se pone interesante», giro de interés → acá: lo mismo, al arrancar «en los primeros días».
 
-**▸ c9-P16-BACTERIAS-BUENAS · Bacterias buenas verdes en el intestino** (madre) — entra en [PRODUCTO 4/7]
+**▸ c9-P16-BACTERIAS-BUENAS · Bacterias buenas verdes en el intestino** (madre) — entra en [PRODUCTO 4/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1872,7 +1874,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 16 · 23,7-27,2 s · pantalla completa · VIDEO. Función en la ref: «tu cuerpo por fin recibe el respaldo», el cuerpo se activa → acá: la achicoria alimenta a las bacterias buenas.
 
-**▸ c9-P17-PERFIL-ALIVIO · Rostro de perfil, alivio** (madre) — entra en [PRODUCTO 4/7]
+**▸ c9-P17-PERFIL-ALIVIO · Rostro de perfil, alivio** (madre) — entra en [PRODUCTO 5/8]
 
 > **estilo:** ACTING
 
@@ -1882,9 +1884,9 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Handheld shot. She breathes out slowly and her shoulders relax. No dialogue.`
 
-> ⚠ ref-aqp2 plano 17 · 27,2-29,2 s · pantalla completa · VIDEO. Función en la ref: «la pufidad empieza a drenar», primer alivio visible → acá: el anís ayuda a aliviar los gases, alivio sereno.
+> ⚠ ref-aqp2 plano 17 · 27,2-29,2 s · pantalla completa · VIDEO. Función en la ref: «la pufidad empieza a drenar», primer alivio visible → acá: el anís estrellado calma los gases del intestino trabado, alivio sereno.
 
-**▸ c9-P18-INTESTINO-FLUYE · Intestino delgado con flujo rosado** (madre) — entra en [PRODUCTO 5/7]
+**▸ c9-P18-INTESTINO-FLUYE · Intestino delgado con flujo rosado** (madre) — entra en [PRODUCTO 6/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1892,7 +1894,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. Pink contents flow smoothly along the coiled intestine. No dialogue.`
 
-> ⚠ ref-aqp2 plano 18 · 29,2-33,3 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: «después de 7 días, tu sistema drena en vez de quedarse congestionado» → acá: «a la semana, tu digestión empieza a fluir en vez de quedarse trabada».
+> ⚠ ref-aqp2 plano 18 · 29,2-33,3 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: «después de 7 días, tu sistema drena en vez de quedarse congestionado» → acá: «a la semana, tu intestino empieza a moverse en vez de quedarse trabado».
 
 **▸ c9-P19-SOFA-LIVIANA · Mujer sentada en el sofá, liviana** (madre) — entra en [PRUEBA SOCIAL 1/5]
 
@@ -1904,21 +1906,21 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Handheld shot. She shifts her weight lightly and smiles toward the camera. No dialogue.`
 
-> ⚠ ref-aqp2 plano 19 · 33,3-36,1 s · pantalla completa · VIDEO. Función en la ref: «muchas mujeres se sienten menos pesadas» (testimonio) → acá: «muchas mujeres se sienten más livianas».
+> ⚠ ref-aqp2 plano 19 · 33,3-36,1 s · pantalla completa · VIDEO. Función en la ref: «muchas mujeres se sienten menos pesadas» (testimonio) → acá: «muchas mujeres cuentan que ya no pasan días esperando».
 
-**▸ c9-P20-PANZA-CHATA · Mujer de perfil, panza más chata** (madre) — entra en [PRUEBA SOCIAL 1/5]
+**▸ c9-P20-PANZA-CHATA · Mujer de perfil en la cocina, panza liviana** (madre) — entra en [PRUEBA SOCIAL 1/5]
 
 > **estilo:** ACTING
 
 > 📎 **adjuntar:** m (54).jpeg
 
-`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina de 42 años de pie y de perfil en su living, top corto verde oscuro y jeans, se mira la panza chata, no mira a cámara, contenta. no text.`
+`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina de 42 años de pie y de perfil en su cocina por la mañana, top corto verde oscuro y jeans, apoya una mano sobre la panza, no mira a cámara, relajada y sonriente. no text.`
 
-`Veo 3.1:` `Handheld shot. She glances down at her flat belly and smooths it with one hand. No dialogue.`
+`Veo 3.1:` `Handheld shot. She rests one hand on her belly and smiles softly, relaxed. No dialogue, no background music.`
 
-> ⚠ ref-aqp2 plano 20 · 36,1-38,3 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector no lo agrupa y, mirando, el living es distinto al de P19). Función en la ref: «notan que su panza se ve más chata» → acá: «la panza amanece un poco más chata».
+> ⚠ ref-aqp2 plano 20 · 36,1-38,3 s · pantalla completa · VIDEO. OTRO ESPACIO (cocina de mañana; no es el living de P19 ni las cocinas de P15 y P26). Función en la ref: «notan que su panza se ve más chata» → acá: «la panza amanece más liviana».
 
-**▸ c9-P21-REGALIZ-ESTOMAGO · Estómago por dentro con capa protectora** (madre) — entra en [PRODUCTO 6/7]
+**▸ c9-P21-REGALIZ-ESTOMAGO · Estómago por dentro con capa protectora** (madre) — entra en [PRODUCTO 7/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1926,33 +1928,33 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. A soft glossy layer spreads over the stomach lining. No dialogue.`
 
-> ⚠ ref-aqp2 plano 21 · 38,3-40,9 s · pantalla completa · VIDEO. Función en la ref: «esos botánicos van más profundo» → acá: «el regaliz va más profundo: le da confort al revestimiento de tu estómago».
+> ⚠ ref-aqp2 plano 21 · 38,3-40,9 s · pantalla completa · VIDEO. Función en la ref: «esos botánicos van más profundo» → acá: «el regaliz va más profundo: suaviza tu estómago por dentro».
 
-**▸ c9-P22-ESPEJO-NOCHE-ANTES · Selfie en espejo de noche, panza inflada** (madre) — entra en [PRODUCTO 6/7]
+**▸ c9-P22-ESPEJO-NOCHE-ANTES · Mujer sentada en la cama mirando la hora, fastidiada** (madre) — entra en [PRODUCTO 7/8]
 
-> **estilo:** SELFIE
-
-> 📎 **adjuntar:** m (51).jpeg
-
-`Nanobanana Pro:` `ugc, iphone selfie shot. Mujer argentina de 40 años de pie, de noche frente al espejo del baño, remera ajustada, se toca la panza inflada y mira a cámara, selfie mirror shot, agobiada. no text.`
-
-`Veo 3.1:` `Handheld shot. She presses her swollen belly with one hand and sighs. No dialogue.`
-
-> ⚠ ref-aqp2 plano 22 · 40,9-42,6 s · SPLIT vertical (mitad de arriba) · VIDEO. Función en la ref: antes/después de la misma mujer, el rostro cambia → acá: ANTES = la panza inflada que ves en el espejo cada noche. EDICIÓN: split 50/50 vertical con P22b (mitad de abajo); rótulos sólo en edición.
-
-**▸ c9-P22b-ESPEJO-NOCHE-DESPUES · Misma mujer, panza más chata y sonriente** (madre) — entra en [PRODUCTO 6/7]
-
-> **estilo:** SELFIE
+> **estilo:** ACTING
 
 > 📎 **adjuntar:** m (51).jpeg
 
-`Nanobanana Pro:` `ugc, iphone selfie shot. Mujer argentina de 40 años de pie, de noche frente al espejo del baño, remera ajustada, apoya la mano suelta sobre la panza chata, mira a cámara, selfie mirror shot, aliviada y sonriente. no text.`
+`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina de 40 años sentada en el borde de su cama por la mañana, camisón claro, mira la hora en el celular que sostiene con las dos manos, no mira a cámara, fastidiada. no text.`
 
-`Veo 3.1:` `Handheld shot. She smiles and rests her hand loosely on her flat belly. No dialogue.`
+`Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) celular que mira; the left hand (frame right) apoyada sobre la rodilla. These are the only two objects: there is no frasco, inodoro and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She checks the time on her phone and sighs, annoyed. No dialogue, no background music.`
 
-> ⚠ ref-aqp2 plano 22 (2.ª mitad) · 40,9-42,6 s · SPLIT vertical (mitad de abajo) · VIDEO. = MISMA PERSONA que P22. Función en la ref: DESPUÉS del antes/después → acá: la panza inflada «se está yendo». EDICIÓN: split con P22.
+> ⚠ ref-aqp2 plano 22 · 40,9-42,6 s · SPLIT vertical (mitad de arriba) · VIDEO. Función en la ref: antes/después de la misma mujer, el rostro cambia → acá: ANTES = la mañana fastidiada de «esas mañanas en el baño sin poder ir». EDICIÓN: split 50/50 vertical con P22b (mitad de abajo); rótulos sólo en edición.
 
-**▸ c9-P23-ESPEJO-MANANA · Selfie en el espejo del baño con celular** (madre) — entra en [PRODUCTO 6/7]
+**▸ c9-P22b-ESPEJO-NOCHE-DESPUES · Misma mujer sale del baño sonriente** (madre) — entra en [PRODUCTO 7/8]
+
+> **estilo:** ACTING
+
+> 📎 **adjuntar:** m (51).jpeg
+
+`Nanobanana Pro:` `ugc, iphone shot. Mujer argentina de 40 años de pie en el pasillo junto a la puerta de su baño por la mañana, camisón claro, se seca las manos con una toalla, mira a cámara, aliviada y sonriente. no text.`
+
+`Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) toalla con la que se seca; the left hand (frame right) apoyada sobre la toalla, sin objeto. These are the only two objects: there is no frasco, celular, inodoro and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She steps out of the bathroom drying her hands and smiles. No dialogue, no background music.`
+
+> ⚠ ref-aqp2 plano 22 (2.ª mitad) · 40,9-42,6 s · SPLIT vertical (mitad de abajo) · VIDEO. = MISMA PERSONA que P22. Función en la ref: DESPUÉS del antes/después → acá: DESPUÉS = «esas mañanas en el baño sin poder ir se están quedando atrás». EDICIÓN: split con P22.
+
+**▸ c9-P23-ESPEJO-MANANA · Selfie en el espejo del baño con celular** (madre) — entra en [PRODUCTO 7/8]
 
 > **estilo:** SELFIE
 
@@ -1962,9 +1964,9 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) celular que sostiene delante del espejo; the left hand (frame right) apoyada en la mejilla. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She tilts her head against her hand and smiles at the mirror. No dialogue.`
 
-> ⚠ ref-aqp2 plano 23 · 42,6-46,6 s · pantalla completa · VIDEO. Función en la ref: «eso que ves en el espejo cada mañana se va» (calco del texto) → acá: «esa panza inflada que ves en el espejo cada noche se está yendo».
+> ⚠ ref-aqp2 plano 23 · 42,6-46,6 s · pantalla completa · VIDEO. Función en la ref: «eso que ves en el espejo cada mañana se va» (calco del texto) → acá: «esas mañanas en el baño sin poder ir se están quedando atrás» (ella sonriente frente al espejo de su baño).
 
-**▸ c9-P24-RELOJ-VACIO · Reloj de arena casi vacío, agua clara** (madre) — entra en [PRODUCTO 6/7]
+**▸ c9-P24-RELOJ-VACIO · Reloj de arena casi vacío, agua clara** (madre) — entra en [PRODUCTO 7/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -1972,17 +1974,17 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. The last clear water drips through the hourglass neck. No dialogue.`
 
-> ⚠ ref-aqp2 plano 24 · 46,6-48,4 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: el tiempo/fluir que se reanuda (jengibre, circulación) → acá: la panza inflada se está yendo (cierra el hook del reloj de arena).
+> ⚠ ref-aqp2 plano 24 · 46,6-48,4 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: el tiempo/fluir que se reanuda (jengibre, circulación) → acá: lo trabado se está yendo (cierra el hook del reloj de arena).
 
-**▸ c9-P25-GAS-SE-VA · Burbujas de gas que se disuelven** (madre) — entra en [PRODUCTO 6/7]
+**▸ c9-P25-GAS-SE-VA · Intestino grueso donde la masa avanza suave** (madre) — entra en [PRODUCTO 7/8]
 
 > **estilo:** 3D DIGITAL
 
-`Nanobanana Pro:` `Render 3d: tubo de vidrio con un racimo de burbujas oscuras de gas que se disuelve mientras una hoja verde luminosa lo libera, vista de cerca, fondo oscuro. no text.`
+`Nanobanana Pro:` `Render 3d: intestino grueso por dentro, la masa oscura avanza suavemente por el conducto y se aclara, luz cálida dorada, vista de cerca, fondo oscuro. no text.`
 
-`Veo 3.1:` `Push in. The dark gas bubbles dissolve around a glowing green leaf. No dialogue.`
+`Veo 3.1:` `Push in. The mass glides smoothly along the colon in warm light. No dialogue, no background music.`
 
-> ⚠ ref-aqp2 plano 25 · 48,4-52,4 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: «sale el desecho estancado» → acá: el gas atrapado se va (la panza inflada se está yendo).
+> ⚠ ref-aqp2 plano 25 · 48,4-52,4 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: «sale el desecho estancado» → acá: «se están quedando atrás»: lo trabado se mueve y avanza suave, luz cálida (eco de «tu intestino empieza a moverse»).
 
 **▸ c9-P26-COCINA-RISA · Mujer riendo en la cocina con una taza** (madre) — entra en [PRUEBA SOCIAL 2/5]
 
@@ -2030,7 +2032,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) celular frente al espejo; the left hand (frame right) toca el mentón, sin objeto. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She touches her chin and smiles at her reflection. No dialogue.`
 
-> ⚠ ref-aqp2 plano 29 · 58,1-59,3 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector lo junta con P23, pero mirando son dos baños distintos). = MISMA PERSONA que P27. Función en la ref: «la cara se ve menos pufia» → acá: «comen y no se inflan… el cuerpo se siente más liviano».
+> ⚠ ref-aqp2 plano 29 · 58,1-59,3 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector lo junta con P23, pero mirando son dos baños distintos). = MISMA PERSONA que P27. Función en la ref: «la cara se ve menos pufia» → acá: «van al baño con regularidad, sin esperar días… el cuerpo se siente más liviano».
 
 **▸ c9-P30-LIVING-GIRA · Mujer girando en el living, liviana** (madre) — entra en [PRUEBA SOCIAL 3/5]
 
@@ -2044,7 +2046,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 30 · 59,3-61,9 s · pantalla completa · VIDEO. = MISMA PERSONA que P27. Mismo espacio que P19 (E2, living). Función en la ref: «la panza está más chata y el cuerpo se siente más liviano» → acá: «el cuerpo se siente más liviano».
 
-**▸ c9-P31-ESFERA-DORADA · Tubo de vidrio con esfera dorada** (madre) — entra en [PRODUCTO 7/7]
+**▸ c9-P31-ESFERA-DORADA · Tubo de vidrio con esfera dorada** (madre) — entra en [PRODUCTO 8/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -2054,7 +2056,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 > ⚠ ref-aqp2 plano 31 · 61,9-63,0 s · pantalla completa · VIDEO. Función en la ref: «el diente de león sigue eliminando» → acá: «la berberina sigue cuidando el equilibrio de tu digestión».
 
-**▸ c9-P32-ESFERA-ABRE · Esfera luminosa que se resquebraja** (madre) — entra en [PRODUCTO 7/7]
+**▸ c9-P32-ESFERA-ABRE · Esfera luminosa que se resquebraja** (madre) — entra en [PRODUCTO 8/8]
 
 > **estilo:** 3D DIGITAL
 
@@ -2072,7 +2074,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Push in. The red inflamed area slowly fades into soft green. No dialogue.`
 
-> ⚠ ref-aqp2 plano 33 · 65,2-66,9 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: «calma la inflamación» → acá: «te sentís mejor… tu cuerpo vuelve a estar de tu lado» (calma por dentro).
+> ⚠ ref-aqp2 plano 33 · 65,2-66,9 s · detector: insert; en el cuadro es pantalla completa · VIDEO. Función en la ref: «calma la inflamación» → acá: «te sentís mejor… tu cuerpo vuelve a estar de tu lado» (calma por dentro: el intestino que estaba trabado y tenso se serena).
 
 **▸ c9-P34-CAMA-ESTIRA · Mujer se estira sentada en la cama** (madre) — entra en [PRUEBA SOCIAL 4/5]
 
@@ -2132,7 +2134,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Macro static shot. Star anise and green leaves float up slightly around the bottle. No dialogue.`
 
-> ⚠ ref-aqp2 plano 38 · 74,3-77,4 s · pantalla completa · VIDEO. Función en la ref: «esta es la potencia de los seis botánicos», producto con sus ingredientes → acá: «ese es el poder de seis ingredientes digestivos trabajando juntos». Frasco en cuadro: sin «no text.».
+> ⚠ ref-aqp2 plano 38 · 74,3-77,4 s · pantalla completa · VIDEO. Función en la ref: «esta es la potencia de los seis botánicos», producto con sus ingredientes → acá: «eso hacen seis ingredientes digestivos trabajando en equipo». Frasco en cuadro: sin «no text.».
 
 **▸ c9-P39-MANOS-FRASCO · Manos sostienen el frasco Emma** (madre) — entra en [PRUEBA SOCIAL 5/5]
 
@@ -2144,7 +2146,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Handheld POV. HANDS, from the first to the last frame, never changing: the right hand (frame left) tapa del frasco Emma, sostenido desde arriba; the left hand (frame right) base del frasco Emma, sostenido desde abajo. These are the only two objects: there is no cápsulas, cara and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands turn the bottle slightly toward the camera. No dialogue.`
 
-> ⚠ ref-aqp2 plano 39 · 77,4-80,7 s · pantalla completa · VIDEO. Función en la ref: «puro, potente, hecho en EE. UU.» (calidad del producto) → acá: «cuidate, por favor: cada vez que se corre la voz, se agota rápido» (el frasco en mano). El texto de origen no se traduce.
+> ⚠ ref-aqp2 plano 39 · 77,4-80,7 s · pantalla completa · VIDEO. Función en la ref: «puro, potente, hecho en EE. UU.» (calidad del producto) → acá: «cuidate, por favor: apenas alguien lo recomienda, se agota rápido» (el frasco en mano). El texto de origen no se traduce.
 
 **▸ c9-P40-TOMA-CAPSULA · Mujer toma una cápsula con agua** (madre) — entra en [PRUEBA SOCIAL 5/5]
 
@@ -2204,7 +2206,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Macro static shot. Soft daylight shifts slowly over the two bottles. No dialogue.`
 
-> ⚠ ref-aqp2 plano 44 · 87,5-87,9 s · pantalla completa · VIDEO. Función en la ref: «ahora está en 2x1», varios paquetes → acá: «ahora está en dos por uno». EDICIÓN: «2x1» arriba en caja naranja con animación (CTA sin precios ni país).
+> ⚠ ref-aqp2 plano 44 · 87,5-87,9 s · pantalla completa · VIDEO. Función en la ref: «ahora está en 2x1», varios paquetes → acá: «vienen dos frascos al precio de uno». EDICIÓN: «2x1» arriba en caja naranja con animación (CTA sin precios ni país).
 
 **▸ c9-P45-MANO-VARIOS-FRASCOS · Mano levanta un frasco, otros dos detrás** (madre) — entra en [OFERTA 1/2]
 
@@ -2240,7 +2242,7 @@ Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
 
 `Veo 3.1:` `Macro static shot. Soft light glides slowly over the bottle. No dialogue.`
 
-> ⚠ ref-aqp2 plano 47 · 93,7-95,7 s · pantalla completa · VIDEO. Función en la ref: cierre con el producto solo, sin placa → acá: cierre «mirá cómo se siente tu cuerpo cuando no está inflado». No es endcard (no lleva placa de oferta): se genera; la endcard reciclada, si el sistema la pide, va después.
+> ⚠ ref-aqp2 plano 47 · 93,7-95,7 s · pantalla completa · VIDEO. Función en la ref: cierre con el producto solo, sin placa → acá: cierre «mirá cómo se siente tu cuerpo cuando vuelve a funcionar». No es endcard (no lleva placa de oferta): se genera; la endcard reciclada, si el sistema la pide, va después.
 
 
 Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas, salvo c6 (el subtítulo de glov1, sólo en su réplica).

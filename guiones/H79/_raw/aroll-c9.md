@@ -21,7 +21,7 @@ AVATAR Narradora: genero FEMALE · edad 40 · prompt: (no sale en cuadro; sólo 
 - Ingredientes reales sin cara (6): P06-P11 = berberina, anís, regaliz, quercetina, achicoria, resveratrol, en el orden de nuestro guión.
 - Mujeres (20 clips): P04, P15, P17, P19, P20, P22, P22b, P23, P26, P27, P28, P29, P30, P34, P35, P36, P37, P40, P41, P46.
 - Frasco Emma (7): P38, P39, P42, P43, P44, P45, P47 (+ P40, P41, P46 con persona).
-- Reparto sobre nuestros 15 bloques: HOOK P01-P03 · PRODUCTO 1/7 P04-P05 · 2/7 P06-P11 · 3/7 P12-P14 · 4/7 P15-P17 · 5/7 P18 · PS 1/5 P19-P20 · PRODUCTO 6/7 P21-P25 · PS 2/5 P26-P27 · PS 3/5 P28-P30 · PRODUCTO 7/7 P31-P32 · PS 4/5 P33-P37 · PS 5/5 P38-P41 · OFERTA 1/2 P42-P45 · OFERTA 2/2 P46-P47.
+- Reparto sobre nuestros 16 bloques (24-11, ángulo estreñimiento): HOOK P01-P03 · PRODUCTO 1/8 P04-P05 · 2/8 P06-P11 · 3/8 P12-P14 · 4/8 P15-P16 · 5/8 P17 · 6/8 P18 · PS 1/5 P19-P20 · PRODUCTO 7/8 P21-P25 · PS 2/5 P26-P27 · PS 3/5 P28-P30 · PRODUCTO 8/8 P31-P32 · PS 4/5 P33-P37 · PS 5/5 P38-P41 · OFERTA 1/2 P42-P45 · OFERTA 2/2 P46-P47.
 - Racha sin persona a pantalla completa: la ref encadena P05-P14 (10 planos, 3D e ingredientes) y P21-P25 sin ninguna persona; manda la ref (Leandro 03-11), se replica.
 
 ## Edición de la ref

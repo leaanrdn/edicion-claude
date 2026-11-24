@@ -199,26 +199,27 @@ PLANO FUERA: ref-aqo1l plano 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 
 `[OFERTA 2/3]` Así que, chicas, si tienen curiosidad pero no quieren andar con laxantes y todo eso, de verdad vale la pena.
 `[OFERTA 3/3]` Y esta es la versión que trae los seis ingredientes juntos. Hoy la promo es dos por uno y tenés sesenta días de garantía. ¡Vayan a verlo!
 
-## 9 · de ref-aqp2 — Línea de tiempo del desinflarse · NIVEL SOLUCIÓN (Línea de tiempo con voz en off + 3D)
+## 9 · de ref-aqp2 — Línea de tiempo del intestino trabado · NIVEL SOLUCIÓN (Línea de tiempo con voz en off + 3D)
 
 REFERENCIA: ref-aqp2
 **Formato (de la referencia):** VOZ EN OFF de mujer, sin presentadora: varias mujeres 30-55 en baño, dormitorio, cocina, living + 3D (intestino, flora, burbujas); cortes cada 1,5-3 s · marca original: GLOV Lymphatic Advanced.
 
-> TOMA (Hook): 3D de torso semitransparente con la panza iluminada en naranja (gas acumulado) → reloj de arena de vidrio que se vacía.
+> TOMA (Hook): 3D de torso semitransparente con el intestino iluminado en naranja (lo acumulado) → reloj de arena de vidrio que se vacía.
 > TOMA (Cierre): mujer tomando la cápsula con agua junto al frasco; otra lo sostiene en la cocina; manos con varios frascos en mesada de mármol.
 
-`[HOOK]` ¿Qué tan rápido pueden unas cápsulas digestivas desinflar la panza que se te pone como un globo después de comer? Esta es la línea de tiempo.
-`[PRODUCTO 1/7]` Desde la primera cápsula, le das a tu cuerpo seis ingredientes de origen natural.
-`[PRODUCTO 2/7]` Raíz de achicoria, quercetina, berberina, resveratrol, anís estrellado y raíz de regaliz.
-`[PRODUCTO 3/7]` Juntos empiezan a destrabar lo que lleva tiempo quieto en tu intestino, fermentando y haciéndose gas. Y acá es donde se pone interesante.
-`[PRODUCTO 4/7]` En los primeros días, la achicoria empieza a alimentar a tus bacterias buenas y el anís estrellado empieza a calmar los gases.
-`[PRODUCTO 5/7]` La pesadez de después de comer se empieza a ir. A la semana, tu digestión empieza a fluir en vez de quedarse trabada.
-`[PRUEBA SOCIAL 1/5]` Muchas mujeres dicen que andan más livianas y que la panza amanece un poco más chata.
-`[PRODUCTO 6/7]` Y el regaliz va más profundo: suaviza tu estómago por dentro. Esa panza inflada que ves en el espejo cada noche se está yendo.
+`[HOOK]` ¿Qué tan rápido pueden unas cápsulas digestivas destrabar un intestino que pasa días sin ir al baño? Esta es la línea de tiempo.
+`[PRODUCTO 1/8]` Desde la primera cápsula, le das a tu cuerpo seis ingredientes de origen natural.
+`[PRODUCTO 2/8]` Raíz de achicoria, quercetina, berberina, resveratrol, anís estrellado y raíz de regaliz.
+`[PRODUCTO 3/8]` Juntos empiezan a destrabar lo que lleva días quieto en tu intestino, acumulado y pesado. Y acá es donde se pone interesante.
+`[PRODUCTO 4/8]` En los primeros días, la achicoria, que es fibra prebiótica, empieza a alimentar a tus bacterias buenas.
+`[PRODUCTO 5/8]` Y el anís estrellado empieza a calmar los gases del intestino trabado.
+`[PRODUCTO 6/8]` Esa pesadez de sentirte llena todo el día se empieza a ir. A la semana, tu intestino empieza a moverse en vez de quedarse trabado.
+`[PRUEBA SOCIAL 1/5]` Muchas mujeres cuentan que ya no pasan días esperando y que la panza amanece más liviana.
+`[PRODUCTO 7/8]` Y el regaliz va más profundo: suaviza tu estómago por dentro. Esas mañanas en el baño sin poder ir se están quedando atrás.
 `[PRUEBA SOCIAL 2/5]` Tu energía cambia y ya no te arrastrás a la tarde.
-`[PRUEBA SOCIAL 3/5]` A las dos semanas, las mujeres notan cambios reales: comen y no se inflan, van al baño con regularidad y el cuerpo se siente más liviano.
-`[PRODUCTO 7/7]` La berberina sigue cuidando el equilibrio de tu digestión, mientras la quercetina cuida tu salud intestinal.
+`[PRUEBA SOCIAL 3/5]` A las dos semanas, las mujeres notan cambios reales: van al baño con regularidad, sin esperar días, y el cuerpo se siente más liviano.
+`[PRODUCTO 8/8]` La berberina sigue cuidando el equilibrio de tu digestión, mientras la quercetina cuida tu salud intestinal.
 `[PRUEBA SOCIAL 4/5]` Y te sentís mejor en tu día, porque cuando tu digestión funciona, todo funciona mejor y tu cuerpo por fin vuelve a estar de tu lado.
 `[PRUEBA SOCIAL 5/5]` Eso hacen seis ingredientes digestivos trabajando en equipo. Cuidate, por favor: apenas alguien lo recomienda, se agota rápido.
-`[OFERTA 1/2]` Mientras el botón de compra siga abajo, hay stock, pero seguramente no por mucho tiempo. Viene dos frascos al precio de uno, y sesenta días de garantía.
-`[OFERTA 2/2]` Probala sin riesgo y mirá cómo se siente tu cuerpo cuando no está inflado.
+`[OFERTA 1/2]` Mientras el botón de compra siga abajo, hay stock, pero seguramente no por mucho tiempo. Vienen dos frascos al precio de uno, y sesenta días de garantía.
+`[OFERTA 2/2]` Probala sin riesgo y mirá cómo se siente tu cuerpo cuando vuelve a funcionar.

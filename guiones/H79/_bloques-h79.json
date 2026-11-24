@@ -463,29 +463,30 @@
       }
     },
     "9": {
-      "titulo": "9 · de ref-aqp2 — Línea de tiempo del desinflarse (voz en off + 3D)",
+      "titulo": "9 · de ref-aqp2 — Línea de tiempo del intestino trabado (voz en off + 3D)",
       "genero": "FEMALE",
       "edad": 40,
       "vo_sobre_broll": true,
       "generacion": "silencio",
       "clip_s": 8,
       "winner": "ref-aqp2",
-      "nota": "Referencia `ref-aqp2` (GLOV Lymphatic Advanced): VOZ EN OFF de mujer (ElevenLabs, UNA lectura), sin presentadora: varias mujeres 30-55 en baño, dormitorio, cocina y living + 3D (intestino, flora, burbujas); cortes cada 1,5-3 s. Hook: 3D de torso semitransparente con la panza iluminada en naranja (gas acumulado) → reloj de arena de vidrio que se vacía. Cierre: mujer tomando la cápsula con agua junto al frasco; otra lo sostiene en la cocina; manos con varios frascos en mesada de mármol. Cada mujer realista del b-roll lleva su `adjuntar` (avatar de AVATARS). Endcard: RECICLADA al editar.",
+      "nota": "Referencia `ref-aqp2` (GLOV Lymphatic Advanced): VOZ EN OFF de mujer (ElevenLabs, UNA lectura), sin presentadora: varias mujeres 30-55 en baño, dormitorio, cocina y living + 3D (intestino, flora, burbujas); cortes cada 1,5-3 s. Hook: 3D de torso semitransparente con el intestino iluminado en naranja (lo acumulado) → reloj de arena de vidrio que se vacía. Cierre: mujer tomando la cápsula con agua junto al frasco; otra lo sostiene en la cocina; manos con varios frascos en mesada de mármol. Cada mujer realista del b-roll lleva su `adjuntar` (avatar de AVATARS). Endcard: RECICLADA al editar.",
       "relleno": {
-        "HOOK": "Así es.",
-        "PRODUCTO 1/7": "Esto lo tendría que saber todo el mundo. Escuchá bien lo que te digo.",
-        "PRODUCTO 2/7": "Es una de esas cosas que conviene saber. Así de simple.",
-        "PRODUCTO 3/7": "Posta.",
-        "PRODUCTO 5/7": "Es importante que lo sepas.",
+        "PRODUCTO 1/8": "Esto lo tendría que saber todo el mundo. Escuchá bien lo que te digo.",
+        "PRODUCTO 2/8": "Es una de esas cosas que conviene saber. Así de simple.",
         "PRUEBA SOCIAL 2/5": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Es más común de lo que parece.",
         "PRUEBA SOCIAL 3/5": "Te juro.",
-        "PRODUCTO 7/7": "Lo repito porque importa mucho.",
+        "PRODUCTO 8/8": "Lo repito porque importa mucho.",
         "PRUEBA SOCIAL 4/5": "Clarísimo.",
         "OFERTA 2/2": "Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Es real.",
-        "PRODUCTO 4/7": "Así de simple.",
-        "PRODUCTO 6/7": "Es un punto clave.",
         "PRUEBA SOCIAL 1/5": "Esto lo tendría que saber todo el mundo. Pensalo un segundo.",
-        "PRUEBA SOCIAL 5/5": "Ojo con esto."
+        "PRUEBA SOCIAL 5/5": "Ojo con esto.",
+        "HOOK": "Es así, de verdad.",
+        "PRODUCTO 3/8": "Te lo digo en serio.",
+        "PRODUCTO 4/8": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO 5/8": "Es una de esas cosas que conviene saber. Y nadie te lo dice así de claro.",
+        "PRODUCTO 6/8": "Así de simple.",
+        "PRODUCTO 7/8": "Pensalo un segundo."
       }
     }
   },
