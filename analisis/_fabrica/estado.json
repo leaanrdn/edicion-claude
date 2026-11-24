@@ -125,18 +125,11 @@
   "c:\\users\\user\\downloads\\final claude\\h77-v2": "236e693ca413dd4b8e7f227580a9125244854f63",
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
   "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052",
-  "c:\\users\\user\\downloads\\final claude\\chiara": "53087b6f45095b1fb55250e5fdb6412118bf6d85"
+  "c:\\users\\user\\downloads\\final claude\\chiara": "53087b6f45095b1fb55250e5fdb6412118bf6d85",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "a9542a47148e2f00ac9d65e39512a27e4d4f873e"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "06-11 23:04",
-   "receta": "config",
-   "fuente": "_pdf-h70-h73-falta.json",
-   "seg": 1,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
-  },
   {
    "t": "06-11 23:16",
    "receta": "produccion",
@@ -608,6 +601,14 @@
    "seg": 3647,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "24-11 04:11",
+   "receta": "produccion",
+   "fuente": "_pdf-h79-produccion.json",
+   "seg": 37,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
   }
  ],
  "recetas": [

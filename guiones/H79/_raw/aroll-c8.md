@@ -1,0 +1,26 @@
+# H79 c8 (ref ref-aqo1l) — a-roll y edición
+
+PLANO FUERA: ref-aqo1l plano 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 — es nuestro a-roll (falso pódcast: todos los planos son una de las dos amigas hablando en cuadro; el detector marca «broll» en 1-10 y 12 y «mira_sin_hablar» en 4 por error: miré los 17 cuadros y no hay ningún b-roll). Pieza 100 % a-roll, sin entradas en broll-c8.json (`[]`), sin b-roll de ningún tipo (Gonza: «sin b-roll»).
+
+## Personas que hablan (17 de 17 cuadros mirados; espacio único E1 = estudio de pódcast)
+- ANA (ref: rubia de colita alta, ~35, conjunto holgado verde bosque, pulseras): plano 1, 2, 5? no. Planos de Ana: 1 (frasco sobre la mesa), 2 (perfil, manos en el pecho), 4 (mitad superior del split), 6, 7 (perfil, gesticula), 9, 10 (frontal cerca, frasco en la mano der. abajo), 12 (frente, cerca), 13 (frasco en la mano der. frente al pecho), 15 (levanta el frasco a cámara), 17 (plano abierto, frasco sobre la mesa). Sofi: 3, 4 (abajo), 5, 8, 11, 14, 16. Sentada en sillón rosa de pelo, pared de concreto, luces LED hexagonales, planta colgante a la izq., micrófono con espuma rosa delante, mesa negra con libreta y birome. Mira a cámara salvo en 2, 6, 7 (de perfil, mira a su amiga). Ánimo entusiasta/cómplice. Luz de estudio cálida.
+- SOFI (ref: castaña clara de pelo largo ondulado, ~32, camisa verde oliva sobre remera blanca, pantalón azul): planos 3, 5 (3/4 de perfil hacia Ana, manos entrelazadas), 4 (mitad inferior del split), 8, 11, 14 (de frente, manos entrelazadas; en 14 gira y gesticula hacia Ana). Sillón de pelo beige, estantes iluminados con jarrones y libros a la izq., planta de hojas grandes a la der., micrófono con espuma rosa, mesa de madera redonda con libreta. Curiosa, repregunta.
+- Toma: cámara fija de pódcast, plano frontal de Ana (cabeza ~45 % del alto, micrófono tapa parte del pecho), tres cuartos de Sofi; un split vertical 50/50 (Ana arriba, Sofi abajo) en el plano 4, ~16-23 s; cortes secos. Frasco: sólo Ana (plano 1 y 17 sobre la mesa, 13 y 15 en mano).
+- Mapa a NUESTROS bloques (una amiga por bloque): HOOK = Ana frontal con el frasco (plano 1) · DOLOR 1/3 Ana · DOLOR 2/3 Sofi · DOLOR 3/3 Ana (split, ref plano 4: edición con los dos clips) · SEMILLA 1/2 Sofi (plano 5) · SEMILLA 2/2 Ana de tres cuartos gesticulando (6-7) · PRODUCTO 1/4 Ana · PRODUCTO 2/4 Sofi (plano 8) · PRODUCTO 3/4 y 4/4 Ana con el frasco en la mano (9-10, 12) · PRUEBA SOCIAL 1/3 Sofi (11) · 2/3 y 3/3 Ana (13) · OFERTA 1/3 Sofi (14, 16) · 2/3 Ana levantando el frasco (15) · 3/3 Ana con frasco sobre la mesa (17).
+
+## PROMPT AVATAR
+AVATAR Ana: genero FEMALE · edad 34 · prompt: ugc, podcast shot, plano frontal. MISMA mujer de la foto adjunta (m (30).jpeg), argentina de 34 años, colita alta, conjunto holgado verde bosque, sentada en un sillón rosa en un estudio de pódcast, micrófono con espuma rosa delante, sostiene el frasco blanco de cápsulas Emma con la etiqueta hacia cámara, mira a cámara, entusiasmada.
+OBJETO EN MANO: desde el bloque [HOOK] (frasco blanco de cápsulas Emma en la mano derecha a la altura del pecho; adjuntar m (30).jpeg + productoEmma.png; manos: der = frasco, izq = vacía).
+AVATAR Sofi: genero FEMALE · edad 32 · prompt: ugc, podcast shot, plano tres cuartos. MISMA mujer de la foto adjunta (m (45).jpeg), argentina de 32 años, camisa verde oliva sobre remera blanca, sentada en un sillón beige en un estudio de pódcast, micrófono con espuma rosa delante, mira hacia su amiga fuera de cuadro, curiosa. Sin frasco (lo tiene sólo Ana).
+(Idénticos al spec `_bloques-h79.json`; el estudio, 1 espacio: mismas palabras de lugar en los dos.)
+
+## Edición de la ref
+- Subtítulo palabra por palabra, blanco con la palabra clave en rosa pastel, sin caja, en el centro (y ≈ 0,67 del alto); en el split va sobre la línea de unión. Los carteles del análisis (50) son este mismo sub, no carteles aparte; el sub de la casa se varía por video (reglas del sistema).
+- Split vertical Ana/Sofi (ref plano 4, ~16-23 s): se arma en edición con los dos clips (una por bloque), sin prompt propio.
+- Frasco: ref Glov (bolsa) → frasco blanco de cápsulas Emma. Oferta (plano 17, 75-82 s): «ESTÁ EN 2x1» + «60 DÍAS DE GARANTÍA» como cartel de edición si el sub no lo cubre; sin país ni precios. Endcard: la ref no tiene; si el sistema pide, RECICLADA. Sin música (la ref no tiene). Cortes secos.
+
+## CHOQUES
+1. Ref con 17 planos «de a-roll»: el detector marcó 11 como broll y el 4 como «mira sin hablar»; no hay b-roll real: broll-c8.json = `[]`.
+2. Avatares (miré las dos fotos): `m (30).jpeg` es una rubia de pelo ondulado hasta los hombros, blusa azul marino, cocina de gabinetes oscuros, ~40-45 años (el spec dice 34 y «colita alta, verde bosque»); `m (45).jpeg` es una rubia de rizos largos, ~50 años, cárdigan estampado en un sillón floreado (el spec dice «castaño claro ondulado, 32 años»). Pelo, ropa y edad del spec no coinciden con las fotos; la imagen sale con la foto adjunta y el prompt NO da color de pelo. Si se quiere que las edades coincidan, subir las edades del spec (Ana ~40, Sofi ~48) o cambiar de avatar: a decidir por el coordinador; no toqué el spec.
+3. La ref filma un estudio; se replica un estudio de pódcast (interior, sin calle).
+4. Ref: 2x1 original «buy 2 get 1 free»; guión de Emma «dos por uno»: va el del guión.

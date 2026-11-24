@@ -1,0 +1,496 @@
+{
+  "notas": [
+    "Doc de bloques de **H79 · EMMA** — 9 RÉPLICAS de winners de otras marcas (Leandro 24-11, `Downloads/ANUNCIOS-VELIA-2026-11-23/PLAN-EMMA.md`). Marca **EMMA**: suplemento digestivo en cápsulas, frasco blanco «Emma» — foto oficial `Downloads/AVATARS/productoEmma.png` (se ADJUNTA en Flow cada vez que el frasco entra en cuadro). No es Mentra: ningún prompt nombra Mentra ni gotero.",
+    "De la referencia se copia la FORMA (planos, estilo, encuadre, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí. Su producto pasa a frasco blanco de cápsulas Emma. Voz rioplatense (voseo). Bloques de 8 s (Veo 3.1). Nunca canas.",
+    "Persona REALISTA = SIEMPRE con avatar de `Downloads/AVATARS` (campo `avatar` / `avatares`); lo animado (c7) no lleva avatar.",
+    "A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING) · c2 (selfie en el auto) · c3 (pareja, habla sólo ella) · c5 (vocera) · c7 (personajes Pixar, UNO por bloque) · c8 (pódcast, UNA amiga por bloque). VOZ EN OFF ElevenLabs sobre b-roll: c4 · c6 · c9."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json",
+    "_raw/broll-c6.json",
+    "_raw/broll-c7.json",
+    "_raw/broll-c8.json",
+    "_raw/broll-c9.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de 1316544467060016 — Doctora puntúa del 1 al 10 (entrevista a médica, entrevistadora en off)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 52,
+      "imagenes": [
+        [
+          "Medica",
+          "madre",
+          "ugc, iphone shot. MISMA mujer de la foto adjunta, médica argentina de 52 años, guardapolvo blanco, sentada en su consultorio luminoso con biblioteca detrás, plano medio, mira a cámara, asiente con media sonrisa, serena. no text."
+        ],
+        [
+          "MedicaFrasco",
+          "derivada",
+          "Sobre «Medica»: ahora sostiene con la mano derecha, a la altura del pecho, el frasco blanco de cápsulas Emma de la segunda foto adjunta, con la etiqueta hacia cámara; mismo consultorio, misma luz, todo lo demás igual."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/4": 0,
+        "DOLOR 2/4": 0,
+        "DOLOR 3/4": 0,
+        "DOLOR 4/4": 0,
+        "SEMILLA DE CONSECUENCIA 1/3": 0,
+        "SEMILLA DE CONSECUENCIA 2/3": 0,
+        "SEMILLA DE CONSECUENCIA 3/3": 0,
+        "PRODUCTO 1/2": 1,
+        "PRODUCTO 2/2": 1,
+        "PRUEBA SOCIAL": 1,
+        "OFERTA": 1
+      },
+      "vo": {
+        "genero": "mujer",
+        "edad": 35,
+        "mismo_genero": "calco de la referencia 1316544467060016: entrevistadora mujer en off que pregunta y médica mujer en cuadro"
+      },
+      "avatar": "m (63).png",
+      "objeto_en_mano": true,
+      "manos": {
+        "MedicaFrasco": {
+          "der": "sostiene el frasco blanco de cápsulas Emma a la altura del pecho",
+          "izq": null
+        }
+      },
+      "sin_frasco": "la madre va sin frasco: la médica lo toma recién en «el diez» (derivada MedicaFrasco desde PRODUCTO 1/2), como en la referencia",
+      "winner": "1316544467060016",
+      "nota": "Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistadora EN OFF (NO-TALKING, sólo voz). Turnos `VO:` = entrevistadora; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Avatar: `m (63).png` (médica, AVATARS). Endcard: RECICLADA al editar.",
+      "relleno": {
+        "DOLOR 1/4": "Mirá lo que te estoy diciendo.",
+        "DOLOR 2/4": "Es algo que casi nadie te explica.",
+        "DOLOR 3/4": "Esto lo tendría que saber todo el mundo. Ojo con esto.",
+        "SEMILLA DE CONSECUENCIA 1/3": "Es una de esas cosas que conviene saber.",
+        "SEMILLA DE CONSECUENCIA 2/3": "Y te lo digo con conocimiento de causa. Así es.",
+        "SEMILLA DE CONSECUENCIA 3/3": "Es un punto clave.",
+        "PRODUCTO 2/2": "Lo repito porque importa mucho.",
+        "PRUEBA SOCIAL": "Es importante que lo sepas."
+      }
+    },
+    "2": {
+      "titulo": "2 · de 1869709217338175 — Apretá tu panza en el auto (selfie en el auto + b-roll)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 31,
+      "imagen": "AutoSelfie",
+      "prompt": "ugc, iphone selfie shot. MISMA mujer de la foto adjunta, argentina de 31 años, sentada al volante de un auto estacionado en una cochera, buzo gris, brazo estirado, mira a cámara, seria y cómplice. no text.",
+      "selfie": [
+        "AutoSelfie"
+      ],
+      "avatar": "m (7).jpg",
+      "manos": {
+        "AutoSelfie": {
+          "der": "sostiene el teléfono con el brazo estirado (selfie)",
+          "izq": null
+        }
+      },
+      "sin_frasco": "la referencia no muestra el producto en la selfie: el frasco Emma entra en el b-roll de [PRODUCTO 1/2] en adelante",
+      "winner": "1869709217338175",
+      "nota": "Referencia `1869709217338175` (GLOV Berberine Complex): mujer en selfie en el auto, al arranque en PIP abajo a la derecha sobre clips de mujeres apretándose la panza; cartel fijo arriba «¿PANZA INFLADA?»; b-roll cada 2-4 s (3D del aparato digestivo, cansancio, comida, ropa que aprieta, ingredientes, frasco). Oferta: flechas «TOCÁ ABAJO», «2x1» y sello de garantía. CHOQUE DECLARADO: la ref tiene la calle a la vista → nuestro auto va estacionado en una cochera techada. Avatar: `m (7).jpg`. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "DOLOR 1/3": "Escuchá bien lo que te digo.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Así es.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Eso es lo que quiero que entiendas.",
+        "PRODUCTO 1/2": "Te lo cuento tal cual es.",
+        "PRODUCTO 2/2": "Es importante que lo sepas.",
+        "PRUEBA SOCIAL": "Esto lo tendría que saber todo el mundo. Posta.",
+        "OFERTA": "Es una de esas cosas que conviene saber. Es más común de lo que parece."
+      }
+    },
+    "3": {
+      "titulo": "3 · de 2306815480144603 — La pareja: lo terminó tomando él (testimonio de pareja)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 44,
+      "imagen": "ParejaCocina",
+      "prompt": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 44 años, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara y habla; su pareja (segunda foto) la abraza, sonríe, no habla.",
+      "avatar": "m (29).jpeg",
+      "objeto_en_mano": true,
+      "manos": {
+        "ParejaCocina": {
+          "der": "sostiene el frasco blanco de cápsulas Emma a la altura del pecho",
+          "izq": null,
+          "no_hay": [
+            "objetos en las manos de él"
+          ]
+        }
+      },
+      "sin_frasco": "EMMA: el producto es un frasco blanco de cápsulas (no gotero) y SÍ está en la madre",
+      "winner": "2306815480144603",
+      "nota": "Referencia `2306815480144603` (Lipo Metabolism Activator): pareja en la cocina, ELLA habla a cámara con el frasco a la altura del pecho, él al lado sonriendo (NO habla: su boca quieta). Hook EN SECO, la música entra a los ~7 s. B-roll: los dos mirando el frasco en el sillón, ella al espejo, abrochándose el jean, despertando con energía, ingredientes, frasco en pedestal 3D. Avatares: ella `m (29).jpeg` + él `h (10).jpeg` (adjuntar LOS DOS + `productoEmma.png`). Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Eso es lo que quiero que entiendas.",
+        "PRODUCTO 3/3": "Te lo cuento tal cual es.",
+        "PRUEBA SOCIAL + OFERTA": "Es así, de verdad.",
+        "OFERTA": "Esto lo tendría que saber todo el mundo. Te lo digo en serio.",
+        "DOLOR": "Esto lo tendría que saber todo el mundo. Así es."
+      }
+    },
+    "4": {
+      "titulo": "4 · de 3161639687376451 — Tu panza tiene horario (pizarrón, sólo manos, voz en off)",
+      "genero": "FEMALE",
+      "edad": 45,
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "winner": "3161639687376451",
+      "nota": "Referencia `3161639687376451` (Lipo Metabolism Activator): VOZ EN OFF (ElevenLabs, UNA lectura) sobre pizarrón verde con marco de madera; mujer de 45 de suéter gris jaspeado: sólo boca y mentón al arranque, después sólo manos con tiza; jump cuts que van revelando el dibujo (números «8 · 15 · 22» con 3 dibujos debajo: inodoro con reloj, burbujas, panza inflada); frasco blanco de cápsulas Emma apoyado abajo a la izquierda todo el video; en la oferta lo levanta con la mano izquierda. Sin b-roll aparte: los planos del pizarrón son el b-roll (broll-c4.json). Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Pensalo un segundo.",
+        "DOLOR": "Lo repito porque importa mucho.",
+        "PRODUCTO 2/5": "Fijate bien en esto.",
+        "PRODUCTO 3/5": "Te lo digo en serio.",
+        "PRODUCTO 4/5": "Clarísimo.",
+        "PRODUCTO 5/5": "Así es.",
+        "PRUEBA SOCIAL": "Tal cual.",
+        "OFERTA": "Esto lo tendría que saber todo el mundo."
+      }
+    },
+    "5": {
+      "titulo": "5 · de 4387458088184818 — Qué pasa adentro desde la primera cápsula (vocera + 3D)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 50,
+      "imagen": "VoceraLiving",
+      "prompt": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 50 años, sweater crema, sentada en el sillón del living luminoso con ventanal y plantas, plano medio, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura.",
+      "avatar": "m (55).jpeg",
+      "objeto_en_mano": true,
+      "manos": {
+        "VoceraLiving": {
+          "der": "sostiene el frasco blanco de cápsulas Emma a la altura del pecho",
+          "izq": null
+        }
+      },
+      "sin_frasco": "EMMA: el producto es un frasco blanco de cápsulas (no gotero) y SÍ está en la madre",
+      "winner": "4387458088184818",
+      "nota": "Referencia `4387458088184818` (GLOV Berberine Complex): mujer 45-55 rubia a cámara (living y dormitorio luminosos) que corta cada 2-3 s con 3D del tracto digestivo (intestino por dentro, bacterias, burbujas de gas) y escenas demostrativas (pantalón que cierra suelto, rechaza un plato pesado). Hook: split de perfil antes/después con conjunto deportivo gris. B-rolls cortados de la ref sin subtítulos: `Downloads/H79-EMMA/_referencias/_broll-4387/`. Avatar: `m (55).jpeg`. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "PRODUCTO 1/6": "Esto lo tendría que saber todo el mundo.",
+        "PRODUCTO 3/6": "Te lo digo en serio.",
+        "PRODUCTO 5/6": "Es una de esas cosas que conviene saber. De verdad.",
+        "PRUEBA SOCIAL 1/3": "Y te lo digo con conocimiento de causa. Así es.",
+        "OFERTA 1/2": "Posta.",
+        "OFERTA 2/2": "Es algo que casi nadie te explica. No lo tomes a la ligera.",
+        "PRODUCTO 2/6": "Es una de esas cosas que conviene saber.",
+        "PRODUCTO 4/6": "Es algo que casi nadie te explica.",
+        "PRODUCTO 6/6": "Y te lo digo con conocimiento de causa.",
+        "PRUEBA SOCIAL 3/3": "Así es."
+      }
+    },
+    "6": {
+      "titulo": "6 · de glov1 — ¿Dos cápsulas para desinflar? Imposible (voz en off sobre montaje UGC + 3D)",
+      "genero": "FEMALE",
+      "edad": 42,
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "winner": "glov1",
+      "nota": "Referencia `glov1` (GLOV Berberine Complex): VOZ EN OFF de mujer (ElevenLabs, UNA lectura) sobre montaje de varias mujeres 35-60 (cada plano otra) en baño, dormitorio, cocina y living + 3D del aparato digestivo; cortes cada 1-3 s; de frustración al principio a alegría al final. Cada mujer realista del b-roll lleva su `adjuntar` (avatar de AVATARS). Subtítulo: el de glov1 SÓLO en esta réplica (`Downloads/H79-EMMA/_referencias/_ESTILO-SUBS-GLOV1.md`). Endcard: RECICLADA al editar.",
+      "relleno": {
+        "PRODUCTO 2/2": "Posta.",
+        "PRUEBA SOCIAL 1/3": "Es así.",
+        "PRUEBA SOCIAL 2/3": "Ojo con esto.",
+        "PRUEBA SOCIAL 3/3": "Lo repito porque importa mucho.",
+        "OFERTA 2/2": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Eso es lo que quiero que entiendas.",
+        "DOLOR": "Esto lo tendría que saber todo el mundo. Te juro.",
+        "PRODUCTO 1/2": "Es una de esas cosas que conviene saber. Así es.",
+        "OFERTA 1/2": "Es un punto clave."
+      }
+    },
+    "7": {
+      "titulo": "7 · de glov2 — La hinchazón habla (animado 3D estilo Pixar, un personaje por bloque)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 45,
+      "imagenes": [
+        [
+          "Hinchazon",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una burbuja de gas verdosa con cara de villano, sonrisa pícara y bracitos cruzados, flotando en un intestino rosado, luz cálida, de frente, mira a cámara. perfect lipsync. no text."
+        ],
+        [
+          "TeManzanilla",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una taza de té de manzanilla con cara amable y culpable y bracitos, apoyada sobre un pliegue rosado de un intestino, luz cálida, de frente, mira a cámara. perfect lipsync. no text."
+        ],
+        [
+          "Laxante",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, un blíster de pastillas laxantes con cara apurada y nerviosa, ojos grandes y bracitos, parado sobre un pliegue rosado de un intestino, luz cálida tenue, de frente, mira a cámara. perfect lipsync. no text."
+        ],
+        [
+          "Probiotico",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, un frasco genérico de probiótico con cara despistada y bracitos abiertos, flotando entre bacterias de colores en un intestino, luz cálida, de frente, mira a cámara. perfect lipsync. no text."
+        ],
+        [
+          "AguaLimon",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, un vaso de agua con rodaja de limón, cara presumida y bracitos, apoyado sobre un pliegue rosado de un intestino, luz cálida, de frente, mira a cámara. perfect lipsync. no text."
+        ],
+        [
+          "Achicoria",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una raíz de achicoria con hojitas, cara amable y bracitos, de pie entre bacterias buenas felices en un intestino, luz dorada, de frente, mira a cámara, sonriente. perfect lipsync. no text."
+        ],
+        [
+          "Anis",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una estrella de anís con cara sabia, bigote y bracitos, flotando en un intestino entre burbujas de gas que se deshacen, luz dorada, de frente, mira a cámara, sonriente. perfect lipsync. no text."
+        ],
+        [
+          "Regaliz",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una raíz de regaliz con cara tranquila y anteojitos, ojos grandes y bracitos, recostada sobre la pared rosada de un estómago, luz dorada cálida, de frente, mira a cámara, serena. perfect lipsync. no text."
+        ],
+        [
+          "Berberina",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, una ramita de agracejo con bayas rojas y cara decidida, ojos grandes y bracitos, de pie dentro de un intestino, luz dorada cálida, de frente, mira a cámara, segura. perfect lipsync. no text."
+        ],
+        [
+          "QuercetinaResveratrol",
+          "madre",
+          "Render 3d: personajes animados estilo Pixar, una cebolla morada y un racimo de uvas con caras simpáticas, de pie y abrazados en un intestino, plano medio, luz dorada, mirando a cámara, sonrientes; habla la cebolla. perfect lipsync. no text."
+        ],
+        [
+          "Emma",
+          "madre",
+          "Render 3d: personaje animado estilo Pixar, el frasco blanco de cápsulas Emma con cara alegre y bracitos, de pie en un intestino sano, luz dorada, de frente, mira a cámara, sonriente. La etiqueta, tal cual la foto adjunta. perfect lipsync."
+        ],
+        [
+          "EmmaLink",
+          "derivada ← Emma (cambio MÍNIMO)",
+          "Sobre «Emma»: mismo intestino brillante, misma luz, el frasco igual; ahora señala hacia abajo con un bracito, mira a cámara, entusiasmado. perfect lipsync."
+        ],
+        [
+          "HinchazonInfla",
+          "derivada ← Hinchazon (cambio MÍNIMO)",
+          "Sobre «Hinchazon»: mismo intestino, misma luz, la burbuja igual; ahora más inflada, bracitos abiertos, mira a cámara, burlona. perfect lipsync. no text."
+        ],
+        [
+          "EmmaPulgar",
+          "derivada ← Emma (cambio MÍNIMO)",
+          "Sobre «Emma»: mismo intestino brillante, misma luz, el frasco igual; ahora con un bracito hace pulgar arriba, mira a cámara, orgulloso. perfect lipsync."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/5": 12,
+        "DOLOR 2/5": 1,
+        "DOLOR 3/5": 2,
+        "DOLOR 4/5": 3,
+        "DOLOR 5/5": 4,
+        "PRODUCTO 1/5": 5,
+        "PRODUCTO 2/5": 6,
+        "PRODUCTO 3/5": 7,
+        "PRODUCTO 4/5": 8,
+        "PRODUCTO 5/5": 9,
+        "PRUEBA SOCIAL 1/2": 10,
+        "PRUEBA SOCIAL 2/2": 13,
+        "OFERTA": 11
+      },
+      "voces": {
+        "Hinchazon": [
+          "MALE",
+          45
+        ],
+        "TeManzanilla": [
+          "FEMALE",
+          60
+        ],
+        "Laxante": [
+          "MALE",
+          40
+        ],
+        "Probiotico": [
+          "MALE",
+          30
+        ],
+        "AguaLimon": [
+          "FEMALE",
+          30
+        ],
+        "Achicoria": [
+          "FEMALE",
+          40
+        ],
+        "Anis": [
+          "MALE",
+          55
+        ],
+        "Regaliz": [
+          "MALE",
+          60
+        ],
+        "Berberina": [
+          "FEMALE",
+          35
+        ],
+        "QuercetinaResveratrol": [
+          "FEMALE",
+          30
+        ],
+        "Emma": [
+          "FEMALE",
+          35
+        ],
+        "EmmaLink": [
+          "FEMALE",
+          35
+        ],
+        "HinchazonInfla": [
+          "MALE",
+          45
+        ],
+        "EmmaPulgar": [
+          "FEMALE",
+          35
+        ]
+      },
+      "multi_avatar": true,
+      "sin_frasco": "animado: el frasco sólo es personaje en PRUEBA SOCIAL y OFERTA (Emma / EmmaLink); los demás personajes son los remedios y los ingredientes",
+      "winner": "glov2",
+      "nota": "Referencia `glov2` (GLOV Pumpkin Seed Oil): todo 3D estilo Pixar con ojos grandes, sin personas; escenario = intestino por dentro; UN personaje por bloque, cada uno en cuadro con su voz (sin b-roll de presentación que tape su lipsync). Elenco: HINCHAZÓN (villano, voz grave) · TÉ DE MANZANILLA · LAXANTE · PROBIÓTICO COMÚN · AGUA CON LIMÓN · RAÍZ DE ACHICORIA · ANÍS ESTRELLADO · RAÍZ DE REGALIZ · BERBERINA · QUERCETINA Y RESVERATROL (dúo, habla una) · FRASCO EMMA. Oferta: stickers redondos arriba a la derecha «60 DÍAS DE GARANTÍA» y «2x1». Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber.",
+        "DOLOR 1/5": "Y te lo digo con conocimiento de causa. Es así, de verdad.",
+        "DOLOR 2/5": "Es algo que casi nadie te explica. Pensalo un segundo.",
+        "DOLOR 3/5": "Eso es lo que quiero que entiendas. Ojo con esto.",
+        "DOLOR 4/5": "Y esto le pasa a muchísima gente. Te lo cuento tal cual es.",
+        "DOLOR 5/5": "Lo digo con total tranquilidad. Sin vueltas.",
+        "PRODUCTO 1/5": "Lo repito porque importa mucho. Te juro.",
+        "PRODUCTO 2/5": "Y nadie te lo dice así de claro. Escuchá bien lo que te digo.",
+        "PRODUCTO 4/5": "Es algo que se repite muchísimo. Mirá lo que te estoy diciendo. Es importante que lo sepas. Así es.",
+        "PRUEBA SOCIAL 1/2": "Prestale atención a esto. Te lo digo en serio.",
+        "PRUEBA SOCIAL 2/2": "Vale la pena que lo escuches. Es así.",
+        "PRODUCTO 3/5": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber.",
+        "PRODUCTO 5/5": "Y te lo digo con conocimiento de causa. Así es.",
+        "OFERTA": "Así de simple."
+      }
+    },
+    "8": {
+      "titulo": "8 · de ref-aqo1l — Pódcast de dos amigas (falso pódcast, una amiga por bloque)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "FEMALE",
+      "edad": 40,
+      "imagenes": [
+        [
+          "Ana",
+          "madre",
+          "ugc, podcast shot, plano frontal. MISMA mujer de la foto adjunta, argentina de 40 años, conjunto verde bosque, sentada en un sillón rosa, estudio de pódcast, micrófono delante, sostiene el frasco blanco de cápsulas Emma, mira a cámara, entusiasmada."
+        ],
+        [
+          "Sofi",
+          "madre",
+          "ugc, podcast shot, plano medio. MISMA mujer de la foto adjunta, argentina de 44 años, camisa verde, sentada en un sillón beige, estudio de pódcast, micrófono delante, manos sobre las piernas, mirando a su amiga, curiosa. no text."
+        ]
+      ],
+      "mapa": {
+        "HOOK": 0,
+        "DOLOR 1/3": 0,
+        "DOLOR 2/3": 1,
+        "DOLOR 3/3": 0,
+        "SEMILLA DE CONSECUENCIA 1/2": 1,
+        "SEMILLA DE CONSECUENCIA 2/2": 0,
+        "PRODUCTO 1/4": 0,
+        "PRODUCTO 2/4": 1,
+        "PRODUCTO 3/4": 0,
+        "PRODUCTO 4/4": 0,
+        "PRUEBA SOCIAL 1/3": 1,
+        "PRUEBA SOCIAL 2/3": 0,
+        "PRUEBA SOCIAL 3/3": 0,
+        "OFERTA 1/3": 1,
+        "OFERTA 2/3": 0,
+        "OFERTA 3/3": 0
+      },
+      "voces": {
+        "Ana": [
+          "FEMALE",
+          40
+        ],
+        "Sofi": [
+          "FEMALE",
+          44
+        ]
+      },
+      "multi_avatar": true,
+      "avatares": {
+        "Ana": "m (30).jpeg",
+        "Sofi": "m (45).jpeg"
+      },
+      "manos": {
+        "Ana": {
+          "der": "sostiene el frasco blanco de cápsulas Emma a la altura del pecho",
+          "izq": null
+        }
+      },
+      "sin_frasco": "Sofi no sostiene el frasco (en la referencia lo tiene sólo la conductora)",
+      "winner": "ref-aqo1l",
+      "nota": "Referencia `ref-aqo1l` (GLOV Berberine Complex): falso pódcast, dos amigas en un estudio (pared de concreto, luces LED hexagonales, estantes iluminados, sillones rosa y beige, micrófonos con espuma rosa); plano frontal de Ana, tres cuartos de cada una y un split vertical de las dos a los ~16 s (se arma en EDICIÓN con los dos clips); sin b-roll. UNA amiga por bloque (cada bloque, una sola voz en cuadro): ANA conduce y sostiene el frasco Emma; SOFI repregunta. Avatares: Ana `m (30).jpeg` · Sofi `m (45).jpeg`. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Pensalo un segundo.",
+        "DOLOR 1/3": "Es algo que casi nadie te explica.",
+        "DOLOR 2/3": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Te lo digo en serio.",
+        "DOLOR 3/3": "Así es.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Y te lo digo con conocimiento de causa. Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. De verdad.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Lo digo con total tranquilidad. Te lo cuento tal cual es.",
+        "PRODUCTO 2/4": "Lo repito porque importa mucho. Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Es algo que se repite muchísimo. Posta.",
+        "PRODUCTO 3/4": "Mirá lo que te estoy diciendo. Es más común de lo que parece. Es así.",
+        "PRUEBA SOCIAL 1/3": "Es importante que lo sepas. Por eso te lo quiero contar. Fijate bien en esto.",
+        "PRUEBA SOCIAL 2/3": "Escuchá bien lo que te digo.",
+        "PRUEBA SOCIAL 3/3": "Prestale atención a esto. Vale la pena que lo escuches. Es un punto clave.",
+        "OFERTA 1/3": "No hay que darle más vueltas. No lo tomes a la ligera. Seguime un segundo más. Tenelo muy en cuenta. Guardate este dato.",
+        "OFERTA 2/3": "No es un detalle menor. Es así, de verdad.",
+        "OFERTA 3/3": "Quedate con esto.",
+        "PRODUCTO 1/4": "Eso es lo que quiero que entiendas.",
+        "PRODUCTO 4/4": "Es más común de lo que parece."
+      }
+    },
+    "9": {
+      "titulo": "9 · de ref-aqp2 — Línea de tiempo del desinflarse (voz en off + 3D)",
+      "genero": "FEMALE",
+      "edad": 40,
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "winner": "ref-aqp2",
+      "nota": "Referencia `ref-aqp2` (GLOV Lymphatic Advanced): VOZ EN OFF de mujer (ElevenLabs, UNA lectura), sin presentadora: varias mujeres 30-55 en baño, dormitorio, cocina y living + 3D (intestino, flora, burbujas); cortes cada 1,5-3 s. Hook: 3D de torso semitransparente con la panza iluminada en naranja (gas acumulado) → reloj de arena de vidrio que se vacía. Cierre: mujer tomando la cápsula con agua junto al frasco; otra lo sostiene en la cocina; manos con varios frascos en mesada de mármol. Cada mujer realista del b-roll lleva su `adjuntar` (avatar de AVATARS). Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Así es.",
+        "PRODUCTO 1/7": "Esto lo tendría que saber todo el mundo. Escuchá bien lo que te digo.",
+        "PRODUCTO 2/7": "Es una de esas cosas que conviene saber. Así de simple.",
+        "PRODUCTO 3/7": "Posta.",
+        "PRODUCTO 5/7": "Es importante que lo sepas.",
+        "PRUEBA SOCIAL 2/5": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Es más común de lo que parece.",
+        "PRUEBA SOCIAL 3/5": "Te juro.",
+        "PRODUCTO 7/7": "Lo repito porque importa mucho.",
+        "PRUEBA SOCIAL 4/5": "Clarísimo.",
+        "OFERTA 2/2": "Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Es real.",
+        "PRODUCTO 4/7": "Así de simple.",
+        "PRODUCTO 6/7": "Es un punto clave.",
+        "PRUEBA SOCIAL 1/5": "Esto lo tendría que saber todo el mundo. Pensalo un segundo.",
+        "PRUEBA SOCIAL 5/5": "Ojo con esto."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera). Edición: sub estándar de la casa en todas, salvo c6 (el subtítulo de glov1, sólo en su réplica).",
+    "Producto: cada imagen o plano con el frasco Emma ADJUNTA `productoEmma.png` (foto oficial)."
+  ]
+}

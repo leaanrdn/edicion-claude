@@ -1,0 +1,132 @@
+[
+  {
+    "id": "c1-P06-TE-MANZANILLA",
+    "titulo": "manos sirviendo agua caliente en una taza con té de manzanilla",
+    "para": "c1 [DOLOR 1/4]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up de las manos de una mujer sirviendo agua caliente de una pava en una taza con una bolsita de té de manzanilla, vapor, en la cocina; sólo las manos en cuadro, sin cara. no text.",
+    "veo": "Handheld shot. Hot water is pouring from the kettle into the cup, steam rises slowly around the tea bag. No dialogue.",
+    "manos": {"der": "sostiene la pava y vuelca el agua en la taza", "izq": "sostiene la taza por el asa", "no_hay": ["frasco", "cara"]},
+    "nota": "1316544467060016 plano 6 · 22,0-28,0 s · pantalla completa · VIDEO. Función en la ref: el remedio nombrado en acción (manos sirviendo café, «cafeína pura») → acá: el remedio nombrado en DOLOR 1/4, el té de manzanilla (VO: «El té de manzanilla»). Misma forma: sólo manos, taza sobre mesada de madera, líquido que cae, vapor. Té sin marca. Entra sobre la voz de la entrevistadora, antes de «Un dos»."
+  },
+  {
+    "id": "c1-P04-PANZA-BANO",
+    "titulo": "mujer en el baño con las manos sobre la panza hinchada, hablando al espejo",
+    "para": "c1 [DOLOR 1/4]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina 45 años de pie en el baño, plano medio frente al espejo, las dos manos apoyadas sobre la panza inflada, ropa tejido liviano; no mira a cámara, resignada. no text.",
+    "veo": "Handheld shot. She presses both hands gently on her bloated belly and sighs, looking at the mirror. No dialogue.",
+    "adjuntar": "m (5).jpeg",
+    "lugar": "en el baño",
+    "manos": {"der": "apoyada plana sobre la panza", "izq": "apoyada plana sobre la panza", "no_hay": ["frasco", "objetos"]},
+    "nota": "1316544467060016 plano 4 · 12,5-15,0 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector la agrupó con P9 y P23 como E2, pero son tres mujeres y tres lugares distintos: baño, dormitorio, pasillo). Función en la ref: la mujer que vive el problema mientras la médica lo explica («te frena el apetito un rato y listo») → acá: la mujer con la panza inflada en «Te calma la panza un rato y listo… volvés a estar inflada». Encuadre de la ref: plano medio, de frente, manos sobre la panza, habla al espejo. Persona = AVATAR m (31).jpeg (mujer +45, elegida por etiqueta de la carpeta; no es la médica)."
+  },
+  {
+    "id": "c1-P06b-BLISTER-LAXANTE",
+    "titulo": "manos sacando una pastilla de un blíster sin marca sobre la mesada",
+    "para": "c1 [DOLOR 2/4]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up de las manos de una mujer presionando una pastilla fuera de un blíster plateado sin marca sobre la mesada de la cocina; sólo las manos en cuadro, sin cara. no text.",
+    "veo": "Handheld shot. A thumb presses one pill through the foil blister into her palm. No dialogue.",
+    "manos": {"der": "sostiene el blíster plateado sin marca", "izq": "palma abierta recibiendo la pastilla", "no_hay": ["frasco", "cara"]},
+    "nota": "1316544467060016 plano 6 (2.º clip del mismo plano; clip extra: la spec pide b-roll de cada remedio) · pantalla completa · VIDEO. Función en la ref: el remedio nombrado en acción, sólo manos → acá: los laxantes de farmacia de DOLOR 2/4 («Los laxantes de farmacia… te vacía a la fuerza»). Laxante = blíster genérico, sin marca, nunca el frasco Emma."
+  },
+  {
+    "id": "c1-P06c-PROBIOTICO",
+    "titulo": "manos con un pote genérico de probióticos sobre la mesa de la cocina",
+    "para": "c1 [DOLOR 3/4]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up de las manos de una mujer girando un pote genérico transparente de probióticos con cápsulas, sobre la mesa de la cocina; sólo las manos en cuadro, sin cara. no text.",
+    "veo": "Handheld shot. Her hands turn the plain tub slowly, capsules rattle inside. No dialogue.",
+    "manos": {"der": "sostiene la tapa del pote", "izq": "sostiene el pote por la base", "no_hay": ["frasco Emma", "cara"]},
+    "nota": "1316544467060016 plano 6 (3.er clip del mismo plano; clip extra: la spec pide b-roll de cada remedio) · pantalla completa · VIDEO. Función en la ref: el remedio nombrado en acción → acá: «los probióticos que venden por internet» (VO de DOLOR 3/4). Pote genérico sin marca, nunca «frasco» ni el de Emma. Las cápsulas se ven en el pote, no se toman."
+  },
+  {
+    "id": "c1-P09-JEAN-NO-CIERRA",
+    "titulo": "mujer ante el espejo con el botón del jean sin poder cerrar por la panza",
+    "para": "c1 [DOLOR 4/4]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina 38 años de pie en el dormitorio frente al espejo de cuerpo entero, plano medio, remera corta, las dos manos en el botón del jean, intenta cerrarlo; mira al espejo, angustiada. no text.",
+    "veo": "Handheld shot. She tugs both sides of the jeans trying to close the button, then sighs. No dialogue.",
+    "adjuntar": "m (17).png",
+    "lugar": "en el dormitorio",
+    "cambia": "otra mujer, otro lugar (dormitorio con espejo de cuerpo entero), de pie frente al espejo con las dos manos en el cierre del jean",
+    "manos": {"der": "tira del costado del jean", "izq": "tira del costado del jean", "no_hay": ["objetos"]},
+    "nota": "1316544467060016 plano 9 · 34,97-36,53 s · PIP sobre el a-roll de la médica · VIDEO. OTRO ESPACIO (no es el de P4 ni el de P23). Función en la ref: pip de la consecuencia visible del problema, «pero no para bajar de peso» → acá: «Es un concepto correcto mal aplicado» en DOLOR 4/4, el cuerpo inflado que no entra en la ropa. Persona = AVATAR m (17).png (mujer joven, elegida por etiqueta). En edición: recuadro sobre la médica, como la ref."
+  },
+  {
+    "id": "c1-P12-PANZA-COCINA",
+    "titulo": "mujer sentada en la cocina con una mano sobre la panza inflada",
+    "para": "c1 [SEMILLA DE CONSECUENCIA 1/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina 50 años sentada a la mesa de la cocina, plano cerrado torso y mano, remera musculosa, la mano apoyada sobre la panza inflada; no mira a cámara, incómoda. no text.",
+    "veo": "Handheld shot. Her hand rubs the bloated belly slowly, she shifts uncomfortably. No dialogue.",
+    "adjuntar": "m (42).jpeg",
+    "lugar": "en la cocina",
+    "manos": {"der": "apoyada sobre la panza", "izq": null, "no_hay": ["objetos"]},
+    "nota": "1316544467060016 plano 12 · 44,1-46,0 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector dudó P12~P23 con 0,53: son lugares distintos). Función en la ref: el cuerpo de la mujer con el problema mientras la médica explica la causa («y después de los 40…») → acá: la panza que no avanza, SEMILLA 1/3 («que tu digestión avance en vez de quedarse trabada»). Plano cerrado a torso y mano, rostro cortado en la boca, como la ref. Persona = AVATAR m (33).png (mujer +45)."
+  },
+  {
+    "id": "c1-P14-3D-COMIDA-DETENIDA",
+    "titulo": "intestino por dentro con comida detenida y burbujas de gas",
+    "para": "c1 [SEMILLA DE CONSECUENCIA 2/3]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: tramo de intestino delgado visto por dentro, comida densa amarillenta detenida contra la pared rosada, burbujas de gas translúcidas subiendo, fondo oscuro. no text.",
+    "veo": "Push in. Gas bubbles slowly swell and rise around the stalled food mass. No dialogue.",
+    "nota": "1316544467060016 plano 14 · 48,0-51,1 s · pantalla completa · VIDEO (3D). Función en la ref: causa/mecanismo en 3D (células AMPK naranjas) → acá: la causa de SEMILLA 2/3 («lo que comés se queda ahí y fermenta»): intestino, comida detenida y gas. Los rótulos «AMPK» de la ref NO van: si hace falta texto va en edición. 3D distinto de c1-P19 (acá: intestino delgado, tonos cálidos amarillo-rosado, lo que se mueve = burbujas de gas)."
+  },
+  {
+    "id": "c1-P17-MANO-FRASCO-EMMA",
+    "titulo": "mano sosteniendo el frasco blanco de cápsulas Emma a cámara en el living",
+    "para": "c1 [SEMILLA DE CONSECUENCIA 3/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer sosteniendo hacia cámara el frasco blanco de cápsulas Emma de la foto adjunta, etiqueta al frente, living desenfocado detrás, el frasco llena medio cuadro.",
+    "veo": "Handheld POV. The hand tilts the white bottle slightly toward the camera, then steadies it. No dialogue.",
+    "adjuntar": "productoEmma.png",
+    "manos": {"der": "sostiene el frasco blanco de cápsulas Emma, etiqueta hacia cámara", "izq": null, "no_hay": ["cara", "otros objetos en mano"]},
+    "nota": "1316544467060016 plano 17 · 55,8-57,6 s · pantalla completa · VIDEO. Función en la ref: revelar el producto («uno solo y le pongo un 10») → acá: «Uno solo, y le pongo un diez. Emma.» en SEMILLA 3/3: el frasco Emma en mano, sin cara. Es mano de otra persona (no de la médica; ella toma el frasco recién en PRODUCTO). Sin «no text.» porque hay frasco Emma. Nunca otro producto ni gotero."
+  },
+  {
+    "id": "c1-P19-3D-FLORA-ACHICORIA",
+    "titulo": "flora del intestino alimentándose de fibra, bacterias buenas",
+    "para": "c1 [PRODUCTO 1/2]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: pared del intestino grueso en corte, bacterias buenas verdes luminosas rodeando hebras de fibra dorada, que las alimentan, fondo oscuro. no text.",
+    "veo": "Push in. Glowing green bacteria cluster around golden fibre strands and multiply gently. No dialogue.",
+    "nota": "1316544467060016 plano 19 · 65,8-70,8 s · pantalla completa · VIDEO (3D). Función en la ref: mecanismo del ingrediente en el cuerpo (grasa abdominal, cortisol) → acá: «la raíz de achicoria es fibra prebiótica que alimenta a las bacterias buenas» (PRODUCTO 1/2). 3D distinto de c1-P14 (acá: intestino grueso, verde y dorado, lo que se mueve = bacterias que se multiplican)."
+  },
+  {
+    "id": "c1-P21-MANOS-ANIS-ESTRELLADO",
+    "titulo": "manos tomando estrellas de anís estrellado sobre una tabla de madera",
+    "para": "c1 [PRODUCTO 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up manos de mujer tomando una estrella de anís estrellado de un montoncito sobre una tabla de madera, en la cocina; no mira a cámara, sólo las manos en cuadro. no text.",
+    "veo": "Handheld shot. Fingers pick up one star anise from the small pile and lift it toward the light. No dialogue.",
+    "manos": {"der": "sostiene una estrella de anís estrellado entre los dedos", "izq": "apoyada junto al montoncito", "no_hay": ["frasco", "cara", "cuchillo"]},
+    "nota": "1316544467060016 plano 21 · 72,2-75,2 s · pantalla completa · VIDEO. Función en la ref: el ingrediente real en manos (jengibre cortado) → acá: «el anís estrellado ayuda a aliviar los gases» (PRODUCTO 2/2): el ingrediente real, sólo manos, tabla de madera, sin cara. Ya no se corta: se toma."
+  },
+  {
+    "id": "c1-P23-ESPEJO-ALIVIO",
+    "titulo": "mujer de pie frente al espejo del pasillo con las manos sobre la panza ya plana, aliviada",
+    "para": "c1 [PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone selfie mirror shot. Mujer argentina 52 años de pie en el pasillo de casa frente al espejo, plano medio, sostiene el celular y apoya la otra mano sobre la panza; mira al espejo, aliviada. no text.",
+    "veo": "Handheld shot. She smooths her free hand over her flat belly and smiles faintly at the mirror. No dialogue.",
+    "adjuntar": "m (4).jpeg",
+    "lugar": "en el pasillo de casa",
+    "cambia": "otra mujer, otro lugar (pasillo con espejo de cuerpo entero), de pie, manos sobre la panza, de frente al espejo",
+    "manos": {"der": "sostiene el celular frente al espejo", "izq": "apoyada sobre la panza", "no_hay": ["frasco"]},
+    "nota": "1316544467060016 plano 23 · 78,5-80,7 s · PIP sobre el a-roll de la médica · VIDEO. OTRO ESPACIO (no es el de P4 ni el de P9). Función en la ref: la mujer ante el espejo cuando la panza empieza a bajar → acá: «A la semana ya te sentís más liviana» (PRUEBA SOCIAL): la misma pose de la ref, pero con alivio. Persona = AVATAR m (22).png (mujer +45). En edición: recuadro sobre la médica, como la ref."
+  }
+]

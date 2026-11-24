@@ -1,0 +1,113 @@
+[
+  {
+    "id": "c3-P02-PAREJA-SILLON",
+    "titulo": "los dos en el sillón, ella con el frasco en la falda, se miran sonriendo",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina de 44 años y hombre argentino de 46 años sentados en el sillón del living, de la cintura para arriba, ella con el frasco blanco de cápsulas Emma sobre la falda, mirándose entre sí, sonrientes.",
+    "veo": "Handheld shot. She looks at him and smiles; he turns toward her, warm and relaxed. No dialogue.",
+    "adjuntar": ["m (29).jpeg", "h (10).jpeg", "productoEmma.png"],
+    "lugar": "en el sillón del living",
+    "manos": {
+      "der": "sostiene el frasco blanco de cápsulas Emma sobre la falda, etiqueta hacia un costado",
+      "izq": null,
+      "no_hay": ["objetos en las manos de él"]
+    },
+    "nota": "2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (29).jpeg, él h (10).jpeg), misma ropa que en la cocina: ella remera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync."
+  },
+  {
+    "id": "c3-P05-ESPEJO-LIVING",
+    "titulo": "ella de pie frente al espejo de cuerpo entero del living, sonriente y segura",
+    "para": "c3 [PRODUCTO 1/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina de 44 años de pie en el living frente a un espejo de cuerpo entero de marco de madera, suéter tejido claro y jean, brazos a los costados; mira a cámara, sonriente y segura.",
+    "veo": "Handheld shot. She smooths her sweater, steps a little closer to the mirror and smiles. No dialogue.",
+    "adjuntar": "m (29).jpeg",
+    "lugar": "en el living frente al espejo de cuerpo entero",
+    "nota": "2306815480144603 plano 5 · 13,3-15,3 s · pantalla completa · VIDEO. Función en la ref: la mujer se ve distinta frente al espejo a las dos semanas («a las dos semanas empecé a notar…») → acá: «A la semana empecé a notar…» (PRODUCTO 1/3): ella de pie ante el espejo, de cuerpo entero, sonriendo, el mismo tipo de plano frontal. = MISMA PERSONA DEL A-ROLL (cambia de ropa: otro día; la ref también). Entra con la voz sobre ella."
+  },
+  {
+    "id": "c3-P06-MANOS-JEAN",
+    "titulo": "manos abrochando el botón de un jean holgado sin esfuerzo",
+    "para": "c3 [PRODUCTO 1/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en el dormitorio sosteniendo el botón de un jean todavía sin abrochar, sobre una remera blanca; no mira a cámara, sólo las manos en cuadro. no text.",
+    "veo": "Handheld shot. The button slides easily into place and the hands smooth the waistband. No dialogue.",
+    "manos": {
+      "der": "sostiene el botón del jean, todavía sin abrochar",
+      "izq": "sostiene el borde de la cintura del jean",
+      "no_hay": ["frasco", "cara"]
+    },
+    "nota": "2306815480144603 plano 6 · 15,3-17,3 s · pantalla completa · VIDEO. Función en la ref: la prueba física del cambio (se abrocha el jean sin esfuerzo, «la panza menos hinchada») → acá: «la panza menos inflada» (PRODUCTO 1/3): el jean que ahora cierra cómodo. Sólo manos, sin cara: manos solas, sin avatar. En la ref se ve piel de la cintura: acá la remera blanca queda puesta."
+  },
+  {
+    "id": "c3-P07-DESPERTAR-LIVIANA",
+    "titulo": "ella se despierta y se estira en la cama, liviana y descansada",
+    "para": "c3 [PRODUCTO 1/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "nanobanana": "ugc, iphone shot. Mujer argentina de 44 años acostada boca arriba en la cama de su dormitorio con pijama gris, recién despierta, los brazos todavía junto al cuerpo; no mira a cámara, tranquila y aliviada. no text.",
+    "veo": "Handheld shot. She stretches both arms above her head, eyes closed, smiling with relief. No dialogue.",
+    "adjuntar": "m (29).jpeg",
+    "lugar": "en la cama del dormitorio",
+    "nota": "2306815480144603 plano 7 · 17,3-18,8 s · pantalla completa · VIDEO. Función en la ref: el resultado se siente en el cuerpo («y más energía en el día»: se despierta estirándose, contenta) → acá: «me sentía más liviana después de comer» (PRODUCTO 1/3): la misma escena de bienestar, ella liviana y descansada, sin pesadez en la panza. = MISMA PERSONA DEL A-ROLL (la ref usa otra mujer: acá es ella porque cuenta SU cambio)."
+  },
+  {
+    "id": "c3-P10-BERBERINA",
+    "titulo": "berberina: polvo amarillo en un platito de vidrio sobre una mesada oscura",
+    "para": "c3 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up de un platito de vidrio con polvo amarillo intenso de berberina, sobre una mesada de piedra oscura, luz suave de costado. no text.",
+    "veo": "Macro static shot. Fine yellow powder glints as the light shifts slowly across the dish. No dialogue.",
+    "nota": "2306815480144603 plano 10 · 23,2-23,9 s · pantalla completa · VIDEO. Función en la ref: nombra el 1.er ingrediente en pantalla («berberina,») → acá: el 1.er ingrediente del guión, berberina (PRODUCTO 2/3: «berberina, anís estrellado, raíz de achicoria, regaliz»). Misma forma: naturaleza muerta, objeto al centro, fondo oscuro. NOTA DE EDICIÓN: en la ref el subtítulo cae sobre el ingrediente; acá lo pone el sistema de subs. Sin cara."
+  },
+  {
+    "id": "c3-P11-ACHICORIA",
+    "titulo": "raíz de achicoria sobre una mesa de madera rústica junto a la ventana",
+    "para": "c3 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up de raíces secas de achicoria sobre una mesa de madera rústica junto a la ventana, un vaso medidor de vidrio con infusión ámbar al lado, luz cálida de mañana. no text.",
+    "veo": "Macro static shot. Dust motes drift through the warm window light over the roots. No dialogue.",
+    "lugar": "sobre una mesa de madera rústica junto a la ventana",
+    "nota": "2306815480144603 plano 11 · 23,9-24,8 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector lo junta con P12 en E2 «laboratorio»; miré los cuadros: P11 es una mesa de madera, P12 una tabla de cortar: dos lugares). Función en la ref: nombra el 2.º ingrediente en pantalla («ashwagandha», raíces + vaso) → acá: raíz de achicoria (PRODUCTO 2/3). Misma forma: raíces sobre madera con vaso, luz de ventana. Sin cara."
+  },
+  {
+    "id": "c3-P12-ANIS-ESTRELLADO",
+    "titulo": "anís estrellado sobre una tabla de cortar, con un pocillo humeante al fondo",
+    "para": "c3 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up de varias estrellas de anís estrellado sobre una tabla de cortar de madera junto a la ventana, un pocillo de té humeante al fondo, luz suave. no text.",
+    "veo": "Macro static shot. Steam curls up from the cup behind the star anise. No dialogue.",
+    "lugar": "sobre una tabla de cortar de madera junto a la ventana",
+    "nota": "2306815480144603 plano 12 · 24,8-26,3 s · pantalla completa · VIDEO. OTRO ESPACIO (no es el de P11). Función en la ref: nombra el 3.er ingrediente («té verde, naranja amarga»: tabla con jengibre y vaso) → acá: anís estrellado (PRODUCTO 2/3). Misma forma: ingredientes sobre una tabla, pocillo humeante, luz de ventana. Sin cara."
+  },
+  {
+    "id": "c3-P12b-REGALIZ",
+    "titulo": "trozos de raíz de regaliz sobre una tabla de cortar, con un frasco de vidrio al fondo",
+    "para": "c3 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, iphone shot. Close-up de trozos de raíz de regaliz sobre una tabla de cortar de madera junto a la ventana, un frasco de vidrio con más raíz al fondo, luz suave. no text.",
+    "veo": "Macro static shot. A soft shaft of light moves slowly across the licorice pieces. No dialogue.",
+    "lugar": "sobre una tabla de cortar de madera junto a la ventana",
+    "cambia": "raíz de regaliz en trozos y un frasco de vidrio con más raíz al fondo, en vez de las estrellas de anís estrellado y el pocillo humeante",
+    "nota": "2306815480144603 plano 12 · 24,8-26,3 s · pantalla completa · VIDEO. OTRO ESPACIO (no es el de P11). clip extra: el guión nombra 4 ingredientes y la ref tiene 3 planos de ingredientes; este cubre el 4.º, regaliz (PRODUCTO 2/3). Función en la ref: nombra un ingrediente en pantalla → acá: raíz de regaliz. Misma forma que P12 (tabla + vaso/frasco de vidrio). Sin cara."
+  },
+  {
+    "id": "c3-P14-3D-PEDESTAL-EMMA",
+    "titulo": "3D: el frasco Emma flotando sobre un pedestal blanco, con los ingredientes alrededor",
+    "para": "c3 [PRODUCTO 3/3]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: frasco blanco de cápsulas Emma flotando sobre un pedestal blanco, rodeado de anís estrellado, raíz de regaliz, raíz de achicoria, uvas, cebolla morada y polvo amarillo; fondo rosa claro con haces de luz.",
+    "veo": "Push in. The ingredients slowly orbit the floating bottle as light beams sweep behind it. No dialogue.",
+    "adjuntar": "productoEmma.png",
+    "nota": "2306815480144603 plano 14 · 29,7-33,7 s · pantalla completa · VIDEO. Función en la ref: «son ocho ingredientes en una cápsula»: el producto con sus ingredientes en órbita sobre un pedestal 3D → acá: «Son seis ingredientes que trabajan juntos…» (PRODUCTO 3/3): el frasco Emma con los 6 ingredientes alrededor (berberina = polvo amarillo, anís, regaliz, achicoria, resveratrol = uvas, quercetina = cebolla morada). Lleva el frasco → sin «no text.» y se adjunta productoEmma.png. NOTA DE EDICIÓN: los subtítulos de la ref caen sobre este plano; acá los pone el sistema."
+  }
+]
