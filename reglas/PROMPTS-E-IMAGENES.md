@@ -861,3 +861,7 @@ acercar) → 📌🥤 sólo para marcas que se toman diluidas (`se_diluye`: VELI
 ## Flow rechaza por «menores de edad» (23-11)
 
 23-11 (FORMATOS-13 p09, Pixar papá+nena de 5 en el baño): Flow rechaza el VIDEO por «contenido dañino relacionado con menores» aunque sea animación 3D y la imagen haya pasado. Gatillos medidos: adulto sentado en la bañadera / arrodillado cerca de la nena, «voz baja/susurro», nena sacando la lengua, pijama+baño. Pasaron: nena cepillándose sola frente al espejo, familia en la puerta del baño, pasillo. Con un menor: escena en la PUERTA del baño o con luz del pasillo, adulto a un paso, tono teatral (nunca susurro), sin bañadera, sin lengua. (COORDINADOR 23-11)
+
+## Sin música de fondo en los prompts (23-11)
+
+⛔ 23-11 (Leandro, PERMANENTE): TODO prompt de video (a-roll, b-roll, Omni, Veo, Flow, cola de Cola Flow) declara explícitamente «sin música de fondo» (p. ej. «No background music. Sin música de fondo: sólo voces y sonido ambiente»). La música la pone la EDICIÓN (la de la ref en una réplica, el bed en una renovada); la que mete el generador obliga a aislar la voz y ensucia el clip. Vale también para los clips mudos («sólo sonido ambiente, sin música»). (Leandro 23-11: «de ahora en adelante, siempre los prompts deben declarar que no deben llevar musica de fondo»)
