@@ -436,12 +436,33 @@ def cola_desde_doc(T, docs, x1=(), quiero=(), ddmm=None):
             its.append(it)
         rank = {"imagen": 0, "video_aroll": 1}
         items += _topologico(sorted(its, key=lambda x: rank.get(x["tipo"], 2)))
+    producto_de_marca(items)
     avisos += alarma_producto(items)
     if _comun("manos").aplica(T):          # 16-11 (H77 ad2 / ad6): rige desde H78, H77 ya está generada
         avisos += alarma_manos(items) + alarma_quien_habla(items, T)
     if _comun("cadencia_fonemas").aplica(T):   # 16-11 (H77, HERRAMIENTA F): el piso de fonemas de SU clip
         avisos += [m for m, _ in alarma_fonemas(items, T)[0]]
     return {"items": items, "avisos": avisos, "piezas": piezas}
+
+
+def producto_de_marca(items):
+    """24-11 (H79 EMMA, en vivo): con OTRA marca (`producto<Marca>.png` en los adjuntos de la cola, ≠ productoMentra.png), todo
+    ítem cuyo prompt nombra la marca lleva esa foto. El doc sólo la ponía en los b-roll: las madres salían con el frasco
+    inventado y los a-roll (`adjuntos: []`) recibían de la extensión X.producto_nombre = productoMentra.png como ingrediente."""
+    cuenta = {}
+    for x in items:
+        for j in x.get("adjuntos") or []:
+            if re.fullmatch(r"producto\w+\.(png|jpe?g|webp)", j, re.I) and j.lower() != "productomentra.png":
+                cuenta[j] = cuenta.get(j, 0) + 1
+    if not cuenta:
+        return
+    P = max(cuenta, key=cuenta.get)
+    marca = re.sub(r"^producto|\.\w+$", "", P, flags=re.I)
+    pat = re.compile(rf"\b{re.escape(marca)}\b", re.I)
+    for x in items:
+        txt = x.get("prompt_video") if x.get("tipo") == "video_aroll" else x.get("prompt_imagen")
+        if txt and pat.search(txt) and P not in (x.get("adjuntos") or []):
+            x["adjuntos"] = list(x.get("adjuntos") or []) + [P]
 
 
 def _comun(nombre):
