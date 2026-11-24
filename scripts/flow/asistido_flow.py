@@ -84,6 +84,11 @@ def _una(out, ctx, t, k, nimg, broll):
     mb = list(re.finditer(r"(?<!de )(?<!«)B-ROLL (\d+[a-z]?)\b", ctx))
     if mb:
         broll = mb[-1].group(1)
+    # 24-11 (H79 c2/c3/c5/c7): «CLIPS SUPERIMPORTANTES» nombra B-ROLL n ANTES de la madre → la madre salía «B<n>-imagen»
+    # y la pieza quedaba con 0 imágenes. Un «#### Paso N · madre|derivada» después del último B-ROLL = imagen del a-roll.
+    mp = list(re.finditer(r"^#### Paso \d+ · (?:madre|derivada)", ctx, re.M))
+    if mp and (not mb or mp[-1].start() > mb[-1].start()):
+        broll = None
     # CLIPS MUDOS (text-stack / VO sobre b-roll, 12-11 H74 c2): «**01 · …» + «Nanobanana:» = el b-roll 1 (su «Veo:»
     # hereda el número). Antes salían «imgN madre» y el video se pegaba como imagen. Test: test_asistido_clips_mudos.py
     mc = list(re.finditer(r"^\*\*(\d{1,2}) · ", ctx, re.M))

@@ -39,6 +39,14 @@ chk("H74 c2: los 3 clips mudos son b-roll imagen + video",
 v = [t for _, e, t in u if e == "B2-video"]
 chk("H74 c2 B2-video = el prompt de Veo", bool(v) and v[0].startswith("Macro static shot."))
 
+h79 = DL / "EMMA-H79-PRODUCCION.md"
+if h79.exists():
+    for n in (2, 3, 5):
+        et = [e for _, e, _ in A.unidades(A.seccion(h79, "H79", n))]
+        chk(f"H79 c{n}: la madre (nombrada tras los B-ROLL superimportantes) sale imagen del a-roll",
+            sum(1 for e in et if re.match(r"img\d+ madre", e)) == 1 and not any(re.fullmatch(r"B\d+-imagen", e) and "madre" in e for e in et),
+            f"({et[:4]}…)")
+
 docs = sorted(DL.glob("MENTRA-H*-PRODUCCION*.md")) + sorted(DL.glob("H*/_flow/h*.md"))
 n_sec, cambios, dif, docs_cambio = 0, 0, [], set()
 for d in docs:
@@ -55,9 +63,15 @@ for d in docs:
         if len(nu) != len(vi):
             dif.append(f"{d.name} {T} c{n} (cantidad)")
             continue
+        rescate = False
         for (c1, e1, t1), (c0, e0, t0) in zip(nu, vi):
             if (c1, e1, t1) == (c0, e0, t0):
                 continue
+            if t1 == t0 and re.fullmatch(r"B\d+-imagen", e0) and re.match(r"img\d+ madre", e1):
+                rescate = True   # madre tras «CLIPS SUPERIMPORTANTES» (24-11, H79; también H70 c6/c7): imagen del a-roll
+                continue
+            if rescate and t1 == t0 and re.match(r"img\d+ derivada", e0) and re.match(r"img\d+ derivada", e1):
+                continue         # sus derivadas se renumeran detrás de ella
             if t1 == t0 and e0.startswith("img") and c1 == "broll" and re.fullmatch(r"B\d+-(imagen|video|fija)", e1):
                 cambios += 1
                 docs_cambio.add(d.name)
@@ -65,6 +79,8 @@ for d in docs:
                 pass   # derivada de b-roll renumerada (12-11, H75): la cubre test_asistido_derivada_broll.py
             elif t1 == t0 and c1 == c0 == "broll" and e0.endswith("-video") and e1.endswith("-fija") and A.FIJA.match(t1):
                 pass   # «Veo: — IMAGEN fija» = B<K>-fija (13-11, H76; también H29/H6): la cubre test_cola_desde_doc.py
+            elif t1 == t0 and re.fullmatch(r"B\d+-imagen", e0) and re.fullmatch(r"img\d+ (madre|derivada).*", e1):
+                pass   # madre tras «CLIPS SUPERIMPORTANTES» (24-11, H79; también H70 c6/c7): era B<n>-imagen, ahora imagen del a-roll
             else:
                 dif.append(f"{d.name} {T} c{n} {e0}→{e1}")
 chk("regresión: todo prompt igual salvo clip mudo img→B", n_sec > 100 and not dif,

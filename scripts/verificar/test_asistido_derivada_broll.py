@@ -53,8 +53,14 @@ for d in docs:
         if len(nu) != len(vi):
             dif.append(f"{d.name} {T} c{n} (cantidad)")
             continue
-        x_ant = ""
+        x_ant, rescate = "", False
         for (c1, e1, t1, x1), (c0, e0, t0, _x0) in zip(nu, vi):
+            # 24-11 (H79; también H70 c6/c7): madre tras «CLIPS SUPERIMPORTANTES» = imagen del a-roll; sus derivadas se renumeran
+            if t1 == t0 and re.fullmatch(r"B\d+-imagen", e0) and re.match(r"img\d+ madre", e1):
+                rescate = True
+                continue
+            if rescate and t1 == t0 and re.match(r"img\d+ derivada", e0) and re.match(r"img\d+ derivada", e1):
+                continue
             deriv = "DERIVADA de B-ROLL" in x1 or "DERIVADA de B-ROLL" in x_ant   # el video hereda el de su imagen
             x_ant = x1
             if (c1, e1, t1) == (c0, e0, t0):
