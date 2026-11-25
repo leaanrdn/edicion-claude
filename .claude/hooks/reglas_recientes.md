@@ -653,3 +653,5 @@
 - (24-11) (24-11) Flow «No se pudo generar el audio» → ajustes: activar «sin sonido» y reenviar (sólo b-roll) → reglas/BLOQUES-Y-GENERACION.md § 24-11
 - (24-11) 24-11 Leandro: cada video se edita en ≤10 MIN (prep 2 · build 3 · subs/texto/fx 2 · cierre+entrega 3); si se pasa, algo anda mal → frenar y buscar la causa; paso repetido = alarma. Un video a la vez. → reglas/EDICION-CORTES-Y-MOTOR.md § Tope de 10 min.
 - (24-11) 24-11 Leandro: EDITAR SIN CONTROLES NUNCA MÁS → `EDITAR_SIN_ETAPAS=1 editar.py <T> <p> --hasta fx --sin-etapas --seguir`; sin cierre/rojos_entrega. Controles de GUIÓN siguen.
+- (24-11) 24-11: PRIORIDAD = VELOCIDAD > TOKENS > NO FALLAR (pisa NO FALLAR > velocidad > tokens). Regla sin motivo o prioridad escritos → preguntarle a Leandro por qué está y contra qué gana → SISTEMA-Y-PROTOCOLO § Prioridad y jerarquía.
+- (24-11) 24-11: comandos [AUDITAR REGLAS] · [LIMPIAR MEMORIA] · [CONSOLIDAR PROYECTO] → salida = diagnóstico ≤3 líneas · % reducción medido · lo limpio en markdown → SISTEMA-Y-PROTOCOLO § Prioridad y jerarquía.
