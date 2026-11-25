@@ -1,0 +1,254 @@
+[
+  {
+    "id": "c5-P01-ANTES",
+    "titulo": "Hook: antes, de perfil, panza inflada",
+    "para": "c5 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (41).jpeg",
+    "nanobanana": "ugc, iphone shot. Mujer mexicana de 40 años de pie de perfil en el dormitorio, top deportivo gris y calza gris, panza inflada y hinchada, mira hacia abajo, no mira a cámara, agobiada y abatida. no text.",
+    "veo": "Handheld shot. She stands in profile and exhales slowly, shoulders dropping. No dialogue.",
+    "nota": "4387458088184818 plano 1 · 0,0-4,3 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO (en la ref es foto-video de 2 mitades). Función en la ref: antes/después de perfil que abre con la promesa de rapidez → acá: la misma promesa para la panza inflada de Emma (mujer que se hincha después de comer). Otra mujer que la vocera (en la ref también es otra persona). NOTA DE EDICIÓN: split 50/50 con P01b a la derecha; cartel de la ref «don't realize / how fast» → traducido al rioplatense, caja blanca texto negro, abajo-centro y=0,72; el cartel cruza el corte del split. Guía exacta del plano: _broll-4387/p01-split-antes-despues.mp4.",
+    "guia": "_broll-4387/p01-split-antes-despues.mp4"
+  },
+  {
+    "id": "c5-P01b-DESPUES",
+    "titulo": "Hook: después, de perfil, panza chata",
+    "para": "c5 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (41).jpeg",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 40 años de pie de perfil en el dormitorio, top y calza grises, panza chata, espalda derecha, no mira a cámara, aliviada. no text.",
+    "veo": "Handheld shot. She stands in profile and inhales deeply, chest lifting. No dialogue.",
+    "nota": "4387458088184818 plano 1 (2.º clip) · 0,0-4,3 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» del split de perfil → acá: panza chata de la misma mujer. = MISMA MUJER que P01 (misma ropa y dormitorio). NOTA DE EDICIÓN: se pega a la derecha de c5-P01-ANTES; mismo encuadre de perfil en las dos mitades. Guía exacta del plano: _broll-4387/p01-split-antes-despues.mp4.",
+    "guia": "_broll-4387/p01-split-antes-despues.mp4",
+    "cambia": "panza chata y espalda derecha, inhala; misma ropa, mismo dormitorio"
+  },
+  {
+    "id": "c5-P03-TOMA-CAPSULA",
+    "titulo": "Insert: la vocera toma la cápsula con agua",
+    "para": "c5 [PRODUCTO 1/6]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m.png",
+    "lugar": "un living luminoso con ventanal y plantas",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada en un living luminoso con ventanal y plantas, sweater crema, vaso de agua y una cápsula en las manos, mira a cámara, sonriente. no text.",
+    "veo": "Handheld shot. She raises the glass and takes the capsule with a sip of water. No dialogue.",
+    "nota": "4387458088184818 plano 3 · 9,0-13,0 s · INSERT sobre el a-roll (la voz sigue de fondo) · VIDEO. Función en la ref: la primera dosis, ella toma/sostiene el producto con una taza → acá: la primera toma de Emma (una cápsula con agua; la cápsula SÍ entra a la boca; el frasco no entra en cuadro). = MISMA PERSONA DEL A-ROLL (misma ropa y living). Detector: E1 (living). Guía exacta del plano: _broll-4387/p03-insert-vocera-taza-sachet.mp4.",
+    "guia": "_broll-4387/p03-insert-vocera-taza-sachet.mp4",
+    "cambia": "plano más cercano, vaso de agua en una mano y cápsula blanca en la otra",
+    "manos": {
+      "der": "cápsula blanca entre los dedos",
+      "izq": "vaso de agua",
+      "no_hay": [
+        "frasco"
+      ]
+    }
+  },
+  {
+    "id": "c5-P05-ACHICORIA",
+    "titulo": "Manos con la raíz de achicoria",
+    "para": "c5 [PRODUCTO 2/6]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "nanobanana": "ugc, POV: close-up manos de mujer sobre una mesada gris claro, acercando un cuenco blanco con trozos secos de raíz de achicoria; no mira a cámara, sólo las manos en cuadro. no text.",
+    "veo": "Macro static shot. The hand slides the bowl slightly closer to camera. No dialogue.",
+    "nota": "4387458088184818 plano 5 · 14,5-16,5 s · pantalla completa · VIDEO. Función en la ref: ingrediente que potencia el activo (cuenco de pimienta negra) → acá: ingrediente real nombrado en nuestro texto, la raíz de achicoria (fibra prebiótica). Misma toma: manos solas, cenital, cuenco blanco sobre superficie lisa. Guía exacta del plano: _broll-4387/p05-manos-cuenco-pimienta.mp4. NOTA DE EDICIÓN: cartel de la ref («The black pepper,») traducido, caja blanca.",
+    "guia": "_broll-4387/p05-manos-cuenco-pimienta.mp4",
+    "manos": {
+      "der": null,
+      "izq": "sostiene el borde del cuenco blanco de achicoria",
+      "no_hay": [
+        "frasco",
+        "cápsulas",
+        "rostro"
+      ]
+    }
+  },
+  {
+    "id": "c5-P07-3D-ESTOMAGO",
+    "titulo": "3D: la cápsula se disuelve en el estómago",
+    "para": "c5 [PRODUCTO 3/6]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: torso humano translúcido azul con el estómago iluminado, dos cápsulas blancas enteras flotando dentro, intestinos detrás, fondo oscuro. no text.",
+    "veo": "Push in. The capsules dissolve into golden particles that drift toward the intestines. No dialogue.",
+    "nota": "4387458088184818 plano 7 · 19,6-25,2 s · pantalla completa · VIDEO. Función en la ref: «entra en tu sistema y se pone a trabajar» (cápsulas en el estómago) → acá: la misma idea, la cápsula de Emma entra y empieza a trabajar. Guía exacta del plano (sirve tal cual como referencia de encuadre y color): _broll-4387/p07-3d-estomago-capsulas.mp4. NOTA DE EDICIÓN: cartel de la ref («and goes») traducido.",
+    "guia": "_broll-4387/p07-3d-estomago-capsulas.mp4"
+  },
+  {
+    "id": "c5-P09-3D-GASES",
+    "titulo": "3D: burbujas de gas que se deshacen",
+    "para": "c5 [PRODUCTO 3/6]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: sección del intestino delgado por dentro, paredes rosadas con pliegues, burbujas de gas translúcidas verdosas atrapadas entre los pliegues, fondo oscuro. no text.",
+    "veo": "Push in. The gas bubbles shrink and pop one by one. No dialogue.",
+    "nota": "4387458088184818 plano 9 · 29,0-32,7 s · pantalla completa · VIDEO. Función en la ref: placa explicativa de mecanismo (infografía del medidor AMPK, con textos) → acá: mecanismo del anís estrellado, alivia los gases (3D del intestino sin letras). Sin corte propio en _broll-4387 (la placa trae texto horneado, no sirve). NOTA DE EDICIÓN: rótulo estático «ANÍS ESTRELLADO / GASES» (caja blanca texto negro) en reemplazo de los textos de la placa; la ref lo muestra con zoom lento.",
+    "manos": null
+  },
+  {
+    "id": "c5-P10-3D-FLORA",
+    "titulo": "3D: la flora buena gana espacio",
+    "para": "c5 [PRODUCTO 4/6]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: bacterias buenas verdes y brillantes con forma de bastoncito cubriendo la pared del intestino, pocas esferas rojas alrededor, fondo azul oscuro. no text.",
+    "veo": "Push in. Green bacteria multiply while the red spheres fade away. No dialogue.",
+    "nota": "4387458088184818 plano 10 · 32,7-35,8 s · pantalla completa · VIDEO. Función en la ref: lo que pasa a nivel celular cuando el activo actúa (células flotando, cámara entre ellas) → acá: la berberina apoya el equilibrio de la flora. Guía de encuadre y movimiento (la ref muestra células grasas, acá bacterias): _broll-4387/p10-3d-celulas-combustible.mp4. NOTA DE EDICIÓN: cartel de la ref («fuel instead») traducido.",
+    "guia": "_broll-4387/p10-3d-celulas-combustible.mp4"
+  },
+  {
+    "id": "c5-P12-3D-AVANCE",
+    "titulo": "3D insert: la comida avanza por el intestino",
+    "para": "c5 [PRODUCTO 5/6]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: tubo intestinal cortado a lo largo con paredes rosadas, una masa ámbar de comida en el centro lista para avanzar, fondo oscuro. no text.",
+    "veo": "Push in. The amber food mass slides forward along the tube. No dialogue.",
+    "nota": "4387458088184818 plano 12 · 41,8-46,5 s · INSERT 3D sobre el a-roll · VIDEO. Función en la ref: corte interno de un tejido donde las moléculas se mueven (cierre del mecanismo) → acá: «lo que comés avanza en vez de quedarse fermentando». Guía de encuadre vertical (corte longitudinal, cámara entrando): _broll-4387/p12-3d-vellosidad-insert.mp4. NOTA DE EDICIÓN: en la ref es un recuadro con borde sobre la vocera; cartel traducido.",
+    "guia": "_broll-4387/p12-3d-vellosidad-insert.mp4"
+  },
+  {
+    "id": "c5-P14-3D-MUCOSA",
+    "titulo": "3D: la mucosa del estómago se calma",
+    "para": "c5 [PRODUCTO 6/6]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "nanobanana": "Render 3d: pared interna del estómago rojiza e irritada, con una capa dorada brillante de mucosa que empieza a recubrirla, fondo oscuro. no text.",
+    "veo": "Push in. The golden layer spreads and smooths the stomach wall. No dialogue.",
+    "nota": "4387458088184818 plano 14 · 48,8-52,5 s · pantalla completa · VIDEO. Función en la ref: la zona del medio/tracto empieza a relajarse (colon con burbujas doradas) → acá: el regaliz le da confort al revestimiento del estómago. Guía de color y movimiento (dorado sobre azul): _broll-4387/p14-3d-colon-burbujas.mp4. NOTA DE EDICIÓN: cartel de la ref («blood sugar») traducido; rótulo «REGALIZ».",
+    "guia": "_broll-4387/p14-3d-colon-burbujas.mp4"
+  },
+  {
+    "id": "c5-P16-PANTALON",
+    "titulo": "La vocera nota el pantalón flojo",
+    "para": "c5 [PRUEBA SOCIAL 1/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m.png",
+    "lugar": "el vestidor del dormitorio",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, de pie en el vestidor del dormitorio, plano medio, sosteniendo con las dos manos la cintura floja del jean, mira hacia abajo, sorprendida. no text.",
+    "veo": "Handheld shot. She pulls the loose waistband away from her belly, amazed. No dialogue.",
+    "nota": "4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el living). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.",
+    "guia": "_broll-4387/p16-vocera-jeans-flojos.mp4",
+    "manos": {
+      "der": "tira de la cintura del jean",
+      "izq": "tira de la cintura del jean",
+      "no_hay": [
+        "frasco",
+        "cápsulas"
+      ]
+    }
+  },
+  {
+    "id": "c5-P18-PLATO",
+    "titulo": "La vocera aparta el plato pesado",
+    "para": "c5 [PRUEBA SOCIAL 2/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m.png",
+    "lugar": "la cocina",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada a la mesa de la cocina frente a un plato de milanesas con papas fritas, mira el plato, no mira a cámara, tranquila. no text.",
+    "veo": "Handheld shot. She slides the heavy plate away with one hand and smiles calmly. No dialogue.",
+    "nota": "4387458088184818 plano 18 · 62,0-64,8 s · pantalla completa · VIDEO. Función en la ref: la tentación a la mesa (docena de donas) que ya no la domina → acá: «ya no le tienen miedo a la cena» (plato pesado que aparta sin miedo). = MISMA PERSONA DEL A-ROLL. Detector: sin espacio (cocina propia). Guía exacta del plano (mesa en primer plano, ella detrás): _broll-4387/p18-vocera-dona-mira.mp4. NOTA DE EDICIÓN: cartel «quietly drop off» traducido.",
+    "guia": "_broll-4387/p18-vocera-dona-mira.mp4",
+    "manos": {
+      "der": "aparta el plato",
+      "izq": null,
+      "no_hay": [
+        "frasco",
+        "cápsulas"
+      ]
+    }
+  },
+  {
+    "id": "c5-P20-ANTES-VOCERA",
+    "titulo": "Split resultado: antes, la vocera de perfil",
+    "para": "c5 [PRUEBA SOCIAL 2/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m.png",
+    "lugar": "un living luminoso con ventanal y plantas",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, encorvada, una mano sobre la panza hinchada, mira al piso, agobiada. no text.",
+    "veo": "Handheld shot. She presses her belly gently and sighs, still in profile. No dialogue.",
+    "nota": "4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el living del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.",
+    "guia": "_broll-4387/p20-split-vocera-perfil.mp4",
+    "cambia": "de pie de perfil en el living, ropa deportiva negra, mano apoyada en la panza hinchada, sin frasco",
+    "manos": {
+      "der": "apoyada sobre la panza",
+      "izq": null,
+      "no_hay": [
+        "frasco",
+        "cápsulas"
+      ]
+    }
+  },
+  {
+    "id": "c5-P20b-DESPUES-VOCERA",
+    "titulo": "Split resultado: después, la vocera de perfil",
+    "para": "c5 [PRUEBA SOCIAL 2/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m.png",
+    "lugar": "un living luminoso con ventanal y plantas",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, erguida, panza chata, una mano sobre el pelo, mira al frente, sonrisa amplia. no text.",
+    "veo": "Handheld shot. She lifts her chin proudly and smooths her hair, still in profile. No dialogue.",
+    "nota": "4387458088184818 plano 20 (2.º clip) · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» de la vocera → acá: panza chata, orgullo tranquilo. = MISMA PERSONA DEL A-ROLL y misma ropa que P20. OTRO ESPACIO (ver P20). NOTA DE EDICIÓN: se pega a la derecha de c5-P20-ANTES-VOCERA. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4.",
+    "guia": "_broll-4387/p20-split-vocera-perfil.mp4",
+    "cambia": "panza chata, mano al pelo, mentón en alto; misma ropa y lugar",
+    "manos": {
+      "der": "tocando el pelo",
+      "izq": null,
+      "no_hay": [
+        "frasco",
+        "cápsulas"
+      ]
+    }
+  },
+  {
+    "id": "c5-P22-MOSAICO-A",
+    "titulo": "Mosaico de mujeres: antes/después A",
+    "para": "c5 [PRUEBA SOCIAL 3/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (6).jpg",
+    "nanobanana": "ugc, iphone shot. Imagen dividida en dos mitades: la misma mujer mexicana de 38 años de pie de perfil en el baño, izquierda panza inflada, derecha panza chata, ropa deportiva negra, no mira a cámara, tranquila. no text.",
+    "veo": "Handheld shot. She stays in profile and breathes in gently. No dialogue.",
+    "nota": "4387458088184818 plano 22 · 72,2-76,5 s · pantalla completa · VIDEO. Función en la ref: prueba social masiva, mosaico de decenas de mujeres con su antes/después de perfil («trusted by thousands») → acá: «más de cuarenta y cinco mil mujeres la eligieron». La ref es UNA imagen-grilla de ~20 pares: se arma en EDICIÓN como grilla 4 columnas con estos 3 clips repetidos y espejados en mosaico (A, B, C; cada mujer distinta). Guía de composición: _broll-4387/p22-mosaico-antes-despues.mp4. NOTA DE EDICIÓN: cartel «thousands» traducido.",
+    "guia": "_broll-4387/p22-mosaico-antes-despues.mp4"
+  },
+  {
+    "id": "c5-P22b-MOSAICO-B",
+    "titulo": "Mosaico de mujeres: antes/después B",
+    "para": "c5 [PRUEBA SOCIAL 3/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (2).jpg",
+    "nanobanana": "ugc, iphone shot. Imagen dividida en dos mitades: la misma mujer mexicana de 32 años de pie de perfil en un pasillo, izquierda panza hinchada, derecha panza plana, top blanco y calza gris, no mira a cámara, serena. no text.",
+    "veo": "Handheld shot. She stays in profile and smooths her top over her belly. No dialogue.",
+    "nota": "4387458088184818 plano 22 (2.º clip) · 72,2-76,5 s · pantalla completa · VIDEO. Misma función que c5-P22-MOSAICO-A (otra mujer, otro lugar, otra ropa). Va a la grilla del mosaico en edición.",
+    "guia": "_broll-4387/p22-mosaico-antes-despues.mp4",
+    "manos": {
+      "der": "alisa el top sobre la panza",
+      "izq": null,
+      "no_hay": [
+        "frasco",
+        "cápsulas",
+        "celular"
+      ]
+    }
+  },
+  {
+    "id": "c5-P22c-MOSAICO-C",
+    "titulo": "Mosaico de mujeres: antes/después C",
+    "para": "c5 [PRUEBA SOCIAL 3/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (35).jpeg",
+    "nanobanana": "ugc, iphone shot. Imagen dividida en dos mitades: la misma mujer mexicana de 45 años de pie de perfil en un lavadero, izquierda panza hinchada, derecha panza plana, corpiño violeta y calza negra, no mira a cámara, calma. no text.",
+    "veo": "Handheld shot. She stays in profile and lifts her chin with a small smile. No dialogue.",
+    "nota": "4387458088184818 plano 22 (3.er clip) · 72,2-76,5 s · pantalla completa · VIDEO. Misma función que c5-P22-MOSAICO-A (tercera mujer; en la ref hay un corpiño violeta). Va a la grilla del mosaico en edición.",
+    "guia": "_broll-4387/p22-mosaico-antes-despues.mp4"
+  }
+]

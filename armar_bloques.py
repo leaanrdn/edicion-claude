@@ -80,6 +80,21 @@ sys.stdout.reconfigure(encoding="utf-8")
 _YA_GENERADAS = set()
 _ETIQUETA = False   # 07-11: tanda H74+ → el frasco Mentra lleva su etiqueta dictada (ver _etiqueta_spec)
 ACC_DEFAULT = "ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural."
+# 25-11 (Leandro, EMMA para México: «necesito hacerlo para MEXICO las voces … y regenerar los a-roll»): el país de la
+# voz sale del spec — `"pais": "MX"` cambia el header `[UGC, …, MEXICAN.]`, el gentilicio de cada voz («mujer mexicana»)
+# y el ACCENT por defecto. Sin `pais` (o "AR") todo sigue rioplatense, como siempre.
+PAISES = {
+    "AR": {"tag": "ARGENTINIAN", "f": "argentina", "m": "argentino", "acc": ACC_DEFAULT},
+    "MX": {"tag": "MEXICAN", "f": "mexicana", "m": "mexicano",
+           "acc": "ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural."},
+}
+PAIS = PAISES["AR"]
+
+
+def _gent(genero):
+    """«mujer argentina» / «hombre mexicano» según el país del spec (genero = FEMALE|MALE|mujer|hombre)."""
+    return f"hombre {PAIS['m']}" if genero in ("MALE", "hombre") else f"mujer {PAIS['f']}"
+
 
 # ⛔ ENCUADRE FIJO AL FINAL DE TODO BLOQUE (Leandro, 2026-09-22: *«siempre en los bloques también
 # añadir al final "encuadre fijo." para que se mantenga estático y no haga acercamientos
@@ -467,7 +482,7 @@ def bloque_simple(nom, et, genero, edad, tx, acc, senal, pizarra=False, senala=N
     # FACELESS (`senala` en pizarra, 09-10 R74-c6): la mano sólo SEÑALA — «gesticula activamente con
     # manos» le pedía al motor lo contrario (en R44-c6 el bloque decía sólo «tono tranquilo»).
     gest = "" if (pizarra and senala) else _gest(selfie)
-    return (f"\n▸ **a-roll: {nom}**{_duracion(tx, silencio)}\n**[{et}]** `[UGC, {genero}, {edad}, ARGENTINIAN.] "
+    return (f"\n▸ **a-roll: {nom}**{_duracion(tx, silencio)}\n**[{et}]** `[UGC, {genero}, {edad}, {PAIS['tag']}.] "
             f"Audioline: \"{audio}\" "
             f"Expresiones: tono tranquilo{gest}.{a} {acc}"
             f"{_senal(senal)}{_accion(accion)}{_no_escribe(pizarra, senala)}{FIJO}"
@@ -487,7 +502,7 @@ def bloque_dualcast(nom, et, genero, edad, tx, acc, senal, vo, primero, relleno=
     mueva la boca mientras habla el otro. Todo-Q&A suena mecánico; el winner tiene ~6
     preguntas en 7 bloques, no una por bloque."""
     a = ""                       # ⛔ ACCION_FUERA: el bloque nunca lleva línea `Acción:`
-    yo_solo = "mujer argentina" if genero == "FEMALE" else "hombre argentino"
+    yo_solo = _gent(genero)
     # ⛔ Formato SILENCIO también en dualcast (2026-09-24, R65-c2 la LLAMADA): sin «Corte.» ni
     # relleno; la cola `At "…" se calla N` va sobre las dos últimas palabras del AVATAR, y el
     # largo se mide sobre las dos voces juntas, que es lo que ocupa el clip.
@@ -518,18 +533,17 @@ def bloque_dualcast(nom, et, genero, edad, tx, acc, senal, vo, primero, relleno=
     if not _tiene_vo(tx):                       # tirada del avatar, sin voz en off
         solo = turnos[0][1]
         au, cola = _fin(solo, solo)
-        return (f"\n▸ **a-roll: {nom}**{_duracion(solo, silencio)}\n**[{et}]** `[UGC, {genero}, {edad}, ARGENTINIAN.] "
+        return (f"\n▸ **a-roll: {nom}**{_duracion(solo, silencio)}\n**[{et}]** `[UGC, {genero}, {edad}, {PAIS['tag']}.] "
                 f"Audioline: {yo_solo} de {edad} años(perfect lipsync): {au} "
                 f"Expresiones: tono tranquilo{_gest(selfie)}.{a} {acc}{_senal(senal)}{FIJO}"
                 f"{_cierre(selfie)}{cola}`")
-    voz = (f"hombre argentino de {vo['edad']} años" if vo["genero"] == "hombre"
-           else f"mujer argentina de {vo['edad']} años")
+    voz = f"{_gent(vo['genero'])} de {vo['edad']} años"
     # `canal`: de dónde sale la otra voz cuando no es la de atrás de cámara (la LLAMADA: «por
     # teléfono»). ⚠ CORTO: la etiqueta entera tiene que caber en 50 caracteres, o `sync_bloques`
     # no la reconoce como rol y la compara como si fuera habla.
     if vo.get("canal"):
         voz += f" {vo['canal']}"
-    yo = "mujer argentina" if genero == "FEMALE" else "hombre argentino"
+    yo = _gent(genero)
     # Los turnos van en el ORDEN del guión (2026-09-24, R65-c2: en la LLAMADA el avatar saluda y
     # la VO cuenta todo lo demás — `A: … / VO: …` y bloques `VO: …` solos, con el avatar
     # escuchando). `DICE:` va en el primer turno que suena en la pieza; la cola `At "…" se calla`
@@ -546,7 +560,7 @@ def bloque_dualcast(nom, et, genero, edad, tx, acc, senal, vo, primero, relleno=
         # persona también se VE y habla → perfect lipsync para las dos.
         partes.append(f"{voz}({'perfect lipsync' if vo.get('en_cuadro') else 'no-lipsync'}){d} {txt}" if q == "VO"
                       else f"{yo} de {edad} años(perfect lipsync){d} {txt}")
-    return (f"\n▸ **a-roll: {nom}**{_duracion(todo, silencio)}\n**[{et}]** `[UGC, {genero}, {edad}, ARGENTINIAN.] "
+    return (f"\n▸ **a-roll: {nom}**{_duracion(todo, silencio)}\n**[{et}]** `[UGC, {genero}, {edad}, {PAIS['tag']}.] "
             f"Audioline: {' '.join(partes)} Expresiones: tono tranquilo{_gest(selfie)}."
             f"{a} {acc} {_quien_habla(turnos, genero, edad, vo, silencio)}"
             f"{_senal(senal)}{FIJO}{_cierre(selfie)}{cola}`")
@@ -691,7 +705,9 @@ def main(guion_md):
     _ETIQUETA = _EM.aplica(gp)
     if _ETIQUETA:
         _etiqueta_spec(spec)
-    acc = spec.get("accent", ACC_DEFAULT)
+    global PAIS
+    PAIS = PAISES[spec.get("pais", "AR")]
+    acc = spec.get("accent", PAIS["acc"])
     CRE = leer_guion(gp)
     CRE_TODO = {n: list(v) for n, v in CRE.items()}   # 12-11: con los bloques `solo_edicion` (CRE[k] los pierde)
 
@@ -899,7 +915,7 @@ def main(guion_md):
             if veo and b["id"] in _pov_tramos(n):
                 i, N, et, tx, rl, cs = _pov_tramos(n)[b["id"]]
                 g, ed = _pov_cfg(n)["genero"], _pov_cfg(n)["edad"]
-                quien = "hombre argentino" if g == "MALE" else "mujer argentina"
+                quien = _gent(g)
                 pal = tx.split()
                 veo = (re.sub(r"\s*No dialogue\.?\s*$", "", veo)
                        + f" Audioline: {quien} de {ed} años(no-lipsync): \"{tx}{_rel(rl)}\" {acc} "

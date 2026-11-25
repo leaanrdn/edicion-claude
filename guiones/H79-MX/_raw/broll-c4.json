@@ -1,0 +1,211 @@
+[
+  {
+    "id": "c4-P01-PIZARRON-HOOK",
+    "titulo": "Pizarrón con 3 dibujos, la tiza sobre el del medio",
+    "para": "c4 [HOOK]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, tres dibujos, la tiza sobre el del medio: inodoro con reloj, burbujas, panza inflada; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand draws one underline beneath the middle chalk drawing. No dialogue.",
+    "manos": {
+      "der": "tiza blanca sobre el dibujo del medio",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 1 · 0,0-9,3 s · pantalla completa · VIDEO. Función en la ref: abre la lista de horarios (números con carita, galletita y panza dibujadas) → acá: «a las ocho no vas al baño, a las quince los gases, a las veintidós la panza inflada»: tres dibujos en fila (inodoro con reloj · burbujas · panza inflada) y la mano subrayando el del medio (en la ref subraya el 17). Mujer de 45, suéter gris jaspeado, sólo manos y el frasco apoyado abajo a la izquierda. En la ref asoma la nariz en el borde derecho: acá NO (sin cara). EDICIÓN: números en tiza «8 · 15 · 22» (blanco, manuscrito, uno centrado arriba de cada dibujo, entran al decir cada hora); subrayado de tiza bajo el 15. El clip dura 8 s y el plano de la ref 9,3: el último cuadro se sostiene. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P02-PIZARRON-DOLOR",
+    "titulo": "Los 3 dibujos terminados, la tiza señala el primero",
+    "para": "c4 [DOLOR]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "los tres dibujos terminados, la tiza señala el de la izquierda",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, los tres dibujos terminados, la tiza señala el de la izquierda; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand moves the chalk slowly from the left drawing to the right one. No dialogue.",
+    "manos": {
+      "der": "tiza blanca señalando el dibujo de la izquierda",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 2 · 9,3-16,3 s · pantalla completa · VIDEO. = mismo pizarrón y misma mano que P01. Función en la ref: la mano señala los dibujos mientras explica que hay que entender el horario → acá: «cuando entendés el horario, entendés qué necesitás; es la misma digestión que se va trabando a lo largo del día»: la tiza recorre los tres dibujos. EDICIÓN: mantener «8 · 15 · 22»; subrayado bajo el 8. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P03-PIZARRON-ACHICORIA",
+    "titulo": "Segunda fila: planta de achicoria con raíz",
+    "para": "c4 [PRODUCTO 1/5]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "segunda fila con una planta de achicoria con raíz, la mano dibuja las hojas",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, segunda fila con una planta de achicoria con raíz, la mano dibuja las hojas; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand adds two chalk leaves to the chicory plant. No dialogue.",
+    "manos": {
+      "der": "tiza blanca dibujando las hojas de la achicoria",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 3 · 16,3-21,8 s · pantalla completa · VIDEO. = mismo pizarrón. Función en la ref: primera fila de ingredientes de las 8 (reloj, taza con cápsula, «8 → L-carnitina + B1») → acá: «a las ocho el intestino arranca lento... raíz de achicoria, fibra prebiótica»: la achicoria dibujada en la fila de las 8. EDICIÓN: texto de tiza amarillo «8 → RAÍZ DE ACHICORIA» a la derecha del dibujo, entra al nombrarla. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P04-PIZARRON-BERBERINA",
+    "titulo": "La fila de las 8 suma una cápsula dibujada",
+    "para": "c4 [PRODUCTO 2/5]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "la segunda fila suma una cápsula dibujada, la tiza apoyada debajo",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, la segunda fila suma una cápsula dibujada, la tiza apoyada debajo; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand draws a short chalk line under the second row. No dialogue.",
+    "manos": {
+      "der": "tiza blanca apoyada debajo de la fila",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 4 · 21,8-27,3 s · pantalla completa · VIDEO. = mismo pizarrón y misma fila que P03. Función en la ref: se completa la línea de las 8 con el segundo ingrediente → acá: «y la berberina, que apoya el equilibrio de tu digestión» y el arranque de «a las quince, después del almuerzo, gases y pesadez»: la cápsula dibujada = berberina. EDICIÓN: el texto del P03 pasa a «8 → ACHICORIA + BERBERINA» (BERBERINA entra al decirla). Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P05-PIZARRON-ANIS",
+    "titulo": "Tercera fila: anís estrellado dibujado",
+    "para": "c4 [PRODUCTO 3/5]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "tercera fila con un anís estrellado dibujado, la mano dibuja una punta",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, tercera fila con un anís estrellado dibujado, la mano dibuja una punta; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand draws the last point of the star anise. No dialogue.",
+    "manos": {
+      "der": "tiza blanca dibujando la punta del anís estrellado",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 5 · 27,3-33,3 s (la ref lo sostiene hasta 39,4 s) · pantalla completa · VIDEO. = mismo pizarrón. Función en la ref: fila de las 17 (canela + cromo) con la mano subrayando → acá: «a las quince... anís estrellado, que ayuda a aliviar los gases»: el anís dibujado en la fila de las 15. EDICIÓN: texto de tiza amarillo «15 → ANÍS ESTRELLADO» a la derecha; subrayado bajo el 15. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P05b-PIZARRON-REGALIZ",
+    "titulo": "La fila de las 15 suma raíz de regaliz",
+    "para": "c4 [PRODUCTO 3/5]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "la tercera fila suma palitos de regaliz dibujados, la mano sube la tiza",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, la tercera fila suma palitos de regaliz dibujados, la mano sube la tiza; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand lifts the chalk away from the licorice sticks. No dialogue.",
+    "manos": {
+      "der": "tiza blanca levantándose del dibujo",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 5 (segunda mitad, 33,3-39,4) · pantalla completa · VIDEO. clip extra: el guión es más largo (la ref sostiene este plano 12 s). = mismo pizarrón que P05. Función en la ref: se completa la línea de las 17 → acá: «y raíz de regaliz, que le da confort al revestimiento de tu estómago». EDICIÓN: el texto pasa a «15 → ANÍS + REGALIZ» (REGALIZ entra al decirlo). Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P06-PIZARRON-QUERCETINA",
+    "titulo": "Cuarta fila: cebolla morada cortada dibujada",
+    "para": "c4 [PRODUCTO 4/5]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "cuarta fila con media cebolla morada dibujada, la tiza en el aire",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, cuarta fila con media cebolla morada dibujada, la tiza en el aire; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand holds the chalk still, then taps once below the onion. No dialogue.",
+    "manos": {
+      "der": "tiza blanca en el aire",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 6 · 39,4-44,9 s · pantalla completa · VIDEO. = mismo pizarrón. Función en la ref: fila de las 22 (jengibre + garcinia), la mano con la tiza en el aire antes de seguir → acá: «a las veintidós se junta todo... quercetina, que cuida la salud de tu intestino»: la cebolla morada (fuente de quercetina) dibujada en la fila de las 22. EDICIÓN: texto de tiza amarillo «22 → QUERCETINA» a la derecha. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P07-PIZARRON-RESVERATROL",
+    "titulo": "Pizarrón completo: uvas, silueta de mujer, raya",
+    "para": "c4 [PRODUCTO 5/5]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "suma uvas dibujadas, abajo silueta de mujer y una raya, la mano subraya",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, suma uvas dibujadas, abajo silueta de mujer y una raya, la mano subraya; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand underlines the bottom of the board with the chalk. No dialogue.",
+    "manos": {
+      "der": "tiza blanca subrayando",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 7 · 44,9-54,4 s · pantalla completa · VIDEO. = mismo pizarrón. Función en la ref: se cierra la lista (fila «todo el día» con silueta de mujer, raya y «9 ingredientes · 1 cápsula» subrayado) → acá: «y resveratrol, para el equilibrio de todo tu cuerpo. Seis ingredientes, uno para cada momento del día, en cápsulas que sumás a tu rutina»: las uvas = resveratrol, la silueta = todo el día. EDICIÓN: texto de tiza «22 → QUERCETINA + RESVERATROL», «TODO EL DÍA» en amarillo junto a la silueta y, bajo la raya, «6 INGREDIENTES · EN CÁPSULAS» (blanco y amarillo) subrayado. El clip dura 8 s y el plano de la ref 9,5: el último cuadro se sostiene. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P08-PIZARRON-BORRADOR",
+    "titulo": "La mano borra el pizarrón con un borrador",
+    "para": "c4 [PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "la mano pasa un borrador blanco sobre los dibujos, imagen movida",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, suéter gris, la mano pasa un borrador blanco sobre los dibujos, imagen movida; frasco blanco de cápsulas Emma abajo a la izquierda.",
+    "veo": "Handheld POV. The right hand wipes the eraser across the board in one wide sweep. No dialogue.",
+    "manos": {
+      "der": "borrador blanco pasando sobre el pizarrón",
+      "izq": null,
+      "no_hay": [
+        "frasco en la mano",
+        "teléfono",
+        "tiza"
+      ]
+    },
+    "nota": "3161639687376451 plano 8 · 54,4-61,6 s · pantalla completa · VIDEO. = mismo pizarrón. Función en la ref: cierre del contenido con el borrador antes de la oferta («los quemadores de siempre apuntan a una sola cosa, este te cubre las 24 horas») → acá: «los productos de siempre apuntan a una sola cosa; este te acompaña todo el día; más de cuarenta y cinco mil mujeres ya lo eligieron». EDICIÓN: sin texto nuevo. Sin «no text.»: frasco Emma en cuadro."
+  },
+  {
+    "id": "c4-P09-PIZARRON-OFERTA",
+    "titulo": "Pizarrón limpio, la mano levanta el frasco Emma",
+    "para": "c4 [OFERTA]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoEmma.png",
+    "lugar": "frente a un pizarrón verde con marco de madera",
+    "cambia": "pizarrón limpio con dos frascos de tiza dibujados, la mano izquierda levanta el frasco blanco de cápsulas Emma",
+    "nanobanana": "ugc, POV: close-up manos de mujer frente a un pizarrón verde con marco de madera, pizarrón limpio con dos frascos de tiza dibujados, la mano izquierda levanta el frasco blanco de cápsulas Emma.",
+    "veo": "Handheld POV. The left hand lifts the white bottle slightly toward the camera. No dialogue.",
+    "manos": {
+      "der": "tiza blanca apoyada en el pizarrón",
+      "izq": "frasco blanco de cápsulas Emma levantado",
+      "no_hay": [
+        "teléfono"
+      ]
+    },
+    "nota": "3161639687376451 plano 9 · 61,6-69,4 s · pantalla completa · VIDEO. = mismo pizarrón. Función en la ref: oferta («BLACK FRIDAY 2X1 24 HS», la mano izquierda levanta el frasco) → acá: «dos por uno con envío gratis, sesenta días de garantía, link abajo»: dos frascos de tiza dibujados = 2x1, el frasco Emma en la mano izquierda (la derecha apoya la tiza). EDICIÓN: texto de tiza grande «2X1» amarillo arriba del centro, debajo «ENVÍO GRATIS» (blanco), raya de tiza amarilla y «60 DÍAS DE GARANTÍA» (blanco); entran al decirlos. Sin Black Friday, sin país ni precios. Sin «no text.»: frasco Emma en cuadro. El clip dura 8 s y el plano de la ref 7,8: se recorta 0,2 s."
+  }
+]

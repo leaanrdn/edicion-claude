@@ -55,6 +55,25 @@ BANCO = [
     # cortas se agotaban (R67-c5 PRUEBA SOCIAL quedó en 106 sin relleno y sin aviso)
     "Es así.", "De verdad.", "Te juro.", "Es real.", "Así nomás.", "Sin vueltas.", "Clarísimo.",
 ]
+# 25-11 (Leandro, EMMA para México): spec con `"pais": "MX"` → rellenos en tuteo mexicano (nada de voseo ni «posta»).
+BANCO_MX = [
+    "Así de simple.", "Te lo digo en serio.", "Es así, de verdad.", "Piénsalo un segundo.",
+    "Quédate con esto.", "Tenlo muy en cuenta.", "Es importante que lo sepas.",
+    "No es un detalle menor.", "Es más común de lo que parece.", "Vale la pena saberlo.",
+    "Escucha bien lo que te digo.", "Lo repito porque importa mucho.", "No lo tomes a la ligera.",
+    "Eso es lo que quiero que entiendas.", "Mira lo que te estoy diciendo.",
+    "Y esto le pasa a muchísima gente.", "Es algo que casi nadie te explica.",
+    "Por eso te lo quiero contar.", "Ponle atención a esto.",
+    "Y no lo digo por decir.", "Esto lo tendría que saber todo el mundo.",
+    "Es una de esas cosas que conviene saber.", "Te lo cuento tal cual es.",
+    "Y nadie te lo dice así de claro.", "Fíjate bien en esto.", "Es un punto clave.",
+    "Vale la pena que lo escuches.", "Lo digo con toda tranquilidad.",
+    "No hay que darle más vueltas.", "Es exactamente así.", "Guárdate este dato.",
+    "Esto conviene tenerlo claro.", "Y te lo digo con conocimiento de causa.",
+    "Es algo que se repite muchísimo.", "Sígueme un segundo más.",
+    "Tal cual.", "Así es.", "Ojo con esto.", "Neta.",
+    "Es así.", "De verdad.", "Te lo juro.", "Es real.", "Sin rodeos.", "Clarísimo.",
+]
 
 
 def bloques(md):
@@ -93,6 +112,9 @@ def main(md, aplicar):
     sys.stdout.reconfigure(encoding="utf-8")
     spec_p = next(Path(md).parent.glob("_bloques*.json"))
     spec = json.loads(spec_p.read_text(encoding="utf-8"))
+    global BANCO
+    if spec.get("pais") == "MX":
+        BANCO = BANCO_MX
     # `--piezas 4,5,6`: sólo esas (27-09: el piso subió a 109 «desde c4»; lo ya generado no se toca)
     solo = None
     if "--piezas" in sys.argv:
