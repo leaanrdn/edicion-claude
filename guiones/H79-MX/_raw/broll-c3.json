@@ -11,7 +11,7 @@
       "madre",
       "producto"
     ],
-    "lugar": "en el sillón del sala",
+    "lugar": "en el sillón de la sala",
     "manos": {
       "der": "sostiene el frasco blanco de cápsulas Emma sobre la falda, etiqueta hacia un costado",
       "izq": null,
@@ -23,7 +23,7 @@
   },
   {
     "id": "c3-P05-ESPEJO-LIVING",
-    "titulo": "ella de pie frente al espejo de cuerpo entero del sala, sonriente y segura",
+    "titulo": "ella de pie frente al espejo de cuerpo entero de la sala, sonriente y segura",
     "para": "c3 [PRODUCTO 1/3]",
     "org": "madre",
     "estilo": "ACTING",
@@ -32,7 +32,7 @@
     "adjuntar": [
       "madre"
     ],
-    "lugar": "en el sala frente al espejo de cuerpo entero",
+    "lugar": "en la sala frente al espejo de cuerpo entero",
     "nota": "2306815480144603 plano 5 · 13,3-15,3 s · pantalla completa · VIDEO. Función en la ref: la mujer se ve distinta frente al espejo a las dos semanas («a las dos semanas empecé a notar…») → acá: «A la semana empecé a notar…» (PRODUCTO 1/3): ella de pie ante el espejo, de cuerpo entero, sonriendo, el mismo tipo de plano frontal. = MISMA PERSONA DEL A-ROLL (cambia de ropa: otro día; la ref también). Entra con la voz sobre ella."
   },
   {
@@ -41,7 +41,7 @@
     "para": "c3 [PRODUCTO 1/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en el recámara sosteniendo el botón de un jeans todavía sin abrochar, sobre una playera blanca; no mira a cámara, sólo las manos en cuadro. no text.",
+    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en la recámara sosteniendo el botón de un jeans todavía sin abrochar, sobre una playera blanca; no mira a cámara, sólo las manos en cuadro. no text.",
     "veo": "Handheld shot. The button slides easily into place and the hands smooth the waistband. No dialogue.",
     "manos": {
       "der": "sostiene el botón del jeans, todavía sin abrochar",
@@ -64,7 +64,7 @@
     "adjuntar": [
       "madre"
     ],
-    "lugar": "en la cama del recámara",
+    "lugar": "en la cama de la recámara",
     "nota": "2306815480144603 plano 7 · 17,3-18,8 s · pantalla completa · VIDEO. Función en la ref: el resultado se siente en el cuerpo («y más energía en el día»: se despierta estirándose, contenta) → acá: «me sentía más liviana después de comer» (PRODUCTO 1/3): la misma escena de bienestar, ella liviana y descansada, sin pesadez en la panza. = MISMA PERSONA DEL A-ROLL (la ref usa otra mujer: acá es ella porque cuenta SU cambio)."
   },
   {

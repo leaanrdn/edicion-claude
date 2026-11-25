@@ -24,31 +24,19 @@ Persona REALISTA = SIEMPRE con avatar de `Downloads/AVATARS` (campo `avatar` / `
 
 A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING) · c2 (selfie en el auto) · c3 (pareja, habla sólo ella) · c5 (vocera) · c7 (personajes Pixar, UNO por bloque) · c8 (pódcast, UNA amiga por bloque). VOZ EN OFF ElevenLabs sobre b-roll: c4 · c6 · c9.
 
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
-
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
-
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
-
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
-
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
-
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
-
-⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.
+⛔ 25-11 15:2x (Leandro): «aquí tengo avatars mexicanas … usalos» → cada mujer del a-roll lleva su avatar MEXICANO de AVATARS (c1 médica `m (59).png` · c2 auto `m (68).png` · c3 ella `m (67).png` · c5 vocera `m (33).jpeg` · c8 Ana `m (24).png` / Sofi `m (66).png`); la madre dice «MISMA mujer de la foto adjunta, mexicana de NN años» + ropa/lugar/pose; el esposo de c3 NO tiene avatar: lo describe el prompt. Los b-roll c3/c5 donde ella vuelve adjuntan su madre. Pisa la nota de las 15:1x («sin avatar»).
 
 
 ---
 
 ## 1 · de 1316544467060016 — Doctora puntúa del 1 al 10 (entrevista a médica, entrevistadora en off)
 
-> Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistadora EN OFF (NO-TALKING, sólo voz). Turnos `VO:` = entrevistadora; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.jpeg` (médica, AVATARS). Endcard: RECICLADA al editar.
+> Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistadora EN OFF (NO-TALKING, sólo voz). Turnos `VO:` = entrevistadora; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Avatar: `m (59).png` (médica mexicana, AVATARS). Endcard: RECICLADA al editar.
 
 
 ### ▸ Imagen **Medica** (madre)
 
-`Nanobanana Pro:` `ugc, iphone shot. Médica mexicana de 52 años, piel morena clara, cabello castaño oscuro lacio a los hombros, lentes dorados finos, bata blanca, sentada en su consultorio luminoso con librero, plano medio, mira a cámara, media sonrisa. no text.`
+`Nanobanana Pro:` `ugc, iphone shot. MISMA mujer de la foto adjunta, médica mexicana de 52 años, bata blanca, sentada en su consultorio luminoso con librero detrás, plano medio, mira a cámara, asiente con media sonrisa, serena. no text.`
 
 
 ### ▸ Imagen **MedicaFrasco** (derivada)
@@ -219,11 +207,11 @@ A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING)
 
 ## 2 · de 1869709217338175 — Apretá tu panza en el auto (selfie en el auto + b-roll)
 
-> Referencia `1869709217338175` (GLOV Berberine Complex): mujer en selfie en el auto, al arranque en PIP abajo a la derecha sobre clips de mujeres apretándose la panza; cartel fijo arriba «¿PANZA INFLADA?»; b-roll cada 2-4 s (3D del aparato digestivo, cansancio, comida, ropa que aprieta, ingredientes, frasco). Oferta: flechas «TOCÁ ABAJO», «2x1» y sello de garantía. CHOQUE DECLARADO: la ref tiene la calle a la vista → nuestro auto va estacionado en una cochera techada. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.png`. Endcard: RECICLADA al editar.
+> Referencia `1869709217338175` (GLOV Berberine Complex): mujer en selfie en el auto, al arranque en PIP abajo a la derecha sobre clips de mujeres apretándose la panza; cartel fijo arriba «¿PANZA INFLADA?»; b-roll cada 2-4 s (3D del aparato digestivo, cansancio, comida, ropa que aprieta, ingredientes, frasco). Oferta: flechas «TOCÁ ABAJO», «2x1» y sello de garantía. CHOQUE DECLARADO: la ref tiene la calle a la vista → nuestro auto va estacionado en una cochera techada. Avatar: `m (68).png`. Endcard: RECICLADA al editar.
 
 ### ▸ Imagen **AutoSelfie** (madre) — la única del creativo
 
-`Nanobanana Pro:` `ugc, iphone selfie shot. Mujer mexicana de 31 años, piel morena, cabello negro lacio en coleta baja, aretes de aro, sudadera gris, al volante de un auto estacionado en una cochera, mira a cámara, seria y cómplice. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. no text.`
+`Nanobanana Pro:` `ugc, iphone selfie shot. MISMA mujer de la foto adjunta, mexicana de 31 años, sudadera gris, al volante de un auto estacionado en una cochera, brazo estirado, mira a cámara, seria y cómplice. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. no text.`
 
 
 ▸ **a-roll: AutoSelfie**
@@ -563,11 +551,11 @@ A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING)
 
 ## 3 · de 2306815480144603 — La pareja: lo terminó tomando él (testimonio de pareja)
 
-> Referencia `2306815480144603` (Lipo Metabolism Activator): pareja en la cocina, ELLA habla a cámara con el frasco a la altura del pecho, él al lado sonriendo (NO habla: su boca quieta). Hook EN SECO, la música entra a los ~7 s. B-roll: los dos mirando el frasco en el sillón, ella al espejo, abrochándose el jeans, despertando con energía, ingredientes, frasco en pedestal 3D. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.jpeg` + él `h (7).png` (adjuntar LOS DOS + `productoEmma.png`). Endcard: RECICLADA al editar.
+> Referencia `2306815480144603` (Lipo Metabolism Activator): pareja en la cocina, ELLA habla a cámara con el frasco a la altura del pecho, él al lado sonriendo (NO habla: su boca quieta). Hook EN SECO, la música entra a los ~7 s. B-roll: los dos mirando el frasco en el sillón, ella al espejo, abrochándose el jeans, despertando con energía, ingredientes, frasco en pedestal 3D. Avatar: ella `m (67).png` (adjuntar + `productoEmma.png`); él SIN avatar, descrito en el prompt (esposo mexicano de 46, bigote, camisa azul); sus b-roll adjuntan la MADRE generada. Endcard: RECICLADA al editar.
 
 ### ▸ Imagen **ParejaCocina** (madre) — la única del creativo
 
-`Nanobanana Pro:` `ugc, iphone shot. Mujer mexicana de 44 años, piel morena clara, cabello castaño ondulado, playera, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara; la abraza su esposo mexicano de 46, bigote, camisa azul. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.`
+`Nanobanana Pro:` `ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 44 años, playera, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara; la abraza su esposo mexicano de 46, bigote, camisa azul. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.`
 
 
 ▸ **a-roll: ParejaCocina**
@@ -605,7 +593,7 @@ A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING)
 
 > ⚠ 2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (20).jpeg, él h (7).png), misma ropa que en la cocina: ella playera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync.
 
-**▸ c3-P05-ESPEJO-LIVING · ella de pie frente al espejo de cuerpo entero del sala, sonriente y segura** (madre) — entra en [PRODUCTO 1/3]
+**▸ c3-P05-ESPEJO-LIVING · ella de pie frente al espejo de cuerpo entero de la sala, sonriente y segura** (madre) — entra en [PRODUCTO 1/3]
 
 > **estilo:** ACTING
 
@@ -621,7 +609,7 @@ A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING)
 
 > **estilo:** ACTING
 
-`Nanobanana Pro:` `ugc, iphone shot. Close-up manos de mujer de pie en el recámara sosteniendo el botón de un jeans todavía sin abrochar, sobre una playera blanca; no mira a cámara, sólo las manos en cuadro. no text.`
+`Nanobanana Pro:` `ugc, iphone shot. Close-up manos de mujer de pie en la recámara sosteniendo el botón de un jeans todavía sin abrochar, sobre una playera blanca; no mira a cámara, sólo las manos en cuadro. no text.`
 
 `Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) sostiene el botón del jeans, todavía sin abrochar; the left hand (frame right) sostiene el borde de la cintura del jeans. These are the only two objects: there is no frasco, cara and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The button slides easily into place and the hands smooth the waistband. No dialogue.`
 
@@ -848,11 +836,11 @@ Te llevas dos frascos por uno y el envío es gratis a todo México. Y si no te s
 
 ## 5 · de 4387458088184818 — Qué pasa adentro desde la primera cápsula (vocera + 3D)
 
-> Referencia `4387458088184818` (GLOV Berberine Complex): mujer 45-55 rubia a cámara (sala y recámara luminosos) que corta cada 2-3 s con 3D del tracto digestivo (intestino por dentro, bacterias, burbujas de gas) y escenas demostrativas (pantalón que cierra suelto, rechaza un plato pesado). Hook: split de perfil antes/después con conjunto deportivo gris. B-rolls cortados de la ref sin subtítulos: `Downloads/H79-EMMA/_referencias/_broll-4387/`. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.png`. Endcard: RECICLADA al editar.
+> Referencia `4387458088184818` (GLOV Berberine Complex): mujer 45-55 rubia a cámara (sala y recámara luminosos) que corta cada 2-3 s con 3D del tracto digestivo (intestino por dentro, bacterias, burbujas de gas) y escenas demostrativas (pantalón que cierra suelto, rechaza un plato pesado). Hook: split de perfil antes/después con conjunto deportivo gris. B-rolls cortados de la ref sin subtítulos: `Downloads/H79-EMMA/_referencias/_broll-4387/`. Avatar: `m (33).jpeg`; sus b-roll adjuntan la MADRE generada. Endcard: RECICLADA al editar.
 
 ### ▸ Imagen **VoceraLiving** (madre) — la única del creativo
 
-`Nanobanana Pro:` `ugc, iphone shot. Mujer mexicana de 50 años, piel morena clara, cabello castaño con luces miel a los hombros, suéter crema, sentada en una sala luminosa con plantas, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.`
+`Nanobanana Pro:` `ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, suéter crema, sentada en una sala luminosa con ventanal y plantas, plano medio, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.`
 
 
 ▸ **a-roll: VoceraLiving**
@@ -899,7 +887,7 @@ Te llevas dos frascos por uno y el envío es gratis a todo México. Y si no te s
 
 > 📎 **adjuntar:** m (41).jpeg
 
-`Nanobanana Pro:` `ugc, iphone shot. Mujer mexicana de 40 años de pie de perfil en el recámara, top deportivo gris y calza gris, panza inflada y hinchada, mira hacia abajo, no mira a cámara, agobiada y abatida. no text.`
+`Nanobanana Pro:` `ugc, iphone shot. Mujer mexicana de 40 años de pie de perfil en la recámara, top deportivo gris y calza gris, panza inflada y hinchada, mira hacia abajo, no mira a cámara, agobiada y abatida. no text.`
 
 `Veo 3.1:` `Handheld shot. She stands in profile and exhales slowly, shoulders dropping. No dialogue.`
 
@@ -911,7 +899,7 @@ Te llevas dos frascos por uno y el envío es gratis a todo México. Y si no te s
 
 > 📎 **adjuntar:** m (41).jpeg
 
-`Nanobanana Pro:` `ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 40 años de pie de perfil en el recámara, top y calza grises, panza chata, espalda derecha, no mira a cámara, aliviada. no text.`
+`Nanobanana Pro:` `ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 40 años de pie de perfil en la recámara, top y calza grises, panza chata, espalda derecha, no mira a cámara, aliviada. no text.`
 
 `Veo 3.1:` `Handheld shot. She stands in profile and inhales deeply, chest lifting. No dialogue.`
 
@@ -999,7 +987,7 @@ Te llevas dos frascos por uno y el envío es gratis a todo México. Y si no te s
 
 `Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tira de la cintura del jeans; the left hand (frame right) tira de la cintura del jeans. These are the only two objects: there is no frasco, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She pulls the loose waistband away from her belly, amazed. No dialogue.`
 
-> ⚠ 4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el sala). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.
+> ⚠ 4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 la sala). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.
 
 **▸ c5-P18-PLATO · La vocera aparta el plato pesado** (madre) — entra en [PRUEBA SOCIAL 2/3]
 
@@ -1023,7 +1011,7 @@ Te llevas dos frascos por uno y el envío es gratis a todo México. Y si no te s
 
 `Veo 3.1:` `Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) apoyada sobre la panza; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She presses her belly gently and sighs, still in profile. No dialogue.`
 
-> ⚠ 4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el sala del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.
+> ⚠ 4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es la sala del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.
 
 **▸ c5-P20b-DESPUES-VOCERA · Split resultado: después, la vocera de perfil** (madre) — entra en [PRUEBA SOCIAL 2/3]
 
@@ -1618,17 +1606,17 @@ Prueba Emma hoy, con envío a todo México. El link está abajo.
 
 ## 8 · de ref-aqo1l — Pódcast de dos amigas (falso pódcast, una amiga por bloque)
 
-> Referencia `ref-aqo1l` (GLOV Berberine Complex): falso pódcast, dos amigas en un estudio (pared de concreto, luces LED hexagonales, estantes iluminados, sillones rosa y beige, micrófonos con espuma rosa); plano frontal de Ana, tres cuartos de cada una y un split vertical de las dos a los ~16 s (se arma en EDICIÓN con los dos clips); sin b-roll. UNA amiga por bloque (cada bloque, una sola voz en cuadro): ANA conduce y sostiene el frasco Emma; SOFI repregunta. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.jpeg` · Sofi `m (11).jpg`. Endcard: RECICLADA al editar.
+> Referencia `ref-aqo1l` (GLOV Berberine Complex): falso pódcast, dos amigas en un estudio (pared de concreto, luces LED hexagonales, estantes iluminados, sillones rosa y beige, micrófonos con espuma rosa); plano frontal de Ana, tres cuartos de cada una y un split vertical de las dos a los ~16 s (se arma en EDICIÓN con los dos clips); sin b-roll. UNA amiga por bloque (cada bloque, una sola voz en cuadro): ANA conduce y sostiene el frasco Emma; SOFI repregunta. Avatares: Ana `m (24).png` · Sofi `m (66).png`. Endcard: RECICLADA al editar.
 
 
 ### ▸ Imagen **Ana** (madre)
 
-`Nanobanana Pro:` `ugc, podcast shot, plano frontal. Mujer mexicana de 40 años, piel morena clara, cabello castaño oscuro en coleta alta, aretes de aro dorados, conjunto verde bosque, sillón rosa, micrófono rosa delante, sostiene el frasco blanco de cápsulas Emma, entusiasmada. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.`
+`Nanobanana Pro:` `ugc, podcast shot, plano frontal. MISMA mujer de la foto adjunta, mexicana de 40 años, conjunto verde bosque, sentada en un sillón rosa, micrófono rosa delante, sostiene el frasco blanco de cápsulas Emma, mira a cámara, entusiasmada. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.`
 
 
 ### ▸ Imagen **Sofi** (madre)
 
-`Nanobanana Pro:` `ugc, podcast shot, plano medio. Mujer mexicana de 44 años, piel morena, cabello negro ondulado a los hombros, camisa verde olivo, sentada en un sillón beige, micrófono rosa delante, manos sobre las piernas, mira a su amiga, curiosa. no text.`
+`Nanobanana Pro:` `ugc, podcast shot, plano medio. MISMA mujer de la foto adjunta, mexicana de 44 años, camisa verde olivo, sentada en un sillón beige, micrófono rosa delante, manos sobre las piernas, mira a su amiga, curiosa. no text.`
 
 
 ▸ **a-roll: Ana**
