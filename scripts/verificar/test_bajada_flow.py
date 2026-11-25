@@ -133,6 +133,15 @@ with tempfile.TemporaryDirectory() as td:
     chk("5b. el mp4 de Flow en 1080p (sufijo _1080p) también es candidato", rc == 0 and not p3.exists() and (b / "ad5-B7.mp4").exists(),
         f"(rc {rc} · {out.strip()[:90]})")
 
+    # 5c. (25-11, Leandro: H79 bajó Woman_talking_about_product_relief_3b63a1c7_4K.mp4 por error) un mp4 en 4K = clic
+    # equivocado en el submenú («4K Reescalado · 50 créditos» en vez de «1080p Reescalado») → NO se mueve, exit 3 y lo dice
+    p4 = flow_mp4(dl, "Woman_talking_about_product_relief_3b63a1c7_4K.mp4")
+    rc, out = correr(["HTEST", "ad5", "B8", "--dia", dia, "--espera", "0.4"])
+    chk("5c. un mp4 en 4K → exit 3, no lo mueve y avisa «4K»", rc == 3 and p4.exists() and not (b / "ad5-B8.mp4").exists()
+        and "4K" in out, f"(rc {rc} · {out.strip()[:120]})")
+    p4.unlink(missing_ok=True)
+    (b / "ad5-B8.mp4").unlink(missing_ok=True)
+
     # 6. demasiados candidatos → exit 2 sin mover
     antes = todos(dl)
     raros = [flow_mp4(dl, f"Stray_clip_{i}{i}{i}{i}abcd.mp4") for i in range(4)]

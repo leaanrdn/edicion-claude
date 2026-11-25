@@ -33,6 +33,7 @@ from cupos_flow import carpeta_flow  # noqa: E402
 
 # (22-11) la bajada «1080p» de la Flow nueva agrega `_1080p` (medido: Man_describing_gout_pain_4556f33d_1080p.mp4); 4K, `_4k`/`_2160p`
 FLOW_MP4 = re.compile(r"^\w[\w\-'…]*_[0-9a-f]{8}(_(\d{3,4}p|4k))?\.mp4$", re.I)
+EN_4K = re.compile(r"_(4k|2160p)\.mp4$", re.I)   # 25-11: bajada equivocada (exit 3, no se mueve)
 VENTANA_S = 300
 ESTABLE_S = 1.0
 SOBRA = 2                     # candidatos de más tolerados: la descarga siguiente ya en curso (un par de a-roll)
@@ -120,6 +121,14 @@ def main(argv=None):
             print(f"✗ no bajó en {a.espera:g} s: {pieza} {a.bloque} ×{a.n} · en Downloads: {hay}")
             return 1
         time.sleep(0.25)
+
+    # (25-11, Leandro) la bajada es la «1080p Reescalado»; el 4K TAMBIÉN dice «Reescalado» («4K Reescalado · 50
+    # créditos») y en H79 se bajó uno por error. Un mp4 en 4K no se mueve: se avisa y se re-baja la 1080p.
+    malos = [p for _, p, _ in mios if EN_4K.search(p.name)]
+    if malos:
+        print(f"⛔ bajó en 4K (error: la bajada es «1080p Reescalado», nunca «4K Reescalado · 50 créditos»): "
+              f"{', '.join(p.name for p in malos)} → NO lo muevo; avisá a Leandro (¿cobró?) y re-bajá en 1080p")
+        return 3
 
     dest = fl / f"bajadas-{a.dia}" / sub
     dest.mkdir(parents=True, exist_ok=True)

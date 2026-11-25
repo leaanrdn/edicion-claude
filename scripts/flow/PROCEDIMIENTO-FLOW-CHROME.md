@@ -209,14 +209,19 @@ abrir la tarjeta → zoom al prompt (panel derecho, `[1360,300,1554,560]`; en a-
 «Descargar contenido multimedia» (1326,23) → **«1080p Resolución mejorada»** (es-419 «1080p Reescalado»; ⛔ Leandro 22-11:
 1080p SIEMPRE, antes 720p). Flow la REESCALA: aviso «Mejorando la resolución del vídeo…» y ~42 s después baja
 `<Título>_<8 hex>_1080p.mp4` (Veo 3.1 - Lite [Lower Priority] = 0 créditos). **Omni = «· 2 créditos» AUTORIZADOS** (Leandro
-22-11 18:15); cualquier otro costo en la 1080p (o un Veo que cobre) → no se pide, se avisa. Nunca 4K. 1080p gris, ausente o
+22-11 18:15); cualquier otro costo en la 1080p (o un Veo que cobre) → no se pide, se avisa. **⛔⛔ Nunca 4K (25-11,
+Leandro: en H79 se bajó `…_4K.mp4` por error): «Reescalado» / «Resolución mejorada» NO identifican la 1080p, el 4K dice
+lo MISMO («4K Reescalado · 50 créditos»). Se clica el renglón cuyo texto EMPIEZA con «1080p» (zoom y leerlo; nunca
+por coordenada ni `find "Reescalado"`); si el renglón dice «4K» → no. Lo único que se le pregunta a Leandro es un costo
+en la 1080p; el 4K no es opción y no se pregunta por su costo. `bajada_flow.py` frena un `_4K.mp4` (exit 3).** 1080p gris, ausente o
 con otro costo → NO se baja la 720p en silencio: se avisa a Leandro → `bajada_flow.py` (espera hasta 180 s, mueve y anota; 12-11). Siguiente tarjeta = la miniatura a la derecha de la actual en la tira de arriba
 (x≈660–900, y=23), sin volver a la grilla. Destinos: a-roll `bajadas-*/aroll/ad<N>-b<K>-<j>.mp4` (j = 1, 2…;
 `desempacar_aroll.py` los agrupa por K igual que un zip) · b-roll `bajadas-*/broll/ad<N>-B<K>.mp4`.
 
 **Método por tarjeta (consolidado 12-11 de los briefs de H73/H29, guardados en `_viejos/brief-flow-h*-descargas*-1111.md`):**
-- Coordenadas que cambian con la pantalla: ⬇ (1326–1338, 23) · la 1080p = el renglón DEBAJO de «720p · Tamaño original»
-  (1345–1357, 88–90; 22-11: SIN MEDIR la y exacta de la 1080p → zoom y leer el texto antes del clic). Confirmalas
+- Coordenadas que cambian con la pantalla: ⬇ (1326–1338, 23) · la 1080p = el renglón INMEDIATAMENTE debajo de «720p ·
+  Tamaño original» y ARRIBA del 4K (orden: 270p GIF · 720p · **1080p** · 4K; 22-11: SIN MEDIR la y exacta → zoom y leer
+  que el renglón empiece con «1080p» antes del clic; el último renglón del menú es el 4K, nunca ese). Confirmalas
   con zoom `[1316, 40, 1436, 180]` la primera vez. Nunca ♥, compartir, 🗑, «Ocultar historial», «Listo», el composer ni la línea de tiempo.
 - **La grilla «Vídeos» NO se actualiza sola** con lo que generan las otras pestañas: `navigate` a
   `https://flow.google.com/project/909da10e-2bbb-4588-99c0-b3ee45161f45` en TU pestaña y volvé a «Vídeos» (nada de F5).

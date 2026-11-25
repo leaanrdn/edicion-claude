@@ -72,11 +72,19 @@ def temp_viejos(dias=2):
     return out
 
 
+# (25-11, Leandro «recupera lo posible») modelos HF de programas que viven FUERA del repo: ningún .py de acá los nombra,
+# pero están en uso. 24-11 19:3x `--aplicar hf-sin-uso` borró la caché de RVC (C:/Users/user/code/RVC-WebUI).
+# Test: scripts/verificar/test_liberar_hf.py
+HF_FUERA_DEL_REPO = (
+    "lj1995--VoiceConversionWebUI",   # RVC (voz «fede», FORMATOS-13): hubert_base, rmvpe, pretrained_v2, mute
+)
+
+
 def hf_sin_uso():
     hub = Path.home() / ".cache" / "huggingface" / "hub"
     if not hub.exists():
         return []
-    codigo = ""
+    codigo = "\n".join(HF_FUERA_DEL_REPO) + "\n"
     for f in (RAIZ / "scripts").rglob("*.py"):
         try:
             codigo += f.read_text(encoding="utf-8", errors="ignore")

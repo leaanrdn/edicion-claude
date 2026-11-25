@@ -126,122 +126,12 @@
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
   "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052",
   "c:\\users\\user\\downloads\\final claude\\chiara": "41ae9d2b1a0ec3f519dbb58d3b5db5851f2babe7",
-  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "40c4040839a3c4a02a0b86f51b63c60dd1f19c3a"
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "df7c21d47a403d9615c39f139a6a668c54bb8b4c",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-produccion.json": "fe13af9d33b4148e1538edff7f631c09e43ced5b",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "07-11 17:52",
-   "receta": "produccion",
-   "fuente": "_pdf-h72-produccion.json",
-   "seg": 5,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
-  },
-  {
-   "t": "07-11 18:01",
-   "receta": "config",
-   "fuente": "_pdf-h70-h73-falta.json",
-   "seg": 1,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
-  },
-  {
-   "t": "07-11 18:01",
-   "receta": "produccion",
-   "fuente": "_pdf-h72-produccion.json",
-   "seg": 5,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H72-PRODUCCION.pdf"
-  },
-  {
-   "t": "07-11 18:01",
-   "receta": "produccion",
-   "fuente": "_pdf-h73-produccion.json",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H73-PRODUCCION.pdf"
-  },
-  {
-   "t": "07-11 18:48",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AROLL-TODOS.md",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AROLL-TODOS.pdf"
-  },
-  {
-   "t": "07-11 20:59",
-   "receta": "config",
-   "fuente": "_pdf-h70-10s-omni.json",
-   "seg": 0,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
-  },
-  {
-   "t": "07-11 21:02",
-   "receta": "config",
-   "fuente": "_pdf-h70-10s-omni.json",
-   "seg": 0,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
-  },
-  {
-   "t": "07-11 21:17",
-   "receta": "config",
-   "fuente": "_pdf-h70-10s-omni.json",
-   "seg": 0,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
-  },
-  {
-   "t": "07-11 21:18",
-   "receta": "config",
-   "fuente": "_pdf-h70-10s-omni.json",
-   "seg": 0,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-10S-OMNI.pdf"
-  },
-  {
-   "t": "10-11 15:29",
-   "receta": "informe",
-   "fuente": "MENTRA-H70-H73-AROLL.md",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-AROLL.pdf"
-  },
-  {
-   "t": "10-11 15:29",
-   "receta": "config",
-   "fuente": "_pdf-h70-h73-falta.json",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-H73-PRODUCCION-FALTA.pdf"
-  },
-  {
-   "t": "10-11 15:29",
-   "receta": "produccion",
-   "fuente": "_pdf-h70-produccion.json",
-   "seg": 5,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H70-PRODUCCION.pdf"
-  },
-  {
-   "t": "11-11 21:10",
-   "receta": "foco-renovada",
-   "fuente": "_viejos",
-   "seg": 5141,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\_viejos\\FOCO-_viejos.pdf"
-  },
-  {
-   "t": "12-11 13:32",
-   "receta": "produccion",
-   "fuente": "_pdf-h74-produccion.json",
-   "seg": 1,
-   "ok": false,
-   "fallo": "qa_reno"
-  },
   {
    "t": "12-11 13:33",
    "receta": "produccion",
@@ -609,6 +499,118 @@
    "seg": 1098,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "25-11 14:59",
+   "receta": "config",
+   "fuente": "_pdf-h79-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 15:06",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 15:06",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 15:11",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 0,
+   "ok": false,
+   "fallo": "pdf_auditoria"
+  },
+  {
+   "t": "25-11 15:12",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-FALTA-GENERAR.pdf"
+  },
+  {
+   "t": "25-11 15:12",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-FALTA-GENERAR.pdf"
+  },
+  {
+   "t": "25-11 15:22",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-FALTA-GENERAR.pdf"
+  },
+  {
+   "t": "25-11 15:22",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 15:23",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-FALTA-GENERAR.pdf"
+  },
+  {
+   "t": "25-11 15:23",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-produccion.json",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 15:48",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-produccion.json",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 15:48",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-FALTA-GENERAR.pdf"
+  },
+  {
+   "t": "25-11 16:04",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-falta.json",
+   "seg": 1,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-FALTA-GENERAR.pdf"
+  },
+  {
+   "t": "25-11 16:04",
+   "receta": "config",
+   "fuente": "_pdf-h79-mx-produccion.json",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
   }
  ],
  "recetas": [
