@@ -1,0 +1,7 @@
+{"fecha": "25-11", "quien": "Leandro", "cita": "nunca tardar mas de 5minutos por acción al estar en google flow; OBLIGATORIO, RECUERDALO SIEMPRE.",
+ "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+ "reglas_seccion": "## ⛔⛔⛔ 25-11: en Google Flow NINGUNA acción tarda más de 5 minutos",
+ "reglas_texto": "⛔⛔⛔ (25-11 00:39, Leandro: «nunca tardar mas de 5minutos por acción al estar en google flow; OBLIGATORIO, RECUERDALO SIEMPRE.») Toda acción en Google Flow (Cola Flow o Claude in Chrome: generar un ítem, bajarlo, destrabar la cola, elegir, recargar) tiene un TOPE de 5 min. A los 5 min sin resultado NO se sigue esperando: se corta y se toma la salida (reintentar / F5 + recargar la cola / saltear y seguir con el resto / reenviar con otro prompt) y se le avisa a Leandro en una línea. Esperas en segundo plano y monitores: tope 5 min, nunca un `until` sin tope. Vale para TODAS las tandas.",
+ "resumen": "en Google Flow ninguna acción pasa de 5 min: a los 5 min se corta y se toma la salida (25-11)",
+ "skills": ["prompteo", "renovacion"],
+ "recordatorio": "Google Flow: tope 5 min por acción; a los 5 min se corta y se toma la salida"}

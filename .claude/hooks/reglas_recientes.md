@@ -9,10 +9,6 @@
 - (AJUSTADO 24-10: el tono va en el b-roll o pausa justo DESPUÉS de la palabra; a-roll = insert SIN tono) (18-10) Hooks FOUNDER (18-10): donde se DICE «pitido/zumbido en el oído» → b-roll = tono tinnitus «que pasa» sólo en ese b-roll · a-roll = INSERT claro del oído (generado por Leandro), el sub NO se mueve. reglas/FOUNDER-GRABACION-REAL.md
 - (PISADO 24-10 → hasta 2 acentos si uno domina, ver reglas/SUBS-CARTELES-OVERLAYS.md § PALETA) (20-10) (20-10 tarde) UN color de acento por video, CARTEL INCLUIDO (pisa «el cartel no cuenta») · k-bold = tamaño del sub estándar, siempre → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (PISADO 24-10 → CHICO sólo con capa gráfica densa y declarado, reglas/SUBS-CARTELES-OVERLAYS.md § Subtítulo) (22-10) (22-10) Sub de UNA palabra por encuadre (estilo palabra) = SÓLO GRANDE, nunca CHICO, FOUNDER y cualquier otro (ROJO en subs.py y armar_job.py) (Leandro 22-10 noche).
-- (30-10) 30-10: FOUNDER = 2 de 6 hooks por renovada ENTEROS en pip/croma (1 CROMA centro sobre 3D + 1 PIP esquina; pip ≠ croma), sin a-roll full; diversifican b-rolls + esquina; cartel igual → FOUNDER-GRABACION-REAL § 5.
-- (30-10) 30-10: PDF de prompts de Flow = cada clip con su ORACIÓN del hook y el tramo en DORADO (solo, `prompts_md_a_pdf.py` → `oracion_por_clip.py`; la cita «…» de la tabla tiene que ser literal) → PROMPTS-E-IMAGENES § prompts COPIABLES.
-- (30-10) 30-10 ⛔⛔⛔: ANCLAS VARIADAS — b-rolls de la renovada NO anclados una y otra vez a «zumbido/pitido en el oído»; cada clip a lo distintivo del hook (promesa/beneficio/acción/edad/objeto); ≤1 al síntoma por renovada (aviso de `oracion_por_clip.py`) → BROLL § Posición del b-roll.
-- (30-10) 30-10: cada renovada = 1 video con 2 INSERTS DE VIDEO DETRÁS DE LA CABEZA a la vez (a-roll full, uno a cada lado, la cabeza pisa apenas el borde, sin bloquear) → FOUNDER-GRABACION-REAL § 5.
 - (31-10) 31-10 ⛔⛔: texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva), ni una palabra; «1 renglón» = como se VE (gate `eventual_serif_un_renglon`) → SUBS § TEXTO EVENTUAL SIN BORDE.
 - (31-10) Agentes `editor`: MÁXIMO 2 a la vez (31-10, pisa el «3»; medido: 2 rinde igual que 3 con la mitad de cuelgues) · commit de RAM < 85 % antes de lanzar otro → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes
 - (31-10) Prompts: NUNCA «Static camera» (31-10; persona → «Handheld shot.», 3D → «Push in.») → reglas/PROMPTS-E-IMAGENES.md
@@ -70,7 +66,6 @@
 - (04-11) 04-11 Cola Flow: límite diario de un modelo de imagen → otro Nano Banana y sigue (a implementar en la 0.7.2) → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 b Cola Flow (0.7.2): fallo pasajero reintenta 10 veces; actividad inusual/límite general = aviso + reintentos cortos + enfriar 5 min ×3 → pausa; sin rotar cuenta → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 c Cola Flow (0.7.2): límite = CUPOS (cada generación nuestra que termina libera 1 cupo; un envío ×3 ocupa 3); reloj sólo sin nada nuestro en curso → reglas/BLOQUES-Y-GENERACION.md.
-- (04-11) 04-11 d Cola Flow: cuenta Ultra → «Veo 3.1 - Lite [Lower Priority]» (0 créditos) PRIMERO; cuentas gratis no lo tienen → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 e Cola Flow (0.7.2): límite de uso que persiste → otra cuenta gratis (en la Ultra no) → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 f Cola Flow (0.7.2): un proyecto por marca y cuenta («MentraLabs»): existe → entra; no → lo crea una vez → reglas/BLOQUES-Y-GENERACION.md.
 - (05-11) 05-11 a Cola Flow: diferencia con la Flow real → arreglarla YA hasta que ande sola (maqueta + prueba + reinstalar) → reglas/BLOQUES-Y-GENERACION.md.
@@ -98,9 +93,7 @@
 - (10-11) Flow 10-11: cada envío con `bitacora_flow.py <T> pegar …` + ctrl+V (no `type`), LISTO/AVISO anotados; `tiempos_flow.py <T>` al cerrar cada tanda de envíos.
 - (10-11) 10-11: texto de VO para ElevenLabs → SIEMPRE con duración aprox. (`scripts/verificar/duracion_vo.py <doc> --escribir`).
 - (10-11) 10-11: pizarra faceless = A-ROLL con la voz de Veo; jamás pedir su VO en ElevenLabs.
-- (10-11) 10-11: pizarra faceless en Flow → Omni 10 s ×1 (el más barato).
 - (10-11) 10-11: cartel que no entra (cartel_caracteres) → reescribirlo lo más parecido posible, nunca pedir OK del rojo ni 4 renglones.
-- (10-11) Flow 10-11 noche: videos en RÁFAGAS por cupo (≤8 en curso ×2 · ≤6 ×1; se manda al liberarse uno) y cada ~15 videos `esperar 35 50`; imágenes sin pausa. Freno ante el 1.er aviso, igual.
 - (10-11) Flow 10-11: «No se pudo generar el audio» → ⚙ → «Generar videos sin sonido» ON y reintentar (b-roll mudo); antes de a-roll, verificar que esté OFF.
 - (10-11) SUB CON FONDO BLANCO/NEGRO = 1 sola pieza por renovada (Leandro 10-11); las demás otro estilo → reglas/SUBS-CARTELES-OVERLAYS.md
 - (10-11) ROJO/DUDA DE EDICIÓN → NO preguntarle a Leandro (10-11): MUESTRA igual, decide el coordinador (arregla o acepta con nota «criterio Claude 10-11») y 1 línea con link → reglas/SISTEMA-Y-PROTOCOLO.md § Rojos
@@ -116,9 +109,8 @@
 - (12-11) Expresiones: «tono tranquilo» fijo; sólo una RÉPLICA cuya ref susurra/grita cambia «tono» por ese registro, en toda la pieza (`direccion_voz`) → reglas/BLOQUES-Y-GENERACION.md.
 - (12-11) Flow 12-11 (Leandro): el aviso sale por SATURACIÓN de creación, no por el tipeo ni la herramienta; el ritmo NO lo evita (corrección 12-11); freno al 1.er aviso igual.
 - (12-11) Flow 12-11 (Leandro «si»): «Cola Flow nunca» LEVANTADO → vuelve como programa de clics y bajadas; hasta que esté al día y probada, se sigue con Claude in Chrome.
-- (12-11) 12-11 (Leandro): video en Flow = SIEMPRE Veo 3.1 Lite [Lower Priority] (0 créditos), Cola Flow y pruebas incluidas; sin LP o costo ≠ 0 → pausa, nunca otro modelo (pizarra faceless: Omni 10 s ×1 sigue hasta que Leandro diga).
+- (12-11) 12-11 (Leandro): video en Flow = SIEMPRE Veo 3.1 Lite [Lower Priority] (0 créditos), Cola Flow y pruebas incluidas; sin LP o costo ≠ 0 → pausa, nunca otro modelo (24-11: pizarra incluida, Lite para TODO).
 - (12-11) 12-11 (Leandro): el ritmo NO evita el aviso de Flow (ni cupos, ni ráfagas, ni pausas): nunca presentarlo como prevención. Los cupos del 10-11 siguen como regla de cuántos van en curso; freno al 1.er aviso igual.
-- (13-11) 13-11 (Leandro): pizarra faceless SIEMPRE Omni 10 s ×1 (excepción fija a «video = sólo Lite LP»), también en Cola Flow.
 - (13-11) 13-11 (Leandro): prompt que nombra Mentra → productoMentra.png adjunto SIEMPRE, también en copias/derivadas, en Cola Flow y Claude in Chrome (reglas/BLOQUES-Y-GENERACION.md § 13-11).
 - (13-11) 13-11 Cola Flow: memoria de la caja de prompt — mismo envío = sin abrir ajustes; revisión completa sólo tras F5/mano/aviso o si el botón cerrado no coincide (amplía 03-11 f).
 - (14-11) 14-11 NÚMEROS: el sub va en cifra solo (numeros_es.py, una regla para subs.py y los controles). Nunca un fix que pase «34»→«treinta y cuatro» o «2x1»→«dos por uno».
@@ -178,3 +170,5 @@
 - (24-11) Flow: Veo 3.1 Lite estándar para TODO; ≤3 videos/≤4 imágenes a la vez; se sigue mientras baja → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)
 - (24-11) réplica: el subtítulo copia el color de su referencia → `reglas/SUBS-CARTELES-OVERLAYS.md` § PALETA del video: tipografías y color de los textos (23-10)
 - (24-11) SIN controles también al corregir y entregar; gates del cierre = alarmas opcionales; qa_reno/fonemas siguen → `reglas/SISTEMA-Y-PROTOCOLO.md` § ⛔⛔⛔ SIN CONTROLES al editar, corregir y entregar (24-11)
+- (25-11) Google Flow: tope 5 min por acción; a los 5 min se corta y se toma la salida → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ 25-11: en Google Flow NINGUNA acción tarda más de 5 minutos
+- (25-11) Config de generación: puede variar (no siempre) por pedido de Leandro; estándar = Veo Lite para todo, pizarra incluida; nada fijo por formato → reglas/BLOQUE… → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)

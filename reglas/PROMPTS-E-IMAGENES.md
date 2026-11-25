@@ -222,20 +222,6 @@
   quedó apagado (`GATE_NOCHE = False`). Sigue: puertas adentro, sin calle. Lo de abajo queda como
   historia (por qué existía: imagen oscura = ruido y cara mal iluminada → si va de noche, declarar
   una fuente de luz que ilumine la cara: velador, pantalla del celular, luz de pasillo).
-- ~~**⛔ NINGUNA ESCENA SE AMBIENTA DE NOCHE**~~ (Leandro, 2026-08-18 — *«prohibido guiones en la
-  noche»*; QUITADA 08-10). Valía para el a-roll y para todo b-roll de escena real: fuera el dormitorio de noche,
-  la cocina de madrugada, la mesa de luz con velador, «a oscuras». **Lo nocturno se CUENTA, no se
-  filma** — el avatar habla desde el DESPUÉS y describe lo que le pasaba de noche; el guión no
-  cambia una palabra, cambia la luz. Una escena oscura da imagen sucia, ruidosa y con la cara mal
-  iluminada, que es lo contrario del UGC que funciona, y encima obliga a fabricar un momento que
-  ninguna pieza necesita.
-  ⚠ **El 3D queda EXENTO**: *«penumbra y dorado»* es el estilo **3D CINEMATIC GOLDEN** (un render
-  sobre fondo oscuro), no una escena nocturna — marcarlo rompería uno de los cuatro estilos de
-  b-roll. La distinción es **escena vs. render**, no «oscuro vs. claro».
-  Lo corta `qa_prompts_imagen.py`; al darlo de alta marcó 1-2 prompts por tanda en R40, R42, R43,
-  R44 y el c8 de R45 (dormitorio de noche → **de día**). ⚠ El **c9 de R45 ya está filmado** con el
-  escritorio de noche: si la regla aplica hacia atrás hay que regenerarlo entero.
-  Memoria `prohibido-escenas-de-noche`.
 - **B-roll de PRODUCTO: CLOSE-UP siempre** (2026-08-09) — el frasco **llena el cuadro** y es
   lo único en foco. Nunca «plano medio corto»: el inserto existe para que se VEA el producto.
   Ojo con el orden del prompt: si arranca describiendo la mesa, el `close-up` de la cola no
@@ -637,8 +623,6 @@ De cada plano de la referencia con una PERSONA, el prompt de imagen dice (y el a
 ⛔ (12-10, Leandro, R75 ad3/ad4: «no pongas texto» → «en los b-rolls nunca promptear texto en pantalla o subtitulos. forman parte del proceso de edición») Ningún prompt de B-ROLL (Nanobanana ni Veo) pide texto en pantalla, carteles, rótulos ni subtítulos: el texto y los subs se ponen en EDICIÓN. Un cartel/placa/sello de la referencia va como NOTA DE EDICIÓN en la fila del plano, nunca dentro del prompt. (El «no text.» de cierre sigue igual; con producto Mentra en cuadro, sin «no text.».) ✅ Gate `_broll_pide_texto` en `qa_prompts_imagen` (corre en `qa_reno`; `TEXTO EN B-ROLL DECLARADO:` lo salta). (Leandro 12-10: «en los b-rolls nunca promptear texto en pantalla o subtitulos. forman parte del proceso de edición»)
 
 ⛔ **El b-roll NO va «en la casa» por defecto: el LUGAR y el ENFOQUE salen de la REFERENCIA** (Leandro 15-10, R75 c4: «no siempre tiene que ser en la casa los b-rolls. creo que los videos de referencia tienen otro enfoque»). R75 c3/c4 replican t10/t11 (POV del dueño en su depósito/taller, mesa de acero, bandejas de frascos) y el doc metió b-roll de hogar (frasco junto a la ventana, estante, hojas sobre madera, mujer en la cama). Antes de escribir cada b-roll: ¿qué muestra la referencia en ese plano y DÓNDE (taller, depósito, producción, exterior, 3D, producto en la mesa de trabajo)? Si la referencia no está en una casa, el b-roll tampoco; si el plano de la ref no existe (guión más largo), el b-roll nuevo sigue el mismo mundo que la ref. Es parte de «réplica = PLANO A PLANO con su ESTILO». (Leandro 15-10: «no siempre tiene que ser en la casa los b-rolls. creo que los videos de referencia tienen otro enfoque.»)
-
-~~(16-10)~~ ⛔ **ANULADA el 17-10 por la de abajo** (los objetos también pueden ir en 3D) — queda como historial: (16-10, Leandro, H30) «RENDER 3D» SÓLO para lo que pasa ADENTRO del organismo (cóclea, células ciliadas, nervio, capilares, la gota bajo la lengua, el corte del oído): lo que no se puede filmar. Un OBJETO físico ya conocido (frasco Mentra, reloj, ecualizador, hoja de ginkgo, copas, un vidrio, una oreja de afuera) NO va en render 3d: va REAL («ugc, iphone shot.», foto de producto realista). Si se quiere un look distinto del real, se CAMBIA LA REPRESENTACIÓN: radiografía (rayos X), mapa de calor / cámara térmica, resonancia, osciloscopio o pantalla de un equipo. Vale para rehooks, FOUNDER y docs de b-roll (la «lluvia de ideas» del 16-10 proponía 3D de objetos: corregido). (Leandro 16-10: «no me gusta que pongas render 3d pero de objetos físicos realistas/tangibles/ya conocidos. no es lo mismo un render 3d de representaciones de cosas dentro del organismo q cosas que ya conocemos y no es necesario hacerles 3d render. tal vez un cambio de representación como por ejemplo una vez me trajiste un xray raro de persona, o mapa de calor de algo o no se.»)
 
 (17-10, Leandro, H40 cuerpo) ⛔ PISA la del 16-10 («render 3d SÓLO adentro del organismo»). RENDER 3D, en cualquier tanda: (1) MUCHO de ADENTRO del cuerpo (cóclea, células ciliadas, nervio, capilares, cerebro, la gota bajo la lengua): lo que se puede contar desde adentro del oído se cuenta desde adentro (el ruido blanco que tapa la onda, el volumen que entra desde afuera, la pastilla que apaga el cerebro y no el oído); (2) de lo NO TANGIBLE (el zumbido, el ruido, el silencio, el sueño, la calma, el tiempo), o transmitirlo con TEXTURA / MATERIAL (el pitido como un hilo de metal que vibra, el ruido blanco como estática o arena, el silencio como terciopelo); (3) un OBJETO conocido (parlante, audífono, blíster, sobre…) TAMBIÉN puede ir en 3D. En un cuerpo con b-roll generado, la MAYORÍA de los clips va en 3D. El frasco Mentra sigue con su foto de producto como referencia (sin «no text.»). Vale para rehooks, FOUNDER y docs de b-roll. (Leandro 17-10: «los del cuerpo que sean bastante 3d render porfavor · (elige «cambiar la regla») · pero que haya mucho de 3d adentro del cuerpo · y de cosas no tangibles o transmitirlas con textura»)
 

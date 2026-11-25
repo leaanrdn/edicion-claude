@@ -7,794 +7,132 @@
 
 | capa | unidades | duplicada | sin motivo | sin prioridad | marcada pisada |
 |---|---|---|---|---|---|
-| CLAUDE.md | 58 | 4 | 45 | 45 | 1 |
-| reglas/ | 1494 | 288 | 1009 | 1176 | 137 |
-| asentadas(json) | 201 | 189 | 130 | 132 | 14 |
-| recordatorio | 657 | 85 | 607 | 609 | 18 |
-| memoria | 634 | 30 | 112 | 496 | 75 |
-| skills | 839 | 237 | 640 | 753 | 30 |
-| **TOTAL** | **3883** | **833** | **2543** | **3211** | **275** |
+| CLAUDE.md | 57 | 1 | 45 | 47 | 1 |
+| reglas/ | 1446 | 16 | 979 | 1149 | 103 |
+| asentadas(json) | 6 | 6 | 6 | 1 | 2 |
+| recordatorio | 176 | 15 | 159 | 163 | 9 |
+| memoria | 581 | 1 | 105 | 462 | 57 |
+| skills | 105 | 27 | 83 | 98 | 6 |
+| **TOTAL** | **2371** | **66** | **1377** | **1920** | **178** |
 
 ## Tamaños (KB)
 
 | capa | KB |
 |---|---|
-| CLAUDE.md | 20.5 |
-| reglas/ | 1096.3 |
-| IMPREVISTOS.md | 1660.3 |
-| recordatorio | 122.2 |
-| memoria | 1839.3 |
-| MEMORY.md | 22.3 |
-| skills (SKILL.md) | 1270.1 |
+| CLAUDE.md | 18.6 |
+| reglas/ | 1058.5 |
+| IMPREVISTOS.md | 1660.8 |
+| recordatorio | 35.1 |
+| memoria | 1631.2 |
+| MEMORY.md | 10.2 |
+| skills (SKILL.md) | 926.6 |
 
-## PISADAS VIVAS candidatas (31) — la nueva dice «pisa», la vieja parecida no está marcada
+## PISADAS VIVAS candidatas (5) — la nueva dice «pisa», la vieja parecida no está marcada
 
 | jac | nueva (fecha · lugar) | vieja que sigue viva (fecha · lugar) |
 |---|---|---|
-| 0.75 | 22-10 · `SUBS-CARTELES-OVERLAYS.md:688` — ⚠ 22-10: para el CARTEL lo pisa § CARTEL por caracteres (75 % del ancho); el piso = sub sigue para texto eventual, núme… | 21-10 · `2026-10-21-ningun-texto-menor-que-sub.json` — (21-10) ⛔⛔ (21-10, Leandro, todos los videos) JAMÁS un texto en pantalla (cartel, número, placa, texto eventual, preset… |
-| 0.47 | 20-10 · `FOUNDER-GRABACION-REAL.md:325` — ⚠ (PISADO 20-10: ahora como mucho TRES estilos por hook → § Arranque con B-ROLL, párrafo 20-10 «PISA dos topes»; la par… | 10-10 · `SKILL.md#correcciones-206` — - **10-10** (Leandro: «recuerda que sea una unica canción. y por hook, no más de 2 distintos estilos visuales(a-roll+b-… |
-| 0.42 | 18-10 · `FOUNDER-GRABACION-REAL.md:211` — ⛔ LETRA PISADA 18-10 (Leandro: no Poppins ExtraBold → la REAL del ad6 de URGENTE; ver § Textos en pantalla) · ⛔ (15-10,… | 15-10 · `SKILL.md#correcciones-171` — - **15-10** (Leandro: «no me gusta el texto (no subtitulo) final. el cuerpo debe tener los textos esos que pones de vez… |
-| 0.38 | 22-11 · `SISTEMA-Y-PROTOCOLO.md:874` — ⛔⛔ **22-11 (Leandro, PERMANENTE; pisa el `xhigh` del 26-10 y el `MAX` de visuales del 28-10): TODO agente HERRAMIENTA =… | 28-10 · `reglas_recientes.md:462` — - (28-10) 28-10: animaciones/visuales con CÓDIGO (placas, íconos, flechas, Remotion) = agente Opus 5.5 MAX (`herramient… |
-| 0.38 | 29-10 · `FILOSOFIA-EDICION-RENOVADAS.md:64` — - Un solo estilo de b-roll por video: vale, pero nunca en TODOS los videos de la renovada; estilos e ideas distintos en… | 20-10 · `2026-10-20-impacto-en-lista-cerrada.json` — (20-10) (20-10, Leandro, H59/H60 — AMPLÍA la LISTA CERRADA) IMPACTO entra PARA SIEMPRE a la lista cerrada de estilos de… |
-| 0.37 | 26-10 · `flow-sin-conexion-automatica.md` — "Google Flow — ninguna conexión automática salvo la extensión propia «Cola Flow» (26-10) (perfil borrado, scripts .off)… | 08-10 · `SISTEMA-Y-PROTOCOLO.md:640` — - ⛔⛔ **Google Flow: NINGUNA conexión automática** (Leandro 08-10: Google le marcó «actividad sospechosa/inusual»; «elim… |
-| 0.37 | 29-10 · `FILOSOFIA-EDICION-RENOVADAS.md:64` — - Un solo estilo de b-roll por video: vale, pero nunca en TODOS los videos de la renovada; estilos e ideas distintos en… | 20-10 · `PROMPTS-E-IMAGENES.md:716` — (20-10, Leandro, H59/H60 — AMPLÍA la LISTA CERRADA) IMPACTO entra PARA SIEMPRE a la lista cerrada de estilos de b-roll … |
-| 0.36 | 24-10 · `SUBS-CARTELES-OVERLAYS.md:775` — ⛔⛔ (24-10, Leandro, §15b H62) PALABRA POR ENCUADRE: sigue GRANDE por default; el CHICO se permite SÓLO cuando hay una C… | 22-10 · `SKILL.md#correcciones-96` — - **22-10** (Leandro: «LOS SUBTITULOS CUANDO ES UNA SOLA PALABRA A LA VEZ (NO 2 RENGLONES, NI UN SOLO RENGLON CON MAS D… |
-| 0.36 | 24-10 · `SUBS-CARTELES-OVERLAYS.md:775` — ⛔⛔ (24-10, Leandro, §15b H62) PALABRA POR ENCUADRE: sigue GRANDE por default; el CHICO se permite SÓLO cuando hay una C… | 22-10 · `SKILL.md#correcciones-16` — - **22-10** (Leandro: «LOS SUBTITULOS CUANDO ES UNA SOLA PALABRA A LA VEZ (NO 2 RENGLONES, NI UN SOLO RENGLON CON MAS D… |
-| 0.35 | 12-11 · `SKILL.md#correcciones-27` — - **12-11** (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)») — 12-11 (Leandro) VIDEO en Flow =… | 27-10 · `reglas_recientes.md:451` — - (27-10) 27-10 14:25 Cola Flow: video SIEMPRE Veo 3.1 - Lite [Lower Priority], nunca otro modelo ni de respaldo (sin c… |
-| 0.35 | 12-11 · `12-11-direccion-voz-replica.json` — (12-11) ⛔⛔ (12-11, Leandro, H74 ad4 vox-pop de bocas, ref keWQ) La línea fija `Expresiones: tono tranquilo, …` (19-08) … | 19-08 · `BLOQUES-Y-GENERACION.md:20` — - ⛔ **`Expresiones:` ES UNA LÍNEA FIJA** (Leandro, 2026-08-19): **siempre** `Expresiones: tono tranquilo, gesticula act… |
-| 0.33 | 24-11 · `reglas_recientes.md:656` — - (24-11) 24-11: PRIORIDAD = VELOCIDAD > TOKENS > NO FALLAR (pisa NO FALLAR > velocidad > tokens). Regla sin motivo o p… | 24-10 · `reglas_recientes.md:391` — - (24-10) (24-10) Prioridad: NO FALLAR (calidad y piezas DIFERENTES) > velocidad/volumen > tokens (reglas/SISTEMA-Y-PRO… |
-| 0.33 | 21-10 · `2026-10-21-max-3-agentes-maquina-lenta.json` — (21-10) ⛔ (21-10 noche, Leandro — PISA el «≤4 a la vez» del 11-10) MÁXIMO 3 agentes `editor` a la vez, siempre (la máqu… | 11-10 · `reglas_recientes.md:116` — - (11-10) (11-10) Agentes `editor`: (AJUSTADO 24-10: máximo 3 a la vez) hasta 4 a la vez (3 con MatAnyone/rembg/Whisper… |
-| 0.33 | 12-11 · `BLOQUES-Y-GENERACION.md:233` — ⛔⛔ (12-11, Leandro, H74 ad4 vox-pop de bocas, ref keWQ) La línea fija `Expresiones: tono tranquilo, …` (19-08) tiene UN… | 19-08 · `BLOQUES-Y-GENERACION.md:20` — - ⛔ **`Expresiones:` ES UNA LÍNEA FIJA** (Leandro, 2026-08-19): **siempre** `Expresiones: tono tranquilo, gesticula act… |
-| 0.32 | 24-11 · `SISTEMA-Y-PROTOCOLO.md:660` — (PISADO 24-11 → § Prioridad y jerarquía de reglas (24-11): VELOCIDAD > TOKENS > NO FALLAR) (24-10, Leandro) Prioridad: … | 24-10 · `reglas_recientes.md:391` — - (24-10) (24-10) Prioridad: NO FALLAR (calidad y piezas DIFERENTES) > velocidad/volumen > tokens (reglas/SISTEMA-Y-PRO… |
-| 0.32 | 17-11 · `SKILL.md#correcciones-210` — - 🔁 CORREGIDO 17-11 (ritmo Magic Clean: dura lo que se dicen sus palabras ancla; siguen «si o si en punto» y caminando … | 10-10 · `reglas_recientes.md:95` — - (10-10) B-roll (10-10): promedio ~1,9 s · TOPE 2,2 s · cortos <1,5 s sólo en enumeraciones o clips sensacionalistas ·… |
-| 0.31 | 22-11 · `CLAUDE.md:34` — - Todo pedido a un agente empieza con `[TAREA: <TIPO> · <pieza>]` (EDICION · CORRECCION · PDF · HERRAMIENTA · ANALISIS … | 26-10 · `reglas_recientes.md:445` — - (26-10) 26-10 MODELOS: agentes de HERRAMIENTA (scripts, extensiones, apps) = Opus 5.5 `effort: "xhigh"`; edición, cor… |
-| 0.31 | 24-10 · `FOUNDER-GRABACION-REAL.md:432` — (⛔ PISADA 24-10: Claude ya NO arma cards; si no hay real, el texto verbatim + el nombre van a Leandro → párrafo del 24-… | 19-10 · `SKILL.md#correcciones-136` — - **19-10** (Leandro: «la card hazla tu si no hay nada ya generado») — Card de comentario: real de `Downloads/comments/… |
-| 0.3 | 31-10 · `SISTEMA-Y-PROTOCOLO.md:799` — (PISADO 31-10 → máximo 2, ver abajo) (21-10 noche, Leandro — PISA el «≤4 a la vez» del 11-10) MÁXIMO 3 agentes `editor`… | 11-10 · `reglas_recientes.md:116` — - (11-10) (11-10) Agentes `editor`: (AJUSTADO 24-10: máximo 3 a la vez) hasta 4 a la vez (3 con MatAnyone/rembg/Whisper… |
-| 0.3 | 24-11 · `CLAUDE.md:40` — - ⏱ **Control de contexto automático** (`.claude/hooks/control_contexto.py`, 0 tokens): ⛔⛔ **LÍMITE DE CONTEXTO = 350 k… | 08-10 · `reglas_recientes.md:87` — - (08-10) ⏱ Control de contexto (08-10): si llega «⛔ CONTEXTO … checkpoint + corte», cortar en el próximo punto seguro … |
-| 0.3 | 12-11 · `SKILL.md#correcciones-27` — - **12-11** (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)») — 12-11 (Leandro) VIDEO en Flow =… | 04-11 · `reglas_recientes.md:556` — - (04-11) 04-11 d Cola Flow: cuenta Ultra → «Veo 3.1 - Lite [Lower Priority]» (0 créditos) PRIMERO; cuentas gratis no l… |
-| 0.29 | 12-11 · `SKILL.md#correcciones-27` — - **12-11** (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)») — 12-11 (Leandro) VIDEO en Flow =… | 27-10 · `SKILL.md#correcciones-120` — - **27-10** (Leandro: «si. aclaración: el estandar es yo elijo, y siempre pero siempre Veo 3.1 Lite [Lower Priority].»)… |
-| 0.28 | 20-10 · `FOUNDER-GRABACION-REAL.md:325` — ⚠ (PISADO 20-10: ahora como mucho TRES estilos por hook → § Arranque con B-ROLL, párrafo 20-10 «PISA dos topes»; la par… | 10-10 · `reglas_recientes.md:99` — - (10-10) (10-10) FOUNDER: por hook ≤ 2 estilos visuales (a-roll+cutaway / split / pip croma / card) · hook+cuerpo = UN… |
-| 0.26 | 22-11 · `SISTEMA-Y-PROTOCOLO.md:874` — ⛔⛔ **22-11 (Leandro, PERMANENTE; pisa el `xhigh` del 26-10 y el `MAX` de visuales del 28-10): TODO agente HERRAMIENTA =… | 26-10 · `reglas_recientes.md:445` — - (26-10) 26-10 MODELOS: agentes de HERRAMIENTA (scripts, extensiones, apps) = Opus 5.5 `effort: "xhigh"`; edición, cor… |
-| 0.26 | 26-10 · `flow-sin-conexion-automatica.md` — "Google Flow — ninguna conexión automática salvo la extensión propia «Cola Flow» (26-10) (perfil borrado, scripts .off)… | 08-10 · `BLOQUES-Y-GENERACION.md:113` — ⛔⛔ **08-10 (Leandro): «estoy teniendo problemas con google flow y me indica actividad sospechosa/inusual. necesito que … |
-| 0.26 | 12-11 · `SKILL.md#correcciones-27` — - **12-11** (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)») — 12-11 (Leandro) VIDEO en Flow =… | 04-11 · `SKILL.md#correcciones-54` — - **04-11** (Leandro: «las cuentas con la que testeas son sin subscripcion Ultra x20, por lo cual esa opcion no te va a… |
+| 0.37 | 29-10 · `FILOSOFIA-EDICION-RENOVADAS.md:64` — - Un solo estilo de b-roll por video: vale, pero nunca en TODOS los videos de la renovada; estilos e ideas distintos en… | 20-10 · `PROMPTS-E-IMAGENES.md:697` — (20-10, Leandro, H59/H60 — AMPLÍA la LISTA CERRADA) IMPACTO entra PARA SIEMPRE a la lista cerrada de estilos de b-roll … |
+| 0.37 | 28-10 · `SUBS-CARTELES-OVERLAYS.md:627` — ⛔⛔ (28-10, Leandro, PERMANENTE; pisa el −0,07 s del 24-10) `ocultar_sub` alrededor de un texto eventual/cartel: el sub … | 24-10 · `SUBS-CARTELES-OVERLAYS.md:625` — **Dónde viven los números (24-10, decisiones como datos).** El margen de `ocultar_sub` alrededor de un cartel/eventual … |
+| 0.33 | 12-11 · `BLOQUES-Y-GENERACION.md:208` — ⛔⛔ (12-11, Leandro, H74 ad4 vox-pop de bocas, ref keWQ) La línea fija `Expresiones: tono tranquilo, …` (19-08) tiene UN… | 19-08 · `BLOQUES-Y-GENERACION.md:20` — - ⛔ **`Expresiones:` ES UNA LÍNEA FIJA** (Leandro, 2026-08-19): **siempre** `Expresiones: tono tranquilo, gesticula act… |
 | 0.26 | 05-10 · `BROLL.md:282` — **05-10 (pisa «1-2 b-rolls» de la 2.ª versión):** cada winner lleva **4 b-rolls** seguidos desde 0 s (≈ los primeros 7-… | 04-10 · `BROLL.md:276` — **Cuántos y cuáles** (Leandro 04-10): UNA versión por winner (R72 = 5, R73 = 2). En los primeros 7-10 s van **3-4 b-rol… |
-| 0.26 | 28-10 · `SUBS-CARTELES-OVERLAYS.md:663` — ⛔⛔ (28-10, Leandro, PERMANENTE; pisa el −0,07 s del 24-10) `ocultar_sub` alrededor de un texto eventual/cartel: el sub … | 24-10 · `SUBS-CARTELES-OVERLAYS.md:661` — **Dónde viven los números (24-10, decisiones como datos).** El margen de `ocultar_sub` alrededor de un cartel/eventual … |
-| 0.25 | 22-11 · `CLAUDE.md:34` — - Todo pedido a un agente empieza con `[TAREA: <TIPO> · <pieza>]` (EDICION · CORRECCION · PDF · HERRAMIENTA · ANALISIS … | 26-10 · `SISTEMA-Y-PROTOCOLO.md:713` — ⛔ **26-10 (Leandro, ESTRATEGIA chat 6): agentes de HERRAMIENTA = Opus 5.5 con `effort: "xhigh"`.** Todo agente `[TAREA:… |
-| 0.25 | 22-10 · `SUBS-CARTELES-OVERLAYS.md:692` — ⚠ 22-10: el punto (a) CARTEL queda PISADO por § CARTEL por caracteres. ⛔⛔ (21-10, Leandro confirma) PISO = SUB, cómo se… | 21-10 · `SKILL.md#correcciones-187` — - **21-10** (Leandro: «confirmo todo (preguntas 22, 30, 31, 32 del 21-10)») — (21-10, Leandro) Cartel = letra MAYOR ent… |
-| 0.25 | 12-11 · `SKILL.md#correcciones-27` — - **12-11** (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)») — 12-11 (Leandro) VIDEO en Flow =… | 10-11 · `BLOQUES-Y-GENERACION.md:203` — ⛔ **10-11 (Leandro): PIZARRA FACELESS en Flow = modelo OMNI, 10 s, ×1 generación** (el más barato), en vez de «Veo 3.1 … |
+| 0.25 | 12-11 · `SKILL.md#correcciones-34` — - **12-11** (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)») — 12-11 (Leandro) VIDEO en Flow =… | 10-11 · `reglas_recientes.md:96` — - (10-11) 10-11 · Flow: Claude genera con Claude in Chrome (leaaroldan, Lite Lower Priority); COLA FLOW NUNCA; 1.er inu… |
 
 ## DUPLICADAS — misma regla en varios lugares (grupos más grandes primero)
 
-- **5 lugares** — ⛔⛔ (22-10 noche, Leandro) (1) KARAOKE y K-BOLD NUNCA A LA VEZ = REGLA DURA («son animaciones»; gate no declarable `scripts/verificar/karaoke_vs_kbold…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:725` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-karaoke-kbold-dura-y-graficos-cards.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-31` · 22-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-99` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-157` · 22-10
-- **5 lugares** — ⛔⛔ (28-10, Leandro, PERMANENTE — PISA el «SÓLO H66-H69» de las de arriba y la extiende a UGC IA) **HOOKS (todo lo previo al cuerpo) de FOUNDER y de U…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:493` · 28-10
-  - asentadas(json) · `scripts/sistema/2026-10-28-hooks-broll-flow-primero-permanente.json` · 28-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-56` · 28-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-117` · 28-10
-  - skills · `C:/Users/user/.claude/skills/ugc-broll-ad/SKILL.md#correcciones-4` · 28-10
-- **5 lugares** — ⛔⛔ (22-10 noche, Leandro — respuestas a `analisis/FRICCIONES-22-10-NOCHE.md`, «ok a todo») (1) ZONA SEGURA fuera también a los COSTADOS; se mantienen…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:794` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-fricciones-respuestas-noche.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-28` · 22-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-98` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-154` · 22-10
-- **4 lugares** — (12-10, Leandro, H25 ad4) CARD DE COMENTARIO sobre a-roll: (1) NUNCA pisa el subtítulo: si se cruzan, la card va DETRÁS del sub (el sub se quema enci…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:558` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-card-detras-del-sub-y-en-el-espacio-libre.json` · 12-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-65` · 12-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-186` · 12-10
-- **4 lugares** — ⛔⛔ (22-10 noche, Leandro) Las 3 clases de texto son SUBTÍTULO · CARTEL/TEXTO EN PANTALLA (estático) · TEXTO EVENTUAL. Un «preset» NO es una clase apa…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:808` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-presets-son-textos-eventuales.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-30` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-156` · 22-10
-- **4 lugares** — (12-10, Leandro — OBLIGATORIO) RECORTE DE UN COMENTARIO (captura de reseña usada como card/insert): el recorte incluye SIEMPRE el comentario entero +…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:550` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-recorte-de-comentario-completo.json` · 12-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-68` · 12-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-190` · 12-10
-- **4 lugares** — ⛔⛔ (03-11, Leandro) INTENCIÓN DEL RECURSO: todo recurso de edición (insert, card, gráfico, placa, recuadro) tiene y debe tener UNA intención, y con e…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:545` · 03-11
-  - asentadas(json) · `scripts/sistema/2026-11-03-intencion-del-recurso.json` · 03-11
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-3` · 03-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-36` · 03-11
-- **4 lugares** — ⛔⛔ (22-10 noche, Leandro, sobre `Downloads/MUESTRA-LIMITE-CARTEL-INICIAL-ABAJO.pdf`) (1) PRIORIDAD: el cartel inicial va del lado con MÁS AIRE (en un…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:812` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-cartel-inicial-lado-y-sub.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-29` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-155` · 22-10
-- **4 lugares** — ⛔⛔ (22-10 noche, Leandro, al rehacer H36/H46) LADO al REHACER un cartel: se DEJA del lado donde está; se cambia de lado SÓLO si el texto (al 75 % y ≤…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:818` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-23` · 22-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-94` · 22-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-15` · 22-10
-- **4 lugares** — ⚠ (PISADO 25-10 noche por el párrafo «SUB APILADO»: en letterbox no hay sub de una línea ni eventuales sueltos; sigue valiendo: ningún texto en el «p…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:464` · 25-10
-  - asentadas(json) · `scripts/sistema/2026-10-25-letterbox-sub-y-eventuales.json` · 25-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-16` · 25-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-67` · 25-10
-- **4 lugares** — ⛔ (Leandro 07-10) **El análisis de las referencias se hace UNA vez, para el doc de producción.** Queda en disco: `_referencias/_analisis/<ref>.md|.js…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:545` · 07-10
-  - asentadas(json) · `scripts/sistema/_reglas/07-10-referencias-se-analizan-una-vez.json` · 07-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/referencias-se-analizan-una-vez.md` · 07-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-257` · 07-10
-- **4 lugares** — - ⛔⛔ **NUNCA LUZ en los videos (20-10)** salvo: salto de plano que no se puede recortar · hook → cuerpo compartido · réplica donde la referencia la t…
-  - CLAUDE.md · `C:/Users/user/Downloads/EdicionClaude/CLAUDE.md:67` · 20-10
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:248` · 20-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:300` · 20-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-107` · 20-10
-- **4 lugares** — ⛔⛔ (22-10 noche, Leandro, respuestas a DECISIONES-H59-H60-TEXTO.pdf) (1) POSICIÓN de todo cartel/texto no-sub: ARRIBA = centro del hueco entre y=0 (t…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:791` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-cartel-posicion-mayusculas-caja-apertura.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-32` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-158` · 22-10
-- **4 lugares** — ⛔⛔⛔ (22-10 noche, Leandro, REGLA DURA DURÍSIMA) La animación del subtítulo depende de su MODO, y las listas son CERRADAS: (A) SUB DE 2 RENGLONES → SÓ…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:824` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-animacion-sub-por-renglones.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-27` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-153` · 22-10
-- **4 lugares** — - (29-10) 29-10: colores de texto LIBRES (cartel, sub y eventual: estilos estándar de redes; pisa la paleta Mentra 25-10); siguen contraste medido, a…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:481` · 29-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-55` · 29-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-101` · 29-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-9` · 29-10
-- **4 lugares** — - (01-11) Texto EVENTUAL: NUNCA DM Serif Display (ni cursiva Instrument Serif) (01-11) → reglas/SUBS-CARTELES-OVERLAYS.md
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:518` · 01-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-41` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-76` · 01-11
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-7` · 01-11
-- **4 lugares** — - ⛔ **BLOQUE SELFIE SHOT** (12-10, Leandro, R75-c2 — PISA «SIEMPRE camara sostenido con mano izquierda. misma imagen exacta.» del 22-09): `Expresione…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:628` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-selfie-handheld-tono-tranquilo.json` · 12-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:141` · 12-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-88` · 12-10
-- **4 lugares** — ⛔⛔ (29-10, Leandro — AFLOJA el «nunca un solo estilo de b-roll en un video» del 20-10) Un video (en FOUNDER, el HOOK con su escena continua) PUEDE ll…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:523` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-un-solo-estilo-de-broll-no-en-todos.json` · 29-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-53` · 29-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-100` · 29-10
-- **4 lugares** — ⛔⛔ (20-10, Leandro — PISA como OBLIGACIÓN el «si el guión trae “Texto para hook en el video”, el cartel es ESE» del 26/28-09) El doc madre suele trae…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:577` · 20-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-47` · 20-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-125` · 20-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-209` · 20-10
-- **4 lugares** — - (20-10) Primer fragmento (20-10): el texto arriba del doc madre NO obliga a cartel; decide la RECETA (varía por video); la mayoría NO arranca en a-…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:277` · 20-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-47` · 20-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-125` · 20-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-209` · 20-10
-- **4 lugares** — Cita: «el b-roll puede arrancar en el principio de la frase (no más de 2.5s aprox, termina justo antes o después de una palabra, es decir, no en el m…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:306` · s/f
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:322` · 06-10
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:450` · 06-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-257` · 06-10
-- **4 lugares** — (12-10, Leandro — PISA el 33 % del 10-10) NUEVO ESTÁNDAR del pip croma de esquina: ≈45 % del ALTO del encuadre 9:16 (864 px de 1920; `scripts/comun/p…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:341` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-pip-esquina-45-y-cuerpo-split.json` · 12-10
-  - skills · `C:/Users/user/.claude/skills/croma-pip/SKILL.md#correcciones-20` · 12-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-196` · 12-10
-- **4 lugares** — ⛔⛔ (19-10, Leandro, H39 chat 11) Cada vez que se le pide a Leandro que genere algo (imagen, video, insert, b-roll) o que abra otro chat, los PROMPTS …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:702` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-prompts-en-el-chat-listos-para-copiar.json` · 19-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-142` · 19-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-68` · 19-10
-- **4 lugares** — ⛔⛔ (20-10, Leandro — completa lo anterior) (1) KARAOKE y K-BOLD son SÓLO animaciones de SUBTÍTULO, nunca de un texto eventual: el HOOK grande (palabr…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:669` · 20-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-45` · 20-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-122` · 20-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-21` · 20-10
-- **4 lugares** — - (05-10) REHOOK · IMPACTO (05-10): uno por video, DISTINTO y relacionado a la MARCA (frasco/gota rosa/ginkgo); se genera; el frasco roto R67 c1 sólo…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:18` · 05-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-267` · 05-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-278` · 05-10
-  - skills · `C:/Users/user/.claude/skills/ugc-broll-ad/SKILL.md#correcciones-15` · 05-10
-- **4 lugares** — ⛔⛔ (20-10, Leandro — VOCABULARIO) TEXTO EN PANTALLA = texto FIJO, ESTÁTICO, no ligado a lo que se dice (el CARTEL, titulares, placas). TEXTO EVENTUAL…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:659` · 20-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-48` · 20-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-126` · 20-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-22` · 20-10
-- **4 lugares** — ⛔⛔ (01-11 19:3x, Leandro — AJUSTA la de 19:2x: «3D anatómico confuso → con sonido» queda sólo para el CUERPO) En el HOOK no va el 3D anatómico DETALL…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:424` · 01-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-42` · 01-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-46` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-78` · 01-11
-- **4 lugares** — - (01-11) HOOK: sin 3D anatómico de detalle (músculo/tensor → al CUERPO); pitido = oreja · ondas rojas · oído en corte · sonido+b-roll (01-11) → regl…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:516` · 01-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-42` · 01-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-46` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-78` · 01-11
-- **4 lugares** — - (19-10) KBOLD-fija REMOVIDO · HOOKPOP ≤ 2 tramos · LIMÓN=KARAOKE · MANDARINA=KARAOKE NARANJA/MANDARINA (19-10).
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:251` · 19-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-54` · 19-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-28` · 19-10
-  - skills · `C:/Users/user/.claude/skills/ugc-broll-ad/SKILL.md#correcciones-7` · 19-10
-- **3 lugares** — (12-10, H25/H26) HOOK FOUNDER = DOS formatos visuales, uno de ellos SIEMPRE a-roll a PANTALLA COMPLETA (Gonza full, sin achicar): arranca con un form…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:289` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-hook-dos-formatos-aroll-full.json` · 12-10
-  - skills · `C:/Users/user/.claude/skills/croma-pip/SKILL.md#correcciones-19` · 12-10
-- **3 lugares** — (12-10, Leandro) AL TERMINAR CADA EDICIÓN (pieza o tanda) el coordinador agrega los ERRORES a `Downloads/ERRORES-EDICION.md` (sección por día/tanda, …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:477` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-errores-de-edicion-para-leandro.json` · 12-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/errores-edicion-para-leandro.md` · 12-10
-- **3 lugares** — - (15-10) ⛔⛔⛔ Mensaje de Leandro sobre EDICIÓN → ANTES de responder: grep de las reglas duras (`reglas/<TAREA>.md` + FOUNDER-GRABACION-REAL) y aplica…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:188` · 15-10
-  - skills · `C:/Users/user/.claude/skills/croma-pip/SKILL.md#correcciones-5` · 15-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-157` · 15-10
-- **3 lugares** — - ⛔⛔⛔ **EDITAR SIN CONTROLES NUNCA MÁS (24-11 21:3x, Leandro; pisa «nada se entrega con un gate en rojo», gates NO declarables y `rojos_entrega.json`…
-  - CLAUDE.md · `C:/Users/user/Downloads/EdicionClaude/CLAUDE.md:52` · 24-11
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/EDICION-CORTES-Y-MOTOR.md:327` · 24-11
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/sin-controles-nunca-mas.md` · 24-11
-- **3 lugares** — ⛔⛔ (02-11 noche, Leandro, choques A y B de la herramienta) (A) RENGLÓN (`textos_renglones.py`) CONSERVA SU DISEÑO de mayúsculas (renglón 1 = conector…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:902` · 02-11
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:531` · 02-11
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-2` · 02-11
-- **3 lugares** — ⛔⛔ (28-10, Leandro, PERMANENTE) ANIMACIONES / VISUALES HECHOS CON CÓDIGO = agente OPUS 5.5 MAX (tool Agent con `subagent_type: "herramienta-max"` + `…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:715` · 28-10
-  - asentadas(json) · `scripts/sistema/2026-10-28-visuales-con-codigo-opus-max.json` · 28-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/visuales-con-codigo-opus-max.md` · 28-10
-- **3 lugares** — - ⛔⛔ **Info nueva que CHOCA con lo vigente (regla, docx, otra indicación) → se ACLARA con Leandro SIEMPRE, antes de aplicarla ni asentarla** (16-10):…
-  - CLAUDE.md · `C:/Users/user/Downloads/EdicionClaude/CLAUDE.md:49` · 16-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/choques-se-aclaran-siempre.md` · 16-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-240` · 16-10
-- **3 lugares** — ⛔⛔ (19-10, Leandro) ORDEN DE `FINAL CLAUDE`: (1) los COMPLETOS entregados van en la carpeta de su renovada, nombre «H<NN> <TIPO> - <TEMA>» (p. ej. «H…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:694` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-orden-final-claude.json` · 19-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-222` · 19-10
-- **3 lugares** — - ⛔ **Pieza nueva, ORDEN de preparación (04-10, R69):** `prellenar_edicion.py <T> --piezas …` (crea `_edicion.json`; sin él `mapear_pieza` corta) → p…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:639` · 04-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:8` · 04-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-284` · 04-10
-- **3 lugares** — - (31-10) Agentes `editor`: MÁXIMO 2 a la vez (31-10, pisa el «3»; medido: 2 rinde igual que 3 con la mitad de cuelgues) · commit de RAM < 85 % antes…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:500` · 31-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-51` · 31-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-84` · 31-10
-- **3 lugares** — - ⛔⛔ **Lo repetitivo va a LOCAL** (Leandro 04-10: «todos los procesos recursivos/repetitivos se sistematicen en LOCAL… reducir su gasto de tokens»; m…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:633` · 04-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/lo-repetitivo-va-a-local.md` · 04-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-290` · 04-10
-- **3 lugares** — (11-10, Leandro) Los controles del cierre corren ANTES de cada render: `editar.py` lanza solo `scripts/verificar/etapa_pieza.py <T> <p> av` antes de …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:678` · 11-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-197` · 11-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-255` · 11-10
-- **3 lugares** — ⛔⛔ (19-10, Leandro, H39 chat 12) TODA pregunta o decisión para Leandro (choques, «❓ Para Leandro» de la cola, estados) va así, numerada si son varias…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:741` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-preguntas-completas-con-problema-y-contexto.json` · 19-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/preguntas-a-leandro-formato.md` · 19-10
-- **3 lugares** — ⛔ (19-10, Leandro) Al ENTREGAR o subir una versión nueva de una renovada, actualizar en el artifact REAL https://claude.ai/artifact/Qk4SbzTVBqrtSktt1…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:700` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-artifact-renovadas-version-en-nota.json` · 19-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-221` · 19-10
-- **3 lugares** — ⛔⛔ (21-10 noche, Leandro) (1) CARTEL = TEXTO EN PANTALLA = el texto ESTÁTICO, fijo, que no sigue la voz (con o sin fondo; ver la definición RAÍZ de a…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:743` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-cartel-vs-eventual-y-variables-por-video.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-174` · 21-10
-- **3 lugares** — ⛔⛔ (22-10, Leandro) PALABRA / NÚMERO AGRANDADO en un cartel crece HACIA EL ESPACIO LIBRE, nunca separa renglones: en el 1.er renglón crece PARA ARRIB…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:757` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-palabra-agrandada-crece-hacia-el-espacio.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-161` · 22-10
-- **3 lugares** — ⛔⛔ (02-11, Leandro, PERMANENTE, todas las tareas) Toda PROPUESTA que cambia cómo SE VE un video (paleta, tipografía, efecto, layout, cartel, sub, tra…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:773` · 02-11
-  - asentadas(json) · `scripts/sistema/2026-11-02-propuesta-visual-con-muestra.json` · 02-11
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/propuesta-visual-con-muestra.md` · 02-11
-- **3 lugares** — ⛔⛔⛔ (30-10, Leandro, «ES IMPORTANTÍSIMO») **ANCLAS VARIADAS.** Al planear los b-rolls de una renovada (y entre hooks que se parecen), NO se anclan un…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:352` · 30-10
-  - asentadas(json) · `scripts/sistema/2026-10-30-anclas-broll-variadas.json` · 30-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-87` · 30-10
-- **3 lugares** — ⛔⛔⛔ (19-10, Leandro, 2.ª/3.ª vez) SUBIR A DRIVE = SIEMPRE con la cuenta `/u/0/` = leannnroldan@gmail.com (tres «n», 15 GB, la de Leandro): URL `https…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:698` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-drive-cuenta-u0-nunca-pedir-espacio.json` · 19-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/drive-subir-siempre-cuenta-u0.md` · 21-11
-- **3 lugares** — 🔒 **12-11 (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)»): todo VIDEO de Flow va con «Veo 3.1 - Lite [Lower Priority]»** (0…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:167` · 12-11
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:602` · 12-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-27` · 12-11
-- **3 lugares** — - (01-11) Prompt IMAGEN de b-roll ACTING/SELFIE en lugar PÚBLICO real → al final «plano muy cercano, like snapshot low-angle.» (no avatar) (01-11) → …
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:519` · 01-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-44` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-75` · 01-11
-- **3 lugares** — Al analizar una referencia, cada recurso (corte, luz, transición, zoom, texto, insert) se anota con su relación al AUDIO/GUIÓN: en qué palabra cae, s…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:277` · 02-11
-  - skills · `C:/Users/user/.claude/skills/analizar-anuncio/SKILL.md#correcciones-3` · 02-11
-  - skills · `C:/Users/user/.claude/skills/ritmo/SKILL.md#correcciones-3` · 02-11
-- **3 lugares** — (12-10, completos H26 ad1/ad3) Costura hook→CUERPO del COMPLETO (`hook_mas_cuerpo.py`): si para llegar a los 0,185 s de aire hay que rellenar con cua…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/EDICION-CORTES-Y-MOTOR.md:264` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-completo-costura-sin-relleno.json` · 12-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/completo-costura-sin-relleno-rever.md` · 12-10
-- **3 lugares** — SUBTÍTULO = texto FIJO: sigue la voz siempre con el mismo estilo. TEXTO DINÁMICO = todo tipo de texto con elaboración activa, no fija (cambia renglon…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:908` · 21-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-38` · 02-11
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-3` · 02-11
-- **3 lugares** — ⚠ PISADO 22-10 (Leandro: REVELA y REVELA SECO son DOS animaciones válidas → § Subtítulo: 7 animaciones y 2 tamaños). ⛔⛔ (21-10, Leandro) REVELA (cada…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:682` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-revela-seco.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-195` · 21-10
-- **3 lugares** — - **2 tamaños de subtítulo, en ALTURA DE LETRA:** SUB GRANDE ≈85 px (fs 134 Montserrat; el de todo lo entregado) · SUB CHICO ≈63 px (fs 100). Lo elig…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:773` · 22-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-37` · 22-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-102` · 22-10
-- **3 lugares** — - **El frasco se NOMBRA, no se describe** (2026-08-09): en cualquier prompt va **«frasco de gotero Mentra»** y nada más — sin *ámbar*, sin *etiqueta …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:172` · 09-08
-  - skills · `C:/Users/user/.claude/skills/marcas/SKILL.md#correcciones-1` · 07-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-21` · 07-11
-- **3 lugares** — - (07-11) 07-11 réplica: clip REUSADO/ESPEJADO/MOSAICO en la ref → se copia igual (mismo clip nuestro, hflip si espeja, mosaico en edición); excepció…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:572` · 07-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-28` · 07-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-23` · 07-11
-- **3 lugares** — ⛔ (01-11 19:3x, Leandro) Para MOSTRAR el pitido en el hook también valen los clips del banco `pitido/first pitido/` (si están NUNCA USADOS: `broll_re…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:426` · 01-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-45` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-77` · 01-11
-- **3 lugares** — - **Pool corto (26-10, H49):** `MUSIC/monton/` tiene 8 pistas (+ «Hopeful Acoustic», 28-10); tanda con más piezas → las que faltan salen de `MUSIC/` …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:269` · 26-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:438` · 26-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-64` · 26-10
-- **3 lugares** — - (24-10) 24-10 RÉPLICA = se replica el video, nada más: carteles/textos/arranque como la REFERENCIA (sin cartel en la ref → sin cartel aunque el doc…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:409` · 24-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-82` · 24-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-141` · 24-10
-- **3 lugares** — ⛔ (21-10, Leandro, cuerpo H36 «te vamos a devolver / TODO EL DINERO») Un TEXTO EVENTUAL de más de 2 renglones NO va todo junto: se parte en FASES de …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:696` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-eventual-en-fases-apertura-alternada.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-184` · 21-10
-- **3 lugares** — ⛔ (14-11, Leandro, sobre la MUESTRA de H74 ad4) En un MACRO DE BOCA (ref de bocas, ojos off-screen) la referencia «cabeza+cuello» de `capa_vs_persona…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:924` · 14-11
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-1` · 14-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-21` · 14-11
-- **3 lugares** — - (15-10) Bloque = oraciones ENTERAS + relleno al final; nunca cortar a mitad de oración (ni en coma ni en una lista). Oración sola > tope → se parte…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:177` · 15-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-77` · 15-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-243` · 15-10
-- **3 lugares** — - (03-11) 03-11: silencios ENTRE oraciones = se recortan siempre · mini-silencios DENTRO de la oración (entre palabras / minipausas) = según el ritmo…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:535` · 03-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-35` · 03-11
-  - skills · `C:/Users/user/.claude/skills/ritmo/SKILL.md#correcciones-2` · 03-11
-- **3 lugares** — ⛔ (12-10, Leandro: «bloques de 8s. c3 y c4 están hechos con veo3.1 8s, alguna que otra tomita está recortada. pero para que sepas que cada plano del …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:183` · 12-10
-  - asentadas(json) · `scripts/sistema/2026-10-12-pov-bloques-de-8s.json` · 12-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-82` · 12-10
-- **3 lugares** — ⛔⛔ (21-10, Leandro) Subtítulo SIN espaciado negativo entre letras: los estilos `palabra`/`montserrat2` traen `tracking_pct` −12 % (→ `\fsp-10.3` a fs…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:679` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-sub-sin-tracking-negativo.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-196` · 21-10
-- **3 lugares** — ⛔ **Texto EVENTUAL vs subtítulo (Leandro 19-10):** LUMINA y RENGLÓN (`sub_renglones`) NO son subtítulo constante: son TEXTO EVENTUAL (preset / texto …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:653` · 19-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-56` · 19-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-29` · 19-10
-- **3 lugares** — (18-10, Leandro, H39 ad10/ad4) ⛔⛔ PANTALLA DIVIDIDA: lo ÚNICO que se ajusta es la POSICIÓN VERTICAL DEL ENCUADRE DEL CLIP B-ROLL (su franja, arriba o…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:169` · 18-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-61` · 18-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-152` · 18-10
-- **3 lugares** — - (18-10) SPLIT (Leandro 18-10): sólo se mueve el ENCUADRE VERTICAL del clip b-roll para que se vea su tema (no cielo/techo); nunca invertir arriba/a…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:228` · 18-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-61` · 18-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-152` · 18-10
-- **3 lugares** — ⛔ (22-10, Leandro, regla a futuro) CARTEL / TEXTO EN PANTALLA INICIAL con el sub oculto: el paso cartel → subtítulo NUNCA es un cambio seco en el mis…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:751` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-cartel-inicial-salida-antes-del-sub.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-166` · 22-10
-- **3 lugares** — - (25-10) 25-10: b-roll del HOOK FOUNDER: pitido/ y sublingual/ NO se repiten de las ÚLTIMAS 6 renovadas FOUNDER editadas (resto del banco: nunca). G…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:424` · 25-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-75` · 25-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-134` · 25-10
-- **3 lugares** — ⛔⛔ (21-10, Leandro) El SUBTÍTULO PALABRA NO pierde palabras: toda palabra dicha se ve, también las muy cortas («como», «si», «te» de 0,06 s) — cada u…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:505` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-palabra-no-pierde-cortas.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-197` · 21-10
-- **3 lugares** — (13-10, FOUNDER H32 ad7) Titular con duración pedida (p. ej. 0-3 s) que en el a-roll tapa la cabeza y por eso se corta antes: si después viene un b-r…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:540` · 13-10
-  - asentadas(json) · `scripts/sistema/_reglas/13-10-titular-tapa-cabeza-sigue-sobre-broll.json` · 13-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-176` · 13-10
-- **3 lugares** — - ⛔⛔ **B-roll del BANCO de Mentra en vez de generar** (Leandro 04-10): en el doc de producción, el plano que un clip del banco cubre — ⛔ CASI IDÉNTIC…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:442` · 04-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:6` · 04-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-286` · 04-10
-- **3 lugares** — ⛔⛔ **(11-11, Leandro — acota el frame del 03-11) B-roll ■ MISMA PERSONA en OTRO ESPACIO que el a-roll → en Flow se adjunta la imagen de REFERENCIA DE…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:752` · 11-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-15` · 11-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-35` · 11-11
-- **3 lugares** — - (26-10) (26-10) Producto Mentra en un prompt de Flow → ingrediente SIEMPRE `Downloads/AVATARS/productoMentra.png` → reglas/BLOQUES-Y-GENERACION.md.
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:441` · 26-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-55` · 26-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-129` · 26-10
-- **3 lugares** — - (19-10) Insert del oído: variar el TIPO (maqueta, póster ondas rojas, render 3D, dibujo, persona), no todas personas (Leandro 19-10).
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:242` · 19-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-141` · 19-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-66` · 19-10
-- **3 lugares** — ⛔⛔ (28-10, Leandro, PERMANENTE) La POSICIÓN del texto eventual es LIBRE (no tiene que ir donde va el sub). Si se lo pone en un lugar SÍMIL al del sub…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:850` · 28-10
-  - asentadas(json) · `scripts/sistema/2026-10-28-eventual-sombra-igual-al-sub-si-va-en-su-lugar.json` · 28-10
-  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-11` · 28-10
-- **3 lugares** — Cita: «cuando siempre me refiero a zooms, siempre me refiero a zooms progresivos, esos que van del encuadre normal a uno más cerrado a la persona. y …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:218` · s/f
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-255` · 06-10
-  - skills · `C:/Users/user/.claude/skills/ritmo/SKILL.md#correcciones-13` · 06-10
-- **3 lugares** — - Antes de 06-10 `zoom_tramos.py` sólo hacía punch-in seco: un pedido de «zooms a criterio» (FOUNDER GON 29-09) se resolvió con zooms secos. De acá e…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:224` · 06-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-255` · 06-10
-  - skills · `C:/Users/user/.claude/skills/ritmo/SKILL.md#correcciones-13` · 06-10
-- **3 lugares** — - (17-11) 17-11 (Leandro) PALABRA DE COLOR en el sub = sólo palabras CLAVE elegidas leyendo el guión, nunca una por bloque ni por % (keywords cada bl…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:634` · 17-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-9` · 17-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-5` · 17-11
-- **3 lugares** — - ⛔⛔ RECURSOS CON ENTENDIMIENTO TOTAL (24-10, Leandro: «recursos de edición utilizados CORRECTAMENTE, ENTENDIMIENTO TOTAL DEL CONTEXTO, GUIÓN, AUDIO,…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FILOSOFIA-EDICION-RENOVADAS.md:78` · 24-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-84` · 24-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-142` · 24-10
-- **3 lugares** — ⛔⛔ (22-10, Leandro, cuerpo H36) PANTALLA DIVIDIDA ALTERNADA: cuando el split se va (a otro formato) y VUELVE, se INVIERTE: la 1.ª aparición como veng…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:446` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-split-alternado-a-roll-abajo.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-169` · 22-10
-- **3 lugares** — (21-10) «PROMESA» = tarea que se prometió hacer en un MOMENTO dado (con gatillo: «después de entregar la tanda», «en la próxima renovada»). NO es «PE…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:686` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-promesas.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-203` · 21-10
-- **3 lugares** — - (18-10) ⛔⛔⛔ (18-10) CLIPS METÁFORA PROHIBIDOS: todo clip muestra LITERAL lo que se dice (nunca sobres = años, vela = apagar, textura = pitido). reg…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:231` · 18-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-150` · 18-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-71` · 18-10
-- **3 lugares** — ⛔⛔ (21-10, Leandro, H45 ad6) TEXTO EN PANTALLA LARGO (no entra en 2 renglones a la letra estándar fs 70) = CARTEL con fondo BLANCO o NEGRO (`texto_pa…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:684` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-texto-largo-cartel-blanco-negro-rojo.json` · 21-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-194` · 21-10
-- **3 lugares** — (16-10) Los PRIMEROS SEGUNDOS de cada video de una renovada FOUNDER (Gonza o Alejo) son DISTINTOS entre los videos de la tanda, en el formato (pip cr…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:333` · 16-10
-  - skills · `C:/Users/user/.claude/skills/croma-pip/SKILL.md#correcciones-4` · 16-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-241` · 16-10
-- **3 lugares** — Leandro 22-10 noche (H46): un NÚMERO suelto que se dice («3» razones, «1/2/3» del cuerpo) es SIEMPRE TEXTO EVENTUAL, JAMÁS cartel: aparece sólo mient…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:834` · 22-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:369` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-151` · 22-10
-- **3 lugares** — ⛔⛔ (29-10, Leandro, H66 R2 choque 5 · H68 R2 choque 3; aclarada 16:0x) TONO QUE CRUZA AL B-ROLL SIGUIENTE: si el b-roll de «pitido/zumbido» dura meno…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:210` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-tono-cruza-si-sigue-el-zumbido.json` · 29-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-54` · 29-10
-- **3 lugares** — - (19-10) (19-10) FOUNDER: b-roll con los 5 estilos de la lista (DIGITAL · GOLDEN · ACTING · SELFIE · PRODUCT) parejos y justificados; el «no mezclar…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:262` · 19-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-61` · 19-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-215` · 19-10
-- **3 lugares** — - (31-10) Prompts: NUNCA «Static camera» (31-10; persona → «Handheld shot.», 3D → «Push in.») → reglas/PROMPTS-E-IMAGENES.md
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:501` · 31-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-48` · 31-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-83` · 31-10
-- **3 lugares** — ⛔⛔ (24-10, Leandro: «si vas a desenfocar, debes mostrar algo. por ejemplo texto eventual.») El DESENFOQUE (`desenfoque_tramo.py`) NUNCA va solo: dura…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FILOSOFIA-EDICION-RENOVADAS.md:33` · 24-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:387` · 24-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-147` · 24-10
-- **3 lugares** — - (29-10) 29-10 Leandro: prompt de video (Veo/Flow) → «Push in.», NUNCA «Slow push-in» (ya no funciona). Docs entregados no se corrigen → reglas/PROM…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:478` · 29-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-54` · 29-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-104` · 29-10
-- **3 lugares** — ⛔⛔ (21/22-10, Leandro; aplicadas las recomendaciones al pedir «termina H36») (1) TEXTOS EN CONSECUTIVO (uno detrás de otro: las TANDAS de un mismo ca…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:747` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-textos-consecutivos-sin-fondo-y-16-caracteres.json` · 22-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-168` · 22-10
-- **3 lugares** — (15-10, Leandro) Un b-roll que sale de la imagen del a-roll y sólo cambia el GESTO de las manos NO va: en la referencia es el mismo clip del a-roll (…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:678` · 15-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-76` · 15-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-242` · 15-10
-- **3 lugares** — ⛔⛔ (20-10, Leandro — amplía el arranque con b-roll) FOUNDER tiene RECETAS PROPIAS de primer fragmento, además de las que arrancan con b-roll / pantal…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:373` · 20-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-124` · 20-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-208` · 20-10
-- **3 lugares** — ⛔ (Leandro 01-11 22:1x) El renglón chiquito PARA COPIAR (y la celda de prompts de donde sale) lleva SÓLO el prompt: Nanobanana + Veo, nada más. La no…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:742` · 01-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-41` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-72` · 01-11
 - **3 lugares** — - (22-11) (22-11) TODA pieza = UNA idea específica dentro del nicho, nunca el tema general («¿qué UNA cosa recuerda?»); texto del cliente general → a…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:646` · 22-11
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:159` · 22-11
   - skills · `C:/Users/user/.claude/skills/estructura-guion-lalanne/SKILL.md#correcciones-1` · 22-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-1` · 22-11
-- **3 lugares** — - (01-11) PDF con prompts/bloques/producción: bajo CADA clip «Oración: «…»» con las palabras que cubre COLOREADAS (≠ naranja/morado), verbatim; Claud…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:521` · 01-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-42` · 01-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-73` · 01-11
-- **2 lugares** — - (10-10) FOUNDER: nombrar «clienta/cliente/un señor» también pide INSERT de comentario real (Downloads\comments), aunque no lo cite (H22-ad1).
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:103` · 10-10
-  - skills · `C:/Users/user/.claude/skills/croma-pip/SKILL.md#correcciones-22` · 10-10
-- **2 lugares** — ⛔⛔ (22-10, Leandro) Antes de EMPEZAR a editar o de hacer CUALQUIER acción sobre una renovada (lanzar un editor, armar ficha o plan, corregir, re-rend…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:811` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-avisar-sistema-y-filosofia.json` · 22-10
-- **2 lugares** — - (27-10) 27-10 Cola Flow: Claude puede `recargar` la extensión (nada en vuelo) y subir imágenes del disco por el puente (Empezar/Seguir: ver 27-10 1…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:448` · 27-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-123` · 27-10
-- **2 lugares** — - (PISADO 24-10 → reglas/SISTEMA-Y-PROTOCOLO.md § Reglas traídas del índice: NO FALLAR > velocidad/volumen > tokens) **Prioridad (Leandro 27-09): NO …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:625` · 24-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:391` · 24-10
-- **2 lugares** — ⛔ (21-10, Leandro) El ORIGEN del b-roll FOUNDER (generado en Flow por Leandro vs stock real de internet) es VARIABLE: lo define Leandro POR TANDA; la…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:406` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-founder-broll-stock-vs-ia-por-tanda.json` · 21-10
-- **2 lugares** — ⛔⛔ (29-10, Leandro — AFLOJA el PEGADO 30-35 px como única posición del sub) VARIANTE «SUB EN EL PECHO»: el subtítulo va a ≈ 180 px bajo el mentón (ra…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:473` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-sub-en-el-pecho-variante.json` · 29-10
-- **2 lugares** — - **EL HOOK SOLO NECESITA EL MÍNIMO DE CONTEXTO** (2026-08-13, **relaja la regla del 08-08**): *«si hay condiciones que te había dado previamente par…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/HOOK.md:110` · 13-08
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/copy-hook-punchy-6palabras.md` · 13-08
-- **2 lugares** — ⛔⛔ (19-10, Leandro, H39 chat 10) TODO PDF de producción / doc de prompts que se le da a Leandro (prompts de imagen, de video, bloques/audiolines, ins…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:700` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-pdf-prompts-4-renglones-copiables.json` · 19-10
-- **2 lugares** — ⛔⛔ **Prompt de b-roll = arranca por el SUJETO y la ACCIÓN, nunca por el lugar** (Leandro 19-10, arranques H50/H53: «Plano abierto de una cocina/livin…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:618` · 19-10
-  - asentadas(json) · `scripts/sistema/_reglas/19-10-prompt-sin-plano-abierto.json` · 19-10
-- **2 lugares** — - ⛔ **TRES GUARDAS AL COLOCAR UN INSERT POR KEYWORD** (2026-09-02, sobre los 27 de R54b). Las tres se rompen en silencio porque el script encuentra l…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:174` · 02-09
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/insert-nunca-en-el-hook-ni-contra-el-avatar.md` · 01-09
-- **2 lugares** — ⛔⛔ (23-10, Leandro: «al colocar textos eventuales en un video que edites, se les puede cambiar la tipografía de acuerdo a la paleta que se decida uti…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:860` · 23-10
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-14` · 23-10
-- **2 lugares** — ⛔⛔ (25-10, Leandro, H65) (1) Todo INSERT lleva un SONIDO en su entrada (el insert sigue entrando EN SECO a la vista; el sonido marca el corte): inser…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:208` · 25-10
-  - asentadas(json) · `scripts/sistema/2026-10-25-inserts-con-sonido-y-sonidos-a-nivel.json` · 25-10
-- **2 lugares** — ⛔⛔ (13-10, Leandro, cuerpo R4-MADRE ad7) NUNCA un a-roll ESPEJADO en un entregable. La orientación se MIDE por toma (texto legible: etiqueta del fras…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:303` · 13-10
-  - asentadas(json) · `scripts/sistema/_reglas/13-10-nunca-aroll-espejado-medir-orientacion.json` · 13-10
-- **2 lugares** — - (04-10) ENTREGAS Y VOCABULARIO (Leandro 04-10): lo que Leandro usa/ve (muestras, docs de producción, música) → `Downloads/` con nombre fijo (`scrip…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:5` · 04-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-287` · 04-10
-- **2 lugares** — ~~(16-10)~~ ⛔ **ANULADA el 17-10 por la de abajo** (los objetos también pueden ir en 3D) — queda como historial: (16-10, Leandro, H30) «RENDER 3D» SÓ…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:642` · 16-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-73` · 16-10
-- **2 lugares** — (20-10, Leandro) Cuando un b-roll repite un motivo ya visto (oído interno, cóclea, vaso sanguíneo, oreja), además de cambiar de motivo se puede INNOV…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:724` · 20-10
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-56` · 20-10
-- **2 lugares** — ⛔⛔⛔ SIEMPRE, ante CUALQUIER mensaje de Leandro sobre edición (subtítulos, textos, alturas, formatos, pip, b-roll, cortes, transiciones, sonido): ANTE…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:735` · 15-10
-  - asentadas(json) · `scripts/sistema/2026-10-15-revisar-reglas-duras-siempre.json` · 15-10
-- **2 lugares** — ⛔⛔ (29-10 21:1x, Leandro) LO QUE MUESTRA cada b-roll no se repite: cada clip muestra algo DISTINTO (contenido, no sólo archivo). Dos oídos 3D, dos «p…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:527` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-broll-cada-uno-muestra-algo-distinto.json` · 29-10
-- **2 lugares** — ⛔⛔ (25-10, Leandro, H65 — análisis píxel por píxel `Downloads/ANALISIS-SOMBREADO-NUBE-2026-10-25.md` sobre `Downloads/subs.mp4` y `H62-HOOK1.mp4`) (1…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:777` · 25-10
-  - asentadas(json) · `scripts/sistema/2026-10-25-nube-y-pop-de-la-referencia.json` · 25-10
-- **2 lugares** — (08-10, Leandro: «y que el primer clip sea con este sonido tinnitus «Tinnitus 4 4000 Hz Tone.mp3». tambien añadir sonido background sutilisimo que ac…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:192` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-sonido-broll.json` · 08-10
-- **2 lugares** — > ⛔⛔ **A-roll con cosas ENCIMA (split · insert · pantalla completa): se MIDE, y todo plano lleva prompt** > (Leandro 01-10, R68-c1: «en el arranque e…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:430` · 01-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/split-insert-o-full-se-mide-por-geometria.md` · 01-10
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-9` · 22-11
+- **3 lugares** — 🔒 **12-11 (Leandro: «para video que use siempre veo ilimitado (Lite Low Priority)»): todo VIDEO de Flow va con «Veo 3.1 - Lite [Lower Priority]»** (0…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:146` · 12-11
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:116` · 12-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-34` · 12-11
+- **3 lugares** — - (24-11) b-roll complemento de a-roll = clip de 4 s con Veo 3.1 Lite fotograma (en pantalla dura su frase) → `reglas/BROLL.md` § ⛔⛔ 24-11: b-roll co…
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:172` · 24-11
+  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-2` · 24-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-5` · 24-11
+- **3 lugares** — - (24-11) Flow: Veo 3.1 Lite estándar para TODO; ≤3 videos/≤4 imágenes a la vez; se sigue mientras baja → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11…
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:174` · 24-11
+  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-1` · 24-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-3` · 24-11
+- **3 lugares** — ⛔⛔ **(11-11, Leandro — acota el frame del 03-11) B-roll ■ MISMA PERSONA en OTRO ESPACIO que el a-roll → en Flow se adjunta la imagen de REFERENCIA DE…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:733` · 11-11
+  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-20` · 11-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-42` · 11-11
+- **3 lugares** — ⛔⛔ (20-10 tarde, Leandro — PISA «el color del CARTEL NO cuenta como color de acento» de la mañana) (PISADO 24-10 → reglas/SUBS-CARTELES-OVERLAYS.md §…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:668` · 20-10
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:10` · 24-10
+  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-5` · 24-10
+- **3 lugares** — ⛔ (14-11, Leandro, sobre la MUESTRA de H74 ad4) En un MACRO DE BOCA (ref de bocas, ojos off-screen) la referencia «cabeza+cuello» de `capa_vs_persona…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:886` · 14-11
+  - skills · `C:/Users/user/.claude/skills/composicion/SKILL.md#correcciones-3` · 14-11
+  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-25` · 14-11
+- **3 lugares** — - (17-11) 17-11 (Leandro) PALABRA DE COLOR en el sub = sólo palabras CLAVE elegidas leyendo el guión, nunca una por bloque ni por % (keywords cada bl…
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:147` · 17-11
+  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-13` · 17-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-13` · 17-11
+- **2 lugares** — ⛔⛔ (24-11, auditoría) Los bloques/audiolines van SIN «Corte.» (nunca). RELLENO sí, pero SÓLO cuando hace falta para cumplir el rango de fonemas/sílab…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:283` · 24-11
+  - asentadas(json) · `scripts/sistema/_reglas/24-11-bloques-sin-corte-relleno-si-hace-falta.json` · 24-11
+- **2 lugares** — (12-10, Leandro) AL TERMINAR CADA EDICIÓN (pieza o tanda) el coordinador agrega los ERRORES a `Downloads/ERRORES-EDICION.md` (sección por día/tanda, …
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:458` · 12-10
+  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/errores-edicion-para-leandro.md` · 12-10
 - **2 lugares** — Leandro 13-11 22:1x (H76, b-roll de ad1 «copia de» con el frasco salieron con un frasco inventado; ya había pasado con Claude in Chrome): «siempre qu…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:237` · 13-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-24` · 13-11
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:212` · 13-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-32` · 13-11
 - **2 lugares** — - (18-11) 18-11 Leandro: a-roll con cadencia menor a la planeada → acelerar el clip fuente hasta ×1,06 (cualquier toma; medir con scripts/verificar/c…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:638` · 18-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-6` · 18-11
-- **2 lugares** — - (23-10) Cada texto/subtítulo que se analiza o verifica: escribir SIEMPRE su apertura/animación (tipo, unidad letra/palabra/renglón/bloque, cuadros,…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:375` · 23-10
-  - skills · `C:/Users/user/.claude/skills/analizar-anuncio/SKILL.md#correcciones-14` · 23-10
-- **2 lugares** — ⛔⛔ (28-10 22:5x, Leandro, H69 chat 13) Las PLACAS DE HERRAMIENTA (`linea_tiempo_placa`, `contador_placa`, `onda_placa`, `checklist_placa`, `calendari…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:497` · 28-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-106` · 28-10
-- **2 lugares** — ⛔⛔ (21-10, Leandro, SIEMPRE) POSICIÓN DEL CARTEL = CENTRO-CENTRO del HUECO entre el BORDE DE ARRIBA DEL ENCUADRE (y=0) y el LÍMITE DE ARRIBA DEL PELO…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:716` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-cartel-centro-hueco-pelo.json` · 21-10
-- **2 lugares** — ⛔ (27-10, Leandro, H66-R1 ad2) EXCEPCIÓN: la PIZARRA ANIMADA hecha con `scripts/componer/pizarra_placa.py` en PANTALLA DIVIDIDA (Gonza en cuadro todo…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:402` · 27-10
-  - asentadas(json) · `scripts/sistema/2026-10-27-pizarra-exenta-tope-broll.json` · 27-10
-- **2 lugares** — (07-11, Leandro) ⛔⛔ El doc de producción (PDF + .html) va en el ORDEN EN QUE SE GENERA, no «todas las imágenes arriba y los bloques abajo»: arriba el…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:802` · 07-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-19` · 07-11
-- **2 lugares** — (20-11, Leandro) La ventana de Brave con la pestaña de Flow de Cola Flow va encima de todo, sólo mientras Cola Flow genera (TOPMOST fijado, no el bum…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:262` · 20-11
-  - asentadas(json) · `scripts/sistema/2026-11-20-ventana-flow-fija-tercio-derecho.json` · 20-11
-- **2 lugares** — ⛔ (14-11, revisión real B.5, Ola 1 ítem 3) El paso `qa_clips` de `editar.py` (`qa_clips_generados.py`) frenó 16 piezas por cosas del CLIP o del DOC q…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/EDICION-CORTES-Y-MOTOR.md:307` · 14-11
-  - asentadas(json) · `scripts/sistema/_reglas/14-11-qa-clips-una-vez-por-tanda.json` · 14-11
-- **2 lugares** — (08-10, Leandro: «dentro de la carpeta pitido del banco de Mentra, puse una carpeta llamada firstpitido que son las que más impacto tienen a la hora …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:384` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-first-pitido.json` · 08-10
-- **2 lugares** — ⛔⛔ (24-10 noche, Leandro) TEXTO EVENTUAL ↔ SUB: NINGUNA PALABRA SE LEE DOS VECES. Toda palabra (NÚMERO incluido, en cifra o en letras: «3» = «tres») …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:763` · 24-10
-  - asentadas(json) · `scripts/sistema/2026-10-24-eventual-no-repite-en-sub.json` · 24-10
-- **2 lugares** — - (04-10) LOCAL ANTES QUE LEER (Leandro 04-10): rojo → `<pieza>/edit/_ROJO.md` · flags → `scripts/_RECETAS.md` (nunca leer el código) · inspección → …
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:4` · 04-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-288` · 04-10
-- **2 lugares** — ⛔⛔ (25-10, Leandro — AJUSTA la exención del 21-10 (pitido/) y del 24-10 (sublingual/)) En el HOOK de una renovada FOUNDER (el cuerpo es compartido) n…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:487` · 25-10
-  - asentadas(json) · `scripts/sistema/2026-10-25-pitido-ventana-6-editadas.json` · 25-10
-- **2 lugares** — ⛔⛔ (13-10, Leandro, H32 ad7) JAMÁS se ACHICA el encuadre original del a-roll: nada de `bajar_aroll_titular`, «Gonza bajado 0,8x» ni pip centrado a me…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:301` · 13-10
-  - asentadas(json) · `scripts/sistema/_reglas/13-10-jamas-achicar-encuadre-original.json` · 13-10
-- **2 lugares** — (12-10, Leandro — PISA toda regla de «zona segura / zona de Instagram» para el texto de arriba) El titular/cartel de arriba YA NO se ubica por la zon…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:548` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-titular-sin-zona-instagram-aire-parejo.json` · 12-10
-- **2 lugares** — (08-10, Leandro: «el clip b-roll de persona caminando hacia adelante como el de R70-ad1 segundo 0:15 no debe de durar más de 2 segundos, esto ya que …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:392` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-persona-caminando-2s.json` · 08-10
-- **2 lugares** — (PISADO 31-10 → máximo 2, ver abajo) (21-10 noche, Leandro — PISA el «≤4 a la vez» del 11-10) MÁXIMO 3 agentes `editor` a la vez, siempre (la máquina…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:799` · 31-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-max-3-agentes-maquina-lenta.json` · 21-10
-- **2 lugares** — ⛔ (14-11, revisión real B.7, Ola 1 ítem 5) «!! MÚSICA: N referencias sin medir» salía en CADA corrida de H74 con todas las piezas con su "music" prop…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/TRANSICIONES-RITMO-SONIDO.md:285` · 14-11
-  - asentadas(json) · `scripts/sistema/_reglas/14-11-musica-ref-aviso-donde-se-actua.json` · 14-11
-- **2 lugares** — ⛔⛔⛔ (24-10 noche, Leandro, H61-V2 «HICISTE TODO A-ROLL») LOS FORMATOS VISUALES SON EL PRINCIPAL DIFERENCIADOR DE VIDEO. FORMATO = lo que va DEBAJO: a…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FILOSOFIA-EDICION-RENOVADAS.md:41` · 24-10
-  - asentadas(json) · `scripts/sistema/2026-10-24-formato-visual-primera-linea.json` · 24-10
-- **2 lugares** — (20-10, Leandro, H59/H60 — AMPLÍA la LISTA CERRADA) IMPACTO entra PARA SIEMPRE a la lista cerrada de estilos de b-roll generado (también FOUNDER): 3D…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:716` · 20-10
-  - asentadas(json) · `scripts/sistema/2026-10-20-impacto-en-lista-cerrada.json` · 20-10
-- **2 lugares** — ⛔⛔ (28-10 noche, Leandro) TECHO DE TOKENS POR TIPO DE RENOVADA, TODO INCLUIDO (preparación + edición + verificación + correcciones + criterio / plan …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:281` · 28-10
-  - asentadas(json) · `scripts/sistema/2026-10-28-techo-tokens-por-tipo-de-renovada.json` · 28-10
-- **2 lugares** — - (10-10) (10-10) FOUNDER: por hook ≤ 2 estilos visuales (a-roll+cutaway / split / pip croma / card) · hook+cuerpo = UNA sola canción → reglas/FOUNDE…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:99` · 10-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-206` · 10-10
-- **2 lugares** — - (28-10) 28-10 · Orden en una renovada: visuales con código PRIMERO · correcciones de una revisión apenas vuelve · hooks EN PARALELO con el cuerpo (…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:463` · 28-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-116` · 28-10
-- **2 lugares** — ⛔⛔ (27-10, Leandro, SÓLO H66-H69 — desde H70 vuelve lo vigente salvo que Leandro diga otra cosa — PISA para los HOOKS FOUNDER el «banco libre + 3D ex…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:489` · 27-10
-  - asentadas(json) · `scripts/sistema/2026-10-27-hooks-founder-broll-ia-flow.json` · 27-10
-- **2 lugares** — 20-10 Leandro: los tiempos de CADA PROCESO se registran SÍ O SÍ, sin depender de nadie. (1) Recordatorio automático `.claude/hooks/registro_tiempos.p…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:793` · 20-10
-  - asentadas(json) · `scripts/sistema/2026-10-20-tiempos-cada-proceso.json` · 20-10
-- **2 lugares** — (08-10, Leandro aprobó `analisis/PROPUESTA-CONTROL-CONTEXTO.md`: «OK, en sesión nueva») El gasto es PASOS × CONTEXTO releído; «cortar a ~100 pasos» n…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:595` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-control-de-contexto.json` · 08-10
-- **2 lugares** — - (04-10) LO REPETITIVO VA A LOCAL (Leandro 04-10): estado → `scripts/estado/estado_reno.py <T>` · aviso de agente terminado → no leer su .output, un…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:2` · 04-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-290` · 04-10
-- **2 lugares** — (13-10, R4-MADRE ad7) Corrección de un WINNER ya publicado: los rojos que ya traía el entregable original (p. ej. coherencia por orden de takes, `bro…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:654` · 13-10
-  - asentadas(json) · `scripts/sistema/_reglas/13-10-winner-rojos-preexistentes-no-importan.json` · 13-10
-- **2 lugares** — (12-10, Leandro, H26 ad9) Con PIP CROMA DE ESQUINA (achicado, ~45 %), el SUBTÍTULO va JUSTO ENCIMA de la cabeza de la persona del pip: la base del su…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:343` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-sub-justo-encima-cabeza-pip-esquina.json` · 12-10
-- **2 lugares** — ⛔⛔ (30-10, Leandro) En CADA renovada, **1 video lleva en algún momento 2 INSERTS DE VIDEO DETRÁS DE LA CABEZA, A LA VEZ**, sobre A-ROLL FULLSCREEN: u…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:361` · 30-10
-  - asentadas(json) · `scripts/sistema/2026-10-30-inserts-video-detras-cabeza.json` · 30-10
-- **2 lugares** — - **EL BLOQUE QUE NORMALIZA AFIRMA QUÉ ES, NO ENUMERA QUÉ NO ES** (2026-08-17, R45-c1 — *«es malísimo, cambia»*): *«Y lo primero que digo siempre: en…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/GUION-Y-COPY.md:180` · 17-08
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/normalizar-afirmando-no-negando.md` · 17-08
-- **2 lugares** — - ⛔⛔ **MISMA PERSONA, OTRO FONDO → EL 2º PROMPT DICE DÓNDE SE REUBICA Y QUÉ HAY DETRÁS** (Leandro, 2026-09-27: *«si la misma persona del a-roll cambi…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:64` · 27-09
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/misma-persona-otro-fondo-se-describe.md` · 27-09
-- **2 lugares** — - (29-10) 29-10: FOUNDER — último hook entregado → COMPLETOS DE UNA, sin esperar preguntas abiertas (música por cadena, pool agotado = permutar).
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:479` · 29-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-103` · 29-10
-- **2 lugares** — ⛔⛔ (29-10, Leandro, análisis de refs de CARTELES) ANÁLISIS DE REFERENCIAS CON OPUS (cuando Leandro lo pide): (1) lo CONFIABLE de la medición local (t…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:553` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-analisis-refs-opus-solo-lo-no-medido.json` · 29-10
-- **2 lugares** — ⛔ (23-10, Leandro, muestras de las refs) TEXTO EVENTUAL REPETIDO (la misma palabra que se dice varias veces, un golpe por repetición en huecos distin…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:759` · 23-10
-  - skills · `C:/Users/user/.claude/skills/analizar-anuncio/SKILL.md#correcciones-15` · 23-10
-- **2 lugares** — ⛔⛔ (29-10, Leandro, TODAS las renovadas — PISA el (1) del POOL 23-10 «sin cartel aunque el doc lo traiga») CARTEL DEL DOC = SIEMPRE: si el doc madre …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:842` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-cartel-del-doc-siempre-y-menu-de-tipos.json` · 29-10
-- **2 lugares** — ⛔⛔⛔ (29-10, Leandro — PISA la PALETA MENTRA del 25-10, puntos (1), (2), (3), (5) y (6), y toda mención «paleta Mentra» de colores de TEXTO en reglas/…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:878` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-colores-de-texto-libres.json` · 29-10
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:151` · 18-11
+  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-10` · 18-11
+- **2 lugares** — ⛔⛔⛔ (24-11, auditoría de reglas) EDITAR lo hace el COORDINADOR directo con Opus 5.5 effort MEDIUM, UNA pieza por vez, SIN agentes `editor` (rige el s…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:841` · 24-11
+  - asentadas(json) · `scripts/sistema/_reglas/24-11-editar-opus-medium-sin-agentes.json` · 24-11
+- **2 lugares** — ⛔⛔⛔ (24-11) EDITAR, CORREGIR (`parche_ventana.py`, ruta completa) y ENTREGAR (FINAL CLAUDE, Drive) van SIN controles: `EDITAR_SIN_ETAPAS=1 python edi…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:845` · 24-11
+  - asentadas(json) · `scripts/sistema/_reglas/24-11-sin-controles-tambien-corregir.json` · 24-11
 - **2 lugares** — ⛔⛔ (21-11, Leandro — cierra los choques 1 y 2 de `Downloads/TEXTO-DINAMICO-2026-11-02/_INFORME-letra-a-h.md`) (1) FOUNDER hook + CUERPO COMPARTIDO: e…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:934` · 21-11
-  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-1` · 21-11
-- **2 lugares** — (08-10, Leandro: «si nombra comentarios(plural), añadir inserts de muchos comentarios» · «JOACO-ad6: te faltó el comentario») Plural (comentarios, «n…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:273` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-comentarios-plural-muchos-inserts.json` · 08-10
-- **2 lugares** — ⚠ 22-10: el punto (a) CARTEL queda PISADO por § CARTEL por caracteres. ⛔⛔ (21-10, Leandro confirma) PISO = SUB, cómo se aplica: (a) CARTEL: su letra …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:692` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-cartel-piso-sub-decisiones.json` · 21-10
-- **2 lugares** — ⛔⛔ (19-10, Leandro, H39 chat 11) Cadena de la verificación VISUAL: `leer_frames.py` (Gemini; colgado → Gemma) PRIMERO; lo que Gemma NO PUEDE resolver…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:481` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-lo-que-gemma-no-puede-lo-hace-claude.json` · 19-10
-- **2 lugares** — - ⛔ **Las REFERENCIAS se analizan UNA sola vez, para el doc de producción** (Leandro 07-10): lo que sale (`_analisis/<ref>.md|.json`, `<ref>_PLANOS.j…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:648` · 07-10
-  - asentadas(json) · `scripts/sistema/_reglas/07-10-referencias-se-analizan-una-vez.json` · 07-10
-- **2 lugares** — (16-10, Leandro) Toda información nueva (pedido, corrección, Loom, docx, bajada de Gonza) se cruza con lo vigente (reglas/, docx del cliente, `_DECIS…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:739` · 16-10
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/choques-se-aclaran-siempre.md` · 16-10
-- **2 lugares** — - **⛔ EL MECANISMO SE DICE POR DÓNDE SÍ PASA, NUNCA POR DÓNDE NO** (Leandro, 2026-08-18 — *«todo lo que es tipo "no viene de afuera, es adentro" o "e…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/GUION-Y-COPY.md:163` · 18-08
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/mecanismo-por-donde-si-pasa.md` · 18-08
-- **2 lugares** — (08-10, Leandro, R4-JOACO ad5: «desde el inicio al segundo 0:05 deberías haber añadido comment, por mini-pausa cambiar la posición del comment…») Sec…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:275` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-comment-por-minipausa.json` · 08-10
-- **2 lugares** — ⛔⛔ (27-10, Leandro, H66-H69) SIEMPRE que se edite un FOUNDER —videos COMPLETOS, sólo HOOKS o sólo CUERPOS— el coordinador arma ANTES del 1.er editor …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:448` · 27-10
-  - asentadas(json) · `scripts/sistema/2026-10-27-founder-propuesta-diversificacion-siempre.json` · 27-10
-- **2 lugares** — (07-11, Leandro) **Mismo espacio NO es misma imagen: lo que CAMBIA entre planos también se promptea.** Cada prompt de un espacio repite el lugar con …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:794` · 07-11
-  - asentadas(json) · `scripts/sistema/_reglas/07-11-diferencias-mismo-espacio.json` · 07-11
-- **2 lugares** — ⛔⛔ (30-10, Leandro — AFLOJA «HOOK FOUNDER = a-roll FULLSCREEN + 1 formato» del 12-10/13-10 para DOS hooks) En CADA renovada FOUNDER, **2 de los 6 hoo…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:359` · 30-10
-  - asentadas(json) · `scripts/sistema/2026-10-30-hooks-founder-enteros-en-pip-o-croma.json` · 30-10
-- **2 lugares** — ⛔⛔ (28-10, Leandro, PERMANENTE) CAJA VERDE #43A047 = SIEMPRE con letra BLANCA (3,3:1 medido); letra NEGRA sobre caja verde NUNCA («no pega»), aunque …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:876` · 28-10
-  - asentadas(json) · `scripts/sistema/2026-10-28-cartel-verde-letra-blanca-3a1.json` · 28-10
-- **2 lugares** — - ⛔ **Zips de REHOOKS: los `rehook N.mp4` son REFERENCIAS de otra marca → se REPLICAN en un doc de producción (renovada réplica, una pieza por refere…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:448` · 05-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:32` · 05-10
-- **2 lugares** — ⛔ (14-11, Ola 1 ítem 4b/4c) El control de congelado NO mira la ventana de la ENDCARD ni la de las placas del SUFIJO declarado: lo que cae ENTERO aden…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/EDICION-CORTES-Y-MOTOR.md:311` · 14-11
-  - asentadas(json) · `scripts/sistema/_reglas/14-11-congelado-quieto-declarado.json` · 14-11
-- **2 lugares** — Leandro 03-11: «en los prompts nanobanana, el b-roll si es realista (si ugc, no render, 3d u otro) no debe perder la nomenclatura de 'ugc, iphone sho…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:760` · 03-11
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/broll-realista-prefijo-ugc.md` · 03-11
-- **2 lugares** — (12-10, Leandro, H26 ad7) El A-ROLL FULL va NORMAL, SIN modificar el encuadre: prohibido achicarlo/bajarlo con el borde blureado alrededor (`bajar_ar…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:345` · 12-10
-  - asentadas(json) · `scripts/sistema/_reglas/12-10-aroll-normal-sin-reencuadre-blur.json` · 12-10
-- **2 lugares** — - ⛔ **Marcadores del docx del cliente ([CONFIRMAR CON DATO REAL] «___», [SOLO SI ES REAL: «…»], [EJEMPLO – reemplazar…], pendientes ANMAT/médico) = T…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/GUION-Y-COPY.md:377` · 07-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-258` · 07-10
-- **2 lugares** — ✅ ACLARADO (15-10 noche, Leandro; reemplaza el «A CONFIRMAR» de arriba): altura del SUBTÍTULO por FORMATO VISUAL, no por plano. Formato «a-roll fulls…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:623` · 15-10
-  - asentadas(json) · `scripts/sistema/2026-10-15-sub-altura-por-formato-aclarado.json` · 15-10
-- **2 lugares** — - (04-11) 04-11 d Cola Flow: cuenta Ultra → «Veo 3.1 - Lite [Lower Priority]» (0 créditos) PRIMERO; cuentas gratis no lo tienen → reglas/BLOQUES-Y-GE…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:556` · 04-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-54` · 04-11
-- **2 lugares** — - (26-10) 26-10 Flow: EXTENSIÓN PROPIA «Cola Flow» aprobada (scripts/flow/extension/, rama flow-extension; Chrome real de Leandro, él mirando, Lite L…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:443` · 26-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-127` · 26-10
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:896` · 21-11
+  - skills · `C:/Users/user/.claude/skills/subtitulos-lumina/SKILL.md#correcciones-3` · 21-11
+- **2 lugares** — ⛔⛔ (24-11, auditoría) ESTÁNDAR DE GENERACIÓN: **Veo 3.1 Lite para TODO** (a-roll, b-roll, pizarra, formatos). Omni u otro modelo SÓLO cuando Leandro …
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:275` · 24-11
+  - asentadas(json) · `scripts/sistema/_reglas/24-11-flow-veo-lite-estandar.json` · 24-11
 - **2 lugares** — ⛔ **12-11 (Leandro): el aviso de Flow sale por SATURACIÓN DE CREACIÓN**, no por cómo se escribe el prompt ni por la herramienta que lo manda. Un avis…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:209` · 12-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-29` · 12-11
-- **2 lugares** — - (26-10) 26-10 Cola Flow: aviso de CUENTA (inusual/verificación/costo) → freno total, Seguir sólo Leandro (límite/cuota = temporal, ver 27-10 13:40)…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:446` · 26-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-125` · 26-10
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:184` · 12-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-36` · 12-11
+- **2 lugares** — ⛔⛔ (24-11, auditoría) Todo b-roll que COMPLEMENTA un a-roll (NO los de videos sólo b-roll / VO sobre b-roll) se GENERA de 4 s con Veo 3.1 Lite en mod…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:549` · 24-11
+  - asentadas(json) · `scripts/sistema/_reglas/24-11-broll-complemento-4s-lite-fotograma.json` · 24-11
 - **2 lugares** — - (19-11) (19-11) Cola Flow «pestaña detrás» → scripts/flow/subir_brave_sin_foco.ps1 (sube Brave sin foco) + `seguir`, sin Leandro
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:640` · 19-11
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-2` · 19-11
-- **2 lugares** — - **⛔ NINGUNA ESCENA SE AMBIENTA EN LA CALLE** (Leandro, 2026-08-24 — *«nunca en la calle»*). Hermana de la de abajo y con el mismo alcance —a-roll y…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:207` · 24-08
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/prohibido-escenas-en-la-calle.md` · 24-08
-- **2 lugares** — ⛔⛔ (22-10 noche, Leandro) (1) UN SOLO ANCHO para TODO texto que no es subtítulo (cartel/texto en pantalla, texto eventual, rótulo, placa): el renglón…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:789` · 22-10
-  - asentadas(json) · `scripts/sistema/2026-10-22-texto-no-sub-75-y-15-caracteres.json` · 22-10
-- **2 lugares** — **Pregunta sin respuesta en 5 DÍAS → rige su recomendación (Leandro 24-10 «si, en 5 dias», CHOQUES §19).** Toda pregunta a Leandro lleva su recomenda…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:747` · 24-10
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:414` · 24-10
-- **2 lugares** — ⛔⛔⛔ (29-10, Leandro, H66 R2) NADA DE ANALOGÍAS en ningún clip (b-roll, insert, fondo de croma/pip, 3D, Flow, stock): el clip muestra LO QUE SE DICE, …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:525` · 29-10
-  - asentadas(json) · `scripts/sistema/2026-10-29-sin-analogias-en-formato-repetido.json` · 29-10
-- **2 lugares** — ⛔ (14-11, revisión real B.3, Ola 1 ítem 2) «COLA CERO» (el corte pegado al fin de la palabra) ya NO es una alarma propia de `build.py`: al cerrar, `b…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/EDICION-CORTES-Y-MOTOR.md:303` · 14-11
-  - asentadas(json) · `scripts/sistema/_reglas/14-11-cola-cero-un-juez.json` · 14-11
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:153` · 19-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-10` · 19-11
 - **2 lugares** — - (24-11) 24-11 Leandro: cada video se edita en ≤10 MIN (prep 2 · build 3 · subs/texto/fx 2 · cierre+entrega 3); si se pasa, algo anda mal → frenar y…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:654` · 24-11
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-2` · 24-11
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:167` · 24-11
+  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-6` · 24-11
 - **2 lugares** — - **Código del sistema (12-11, Leandro):** RESTAR (¿ya existe? causa raíz en la función compartida, nombrar consumidores) · ALINEAR (copiar el ejempl…
   - CLAUDE.md · `C:/Users/user/Downloads/EdicionClaude/CLAUDE.md:51` · 12-11
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:596` · 12-11
-- **2 lugares** — - **⛔ EL GUIÓN DE COMENTARIO NOMBRA EL COMENTARIO EN LA PRIMERA ORACIÓN** (Leandro, 2026-08-17): *«los guiones con COMENTARIO, se debe nombrar el com…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/HOOK.md:95` · 17-08
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/comentario-en-la-primera-oracion.md` · 17-08
-- **2 lugares** — Leandro 03-11: «cuando promptees una mujer, nunca digas que tiene canas, a menos que una REF lo tenga completamente; sino no». Y minutos después, par…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:746` · 03-11
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/persona-sin-canas.md` · 03-11
-- **2 lugares** — ⛔⛔ (21-10, Leandro) CRITERIO DE PALABRAS EN ROJO (cartel de texto largo): se resaltan PALABRAS SUELTAS, nunca una frase entera. (1) Candidatas = sólo…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:690` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-criterio-palabras-rojas.json` · 21-10
-- **2 lugares** — Leandro 03-11, viendo H29 c3 B-ROLL 12 (en b24 una ensalada sobre «independientemente de lo que cenes» se había traducido a «manos sirviendo té» porq…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/PROMPTS-E-IMAGENES.md:764` · 03-11
-  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-35` · 03-11
-- **2 lugares** — ⛔ (14-11, Ola 1 ítem 4a) «TEXTO SOBRE TEXTO» falso: una CARD/PLACA que repite lo que dice la voz se tomaba por «subtítulo» aunque estuviera a cientos…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:928` · 14-11
-  - asentadas(json) · `scripts/sistema/_reglas/14-11-texto-sub-propio-por-lugar.json` · 14-11
-- **2 lugares** — (08-10, Leandro, R4-JOACO) (1) «0:17 hasta 0:22 clip a-roll que no debe estar»: un tramo de a-roll SIN VOZ (la persona muestra el producto, pausa lar…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:344` · 08-10
-  - asentadas(json) · `scripts/sistema/2026-10-08-aroll-mudo-y-clip-por-tramo.json` · 08-10
-- **2 lugares** — ⛔⛔ (21-10, Leandro, CUERPO de los FOUNDER) En el CUERPO, Gonza en a-roll a PANTALLA COMPLETA nunca más de ~4 s seguidos: antes de los ~4 s el plano C…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:173` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-cuerpo-aroll-max-4s.json` · 21-10
-- **2 lugares** — (13-10, H31/H32) Un HOOK que después se concatena con un cuerpo (hookear / `hook_mas_cuerpo.py`) NO termina con fundido ni degradé (ni video ni audio…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/FOUNDER-GRABACION-REAL.md:299` · 13-10
-  - asentadas(json) · `scripts/sistema/_reglas/13-10-hook-sin-fundido-final.json` · 13-10
-- **2 lugares** — (21-10 noche, Leandro — EXCEPCIÓN al «todo stock, nunca el banco» de la tanda H36 · H45 · H46 · H49) Del BANCO DE MENTRA SÍ se usan: (1) los b-rolls …
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BROLL.md:509` · 21-10
-  - asentadas(json) · `scripts/sistema/2026-10-21-producto-mentra-del-banco-permitido.json` · 21-10
-- **2 lugares** — - (28-10) Hooks FOUNDER (28-10): los dibujos hechos con CÓDIGO también son «una vez en la vida» (ni en espejo ni recoloreados) → visual nuevo con her…
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:475` · 28-10
-  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-107` · 28-10
-- **2 lugares** — - ⛔ **EL RELLENO VA EN TODO BLOQUE QUE NO LLEGA AL MÍNIMO — no sólo en hook y CTA** (Leandro, 2026-09-22: *«si los guiones de cada bloque no llega al…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:45` · 22-09
-  - memoria · `C:/Users/user/.claude/projects/c--Users-user-Downloads-EdicionClaude/memory/relleno-en-todo-bloque-corto.md` · 22-09
-- **2 lugares** — - (10-10) CORTE BUG = dos cortes muy juntos sin ninguna palabra en el medio (no lo ve `cuadro_intruso`): medir cortes × palabras, salteando las luces.
-  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:104` · 10-10
-  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-203` · 10-10
-- **2 lugares** — ⛔⛔ (19-10, Leandro, H39 chat 12) LINK DE UN .mp4 EN EL CHAT = la COPIA DE VISTA PREVIA, nunca el entregable: la vista previa de VS Code no decodifica…
-  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SISTEMA-Y-PROTOCOLO.md:696` · 19-10
-  - asentadas(json) · `scripts/sistema/2026-10-19-preview-mp4-con-sonido.json` · 19-10
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:110` · 12-11
+- **2 lugares** — (15-11, Leandro, H77 ad6 0:35 = VELIA 6) Un clip de Veo salió con acento de España. La voz de cada personaje dice «argentina, porteña» (no sólo «arge…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:220` · 15-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-23` · 15-11
+- **2 lugares** — ⛔⛔ (24-11, auditoría) En una RÉPLICA el SUBTÍTULO también copia el color de su referencia (como el cartel y el texto eventual; colores libres 29-10).…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/SUBS-CARTELES-OVERLAYS.md:842` · 24-11
+  - asentadas(json) · `scripts/sistema/_reglas/24-11-replica-sub-color-de-la-ref.json` · 24-11
+- **2 lugares** — - (16-11) 16-11 Réplica de ref PAUSADA: punto y aparte = pausa mediana de la ref (~0,5 s), no 0,185 → reglas/EDICION-CORTES-Y-MOTOR.md § Silencios.
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:141` · 16-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-18` · 16-11
+- **2 lugares** — 🔓 **13-11 (Leandro): Cola Flow RECUERDA cómo dejó la caja de prompt y no la re-verifica en cada envío** (amplía 03-11 f). La configuración (Imagen/Ví…
+  - reglas/ · `C:/Users/user/Downloads/EdicionClaude/reglas/BLOQUES-Y-GENERACION.md:148` · 13-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-31` · 13-11
+- **2 lugares** — - (17-11) 17-11 (Leandro) LETTERBOX = recuadro 1:1, borde recto, 3 variantes: negro liso / blanco liso / video desenfocado de fondo → reglas/FOUNDER-…
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:145` · 17-11
+  - skills · `C:/Users/user/.claude/skills/edicion-aroll/SKILL.md#correcciones-15` · 17-11
+- **2 lugares** — - (24-11) (24-11) Flow «No se pudo generar el audio» → ajustes: activar «sin sonido» y reenviar (sólo b-roll) → reglas/BLOQUES-Y-GENERACION.md § 24-11
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:166` · 24-11
+  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-6` · 24-11
+- **2 lugares** — - (12-11) brief de Flow de una tanda = `scripts/flow/brief_tanda_flow.py <T> --doc <md>` (tablas desde el doc/spec: `avatar`, `avatares`, `sin_frasco…
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:111` · 12-11
+  - skills · `C:/Users/user/.claude/skills/renovacion/SKILL.md#correcciones-39` · 12-11
+- **2 lugares** — - (19-11) (19-11) Volcar de paquete/sobre = madre con el paquete DADO VUELTA y polvo SÓLO por la boca (si no, Veo lo saca por una esquina) → PROMPTS-…
+  - recordatorio · `C:/Users/user/Downloads/EdicionClaude/.claude/hooks/reglas_recientes.md:155` · 19-11
+  - skills · `C:/Users/user/.claude/skills/prompteo/SKILL.md#correcciones-10` · 19-11
 
-Grupos de duplicadas: 359 (se listan hasta 200; todo en el .json).
+Grupos de duplicadas: 29 (se listan hasta 200; todo en el .json).

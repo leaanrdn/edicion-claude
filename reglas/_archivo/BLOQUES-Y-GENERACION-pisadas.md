@@ -25,3 +25,21 @@ Sacadas por `scripts/sistema/archivar_pisadas.py`. NO son vigentes: la vigente e
 ### ⛔⛔ 10-11: Claude GENERA TODOS LOS CLIPS en Flow con Claude in Chrome — Cola Flow NUNCA (LEVANTADO 12-11, ver abajo) — era la línea 205
 
 (PISADO 24-11 en la cantidad → ≤3 videos y ≤4 imágenes a la vez, se sigue mientras baja) ⛔ **RITMO DE VIDEOS EN FLOW = RÁFAGAS POR CUPO (Leandro 10-11 noche; pisa la pausa al azar de 60–120 s entre videos).** (1) **Videos:** hasta **8 videos en curso si el envío es ×2** (= 4 envíos a-roll) o **6 si es ×1** (= 6 envíos b-roll); se manda el siguiente **a medida que se libera un cupo** (un video terminado = un cupo; se cuenta por tarjeta, no por envío). Vara: ~6 en 2 min está bien. (2) **Cada ~15 videos enviados** (un envío ×2 cuenta 2): pausa `python -P scripts/flow/bitacora_flow.py <T> esperar 35 50`, y el contador vuelve a 0. (3) **Imágenes: sin límite ni pausas** (Nano Banana). (4) Sigue igual: la mirada de ~8 s después de CADA envío buscando «actividad inusual» → FRENO y aviso a Leandro (la recuperación la hace él a mano); `bitacora_flow.py pegar` + ctrl+V; LISTO/AVISO anotados; `tiempos_flow.py` al cerrar cada tanda. Dato: las pausas de 60–120 s no evitaron el 3.er aviso (26.º video desde la recuperación). (Leandro 10-11: «puedes generar 6 en 2 minutos, prueba asi. yo creo que te conviene generar videos en rafagas de 8 videos si es x2 por generación, o 6 si es por uno. vas generando a medida que se libera un cupo. una vez hagas 15 aprox, esperas entre 35 a 50s. todo esto que te digo cuenta para videos. imagenes puedes sin limite.»)
+
+### BLOQUES Y GENERACION — era la línea 28
+
+- (PISADO 24-11 → § «24-11: bloques SIN «Corte.» · relleno SÓLO si hace falta para el rango») ⛔⛔ **EN SUSPENSO DESDE EL 2026-09-23, HASTA NUEVO AVISO: los bloques a generar van SIN relleno
+  ni «Corte.»** y cierran con `At "<2 últimas palabras>" se calla 4 segundos. mujer habla cadencia
+  muy rapida.` (clips de 10 s, con marca de agua → `scripts/marca_agua/`). Spec:
+  `"generacion": "silencio"`. Memoria `generacion-silencio-sin-relleno`. Las dos reglas de relleno
+  de abajo quedan para cuando se levante.
+  ⛔ **CIERRE NUEVO desde el 2026-09-25** (Leandro: *«para futuro y todo bloque de R65 c6 y c7, al final poner
+  'audio sin microfono, voz no aislada.', y remover 'At "de abajo." se calla 2 segundos. mujer habla cadencia
+  muy rapida.'»*): el bloque termina en **`audio sin microfono, voz no aislada.`** y ya no pide silencio ni
+  cadencia. Lo emite `armar_bloques.py::_silencio`. La forma vieja sólo sobrevive en piezas YA generadas con
+  ella (`"cola_silencio_vieja": true` en el spec — R65 c1-c5), porque el doc es el registro de lo pedido. En
+  dualcast, el cierre `<VOZ> NO-LIPSYNC` del prompt ganador sigue siendo lo último.
+
+### ⛔⛔ 10-11: Claude GENERA TODOS LOS CLIPS en Flow con Claude in Chrome — Cola Flow NUNCA (LEVANTADO 12-11, ver abajo) — era la línea 193
+
+(PISADO 24-11 → Veo 3.1 Lite para TODO, pizarra incluida: § ESTÁNDAR DE GENERACIÓN 24-11) ⛔ **10-11 (Leandro): PIZARRA FACELESS en Flow = modelo OMNI, 10 s, ×1 generación** (el más barato), en vez de «Veo 3.1 - Lite [Lower Priority]» ×2 del resto de los a-roll. Si hay varias opciones Omni, la más barata que haga 10 s. Fotogramas 9:16 con la imagen de pizarra de su bloque. Procedimiento: `scripts/flow/PROCEDIMIENTO-FLOW-CHROME.md`. (Leandro 10-11: «los que son con pizarra faceless, hazlos con siempre Omni 10s(el más barato), x1 generación.») (Leandro 10-11: «los que son con pizarra faceless, hazlos con siempre Omni 10s(el más barato), x1 generación.»)

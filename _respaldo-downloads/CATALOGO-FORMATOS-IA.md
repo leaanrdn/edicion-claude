@@ -86,20 +86,20 @@ No cuenta lo que le pasó: cuenta lo que sabe. Se elige según el producto:
 | **CLAYMOTION** | plastilina en maqueta, aspecto stop-motion | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/claymotion.md) |
 | **CROCHET** | muñecos tejidos (amigurumi) | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/crochet-song-ads.md) |
 | **PUZZLE** | personas y cosas hechas de piezas de rompecabezas | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/puzzle.md) |
-| **LEGO — personajes de bloques** | minifiguras y escenas de bloques de plástico. Dos usos: una caja que explota y se arma sola en el producto (hook) · una maqueta con minifiguras que actúan una escena cotidiana, con voz en off | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/lego.md) (1 ejemplo de 8 s) |
-| **MUPPETS — títeres de felpa** | títeres de tela de la TV de los 70-80, con costuras a la vista y luz plana. El títere dice en voz alta las verdades incómodas que en boca de un actor sonarían agresivas | 🆕📄 [ficha](FORMATOS-IA-2026-11-21/fichas/muppets.md) |
+| **LEGO** | personajes de bloques: minifiguras y escenas de bloques de plástico. Dos usos: una caja que explota y se arma sola en el producto (hook) · una maqueta con minifiguras que actúan una escena cotidiana, con voz en off | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/lego.md) (1 ejemplo de 8 s) |
+| **MUPPETS** | títeres de felpa y tela de la TV de los 70-80, con costuras a la vista y luz plana. El títere dice en voz alta las verdades incómodas que en boca de un actor sonarían agresivas | 🆕📄 [ficha](FORMATOS-IA-2026-11-21/fichas/muppets.md) |
 | **PAPEL RECORTADO** | dos variantes: **diorama** (5-8 capas de cartulina dentro de una caja con luz, con sombras reales entre capas y la cámara que se mete entre ellas) · **collage editorial ESTILO VOX** (papel rasgado, recortes, sellos, flechas y diagramas sobre una mesa de papel) | 🆕📄 [diorama](FORMATOS-IA-2026-11-21/fichas/papel-recortado.md) · 🆕 [collage VOX](FORMATOS-IA-2026-11-21/fichas/educational-animation.md) |
 
 ### 4. 2D DIBUJADO
 | nombre | qué es | estado |
 |---|---|---|
-| **SIMPSONS — 2D sitcom amarilla** | 2D de sitcom de los 90, piel amarilla, contorno negro | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/simpsons.md) |
+| **SIMPSONS** | 2D de sitcom de los 90, piel amarilla, contorno negro | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/simpsons.md) |
 | **2D RETRO** | dibujo animado clásico de tinta, con el producto real metido en el dibujo | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/2d-retro-y-stickman.md) |
 | **STICKMAN** | monigote de palitos, color de contraste | 🆕 misma ficha que 2D RETRO |
 | **2D CREMA** | 2D de personajes con cara sobre fondo crema | ✅ |
-| **RICK AND MORTY — 2D sitcom adulta** | 2D plano, trazo grueso, colores ácidos, ciencia ficción casera. Se lee como un dibujo animado para adultos, no como publicidad | 🆕📄 [ficha](FORMATOS-IA-2026-11-21/fichas/rick-and-morty.md) |
-| **ANIME — animación japonesa** | cel-shading, cielos pintados a mano y líneas de velocidad. Permite exagerar el problema (ojos que tiemblan, sudor, aura oscura) y la transformación luminosa con el producto sin que quede ridículo: en anime ese melodrama es lo normal | 🆕📄 [ficha](FORMATOS-IA-2026-11-21/fichas/anime.md) |
-| **CÓMIC — historieta animada** | tinta negra dura, sombras en bloque y un solo color de acento. Viñetas con borde, onomatopeyas y globos de diálogo, con voz en off dramática | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/cartoon-comic.md) (el único ejemplo es una prueba de estilo, no un anuncio) |
+| **RICK AND MORTY** | 2D de sitcom adulta: plano, trazo grueso, colores ácidos, ciencia ficción casera. Se lee como un dibujo animado para adultos, no como publicidad | 🆕📄 [ficha](FORMATOS-IA-2026-11-21/fichas/rick-and-morty.md) |
+| **ANIME** | animación japonesa: cel-shading, cielos pintados a mano y líneas de velocidad. Permite exagerar el problema (ojos que tiemblan, sudor, aura oscura) y la transformación luminosa con el producto sin que quede ridículo: en anime ese melodrama es lo normal | 🆕📄 [ficha](FORMATOS-IA-2026-11-21/fichas/anime.md) |
+| **CÓMIC** | historieta animada: tinta negra dura, sombras en bloque y un solo color de acento. Viñetas con borde, onomatopeyas y globos de diálogo, con voz en off dramática | 🆕 [ficha](FORMATOS-IA-2026-11-21/fichas/cartoon-comic.md) (el único ejemplo es una prueba de estilo, no un anuncio) |
 
 ### 5. VIDEOJUEGO
 | nombre | qué es | estado |
@@ -112,6 +112,10 @@ No cuenta lo que le pasó: cuenta lo que sabe. Se elige según el producto:
 
 ### Los que ya hacemos ✅
 Todo lo que lleva una persona real (UGC, autoridad, QA, pizarra, fake podcast, mudos) está en **A.1 REAL**. Fuera de eso ya hacemos: TEXT-STACK MUDO · ANIMADO
+
+| nombre | cómo se cuenta | ficha |
+|---|---|---|
+| **3D Pixar (@tjrtradez / @franguess)** | 3D Pixar de marca personal: la persona dueña de la marca, hecha personaje, cuenta su historia en escenas con diálogo, cierra a cámara y lleva música slowed. Lo hicimos con Chiara (23/25-11) | [estilo medido](ESTILOS/mp01-marca-personal-animado-matias-fisher.md) |
 
 ### Nuevos, analizados 🆕
 | nombre | cómo se cuenta | ficha |
@@ -127,20 +131,21 @@ Todo lo que lleva una persona real (UGC, autoridad, QA, pizarra, fake podcast, m
 | **PS2 HISTORIA** | underdog de 20-26 s: humillación → confesión seca → prueba absurda → remate. En capítulos, con el mismo personaje | [ps2-historia](FORMATOS-IA-2026-11-21/fichas/ps2-historia.md) |
 | **UGC DIBUJADO** | un UGC clásico («razones por las que amo X») pasado a dibujo (SIMPSONS) | [simpsons](FORMATOS-IA-2026-11-21/fichas/simpsons.md) |
 | **GUÍA EN LISTA (MANIQUÍ)** | rutina o lista visual sin relleno, que se guarda como ficha técnica | [maniqui](FORMATOS-IA-2026-11-21/fichas/maniqui.md) |
-| **SKETCH DE PERSONAJES (títeres / sitcom adulta)** | micro-sketch cómico de diálogo rápido y absurdo, que rompe la cuarta pared. El personaje se burla del problema (y hasta de la publicidad) y termina recomendando el producto a regañadientes | [muppets](FORMATOS-IA-2026-11-21/fichas/muppets.md) · [rick-and-morty](FORMATOS-IA-2026-11-21/fichas/rick-and-morty.md) 📄 |
+| **SKETCH DE PERSONAJES (MUPPETS / RICK AND MORTY)** | micro-sketch cómico de diálogo rápido y absurdo, que rompe la cuarta pared. El personaje se burla del problema (y hasta de la publicidad) y termina recomendando el producto a regañadientes | [muppets](FORMATOS-IA-2026-11-21/fichas/muppets.md) · [rick-and-morty](FORMATOS-IA-2026-11-21/fichas/rick-and-morty.md) 📄 |
 | **EXPLICATIVO ESTILO VOX** | micro-documental: el mito o la causa oculta → el mecanismo dibujado → el producto como la solución lógica. Se procesa como divulgación, no como venta | [educational-animation](FORMATOS-IA-2026-11-21/fichas/educational-animation.md) (los ejemplos son demos, no anuncios) |
-| **UFC FIGHT NIGHT — pelea en el octágono** | el producto pelea contra el rival (el líder caro, el remedio de siempre o el síntoma hecho personaje) en una pelea con rounds: presentación tipo cartelera «A VS B» → el rival arranca ganando → remontada → nocaut. Se ve como la transmisión de una pelea paga por TV, con jaula, humo, luces de estadio y estadísticas en pantalla. Sirve para gente que ya compara opciones | 🆕📄 [ufc-fight-night](FORMATOS-IA-2026-11-21/fichas/ufc-fight-night.md) |
+| **UFC FIGHT NIGHT** | pelea en el octágono: el producto pelea contra el rival (el líder caro, el remedio de siempre o el síntoma hecho personaje) en una pelea con rounds: presentación tipo cartelera «A VS B» → el rival arranca ganando → remontada → nocaut. Se ve como la transmisión de una pelea paga por TV, con jaula, humo, luces de estadio y estadísticas en pantalla. Sirve para gente que ya compara opciones | 🆕📄 [ufc-fight-night](FORMATOS-IA-2026-11-21/fichas/ufc-fight-night.md) |
 | **TERROR DOMÉSTICO** | el problema es el monstruo: tensión → amenaza → giro con alivio, que es cuando aparece el producto. Ej. de la ficha: «el visitante de las 3 AM» (sueño). Para Mentra calza el zumbido que no deja dormir de noche | 🆕📄 [horror](FORMATOS-IA-2026-11-21/fichas/horror.md) |
 | **SKETCH ANTI-ANUNCIO (MARCA PERSONAL)** | sketch cómico con un avatar hecho a partir de la PERSONA dueña de la marca personal. No vende, no habla, no tiene texto; la marca va puesta en la ropa y el video se repite en bucle (la referencia transcurre en un ascensor y un parking). Formato de reserva, «para tener por ahí» (Leandro, 21-11) | [marca-personal](FORMATOS-IA-2026-11-21/fichas/marca-personal.md) |
-| **SINGING INGREDIENTS — ingredientes que cantan** | variante de SONG AD: cada ingrediente del producto, en 3D macro con ojos y boca, canta en 1.ª persona su beneficio y al final se funde en el envase. Convierte la lista de ingredientes, que es lo más aburrido del anuncio, en un jingle pegadizo. Sirve cuando el valor está en la fórmula (perfume, skincare, suplementos) y para gente que ya conoce el problema o la solución | 🆕📄 [singing-ingredients](FORMATOS-IA-2026-11-21/fichas/singing-ingredients.md) |
-| **ESTÁTICO — imagen fija** | UNA imagen, no un video: una sola idea que se entiende en 1,5 s. 4 tipos: foto del producto sola · tarjeta de oferta · frase de texto sobre fondo liso · reseña o cita. Dura mucho: en el análisis de 336 anuncios de Meta (The Boring Marketer), 24 de los 34 que más tiempo siguieron activos (203 a 572 días) son estáticos | 🆕📄 [estatico](FORMATOS-IA-2026-11-21/fichas/estatico.md) |
-| **NATIVES — parece un post de la red** | camuflado de publicación normal, nada que «grite» anuncio. Dos familias: **imagen** (foto cruda de celular, captura de Notas, nota escrita a mano, una búsqueda con el producto abajo) · **video** (cliente que se graba con su celular, respuesta a un comentario, captura de un hilo de Reddit o X). La familia de video se parece a lo que ya hacemos en UGC y QA-COMENTARIO | 🆕📄 [natives](FORMATOS-IA-2026-11-21/fichas/natives.md) |
+| **SINGING INGREDIENTS** | ingredientes que cantan, variante de SONG AD: cada ingrediente del producto, en 3D macro con ojos y boca, canta en 1.ª persona su beneficio y al final se funde en el envase. Convierte la lista de ingredientes, que es lo más aburrido del anuncio, en un jingle pegadizo. Sirve cuando el valor está en la fórmula (perfume, skincare, suplementos) y para gente que ya conoce el problema o la solución | 🆕📄 [singing-ingredients](FORMATOS-IA-2026-11-21/fichas/singing-ingredients.md) |
+| **ESTÁTICO** | UNA imagen, no un video: una sola idea que se entiende en 1,5 s. 4 tipos: foto del producto sola · tarjeta de oferta · frase de texto sobre fondo liso · reseña o cita. Dura mucho: en el análisis de 336 anuncios de Meta (The Boring Marketer), 24 de los 34 que más tiempo siguieron activos (203 a 572 días) son estáticos | 🆕📄 [estatico](FORMATOS-IA-2026-11-21/fichas/estatico.md) |
+| **NATIVES** | parece un post de la red, camuflado de publicación normal, nada que «grite» anuncio. Dos familias: **imagen** (foto cruda de celular, captura de Notas, nota escrita a mano, una búsqueda con el producto abajo) · **video** (cliente que se graba con su celular, respuesta a un comentario, captura de un hilo de Reddit o X). La familia de video se parece a lo que ya hacemos en UGC y QA-COMENTARIO | 🆕📄 [natives](FORMATOS-IA-2026-11-21/fichas/natives.md) |
 
 ---
 
 ## C. Combinaciones que ya vienen probadas en las referencias
 | CÓMO SE CUENTA | × CÓMO SE VE |
 |---|---|
+| 3D Pixar (@tjrtradez / @franguess) | 3D PIXAR / DISNEY |
 | SONG AD | CROCHET · CLAYMOTION (R&B cantado) · 3D PIXAR |
 | FÁBULA MÉDICA | ESQUELETO |
 | DOS CAMINOS | 3D PIXAR — PIEL DE COLOR |
@@ -160,7 +165,5 @@ Todo lo que lleva una persona real (UGC, autoridad, QA, pizarra, fake podcast, m
 | NATIVES (video) | REAL CASERO LO-FI |
 
 ---
-
-⚠ **Marcas registradas** (SIMPSONS, RICK AND MORTY, LEGO, MUPPETS, DISNEY/PIXAR): el nombre sirve para reconocer el estilo, pero los personajes se generan propios. Uno que se parezca demasiado al original puede hacer que Meta rechace el anuncio o traer un reclamo.
 
 ⚠ **Tablas de las fichas**: algunas salieron con las columnas pegadas por espacios, porque el texto sale así de la página de Gemini. El contenido está entero.

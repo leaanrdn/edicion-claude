@@ -485,3 +485,8 @@ Historial podado por `scripts/sistema/podar_historial.py`. NO es regla vigente: 
 - (29-10) 29-10 21:1x: lo que MUESTRA cada b-roll no se repite (dos oídos 3D = repetido), PARA TODO (video, renovada, tanda y contra lo ya hecho); partir de los b-rolls que Leandro aprobó.
 - (29-10) 29-10: 3D = receta R74 (otro sistema del cuerpo, otra cosa que se mueve, otro color, ~25 palabras); tabla de la renovada sin repetidos.
 - (29-10) 29-10 22:1x: subestilo 3D «ESTADO ENFERMO» (parte del cuerpo enferma, viva y literal; modelo R68 clip 26) = herramienta de diversificación de b-rolls.
+
+- (30-10) 30-10: FOUNDER = 2 de 6 hooks por renovada ENTEROS en pip/croma (1 CROMA centro sobre 3D + 1 PIP esquina; pip ≠ croma), sin a-roll full; diversifican b-rolls + esquina; cartel igual → FOUNDER-GRABACION-REAL § 5.
+- (30-10) 30-10: PDF de prompts de Flow = cada clip con su ORACIÓN del hook y el tramo en DORADO (solo, `prompts_md_a_pdf.py` → `oracion_por_clip.py`; la cita «…» de la tabla tiene que ser literal) → PROMPTS-E-IMAGENES § prompts COPIABLES.
+- (30-10) 30-10 ⛔⛔⛔: ANCLAS VARIADAS — b-rolls de la renovada NO anclados una y otra vez a «zumbido/pitido en el oído»; cada clip a lo distintivo del hook (promesa/beneficio/acción/edad/objeto); ≤1 al síntoma por renovada (aviso de `oracion_por_clip.py`) → BROLL § Posición del b-roll.
+- (30-10) 30-10: cada renovada = 1 video con 2 INSERTS DE VIDEO DETRÁS DE LA CABEZA a la vez (a-roll full, uno a cada lado, la cabeza pisa apenas el borde, sin bloquear) → FOUNDER-GRABACION-REAL § 5.

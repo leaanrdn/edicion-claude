@@ -221,13 +221,13 @@
   diferencia contra el render sin inserts. Mismo criterio que el cartel y la card de comentario.
   ⛔ **Y VA ARRIBA DE LA CABEZA** (Leandro, 25-09, elegido entre «arriba de la cabeza» y «subir los
   subs»): en un talking-head la banda cuello↔subs casi no existe (~60 px) y **debajo de los subs queda
-  fuera del safe zone de IG** (y>1460, lo tapa la UI) — ahí lo había mandado la primera corrección de ⚠ PISADO 22-10 noche: zona segura fuera del sistema
-  R65-c1. Arriba del pelo, centrado, piso y=150 (`PISO_ARRIBA`); si no entra ni así, se reporta, no se tapa.
+  fuera del safe zone de IG** (y>1460, lo tapa la UI) — ahí lo había mandado la primera corrección de
+  R65-c1. Arriba del pelo, centrado, piso y=150 (`PISO_ARRIBA`); si no entra ni así, se reporta, no se tapa. (⚠ zona segura sin efecto desde 22-10 noche: bordes 0-1920)
 - ⛔ **SI NO ENTRA NI ASÍ (selfie cerrado, pelo pegado al techo del safe zone): PANTALLA COMPLETA
   BREVE** (Leandro, 27-09, R66-c6: *«si se usa una imagen de insert, utilizar la misma imagen
   extrayéndola… misma imagen insert que en el video de referencia»*). Medido con `banda_cabeza()`:
-  si el pelo ya está en o por encima del safe zone (230) en TODOS los tramos del insert, no hay ⚠ PISADO 22-10 noche: zona segura fuera del sistema
-  banda libre posible — no se fuerza el recuadro. `scripts/componer/insert_pantalla_completa.py`
+  si el pelo ya está en o por encima del safe zone (230) en TODOS los tramos del insert, no hay
+  banda libre posible — no se fuerza el recuadro (⚠ zona segura sin efecto desde 22-10 noche: bordes 0-1920). `scripts/componer/insert_pantalla_completa.py`
   hace el overlay sobre `av_nosubs.mp4` ANTES de subs, y acepta IMAGEN o VIDEO como fuente.
   ⛔ **Default `cover`** (27-09, 2ª vuelta, R66-c1: Leandro rechazó «pésimo» la placa gris con
   tarjeta blanca) — cover-crop centrado, SIN placa ni borde, para imagen y para video; el modo
@@ -427,7 +427,7 @@ Leandro 07-10: «regla dura de edición/suggest b-roll: videos Mentra con 4 o m�
 - **La duración la decide la voz:** largo = lo que la voz habla de eso (piso 0,8, techo el fin de su idea) · posición repartida (anticipa/apoya/remata) · un clip por ítem si enumera · densidad en ARCO. El `snap` de `build.py` se apaga con el 4º elemento del insert. ⛔ **Pieza con POCOS b-rolls → cada b-roll con MÁS RUEDO** (hasta el techo: el fin de la idea que ilustra, y algo más si la idea sigue): la pieza no es dinámica de por sí (Leandro 27-09, R66-c5).
 - **Al colocar por keyword:** nunca en el HOOK · respeta el género del avatar · clip con texto quemado se descarta · mirar el frame antes.
 - ⛔ **VOCABULARIO (Leandro 27-09): «insert» = imagen o video SUPERPUESTO al a-roll sin llenar el cuadro (recuadro); a PANTALLA COMPLETA es «b-roll»**, y corren las reglas de b-roll.
-- ⛔ **Insert flotante (recuadro): ARRIBA de la cabeza, CENTRADO, nunca cruza los subtítulos ni tapa cabeza y cuello** (debajo de los subs queda fuera del safe zone de IG). ⚠ PISADO 22-10 noche: zona segura fuera del sistema
+- ⛔ **Insert flotante (recuadro): ARRIBA de la cabeza, CENTRADO, nunca cruza los subtítulos ni tapa cabeza y cuello** (debajo de los subs queda fuera del safe zone de IG). (⚠ zona segura sin efecto desde 22-10 noche: bordes 0-1920)
 - ⛔ **Persona chica (PIP) = el foco pasa al fondo**: pip donde la IMAGEN carga el mensaje (y ese clip es el más claro); full donde lo carga la persona.
 - ⛔⛔ **FOUNDER: frase repetida (también DENTRO de una toma) → queda SIEMPRE el ÚLTIMO intento, el que sigue de corrido**; hueco > 1 s en el transcript = medir energía y transcribir ese tramo aislado ANTES de decidir (Leandro 01-10, «ERROR GRAVE»; `reglas/FOUNDER-GRABACION-REAL.md` §3).
 - ⛔⛔ **FOUNDER: transcribir el crudo POR PEDACITOS DE VOZ → en el texto qué va (último intento) → ubicar → recortar; control final `voz_escondida.py`** (Leandro 08-10, R4-MADRE ad2: Whisper escondió 2 intentos estirando palabras y salió con todo verde) — `reglas/FOUNDER-GRABACION-REAL.md` §2.
@@ -512,8 +512,6 @@ Un clip que ya salió en cualquier proyecto FOUNDER (GON/FOUNDER-R0-GONZA, GON/F
 
 ## Estilos por video (20-10)
 
-(20-10, Leandro, H59/H60) **Nunca un solo estilo de b-roll en un video**: los clips generados de un mismo hook/pieza ALTERNAN estilo de la lista cerrada (p. ej. 3D DIGITAL · 3D GOLDEN · 3D DIGITAL bajo un pip centro; ACTING + SELFIE; CÁMARA DE SEGURIDAD + ACTING). Vale también para el antes/después de la misma persona: el antes y el después pueden ir en estilos distintos (misma persona y lugar). Bajo PIP CROMA CENTRO sólo hay 3D DIGITAL · 3D GOLDEN · unboxing/frasco Mentra UGC → se alterna entre esos. Un video con UN solo clip generado no aplica. (Leandro 20-10: «no deben ser un solo estilo de b-roll por video»)
-
 ⛔⛔ (29-10, Leandro — AFLOJA el «nunca un solo estilo de b-roll en un video» del 20-10) Un video (en FOUNDER, el HOOK con su escena continua) PUEDE llevar clips de UN solo estilo de la lista cerrada (p. ej. 3 × 3D, o 2 ACTING de la misma escena), pero NO en TODOS los videos de la renovada: al menos uno alterna estilos, y entre videos los estilos y las ideas tienen que ser DISTINTOS («mientras propongas cosas distintas, genial»). El `_PLAN-EDICION.md` anota qué videos van con un solo estilo y cuál. Cierra la pregunta 3 (H67 R2) y los choques H66 R2 n.º 2 y H68 R2 n.º 4 (quedan como están). Lo entregado no se toca. (Leandro 29-10: «(15:4x, sobre la pregunta «¿acepto que un hook tenga clips de un solo estilo?») 4 si, pero no en cada video de la renovada. mientras propongas cosas distintas, genial»)
 
 ⛔⛔⛔ (29-10, Leandro, H66 R2) NADA DE ANALOGÍAS en ningún clip (b-roll, insert, fondo de croma/pip, 3D, Flow, stock): el clip muestra LO QUE SE DICE, literal — la persona con el síntoma, o el mecanismo real en 3D (células ciliadas, zona auditiva del cerebro, vaso sanguíneo, nervio). Un objeto que «se parece» (campana, panal, alarma, cable con pulso, ciudad que se apaga, semáforo, pava, diapasón, vidrio empañado, caño con humedad) = ANALOGÍA = PROHIBIDO, aunque sirva para esquivar «una oreja es una oreja» (FORMATO REPETIDO): ahí se cambia a OTRA parte literal del mecanismo o a la persona en otra situación. Vara antes de escribir el prompt: «¿el clip muestra la cosa que se nombra o algo que se le parece?». Regla madre: `reglas/PROMPTS-E-IMAGENES.md` § CLIPS METÁFORA PROHIBIDOS (18-10). (Leandro 29-10: «(19:5x) los que faltan excepto el n1, son malos. son malos porque SON ANALOGÍAS. NADA DE ANALOGÍAS YA TE LO DIJE MIL VECES»)
@@ -529,8 +527,8 @@ Un clip que ya salió en cualquier proyecto FOUNDER (GON/FOUNDER-R0-GONZA, GON/F
 ## Insert PEGADO: regla de cercanía (Leandro 22-10)
 
 - Todo lo que se lee o se mira se APILA pegado a la cabeza (cartel → cabeza → sub → insert); **nunca un hueco grande en el medio**. Insert flotante: pegado debajo del cuello, o del sub si el sub va debajo, a ≈35 px; si el lado de arriba tiene más aire y entra, arriba del pelo. Nunca al fondo del cuadro con el pecho vacío en el medio.
-- Caso: H46 ad9 (`_insert_oido.json` con `y 1480` fijo, copiado a ad1-ad6) → insert a ~400 px del mentón. ⚠ PISADO 22-10 noche: zona segura fuera del sistema
-- Hasta que pase el automático (`insert_recuadro.py --pegado`, gate `insert_cerca`, en PLAYGROUND): la `y` del insert se calcula con `scripts/verificar/espacio_libre.py` (fondo del cuello + sub + 35), nunca el 1480 por defecto. Mapa de zonas: `Downloads/RECURSOS-EDICION.md` § D. (Leandro 22-10: «el texto está muy arriba, abajo le sigue la cabeza, y abajo dejas un espacio muy grande para terminar insertando imagen muy abajo. la idea es que no se distancien tanto en altura; si puedes insertarlo más cerca debes hacerlo») ⚠ PISADO 22-10 noche: zona segura fuera del sistema
+- Caso: H46 ad9 (`_insert_oido.json` con `y 1480` fijo, copiado a ad1-ad6) → insert a ~400 px del mentón. (⚠ zona segura sin efecto desde 22-10 noche: bordes 0-1920)
+- Hasta que pase el automático (`insert_recuadro.py --pegado`, gate `insert_cerca`, en PLAYGROUND): la `y` del insert se calcula con `scripts/verificar/espacio_libre.py` (fondo del cuello + sub + 35), nunca el 1480 por defecto. Mapa de zonas: `Downloads/RECURSOS-EDICION.md` § D. (Leandro 22-10: «el texto está muy arriba, abajo le sigue la cabeza, y abajo dejas un espacio muy grande para terminar insertando imagen muy abajo. la idea es que no se distancien tanto en altura; si puedes insertarlo más cerca debes hacerlo») (⚠ zona segura sin efecto desde 22-10 noche: bordes 0-1920)
 
 ## INSERTS: su tramo + hasta 2 tramos más, cruzan el punto, fuera del tope 2,2 s (01-11)
 
