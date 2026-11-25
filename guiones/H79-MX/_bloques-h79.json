@@ -3,7 +3,7 @@
     "Doc de bloques de **H79-MX · EMMA (versión MÉXICO)** — 9 RÉPLICAS de winners de otras marcas (Leandro 24-11, `Downloads/ANUNCIOS-VELIA-2026-11-23/PLAN-EMMA.md`). Marca **EMMA**: suplemento digestivo en cápsulas, frasco blanco «Emma» — foto oficial `Downloads/AVATARS/productoEmma.png` (se ADJUNTA en Flow cada vez que el frasco entra en cuadro). No es Mentra: ningún prompt nombra Mentra ni gotero.",
     "De la referencia se copia la FORMA (planos, estilo, encuadre, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí. Su producto pasa a frasco blanco de cápsulas Emma. Voz MEXICANA (tuteo, léxico de México; Leandro 25-11). Bloques de 8 s (Veo 3.1). Nunca canas.",
     "Persona REALISTA = SIEMPRE con avatar de `Downloads/AVATARS` (campo `avatar` / `avatares`); lo animado (c7) no lleva avatar.",
-    "A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING) · c2 (selfie en el auto) · c3 (pareja, habla sólo ella) · c5 (vocera) · c7 (personajes Pixar, UNO por bloque) · c8 (pódcast, UNA amiga por bloque). VOZ EN OFF ElevenLabs sobre b-roll: c4 · c6 · c9.",
+    "A-roll Veo: c1 (QA-dualcast de GÉNERO MIXTO: médica TALKING + entrevistador HOMBRE en off NO-TALKING) · c2 (selfie en el auto) · c3 (pareja, habla sólo ella) · c5 (vocera) · c7 (personajes Pixar, UNO por bloque) · c8 (pódcast, UNA amiga por bloque). VOZ EN OFF ElevenLabs sobre b-roll: c4 · c6 · c9.",
     "⛔ 25-11 15:2x (Leandro): «aquí tengo avatars mexicanas … usalos» → cada mujer del a-roll lleva su avatar MEXICANO de AVATARS (c1 médica `m (59).png` · c2 auto `m (68).png` · c3 ella `m (67).png` · c5 vocera `m (33).jpeg` · c8 Ana `m (24).png` / Sofi `m (66).png`); la madre dice «MISMA mujer de la foto adjunta, mexicana de NN años» + ropa/lugar/pose; el esposo de c3 NO tiene avatar: lo describe el prompt. Los b-roll c3/c5 donde ella vuelve adjuntan su madre. Pisa la nota de las 15:1x («sin avatar»)."
   ],
   "broll_files": [
@@ -20,7 +20,7 @@
   "broll": [],
   "creativos": {
     "1": {
-      "titulo": "1 · de 1316544467060016 — Doctora puntúa del 1 al 10 (entrevista a médica, entrevistadora en off)",
+      "titulo": "1 · de 1316544467060016 — Doctora puntúa del 1 al 10 (entrevista a médica, entrevistador en off)",
       "generacion": "silencio",
       "clip_s": 8,
       "genero": "FEMALE",
@@ -52,9 +52,8 @@
         "OFERTA": 1
       },
       "vo": {
-        "genero": "mujer",
-        "edad": 35,
-        "mismo_genero": "calco de la referencia 1316544467060016: entrevistadora mujer en off que pregunta y médica mujer en cuadro"
+        "genero": "hombre",
+        "edad": 35
       },
       "avatar": "m (59).png",
       "objeto_en_mano": true,
@@ -66,9 +65,8 @@
       },
       "sin_frasco": "la madre va sin frasco: la médica lo toma recién en «el diez» (derivada MedicaFrasco desde PRODUCTO 1/2), como en la referencia",
       "winner": "1316544467060016",
-      "nota": "Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistadora EN OFF (NO-TALKING, sólo voz). Turnos `VO:` = entrevistadora; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Avatar: `m (59).png` (médica mexicana, AVATARS). Endcard: RECICLADA al editar.",
+      "nota": "Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistador HOMBRE EN OFF (NO-TALKING, sólo voz; la ref tiene mujer → dualcast de GÉNERO MIXTO, Leandro 25-11). Turnos `VO:` = entrevistador; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Avatar: `m (59).png` (médica mexicana, AVATARS). Endcard: RECICLADA al editar.",
       "relleno": {
-        "DOLOR 1/4": "Eso es lo que quiero que entiendas.",
         "DOLOR 2/4": "Es algo que casi nadie te explica.",
         "DOLOR 3/4": "Esto lo tendría que saber todo el mundo. Ojo con esto.",
         "SEMILLA DE CONSECUENCIA 1/3": "Es una de esas cosas que conviene saber.",
@@ -76,7 +74,8 @@
         "SEMILLA DE CONSECUENCIA 3/3": "Es un punto clave.",
         "PRODUCTO 2/2": "Lo repito porque importa mucho.",
         "PRUEBA SOCIAL": "Es importante que lo sepas.",
-        "OFERTA": "Neta."
+        "OFERTA": "Neta.",
+        "DOLOR 1/4": "Esto lo tendría que saber todo el mundo."
       },
       "producto_foto": "productoEmma.png",
       "producto_marca": "Emma"

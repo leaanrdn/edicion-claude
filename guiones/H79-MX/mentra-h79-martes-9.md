@@ -36,17 +36,18 @@ LÉXICO DECLARADO: tuteo y léxico de México (Leandro 25-11: versión México d
 ## 1 · de 1316544467060016 — Doctora puntúa del 1 al 10 · NIVEL SOLUCIÓN (Entrevista a médica)
 
 REFERENCIA: 1316544467060016
-PLANO FUERA: 1316544467060016 plano 1, 2, 3, 5, 7, 8, 10, 11, 13, 15, 16, 18, 20, 22, 24, 25 — es nuestro a-roll (la médica en su consultorio; 1, 2, 3, 5, 7 y 16 son la médica ESCUCHANDO a la entrevistadora en off, mismo plano, sin hablar)
-**Formato (de la referencia):** entrevista: médica a cámara + entrevistadora EN OFF · marca original: Lipo Metabolism Activator.
+PLANO FUERA: 1316544467060016 plano 1, 2, 3, 5, 7, 8, 10, 11, 13, 15, 16, 18, 20, 22, 24, 25 — es nuestro a-roll (la médica en su consultorio; 1, 2, 3, 5, 7 y 16 son la médica ESCUCHANDO al entrevistador en off, mismo plano, sin hablar)
+**Formato (de la referencia):** entrevista: médica a cámara + entrevistador EN OFF · marca original: Lipo Metabolism Activator.
+CAMBIO DECLARADO: QA-DUALCAST de GÉNERO MIXTO (Leandro 25-11: «c1 DEBE SER DUALCAST … DUALCAST DEBE SER GENERO MIXTO») — la referencia tiene entrevistadora mujer; acá pregunta un HOMBRE en off (35) y responde la médica (52). Por eso la médica habla en neutro: «te vuelves a inflar» (antes «vuelves a estar inflada») y «sientes la panza más ligera» (antes «te sientes más ligera»).
 
-> DIÁLOGO: A = MÉDICA (en cuadro, TALKING) · VO = ENTREVISTADORA (fuera de cuadro, NO-TALKING) (turnos `VO: … / A: …`)
+> DIÁLOGO: A = MÉDICA (en cuadro, TALKING) · VO = ENTREVISTADOR, hombre (fuera de cuadro, NO-TALKING) (turnos `VO: … / A: …`)
 > TOMA (Hook): Médica asiente con media sonrisa, mirando a cámara.
 > TOMA (Lo que ya probaste): b-roll de cada remedio (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) con su nota.
 > TOMA (La causa): 3D del intestino con la comida detenida y burbujas de gas.
 > TOMA (El diez): la médica toma el frasco de Emma con la mano derecha y lo muestra; queda en la mano hasta el final.
 
 `[HOOK]` VO: Doctora, le nombro lo que toman las mujeres para la panza inflada y usted lo califica del uno al diez. / A: Va, te adelanto que casi ninguno funciona.
-`[DOLOR 1/4]` VO: El té de manzanilla. / A: Un dos. Te calma la panza un rato y ya. Es un parche. Se pasa el efecto y vuelves a estar inflada.
+`[DOLOR 1/4]` VO: El té de manzanilla. / A: Un dos. Te calma la panza un rato y ya. Es un parche. Se pasa el efecto y te vuelves a inflar.
 `[DOLOR 2/4]` VO: Los laxantes de farmacia. / A: Un uno. Ni te ayudan de verdad. Eso te vacía a la fuerza, no te ordena la digestión.
 `[DOLOR 3/4]` A: Te lo venden para todo y no es para esto. / VO: ¿Y los probióticos que venden por internet? / A: Un tres.
 `[DOLOR 4/4]` A: Ahí la idea sirve, las bacterias buenas importan, pero te traen bacterias y no les dan de comer a las tuyas. Es un concepto correcto mal aplicado.
@@ -55,7 +56,7 @@ PLANO FUERA: 1316544467060016 plano 1, 2, 3, 5, 7, 8, 10, 11, 13, 15, 16, 18, 20
 `[SEMILLA DE CONSECUENCIA 3/3]` A: Por más sano que comas, si tu flora no está en equilibrio, no pasa nada. / VO: ¿Y hay alguno que lo haga bien? / A: Uno solo, y le pongo un diez. Emma.
 `[PRODUCTO 1/2]` A: Porque tiene seis ingredientes que trabajan juntos. La raíz de achicoria es fibra prebiótica, que alimenta a las bacterias buenas de tu intestino.
 `[PRODUCTO 2/2]` VO: ¿Y qué más tiene? / A: El anís estrellado ayuda a aliviar los gases. Y la berberina apoya el equilibrio de tu digestión.
-`[PRUEBA SOCIAL]` VO: ¿Qué pasa a la semana? / A: A la semana ya te sientes más ligera. / VO: ¿Y después? / A: A las dos semanas comes y no te inflas como antes.
+`[PRUEBA SOCIAL]` VO: ¿Qué pasa a la semana? / A: A la semana ya sientes la panza más ligera. / VO: ¿Y después? / A: A las dos semanas comes y no te inflas como antes.
 `[OFERTA]` A: Al mes ya vas al baño con regularidad. Diez de diez. En el link está al dos por uno, con envío gratis a todo México. Sesenta días de garantía.
 
 ## 2 · de 1869709217338175 — Apretá tu panza en el auto · NIVEL PROBLEMA (Selfie en el auto + b-roll)
