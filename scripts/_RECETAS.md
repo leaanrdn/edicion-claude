@@ -86,6 +86,7 @@
 `scripts/verificar/audio_vs_sub.py` · [ruta]
 - uso: Gate `audio_vs_sub`: lo que DICE el audio del entregable contra lo que MUESTRA el subtítulo quemado. NO declarable. python -P scripts/verificar/audio…
 - flags: --ass --help --video
+- ⚠ (18-11, HERRAMIENTA bordes·voz·sub) H77 ad3 V2: el sub quemado decía «respondimos así» y el audio «les respondo»; subs_vs_guion verde → ✅ `…
 
 ### auditoria_broll.py
 `scripts/verificar/auditoria_broll.py`
@@ -144,7 +145,7 @@
 `SK/edicion-aroll/build.py` · [ruta]
 - uso: ugc-aroll-ad build — reads <edit>/job.json, emits av_nosubs.mp4 + timeline.json. type "aroll": talking-head spine (hybrid silence + breath-trim) + mu…
 - flags: argv[1..1] posicionales
-- ⚠ (16-11, HERRAMIENTA B) H77 ad5 c5-PRUEBA-SOCIAL: el take arrancó con un pedazo suelto de 0,33 s de hielo+sorbete, un salto y la voz (timeli…
+- ⚠ (18-11, HERRAMIENTA bordes·voz·sub) H77 ad3 V2 «corte bug» en 0:41: flash de 1-2 cuadros de otra pose al cortar una pausa; el cierre dio ve…
 
 ### build_av.py
 `SK/ugc-broll-ad/build_av.py` · [ruta]
@@ -434,7 +435,7 @@
 `editar.py` · [ruta] · ⚠ --help salió 0
 - uso: editar.py — ORQUESTADOR de la ruta de edición a-roll. Corre la secuencia de `RUNBOOK-EDITAR-ADN.md` sobre una pieza o una tanda entera, resolviendo s…
 - flags: --ambiente-db --aplicar --base-sin-texto --cerro --cuts-from-timeline --desde --directo --dry --estado --estilo --forzar-candado --fs --guardar-mv --guion --hasta --help --init --job --karaoke --music --mv --opts --out --out-video --paso --pieza --plan --rehacer-job --robles --saltear --saltos-luz --seguir --sin-ambiente --sin-autocorregir --sin-etapas --sin-test-cortes --sin-tinnitus --sincronizar-overlays --solo --tinnitus-db --ventana --verbose --verificar --video --vo --vueltas --y
-- ⚠ (24-10, § G) Los pasos post-fx (recuadros, oído, tono) se corrían a mano y un `--desde subs\ → ✅ se declaran con `post_fx.py --agregar`; `e…
+- ⚠ (18-11, HERRAMIENTA bordes·voz·sub) H77 ad3 V3 entregado: sub quemado «para para» y «lados. lados» (45,6-47,2 s); el audio los dice una vez…
 
 ### elegir_musica.py
 `scripts/musica/elegir_musica.py`
@@ -787,9 +788,9 @@
 - ⚠ (04-10) muestra de un cartel de hook compuesto (`marco_pip`) para comparar → copia de `edit/` (recortar `video_concat`/`spine` a 6,5 s es o…
 
 ### matte_matanyone.py
-`scripts/componer/matte_matanyone.py` · **.venv-matanyone/env** · ⚠ timeout 20 s
+`scripts/componer/matte_matanyone.py` · **.venv-matanyone/env**
 - uso: matte_matanyone.py — quitar el fondo de un video dejando la PERSONA y lo que tenga EN LA …
-- flags: --desde --detector --mascara --max --motor-objeto --out --rapido --rgba --sam-todos-los-tramos --sin-descontaminar --sin-gate --sin-placa --sin-rvm --sin-verde --sistema-viejo --solo-mascara --solo-persona
+- flags: video · --mascara V · --solo-persona · --desde V · --max V · --out V · --rgba · --sin-placa · --sin-verde · --sin-rvm · --sin-descontaminar · --sin-gate · --solo-mascara · --rapido · --sistema-viejo · --motor-objeto {sam,matanyone} · --detector {yolo,isnet} · --sam-todos-los-tramos
 - ⚠ Dos corridas de `matte_matanyone` a la vez → `_ArrayMemoryError` (3 MiB) (30-09) → De a UNA por vez — ⭐ desde 06-10 lo hace el MOTOR: `matt…
 
 ### matte_pip.py
@@ -824,7 +825,7 @@
 `scripts/verificar/micro_plano.py` · [ruta]
 - uso: micro_plano.py — GATE del cierre (10-10, H22 ad6 «corte bug»): ningún PLANO del entregable dura < 0,3 s. python scripts/verificar/micro_plano.py <pro…
 - flags: --sin-muestra --sin-pausas --sin-scene --video
-- ⚠ (11-10 H21 ad2, editor) `micro_plano` ROJO 7.267-7.400 (4 cuadros de a-roll al final): el último cutaway terminaba en el fin de la voz y el…
+- ⚠ (18-11, HERRAMIENTA bordes·voz·sub) H77 ad3 V2 «corte bug» en 0:41: flash de 1-2 cuadros de otra pose al cortar una pausa; el cierre dio ve…
 
 ### musica_cambiar.py
 `scripts/componer/musica_cambiar.py` · [ruta]
@@ -971,7 +972,7 @@
 `scripts/verificar/pelo_aroll.py` · **.venv-voz**
 - uso: pelo_aroll.py — TOPE DEL PELO de quien habla, medido sobre el A-ROLL (sin b-roll, split n…
 - flags: tanda · pieza · --desde V · --hasta V · --paso V
-- ⚠ (21-10, HERRAMIENTA cartel en fases) `cartel_centro_hueco` daba «hueco 256 px» en H36 ad1 (real 429) y 545 en ad3 (real 363) → ✅
+- ⚠ (22-11, COORDINADOR V2) `pelo_aroll.pelo_tramo`/`menton_tramo` y todo lo que usa YuNet devolvían None SIEMPRE, sin aviso (lo vio el agente …
 
 ### pieza_info.py
 `scripts/estado/pieza_info.py`
@@ -983,7 +984,7 @@
 `scripts/verificar/ping_gemini.py` · **.venv-voz**
 - uso: ping_gemini.py — ¿ANDA la API de Gemini desde esta PC? Un pedido mínimo por clave (y por …
 - flags: --modelos MODELOS [MODELOS…]
-- ⚠ (01-11, COORDINADOR prep H69 R3) `leer_frames.py` (Gemini por default) colgado: 9 cuadros pasaron los 280 s (exit 143) y antes cayó a gemma…
+- ⚠ (22-11, COORDINADOR · graphify) Armar la memoria/docs por Gemini: 429 en 32/34 tandas, la 5.ª clave 403; quedan 41/623 notas → ⏳
 
 ### placa_png.py
 `scripts/componer/placa_png.py`
@@ -1318,6 +1319,7 @@
 `scripts/verificar/test_sin_rojo_1811.py` · [ruta]
 - uso: Pruebas de «herramientas de edición sin rojo» (18-11, HERRAMIENTA B): cada arreglo con el caso REAL de H77. python -P scripts/verificar/test_sin_rojo…
 - flags: --aplicar --edit-dir --etapa
+- ⚠ (19-11, HERRAMIENTA) Sub «Ideal para · para llevarlo» / «a todos lados. lados» tras un corte de toma (H77 ad3 46,0–47,2 s): la palabra sale…
 
 ### texto_detras.py
 `scripts/componer/texto_detras.py`
@@ -1472,6 +1474,7 @@
 `scripts/verificar/voz_vs_ficha.py` · [ruta]
 - uso: Gate `voz_vs_ficha`: el SEXO de la voz de cada toma contra el del avatar/personaje de la ficha. NO declarable. python -P scripts/verificar/voz_vs_fic…
 - flags: --clip --esperado --out --video
+- ⚠ (18-11, HERRAMIENTA bordes·voz·sub) H77 ad6 V2: toma con VOZ DE HOMBRE en personaje mujer, entregada (fila ⏳ del COORDINADOR 18-11, f0_tram…
 
 ### zonas.py
 `scripts/comun/zonas.py` · [ruta]
@@ -1585,9 +1588,9 @@ Vigilante local (arranca con Windows, `pythonw`, sin ventana; cada vuelta ~145 m
 
 ### Extensión «Cola Flow v2» + puente_flow.py (26-10; `scripts/flow/extension-v2/README.md`)
 B-ROLL / UGC IA pegados o la cola de una tanda, hasta 3 a la vez, con Lite [Lower Priority]. Antes de cargarla hay que APAGAR la v1. Claude: `python -I scripts/flow/puente_flow.py prender` → `… broll bloques.txt` / `… ugc bloques.txt --subir foto.png` / `… cola H29 --pieza c6 --estado` → `… empezar` → `… estado` (quién espera ❤ → `… elegir <id> <n>`; «NECESITA LA MANO» → avisarle a Leandro) → `… tiempos <T|carpeta>` (minutos por clip). Lista pegada → `<carpeta|COLA-FLOW/<fecha>>/<bf|ugc>-NN-<slug>__vK.ext` + `_cola-flow-<fecha>.json` (prompt COMPLETO por archivo); cola de tanda → igual que la v1 (sigue con `registrar_bajadas.py`). Lo SIN PROBAR está en `FLOW-MAPA.md` § Extensión v2.
-- (22-11, 0.7.2.25, Leandro «que se descargue el 1080p y no en 720») **El video baja en 1080p** (Flow lo reescala al pedirlo, ~42 s, 0 puntos en Veo Lite LP; archivo `…_1080p.mp4`, que `bajada_flow.py` acepta). Claves en `scripts/flow/selectores.json` (copia idéntica en `extension-v2/`): `ext.descarga_video_preferida_regex` (`(^|\s)1080p\b`) · `ext.timeout_descarga_mejorada_s` (270; el nombre pendiente vive 5 min) · `ext.descarga_video_sin_preferida` = `"pausa"` (default: si la 1080p COBRA, p. ej. Omni «· 2 créditos», está gris o falta → pausa con lo que vio) o `"original"` (baja la 720p con ⚠ en el registro; decide Leandro). **(0.7.2.26, Leandro 22-11 18:15) `ext.descarga_1080_omni_costo_autorizado` = 2 (ENCENDIDO por defecto; null/0 = apagado)**: la 1080p de un video OMNI que cobra exactamente eso se baja y el registro dice «1080p · 2 créditos (Omni, autorizado 22-11)»; otro costo o un Veo que cobre → pausa. Maquetas: `descarga-1080-cobra|-gris|-lenta`, `descarga-sin-1080`, `cola-v2-omni1080|-caro`. `bajada_flow.py --espera` = 180 por defecto (reescalado).
-- (19-11) «espera — pestaña detrás» (Brave tapado) → `pwsh -NoProfile -File scripts/flow/subir_brave_sin_foco.ps1 [-Titulo Flow] [-Seco]` (sube sin foco; si ninguna ventana dice «Flow», todas las de Brave) → `seguir`. Sin Leandro.
-- (20-11, 0.7.2.24, Leandro) **Ventana de Flow FIJA = sola, por defecto**: `puente_flow.py ajustes --ventana-fija si|no` (MCP `ajustes` `ventana_fija`). `abrir` (sin url = «Mentra Labs») crea SIEMPRE una ventana PROPIA (1 pestaña, sin foco; `--forzar` = con foco); el puente la pone «siempre arriba» a la derecha, 1/3 + 100 px (`scripts/flow/ventana_flow.py`, `VENTANA_EXTRA_PX`), y si la minimizan/corren/le sacan el arriba vuelve sola (~1,5 s, sin robar foco). La ventana de Leandro NUNCA se toca: si la pestaña de la corrida está ahí, Empezar/Seguir la muda a una propia (sólo con nada en vuelo). `estado` → línea «ventana:» = rect real o por qué no está fija. Soltarla: `--ventana-fija no` (queda donde está, sin «siempre arriba»). Con esto `subir_brave_sin_foco.ps1` sobra. **Franja reservada (20-11):** con la ventana fija, la columna 1180–1920 queda RESERVADA (AppBar): el área de trabajo pasa a 0–1180 y las ventanas maximizadas usan sólo el resto; la pone y la saca el puente solo (proceso `ventana_flow.py franja --guarda HWND`, atado a la ventana de Flow). `estado` → 2.ª línea «franja reservada: 1180–1920 …» o por qué no. A mano: `python -P scripts/flow/ventana_flow.py franja --estado` · emergencia (algo del escritorio se rompió): `puente_flow.py ajustes --ventana-fija no` (suelta ventana y franja) o `ventana_flow.py franja --soltar` (YA; el puente la vuelve a poner si la ventana sigue fija). Si el proceso muere, Windows libera la franja solo. **(20-11 tarde, Leandro «que sea SOLO cuando debas generar en google flow con colaflow») Ventana fija + franja SÓLO con una corrida viva** (`ventana_flow.corrida(foto)`: corriendo · espera · pausa AUTOMÁTICA · freno de cuenta · esperando la mano); sin corrida (nada corrido, terminada, frenada, pausa PEDIDA por panel o `mando pausa`, extensión callada > 90 s) el puente suelta las dos (NOTOPMOST sin mover + ABM_REMOVE → área 0–1920); Empezar/Seguir las vuelve a poner. `--ventana-fija si` = esto · `no` = nunca. `estado` → «ventana: suelta (sin corrida) · <por qué>» o «ventana: fija + franja (corrida viva) · …». Puente apagado → suelta las dos al apagarse (`Fijador.soltar_todo`); muerto de golpe → el proceso de la franja lo vigila (`franja --puente PID`) y suelta las dos. La franja lleva el pid de su puente en el título: un puente de PRUEBA nunca para la del de verdad. Test: `python -P -X utf8 scripts/verificar/test_ventana_solo_corrida.py` (+ maqueta `v2l-corrida-ventana`).
+
+### gemma_elige.py — la IMAGEN de un b-roll «Fotogramas» la elige un modelo LOCAL (24-11, H79; `scripts/flow/gemma_elige.py`)
+`python -X utf8 scripts/flow/gemma_elige.py --vigilar --cada 20` (en background, sin ventana) mira `estado` cada 20 s y por cada «Esperan elección»: `ver ITEM` (sin clic) → `captura` → RapidOCR lee los rótulos ámbar «c2B19-1/2/3» → recorta cada candidata (95×167 a −7,−6 del rótulo; la extensión NO expone las URLs) → Gemma-4-E4B local compara las 3 en una lámina, 3 veces rotando el orden, con las vallas del coordinador (panza que no parezca embarazo, frasco genérico ≠ Emma, Emma con etiqueta, sexo/nadie en cuadro, sin texto) → re-lee `estado` (carrera) → anota en `Downloads/<T>/_flow/elecciones_gemma.jsonl`. **Default SECO: decide y anota, NO elige**; `--elegir` corre `puente_flow.py elegir`. DUDA → «DUDA <item>: <motivo>» y lo deja para el coordinador (una vez por ítem). Frenos (`inusual`, `freno_cuenta`, `necesita_mano`) → no toca nada. Suelta la GPU a los 240 s sin ítems o si otro la espera. ⛔ Medido 24-11 (`scripts/flow/_pruebas/prueba_gemma_elige.py`, 19 ítems con la elección del coordinador): E4B = 0/19 iguales, 17 DUDA — contesta «la foto 2» casi siempre, o sea POSICIÓN, no contenido; ~19 s/ítem + 16-24 s de carga. SigLIP local y Gemma-4-26B por API también dan 5/16 (= azar; la API, 154 s/ítem con sobrecarga). Hasta que un juez pase esa prueba, la elección sigue en el coordinador.
 
 ### Extensión «Cola Flow» + registrar_bajadas.py (26-10; `scripts/flow/extension/README.md`)
 Flow corre en la pestaña de Leandro con la extensión → baja `<T>/<carpeta>/_variantes/<id>__vK.*` + `<T>/_flow/extension/<id>.json` → `python -I scripts/flow/registrar_bajadas.py <T> [--seco] [--elegir-favoritos]` (→ `estado.json`: video `bajado` + ❤ en `favorito_leandro`; imagen `elegido` + copia a `destino` si está libre; nunca toca un `elegido`) → `elegir.py` con Python312. Selectores: `scripts/flow/selectores.json` § `ext` (copia en `extension/`).
