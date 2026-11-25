@@ -414,3 +414,4 @@
 {"ts": "2026-11-24 03:20:24", "quien": "quitar_subs 4387458088184818 plano 22 [quitar_subs.py pid 13736]", "dev": "cuda", "espera_s": 12.0, "motivo": "gpu", "tanda": "C:/Users/user/Downloads/ANUNCIOS-VELIA-2026-11-23/_referencias/4387458088184818.mp4", "pieza": null}
 {"ts": "2026-11-24 18:20:00", "quien": "transcribir transcribir.py [transcribir.py pid 10216]", "dev": "cuda", "espera_s": 50.7, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\H79", "pieza": "ad2"}
 {"ts": "2026-11-24 19:23:15", "quien": "transcribir_vo [transcribir_vo.py pid 29360]", "dev": "cuda", "espera_s": 5.0, "motivo": "turno", "tanda": "C:/Users/user/Downloads/H79/ad4", "pieza": "VO-ad4.mp3"}
+{"ts": "2026-11-24 20:45:17", "quien": "transcribir_vo [transcribir_vo.py pid 4216]", "dev": "cuda", "espera_s": 12.5, "motivo": "turno", "tanda": "C:/Users/user/Downloads/H79/ad9", "pieza": "VO-ad9.mp3"}

@@ -505,7 +505,9 @@ def main(proj, ads, estilo, tmpbase, aplicar=False, forzar=False):
             # marca de más [[gates-ciegos-y-gates-que-mienten]].
             medidos = [x[1][0] for x in r if x[1]]
             if not medidos:
-                print("  %-6s %-12s t=%5.2f s   sin texto medible en ese instante — se mira a mano"
+                # 24-11 (H79 ad8, sub «Sí» de 2 letras): con «!!» para que `rojos_entrega.json` pueda aceptarlo
+                # (sin línea «!!»/«ROJO:» el cierre no tenía qué casar y el rojo era inaceptable aunque Claude lo mirara).
+                print("  !! %-6s %-12s t=%5.2f s   sin texto medible en ese instante — se mira a mano"
                       % (ad.name, est, t))
                 faltan.append((ad.name, "SIN MEDIR"))
                 continue

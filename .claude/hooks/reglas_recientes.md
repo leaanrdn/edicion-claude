@@ -651,3 +651,4 @@
 - (24-11) (24-11) Flow: mientras se baja SIEMPRE se sigue generando (tandas de 3 prompts superpuestas, ≤3 a la vez, 1 agente) → reglas/BLOQUES-Y-GENERACION.md § 24-11
 - (24-11) (24-11) Flow: imágenes a ×3 el ritmo de los videos (≤4 prompts de imagen a la vez; videos ≤3) → reglas/BLOQUES-Y-GENERACION.md § 24-11
 - (24-11) (24-11) Flow «No se pudo generar el audio» → ajustes: activar «sin sonido» y reenviar (sólo b-roll) → reglas/BLOQUES-Y-GENERACION.md § 24-11
+- (24-11) 24-11 Leandro: cada video se edita en ≤10 MIN (prep 2 · build 3 · subs/texto/fx 2 · cierre+entrega 3); si se pasa, algo anda mal → frenar y buscar la causa; paso repetido = alarma. Un video a la vez. → reglas/EDICION-CORTES-Y-MOTOR.md § Tope de 10 min.

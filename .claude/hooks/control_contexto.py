@@ -63,8 +63,9 @@ import time
 # avisa y corta SÓLO a 350 k; los pasos ya no disparan nada (tope de pasos = sin límite práctico).
 # 26-10 (Leandro, plan de poda D2): avisa a 200 k y corta a 250 k (el 72 % de los pasos pasaba 150 k y con tanto
 # contexto se pierden las reglas del medio). Aviso y orden ya no coinciden: antes el aviso nunca salía antes de la orden.
-COORD_AVISO_K, COORD_AVISO_PASOS = 200_000, 10**9
-COORD_ORDEN_K, COORD_ORDEN_PASOS = 250_000, 10**9
+# ⛔ 24-11 (Leandro, PERMANENTE): «Límite de contexto siempre: 350000, no menos» → corte 350 k, aviso 330 k.
+COORD_AVISO_K, COORD_AVISO_PASOS = 330_000, 10**9
+COORD_ORDEN_K, COORD_ORDEN_PASOS = 350_000, 10**9
 COORD_REPETIR = 15            # nivel 2: recordar cada N pasos (PostToolUse)
 # Subagentes (Sonnet). Medido 08-10 sobre 214 agentes de 6 días: 16 pasan 150 pasos/380 k y gastan
 # 275 M de 2.564 M DESPUÉS de ese punto (ctx mediano en el paso 150: 345 k).
@@ -123,7 +124,10 @@ ESTE = ".claude/hooks/control_contexto.py"
 # global). Con 240 k compacta a ~205 k y el corte fijo de 250 k NUNCA se disparaba (un chat compactó 17 veces sin
 # cortar). El umbral del coordinador SIGUE a esa ventana: aviso = V − 65 k · corte = V − 45 k (240 k → 175/195 k).
 # Sin ventana en los settings quedan los fijos de arriba. CONTROL_CONTEXTO_SETTINGS (rutas con «;») = pruebas.
-COORD_AVISO_MARGEN, COORD_ORDEN_MARGEN = 65_000, 45_000
+# 24-11 (Leandro «350000, no menos»): ventana de Opus 240 k → 400 k en ~/.claude/settings.json; margen 70/50 k →
+# aviso 330 k · corte 350 k. El corte nunca baja de 350 k (piso en umbrales_coord).
+COORD_AVISO_MARGEN, COORD_ORDEN_MARGEN = 70_000, 50_000
+COORD_PISO_CORTE = 350_000
 SETTINGS = [os.path.expanduser("~/.claude/settings.json"), os.path.join(REPO, ".claude", "settings.json"),
             os.path.join(REPO, ".claude", "settings.local.json")]
 # Un PreCompact «auto» con el coordinador MUY por debajo de su ventana es de un SUBAGENTE (llega con la transcripción
@@ -209,7 +213,8 @@ def umbrales_coord(modelo=None):
     v = ventana_compactacion(modelo)
     if not v:
         return COORD_AVISO_K, COORD_ORDEN_K
-    return max(v - COORD_AVISO_MARGEN, v // 2), max(v - COORD_ORDEN_MARGEN, v * 3 // 5)
+    return (max(v - COORD_AVISO_MARGEN, v // 2, COORD_PISO_CORTE - 20_000),
+            max(v - COORD_ORDEN_MARGEN, v * 3 // 5, COORD_PISO_CORTE))
 
 
 # ── lectura incremental del transcript ──────────────────────────────────────────────────────────
