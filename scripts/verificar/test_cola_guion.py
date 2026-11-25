@@ -63,6 +63,15 @@ caso("«re acelerada» (guión) = «reacelerada» (Whisper) → se corta «Posta
 caso("al revés: «reacelerada» (guión) = «re acelerada» (Whisper)", G.replace("re acelerada", "reacelerada"),
      "porque te ponen re acelerada. Posta. Re recomendable.", "porque te ponen re acelerada.")
 
+print("\n=== 1b. REAL (25-11, H79-MX ad1 DOLOR 3/4): rótulos de hablante «A:»/«VO:» en el `g` del take\n")
+caso("la cola es «internet un 3», no «a un 3» (el rótulo «A:» no se dice) → se corta el relleno",
+     "A: Te lo venden para todo y no es para esto. / VO: ¿Y los probióticos que venden por internet? / A: Un 3.",
+     "¿Y los probióticos que venden por internet? Un 3. Esto lo tendría que saber todo el mundo. Ojo con esto.",
+     "¿Y los probióticos que venden por internet? Un 3.")
+caso("rótulo al final de un turno corto: «VO: ¿Y después? / A: Comés.»",
+     "VO: ¿Y después? / A: Comés y no te inflás.", "¿Y después? Comés y no te inflás. Posta.",
+     "¿Y después? Comés y no te inflás.")
+
 print("\n=== 2. CONTROLES (no cambian)\n")
 caso("mismas palabras → corta el ad-lib (como antes)", G,
      "porque te ponen re acelerada. Posta. Re recomendable.", "porque te ponen re acelerada.")
