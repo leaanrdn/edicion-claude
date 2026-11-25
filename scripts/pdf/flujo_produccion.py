@@ -34,6 +34,24 @@ ROJO = re.compile(r"<font color=['\"]#D32F2F['\"]>(.*?)</font>", re.S | re.I)
 SOBRE = re.compile(r"Sobre «([^»]+)»")
 DUR = re.compile(r"≈?\s*(\d+(?:[.,]\d+)?)\s*s\b")
 QUIEN = re.compile(r"(?:(?<=^)|(?<=\s))[A-ZÁÉÍÓÚÑ][\wáéíóúñ]*:\s+")   # «VO: » «A: » del dualcast (= legible.QUIEN_RE)
+AVATARS = Path(r"C:\Users\user\Downloads\AVATARS")
+_CODE = re.compile(r"<code>([^<]+)</code>")
+
+
+def adjuntos(sec):
+    """25-11 (Leandro, H79-MX: «aca deberias poner la imagen del avatar asi yo se cual es el que tengo que adjuntar»):
+    los ARCHIVOS de la línea de Flow de una imagen («adjuntá: `m (59).png` + `productoEmma.png` → renombrar …», la pone
+    avatar_a_adjuntar en `sec['flow']`/`sec['texto']`) que existen en AVATARS, en orden, sin repetir -> [Path].
+    Las imágenes de Flow («la imagen «…»») no tienen archivo y quedan fuera. Consumidores: pdf_flujo._fila_imagen
+    (columna «Adjuntá» del PDF) y html_produccion.pieza_flujo (caja «Adjuntá» del .html)."""
+    if not (sec or {}).get("flow"):
+        return []
+    out = []
+    for nom in _CODE.findall(str(sec.get("texto") or "").split("→", 1)[0]):
+        p = AVATARS / nom.strip()
+        if p.is_file() and p not in out:
+            out.append(p)
+    return out
 
 
 # ───────── texto ─────────

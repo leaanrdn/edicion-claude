@@ -197,7 +197,7 @@ class Cuadros:
         if not src.is_file():
             self.avisos.append(f"falta la foto de referencia {src}")
             return None
-        dst = self.cache / f"ref-{src.stem}-{alto}.jpg"
+        dst = self.cache / f"ref-{src.name}-{alto}.jpg"   # 25-11: con extensión (m (24).png ≠ m (24).jpeg en AVATARS)
         if dst.is_file() and dst.stat().st_mtime >= src.stat().st_mtime:
             self.reusados += 1
             return self._uri(dst)
@@ -382,6 +382,11 @@ class Armado:
         """La caja de la izquierda: foto oficial del frasco + su ruta para adjuntarla (07-11)."""
         self.n["ref"] += 1
         return {"k": self.cuadros.ref(FOTO_FRASCO), "ruta": str(FOTO_FRASCO), "t": "Referencia · frasco Mentra"}
+
+    def ref_archivo(self, ruta):
+        """25-11: la caja «Adjuntá» de UN archivo de la línea de Flow (avatar, frasco): miniatura + nombre + ruta."""
+        self.n["ref"] += 1
+        return {"k": self.cuadros.ref(ruta, alto=360), "ruta": str(ruta), "t": Path(ruta).name, "av": True}
 
     # ── una parte copiable ──
     def parte(self, h, tipo=None, texto=None):
@@ -638,7 +643,10 @@ class Armado:
                         self.n["nano"] += 1
                         R["copia"] = {"tipo": "nano", "c": txt}
                         mios.append(("nano", txt))
-                    if necesita_frasco(sec.get("cita", "")):
+                    fotos = F.adjuntos(sec)       # 25-11: la foto de cada archivo a adjuntar (= columna del PDF)
+                    if fotos:
+                        R["refs"] = [self.ref_archivo(x) for x in fotos]
+                    elif necesita_frasco(sec.get("cita", "")):
                         R["ref"] = self.ref_frasco()
                     if sec.get("texto"):
                         R["texto"] = a_html(sec["texto"])

@@ -175,3 +175,4 @@
 - (25-11) Flow: bajada = «1080p Reescalado» (el renglón que EMPIEZA con 1080p); el 4K también dice Reescalado → NUNCA 4K → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 22-11: Bajada de Flow = 1080p SIEMPRE (Cola Flow y Claude in Chrome)
 - (25-11) (25-11) otro país: `"pais": "MX"` en el spec, cero «argentino» en prompts; persona sin avatar → madre descrita + b-roll `adjuntar: [madre]` → reglas/PROMPTS-… → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
 - (25-11) otro país: si hay avatares del país en AVATARS, se usan (madre «MISMA mujer de la foto adjunta»); avatar SIEMPRE con extensión (H79-MX: m (24).png ≠ m (24).j… → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
+- (25-11) doc de producción: la foto del avatar a adjuntar va al lado del prompt (miniatura + nombre con extensión), la pone la herramienta → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)

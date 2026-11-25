@@ -807,6 +807,34 @@ def _frasco():
     return col
 
 
+def _miniatura(ruta, lado=360):
+    """Copia chica (≤ `lado` px) de una foto de AVATARS para no meter 2-3 MB por foto en el PDF. La clave lleva el
+    NOMBRE CON EXTENSIÓN: en AVATARS conviven `m (24).png` y `m (24).jpeg` (otras personas, 25-11)."""
+    import tempfile
+    ruta = Path(ruta)
+    try:
+        dst = Path(tempfile.gettempdir()) / "pdf_flujo_mini" / f"{ruta.name}.{int(ruta.stat().st_mtime)}.{lado}.png"
+        if not dst.is_file():
+            from PIL import Image
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(ruta) as im:
+                im.thumbnail((lado, lado))
+                im.save(dst)
+        return dst
+    except Exception:                                    # noqa: BLE001 — sin PIL o foto rota: la original
+        return ruta
+
+
+def _adjuntos(fotos):
+    """25-11: columna «Adjuntá» con la miniatura + el nombre (con extensión) de CADA archivo de la línea de Flow."""
+    col = [_P(ic("clip", 12, INK, 9, 4.5) + "Adjuntá", st_adj), Spacer(1, 6)]
+    for i, ruta in enumerate(fotos):
+        col += ([Spacer(1, 9)] if i else []) + [
+            Imagen(_miniatura(ruta), FRASCO_W - 12, 120, radio=3, cubrir=False, fondo=BLANCO, pad=(3, 3)),
+            Spacer(1, 4), _P(_e(ruta.name), st_adj)]
+    return col
+
+
 def necesita_frasco(texto):
     """La MISMA regla que el .html (html_produccion.necesita_frasco); si no se puede importar, la de la etiqueta."""
     try:
@@ -834,8 +862,9 @@ def _fila_imagen(f, W):
     tool, tw = _herramienta("img", "Nanobanana", NANO)
     cuerpo = [_dos(izq, tool, bw, tw, "BOTTOM"), Spacer(1, 7.5)]
     pr = _P(sec.get("cita", ""), st_pr)
-    if necesita_frasco(sec.get("cita", "")):
-        t = Table([[_frasco(), pr]], colWidths=[FRASCO_W, iw - FRASCO_W])
+    fotos = FP.adjuntos(sec)          # 25-11: la foto de cada archivo a adjuntar (avatar, frasco); sin línea de Flow, el frasco
+    if fotos or necesita_frasco(sec.get("cita", "")):
+        t = Table([[_adjuntos(fotos) if fotos else _frasco(), pr]], colWidths=[FRASCO_W, iw - FRASCO_W])
         t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                                ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (0, 0), 12),
                                ("LEFTPADDING", (1, 0), (1, 0), 13.5), ("TOPPADDING", (0, 0), (-1, -1), 0),

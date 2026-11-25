@@ -291,6 +291,10 @@ code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em
 .ref-t .ico{width:16px;height:16px}
 .ref-img{padding:6px 14px;border:0;border-radius:6px;background:var(--foto-fondo);cursor:zoom-in;display:block}
 .ref-img img{width:40px;height:104px;object-fit:contain;display:block}
+.blk-in>.ref-col{flex:0 0 190px;padding-right:18px;border-right:1px solid var(--linea2);display:flex;flex-direction:column;gap:14px;min-width:0}
+.ref-img.av{padding:4px}
+.ref-img.av img{width:150px;height:170px}
+.ref-nom{font-size:13px;font-weight:600}
 .ref-ruta{font-family:inherit;font-size:12px;line-height:1.4;color:var(--mut);word-break:break-all;background:none;padding:0}
 .ref-frasco .copiar{font-size:13px;padding:0 14px}
 @media (max-width:680px){.con-ref{grid-template-columns:1fr}}
@@ -338,7 +342,7 @@ dialog.lupa .cerrar{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6
   .paso-fila{grid-template-columns:48px minmax(0,1fr);column-gap:12px}
   .ln{left:23px}
   .blk{padding:14px}
-  .blk-in>.ref-frasco{flex:1 1 100%;border-right:0;padding-right:0;border-bottom:1px solid var(--linea2);padding-bottom:12px}
+  .blk-in>.ref-frasco,.blk-in>.ref-col{flex:1 1 100%;border-right:0;padding-right:0;border-bottom:1px solid var(--linea2);padding-bottom:12px}
   .acts{justify-content:stretch}
   .acts .copiar{flex:1 1 auto}
 }
@@ -617,24 +621,36 @@ dialog.lupa .cerrar{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6
   }
 
   // 07-11: la foto del frasco Mentra que hay que adjuntar, a la IZQUIERDA del prompt
-  function refBox(R) {
-    var c = el('div', 'ref-frasco'), t = el('span', 'ref-t');
-    t.appendChild(ico('clip'));
-    t.appendChild(document.createTextNode('Adjuntá'));
-    c.appendChild(t);
+  function refBox(R, sinTitulo) {
+    var c = el('div', 'ref-frasco');
+    if (!sinTitulo) {
+      var t = el('span', 'ref-t');
+      t.appendChild(ico('clip'));
+      t.appendChild(document.createTextNode('Adjuntá'));
+      c.appendChild(t);
+    }
+    var nom = R.av ? R.t : 'Foto oficial del frasco Mentra';
     var s = R.k ? src(R.k) : null;
     if (s) {
-      var b = el('button', 'ref-img'), i = document.createElement('img');
+      var b = el('button', R.av ? 'ref-img av' : 'ref-img'), i = document.createElement('img');
       b.type = 'button';
-      i.src = s; i.alt = 'Foto oficial del frasco Mentra'; i.decoding = 'async';
-      b.setAttribute('aria-label', 'Ampliar la foto del frasco Mentra');
+      i.src = s; i.alt = nom; i.decoding = 'async';
+      b.setAttribute('aria-label', 'Ampliar ' + nom);
       b.appendChild(i);
-      b.addEventListener('click', function () { abrirLupa(s, R.t || 'Foto oficial del frasco Mentra', true); });
+      b.addEventListener('click', function () { abrirLupa(s, R.t || nom, true); });
       c.appendChild(b);
     }
+    if (R.av) c.appendChild(txt('span', 'ref-nom', R.t));
     c.appendChild(txt('code', 'ref-ruta', R.ruta));
-    c.appendChild(boton('ref', R.ruta, 'ruta de la foto del frasco'));
+    c.appendChild(boton('ref', R.ruta, R.av ? 'ruta de ' + R.t : 'ruta de la foto del frasco'));
     return c;
+  }
+
+  // 25-11: varias cajas «Adjuntá» (avatar + frasco…) en UNA columna, el título una sola vez
+  function refCol(refs) {
+    var col = el('div', 'ref-col');
+    refs.forEach(function (x, j) { col.appendChild(refBox(x, j > 0)); });
+    return col;
   }
 
   // ── dibujo: secciones de siempre ──
@@ -851,7 +867,8 @@ dialog.lupa .cerrar{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6
     tool.appendChild(document.createTextNode('Nanobanana'));
     hd.appendChild(tt); hd.appendChild(tool); bd.appendChild(hd);
     var blk = el('div', 'blk'), cuerpo = el('div', 'blk-in');
-    if (R.ref) cuerpo.appendChild(refBox(R.ref));
+    if (R.refs && R.refs.length) cuerpo.appendChild(refCol(R.refs));
+    else if (R.ref) cuerpo.appendChild(refBox(R.ref));
     cuerpo.appendChild(el('div', 'pr', R.prompt));
     blk.appendChild(cuerpo);
     if (R.texto) blk.appendChild(el('p', 'b', R.texto));
