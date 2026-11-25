@@ -35,7 +35,7 @@
         "objetos"
       ]
     },
-    "nota": "1316544467060016 plano 4 · 12,5-15,0 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector la agrupó con P9 y P23 como E2, pero son tres mujeres y tres lugares distintos: baño, dormitorio, pasillo). Función en la ref: la mujer que vive el problema mientras la médica lo explica («te frena el apetito un rato y listo») → acá: la mujer con la panza inflada en «Te calma la panza un rato y listo… volvés a estar inflada». Encuadre de la ref: plano medio, de frente, manos sobre la panza, habla al espejo. Persona = AVATAR m (31).jpeg (mujer +45, elegida por etiqueta de la carpeta; no es la médica)."
+    "nota": "1316544467060016 plano 4 · 12,5-15,0 s · pantalla completa · VIDEO. OTRO ESPACIO (el detector la agrupó con P9 y P23 como E2, pero son tres mujeres y tres lugares distintos: baño, recámara, pasillo). Función en la ref: la mujer que vive el problema mientras la médica lo explica («te frena el apetito un rato y listo») → acá: la mujer con la panza inflada en «Te calma la panza un rato y listo… volvés a estar inflada». Encuadre de la ref: plano medio, de frente, manos sobre la panza, habla al espejo. Persona = AVATAR m (31).jpeg (mujer +45, elegida por etiqueta de la carpeta; no es la médica)."
   },
   {
     "id": "c1-P06b-BLISTER-LAXANTE",
@@ -75,18 +75,18 @@
   },
   {
     "id": "c1-P09-JEAN-NO-CIERRA",
-    "titulo": "mujer ante el espejo con el botón del jean sin poder cerrar por la panza",
+    "titulo": "mujer ante el espejo con el botón del jeans sin poder cerrar por la panza",
     "para": "c1 [DOLOR 4/4]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Mujer mexicana 38 años de pie en el dormitorio frente al espejo de cuerpo entero, plano medio, remera corta, las dos manos en el botón del jean, intenta cerrarlo; mira al espejo, angustiada. no text.",
+    "nanobanana": "ugc, iphone shot. Mujer mexicana 38 años de pie en el recámara frente al espejo de cuerpo entero, plano medio, playera corta, las dos manos en el botón del jeans, intenta cerrarlo; mira al espejo, angustiada. no text.",
     "veo": "Handheld shot. She tugs both sides of the jeans trying to close the button, then sighs. No dialogue.",
     "adjuntar": "m (17).png",
-    "lugar": "en el dormitorio",
-    "cambia": "otra mujer, otro lugar (dormitorio con espejo de cuerpo entero), de pie frente al espejo con las dos manos en el cierre del jean",
+    "lugar": "en el recámara",
+    "cambia": "otra mujer, otro lugar (recámara con espejo de cuerpo entero), de pie frente al espejo con las dos manos en el cierre del jeans",
     "manos": {
-      "der": "tira del costado del jean",
-      "izq": "tira del costado del jean",
+      "der": "tira del costado del jeans",
+      "izq": "tira del costado del jeans",
       "no_hay": [
         "objetos"
       ]
@@ -99,7 +99,7 @@
     "para": "c1 [SEMILLA DE CONSECUENCIA 1/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Mujer mexicana 50 años sentada a la mesa de la cocina, plano cerrado torso y mano, remera musculosa, la mano apoyada sobre la panza inflada; no mira a cámara, incómoda. no text.",
+    "nanobanana": "ugc, iphone shot. Mujer mexicana 50 años sentada a la mesa de la cocina, plano cerrado torso y mano, playera musculosa, la mano apoyada sobre la panza inflada; no mira a cámara, incómoda. no text.",
     "veo": "Handheld shot. Her hand rubs the bloated belly slowly, she shifts uncomfortably. No dialogue.",
     "adjuntar": "m (42).jpeg",
     "lugar": "en la cocina",
@@ -124,11 +124,11 @@
   },
   {
     "id": "c1-P17-MANO-FRASCO-EMMA",
-    "titulo": "mano sosteniendo el frasco blanco de cápsulas Emma a cámara en el living",
+    "titulo": "mano sosteniendo el frasco blanco de cápsulas Emma a cámara en el sala",
     "para": "c1 [SEMILLA DE CONSECUENCIA 3/3]",
     "org": "madre",
     "estilo": "PRODUCT",
-    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer sosteniendo hacia cámara el frasco blanco de cápsulas Emma de la foto adjunta, etiqueta al frente, living desenfocado detrás, el frasco llena medio cuadro.",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer sosteniendo hacia cámara el frasco blanco de cápsulas Emma de la foto adjunta, etiqueta al frente, sala desenfocado detrás, el frasco llena medio cuadro.",
     "veo": "Handheld POV. The hand tilts the white bottle slightly toward the camera, then steadies it. No dialogue.",
     "adjuntar": "productoEmma.png",
     "manos": {

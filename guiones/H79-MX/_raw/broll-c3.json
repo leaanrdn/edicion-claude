@@ -5,14 +5,13 @@
     "para": "c3 [HOOK]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Mujer mexicana de 44 años y hombre mexicano de 46 años sentados en el sillón del living, de la cintura para arriba, ella con el frasco blanco de cápsulas Emma sobre la falda, mirándose entre sí, sonrientes.",
+    "nanobanana": "ugc, iphone shot. La MISMA pareja de la imagen adjunta, sentados en el sillón de la sala, de la cintura para arriba, ella con el frasco blanco de cápsulas Emma sobre las piernas, se miran sonrientes.",
     "veo": "Handheld shot. She looks at him and smiles; he turns toward her, warm and relaxed. No dialogue.",
     "adjuntar": [
-      "m (20).jpeg",
-      "h (7).png",
-      "productoEmma.png"
+      "madre",
+      "producto"
     ],
-    "lugar": "en el sillón del living",
+    "lugar": "en el sillón del sala",
     "manos": {
       "der": "sostiene el frasco blanco de cápsulas Emma sobre la falda, etiqueta hacia un costado",
       "izq": null,
@@ -20,37 +19,39 @@
         "objetos en las manos de él"
       ]
     },
-    "nota": "2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (20).jpeg, él h (7).png), misma ropa que en la cocina: ella remera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync."
+    "nota": "2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (20).jpeg, él h (7).png), misma ropa que en la cocina: ella playera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync."
   },
   {
     "id": "c3-P05-ESPEJO-LIVING",
-    "titulo": "ella de pie frente al espejo de cuerpo entero del living, sonriente y segura",
+    "titulo": "ella de pie frente al espejo de cuerpo entero del sala, sonriente y segura",
     "para": "c3 [PRODUCTO 1/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Mujer mexicana de 44 años de pie en el living frente a un espejo de cuerpo entero de marco de madera, suéter tejido claro y jean, brazos a los costados; mira a cámara, sonriente y segura.",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie en la sala frente a un espejo de cuerpo entero con marco de madera, suéter tejido claro y jeans, mira a cámara, sonriente y segura. no text.",
     "veo": "Handheld shot. She smooths her sweater, steps a little closer to the mirror and smiles. No dialogue.",
-    "adjuntar": "m (20).jpeg",
-    "lugar": "en el living frente al espejo de cuerpo entero",
+    "adjuntar": [
+      "madre"
+    ],
+    "lugar": "en el sala frente al espejo de cuerpo entero",
     "nota": "2306815480144603 plano 5 · 13,3-15,3 s · pantalla completa · VIDEO. Función en la ref: la mujer se ve distinta frente al espejo a las dos semanas («a las dos semanas empecé a notar…») → acá: «A la semana empecé a notar…» (PRODUCTO 1/3): ella de pie ante el espejo, de cuerpo entero, sonriendo, el mismo tipo de plano frontal. = MISMA PERSONA DEL A-ROLL (cambia de ropa: otro día; la ref también). Entra con la voz sobre ella."
   },
   {
     "id": "c3-P06-MANOS-JEAN",
-    "titulo": "manos abrochando el botón de un jean holgado sin esfuerzo",
+    "titulo": "manos abrochando el botón de un jeans holgado sin esfuerzo",
     "para": "c3 [PRODUCTO 1/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en el dormitorio sosteniendo el botón de un jean todavía sin abrochar, sobre una remera blanca; no mira a cámara, sólo las manos en cuadro. no text.",
+    "nanobanana": "ugc, iphone shot. Close-up manos de mujer de pie en el recámara sosteniendo el botón de un jeans todavía sin abrochar, sobre una playera blanca; no mira a cámara, sólo las manos en cuadro. no text.",
     "veo": "Handheld shot. The button slides easily into place and the hands smooth the waistband. No dialogue.",
     "manos": {
-      "der": "sostiene el botón del jean, todavía sin abrochar",
-      "izq": "sostiene el borde de la cintura del jean",
+      "der": "sostiene el botón del jeans, todavía sin abrochar",
+      "izq": "sostiene el borde de la cintura del jeans",
       "no_hay": [
         "frasco",
         "cara"
       ]
     },
-    "nota": "2306815480144603 plano 6 · 15,3-17,3 s · pantalla completa · VIDEO. Función en la ref: la prueba física del cambio (se abrocha el jean sin esfuerzo, «la panza menos hinchada») → acá: «la panza menos inflada» (PRODUCTO 1/3): el jean que ahora cierra cómodo. Sólo manos, sin cara: manos solas, sin avatar. En la ref se ve piel de la cintura: acá la remera blanca queda puesta."
+    "nota": "2306815480144603 plano 6 · 15,3-17,3 s · pantalla completa · VIDEO. Función en la ref: la prueba física del cambio (se abrocha el jeans sin esfuerzo, «la panza menos hinchada») → acá: «la panza menos inflada» (PRODUCTO 1/3): el jeans que ahora cierra cómodo. Sólo manos, sin cara: manos solas, sin avatar. En la ref se ve piel de la cintura: acá la playera blanca queda puesta."
   },
   {
     "id": "c3-P07-DESPERTAR-LIVIANA",
@@ -58,10 +59,12 @@
     "para": "c3 [PRODUCTO 1/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "nanobanana": "ugc, iphone shot. Mujer mexicana de 44 años acostada boca arriba en la cama de su dormitorio con pijama gris, recién despierta, los brazos todavía junto al cuerpo; no mira a cámara, tranquila y aliviada. no text.",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, acostada boca arriba en la cama de su recámara con pijama gris, recién despierta, brazos junto al cuerpo, no mira a cámara, aliviada. no text.",
     "veo": "Handheld shot. She stretches both arms above her head, eyes closed, smiling with relief. No dialogue.",
-    "adjuntar": "m (20).jpeg",
-    "lugar": "en la cama del dormitorio",
+    "adjuntar": [
+      "madre"
+    ],
+    "lugar": "en la cama del recámara",
     "nota": "2306815480144603 plano 7 · 17,3-18,8 s · pantalla completa · VIDEO. Función en la ref: el resultado se siente en el cuerpo («y más energía en el día»: se despierta estirándose, contenta) → acá: «me sentía más liviana después de comer» (PRODUCTO 1/3): la misma escena de bienestar, ella liviana y descansada, sin pesadez en la panza. = MISMA PERSONA DEL A-ROLL (la ref usa otra mujer: acá es ella porque cuenta SU cambio)."
   },
   {

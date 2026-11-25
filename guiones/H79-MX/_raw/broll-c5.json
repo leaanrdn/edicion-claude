@@ -6,7 +6,7 @@
     "org": "madre",
     "estilo": "ACTING",
     "adjuntar": "m (41).jpeg",
-    "nanobanana": "ugc, iphone shot. Mujer mexicana de 40 años de pie de perfil en el dormitorio, top deportivo gris y calza gris, panza inflada y hinchada, mira hacia abajo, no mira a cámara, agobiada y abatida. no text.",
+    "nanobanana": "ugc, iphone shot. Mujer mexicana de 40 años de pie de perfil en el recámara, top deportivo gris y calza gris, panza inflada y hinchada, mira hacia abajo, no mira a cámara, agobiada y abatida. no text.",
     "veo": "Handheld shot. She stands in profile and exhales slowly, shoulders dropping. No dialogue.",
     "nota": "4387458088184818 plano 1 · 0,0-4,3 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO (en la ref es foto-video de 2 mitades). Función en la ref: antes/después de perfil que abre con la promesa de rapidez → acá: la misma promesa para la panza inflada de Emma (mujer que se hincha después de comer). Otra mujer que la vocera (en la ref también es otra persona). NOTA DE EDICIÓN: split 50/50 con P01b a la derecha; cartel de la ref «don't realize / how fast» → traducido al mexicano, caja blanca texto negro, abajo-centro y=0,72; el cartel cruza el corte del split. Guía exacta del plano: _broll-4387/p01-split-antes-despues.mp4.",
     "guia": "_broll-4387/p01-split-antes-despues.mp4"
@@ -18,11 +18,11 @@
     "org": "madre",
     "estilo": "ACTING",
     "adjuntar": "m (41).jpeg",
-    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 40 años de pie de perfil en el dormitorio, top y calza grises, panza chata, espalda derecha, no mira a cámara, aliviada. no text.",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 40 años de pie de perfil en el recámara, top y calza grises, panza chata, espalda derecha, no mira a cámara, aliviada. no text.",
     "veo": "Handheld shot. She stands in profile and inhales deeply, chest lifting. No dialogue.",
-    "nota": "4387458088184818 plano 1 (2.º clip) · 0,0-4,3 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» del split de perfil → acá: panza chata de la misma mujer. = MISMA MUJER que P01 (misma ropa y dormitorio). NOTA DE EDICIÓN: se pega a la derecha de c5-P01-ANTES; mismo encuadre de perfil en las dos mitades. Guía exacta del plano: _broll-4387/p01-split-antes-despues.mp4.",
+    "nota": "4387458088184818 plano 1 (2.º clip) · 0,0-4,3 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» del split de perfil → acá: panza chata de la misma mujer. = MISMA MUJER que P01 (misma ropa y recámara). NOTA DE EDICIÓN: se pega a la derecha de c5-P01-ANTES; mismo encuadre de perfil en las dos mitades. Guía exacta del plano: _broll-4387/p01-split-antes-despues.mp4.",
     "guia": "_broll-4387/p01-split-antes-despues.mp4",
-    "cambia": "panza chata y espalda derecha, inhala; misma ropa, mismo dormitorio"
+    "cambia": "panza chata y espalda derecha, inhala; misma ropa, mismo recámara"
   },
   {
     "id": "c5-P03-TOMA-CAPSULA",
@@ -30,11 +30,13 @@
     "para": "c5 [PRODUCTO 1/6]",
     "org": "madre",
     "estilo": "ACTING",
-    "adjuntar": "m.png",
-    "lugar": "un living luminoso con ventanal y plantas",
-    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada en un living luminoso con ventanal y plantas, sweater crema, vaso de agua y una cápsula en las manos, mira a cámara, sonriente. no text.",
+    "adjuntar": [
+      "madre"
+    ],
+    "lugar": "un sala luminoso con ventanal y plantas",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, sentada en la sala luminosa con plantas, suéter crema, un vaso de agua en una mano y una cápsula blanca en la otra, mira a cámara, sonriente. no text.",
     "veo": "Handheld shot. She raises the glass and takes the capsule with a sip of water. No dialogue.",
-    "nota": "4387458088184818 plano 3 · 9,0-13,0 s · INSERT sobre el a-roll (la voz sigue de fondo) · VIDEO. Función en la ref: la primera dosis, ella toma/sostiene el producto con una taza → acá: la primera toma de Emma (una cápsula con agua; la cápsula SÍ entra a la boca; el frasco no entra en cuadro). = MISMA PERSONA DEL A-ROLL (misma ropa y living). Detector: E1 (living). Guía exacta del plano: _broll-4387/p03-insert-vocera-taza-sachet.mp4.",
+    "nota": "4387458088184818 plano 3 · 9,0-13,0 s · INSERT sobre el a-roll (la voz sigue de fondo) · VIDEO. Función en la ref: la primera dosis, ella toma/sostiene el producto con una taza → acá: la primera toma de Emma (una cápsula con agua; la cápsula SÍ entra a la boca; el frasco no entra en cuadro). = MISMA PERSONA DEL A-ROLL (misma ropa y sala). Detector: E1 (sala). Guía exacta del plano: _broll-4387/p03-insert-vocera-taza-sachet.mp4.",
     "guia": "_broll-4387/p03-insert-vocera-taza-sachet.mp4",
     "cambia": "plano más cercano, vaso de agua en una mano y cápsula blanca en la otra",
     "manos": {
@@ -126,15 +128,17 @@
     "para": "c5 [PRUEBA SOCIAL 1/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "adjuntar": "m.png",
-    "lugar": "el vestidor del dormitorio",
-    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, de pie en el vestidor del dormitorio, plano medio, sosteniendo con las dos manos la cintura floja del jean, mira hacia abajo, sorprendida. no text.",
+    "adjuntar": [
+      "madre"
+    ],
+    "lugar": "el vestidor del recámara",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie en el vestidor de su recámara, plano medio, sostiene con las dos manos la cintura floja de sus jeans, mira hacia abajo, sorprendida. no text.",
     "veo": "Handheld shot. She pulls the loose waistband away from her belly, amazed. No dialogue.",
-    "nota": "4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el living). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.",
+    "nota": "4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el sala). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.",
     "guia": "_broll-4387/p16-vocera-jeans-flojos.mp4",
     "manos": {
-      "der": "tira de la cintura del jean",
-      "izq": "tira de la cintura del jean",
+      "der": "tira de la cintura del jeans",
+      "izq": "tira de la cintura del jeans",
       "no_hay": [
         "frasco",
         "cápsulas"
@@ -147,9 +151,11 @@
     "para": "c5 [PRUEBA SOCIAL 2/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "adjuntar": "m.png",
+    "adjuntar": [
+      "madre"
+    ],
     "lugar": "la cocina",
-    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada a la mesa de la cocina frente a un plato de milanesas con papas fritas, mira el plato, no mira a cámara, tranquila. no text.",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, sentada a la mesa de la cocina frente a un plato de milanesa con papas fritas, mira el plato, no mira a cámara, tranquila. no text.",
     "veo": "Handheld shot. She slides the heavy plate away with one hand and smiles calmly. No dialogue.",
     "nota": "4387458088184818 plano 18 · 62,0-64,8 s · pantalla completa · VIDEO. Función en la ref: la tentación a la mesa (docena de donas) que ya no la domina → acá: «ya no le tienen miedo a la cena» (plato pesado que aparta sin miedo). = MISMA PERSONA DEL A-ROLL. Detector: sin espacio (cocina propia). Guía exacta del plano (mesa en primer plano, ella detrás): _broll-4387/p18-vocera-dona-mira.mp4. NOTA DE EDICIÓN: cartel «quietly drop off» traducido.",
     "guia": "_broll-4387/p18-vocera-dona-mira.mp4",
@@ -168,13 +174,15 @@
     "para": "c5 [PRUEBA SOCIAL 2/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "adjuntar": "m.png",
-    "lugar": "un living luminoso con ventanal y plantas",
-    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, encorvada, una mano sobre la panza hinchada, mira al piso, agobiada. no text.",
+    "adjuntar": [
+      "madre"
+    ],
+    "lugar": "un sala luminoso con ventanal y plantas",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie de perfil en la sala, plano medio, ropa deportiva negra, encorvada, una mano sobre la panza hinchada, mira al piso, agobiada. no text.",
     "veo": "Handheld shot. She presses her belly gently and sighs, still in profile. No dialogue.",
-    "nota": "4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el living del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.",
+    "nota": "4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el sala del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.",
     "guia": "_broll-4387/p20-split-vocera-perfil.mp4",
-    "cambia": "de pie de perfil en el living, ropa deportiva negra, mano apoyada en la panza hinchada, sin frasco",
+    "cambia": "de pie de perfil en el sala, ropa deportiva negra, mano apoyada en la panza hinchada, sin frasco",
     "manos": {
       "der": "apoyada sobre la panza",
       "izq": null,
@@ -190,9 +198,11 @@
     "para": "c5 [PRUEBA SOCIAL 2/3]",
     "org": "madre",
     "estilo": "ACTING",
-    "adjuntar": "m.png",
-    "lugar": "un living luminoso con ventanal y plantas",
-    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, erguida, panza chata, una mano sobre el pelo, mira al frente, sonrisa amplia. no text.",
+    "adjuntar": [
+      "madre"
+    ],
+    "lugar": "un sala luminoso con ventanal y plantas",
+    "nanobanana": "ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie de perfil en la sala, plano medio, ropa deportiva negra, erguida, panza plana, una mano en el cabello, mira al frente, sonrisa amplia. no text.",
     "veo": "Handheld shot. She lifts her chin proudly and smooths her hair, still in profile. No dialogue.",
     "nota": "4387458088184818 plano 20 (2.º clip) · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» de la vocera → acá: panza chata, orgullo tranquilo. = MISMA PERSONA DEL A-ROLL y misma ropa que P20. OTRO ESPACIO (ver P20). NOTA DE EDICIÓN: se pega a la derecha de c5-P20-ANTES-VOCERA. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4.",
     "guia": "_broll-4387/p20-split-vocera-perfil.mp4",

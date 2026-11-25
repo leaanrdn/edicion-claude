@@ -279,10 +279,18 @@ def adjuntos_flow(v, T, n, c, p):
     pre, foto = f"{T}c{n} ", EM.FOTO.name
     avatares = c.get("avatares") or {}
     avisos = []
+    # 25-11 (H79-MX, EMMA): otra marca → el creativo declara `producto_foto` (archivo de AVATARS) + `producto_marca`
+    # (la palabra que lo nombra en el prompt). Sin eso, Mentra como siempre.
+    if c.get("producto_foto") and c.get("producto_marca"):
+        foto = c["producto_foto"]
+        _marca = re.compile(rf"\b{re.escape(c['producto_marca'])}\b", re.I)
+        nombra = lambda t: bool(_marca.search(t or ""))  # noqa: E731
+    else:
+        nombra = EM.nombra_mentra
 
     def con_producto(adj, prompt):
-        """⛔ 13-11: nombra Mentra → la foto oficial, en TODA línea (una sola vez)."""
-        if EM.nombra_mentra(prompt) and foto not in adj:
+        """⛔ 13-11: nombra Mentra (u otra marca del spec) → la foto oficial, en TODA línea (una sola vez)."""
+        if nombra(prompt) and foto not in adj:
             adj.append(foto)
         return adj
 

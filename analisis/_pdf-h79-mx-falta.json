@@ -9,8 +9,8 @@
       "Sólo lo que falta generar para la versión <b>MÉXICO</b>: las <b>imágenes madre</b> con los avatares nuevos, <b>todo el a-roll</b> (Veo 3.1 Lite, 8 s, <b>×2</b>; se bajan las dos tomas) y <b>8 b-roll</b> donde aparece la persona del a-roll (c3 y c5). ad4, ad6 y ad9 no generan nada (sólo la VO de ElevenLabs); el resto del b-roll se reusa de H79."
     ],
     [
-      "Adjuntos",
-      "Avatares nuevos: médica <code>m (16).jpeg</code> · auto <code>m (18).png</code> · pareja <code>m (20).jpeg</code> + <code>h (7).png</code> · vocera <code>m.png</code> · pódcast Ana <code>m (60).jpeg</code> y Sofi <code>m (11).jpg</code> · frasco <code>productoEmma.png</code> (todos en <code>Downloads/AVATARS</code>)."
+      "Personas",
+      "<b>Sin avatares</b>: no hay mujeres mexicanas en AVATARS, así que cada persona la describe el prompt de su <b>imagen madre</b> (piel, pelo, rasgos, ropa). Generá primero las madres; los b-roll de c3 y c5 donde vuelve a aparecer la misma persona <b>adjuntan esa madre</b> («La MISMA mujer de la imagen adjunta»). El frasco: <code>productoEmma.png</code>."
     ]
   ],
   "tablero": {
@@ -109,15 +109,13 @@
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICA",
-          "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, médica mexicana de 52 años, guardapolvo blanco, sentada en su consultorio luminoso con biblioteca detrás, plano medio, mira a cámara, asiente con media sonrisa, serena. no text.",
+          "cita": "ugc, iphone shot. Médica mexicana de 52 años, piel morena clara, cabello castaño oscuro lacio a los hombros, lentes dorados finos, bata blanca, sentada en su consultorio luminoso con librero, plano medio, mira a cámara, media sonrisa. no text.",
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc1 Medica MADRE",
-            "adjuntos": [
-              "m (16).jpeg"
-            ]
+            "adjuntos": []
           },
-          "texto": "<i>adjuntá: <code>m (16).jpeg</code></i> → renombrar «H79-MXc1 Medica MADRE»"
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc1 Medica MADRE»"
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICAFRASCO · derivada",
@@ -125,9 +123,11 @@
           "flow": {
             "copia_de": "H79-MXc1 Medica MADRE",
             "renombrar": "H79-MXc1 MedicaFrasco",
-            "adjuntos": []
+            "adjuntos": [
+              "productoEmma.png"
+            ]
           },
-          "texto": "<i>copia de «H79-MXc1 Medica MADRE»</i> → renombrar «H79-MXc1 MedicaFrasco»"
+          "texto": "<i>copia de «H79-MXc1 Medica MADRE» + adjuntá <code>productoEmma.png</code></i> → renombrar «H79-MXc1 MedicaFrasco»"
         },
         {
           "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
@@ -317,15 +317,13 @@
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — AUTOSELFIE",
-          "cita": "ugc, iphone selfie shot. MISMA mujer de la foto adjunta, mexicana de 31 años, sentada al volante de un auto estacionado en una cochera, buzo gris, brazo estirado, mira a cámara, seria y cómplice. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. no text.",
+          "cita": "ugc, iphone selfie shot. Mujer mexicana de 31 años, piel morena, cabello negro lacio en coleta baja, aretes de aro, sudadera gris, al volante de un auto estacionado en una cochera, mira a cámara, seria y cómplice. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. no text.",
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc2 AutoSelfie MADRE",
-            "adjuntos": [
-              "m (18).png"
-            ]
+            "adjuntos": []
           },
-          "texto": "<i>adjuntá: <code>m (18).png</code></i> → renombrar «H79-MXc2 AutoSelfie MADRE»"
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc2 AutoSelfie MADRE»"
         },
         {
           "t": "ÍNDICE DE BLOQUES DE GUIÓN · 10 clips",
@@ -493,15 +491,15 @@
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — PAREJACOCINA",
-          "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 44 años, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara y habla; su pareja (segunda foto) la abraza, sonríe, no habla. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "cita": "ugc, iphone shot. Mujer mexicana de 44 años, piel morena clara, cabello castaño ondulado, playera, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara; la abraza su esposo mexicano de 46, bigote, camisa azul. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc3 ParejaCocina MADRE",
             "adjuntos": [
-              "m (20).jpeg"
+              "productoEmma.png"
             ]
           },
-          "texto": "<i>adjuntá: <code>m (20).jpeg</code></i> → renombrar «H79-MXc3 ParejaCocina MADRE»"
+          "texto": "<i>adjuntá: <code>productoEmma.png</code></i> → renombrar «H79-MXc3 ParejaCocina MADRE»"
         },
         {
           "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
@@ -634,15 +632,15 @@
             "rows": [
               [
                 "<b>c3-P02-PAREJA-SILLON</b><br/>los dos en el sillón, ella con el frasco en la falda, se miran sonriendo<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font>",
-                "<i>adjuntá: <code>m (20).jpeg</code> + <code>h (7).png</code> + <code>productoEmma.png</code></i> → renombrar «H79-MXc3 B1»<br/><b>Nanobanana:</b> ugc, iphone shot. Mujer mexicana de 44 años y hombre mexicano de 46 años sentados en el sillón del living, de la cintura para arriba, ella con el frasco blanco de cápsulas Emma sobre la falda, mirándose entre sí, sonrientes.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) sostiene el frasco blanco de cápsulas Emma sobre la falda, etiqueta hacia un costado; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no objetos en las manos de él and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She looks at him and smiles; he turns toward her, warm and relaxed. No dialogue.<br/><i>2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (20).jpeg, él h (7).png), misma ropa que en la cocina: ella remera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync.</i>"
+                "<i>adjuntá: la imagen «H79-MXc3 ParejaCocina MADRE» + <code>productoEmma.png</code></i> → renombrar «H79-MXc3 B1»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA pareja de la imagen adjunta, sentados en el sillón de la sala, de la cintura para arriba, ella con el frasco blanco de cápsulas Emma sobre las piernas, se miran sonrientes.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) sostiene el frasco blanco de cápsulas Emma sobre la falda, etiqueta hacia un costado; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no objetos en las manos de él and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She looks at him and smiles; he turns toward her, warm and relaxed. No dialogue.<br/><i>2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (20).jpeg, él h (7).png), misma ropa que en la cocina: ella playera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync.</i>"
               ],
               [
-                "<b>c3-P05-ESPEJO-LIVING</b><br/>ella de pie frente al espejo de cuerpo entero del living, sonriente y segura<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/3]</font>",
-                "<i>adjuntá: <code>m (20).jpeg</code></i> → renombrar «H79-MXc3 B2»<br/><b>Nanobanana:</b> ugc, iphone shot. Mujer mexicana de 44 años de pie en el living frente a un espejo de cuerpo entero de marco de madera, suéter tejido claro y jean, brazos a los costados; mira a cámara, sonriente y segura.<br/><b>Veo:</b> Handheld shot. She smooths her sweater, steps a little closer to the mirror and smiles. No dialogue.<br/><i>2306815480144603 plano 5 · 13,3-15,3 s · pantalla completa · VIDEO. Función en la ref: la mujer se ve distinta frente al espejo a las dos semanas («a las dos semanas empecé a notar…») → acá: «A la semana empecé a notar…» (PRODUCTO 1/3): ella de pie ante el espejo, de cuerpo entero, sonriendo, el mismo tipo de plano frontal. = MISMA PERSONA DEL A-ROLL (cambia de ropa: otro día; la ref también). Entra con la voz sobre ella.</i>"
+                "<b>c3-P05-ESPEJO-LIVING</b><br/>ella de pie frente al espejo de cuerpo entero del sala, sonriente y segura<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/3]</font>",
+                "<i>adjuntá: la imagen «H79-MXc3 ParejaCocina MADRE»</i> → renombrar «H79-MXc3 B2»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie en la sala frente a un espejo de cuerpo entero con marco de madera, suéter tejido claro y jeans, mira a cámara, sonriente y segura. no text.<br/><b>Veo:</b> Handheld shot. She smooths her sweater, steps a little closer to the mirror and smiles. No dialogue.<br/><i>2306815480144603 plano 5 · 13,3-15,3 s · pantalla completa · VIDEO. Función en la ref: la mujer se ve distinta frente al espejo a las dos semanas («a las dos semanas empecé a notar…») → acá: «A la semana empecé a notar…» (PRODUCTO 1/3): ella de pie ante el espejo, de cuerpo entero, sonriendo, el mismo tipo de plano frontal. = MISMA PERSONA DEL A-ROLL (cambia de ropa: otro día; la ref también). Entra con la voz sobre ella.</i>"
               ],
               [
                 "<b>c3-P07-DESPERTAR-LIVIANA</b><br/>ella se despierta y se estira en la cama, liviana y descansada<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/3]</font>",
-                "<i>adjuntá: <code>m (20).jpeg</code></i> → renombrar «H79-MXc3 B4»<br/><b>Nanobanana:</b> ugc, iphone shot. Mujer mexicana de 44 años acostada boca arriba en la cama de su dormitorio con pijama gris, recién despierta, los brazos todavía junto al cuerpo; no mira a cámara, tranquila y aliviada. no text.<br/><b>Veo:</b> Handheld shot. She stretches both arms above her head, eyes closed, smiling with relief. No dialogue.<br/><i>2306815480144603 plano 7 · 17,3-18,8 s · pantalla completa · VIDEO. Función en la ref: el resultado se siente en el cuerpo («y más energía en el día»: se despierta estirándose, contenta) → acá: «me sentía más liviana después de comer» (PRODUCTO 1/3): la misma escena de bienestar, ella liviana y descansada, sin pesadez en la panza. = MISMA PERSONA DEL A-ROLL (la ref usa otra mujer: acá es ella porque cuenta SU cambio).</i>"
+                "<i>adjuntá: la imagen «H79-MXc3 ParejaCocina MADRE»</i> → renombrar «H79-MXc3 B4»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, acostada boca arriba en la cama de su recámara con pijama gris, recién despierta, brazos junto al cuerpo, no mira a cámara, aliviada. no text.<br/><b>Veo:</b> Handheld shot. She stretches both arms above her head, eyes closed, smiling with relief. No dialogue.<br/><i>2306815480144603 plano 7 · 17,3-18,8 s · pantalla completa · VIDEO. Función en la ref: el resultado se siente en el cuerpo («y más energía en el día»: se despierta estirándose, contenta) → acá: «me sentía más liviana después de comer» (PRODUCTO 1/3): la misma escena de bienestar, ella liviana y descansada, sin pesadez en la panza. = MISMA PERSONA DEL A-ROLL (la ref usa otra mujer: acá es ella porque cuenta SU cambio).</i>"
               ]
             ]
           }
@@ -663,15 +661,15 @@
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — VOCERALIVING",
-          "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sweater crema, sentada en el sillón del living luminoso con ventanal y plantas, plano medio, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "cita": "ugc, iphone shot. Mujer mexicana de 50 años, piel morena clara, cabello castaño con luces miel a los hombros, suéter crema, sentada en una sala luminosa con plantas, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc5 VoceraLiving MADRE",
             "adjuntos": [
-              "m.png"
+              "productoEmma.png"
             ]
           },
-          "texto": "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 VoceraLiving MADRE»"
+          "texto": "<i>adjuntá: <code>productoEmma.png</code></i> → renombrar «H79-MXc5 VoceraLiving MADRE»"
         },
         {
           "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
@@ -858,24 +856,24 @@
             ],
             "rows": [
               [
-                "<b>c5-P03-TOMA-CAPSULA</b><br/>Insert: la vocera toma la cápsula con agua<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/6]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
-                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B3»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada en un living luminoso con ventanal y plantas, sweater crema, vaso de agua y una cápsula en las manos, mira a cámara, sonriente. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) cápsula blanca entre los dedos; the left hand (frame right) vaso de agua. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She raises the glass and takes the capsule with a sip of water. No dialogue.<br/><i>4387458088184818 plano 3 · 9,0-13,0 s · INSERT sobre el a-roll (la voz sigue de fondo) · VIDEO. Función en la ref: la primera dosis, ella toma/sostiene el producto con una taza → acá: la primera toma de Emma (una cápsula con agua; la cápsula SÍ entra a la boca; el frasco no entra en cuadro). = MISMA PERSONA DEL A-ROLL (misma ropa y living). Detector: E1 (living). Guía exacta del plano: _broll-4387/p03-insert-vocera-taza-sachet.mp4.</i>"
+                "<b>c5-P03-TOMA-CAPSULA</b><br/>Insert: la vocera toma la cápsula con agua<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/6]</font>",
+                "<i>adjuntá: la imagen «H79-MXc5 VoceraLiving MADRE»</i> → renombrar «H79-MXc5 B3»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, sentada en la sala luminosa con plantas, suéter crema, un vaso de agua en una mano y una cápsula blanca en la otra, mira a cámara, sonriente. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) cápsula blanca entre los dedos; the left hand (frame right) vaso de agua. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She raises the glass and takes the capsule with a sip of water. No dialogue.<br/><i>4387458088184818 plano 3 · 9,0-13,0 s · INSERT sobre el a-roll (la voz sigue de fondo) · VIDEO. Función en la ref: la primera dosis, ella toma/sostiene el producto con una taza → acá: la primera toma de Emma (una cápsula con agua; la cápsula SÍ entra a la boca; el frasco no entra en cuadro). = MISMA PERSONA DEL A-ROLL (misma ropa y sala). Detector: E1 (sala). Guía exacta del plano: _broll-4387/p03-insert-vocera-taza-sachet.mp4.</i>"
               ],
               [
-                "<b>c5-P16-PANTALON</b><br/>La vocera nota el pantalón flojo<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 1/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
-                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B10»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, de pie en el vestidor del dormitorio, plano medio, sosteniendo con las dos manos la cintura floja del jean, mira hacia abajo, sorprendida. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tira de la cintura del jean; the left hand (frame right) tira de la cintura del jean. These are the only two objects: there is no frasco, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She pulls the loose waistband away from her belly, amazed. No dialogue.<br/><i>4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el living). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.</i>"
+                "<b>c5-P16-PANTALON</b><br/>La vocera nota el pantalón flojo<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 1/3]</font>",
+                "<i>adjuntá: la imagen «H79-MXc5 VoceraLiving MADRE»</i> → renombrar «H79-MXc5 B10»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie en el vestidor de su recámara, plano medio, sostiene con las dos manos la cintura floja de sus jeans, mira hacia abajo, sorprendida. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tira de la cintura del jeans; the left hand (frame right) tira de la cintura del jeans. These are the only two objects: there is no frasco, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She pulls the loose waistband away from her belly, amazed. No dialogue.<br/><i>4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el sala). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.</i>"
               ],
               [
-                "<b>c5-P18-PLATO</b><br/>La vocera aparta el plato pesado<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
-                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B11»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada a la mesa de la cocina frente a un plato de milanesas con papas fritas, mira el plato, no mira a cámara, tranquila. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) aparta el plato; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She slides the heavy plate away with one hand and smiles calmly. No dialogue.<br/><i>4387458088184818 plano 18 · 62,0-64,8 s · pantalla completa · VIDEO. Función en la ref: la tentación a la mesa (docena de donas) que ya no la domina → acá: «ya no le tienen miedo a la cena» (plato pesado que aparta sin miedo). = MISMA PERSONA DEL A-ROLL. Detector: sin espacio (cocina propia). Guía exacta del plano (mesa en primer plano, ella detrás): _broll-4387/p18-vocera-dona-mira.mp4. NOTA DE EDICIÓN: cartel «quietly drop off» traducido.</i>"
+                "<b>c5-P18-PLATO</b><br/>La vocera aparta el plato pesado<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font>",
+                "<i>adjuntá: la imagen «H79-MXc5 VoceraLiving MADRE»</i> → renombrar «H79-MXc5 B11»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, sentada a la mesa de la cocina frente a un plato de milanesa con papas fritas, mira el plato, no mira a cámara, tranquila. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) aparta el plato; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She slides the heavy plate away with one hand and smiles calmly. No dialogue.<br/><i>4387458088184818 plano 18 · 62,0-64,8 s · pantalla completa · VIDEO. Función en la ref: la tentación a la mesa (docena de donas) que ya no la domina → acá: «ya no le tienen miedo a la cena» (plato pesado que aparta sin miedo). = MISMA PERSONA DEL A-ROLL. Detector: sin espacio (cocina propia). Guía exacta del plano (mesa en primer plano, ella detrás): _broll-4387/p18-vocera-dona-mira.mp4. NOTA DE EDICIÓN: cartel «quietly drop off» traducido.</i>"
               ],
               [
                 "<b>c5-P20-ANTES-VOCERA</b><br/>Split resultado: antes, la vocera de perfil<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA: vuelve en «c5-P20b-DESPUES-VOCERA»</b></font>",
-                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B12»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, encorvada, una mano sobre la panza hinchada, mira al piso, agobiada. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) apoyada sobre la panza; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She presses her belly gently and sighs, still in profile. No dialogue.<br/><i>4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el living del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.</i>"
+                "<i>adjuntá: la imagen «H79-MXc5 VoceraLiving MADRE»</i> → renombrar «H79-MXc5 B12»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie de perfil en la sala, plano medio, ropa deportiva negra, encorvada, una mano sobre la panza hinchada, mira al piso, agobiada. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) apoyada sobre la panza; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She presses her belly gently and sighs, still in profile. No dialogue.<br/><i>4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el sala del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.</i>"
               ],
               [
                 "<b>c5-P20b-DESPUES-VOCERA</b><br/>Split resultado: después, la vocera de perfil<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c5-P20-ANTES-VOCERA»</b></font>",
-                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B13»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, erguida, panza chata, una mano sobre el pelo, mira al frente, sonrisa amplia. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tocando el pelo; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She lifts her chin proudly and smooths her hair, still in profile. No dialogue.<br/><i>4387458088184818 plano 20 (2.º clip) · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» de la vocera → acá: panza chata, orgullo tranquilo. = MISMA PERSONA DEL A-ROLL y misma ropa que P20. OTRO ESPACIO (ver P20). NOTA DE EDICIÓN: se pega a la derecha de c5-P20-ANTES-VOCERA. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4.</i>"
+                "<i>adjuntá: la imagen «H79-MXc5 VoceraLiving MADRE»</i> → renombrar «H79-MXc5 B13»<br/><b>Nanobanana:</b> ugc, iphone shot. La MISMA mujer de la imagen adjunta, de pie de perfil en la sala, plano medio, ropa deportiva negra, erguida, panza plana, una mano en el cabello, mira al frente, sonrisa amplia. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tocando el pelo; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She lifts her chin proudly and smooths her hair, still in profile. No dialogue.<br/><i>4387458088184818 plano 20 (2.º clip) · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» de la vocera → acá: panza chata, orgullo tranquilo. = MISMA PERSONA DEL A-ROLL y misma ropa que P20. OTRO ESPACIO (ver P20). NOTA DE EDICIÓN: se pega a la derecha de c5-P20-ANTES-VOCERA. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4.</i>"
               ]
             ]
           }
@@ -1000,9 +998,11 @@
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc7 Emma MADRE",
-            "adjuntos": []
+            "adjuntos": [
+              "productoEmma.png"
+            ]
           },
-          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Emma MADRE»"
+          "texto": "<i>adjuntá: <code>productoEmma.png</code></i> → renombrar «H79-MXc7 Emma MADRE»"
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — EMMALINK · derivada ← Emma (cambio MÍNIMO",
@@ -1010,9 +1010,11 @@
           "flow": {
             "copia_de": "H79-MXc7 Emma MADRE",
             "renombrar": "H79-MXc7 EmmaLink",
-            "adjuntos": []
+            "adjuntos": [
+              "productoEmma.png"
+            ]
           },
-          "texto": "<i>copia de «H79-MXc7 Emma MADRE»</i> → renombrar «H79-MXc7 EmmaLink»"
+          "texto": "<i>copia de «H79-MXc7 Emma MADRE» + adjuntá <code>productoEmma.png</code></i> → renombrar «H79-MXc7 EmmaLink»"
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — HINCHAZONINFLA · derivada ← Hinchazon (cambio MÍNIMO",
@@ -1030,9 +1032,11 @@
           "flow": {
             "copia_de": "H79-MXc7 Emma MADRE",
             "renombrar": "H79-MXc7 EmmaPulgar",
-            "adjuntos": []
+            "adjuntos": [
+              "productoEmma.png"
+            ]
           },
-          "texto": "<i>copia de «H79-MXc7 Emma MADRE»</i> → renombrar «H79-MXc7 EmmaPulgar»"
+          "texto": "<i>copia de «H79-MXc7 Emma MADRE» + adjuntá <code>productoEmma.png</code></i> → renombrar «H79-MXc7 EmmaPulgar»"
         },
         {
           "t": "ÍNDICE DE BLOQUES DE GUIÓN · 14 clips",
@@ -1244,27 +1248,25 @@
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — ANA",
-          "cita": "ugc, podcast shot, plano frontal. MISMA mujer de la foto adjunta, mexicana de 40 años, conjunto verde bosque, sentada en un sillón rosa, estudio de pódcast, micrófono delante, sostiene el frasco blanco de cápsulas Emma, mira a cámara, entusiasmada. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "cita": "ugc, podcast shot, plano frontal. Mujer mexicana de 40 años, piel morena clara, cabello castaño oscuro en coleta alta, aretes de aro dorados, conjunto verde bosque, sillón rosa, micrófono rosa delante, sostiene el frasco blanco de cápsulas Emma, entusiasmada. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc8 Ana MADRE",
             "adjuntos": [
-              "m (60).jpeg"
+              "productoEmma.png"
             ]
           },
-          "texto": "<i>adjuntá: <code>m (60).jpeg</code></i> → renombrar «H79-MXc8 Ana MADRE»"
+          "texto": "<i>adjuntá: <code>productoEmma.png</code></i> → renombrar «H79-MXc8 Ana MADRE»"
         },
         {
           "t": "PROMPT DE IMAGEN (Nanobanana) — SOFI",
-          "cita": "ugc, podcast shot, plano medio. MISMA mujer de la foto adjunta, mexicana de 44 años, camisa verde, sentada en un sillón beige, estudio de pódcast, micrófono delante, manos sobre las piernas, mirando a su amiga, curiosa. no text.",
+          "cita": "ugc, podcast shot, plano medio. Mujer mexicana de 44 años, piel morena, cabello negro ondulado a los hombros, camisa verde olivo, sentada en un sillón beige, micrófono rosa delante, manos sobre las piernas, mira a su amiga, curiosa. no text.",
           "flow": {
             "copia_de": null,
             "renombrar": "H79-MXc8 Sofi MADRE",
-            "adjuntos": [
-              "m (11).jpg"
-            ]
+            "adjuntos": []
           },
-          "texto": "<i>adjuntá: <code>m (11).jpg</code></i> → renombrar «H79-MXc8 Sofi MADRE»"
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc8 Sofi MADRE»"
         },
         {
           "t": "ÍNDICE DE BLOQUES DE GUIÓN · 16 clips",

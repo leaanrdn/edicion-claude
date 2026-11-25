@@ -3,7 +3,14 @@
     "Doc de bloques de **H79-MX · EMMA (versión MÉXICO)** — 9 RÉPLICAS de winners de otras marcas (Leandro 24-11, `Downloads/ANUNCIOS-VELIA-2026-11-23/PLAN-EMMA.md`). Marca **EMMA**: suplemento digestivo en cápsulas, frasco blanco «Emma» — foto oficial `Downloads/AVATARS/productoEmma.png` (se ADJUNTA en Flow cada vez que el frasco entra en cuadro). No es Mentra: ningún prompt nombra Mentra ni gotero.",
     "De la referencia se copia la FORMA (planos, estilo, encuadre, ritmo, cortes, carteles, música); el contenido de cada plano es lo que dice NUESTRO guión ahí. Su producto pasa a frasco blanco de cápsulas Emma. Voz MEXICANA (tuteo, léxico de México; Leandro 25-11). Bloques de 8 s (Veo 3.1). Nunca canas.",
     "Persona REALISTA = SIEMPRE con avatar de `Downloads/AVATARS` (campo `avatar` / `avatares`); lo animado (c7) no lleva avatar.",
-    "A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING) · c2 (selfie en el auto) · c3 (pareja, habla sólo ella) · c5 (vocera) · c7 (personajes Pixar, UNO por bloque) · c8 (pódcast, UNA amiga por bloque). VOZ EN OFF ElevenLabs sobre b-roll: c4 · c6 · c9."
+    "A-roll Veo: c1 (QA-dualcast: médica TALKING + entrevistadora en off NO-TALKING) · c2 (selfie en el auto) · c3 (pareja, habla sólo ella) · c5 (vocera) · c7 (personajes Pixar, UNO por bloque) · c8 (pódcast, UNA amiga por bloque). VOZ EN OFF ElevenLabs sobre b-roll: c4 · c6 · c9.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre.",
+    "⛔ 25-11 (Leandro): «vas a tener que promptear vos a la mujer mexicana … no va a haber mujer mexicana» → en H79-MX ninguna persona del a-roll lleva avatar de AVATARS: el prompt de su imagen madre la describe entera (rasgos fijos) y los b-roll donde vuelve a aparecer adjuntan esa madre."
   ],
   "broll_files": [
     "_raw/broll-c1.json",
@@ -28,7 +35,7 @@
         [
           "Medica",
           "madre",
-          "ugc, iphone shot. MISMA mujer de la foto adjunta, médica mexicana de 52 años, guardapolvo blanco, sentada en su consultorio luminoso con biblioteca detrás, plano medio, mira a cámara, asiente con media sonrisa, serena. no text."
+          "ugc, iphone shot. Médica mexicana de 52 años, piel morena clara, cabello castaño oscuro lacio a los hombros, lentes dorados finos, bata blanca, sentada en su consultorio luminoso con librero, plano medio, mira a cámara, media sonrisa. no text."
         ],
         [
           "MedicaFrasco",
@@ -55,7 +62,6 @@
         "edad": 35,
         "mismo_genero": "calco de la referencia 1316544467060016: entrevistadora mujer en off que pregunta y médica mujer en cuadro"
       },
-      "avatar": "m (16).jpeg",
       "objeto_en_mano": true,
       "manos": {
         "MedicaFrasco": {
@@ -65,7 +71,7 @@
       },
       "sin_frasco": "la madre va sin frasco: la médica lo toma recién en «el diez» (derivada MedicaFrasco desde PRODUCTO 1/2), como en la referencia",
       "winner": "1316544467060016",
-      "nota": "Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistadora EN OFF (NO-TALKING, sólo voz). Turnos `VO:` = entrevistadora; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Avatar: `m (16).jpeg` (médica, AVATARS). Endcard: RECICLADA al editar.",
+      "nota": "Referencia `1316544467060016` (Lipo Metabolism Activator): ENTREVISTA, médica a cámara que puntúa del 1 al 10 + entrevistadora EN OFF (NO-TALKING, sólo voz). Turnos `VO:` = entrevistadora; `A:` = médica. B-roll de cada remedio con su nota (taza de manzanilla, blíster de laxante, frasco genérico de probiótico) y 3D del intestino con la comida detenida. Desde [PRODUCTO 1/2] el frasco Emma queda en su mano derecha hasta el final. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.jpeg` (médica, AVATARS). Endcard: RECICLADA al editar.",
       "relleno": {
         "DOLOR 1/4": "Eso es lo que quiero que entiendas.",
         "DOLOR 2/4": "Es algo que casi nadie te explica.",
@@ -76,7 +82,9 @@
         "PRODUCTO 2/2": "Lo repito porque importa mucho.",
         "PRUEBA SOCIAL": "Es importante que lo sepas.",
         "OFERTA": "Neta."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "2": {
       "titulo": "2 · de 1869709217338175 — Apretá tu panza en el auto (selfie en el auto + b-roll)",
@@ -85,11 +93,10 @@
       "genero": "FEMALE",
       "edad": 31,
       "imagen": "AutoSelfie",
-      "prompt": "ugc, iphone selfie shot. MISMA mujer de la foto adjunta, mexicana de 31 años, sentada al volante de un auto estacionado en una cochera, buzo gris, brazo estirado, mira a cámara, seria y cómplice. no text.",
+      "prompt": "ugc, iphone selfie shot. Mujer mexicana de 31 años, piel morena, cabello negro lacio en coleta baja, aretes de aro, sudadera gris, al volante de un auto estacionado en una cochera, mira a cámara, seria y cómplice. no text.",
       "selfie": [
         "AutoSelfie"
       ],
-      "avatar": "m (18).png",
       "manos": {
         "AutoSelfie": {
           "der": "sostiene el teléfono con el brazo estirado (selfie)",
@@ -98,7 +105,7 @@
       },
       "sin_frasco": "la referencia no muestra el producto en la selfie: el frasco Emma entra en el b-roll de [PRODUCTO 1/2] en adelante",
       "winner": "1869709217338175",
-      "nota": "Referencia `1869709217338175` (GLOV Berberine Complex): mujer en selfie en el auto, al arranque en PIP abajo a la derecha sobre clips de mujeres apretándose la panza; cartel fijo arriba «¿PANZA INFLADA?»; b-roll cada 2-4 s (3D del aparato digestivo, cansancio, comida, ropa que aprieta, ingredientes, frasco). Oferta: flechas «TOCÁ ABAJO», «2x1» y sello de garantía. CHOQUE DECLARADO: la ref tiene la calle a la vista → nuestro auto va estacionado en una cochera techada. Avatar: `m (18).png`. Endcard: RECICLADA al editar.",
+      "nota": "Referencia `1869709217338175` (GLOV Berberine Complex): mujer en selfie en el auto, al arranque en PIP abajo a la derecha sobre clips de mujeres apretándose la panza; cartel fijo arriba «¿PANZA INFLADA?»; b-roll cada 2-4 s (3D del aparato digestivo, cansancio, comida, ropa que aprieta, ingredientes, frasco). Oferta: flechas «TOCÁ ABAJO», «2x1» y sello de garantía. CHOQUE DECLARADO: la ref tiene la calle a la vista → nuestro auto va estacionado en una cochera techada. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.png`. Endcard: RECICLADA al editar.",
       "relleno": {
         "DOLOR 1/3": "Escucha bien lo que te digo.",
         "SEMILLA DE CONSECUENCIA 1/2": "Neta.",
@@ -107,7 +114,9 @@
         "PRODUCTO 2/2": "Piénsalo un segundo.",
         "PRUEBA SOCIAL": "Es una de esas cosas que conviene saber. Así es.",
         "OFERTA": "Es importante que lo sepas."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "3": {
       "titulo": "3 · de 2306815480144603 — La pareja: lo terminó tomando él (testimonio de pareja)",
@@ -116,8 +125,7 @@
       "genero": "FEMALE",
       "edad": 44,
       "imagen": "ParejaCocina",
-      "prompt": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 44 años, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara y habla; su pareja (segunda foto) la abraza, sonríe, no habla.",
-      "avatar": "m (20).jpeg",
+      "prompt": "ugc, iphone shot. Mujer mexicana de 44 años, piel morena clara, cabello castaño ondulado, playera, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara; la abraza su esposo mexicano de 46, bigote, camisa azul.",
       "objeto_en_mano": true,
       "manos": {
         "ParejaCocina": {
@@ -130,14 +138,16 @@
       },
       "sin_frasco": "EMMA: el producto es un frasco blanco de cápsulas (no gotero) y SÍ está en la madre",
       "winner": "2306815480144603",
-      "nota": "Referencia `2306815480144603` (Lipo Metabolism Activator): pareja en la cocina, ELLA habla a cámara con el frasco a la altura del pecho, él al lado sonriendo (NO habla: su boca quieta). Hook EN SECO, la música entra a los ~7 s. B-roll: los dos mirando el frasco en el sillón, ella al espejo, abrochándose el jean, despertando con energía, ingredientes, frasco en pedestal 3D. Avatares: ella `m (20).jpeg` + él `h (7).png` (adjuntar LOS DOS + `productoEmma.png`). Endcard: RECICLADA al editar.",
+      "nota": "Referencia `2306815480144603` (Lipo Metabolism Activator): pareja en la cocina, ELLA habla a cámara con el frasco a la altura del pecho, él al lado sonriendo (NO habla: su boca quieta). Hook EN SECO, la música entra a los ~7 s. B-roll: los dos mirando el frasco en el sillón, ella al espejo, abrochándose el jeans, despertando con energía, ingredientes, frasco en pedestal 3D. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.jpeg` + él `h (7).png` (adjuntar LOS DOS + `productoEmma.png`). Endcard: RECICLADA al editar.",
       "relleno": {
         "HOOK": "Eso es lo que quiero que entiendas.",
         "DOLOR": "Y esto le pasa a muchísima gente.",
         "PRODUCTO 3/3": "Te lo cuento tal cual es.",
         "PRUEBA SOCIAL + OFERTA": "Ojo con esto.",
         "OFERTA": "Esto lo tendría que saber todo el mundo."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "4": {
       "titulo": "4 · de 3161639687376451 — Tu panza tiene horario (pizarrón, sólo manos, voz en off)",
@@ -157,7 +167,9 @@
         "PRODUCTO 5/5": "Así es.",
         "PRUEBA SOCIAL": "Tal cual.",
         "OFERTA": "Quédate con esto."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "5": {
       "titulo": "5 · de 4387458088184818 — Qué pasa adentro desde la primera cápsula (vocera + 3D)",
@@ -166,8 +178,7 @@
       "genero": "FEMALE",
       "edad": 50,
       "imagen": "VoceraLiving",
-      "prompt": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sweater crema, sentada en el sillón del living luminoso con ventanal y plantas, plano medio, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura.",
-      "avatar": "m.png",
+      "prompt": "ugc, iphone shot. Mujer mexicana de 50 años, piel morena clara, cabello castaño con luces miel a los hombros, suéter crema, sentada en una sala luminosa con plantas, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura.",
       "objeto_en_mano": true,
       "manos": {
         "VoceraLiving": {
@@ -177,7 +188,7 @@
       },
       "sin_frasco": "EMMA: el producto es un frasco blanco de cápsulas (no gotero) y SÍ está en la madre",
       "winner": "4387458088184818",
-      "nota": "Referencia `4387458088184818` (GLOV Berberine Complex): mujer 45-55 rubia a cámara (living y dormitorio luminosos) que corta cada 2-3 s con 3D del tracto digestivo (intestino por dentro, bacterias, burbujas de gas) y escenas demostrativas (pantalón que cierra suelto, rechaza un plato pesado). Hook: split de perfil antes/después con conjunto deportivo gris. B-rolls cortados de la ref sin subtítulos: `Downloads/H79-EMMA/_referencias/_broll-4387/`. Avatar: `m.png`. Endcard: RECICLADA al editar.",
+      "nota": "Referencia `4387458088184818` (GLOV Berberine Complex): mujer 45-55 rubia a cámara (sala y recámara luminosos) que corta cada 2-3 s con 3D del tracto digestivo (intestino por dentro, bacterias, burbujas de gas) y escenas demostrativas (pantalón que cierra suelto, rechaza un plato pesado). Hook: split de perfil antes/después con conjunto deportivo gris. B-rolls cortados de la ref sin subtítulos: `Downloads/H79-EMMA/_referencias/_broll-4387/`. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.png`. Endcard: RECICLADA al editar.",
       "relleno": {
         "PRODUCTO 1/6": "Esto lo tendría que saber todo el mundo.",
         "PRODUCTO 2/6": "Es una de esas cosas que conviene saber.",
@@ -189,7 +200,9 @@
         "PRUEBA SOCIAL 3/3": "Neta.",
         "OFERTA 1/2": "Así es.",
         "OFERTA 2/2": "Lo repito porque importa mucho. Es así."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "6": {
       "titulo": "6 · de glov1 — ¿Dos cápsulas para desinflar? Imposible (voz en off sobre montaje UGC + 3D)",
@@ -209,7 +222,9 @@
         "PRUEBA SOCIAL 3/3": "Lo repito porque importa mucho.",
         "OFERTA 1/2": "Es un punto clave.",
         "OFERTA 2/2": "Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. De verdad."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "7": {
       "titulo": "7 · de glov2 — La hinchazón habla (animado 3D estilo Pixar, un personaje por bloque)",
@@ -382,7 +397,9 @@
         "PRUEBA SOCIAL 1/2": "Vale la pena que lo escuches. Te lo digo en serio.",
         "PRUEBA SOCIAL 2/2": "No hay que darle más vueltas. Es así.",
         "OFERTA": "Así de simple."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "8": {
       "titulo": "8 · de ref-aqo1l — Pódcast de dos amigas (falso pódcast, una amiga por bloque)",
@@ -394,12 +411,12 @@
         [
           "Ana",
           "madre",
-          "ugc, podcast shot, plano frontal. MISMA mujer de la foto adjunta, mexicana de 40 años, conjunto verde bosque, sentada en un sillón rosa, estudio de pódcast, micrófono delante, sostiene el frasco blanco de cápsulas Emma, mira a cámara, entusiasmada."
+          "ugc, podcast shot, plano frontal. Mujer mexicana de 40 años, piel morena clara, cabello castaño oscuro en coleta alta, aretes de aro dorados, conjunto verde bosque, sillón rosa, micrófono rosa delante, sostiene el frasco blanco de cápsulas Emma, entusiasmada."
         ],
         [
           "Sofi",
           "madre",
-          "ugc, podcast shot, plano medio. MISMA mujer de la foto adjunta, mexicana de 44 años, camisa verde, sentada en un sillón beige, estudio de pódcast, micrófono delante, manos sobre las piernas, mirando a su amiga, curiosa. no text."
+          "ugc, podcast shot, plano medio. Mujer mexicana de 44 años, piel morena, cabello negro ondulado a los hombros, camisa verde olivo, sentada en un sillón beige, micrófono rosa delante, manos sobre las piernas, mira a su amiga, curiosa. no text."
         ]
       ],
       "mapa": {
@@ -431,10 +448,6 @@
         ]
       },
       "multi_avatar": true,
-      "avatares": {
-        "Ana": "m (60).jpeg",
-        "Sofi": "m (11).jpg"
-      },
       "manos": {
         "Ana": {
           "der": "sostiene el frasco blanco de cápsulas Emma a la altura del pecho",
@@ -443,7 +456,7 @@
       },
       "sin_frasco": "Sofi no sostiene el frasco (en la referencia lo tiene sólo la conductora)",
       "winner": "ref-aqo1l",
-      "nota": "Referencia `ref-aqo1l` (GLOV Berberine Complex): falso pódcast, dos amigas en un estudio (pared de concreto, luces LED hexagonales, estantes iluminados, sillones rosa y beige, micrófonos con espuma rosa); plano frontal de Ana, tres cuartos de cada una y un split vertical de las dos a los ~16 s (se arma en EDICIÓN con los dos clips); sin b-roll. UNA amiga por bloque (cada bloque, una sola voz en cuadro): ANA conduce y sostiene el frasco Emma; SOFI repregunta. Avatares: Ana `m (60).jpeg` · Sofi `m (11).jpg`. Endcard: RECICLADA al editar.",
+      "nota": "Referencia `ref-aqo1l` (GLOV Berberine Complex): falso pódcast, dos amigas en un estudio (pared de concreto, luces LED hexagonales, estantes iluminados, sillones rosa y beige, micrófonos con espuma rosa); plano frontal de Ana, tres cuartos de cada una y un split vertical de las dos a los ~16 s (se arma en EDICIÓN con los dos clips); sin b-roll. UNA amiga por bloque (cada bloque, una sola voz en cuadro): ANA conduce y sostiene el frasco Emma; SOFI repregunta. Sin avatar de AVATARS (no hay mujeres mexicanas): la persona la describe el prompt de la madre; sus b-roll adjuntan la MADRE generada.jpeg` · Sofi `m (11).jpg`. Endcard: RECICLADA al editar.",
       "relleno": {
         "HOOK": "Lo repito porque importa mucho.",
         "DOLOR 1/3": "Eso es lo que quiero que entiendas.",
@@ -461,7 +474,9 @@
         "OFERTA 1/3": "Vale la pena saberlo. Y no lo digo por decir. Es exactamente así. Tenlo muy en cuenta. Fíjate bien en esto. Clarísimo.",
         "OFERTA 2/3": "Guárdate este dato. Es así, de verdad.",
         "OFERTA 3/3": "Así es."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     },
     "9": {
       "titulo": "9 · de ref-aqp2 — Línea de tiempo del intestino trabado (voz en off + 3D)",
@@ -488,7 +503,9 @@
         "PRUEBA SOCIAL 4/5": "De verdad.",
         "PRUEBA SOCIAL 5/5": "Ojo con esto.",
         "OFERTA 2/2": "Es algo que se repite muchísimo. Es así."
-      }
+      },
+      "producto_foto": "productoEmma.png",
+      "producto_marca": "Emma"
     }
   },
   "notas_final": [

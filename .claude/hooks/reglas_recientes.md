@@ -172,3 +172,5 @@
 - (24-11) SIN controles también al corregir y entregar; gates del cierre = alarmas opcionales; qa_reno/fonemas siguen → `reglas/SISTEMA-Y-PROTOCOLO.md` § ⛔⛔⛔ SIN CONTROLES al editar, corregir y entregar (24-11)
 - (25-11) Google Flow: tope 5 min por acción; a los 5 min se corta y se toma la salida → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ 25-11: en Google Flow NINGUNA acción tarda más de 5 minutos
 - (25-11) Config de generación: puede variar (no siempre) por pedido de Leandro; estándar = Veo Lite para todo, pizarra incluida; nada fijo por formato → reglas/BLOQUE… → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)
+- (25-11) Flow: bajada = «1080p Reescalado» (el renglón que EMPIEZA con 1080p); el 4K también dice Reescalado → NUNCA 4K → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 22-11: Bajada de Flow = 1080p SIEMPRE (Cola Flow y Claude in Chrome)
+- (25-11) (25-11) otro país: `"pais": "MX"` en el spec, cero «argentino» en prompts; persona sin avatar → madre descrita + b-roll `adjuntar: [madre]` → reglas/PROMPTS-… → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
