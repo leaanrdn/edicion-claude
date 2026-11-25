@@ -1,0 +1,38 @@
+{
+  "notas": [
+    "Doc de bloques de **H80-10S · HUELLITAS** — el Video 80 (c1 de H80) en bloques de 10 s para GOOGLE OMNI (Leandro 25-11). Marca **HUELLITAS**: probiótico en POLVO para perros, doypack verde — foto oficial `Downloads/AVATARS/productoHuellitas.png` (se ADJUNTA). No es Mentra.",
+    "Guión = TEXTO DEL CLIENTE, verbatim. Un solo encuadre (talking head en la mesa con 4 vasos rotulados), sin b-roll."
+  ],
+  "broll_files": [],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de ref80 — Si se lo das 1 semana, 3, 6, 2 meses (talking head en la mesa con 4 vasos)",
+      "generacion": "silencio",
+      "clip_s": 10,
+      "genero": "MALE",
+      "edad": 30,
+      "imagen": "Mesa",
+      "prompt": "ugc, iphone shot. MISMO hombre de la foto adjunta, argentino de 30 años, remera gris, sentado a una mesa de madera clara en su living con una planta detrás, mira a cámara, tranquilo; sobre la mesa cuatro vasos vacíos de menor a mayor, cada uno con un cartelito blanco delante, una cucharita y a su derecha el doypack verde Huellitas de la segunda foto adjunta. Los cartelitos dicen EXACTAMENTE «1 semana», «3 semanas», «6 semanas» y «2 meses», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL.",
+      "avatar": "h (16).jpeg",
+      "winner": "ref80",
+      "nota": "Referencia `ref80` (Tu Reino Animal, masticables): UN solo plano, talking head en la mesa con 4 vasos rotulados, jump cuts, sin b-roll. Para GOOGLE OMNI (bloques de 10 s). Avatar `h (16).jpeg` + `productoHuellitas.png`. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Así es.",
+        "PRUEBA SOCIAL 1/3": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta.",
+        "PRUEBA SOCIAL 2/3": "Es algo que casi nadie te explica. Te juro.",
+        "DOLOR": "Escuchá bien lo que te digo.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Es así.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Lo repito porque importa mucho. Es real.",
+        "PRODUCTO 1/3": "Es importante que lo sepas.",
+        "PRODUCTO 2/3": "Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Por eso te lo quiero contar.",
+        "PRODUCTO 3/3": "Es algo que se repite muchísimo. Tal cual.",
+        "OFERTA 1/2": "Mirá lo que te estoy diciendo. Es más común de lo que parece. De verdad.",
+        "OFERTA 2/2": "No lo tomes a la ligera."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera)."
+  ]
+}

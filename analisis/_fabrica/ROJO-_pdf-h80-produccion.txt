@@ -1,0 +1,39 @@
+C:\Users\user\Downloads\EdicionClaude\analisis\_pdf-h80-produccion.json
+falló: qa_reno · 25-11 20:49
+
+── qa_reno (rc 1)
+ok    qa_tanda — 8/8  (dispersión >20%: 0  ·  NO ENTRAN en su clip (8 o 10 s): 0  ·  bloques CORTOS: 0 (amarillo, no corta))
+      (!) EXCEPCIÓN DECLARADA en el .md — 1 bases (mínimo 3): EXCEPCIÓN DECLARADA: bases · dinámica · gemelos · largo · registro — réplica de 5 winners de otras marcas pedida por Leandro (25-11): el texto es el del cliente y el formato lo dan sus referencias.
+      (!) EXCEPCIÓN DECLARADA — 0 piezas fuera de talking-head: EXCEPCIÓN DECLARADA: bases · dinámica · gemelos · largo · registro — réplica de 5 winners de otras marcas pedida por Leandro (25-11): el texto es el del cliente y el formato lo dan sus referencias.
+      (!) EXCEPCIÓN DECLARADA — 4 pares casi gemelos (menos de 2 ejes de diferencia): c2~c3, c2~c4, c2~c5, c4~c5: EXCEPCIÓN DECLARADA: bases · dinámica · gemelos · largo · registro — réplica de 5 winners de otras marcas pedida por Leandro (25-11): el texto es el del cliente y el formato lo dan sus referencias.
+      (!) c1 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: «este probiótico» = el doypack verde Huellitas que está sobre la mesa en la imagen madre
+      (!) c4 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: «estos crecen» = los hongos del plano de la ref (microscopio / perros), clips de la propia referencia
+      (!) c5 con **CONTEXTO VISUAL** — el problema se comunica en el cuadro: «este equilibrio» = el intestino 3D del b-roll c5-P10 / c5-P12 · «estas increíbles reseñas» y «este producto» = la página de reseñas de Huellitas que graba Leandro (planos 21, 22, 35) y el doypack de c5-P23
+      (!) TEXTO DEL CLIENTE — 5 n-gramas repetidos entre piezas, no cortan: guiones de los Videos 80-84 escritos por el cliente (`Downloads/H80/_referencias/GUIONES-CLIENTE.docx.md`), verbatim; tuteo y voseo mezclados, «champus», «no no hay», «darselo» tal cual.
+ok    qa_cruzado — cero frases repetidas contra tandas entregadas
+ok    sync_bloques — 41/41
+ROJO  qa_prompts_imagen — 35 de 70 incumplen  
+   ▸ c2-P02-RASCA-SILLON · Perro rascándose    NO      sí        NO     sí
+   ▸ c2-P04-RASCA-VEREDA · Perro en el pati    sí      sí        NO     sí
+   ▸ c2-P05-SHAMPOOS · Shampoos, cremas y b    sí      sí        NO     sí
+   ▸ c2-P13-COME-MANO · Perro comiendo de l    NO      NO        sí     sí
+   ▸ c2-P15-SUPERALIMENTO · Comida fresca:     NO      sí        sí     sí
+   ▸ c2-P21-PANZA-PASTO · Perro panza arrib    sí      NO        sí     NO
+   ▸ c2-P25-JUGAR · Perros jugando afuera      sí      sí        NO     sí
+   ▸ c3-P03-SANO-VIENE · Perro sano viene a    sí      sí        NO     sí
+   ▸ c3-P06-LAME-CAMA · Antes: se lame las     NO      sí        NO     sí
+   ▸ c3-P07-SACUDE · Antes: sacude la cabez    sí      sí        NO     sí
+ok    consistencia_reglas — hook · skill · CLAUDE.md · reglas/ al día
+ok    guion_vs_cliente — texto del cliente verbatim en el guión y en el PDF
+ROJO  planos_vs_prompts — 2 espacio(s) con lugares distintos en sus prompts · 24 aviso(s) (habla a cámara / mismo espacio / guión largo; no cortan)
+   ⛔ espacio E11: 2 lugares distintos en el mismo espacio (c4-P42-DOYPACK-ALFOMBRA «en su living, alfombra gris» · c4-P47-DOYPACK-DORSO «junto a un florero con flores secas»
+   ⛔ espacio E2: 2 lugares distintos en el mismo espacio (c5-P16-PICOR «en un pasillo» · c5-P40-HUSKY-LAME «en un living») → las MISMAS palabras en todas (o «OTRO ESPACIO» e
+   ⚠ PLANO FUERA con planos medidos MUDOS: 3 (mira sin hablar), 12 (persona muda), 14 (mira sin hablar), 19 (persona muda), 24 (persona muda), 26 (persona muda) — mirá el cu
+   ⚠ c3-P01-PATA-IRRITADA: espacio E1 · el prompt de imagen no dice su lugar «en un living»
+   ⚠ c3-P02-PATA-SANA: espacio E1 · el prompt de imagen no dice su lugar «en un living»
+   ⚠ c3-P03-SANO-VIENE: espacio E2 · el prompt de imagen no dice su lugar «en un pasillo de su casa»
+   ⚠ c3-P07-SACUDE: espacio E2 · el prompt de imagen no dice su lugar «en un pasillo de su casa»
+   ⚠ c3-P09-BANO: espacio E3 · el prompt de imagen no dice su lugar «en su baño»
+ok    qa_coherencia — 5/5 creativos, guión y producción cierran
+
+NO CUMPLE — en rojo: qa_prompts_imagen, planos_vs_prompts

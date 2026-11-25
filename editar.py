@@ -871,7 +871,7 @@ CLAVES_SUB_JOB = (
     # karaoke y k-bold (k-bold: ver KBOLD abajo)
     "karaoke", "karaoke_color", "karaoke_caja", "karaoke_caja_pad", "kbold_anim", "kbold_pop_ms", "kbold_pop_accel",
     # animación de entrada / salida
-    "revela", "revela_seco", "revela_ms", "sub_entrada", "sub_entrada_zonas", "sub_salida", "sub_salida_zonas",
+    "revela", "revela_seco", "revela_ms", "revela_fantasma", "sub_dos_renglones", "sub_renglon_car", "sub_grande", "sub_reng_forma", "sub_arriba", "sub_interlinea", "ass_extra", "sub_entrada", "sub_entrada_zonas", "sub_salida", "sub_salida_zonas",
     # por palabra / renglón extra (editor de retoques)
     "colores", "palabras_estilo", "sub_renglones",
     # XC P2b (17-11, opt-in): color por tramo [[t0,t1,color]] · palabra activa del karaoke ×1,45 (true | 1,05-2)

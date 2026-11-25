@@ -128,122 +128,12 @@
   "c:\\users\\user\\downloads\\final claude\\chiara": "41ae9d2b1a0ec3f519dbb58d3b5db5851f2babe7",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "df7c21d47a403d9615c39f139a6a668c54bb8b4c",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-produccion.json": "fe13af9d33b4148e1538edff7f631c09e43ced5b",
-  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21"
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21",
+  "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h80-produccion.json": "84f5bbe65431def5b599d433e1f1a7c65dffc408",
+  "c:\\users\\user\\downloads\\huellitas-h80-c1-omni.md": "c5701adcb0947fe412c7e8590896725418a2273e"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "12-11 13:33",
-   "receta": "produccion",
-   "fuente": "_pdf-h74-produccion.json",
-   "seg": 1,
-   "ok": false,
-   "fallo": "qa_reno"
-  },
-  {
-   "t": "12-11 13:46",
-   "receta": "produccion",
-   "fuente": "_pdf-h74-produccion.json",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H74-PRODUCCION.pdf"
-  },
-  {
-   "t": "12-11 17:12",
-   "receta": "produccion",
-   "fuente": "_pdf-h74-produccion.json",
-   "seg": 1,
-   "ok": false,
-   "fallo": "qa_reno"
-  },
-  {
-   "t": "12-11 17:18",
-   "receta": "produccion",
-   "fuente": "_pdf-h75-produccion.json",
-   "seg": 1,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H75-PRODUCCION.pdf"
-  },
-  {
-   "t": "12-11 17:18",
-   "receta": "produccion",
-   "fuente": "_pdf-h75-produccion.json",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H75-PRODUCCION.pdf"
-  },
-  {
-   "t": "13-11 20:34",
-   "receta": "produccion",
-   "fuente": "_pdf-h76-produccion.json",
-   "seg": 19,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\MENTRA-H76-PRODUCCION.pdf"
-  },
-  {
-   "t": "14-11 00:42",
-   "receta": "informe",
-   "fuente": "REVISION-EDICION-flowhunt-2026-11-14.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-flowhunt-2026-11-14.pdf"
-  },
-  {
-   "t": "14-11 01:51",
-   "receta": "informe",
-   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
-  },
-  {
-   "t": "14-11 02:54",
-   "receta": "informe",
-   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
-  },
-  {
-   "t": "14-11 03:02",
-   "receta": "informe",
-   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
-  },
-  {
-   "t": "14-11 03:42",
-   "receta": "informe",
-   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
-   "seg": 4,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
-  },
-  {
-   "t": "14-11 04:16",
-   "receta": "informe",
-   "fuente": "REVISION-EDICION-REAL-2026-11-14.md",
-   "seg": 3,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\REVISION-EDICION-REAL-2026-11-14.pdf"
-  },
-  {
-   "t": "18-11 14:55",
-   "receta": "foco-renovada",
-   "fuente": "H77-V2",
-   "seg": 654,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
-  },
-  {
-   "t": "18-11 15:14",
-   "receta": "foco-renovada",
-   "fuente": "H77-V2",
-   "seg": 520,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
-  },
   {
    "t": "18-11 16:12",
    "receta": "foco-renovada",
@@ -611,6 +501,118 @@
    "seg": 3,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
+  },
+  {
+   "t": "25-11 19:54",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:03",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 1,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:18",
+   "receta": "informe",
+   "fuente": "HUELLITAS-H80-c1-OMNI.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI.pdf"
+  },
+  {
+   "t": "25-11 20:20",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 1,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:24",
+   "receta": "informe",
+   "fuente": "HUELLITAS-H80-c1-OMNI.md",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI.pdf"
+  },
+  {
+   "t": "25-11 20:28",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 1,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:29",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:42",
+   "receta": "informe",
+   "fuente": "HUELLITAS-H80-c1-OMNI.md",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI.pdf"
+  },
+  {
+   "t": "25-11 20:42",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:44",
+   "receta": "informe",
+   "fuente": "HUELLITAS-H80-c1-OMNI.md",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI.pdf"
+  },
+  {
+   "t": "25-11 20:44",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:45",
+   "receta": "informe",
+   "fuente": "HUELLITAS-H80-c1-OMNI.md",
+   "seg": 2,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI.pdf"
+  },
+  {
+   "t": "25-11 20:49",
+   "receta": "produccion",
+   "fuente": "_pdf-h80-produccion.json",
+   "seg": 2,
+   "ok": false,
+   "fallo": "qa_reno"
+  },
+  {
+   "t": "25-11 20:49",
+   "receta": "informe",
+   "fuente": "HUELLITAS-H80-c1-OMNI.md",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI.pdf"
   }
  ],
  "recetas": [

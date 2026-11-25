@@ -1,0 +1,168 @@
+[
+  {
+    "id": "c4-P30-CHICA-MUESTRA",
+    "titulo": "Chica muestra el doypack a cámara",
+    "para": "c4 [PRODUCTO 1/2]",
+    "org": "madre",
+    "estilo": "SELFIE",
+    "adjuntar": "m (66).jpeg + productoHuellitas.png",
+    "lugar": "en su living con vigas de madera",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, pelo largo, musculosa rosa, de pie en su living con vigas de madera, sostiene con las dos manos frente al pecho el doypack verde Huellitas de la segunda foto adjunta, mira a cámara, sonriente.",
+    "veo": "Handheld shot. She lifts the bag up toward the camera and smiles. No dialogue.",
+    "manos": {
+      "der": "doypack verde Huellitas",
+      "izq": "doypack verde Huellitas"
+    },
+    "nota": "ref83 plano 30: de 49,2 a 50,9 s · RÉPLICA DE CERO con otra persona (Leandro 25-11) · «Huellitas sana el intestino»."
+  },
+  {
+    "id": "c4-P31-CHICA-ABRE",
+    "titulo": "Chica abre el doypack y muestra el polvo",
+    "para": "c4 [PRODUCTO 1/2]",
+    "org": "madre",
+    "estilo": "SELFIE",
+    "adjuntar": "m (66).jpeg + productoHuellitas.png",
+    "lugar": "en su living con vigas de madera",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, musculosa rosa, de pie en su living con vigas de madera, inclina hacia cámara el doypack verde Huellitas de la segunda foto adjunta abierto, con polvo blanco adentro, mira a cámara, sonriente.",
+    "veo": "Handheld shot. She tilts the open bag toward the camera to show the white powder. No dialogue.",
+    "manos": {
+      "der": "doypack verde Huellitas abierto, con polvo blanco fino adentro",
+      "izq": "doypack verde Huellitas abierto, con polvo blanco fino adentro"
+    },
+    "nota": "ref83 plano 31: de 50,9 a 52,4 s · RÉPLICA DE CERO · «5000 millones de microorganismos vivos»."
+  },
+  {
+    "id": "c4-P32-CHICA-MEDIDA",
+    "titulo": "Chica muestra una medida de polvo",
+    "para": "c4 [PRODUCTO 2/2]",
+    "org": "madre",
+    "estilo": "SELFIE",
+    "adjuntar": "m (66).jpeg + productoHuellitas.png",
+    "lugar": "en su living con vigas de madera",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, musculosa rosa, de pie en su living con vigas de madera, levanta con la mano derecha una medida blanca llena de polvo y con la izquierda el doypack verde Huellitas de la segunda foto adjunta, mira a cámara, contenta.",
+    "veo": "Handheld shot. She raises the scoop of powder next to the bag. No dialogue.",
+    "manos": {
+      "der": "medida blanca con polvo",
+      "izq": "doypack verde Huellitas"
+    },
+    "nota": "ref83 planos 32 y 33: de 52,4 a 55,1 s · RÉPLICA DE CERO · «Estos microorganismos reparan la pared intestinal»."
+  },
+  {
+    "id": "c4-P34-PLATO-PERRO",
+    "titulo": "Mano apoya el plato con el polvo frente al yorkie",
+    "para": "c4 [PRODUCTO 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "lugar": "en su living, alfombra gris",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer con uñas rojas sosteniendo un plato chico de comida de perro humedecida con polvo blanco espolvoreado, a centímetros del piso, frente a un yorkie sobre una alfombra gris.",
+    "veo": "Handheld shot. The hand holds the bowl low while the dog sniffs the food. No dialogue.",
+    "manos": {
+      "der": "plato chico con comida humedecida",
+      "izq": null
+    },
+    "nota": "ref83 plano 34: de 55,1 a 56,8 s · RÉPLICA DE CERO · masticable → plato con polvo sobre la comida humedecida · «Cuando el intestino sana»."
+  },
+  {
+    "id": "c4-P35-PERRO-COME",
+    "titulo": "El yorkie come del plato",
+    "para": "c4 [PRODUCTO 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "lugar": "en su living, alfombra gris",
+    "nanobanana": "ugc, iphone shot. Close-up de un yorkie con la cabeza sobre un plato chico de comida de perro humedecida con polvo blanco, sobre una alfombra gris, luz de ventana. no text.",
+    "veo": "Handheld shot. The dog eats from the bowl, wagging its tail. No dialogue.",
+    "nota": "ref83 plano 35: de 56,8 a 58,6 s · RÉPLICA DE CERO · «vuelve a controlar los hongos»."
+  },
+  {
+    "id": "c4-P37-CHICA-AUTO-PERRO",
+    "titulo": "Chica en el auto con el yorkie en brazos",
+    "para": "c4 [PRUEBA SOCIAL 1/2]",
+    "org": "madre",
+    "estilo": "SELFIE",
+    "adjuntar": "m (66).jpeg",
+    "lugar": "en el asiento de su auto",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, campera negra, sentada en el asiento de su auto con un yorkie en brazos, selfie, mira a cámara, tranquila. no text.",
+    "veo": "Handheld shot. She holds the dog close and the dog looks around calmly. No dialogue.",
+    "manos": {
+      "der": "sostiene al perro",
+      "izq": "sostiene al perro"
+    },
+    "nota": "ref83 plano 37: de 60,7 a 62,0 s · RÉPLICA DE CERO con otra persona · «el rascado termina»."
+  },
+  {
+    "id": "c4-P39-CHICA-AUTO",
+    "titulo": "Chica en el auto, el yorkie tranquilo en su falda",
+    "para": "c4 [PRUEBA SOCIAL 2/2]",
+    "org": "madre",
+    "estilo": "SELFIE",
+    "adjuntar": "m (66).jpeg",
+    "lugar": "en el asiento de su auto",
+    "nanobanana": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, remera amarilla, sentada en el asiento de su auto con un yorkie echado en la falda, luz de sol por la ventanilla, mira a cámara, contenta. no text.",
+    "veo": "Handheld shot. She smiles at the camera while the dog rests on her lap. No dialogue.",
+    "nota": "ref83 plano 39: de 63,9 a 65,6 s · RÉPLICA DE CERO con otra persona · «En 4 a 6 semanas»."
+  },
+  {
+    "id": "c4-P41-DOYPACK-PERRO",
+    "titulo": "Doypack en la mano, el perro en brazos",
+    "para": "c4 [OFERTA 1/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "en su living",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer con uñas rojas que sostiene el doypack verde Huellitas de la foto adjunta con la etiqueta hacia cámara, el otro brazo abraza a un yorkie, luz de día.",
+    "veo": "Handheld shot. The hand turns the bag slightly toward the camera. No dialogue.",
+    "manos": {
+      "der": "doypack verde Huellitas",
+      "izq": "sostiene al perro"
+    },
+    "nota": "ref83 plano 41: de 68,1 a 70,4 s · RÉPLICA DE CERO · «Recomendado por más de 350 veterinarios argentinos»."
+  },
+  {
+    "id": "c4-P42-DOYPACK-ALFOMBRA",
+    "titulo": "Doypack en primer plano, el yorkie de fondo",
+    "para": "c4 [OFERTA 1/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "en su living, alfombra gris",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer que sostiene el doypack verde Huellitas de la foto adjunta en primer plano, la etiqueta hacia cámara, un yorkie desenfocado sobre una alfombra gris al fondo.",
+    "veo": "Handheld shot. The bag stays in focus while the dog moves in the background. No dialogue.",
+    "manos": {
+      "der": "doypack verde Huellitas",
+      "izq": null
+    },
+    "nota": "ref83 plano 42: de 70,4 a 72,2 s · RÉPLICA DE CERO."
+  },
+  {
+    "id": "c4-P47-DOYPACK-DORSO",
+    "titulo": "Dorso del doypack en las manos",
+    "para": "c4 [OFERTA 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "junto a un florero con flores secas",
+    "nanobanana": "ugc, iphone shot. Close-up de dos manos de mujer que sostienen el doypack verde Huellitas de la foto adjunta mostrando el dorso, un florero con flores secas de fondo, luz de ventana.",
+    "veo": "Handheld shot. The hands hold the bag steady, showing its back. No dialogue.",
+    "manos": {
+      "der": "doypack verde Huellitas (dorso)",
+      "izq": "doypack verde Huellitas (dorso)"
+    },
+    "nota": "ref83 plano 47: de 76,4 a 77,7 s · RÉPLICA DE CERO · «Deja de tratar los síntomas»."
+  },
+  {
+    "id": "c4-P48-DOYPACK-FRENTE",
+    "titulo": "Frente del doypack en la mano",
+    "para": "c4 [OFERTA 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "junto a un florero con flores secas",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer con uñas rojas que sostiene el doypack verde Huellitas de la foto adjunta con el frente hacia cámara, un florero con flores secas de fondo, luz de ventana.",
+    "veo": "Handheld shot. The hand turns the bag to show its front label. No dialogue.",
+    "manos": {
+      "der": "doypack verde Huellitas (frente)",
+      "izq": null
+    },
+    "nota": "ref83 plano 48: de 77,7 a 79,8 s · RÉPLICA DE CERO · «y trata ya su intestino»."
+  }
+]

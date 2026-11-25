@@ -1,0 +1,193 @@
+{
+  "notas": [
+    "Doc de bloques de **H80 · HUELLITAS** — 5 RÉPLICAS (Videos 80-84 del cliente, Leandro 25-11). Marca **HUELLITAS**: probiótico en POLVO para perros, doypack verde «Huellitas · Probióticos para perros» — foto oficial `Downloads/AVATARS/productoHuellitas.png` (se ADJUNTA en Flow cada vez que el doypack entra en cuadro). No es Mentra: ningún prompt nombra Mentra ni gotero.",
+    "Guiones = TEXTO DEL CLIENTE, verbatim (`Downloads/H80/_referencias/GUIONES-CLIENTE.docx.md`). De la referencia se copia la FORMA (planos, encuadre, ritmo, cortes); el contenido de cada plano es lo que dice el guión ahí. Las refs venden MASTICABLES: acá va el POLVO espolvoreado sobre la comida del perro, humedecida (Leandro 25-11). Bloques de 8 s (Veo 3.1 Lite).",
+    "Clips REALES de perros: los busca Leandro en Pinterest (`Downloads/H80/H80-CLIPS-A-BUSCAR-PINTEREST.md`); cada uno lleva acá su prompt de RESPALDO por si no aparece. Video 83: sus propios clips SIN subtítulos; sólo se rehacen los planos con el producto. Páginas web finales: las graba Leandro.",
+    "A-roll Veo: c1 (chico en la mesa) · c2 (veterinario) · c5 (veterinario + dueña de la reseña). VOZ EN OFF ElevenLabs sobre b-roll: c3 (dueña) · c4 (mujer)."
+  ],
+  "broll_files": [
+    "_raw/broll-c1.json",
+    "_raw/broll-c2.json",
+    "_raw/broll-c3.json",
+    "_raw/broll-c4.json",
+    "_raw/broll-c5.json"
+  ],
+  "broll": [],
+  "creativos": {
+    "1": {
+      "titulo": "1 · de ref80 — Si se lo das 1 semana, 3, 6, 2 meses (talking head en la mesa con 4 vasos)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 30,
+      "avatar": "h (16).jpeg",
+      "winner": "ref80",
+      "nota": "Referencia `ref80` (Tu Reino Animal, masticables): UN solo plano, talking head en la mesa con 4 vasos rotulados (de menor a mayor), una cuchara y el pote a la derecha; los cortes son jump cuts; sin b-roll. Pedido del cliente: «cambiar el masticable por una cucharadita con probiótico» → doypack Huellitas + cucharita. Rótulos según el guión: 1 semana · 3 semanas · 6 semanas · 2 meses. Avatar `h (16).jpeg` + `productoHuellitas.png`. Endcard: RECICLADA al editar. DINÁMICA (Leandro 25-11): arranca con los 4 vasos vacíos y una cuchara chiquita con polvo Huellitas en la mano; al TERMINAR cada período vuelca una cucharadita chiquita de POLVO en ese vaso. Nada de comida.",
+      "relleno": {
+        "HOOK": "Tal cual.",
+        "PRUEBA SOCIAL 1/4": "Esto lo tendría que saber todo el mundo. De verdad.",
+        "PRUEBA SOCIAL 2/4": "Así es.",
+        "PRUEBA SOCIAL 3/4": "Es una de esas cosas que conviene saber. Es algo que casi nadie te explica.",
+        "PRUEBA SOCIAL 4/4": "Lo repito porque importa mucho.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Y te lo digo con conocimiento de causa. Así nomás.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Pensalo un segundo.",
+        "PRODUCTO 2/3": "Eso es lo que quiero que entiendas. Te lo digo en serio.",
+        "OFERTA 1/3": "Y nadie te lo dice así de claro.",
+        "OFERTA 2/3": "Y esto le pasa a muchísima gente. Es más común de lo que parece.",
+        "OFERTA 3/3": "Lo digo con total tranquilidad. Esto conviene tenerlo claro. Te juro."
+      },
+      "imagen": "Mesa",
+      "prompt": "ugc, iphone shot. MISMO hombre de la foto adjunta, argentino de 30 años, remera gris, sentado a una mesa de madera clara en su living con una planta detrás, mira a cámara, tranquilo, con una cuchara chiquita con polvo blanco en la mano derecha; sobre la mesa cuatro vasos vacíos de menor a mayor con cartelitos blancos delante y a su derecha el doypack verde Huellitas abierto de la segunda foto adjunta, con polvo blanco fino adentro. Los cartelitos dicen EXACTAMENTE «1 semana», «3 semanas», «6 semanas» y «2 meses», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL.",
+      "manos": {
+        "Mesa": {
+          "der": "cuchara chiquita con polvo blanco",
+          "izq": null
+        }
+      }
+    },
+    "2": {
+      "titulo": "2 · de ref81 — Algo que casi nadie sabe del rascado (veterinario hablando + b-roll)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 33,
+      "avatar": "h.jpg",
+      "winner": "ref81",
+      "nota": "Referencia `ref81` (Tu Reino Animal): talking head con micrófono de pódcast y taza + b-roll cada 1-2 s. Pedido del cliente: «CAMBIAR POR VETERINARIO HABLANDO» → veterinario de ambo en su consultorio (sin micrófono). B-roll: perros reales (Pinterest, con respaldo IA), shampoos/cremas/balanceado, 3D del intestino y bacterias, comida fresca, el polvo Huellitas sobre la comida. Avatar `h.jpg`. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica.",
+        "DOLOR 1/2": "Es una de esas cosas que conviene saber. Así es.",
+        "DOLOR 2/2": "Escuchá bien lo que te digo.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Y te lo digo con conocimiento de causa. Es así, de verdad.",
+        "SEMILLA DE CONSECUENCIA 2/2": "Eso es lo que quiero que entiendas. Posta.",
+        "PRODUCTO 1/3": "Lo repito porque importa mucho.",
+        "PRODUCTO 2/3": "Es así.",
+        "PRODUCTO 3/3": "Y esto le pasa a muchísima gente. Lo digo con total tranquilidad.",
+        "OFERTA 1/2": "Y nadie te lo dice así de claro. Así de simple.",
+        "OFERTA 2/2": "Esto conviene tenerlo claro. Ojo con esto."
+      },
+      "imagen": "Vet",
+      "prompt": "ugc, iphone shot. MISMO hombre de la foto adjunta, veterinario argentino de 33 años con anteojos, ambo azul marino, sentado a una mesa en un estudio de pódcast, micrófono negro con luz verde delante, taza blanca, pared con luces LED verde y violeta, plano medio, mira a cámara, seguro. no text."
+    },
+    "3": {
+      "titulo": "3 · de ref82 — Las mismas patas, seis semanas después (voz en off sobre clips reales)",
+      "genero": "FEMALE",
+      "edad": 35,
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "winner": "ref82",
+      "nota": "Referencia `ref82` (Tipaw, masticables): VOZ EN OFF de una dueña (ElevenLabs, UNA lectura) sobre clips REALES de un perro en casa; el «antes» en blanco y negro; texto chico centrado; 3D de hongos y del intestino; producto en mano; mosaico de veterinarios; cierre con la web (la graba Leandro). Clips de perros = Pinterest (respaldo IA en cada b-roll). Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "De verdad.",
+        "DOLOR 1/2": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Te lo digo en serio.",
+        "DOLOR 2/2": "Es importante que lo sepas.",
+        "SEMILLA DE CONSECUENCIA 1/2": "Así es.",
+        "PRODUCTO 1/2": "Y te lo digo con conocimiento de causa. Te lo cuento tal cual es.",
+        "PRODUCTO 2/2": "Es algo que casi nadie te explica. Así nomás.",
+        "PRUEBA SOCIAL": "Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente.",
+        "OFERTA 1/2": "Posta.",
+        "OFERTA 2/2": "Lo digo con total tranquilidad. Lo repito porque importa mucho. Y nadie te lo dice así de claro. Es así."
+      }
+    },
+    "4": {
+      "titulo": "4 · de ref83 — Esto es una señal de hongos (voz en off sobre los clips de la ref sin subtítulos)",
+      "genero": "FEMALE",
+      "edad": 30,
+      "vo_sobre_broll": true,
+      "generacion": "silencio",
+      "clip_s": 8,
+      "winner": "ref83",
+      "nota": "Referencia `ref83` (Cofti, masticables): VOZ EN OFF (ElevenLabs, UNA lectura) sobre clips REALES de perros. Se usan SUS planos SIN SUBTÍTULOS (`Downloads/H80/_referencias/_sin_subs/ref83.mp4`); los planos con PERSONAS o con el pote se REPLICAN DE CERO con prompt + avatar `m (66).jpeg` + `productoHuellitas.png` (otra persona; nunca sólo cambiar el producto, Leandro 25-11; el masticable pasa a polvo sobre la comida humedecida). Página web (planos 43-46): la graba Leandro. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK": "Te lo cuento tal cual es.",
+        "DOLOR 1/4": "Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber.",
+        "DOLOR 3/4": "Es así, de verdad.",
+        "DOLOR 4/4": "Quedate con esto.",
+        "SEMILLA DE CONSECUENCIA 1/3": "Y te lo digo con conocimiento de causa. Tenelo muy en cuenta.",
+        "SEMILLA DE CONSECUENCIA 3/3": "Es algo que casi nadie te explica. Eso es lo que quiero que entiendas. Es un punto clave.",
+        "PRODUCTO 1/2": "Así de simple.",
+        "PRODUCTO 2/2": "Tal cual.",
+        "PRUEBA SOCIAL 1/2": "Y esto le pasa a muchísima gente. Es importante que lo sepas.",
+        "PRUEBA SOCIAL 2/2": "Lo digo con total tranquilidad. Mirá lo que te estoy diciendo.",
+        "OFERTA 1/2": "Lo repito porque importa mucho. Y nadie te lo dice así de claro. Así es."
+      }
+    },
+    "5": {
+      "titulo": "5 · de ref84 — Tres señales de que su intestino pide ayuda (veterinario + b-roll + reseña)",
+      "generacion": "silencio",
+      "clip_s": 8,
+      "genero": "MALE",
+      "edad": 35,
+      "imagenes": [
+        [
+          "Vet",
+          "madre",
+          "ugc, iphone shot. MISMO hombre de la foto adjunta, veterinario argentino de 35 años con barba, ambo negro, sentado en su consultorio veterinario con estantes de colores y equipos detrás, plano medio, mira a cámara, seguro. no text."
+        ],
+        [
+          "Duena",
+          "madre",
+          "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 40 años con anteojos, remera azul marino, de pie afuera en la vereda de su barrio, sostiene en brazos a un perrito schnauzer gris, mira a cámara, contenta. no text."
+        ]
+      ],
+      "mapa": {
+        "HOOK 1/2": 0,
+        "HOOK 2/2": 0,
+        "DOLOR 1/2": 0,
+        "DOLOR 2/2": 0,
+        "SEMILLA DE CONSECUENCIA 1/3": 0,
+        "SEMILLA DE CONSECUENCIA 2/3": 0,
+        "SEMILLA DE CONSECUENCIA 3/3": 0,
+        "PRODUCTO 1/3": 0,
+        "PRODUCTO 2/3": 0,
+        "PRODUCTO 3/3": 0,
+        "PRUEBA SOCIAL 1/4": 0,
+        "PRUEBA SOCIAL 2/4": 0,
+        "PRUEBA SOCIAL 3/4": 1,
+        "PRUEBA SOCIAL 4/4": 1,
+        "OFERTA 1/2": 0,
+        "OFERTA 2/2": 0
+      },
+      "voces": {
+        "Vet": [
+          "MALE",
+          35
+        ],
+        "Duena": [
+          "FEMALE",
+          40
+        ]
+      },
+      "multi_avatar": true,
+      "avatares": {
+        "Vet": "h (14).jpeg",
+        "Duena": "m (38).jpeg"
+      },
+      "winner": "ref84",
+      "nota": "Referencia `ref84` (Cofti, masticables): veterinario de ambo negro en su consultorio + b-roll de perros reales con rótulo «1. Se rasca / 2. Se lame las patas / 3. Sacude la cabeza», 3D del intestino y bacterias, web (la graba Leandro), producto en mano, y la RESEÑA de una dueña con su perro (bloques PRUEBA SOCIAL 3/4 y 4/4, su propia voz). Avatares: Vet `h (14).jpeg` · Duena `m (38).jpeg`. Endcard: RECICLADA al editar.",
+      "relleno": {
+        "HOOK 1/2": "Es así, de verdad.",
+        "HOOK 2/2": "Esto lo tendría que saber todo el mundo. Escuchá bien lo que te digo.",
+        "DOLOR 1/2": "Quedate con esto.",
+        "DOLOR 2/2": "Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Es un punto clave.",
+        "SEMILLA DE CONSECUENCIA 1/3": "Es algo que casi nadie te explica.",
+        "SEMILLA DE CONSECUENCIA 2/3": "Eso es lo que quiero que entiendas. Te lo digo en serio.",
+        "SEMILLA DE CONSECUENCIA 3/3": "Así de simple.",
+        "PRODUCTO 1/3": "Y esto le pasa a muchísima gente. Tal cual.",
+        "PRODUCTO 2/3": "Lo digo con total tranquilidad. Así es.",
+        "PRODUCTO 3/3": "Lo repito porque importa mucho. Posta.",
+        "PRUEBA SOCIAL 1/4": "Tenelo muy en cuenta.",
+        "PRUEBA SOCIAL 2/4": "Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Es así.",
+        "PRUEBA SOCIAL 3/4": "De verdad.",
+        "PRUEBA SOCIAL 4/4": "Es algo que se repite muchísimo. Mirá lo que te estoy diciendo. Te juro.",
+        "OFERTA 1/2": "Te lo cuento tal cual es.",
+        "OFERTA 2/2": "Es más común de lo que parece. Ojo con esto."
+      }
+    }
+  },
+  "notas_final": [
+    "Endcard: siempre RECICLADA (no se genera). Páginas web finales (82, 83, 84): las graba Leandro de tiendahuellitas.com.",
+    "Producto: cada imagen o plano con el doypack Huellitas ADJUNTA `productoHuellitas.png` (foto oficial). Polvo sobre la comida HUMEDECIDA, nunca masticables."
+  ]
+}

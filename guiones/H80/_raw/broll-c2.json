@@ -1,0 +1,141 @@
+[
+  {
+    "id": "c2-P02-RASCA-SILLON",
+    "titulo": "Perro rascándose el cuello en el sillón",
+    "para": "c2 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un living",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Perro mestizo marrón claro de tamaño mediano echado en un sillón gris de living, la pata de atrás levantada hacia el cuello, luz de tarde por la ventana. no text.",
+    "veo": "Handheld shot. The dog scratches its neck fast with its back paw. No dialogue.",
+    "nota": "ref81 plano 2: de 0,5 a 2,1 s · «casi nadie sabe» · PINTEREST V81-1 (lo busca Leandro); esto es el RESPALDO con IA."
+  },
+  {
+    "id": "c2-P04-RASCA-VEREDA",
+    "titulo": "Perro en el patio, se rasca y mira a cámara",
+    "para": "c2 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un patio",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Perro negro y blanco de tamaño mediano echado sobre baldosas grises de un patio, mira a cámara con la pata trasera apoyada en la oreja. no text.",
+    "veo": "Handheld shot. The dog scratches behind its ear and looks up at the camera. No dialogue.",
+    "nota": "ref81 plano 4: de 2,9 a 4,5 s · «el rascado de los perros» · PINTEREST V81-2; RESPALDO con IA."
+  },
+  {
+    "id": "c2-P05-SHAMPOOS",
+    "titulo": "Shampoos, cremas y bolsa de balanceado",
+    "para": "c2 [DOLOR 1/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "lugar": "sobre una mesada",
+    "nanobanana": "ugc, iphone shot. Sobre una mesada blanca de cocina, dos botellas de shampoo para perros sin marca, un pote de crema sin marca y una bolsa de balanceado sin marca, luz de día. no text.",
+    "veo": "Handheld shot. A hand pushes the bottles and the kibble bag aside. No dialogue.",
+    "nota": "ref81 plano 5: de 4,5 a 8,6 s · inserto sobre el a-roll en la ref (bolsas de comida) → «shampoos, cremas o en cambiarle el balanceado»; INSERT recortado sobre el a-roll."
+  },
+  {
+    "id": "c2-P10-3D-INTESTINO",
+    "titulo": "3D: el intestino del perro, 70 % de las defensas",
+    "para": "c2 [SEMILLA DE CONSECUENCIA 1/2]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "lugar": "dentro del perro",
+    "nanobanana": "render 3d realista del cuerpo de un perro visto de costado, semitransparente, con el intestino iluminado en tono cálido y pequeñas defensas brillantes concentradas en el intestino, fondo oscuro. no text.",
+    "veo": "Push in. The glowing intestine pulses softly while the small lights gather inside it. No dialogue.",
+    "nota": "ref81 plano 10: de 12,4 a 14,8 s · 3D de anatomía del perro → «el 70 % de las defensas del perro vive en el intestino»."
+  },
+  {
+    "id": "c2-P13-COME-MANO",
+    "titulo": "Perro comiendo de la mano",
+    "para": "c2 [PRODUCTO 1/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en una cocina",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Close-up cara de perro blanco y negro de pelo largo acercando el hocico a la palma abierta de una mano de hombre, piso de cerámica beige de cocina. no text.",
+    "veo": "Handheld shot. The dog eats from the open hand and licks the palm. No dialogue.",
+    "nota": "ref81 plano 13: de 17,0 a 18,7 s · «los probióticos son tan interesantes» · PINTEREST V81-3; RESPALDO con IA.",
+    "manos": {
+      "der": "palma abierta con un bocado de comida",
+      "izq": null
+    }
+  },
+  {
+    "id": "c2-P15-SUPERALIMENTO",
+    "titulo": "Comida fresca: superalimento",
+    "para": "c2 [PRODUCTO 1/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "lugar": "sobre una mesada",
+    "nanobanana": "ugc, iphone shot. Vista cenital de una mesada blanca con pollo, pescado, huevos, zanahorias, brócoli, espinaca, batata y arándanos ordenados, luz natural. no text.",
+    "veo": "Handheld shot. Overhead view, the camera slowly slides across the fresh food. No dialogue.",
+    "nota": "ref81 plano 15: de 19,3 a 21,4 s · comida fresca → «un pequeño superalimento de todos los días»."
+  },
+  {
+    "id": "c2-P17-3D-BACTERIAS",
+    "titulo": "3D: bacterias buenas",
+    "para": "c2 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "lugar": "dentro del intestino",
+    "nanobanana": "render 3d de bacterias buenas con forma de bastoncito, rosadas y brillantes, flotando sobre un fondo azul oscuro con partículas. no text.",
+    "veo": "Push in. Thousands of glowing bacteria float and multiply. No dialogue.",
+    "nota": "ref81 plano 17: de 23,0 a 24,0 s · 3D de bacterias → «5 mil millones de bacterias buenas»."
+  },
+  {
+    "id": "c2-P18-POLVO-COMIDA",
+    "titulo": "Medida de Huellitas sobre la comida humedecida",
+    "para": "c2 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "en una cocina",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer que sostiene una medida blanca llena de polvo blanco sobre un plato de comida de perro humedecida, al lado el doypack verde Huellitas de la foto adjunta. no text.",
+    "veo": "Handheld shot. The hand tilts the scoop and sprinkles the white powder over the wet dog food. No dialogue.",
+    "nota": "ref81 plano 18: de 24,0 a 25,0 s · masticable en la mano frente al pote → POLVO sobre la comida humedecida (Leandro 25-11) · «en una sola medida de Huellitas».",
+    "manos": {
+      "der": "medida blanca con polvo",
+      "izq": null
+    }
+  },
+  {
+    "id": "c2-P21-PANZA-PASTO",
+    "titulo": "Perro panza arriba, mano en la panza",
+    "para": "c2 [PRODUCTO 2/3]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un jardín",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Perro golden blanco panza arriba sobre el pasto verde, una mano de mujer con pulsera apoyada sobre su panza, toma cenital, luz de mañana. no text.",
+    "veo": "Handheld shot. The hand gently rubs the dog's belly while the dog wiggles happily. No dialogue.",
+    "nota": "ref81 plano 21: de 27,9 a 29,8 s · «cuidar al perro desde adentro» · PINTEREST V81-4; RESPALDO con IA.",
+    "manos": {
+      "der": "apoyada sobre la panza del perro, sin objeto",
+      "izq": null
+    }
+  },
+  {
+    "id": "c2-P23-DUENA-ALZA",
+    "titulo": "Dueña alza a su perro en la cocina",
+    "para": "c2 [PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (47).jpeg",
+    "lugar": "en su cocina",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. MISMA mujer de la foto adjunta, argentina de 30 años de pie en su cocina, ropa deportiva negra, alza en brazos a un perro mestizo blanco chico, no mira a cámara, contenta. no text.",
+    "veo": "Handheld shot. She lifts the small dog and hugs it against her chest. No dialogue.",
+    "nota": "ref81 plano 23: de 32,3 a 33,7 s · «sino también en la piel» · PINTEREST V81-5; RESPALDO con IA.",
+    "manos": {
+      "der": "sostiene al perro",
+      "izq": "sostiene al perro"
+    }
+  },
+  {
+    "id": "c2-P25-JUGAR",
+    "titulo": "Perros jugando afuera",
+    "para": "c2 [PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un patio de tierra",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Dos perros, un golden y uno negro, parados en un patio de tierra con pasto al fondo, las colas en alto, a punto de correr, luz de tarde. no text.",
+    "veo": "Handheld shot. The two dogs run and chase each other across the yard. No dialogue.",
+    "nota": "ref81 plano 25: de 35,0 a 36,6 s · «hasta en las ganas de jugar» · PINTEREST V81-6 (✅ candidato: Klickpin #2, labrador corriendo); RESPALDO con IA."
+  }
+]

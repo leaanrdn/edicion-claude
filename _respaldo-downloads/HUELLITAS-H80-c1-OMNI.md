@@ -1,0 +1,44 @@
+<!-- pdf -->
+# HUELLITAS · H80 · Video 80 (c1) · Google Omni · 12 bloques de 10 s
+
+Un prompt único (imagen + video) por bloque. **Adjuntar en TODOS:** `AVATARS/h (16).jpeg` (el chico) + `AVATARS/productoHuellitas.png` (el doypack). Voz: el bloque tal cual; lo que va después de « · » es relleno de los 10 s y se corta en edición.
+
+> **Vasos con polvo Huellitas, por bloque.** Los 4 vasos están de menor a mayor, rotulados «1 semana · 3 semanas · 6 semanas · 2 meses». Se llenan a medida que nombra cada plazo:
+> Dinámica: al TERMINAR de explicar cada período, vuelca en ese vaso una CUCHARADITA CHIQUITA de polvo Huellitas (la cuchara en la mano).
+> B1 arranca con los 4 vacíos → en «olor» vuelca la cuchara en el 1.er vaso («1 semana») · B2 → en «noche», en el 2.º («3 semanas») · B3 → en «patas» (la última), en el 3.º («6 semanas») · B4 → en «tranquilo», en el 4.º («2 meses») · B5 a B12: los 4 con polvo.
+
+**Base de la escena (igual en los 12):** ugc, iphone shot, vertical 9:16, 10 seconds. The same Argentinian man from the attached photo, 30, grey t-shirt, sits at a light wooden table in his living room with a green plant behind him, looking at the camera, relaxed, holding a tiny spoon with white powder in his right hand. On the table, left to right: four empty glasses from smallest to largest, each with a small white card in front that reads exactly «1 semana», «3 semanas», «6 semanas», «2 meses», and on his right the open green Huellitas doypack bag from the attached product photo. Natural daylight.
+
+## B1 · Hook · arranca vacío → pone en «1 semana»
+```
+ugc, iphone shot, vertical 9:16, 10 seconds. The same Argentinian man from the attached photo, 30, grey t-shirt, sits at a light wooden table in his living room with a plant behind him, looking at the camera. On the table: four glasses from smallest to largest with white cards reading exactly «1 semana», «3 semanas», «6 semanas», «2 meses»; all four glasses are empty; the open green Huellitas doypack from the attached photo on his right (fine white powder visible inside). He holds in his right hand a tiny spoon with white Huellitas powder. At the word "olor" he pours the powder from the tiny spoon into the FIRST glass («1 semana»). He says, in Argentinian Spanish: "Si le das a tu perro este probiótico durante una semana, podrías notar que la panza se le empieza a acomodar: menos pedos y menos olor. Esto lo tendría que saber todo el mundo. Así es." Perfect lip-sync, no music, no text overlays.
+```
+
+## B2 · Prueba social 1/3 · con polvo «1 semana» → pone en «3 semanas»
+```
+ugc, iphone shot, vertical 9:16, 10 seconds. The same Argentinian man from the attached photo, 30, grey t-shirt, sits at a light wooden table in his living room with a plant behind him, looking at the camera. On the table: four glasses from smallest to largest with white cards reading exactly «1 semana», «3 semanas», «6 semanas», «2 meses»; only the «1 semana» glass has a little white powder, the other three are empty; the open green Huellitas doypack from the attached photo on his right (fine white powder visible inside). He holds in his right hand a tiny spoon with white Huellitas powder. At the word "noche" he pours the powder from the tiny spoon into the SECOND glass («3 semanas»). He says, in Argentinian Spanish: "Si se lo das durante tres semanas, podrías ver la caca y que se rasca bastante menos a la noche. Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Posta." Perfect lip-sync, no music, no text overlays.
+```
+
+## B3 · Prueba social 2/3 · con polvo «1» y «3 semanas» → pone en «6 semanas»
+```
+ugc, iphone shot, vertical 9:16, 10 seconds. The same Argentinian man from the attached photo, 30, grey t-shirt, sits at a light wooden table in his living room with a plant behind him, looking at the camera. On the table: four glasses from smallest to largest with white cards reading exactly «1 semana», «3 semanas», «6 semanas», «2 meses»; the «1 semana» and «3 semanas» glasses have a little white powder each, «6 semanas» and «2 meses» are empty; the open green Huellitas doypack from the attached photo on his right (fine white powder visible inside). He holds in his right hand a tiny spoon with white Huellitas powder. At the word "patas" (the last one) he pours the powder from the tiny spoon into the THIRD glass («6 semanas»). He says, in Argentinian Spanish: "Si se lo das durante seis semanas, vas a notar que el lamido de patas casi que se va por completo, y deja de tener ese olor a queso en las patas. Es algo que casi nadie te explica. Te juro." Perfect lip-sync, no music, no text overlays.
+```
+
+## B4 · Prueba social 3/3 · con polvo 1, 3 y 6 semanas → pone en «2 meses»
+```
+ugc, iphone shot, vertical 9:16, 10 seconds. The same Argentinian man from the attached photo, 30, grey t-shirt, sits at a light wooden table in his living room with a plant behind him, looking at the camera. On the table: four glasses from smallest to largest with white cards reading exactly «1 semana», «3 semanas», «6 semanas», «2 meses»; the «1 semana», «3 semanas» and «6 semanas» glasses have a little white powder each, only «2 meses» is empty; the open green Huellitas doypack from the attached photo on his right (fine white powder visible inside). He holds in his right hand a tiny spoon with white Huellitas powder. At the word "tranquilo" he pours the powder from the tiny spoon into the FOURTH glass («2 meses»). He says, in Argentinian Spanish: "Y si se lo das durante dos meses, vas a ver un pelo más suave y brillante, las zonas peladas que empiezan a llenarse de pelo de nuevo, y un perro completamente cómodo y tranquilo de nuevo." Perfect lip-sync, no music, no text overlays.
+```
+
+## B5 a B12 · vasos con polvo: los 4 (cambia sólo el gesto y lo que dice)
+Prompt = el de B4 cambiando la frase de los vasos por «ALL FOUR glasses have a little white powder each;» y sin la acción de la cucharadita, hasta «…on his right.», y después:
+
+- **B5 · Dolor:** `He shakes his head, gesturing with his hands, and says, in Argentinian Spanish: "Dejá de tirar la plata en productos que no sirven, en baños que no resuelven nada, o en balanceados que te prometen frenar la picazón cambiando de bolsa. Escuchá bien lo que te digo." Perfect lip-sync, no music, no text overlays.`
+- **B6 · Semilla 1/2:** `He leans slightly toward the camera and says, in Argentinian Spanish: "La mayoría de los problemas de piel vienen en realidad de un desequilibrio en el intestino, y ninguna bolsa de balanceado le devuelve las bacterias buenas que perdió. Es así." Perfect lip-sync, no music, no text overlays.`
+- **B7 · Semilla 2/2:** `He taps the table and says, in Argentinian Spanish: "Lo que se necesita es repoblar el intestino. Eso es lo que quiero que entiendas. Y esto le pasa a muchísima gente. Lo digo con total tranquilidad. Lo repito porque importa mucho. Es real." Perfect lip-sync, no music, no text overlays.`
+- **B8 · Producto 1/3:** `He picks up the green Huellitas doypack with his right hand, label to the camera, and says, in Argentinian Spanish: "Huellitas le da aproximadamente 5 mil millones de bacterias buenas por dosis, registrado en SENASA y en doypack hermético para que lleguen vivas. Es importante que lo sepas." Perfect lip-sync, no music, no text overlays.`
+- **B9 · Producto 2/3:** `He holds the doypack in his right hand and says, in Argentinian Spanish: "Combate ese desequilibrio desde adentro y le devuelve la piel y la panza a la normalidad. Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Por eso te lo quiero contar." Perfect lip-sync, no music, no text overlays.`
+- **B10 · Producto 3/3:** `He shows the tiny spoon with white powder to the camera and says, in Argentinian Spanish: "Es facilísimo de dar: no tiene olor ni sabor, así que se lo espolvoreás sobre su comida y ni se entera. Y si es mañoso, se lo podés disolver en el agua. Es algo que se repite muchísimo. Tal cual." Perfect lip-sync, no music, no text overlays.`
+- **B11 · Oferta 1/2:** `He smiles at the camera and says, in Argentinian Spanish: "Y lo mejor: hoy tiene 50% de descuento, llevatelo con la suscripción y te sale mucho más barato. Mirá lo que te estoy diciendo. Es más común de lo que parece. De verdad." Perfect lip-sync, no music, no text overlays.`
+- **B12 · Oferta 2/2:** `He points down toward the bottom of the screen and says, in Argentinian Spanish: "Además, tenés garantía de devolución de 60 días y tres cuotas sin interés. Te dejé el link abajo, pero conseguí el tuyo ya, porque la oferta termina hoy. No lo tomes a la ligera." Perfect lip-sync, no music, no text overlays.`
+
+Relleno (se corta en edición): B1 «Esto lo tendría…» · B2 «Es una de esas cosas…» · B3 «Es algo que casi nadie…» · B5 «Escuchá bien…» · B6 «Es así.» · B7 «Eso es lo que quiero…» · B8 «Es importante…» · B9 «Y nadie te lo dice…» · B10 «Es algo que se repite…» · B11 «Mirá lo que te estoy…» · B12 «No lo tomes a la ligera.»

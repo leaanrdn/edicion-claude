@@ -1,0 +1,1166 @@
+{
+ "out": "C:/Users/user/Downloads/HUELLITAS-H80-PRODUCCION.pdf",
+ "pie": "EdicionClaude · Huellitas · H80 · Videos 80-84 · doc de producción",
+ "titulo": "HUELLITAS — H80 · Videos 80-84 · doc de producción",
+ "subtitulo": "Las <b>5 piezas</b> de H80 (Videos 80-84 del cliente): réplicas de 5 anuncios de probióticos para perros, con el guión del cliente TAL CUAL y el doypack verde Huellitas.",
+ "resumen": [
+  [
+   "Qué se replica",
+   "La FORMA de cada referencia (planos, encuadre, ritmo). Las refs venden masticables: acá va el POLVO espolvoreado sobre la comida humedecida. Adjuntar <b>productoHuellitas.png</b> cada vez que el doypack entra en cuadro."
+  ],
+  [
+   "Voces",
+   "80 chico en la mesa (avatar) · 81 veterinario (avatar) · 82 y 83 voz en off ElevenLabs · 84 veterinario + dueña de la reseña (avatares)."
+  ],
+  [
+   "Video 80 (c1) · vasos",
+   "Arranca con los 4 vasos VACÍOS con una cuchara CHIQUITA con polvo Huellitas en la mano. Al TERMINAR de explicar cada período vuelca una cucharadita de POLVO (no comida) en ese vaso: BLOQUE 1 (Hook) → «1 semana» · BLOQUE 2 → «3 semanas» · BLOQUE 3 → «6 semanas» · BLOQUE 5 → «2 meses». Del BLOQUE 6 en adelante, los 4 con comida. En Omni: <b>HUELLITAS-H80-c1-OMNI</b>."
+  ],
+  [
+   "Clips de perros",
+   "Los REALES los busca Leandro en Pinterest (<b>H80-CLIPS-A-BUSCAR-PINTEREST.md</b>); cada b-roll de perro trae acá su prompt de RESPALDO por si no aparece. Video 83: sus propios clips sin subtítulos, salvo los planos con PERSONAS o con el producto, que se REPLICAN DE CERO (prompt + avatar + producto, otra persona). Páginas web: las graba Leandro."
+  ]
+ ],
+ "tablero": {
+  "titulo": "LAS 5 PIEZAS",
+  "cols": [
+   "pieza",
+   "referencia",
+   "formato",
+   "a generar"
+  ],
+  "widths": [
+   55,
+   60,
+   295,
+   60
+  ],
+  "rows": [
+   [
+    "H80 · c1",
+    "ref80",
+    "Talking head en la mesa con 4 vasos (1 plano)",
+    "14 bloques + 0 clips"
+   ],
+   [
+    "H80 · c2",
+    "ref81",
+    "Veterinario hablando + b-roll",
+    "11 bloques + 11 clips"
+   ],
+   [
+    "H80 · c3",
+    "ref82",
+    "Voz en off sobre clips reales (antes y después)",
+    "0 bloques + 19 clips"
+   ],
+   [
+    "H80 · c4",
+    "ref83",
+    "Voz en off sobre clips reales + producto en mano",
+    "0 bloques + 9 clips"
+   ],
+   [
+    "H80 · c5",
+    "ref84",
+    "Veterinario + b-roll + reseña de una dueña",
+    "16 bloques + 25 clips"
+   ]
+  ]
+ },
+ "lectura": [
+  [
+   "Qué es un bloque",
+   "Un bloque = <b>un clip de Veo de 8 s</b> con la voz. El relleno (en rojo) va pegado al final del audioline y se corta en edición."
+  ],
+  [
+   "Qué es un clip",
+   "Un clip = un plano de la referencia: prompt de imagen (Nanobanana) + prompt de Veo, MUDO. «DEL BANCO» no se genera."
+  ]
+ ],
+ "videos": [
+  {
+   "n": "H80 · c1",
+   "archivo": "1 · de ref80 — Si se lo das 1 semana, 3, 6, 2 meses · NIVEL SOLUCIÓN (talking head en la mesa)",
+   "meta": "Referencia <b>ref80</b> · Solución.",
+   "veredicto_badge": "14 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref80.jpg",
+     "img_w": 44,
+     "img_cap": "ref80 @ 11,3 s · persona habla a cámara · de pie · frente · hombre (plano 1 de 5)."
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — MESA",
+     "cita": "ugc, iphone shot. MISMO hombre de la foto adjunta, argentino de 30 años, remera gris, sentado a una mesa de madera clara en su living con una planta detrás, mira a cámara, tranquilo, con una cuchara chiquita con polvo blanco en la mano derecha; sobre la mesa cuatro vasos vacíos de menor a mayor con cartelitos blancos delante y a su derecha el doypack verde Huellitas abierto de la segunda foto adjunta, con polvo blanco fino adentro. Los cartelitos dicen EXACTAMENTE «1 semana», «3 semanas», «6 semanas» y «2 meses», sin las comillas. TEXTO SIEMPRE EN ESPAÑOL. En cada mano: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+     "flow": {
+      "copia_de": null,
+      "renombrar": "H80c1 Mesa MADRE",
+      "adjuntos": [
+       "h (16).jpeg"
+      ]
+     },
+     "texto": "<i>adjuntá: <code>h (16).jpeg</code></i> → renombrar «H80c1 Mesa MADRE»"
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 14 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración",
+       "imagen"
+      ],
+      "widths": [
+       22,
+       90,
+       190,
+       80,
+       112
+      ],
+      "rows": [
+       [
+        "1",
+        "Mesa",
+        "HOOK",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "2",
+        "Mesa",
+        "PRUEBA SOCIAL 1/4",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "3",
+        "Mesa",
+        "PRUEBA SOCIAL 2/4",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "4",
+        "Mesa",
+        "PRUEBA SOCIAL 3/4",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "5",
+        "Mesa",
+        "PRUEBA SOCIAL 4/4",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "6",
+        "Mesa",
+        "DOLOR",
+        "<b>≈9,0 s</b> habla<br/><font size=6 color='#888888'>120 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "7",
+        "Mesa",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "8",
+        "Mesa",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "9",
+        "Mesa",
+        "PRODUCTO 1/3",
+        "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>119 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "10",
+        "Mesa",
+        "PRODUCTO 2/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "11",
+        "Mesa",
+        "PRODUCTO 3/3",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "12",
+        "Mesa",
+        "OFERTA 1/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "13",
+        "Mesa",
+        "OFERTA 2/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ],
+       [
+        "14",
+        "Mesa",
+        "OFERTA 3/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Mesa"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Si le das a tu perro este probiótico durante una semana, podrías notar que la panza se le empieza a acomodar: menos pedos y menos olor. <font color='#D32F2F'><b>Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/4</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Si se lo das durante tres semanas, podrías ver la caca y que se rasca bastante menos a la noche. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/4</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Si se lo das durante seis semanas, vas a notar que el lamido de patas casi que se va por completo, y deja de tener ese olor a queso en las patas. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 3/4</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y si se lo das durante dos meses, vas a ver un pelo más suave y brillante. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 4/4</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Las zonas peladas que empiezan a llenarse de pelo de nuevo, y un perro completamente cómodo y tranquilo de nuevo. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈9,0 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Dejá de tirar la plata en productos que no sirven, en baños que no resuelven nada, o en balanceados que te prometen frenar la picazón cambiando de bolsa.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"La mayoría de los problemas de piel vienen en realidad de un desequilibrio en el intestino. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Así nomás.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y ninguna bolsa de balanceado le devuelve las bacterias buenas que perdió. Lo que se necesita es repoblar el intestino. <font color='#D32F2F'><b>Pensalo un segundo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Huellitas le da aproximadamente 5 mil millones de bacterias buenas por dosis, registrado en SENASA y en doypack hermético para que lleguen vivas.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Combate ese desequilibrio desde adentro y le devuelve la piel y la panza a la normalidad. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Es facilísimo de dar: no tiene olor ni sabor, así que se lo espolvoreás sobre su comida y ni se entera. Y si es mañoso, se lo podés disolver en el agua.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "12<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 1/3</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y lo mejor: hoy tiene 50% de descuento, llevatelo con la suscripción y te sale mucho más barato. <font color='#D32F2F'><b>Y nadie te lo dice así de claro.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "13<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/3</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Además, tenés garantía de devolución de 60 días y tres cuotas sin interés. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Es más común de lo que parece.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "14<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 3/3</font>",
+        "[UGC, MALE, 30, ARGENTINIAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) cuchara chiquita con polvo blanco; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Te dejé el link abajo, pero conseguí el tuyo ya, porque la oferta termina hoy. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Esto conviene tenerlo claro. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    }
+   ]
+  },
+  {
+   "n": "H80 · c2",
+   "archivo": "2 · de ref81 — Algo que casi nadie sabe del rascado · NIVEL PROBLEMA (veterinario hablando + b-roll)",
+   "meta": "Referencia <b>ref81</b> · Problema.",
+   "veredicto_badge": "11 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref81.jpg",
+     "img_w": 44,
+     "img_cap": "ref81 @ 6,6 s · persona habla a cámara (dudoso) · de pie · frente · hombre (plano 5, 4,5-8,6 s): es nuestro a-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 4,5 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref81-P02-RASCA-SILLON.jpg",
+       "cap": "<b>c2-P02-RASCA-SILLON</b> · Perro rascándose el cuello en el sillón · ref81 @ 1,3 s (0,5-2,1 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref81-P04-RASCA-VEREDA.jpg",
+       "cap": "<b>c2-P04-RASCA-VEREDA</b> · Perro en el patio, se rasca y mira a cámara · ref81 @ 3,7 s (2,9-4,5 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VET",
+     "cita": "ugc, iphone shot. MISMO hombre de la foto adjunta, veterinario argentino de 33 años con anteojos, ambo azul marino, sentado a una mesa en un estudio de pódcast, micrófono negro con luz verde delante, taza blanca, pared con luces LED verde y violeta, plano medio, mira a cámara, seguro. no text.",
+     "flow": {
+      "copia_de": null,
+      "renombrar": "H80c2 Vet MADRE",
+      "adjuntos": [
+       "h.jpg"
+      ]
+     },
+     "texto": "<i>adjuntá: <code>h.jpg</code></i> → renombrar «H80c2 Vet MADRE»"
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 11 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración",
+       "imagen"
+      ],
+      "widths": [
+       22,
+       90,
+       190,
+       80,
+       112
+      ],
+      "rows": [
+       [
+        "1",
+        "Vet",
+        "HOOK",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "2",
+        "Vet",
+        "DOLOR 1/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "3",
+        "Vet",
+        "DOLOR 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "4",
+        "Vet",
+        "SEMILLA DE CONSECUENCIA 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "5",
+        "Vet",
+        "SEMILLA DE CONSECUENCIA 2/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "6",
+        "Vet",
+        "PRODUCTO 1/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "7",
+        "Vet",
+        "PRODUCTO 2/3",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "8",
+        "Vet",
+        "PRODUCTO 3/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "9",
+        "Vet",
+        "PRUEBA SOCIAL",
+        "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>118 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "10",
+        "Vet",
+        "OFERTA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "11",
+        "Vet",
+        "OFERTA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Te voy a contar algo que casi nadie sabe sobre el rascado de los perros. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"La gente suele enfocarse en shampoos, cremas o en cambiarle el balanceado, pero eso ya no alcanza. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Ninguna bolsa, por más que te prometa frenar la picazón, le devuelve a su intestino las bacterias buenas que perdió. <font color='#D32F2F'><b>Escuchá bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Y ahí está la clave: el 70 % de las defensas del perro vive en el intestino. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Cuando a ese intestino le faltan bacterias buenas, las defensas se descontrolan, y eso sale por la piel. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Por eso los probióticos son tan interesantes, y yo los considero un pequeño superalimento de todos los días. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"En una sola medida de Huellitas tenés aproximadamente 5 mil millones de bacterias buenas, que ayudan a cuidar al perro desde adentro. <font color='#D32F2F'><b>Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Y como no tiene olor ni sabor, se lo espolvoreás sobre su comida y ni se entera. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Lo digo con total tranquilidad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Y no solo vas a ver cambios en la digestión, sino también en la piel, en la picazón y hasta en las ganas de jugar de tu perro. Le mejorás la calidad de vida.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Por eso, para mí, cuidar el intestino tendría que ser parte de la rutina diaria de todos los perros. <font color='#D32F2F'><b>Y nadie te lo dice así de claro. Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, MALE, 33, ARGENTINIAN.]<br/>Audioline: \"Y para no cortarlo nunca, lo más cómodo es la suscripción: te llega solo todos los meses, más barato. <font color='#D32F2F'><b>Esto conviene tenerlo claro. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 11",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c2-P02-RASCA-SILLON</b><br/>Perro rascándose el cuello en el sillón<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B1»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro mestizo marrón claro de tamaño mediano echado en un sillón gris de living, la pata de atrás levantada hacia el cuello, luz de tarde por la ventana. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches its neck fast with its back paw. No dialogue.<br/><i>ref81 plano 2: de 0,5 a 2,1 s · «casi nadie sabe» · PINTEREST V81-1 (lo busca Leandro); esto es el RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c2-P04-RASCA-VEREDA</b><br/>Perro en el patio, se rasca y mira a cámara<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B2»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro negro y blanco de tamaño mediano echado sobre baldosas grises de un patio, mira a cámara con la pata trasera apoyada en la oreja. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches behind its ear and looks up at the camera. No dialogue.<br/><i>ref81 plano 4: de 2,9 a 4,5 s · «el rascado de los perros» · PINTEREST V81-2; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c2-P05-SHAMPOOS</b><br/>Shampoos, cremas y bolsa de balanceado<br/><font size=6 color='#888888'>PRODUCT · entra en [DOLOR 1/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que el A-ROLL</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B3»<br/><b>Nanobanana:</b> ugc, iphone shot. Sobre una mesada blanca de cocina, dos botellas de shampoo para perros sin marca, un pote de crema sin marca y una bolsa de balanceado sin marca, luz de día. no text.<br/><b>Veo:</b> Handheld shot. A hand pushes the bottles and the kibble bag aside. No dialogue.<br/><i>ref81 plano 5: de 4,5 a 8,6 s · inserto sobre el a-roll en la ref (bolsas de comida) → «shampoos, cremas o en cambiarle el balanceado»; INSERT recortado sobre el a-roll.</i>"
+       ],
+       [
+        "<b>c2-P10-3D-INTESTINO</b><br/>3D: el intestino del perro, 70 % de las defensas<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B4»<br/><b>Nanobanana:</b> render 3d realista del cuerpo de un perro visto de costado, semitransparente, con el intestino iluminado en tono cálido y pequeñas defensas brillantes concentradas en el intestino, fondo oscuro. no text.<br/><b>Veo:</b> Push in. The glowing intestine pulses softly while the small lights gather inside it. No dialogue.<br/><i>ref81 plano 10: de 12,4 a 14,8 s · 3D de anatomía del perro → «el 70 % de las defensas del perro vive en el intestino».</i>"
+       ],
+       [
+        "<b>c2-P13-COME-MANO</b><br/>Perro comiendo de la mano<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B5»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up cara de perro blanco y negro de pelo largo acercando el hocico a la palma abierta de una mano de hombre, piso de cerámica beige de cocina. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) palma abierta con un bocado de comida; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The dog eats from the open hand and licks the palm. No dialogue.<br/><i>ref81 plano 13: de 17,0 a 18,7 s · «los probióticos son tan interesantes» · PINTEREST V81-3; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c2-P15-SUPERALIMENTO</b><br/>Comida fresca: superalimento<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 1/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B6»<br/><b>Nanobanana:</b> ugc, iphone shot. Vista cenital de una mesada blanca con pollo, pescado, huevos, zanahorias, brócoli, espinaca, batata y arándanos ordenados, luz natural. no text.<br/><b>Veo:</b> Handheld shot. Overhead view, the camera slowly slides across the fresh food. No dialogue.<br/><i>ref81 plano 15: de 19,3 a 21,4 s · comida fresca → «un pequeño superalimento de todos los días».</i>"
+       ],
+       [
+        "<b>c2-P17-3D-BACTERIAS</b><br/>3D: bacterias buenas<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B7»<br/><b>Nanobanana:</b> render 3d de bacterias buenas con forma de bastoncito, rosadas y brillantes, flotando sobre un fondo azul oscuro con partículas. no text.<br/><b>Veo:</b> Push in. Thousands of glowing bacteria float and multiply. No dialogue.<br/><i>ref81 plano 17: de 23,0 a 24,0 s · 3D de bacterias → «5 mil millones de bacterias buenas».</i>"
+       ],
+       [
+        "<b>c2-P18-POLVO-COMIDA</b><br/>Medida de Huellitas sobre la comida humedecida<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 2/3]</font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c2 B8»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano de mujer que sostiene una medida blanca llena de polvo blanco sobre un plato de comida de perro humedecida, al lado el doypack verde Huellitas de la foto adjunta. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) medida blanca con polvo; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand tilts the scoop and sprinkles the white powder over the wet dog food. No dialogue.<br/><i>ref81 plano 18: de 24,0 a 25,0 s · masticable en la mano frente al pote → POLVO sobre la comida humedecida (Leandro 25-11) · «en una sola medida de Huellitas».</i>"
+       ],
+       [
+        "<b>c2-P21-PANZA-PASTO</b><br/>Perro panza arriba, mano en la panza<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 2/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B9»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro golden blanco panza arriba sobre el pasto verde, una mano de mujer con pulsera apoyada sobre su panza, toma cenital, luz de mañana. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) apoyada sobre la panza del perro, sin objeto; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand gently rubs the dog's belly while the dog wiggles happily. No dialogue.<br/><i>ref81 plano 21: de 27,9 a 29,8 s · «cuidar al perro desde adentro» · PINTEREST V81-4; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c2-P23-DUENA-ALZA</b><br/>Dueña alza a su perro en la cocina<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL]</font>",
+        "<i>adjuntá: <code>m (47).jpeg</code></i> → renombrar «H80c2 B10»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. MISMA mujer de la foto adjunta, argentina de 30 años de pie en su cocina, ropa deportiva negra, alza en brazos a un perro mestizo blanco chico, no mira a cámara, contenta. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) sostiene al perro; the left hand (frame right) sostiene al perro. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She lifts the small dog and hugs it against her chest. No dialogue.<br/><i>ref81 plano 23: de 32,3 a 33,7 s · «sino también en la piel» · PINTEREST V81-5; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c2-P25-JUGAR</b><br/>Perros jugando afuera<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c2 B11»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Dos perros, un golden y uno negro, parados en un patio de tierra con pasto al fondo, las colas en alto, a punto de correr, luz de tarde. no text.<br/><b>Veo:</b> Handheld shot. The two dogs run and chase each other across the yard. No dialogue.<br/><i>ref81 plano 25: de 35,0 a 36,6 s · «hasta en las ganas de jugar» · PINTEREST V81-6 (✅ candidato: Klickpin #2, labrador corriendo); RESPALDO con IA.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H80 · c3",
+   "archivo": "3 · de ref82 — Las mismas patas, seis semanas después · NIVEL SOLUCIÓN (voz en off sobre clips reales)",
+   "meta": "Referencia <b>ref82</b> · Solución.",
+   "veredicto_badge": "19 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref82.jpg",
+     "img_w": 44,
+     "img_cap": "ref82 @ 0,2 s · close-up manos de persona sujeta un pequeño animal oscuro sobre una superficie estampada, con un fondo indistinto (plano 1 de 22)."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (la pieza no tiene a-roll que hable: el hook lo cargan ellos): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref82-P02-PATA-SANA.jpg",
+       "cap": "<b>c3-P02-PATA-SANA</b> · La misma pata, sana (después) · ref82 @ 1,35 s (0,3-2,4 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref82-P03-SANO-VIENE.jpg",
+       "cap": "<b>c3-P03-SANO-VIENE</b> · Perro sano viene a cámara con un juguete (3 tomas) · ref82 @ 4,15 s (2,4-5,9 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref82-P06-LAME-CAMA.jpg",
+       "cap": "<b>c3-P06-LAME-CAMA</b> · Antes: se lame las patas en la cama (B/N) · ref82 @ 6,45 s (5,9-7 s)"
+      }
+     ]
+    },
+    {
+     "t": "EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 175 palabras · ≈ 55-67 s · termina en «Te dejo la web oficial acá abajo.»",
+     "cita": "Las mismas patas, con seis semanas de diferencia. Nada de lamerse, nada de sacudir la cabeza, nada de arrastrar el culo por el suelo.<br/><br/>Hace seis semanas, todo esto pasaba a diario.<br/><br/>Probamos con otros champus, toallitas y cambios en la alimentación, pero nada funcionaba por más de un par de días.<br/><br/>Resultó que no eran alergias, sino una proliferación de hongos, las cuales crecen cuando el intestino no logra mantenerlas bajo control.<br/><br/>Los tratamientos como esos nunca llegaban a la raíz del problema; por eso funcionaban durante unos días y despues dejaban de hacer efecto.<br/><br/>El probiotico de Huellitas actúa sobre el intestino en lugar de sobre la piel.<br/><br/>Como no tiene sabor, se lo espolvoreo en la comida y no no hay ninguna complicación para darselo.<br/><br/>En la mayoría de los perros, los resultados se ven entre cuatro y seis semanas.<br/><br/>Mucha gente lo está comprando porque te dan 60 días para probarlo. Incluso puedes devolver el envase vacío y tener un reembolso.<br/><br/>Así de sencillo. Te dejo la web oficial acá abajo.",
+     "texto": "<font color='#C0392B'><b>Al bajar el audio:</b> tiene que durar ≈ 55-67 s y terminar en «Te dejo la web oficial acá abajo.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.</font>"
+    },
+    {
+     "t": "B-ROLL A GENERAR · 19",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c3-P01-PATA-IRRITADA</b><br/>Pata irritada (antes)<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c3-P02-PATA-SANA»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B1»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up de una mano de mujer sosteniendo la pata de un perro marrón, almohadillas negras con piel roja e irritada entre los dedos, sobre una alfombra estampada. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) la pata del perro; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand slowly spreads the paw pads to show the red skin. No dialogue.<br/><i>ref82 plano 1: de 0,0 a 0,3 s · «Las mismas patas» · PINTEREST V82-1; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P02-PATA-SANA</b><br/>La misma pata, sana (después)<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c3-P01-PATA-IRRITADA»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B2»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up de una mano de mujer sosteniendo la pata de un perro marrón, almohadillas negras sanas y piel limpia entre los dedos, sobre una manta escocesa. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) la pata del perro; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand gently opens the healthy paw pads. No dialogue.<br/><i>ref82 plano 2: de 0,3 a 2,4 s · «con seis semanas de diferencia» · PINTEREST V82-2; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P03-SANO-VIENE</b><br/>Perro sano viene a cámara con un juguete (3 tomas)<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c3-P07-SACUDE»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B3»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en un piso de madera de un pasillo, una pelota celeste en la boca, mira a cámara, felpudo al fondo. no text.<br/><b>Veo:</b> Handheld shot. The dog trots toward the camera with the ball in its mouth, wagging its tail. No dialogue.<br/><i>ref82 plano 3: de 2,4 a 5,9 s (planos 3, 4 y 5, el mismo perro) · «Nada de lamerse, nada de sacudir la cabeza…» · PINTEREST V82-3 (✅ candidatos: Klickpin #1 y #9); RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P06-LAME-CAMA</b><br/>Antes: se lame las patas en la cama (B/N)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B4»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón echado en una cama de sábanas blancas, la cabeza baja sobre las patas delanteras, de noche con luz de velador. no text.<br/><b>Veo:</b> Handheld shot. The dog licks its front paws over and over. No dialogue.<br/><i>ref82 plano 6: de 5,9 a 7,0 s · «Hace seis semanas, todo esto pasaba a diario» · EDICIÓN: blanco y negro · PINTEREST V82-4 (✅ Klickpin #5); RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P07-SACUDE</b><br/>Antes: sacude la cabeza (B/N)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c3-P03-SANO-VIENE»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B5»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en un pasillo de piso gris, las orejas levantadas, la cabeza apenas inclinada, luz baja de noche. no text.<br/><b>Veo:</b> Handheld shot. The dog shakes its head hard, its ears flapping. No dialogue.<br/><i>ref82 plano 7: de 7,0 a 8,7 s · EDICIÓN: blanco y negro · PINTEREST V82-5; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P08-ARRASTRA</b><br/>Antes: arrastra la cola por la alfombra (B/N)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B6»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón sentado sobre una alfombra gris clara de dormitorio, las patas delanteras estiradas hacia adelante, zapatero al fondo. no text.<br/><b>Veo:</b> Handheld shot. The dog drags its bottom along the carpet with its front legs. No dialogue.<br/><i>ref82 plano 8: de 8,7 a 10,0 s · EDICIÓN: blanco y negro · PINTEREST V82-6; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P09-BANO</b><br/>Baño con champú<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c3-P10-TOALLITA»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B7»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en una bañera blanca, el lomo mojado, una mano de mujer apoyada con espuma de champú. no text.<br/><b>Veo:</b> Handheld shot. The hand scrubs shampoo foam into the dog's back. No dialogue.<br/><i>ref82 plano 9: de 10,0 a 11,0 s · «champus» · PINTEREST V82-7; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P10-TOALLITA</b><br/>Toallita húmeda<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c3-P09-BANO»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B8»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up de una mano de mujer con una toallita húmeda blanca apoyada sobre el lomo de un jack russell blanco y marrón, piso de baño blanco. no text.<br/><b>Veo:</b> Handheld shot. The hand wipes the dog's fur with the wet wipe. No dialogue.<br/><i>ref82 plano 10: de 11,0 a 11,6 s · «toallitas» · PINTEREST V82-8; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P11-DUENA-PLATO</b><br/>Dueña le pone el plato<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<i>adjuntá: <code>m (39).jpeg</code></i> → renombrar «H80c3 B9»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. MISMA mujer de la foto adjunta, argentina de 32 años agachada en el pasillo de su casa, buzo blanco, con un plato de comida en la mano junto a un perro blanco y marrón, no mira a cámara, cansada. no text.<br/><b>Veo:</b> Handheld shot. She sets the bowl down on the floor in front of the dog. No dialogue.<br/><i>ref82 plano 11: de 11,6 a 12,4 s · «cambios en la alimentación» · PINTEREST V82-9; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P12-BALANCEADO</b><br/>Balanceado cae en el plato<br/><font size=6 color='#888888'>PRODUCT · entra en [DOLOR 2/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B10»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up de un plato rosa de comedero lento sobre una mesada de cocina, una pala negra llena de balanceado inclinada sobre el plato. no text.<br/><b>Veo:</b> Handheld shot. The dry kibble pours from the scoop into the bowl. No dialogue.<br/><i>ref82 plano 12: de 12,4 a 13,4 s · «cambios en la alimentación» · PINTEREST V82-10; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P14-SILLON-OTRA-VEZ</b><br/>Otra vez rascándose en el sillón<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 2/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B11»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón sentado en un sillón de cuero negro de living, la cabeza girada hacia la pata trasera, luz de tarde. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches its side and then licks its paw. No dialogue.<br/><i>ref82 plano 14: de 13,5 a 18,0 s · «nada funcionaba por más de un par de días» · PINTEREST V82-11; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P15-3D-HONGOS</b><br/>3D: proliferación de hongos<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B12»<br/><b>Nanobanana:</b> render 3d macro de levaduras ovaladas color crema multiplicándose sobre un tejido rosado húmedo, burbujas pequeñas, luz cálida. no text.<br/><b>Veo:</b> Push in. The yeast cells bud and multiply across the tissue. No dialogue.<br/><i>ref82 plano 15: de 18,0 a 22,0 s · 3D de levaduras → «una proliferación de hongos».</i>"
+       ],
+       [
+        "<b>c3-P16-SPRAY</b><br/>Spray en la piel del perro<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B13»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en un piso de madera, una mano de mujer con un pote de spray blanco sin marca apuntando a su lomo. no text.<br/><b>Veo:</b> Handheld shot. The hand sprays the dog's back while it stands still. No dialogue.<br/><i>ref82 plano 16: de 22,0 a 24,4 s · «nunca llegaban a la raíz del problema» · PINTEREST V82-12; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P17-REVUELCA</b><br/>Se revuelca en la alfombra<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 2/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B14»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón panza arriba sobre una alfombra beige de living, las patas en el aire, una caja de cartón al fondo. no text.<br/><b>Veo:</b> Handheld shot. The dog rolls on its back, rubbing its itchy back on the carpet. No dialogue.<br/><i>ref82 plano 17: de 24,4 a 28,0 s · «dejaban de hacer efecto» · PINTEREST V82-13 (✅ Klickpin #8); RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c3-P18-POLVO-COMIDA</b><br/>Medida de Huellitas sobre la comida humedecida<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 1/2]</font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c3 B15»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano de mujer con uñas rojas que sostiene una medida blanca llena de polvo blanco sobre un plato con comida de perro humedecida, sobre una mesada blanca, al lado el doypack verde Huellitas de la foto adjunta. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) medida blanca con polvo; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand sprinkles the white powder over the wet food. No dialogue.<br/><i>ref82 plano 18: de 28,0 a 31,2 s · masticable en la mano → POLVO sobre la comida humedecida (Leandro 25-11) · «El probiotico de Huellitas actúa sobre el intestino».</i>"
+       ],
+       [
+        "<b>c3-P19-3D-INTESTINO</b><br/>3D: el intestino por dentro, bacterias que llegan<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B16»<br/><b>Nanobanana:</b> render 3d del interior de un intestino, túnel rosado y rojizo con pliegues, partículas celestes brillantes entrando desde el fondo. no text.<br/><b>Veo:</b> Push in. The glowing particles travel through the intestine and settle on its walls. No dialogue.<br/><i>ref82 plano 19: de 31,2 a 33,3 s · 3D del intestino → «en lugar de sobre la piel».</i>"
+       ],
+       [
+        "<b>c3-P20-COME-PLATO</b><br/>Perro come del plato con el polvo, doypack al lado<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 2/2]</font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c3 B17»<br/><b>Nanobanana:</b> ugc, iphone shot. Jack russell blanco y marrón con la cabeza sobre un plato de comida humedecida con polvo blanco espolvoreado, en el piso de la cocina, al lado el doypack verde Huellitas de la foto adjunta. no text.<br/><b>Veo:</b> Handheld shot. The dog eats happily from the bowl. No dialogue.<br/><i>ref82 plano 20: de 33,3 a 36,2 s · perro con el pote al lado → «se lo espolvoreo en la comida y no no hay ninguna complicación».</i>"
+       ],
+       [
+        "<b>c3-P21-DOYPACK-MESA</b><br/>Doypack Huellitas en la mesa con la medida<br/><font size=6 color='#888888'>PRODUCT · entra en [PRUEBA SOCIAL]</font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c3 B18»<br/><b>Nanobanana:</b> ugc, iphone shot. El doypack verde Huellitas de la foto adjunta parado sobre una mesa de madera clara, delante una medida blanca con polvo blanco y una huellita dibujada con el polvo, luz de día. no text.<br/><b>Veo:</b> Handheld shot. The camera slowly moves closer to the bag. No dialogue.<br/><i>ref82 plano 21: de 36,2 a 38,7 s · los masticables en forma de corazón junto al pote → doypack + medida · «entre cuatro y seis semanas».</i>"
+       ],
+       [
+        "<b>c3-P22-MOSAICO</b><br/>Mosaico de dueños y veterinarios con perros<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c3 B19»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Mujer argentina de 40 años sentada en el piso de su living con un labrador apoyado en el regazo, mira a cámara, sonriente. no text.<br/><b>Veo:</b> Handheld shot. She pets the dog and smiles. No dialogue.<br/><i>ref82 plano 22: de 38,7 a 41,9 s · mosaico de veterinarios con perros → «mucha gente lo está comprando» · PINTEREST V82-14 (6 a 9 clips de 1 s); RESPALDO con IA: este + los otros 3 de <code>H80-CLIPS-RESPALDO-IA.md</code> (V82-14 B, C, D). EDICIÓN: mosaico.</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H80 · c4",
+   "archivo": "4 · de ref83 — Esto es una señal de hongos · NIVEL PROBLEMA (voz en off sobre clips reales + producto)",
+   "meta": "Referencia <b>ref83</b> · Problema.",
+   "veredicto_badge": "11 CLIPS + VO",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref83.jpg",
+     "img_w": 44,
+     "img_cap": "ref83 @ 32,8 s · persona habla a cámara (plano 21, 31,0-34,6 s): es nuestro a-roll."
+    },
+    {
+     "t": "EL VO — guión del DOC MADRE, verbatim · una sola lectura, corrida (sin «Corte.») · 242 palabras · ≈ 76-93 s · termina en «Deja de tratar los síntomas y trata ya su intestino.»",
+     "cita": "Esto es una señal de hongos. Esto es una señal de proliferación de hongos. Esto es una señal de proliferación de hongos.<br/><br/>Lame sus patas, se rasca sin parar, sacude la cabeza una y otra vez.<br/><br/>Posiblemente creas que son alergias, pero estas son señales de proliferación de hongos. Hongos que crecen en sus patas, en sus oídos, en su piel.<br/><br/>Tú le limpias las patas y le tratas los oídos. Mejora unos días y luego vuelve. Esto es porque los hongos crecen desde adentro.<br/><br/>Cuando el intestino de tu perro está desequilibrado, su cuerpo no puede controlar los hongos y estos crecen por todas partes.<br/><br/>El 70% del sistema inmunitario de tu perro vive en su intestino.<br/><br/>Y cuando el intestino está dañado, el sistema inmunitario no puede controlar esos hongos. Por eso los tratamientos de siempre no funcionan.<br/><br/>Y es sencillamente porque no estás tratando el intestino.<br/><br/>Huellitas sana el intestino con aproximadamente 5000 millones de microorganismos vivos que tiene su cepa probiotica.<br/><br/>Estos microorganismos reparan la pared intestinal. Cuando el intestino sana, el cuerpo de tu perro vuelve a controlar los hongos.<br/><br/>Las lamidas de patas paran, el rascado termina, el sacudido de cabeza desaparece.<br/><br/>En 4 a 6 semanas, la mayoría de los perros están completamente cómodos.<br/><br/>Recomendado por más de 350 veterinarios argentinos.<br/><br/>Y además con garantía de devolución de 60 días o resultados visibles o reembolso. Deja de tratar los síntomas y trata ya su intestino.",
+     "texto": "<font color='#C0392B'><b>Al bajar el audio:</b> tiene que durar ≈ 76-93 s y terminar en «Deja de tratar los síntomas y trata ya su intestino.». Si dura bastante menos, ElevenLabs lo cortó: regenerar.</font>"
+    },
+    {
+     "t": "B-ROLL A GENERAR · 11",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c4-P30-CHICA-MUESTRA</b><br/>Chica muestra el doypack a cámara<br/><font size=6 color='#888888'>SELFIE · entra en [PRODUCTO 1/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c4-P31-CHICA-ABRE», «c4-P32-CHICA-MEDIDA»</b></font>",
+        "<i>adjuntá: <code>m (66).jpeg</code> + <code>productoHuellitas.png</code></i> → renombrar «H80c4 B1»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, pelo largo, musculosa rosa, de pie en su living con vigas de madera, sostiene con las dos manos frente al pecho el doypack verde Huellitas de la segunda foto adjunta, mira a cámara, sonriente.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) doypack verde Huellitas; the left hand (frame right) doypack verde Huellitas. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She lifts the bag up toward the camera and smiles. No dialogue.<br/><i>ref83 plano 30: de 49,2 a 50,9 s · RÉPLICA DE CERO con otra persona (Leandro 25-11) · «Huellitas sana el intestino».</i>"
+       ],
+       [
+        "<b>c4-P31-CHICA-ABRE</b><br/>Chica abre el doypack y muestra el polvo<br/><font size=6 color='#888888'>SELFIE · entra en [PRODUCTO 1/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c4-P30-CHICA-MUESTRA»</b></font>",
+        "<i>adjuntá: <code>m (66).jpeg</code> + <code>productoHuellitas.png</code></i> → renombrar «H80c4 B2»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, musculosa rosa, de pie en su living con vigas de madera, inclina hacia cámara el doypack verde Huellitas de la segunda foto adjunta abierto, con polvo blanco adentro, mira a cámara, sonriente.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) doypack verde Huellitas abierto, con polvo blanco fino adentro; the left hand (frame right) doypack verde Huellitas abierto, con polvo blanco fino adentro. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She tilts the open bag toward the camera to show the white powder. No dialogue.<br/><i>ref83 plano 31: de 50,9 a 52,4 s · RÉPLICA DE CERO · «5000 millones de microorganismos vivos».</i>"
+       ],
+       [
+        "<b>c4-P32-CHICA-MEDIDA</b><br/>Chica muestra una medida de polvo<br/><font size=6 color='#888888'>SELFIE · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c4-P30-CHICA-MUESTRA»</b></font>",
+        "<i>adjuntá: <code>m (66).jpeg</code> + <code>productoHuellitas.png</code></i> → renombrar «H80c4 B3»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, musculosa rosa, de pie en su living con vigas de madera, levanta con la mano derecha una medida blanca llena de polvo y con la izquierda el doypack verde Huellitas de la segunda foto adjunta, mira a cámara, contenta.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) medida blanca con polvo; the left hand (frame right) doypack verde Huellitas. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She raises the scoop of powder next to the bag. No dialogue.<br/><i>ref83 planos 32 y 33: de 52,4 a 55,1 s · RÉPLICA DE CERO · «Estos microorganismos reparan la pared intestinal».</i>"
+       ],
+       [
+        "<b>c4-P34-PLATO-PERRO</b><br/>Mano apoya el plato con el polvo frente al yorkie<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c4-P35-PERRO-COME»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c4 B4»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano de mujer con uñas rojas sosteniendo un plato chico de comida de perro humedecida con polvo blanco espolvoreado, a centímetros del piso, frente a un yorkie sobre una alfombra gris.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) plato chico con comida humedecida; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand holds the bowl low while the dog sniffs the food. No dialogue.<br/><i>ref83 plano 34: de 55,1 a 56,8 s · RÉPLICA DE CERO · masticable → plato con polvo sobre la comida humedecida · «Cuando el intestino sana».</i>"
+       ],
+       [
+        "<b>c4-P35-PERRO-COME</b><br/>El yorkie come del plato<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c4-P34-PLATO-PERRO»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c4 B5»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de un yorkie con la cabeza sobre un plato chico de comida de perro humedecida con polvo blanco, sobre una alfombra gris, luz de ventana. no text.<br/><b>Veo:</b> Handheld shot. The dog eats from the bowl, wagging its tail. No dialogue.<br/><i>ref83 plano 35: de 56,8 a 58,6 s · RÉPLICA DE CERO · «vuelve a controlar los hongos».</i>"
+       ],
+       [
+        "<b>c4-P37-CHICA-AUTO-PERRO</b><br/>Chica en el auto con el yorkie en brazos<br/><font size=6 color='#888888'>SELFIE · entra en [PRUEBA SOCIAL 1/2]</font>",
+        "<i>adjuntá: <code>m (66).jpeg</code></i> → renombrar «H80c4 B6»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, campera negra, sentada en el asiento de su auto con un yorkie en brazos, selfie, mira a cámara, tranquila. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) sostiene al perro; the left hand (frame right) sostiene al perro. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She holds the dog close and the dog looks around calmly. No dialogue.<br/><i>ref83 plano 37: de 60,7 a 62,0 s · RÉPLICA DE CERO con otra persona · «el rascado termina».</i>"
+       ],
+       [
+        "<b>c4-P39-CHICA-AUTO</b><br/>Chica en el auto, el yorkie tranquilo en su falda<br/><font size=6 color='#888888'>SELFIE · entra en [PRUEBA SOCIAL 2/2]</font>",
+        "<i>adjuntá: <code>m (66).jpeg</code></i> → renombrar «H80c4 B7»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 24 años, remera amarilla, sentada en el asiento de su auto con un yorkie echado en la falda, luz de sol por la ventanilla, mira a cámara, contenta. no text.<br/><b>Veo:</b> Handheld shot. She smiles at the camera while the dog rests on her lap. No dialogue.<br/><i>ref83 plano 39: de 63,9 a 65,6 s · RÉPLICA DE CERO con otra persona · «En 4 a 6 semanas».</i>"
+       ],
+       [
+        "<b>c4-P41-DOYPACK-PERRO</b><br/>Doypack en la mano, el perro en brazos<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 1/2]</font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c4 B8»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano de mujer con uñas rojas que sostiene el doypack verde Huellitas de la foto adjunta con la etiqueta hacia cámara, el otro brazo abraza a un yorkie, luz de día.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) doypack verde Huellitas; the left hand (frame right) sostiene al perro. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hand turns the bag slightly toward the camera. No dialogue.<br/><i>ref83 plano 41: de 68,1 a 70,4 s · RÉPLICA DE CERO · «Recomendado por más de 350 veterinarios argentinos».</i>"
+       ],
+       [
+        "<b>c4-P42-DOYPACK-ALFOMBRA</b><br/>Doypack en primer plano, el yorkie de fondo<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 1/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c4-P47-DOYPACK-DORSO», «c4-P48-DOYPACK-FRENTE»</b></font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c4 B9»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano de mujer que sostiene el doypack verde Huellitas de la foto adjunta en primer plano, la etiqueta hacia cámara, un yorkie desenfocado sobre una alfombra gris al fondo.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) doypack verde Huellitas; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The bag stays in focus while the dog moves in the background. No dialogue.<br/><i>ref83 plano 42: de 70,4 a 72,2 s · RÉPLICA DE CERO.</i>"
+       ],
+       [
+        "<b>c4-P47-DOYPACK-DORSO</b><br/>Dorso del doypack en las manos<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c4-P42-DOYPACK-ALFOMBRA»</b></font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c4 B10»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de dos manos de mujer que sostienen el doypack verde Huellitas de la foto adjunta mostrando el dorso, un florero con flores secas de fondo, luz de ventana.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) doypack verde Huellitas (dorso); the left hand (frame right) doypack verde Huellitas (dorso). These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hands hold the bag steady, showing its back. No dialogue.<br/><i>ref83 plano 47: de 76,4 a 77,7 s · RÉPLICA DE CERO · «Deja de tratar los síntomas».</i>"
+       ],
+       [
+        "<b>c4-P48-DOYPACK-FRENTE</b><br/>Frente del doypack en la mano<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c4-P42-DOYPACK-ALFOMBRA»</b></font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c4 B11»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano de mujer con uñas rojas que sostiene el doypack verde Huellitas de la foto adjunta con el frente hacia cámara, un florero con flores secas de fondo, luz de ventana.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) doypack verde Huellitas (frente); the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand turns the bag to show its front label. No dialogue.<br/><i>ref83 plano 48: de 77,7 a 79,8 s · RÉPLICA DE CERO · «y trata ya su intestino».</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": "H80 · c5",
+   "archivo": "5 · de ref84 — Tres señales de que su intestino pide ayuda · NIVEL PROBLEMA (veterinario + b-roll + reseña)",
+   "meta": "Referencia <b>ref84</b> · Problema.",
+   "veredicto_badge": "16 CLIPS",
+   "secciones": [
+    {
+     "t": "REFERENCIA",
+     "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref84.jpg",
+     "img_w": 44,
+     "img_cap": "ref84 @ 13,6 s · persona habla a cámara · de pie · frente · hombre (plano 5, 12,2-14,9 s): es nuestro a-roll."
+    },
+    {
+     "t": "CLIPS SUPERIMPORTANTES · primeros 7 s, cargan el hook solos",
+     "texto": "Estos clips abren el video <b>solos</b> (el a-roll recién entra a los 12,2 s): todo el impacto de los primeros 7 s depende de ellos. Frame de la referencia de cada uno.",
+     "imgs": [
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref84-P01-NEGRO-RASCA.jpg",
+       "cap": "<b>c5-P01-NEGRO-RASCA</b> · Perro negro sentado rascándose · ref84 @ 1,95 s (0-3,9 s)"
+      },
+      {
+       "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h80/ref84-P02-GOLDEN-VEREDA.jpg",
+       "cap": "<b>c5-P02-GOLDEN-VEREDA</b> · 1. Se rasca — golden con correa · ref84 @ 5,45 s (3,9-7 s)"
+      }
+     ]
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — VET",
+     "cita": "ugc, iphone shot. MISMO hombre de la foto adjunta, veterinario argentino de 35 años con barba, ambo negro, sentado en su consultorio veterinario con estantes de colores y equipos detrás, plano medio, mira a cámara, seguro. no text.",
+     "flow": {
+      "copia_de": null,
+      "renombrar": "H80c5 Vet MADRE",
+      "adjuntos": [
+       "h (14).jpeg"
+      ]
+     },
+     "texto": "<i>adjuntá: <code>h (14).jpeg</code></i> → renombrar «H80c5 Vet MADRE»"
+    },
+    {
+     "t": "PROMPT DE IMAGEN (Nanobanana) — DUENA",
+     "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 40 años con anteojos, remera azul marino, de pie afuera en la vereda de su barrio, sostiene en brazos a un perrito schnauzer gris, mira a cámara, contenta. no text.",
+     "flow": {
+      "copia_de": null,
+      "renombrar": "H80c5 Duena MADRE",
+      "adjuntos": [
+       "m (38).jpeg"
+      ]
+     },
+     "texto": "<i>adjuntá: <code>m (38).jpeg</code></i> → renombrar «H80c5 Duena MADRE»"
+    },
+    {
+     "t": "ÍNDICE DE BLOQUES DE GUIÓN · 16 clips",
+     "tabla": {
+      "cols": [
+       "#",
+       "lo dice",
+       "etiqueta",
+       "duración",
+       "imagen"
+      ],
+      "widths": [
+       22,
+       90,
+       190,
+       80,
+       112
+      ],
+      "rows": [
+       [
+        "1",
+        "Vet",
+        "HOOK 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "2",
+        "Vet",
+        "HOOK 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "3",
+        "Vet",
+        "DOLOR 1/2",
+        "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "4",
+        "Vet",
+        "DOLOR 2/2",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "5",
+        "Vet",
+        "SEMILLA DE CONSECUENCIA 1/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "6",
+        "Vet",
+        "SEMILLA DE CONSECUENCIA 2/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "7",
+        "Vet",
+        "SEMILLA DE CONSECUENCIA 3/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "8",
+        "Vet",
+        "PRODUCTO 1/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "9",
+        "Vet",
+        "PRODUCTO 2/3",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "10",
+        "Vet",
+        "PRODUCTO 3/3",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "11",
+        "Vet",
+        "PRUEBA SOCIAL 1/4",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "12",
+        "Vet",
+        "PRUEBA SOCIAL 2/4",
+        "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "13",
+        "Duena",
+        "PRUEBA SOCIAL 3/4",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Duena"
+       ],
+       [
+        "14",
+        "Duena",
+        "PRUEBA SOCIAL 4/4",
+        "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>",
+        "Duena"
+       ],
+       [
+        "15",
+        "Vet",
+        "OFERTA 1/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ],
+       [
+        "16",
+        "Vet",
+        "OFERTA 2/2",
+        "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+        "Vet"
+       ]
+      ]
+     }
+    },
+    {
+     "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+     "tabla": {
+      "cols": [
+       "#",
+       "bloque completo"
+      ],
+      "widths": [
+       34,
+       460
+      ],
+      "rows": [
+       [
+        "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Tres señales de que la salud intestinal de tu perro está pidiendo ayuda. Número uno: se rasca constantemente durante el día. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK 2/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Dos: se lame las patas con frecuencia. Tres: sacude la cabeza repetidamente. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Escuchá bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "3<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Si has notado alguno de estos comportamientos, es muy probable que tu perro esté lidiando con un problema intestinal oculto. <font color='#D32F2F'><b>Quedate con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "4<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR 2/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Un desequilibrio en su microbiota intestinal. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Y te lo digo con conocimiento de causa. Es un punto clave.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/3</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"El intestino de tu perro es un ecosistema altamente equilibrado, compuesto por bacterias beneficiosas. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/3</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Cuando este equilibrio se altera, puede desencadenar una respuesta inmune hiperactiva. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 3/3</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Lo que a su vez provoca esos comportamientos molestos como el picor, el lamido excesivo de las patas y el sacudir de la cabeza. <font color='#D32F2F'><b>Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"¿Qué podes hacer para ayudar? Miles de dueños de perros en Argentina confían el probiótico de Huellitas. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "9<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Huellitas tiene miles de millones de bacterias beneficiosas que van directamente al intestino de tu perro. <font color='#D32F2F'><b>Lo digo con total tranquilidad. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Ayudando a restablecer el equilibrio intestinal y promoviendo una piel y unas patas más saludables. <font color='#D32F2F'><b>Lo repito porque importa mucho. Posta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "11<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/4</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Así que podes esperar ver menos picor, menos lamido de patas y menos sacudidas de cabeza. Y no tenés que creerme solo a mí. <font color='#D32F2F'><b>Tenelo muy en cuenta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "12<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/4</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Escucha estas increíbles reseñas de dueños que ya han probado este producto. <font color='#D32F2F'><b>Y nadie te lo dice así de claro. Esto conviene tenerlo claro. Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "13<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 3/4</font>",
+        "[UGC, FEMALE, 40, ARGENTINIAN.]<br/>Audioline: \"Vi la diferencia definitivamente. Creo que después de una semana o dos, noté la diferencia en Camilo. Obviamente, está mucho mejor. <font color='#D32F2F'><b>De verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "14<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 4/4</font>",
+        "[UGC, FEMALE, 40, ARGENTINIAN.]<br/>Audioline: \"Quiero continuar con el producto definitivamente, porque él mejoró muchísimo. <font color='#D32F2F'><b>Es algo que se repite muchísimo. Mirá lo que te estoy diciendo. Te juro.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "15<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Si quieres ayudar a tu perro a aliviar el picor y el lamido excesivo de patas, definitivamente dale una oportunidad. <font color='#D32F2F'><b>Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ],
+       [
+        "16<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+        "[UGC, MALE, 35, ARGENTINIAN.]<br/>Audioline: \"Aprovechá la oferta hoy en su web oficial con 50% de descuento antes que se termine. <font color='#D32F2F'><b>Es más común de lo que parece. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+       ]
+      ]
+     }
+    },
+    {
+     "t": "RELLENO",
+     "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+    },
+    {
+     "t": "B-ROLL A GENERAR · 25",
+     "tabla": {
+      "cols": [
+       "plano",
+       "prompts"
+      ],
+      "widths": [
+       110,
+       384
+      ],
+      "rows": [
+       [
+        "<b>c5-P01-NEGRO-RASCA</b><br/>Perro negro sentado rascándose<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B1»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro negro chico sentado sobre una alfombra gris de living, la pata de atrás levantada hacia la panza, luz de día. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches its belly hard with its back paw. No dialogue.<br/><i>ref84 plano 1: de 0,0 a 3,9 s · «Tres señales…» · EDICIÓN: cartel del hook + círculo 3D de bacterias abajo · PINTEREST V84-1; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P02-GOLDEN-VEREDA</b><br/>1. Se rasca — golden con correa<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B2»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Golden retriever sentado en la vereda de una calle con pasto, correa celeste puesta, la pata trasera levantada hacia el cuello. no text.<br/><b>Veo:</b> Handheld shot. The dog stops on the sidewalk and scratches its neck. No dialogue.<br/><i>ref84 plano 2: de 3,9 a 7,0 s · «Número uno: se rasca» · EDICIÓN: rótulo «1. Se rasca» · PINTEREST V84-2; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P03-LAME-PISO</b><br/>2. Se lame las patas<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 2/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B3»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Golden retriever claro acostado en un piso de madera de living, la cabeza baja junto a la pata delantera estirada, luz de tarde. no text.<br/><b>Veo:</b> Handheld shot. The dog licks its front paw again and again. No dialogue.<br/><i>ref84 plano 3: de 7,0 a 9,4 s · «Dos: se lame las patas» · EDICIÓN: rótulo «2. Se lame las patas» · PINTEREST V84-3; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P04-SACUDE-ROPITA</b><br/>3. Sacude la cabeza — perro con ropita<br/><font size=6 color='#888888'>ACTING · entra en [HOOK 2/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B4»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro chico de pelo claro con un buzo rosa con corazones, parado en un piso de madera, las orejas caídas, mira a un costado. no text.<br/><b>Veo:</b> Handheld shot. The dog shakes its head fast, its ears flapping. No dialogue.<br/><i>ref84 plano 4: de 9,4 a 12,2 s · «Tres: sacude la cabeza» · EDICIÓN: rótulo «3. Sacude la cabeza» · PINTEREST V84-4; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P06-BULLDOG</b><br/>Bulldog francés preocupado<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B5»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Bulldog francés gris acostado en una cama blanca, toma desde arriba muy cerca, mira a cámara con las cejas levantadas. no text.<br/><b>Veo:</b> Handheld shot. The dog looks up at the camera and tilts its head. No dialogue.<br/><i>ref84 plano 6: de 14,9 a 16,6 s · «es muy probable que tu perro» · PINTEREST V84-5; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P07-PANZA-PASTO</b><br/>Panza arriba en el pasto (intestino dibujado encima)<br/><font size=6 color='#888888'>ACTING · entra en [DOLOR 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B6»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro blanco con manchas marrones acostado panza arriba sobre el pasto verde, vista cenital, día soleado. no text.<br/><b>Veo:</b> Handheld shot. The dog lies still on its back and breathes slowly. No dialogue.<br/><i>ref84 plano 7: de 16,6 a 19,3 s · «un problema intestinal oculto» · EDICIÓN: intestino dibujado encima de la panza · PINTEREST V84-6 (✅ Klickpin #6); RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P09-DEDO-PANZA</b><br/>Dedo que señala la panza del perro<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 1/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B7»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro mestizo marrón acostado de costado sobre un piso de madera, una mano de mujer con el dedo índice apoyado en su panza. no text.<br/><b>Veo:</b> Handheld shot. The finger taps gently on the dog's belly. No dialogue.<br/><i>ref84 plano 9: de 22,2 a 24,5 s · «El intestino de tu perro» · EDICIÓN: estómago dibujado · PINTEREST V84-7; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P10-3D-VELLOSIDADES</b><br/>3D: el intestino por dentro, vellosidades<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B8»<br/><b>Nanobanana:</b> render 3d del interior de un intestino, pared rosada cubierta de vellosidades suaves, pequeñas bacterias celestes entre ellas, luz cálida. no text.<br/><b>Veo:</b> Push in. The camera glides over the soft villi as the bacteria move between them. No dialogue.<br/><i>ref84 plano 10: de 24,5 a 27,1 s · «un ecosistema altamente equilibrado».</i>"
+       ],
+       [
+        "<b>c5-P12-3D-BACTERIAS</b><br/>3D: bacterias beneficiosas<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 1/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B9»<br/><b>Nanobanana:</b> render 3d de bacterias con forma de bastoncito, azules y violetas, brillantes, flotando en un fondo azul profundo. no text.<br/><b>Veo:</b> Push in. The bacteria drift slowly in the blue space. No dialogue.<br/><i>ref84 plano 12: de 29,0 a 31,3 s · «bacterias beneficiosas».</i>"
+       ],
+       [
+        "<b>c5-P14-3D-RESPUESTA</b><br/>3D: respuesta inmune descontrolada<br/><font size=6 color='#888888'>3D DIGITAL · entra en [SEMILLA DE CONSECUENCIA 2/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B10»<br/><b>Nanobanana:</b> render 3d de células de defensa verdes con púas, agitadas, chocando entre sí sobre un fondo verde oscuro con partículas. no text.<br/><b>Veo:</b> Push in. The spiky green cells pulse and multiply faster and faster. No dialogue.<br/><i>ref84 plano 14: de 32,9 a 36,2 s · «una respuesta inmune hiperactiva».</i>"
+       ],
+       [
+        "<b>c5-P16-PICOR</b><br/>Perro sentado rascándose<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 3/3]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c5-P40-HUSKY-LAME»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B11»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro shiba negro y marrón sentado en el pasillo de una casa, piso de madera, la pata de atrás levantada hacia la oreja. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches behind its ear. No dialogue.<br/><i>ref84 plano 16: de 38,5 a 40,0 s · «como el picor» · PINTEREST V84-8; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P17-LAME-DECK</b><br/>Se lame las patas en el deck<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 3/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B12»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro mestizo negro y marrón echado en un deck de madera al aire libre, la cabeza baja sobre las patas delanteras. no text.<br/><b>Veo:</b> Handheld shot. The dog licks its paws over and over. No dialogue.<br/><i>ref84 plano 17: de 40,0 a 41,7 s · «el lamido excesivo de las patas» · PINTEREST V84-9; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P18-SACUDE</b><br/>Sacude la cabeza, primer plano<br/><font size=6 color='#888888'>ACTING · entra en [SEMILLA DE CONSECUENCIA 3/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B13»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up de perro mestizo blanco y marrón con collar rojo, parado en un patio, las orejas paradas, mira a un costado. no text.<br/><b>Veo:</b> Handheld shot. The dog shakes its head, ears flying. No dialogue.<br/><i>ref84 plano 18: de 41,7 a 43,4 s · «y el sacudir de la cabeza» · PINTEREST V84-10; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P23-DOYPACK-JARDIN</b><br/>Doypack Huellitas abierto en el jardín, medida de polvo<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 2/3]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO: vuelve en «c5-P42-DOYPACK-CIERRE»</b></font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c5 B14»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano que sostiene el doypack verde Huellitas de la foto adjunta, abierto, con polvo blanco fino adentro, y la otra una medida blanca llena de polvo blanco, plantas verdes de fondo, luz de día.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) medida blanca con polvo; the left hand (frame right) doypack verde Huellitas abierto, con polvo blanco fino adentro. These are the only two objects. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. The hand lifts the scoop of powder out of the open bag. No dialogue.<br/><i>ref84 planos 23 y 24: de 49,6 a 53,5 s · pote abierto con masticables en el jardín → doypack abierto + medida de polvo · «Huellitas tiene miles de millones de bacterias».</i>"
+       ],
+       [
+        "<b>c5-P25-3D-BACTERIAS-COLOR</b><br/>3D: bacterias de colores<br/><font size=6 color='#888888'>3D DIGITAL · entra en [PRODUCTO 2/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B15»<br/><b>Nanobanana:</b> render 3d de muchas bacterias buenas de colores, celestes, naranjas y violetas, con forma de bastoncito, sobre un fondo oscuro. no text.<br/><b>Veo:</b> Push in. The colorful bacteria swirl gently toward the camera. No dialogue.<br/><i>ref84 plano 25: de 53,5 a 55,4 s · «bacterias beneficiosas que van directamente».</i>"
+       ],
+       [
+        "<b>c5-P26-POLVO-COMIDA</b><br/>Polvo sobre la comida humedecida<br/><font size=6 color='#888888'>PRODUCT · entra en [PRODUCTO 2/3]</font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c5 B16»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up cenital de un plato de comida de perro humedecida sobre el piso de la cocina, una medida blanca con polvo blanco inclinada encima, el doypack verde Huellitas de la foto adjunta al costado.<br/><b>Veo:</b> Handheld shot. The powder falls from the scoop onto the wet food. No dialogue.<br/><i>ref84 plano 26: de 55,4 a 58,3 s · 3D del estómago sobre el perro → el polvo llegando a la comida (Leandro 25-11) · «directamente al intestino de tu perro».</i>"
+       ],
+       [
+        "<b>c5-P28-PELO-BRILLA</b><br/>Pelo brillante de un golden<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 3/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B17»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up del lomo de un golden retriever con pelo brillante, una mano de mujer apoyada sobre el pelo, pasto verde al fondo desenfocado, sol de tarde. no text.<br/><b>Veo:</b> Handheld shot. The hand strokes the shiny fur slowly. No dialogue.<br/><i>ref84 plano 28: de 61,0 a 62,3 s · «promoviendo una piel» · PINTEREST V84-11; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P29-PATA-SANA</b><br/>Pata sana en la mano<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 3/3]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B18»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Close-up de una mano de hombre sosteniendo la pata delantera de un golden retriever, almohadillas sanas, pelo claro, luz de día. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) la pata del perro; the left hand (frame right) stays empty, holding nothing. This is the only object. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. The hand gently turns the paw to show the healthy pads. No dialogue.<br/><i>ref84 plano 29: de 62,3 a 64,2 s · «y unas patas más saludables» · PINTEREST V84-12; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P31-MENOS-PICOR</b><br/>Se rasca en el sillón<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 1/4]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B19»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro mestizo negro con un pañuelo rojo sentado en un sillón gris de living, la pata trasera levantada hacia el cuello. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches its neck on the couch. No dialogue.<br/><i>ref84 plano 31: de 66,1 a 67,3 s · «menos picor» · PINTEREST V84-13; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P32-MENOS-LAMIDO</b><br/>Se lame la pata en la cama<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 1/4]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B20»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro mestizo blanco con manchas grises acostado sobre una manta a rayas en una cama, la cabeza baja sobre la pata. no text.<br/><b>Veo:</b> Handheld shot. The dog licks its paw on the bed. No dialogue.<br/><i>ref84 plano 32: de 67,3 a 68,8 s · «menos lamido de patas» · PINTEREST V84-14 (✅ Klickpin #5 si no va en el 82); RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P33-MENOS-SACUDIDAS</b><br/>Se sacude<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 1/4]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B21»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro negro de pelo corto parado en un piso de porcelanato gris claro de living, mira a un costado, las orejas levantadas. no text.<br/><b>Veo:</b> Handheld shot. The dog shakes its whole body and head. No dialogue.<br/><i>ref84 plano 33: de 68,8 a 70,5 s · «menos sacudidas de cabeza» · PINTEREST V84-15; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P37-CORRE-PASTO</b><br/>Perrito corriendo feliz en el pasto<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 3/4]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B22»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Perro chico gris y blanco de pelo largo parado en el pasto verde de un jardín, la boca abierta, la cola en alto, a punto de correr. no text.<br/><b>Veo:</b> Handheld shot. The dog runs happily across the grass toward the camera. No dialogue.<br/><i>ref84 plano 37: de 82,2 a 84,0 s · reseña «Obviamente, está mucho mejor» · PINTEREST V84-16 (✅ Klickpin #7 y #3); RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P39-GOLDEN-RASCA</b><br/>Golden acostado rascándose<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA 1/2]</font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B23»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Golden retriever acostado en un living con almohadones blancos al fondo, la cabeza girada hacia la pata trasera. no text.<br/><b>Veo:</b> Handheld shot. The dog scratches and licks its side. No dialogue.<br/><i>ref84 plano 39: de 89,6 a 91,9 s · «aliviar el picor» · PINTEREST V84-17; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P40-HUSKY-LAME</b><br/>Husky lamiéndose la pata<br/><font size=6 color='#888888'>ACTING · entra en [OFERTA 1/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c5-P16-PICOR»</b></font>",
+        "<i>adjuntá: nada (sólo texto)</i> → renombrar «H80c5 B24»<br/><b>Nanobanana:</b> ugc, iphone shot, POV, snapshot. Husky gris y blanco acostado en un piso de madera de living, la cabeza baja hacia la pata delantera, luz de tarde. no text.<br/><b>Veo:</b> Handheld shot. The husky licks its front paw over and over. No dialogue.<br/><i>ref84 plano 40: de 91,9 a 93,6 s · «y el lamido excesivo de patas» · PINTEREST V84-18; RESPALDO con IA.</i>"
+       ],
+       [
+        "<b>c5-P42-DOYPACK-CIERRE</b><br/>Doypack Huellitas en mano, cierre<br/><font size=6 color='#888888'>PRODUCT · entra en [OFERTA 2/2]</font><br/><font size=7 color='#00838F'><b>■ MISMO ESPACIO que «c5-P23-DOYPACK-JARDIN»</b></font>",
+        "<i>adjuntá: <code>productoHuellitas.png</code></i> → renombrar «H80c5 B25»<br/><b>Nanobanana:</b> ugc, iphone shot. Close-up de una mano que sostiene hacia cámara el doypack verde Huellitas de la foto adjunta, la etiqueta de frente, plantas verdes de fondo, luz de día.<br/><b>Veo:</b> Handheld shot. The hand pushes the bag toward the camera. No dialogue.<br/><i>ref84 plano 42: de 94,9 a 97,6 s · pote abierto en la mano + cartel «DESCUBRELO AHORA» → doypack · «Aprovechá la oferta hoy» · EDICIÓN: cartel verde «DESCUBRILO AHORA».</i>"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "cierre": [
+  {
+   "t": "ESTADO DE LOS CONTROLES",
+   "secciones": [
+    {
+     "t": "qa_reno (25-11)",
+     "bullets": [
+      "<b>H80</b> — fonemas por bloque en rango · texto del cliente verbatim · bloques sincronizados con el guión.",
+      "Avisos que quedan: los controles de pose/mirada/encuadre de imagen están hechos para PERSONAS y saltan con los prompts de perros (falsos positivos)."
+     ]
+    }
+   ]
+  }
+ ]
+}

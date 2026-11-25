@@ -1,0 +1,227 @@
+[
+  {
+    "id": "c3-P01-PATA-IRRITADA",
+    "titulo": "Pata irritada (antes)",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un living",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Close-up de una mano de mujer sosteniendo la pata de un perro marrón, almohadillas negras con piel roja e irritada entre los dedos, sobre una alfombra estampada. no text.",
+    "veo": "Handheld shot. The hand slowly spreads the paw pads to show the red skin. No dialogue.",
+    "nota": "ref82 plano 1: de 0,0 a 0,3 s · «Las mismas patas» · PINTEREST V82-1; RESPALDO con IA.",
+    "manos": {
+      "der": "la pata del perro",
+      "izq": null
+    }
+  },
+  {
+    "id": "c3-P02-PATA-SANA",
+    "titulo": "La misma pata, sana (después)",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un living",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Close-up de una mano de mujer sosteniendo la pata de un perro marrón, almohadillas negras sanas y piel limpia entre los dedos, sobre una manta escocesa. no text.",
+    "veo": "Handheld shot. The hand gently opens the healthy paw pads. No dialogue.",
+    "nota": "ref82 plano 2: de 0,3 a 2,4 s · «con seis semanas de diferencia» · PINTEREST V82-2; RESPALDO con IA.",
+    "manos": {
+      "der": "la pata del perro",
+      "izq": null
+    }
+  },
+  {
+    "id": "c3-P03-SANO-VIENE",
+    "titulo": "Perro sano viene a cámara con un juguete (3 tomas)",
+    "para": "c3 [HOOK]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un pasillo de su casa",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en un piso de madera de un pasillo, una pelota celeste en la boca, mira a cámara, felpudo al fondo. no text.",
+    "veo": "Handheld shot. The dog trots toward the camera with the ball in its mouth, wagging its tail. No dialogue.",
+    "nota": "ref82 plano 3: de 2,4 a 5,9 s (planos 3, 4 y 5, el mismo perro) · «Nada de lamerse, nada de sacudir la cabeza…» · PINTEREST V82-3 (✅ candidatos: Klickpin #1 y #9); RESPALDO con IA."
+  },
+  {
+    "id": "c3-P06-LAME-CAMA",
+    "titulo": "Antes: se lame las patas en la cama (B/N)",
+    "para": "c3 [DOLOR 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su cama",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón echado en una cama de sábanas blancas, la cabeza baja sobre las patas delanteras, de noche con luz de velador. no text.",
+    "veo": "Handheld shot. The dog licks its front paws over and over. No dialogue.",
+    "nota": "ref82 plano 6: de 5,9 a 7,0 s · «Hace seis semanas, todo esto pasaba a diario» · EDICIÓN: blanco y negro · PINTEREST V82-4 (✅ Klickpin #5); RESPALDO con IA."
+  },
+  {
+    "id": "c3-P07-SACUDE",
+    "titulo": "Antes: sacude la cabeza (B/N)",
+    "para": "c3 [DOLOR 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en un pasillo de su casa",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en un pasillo de piso gris, las orejas levantadas, la cabeza apenas inclinada, luz baja de noche. no text.",
+    "veo": "Handheld shot. The dog shakes its head hard, its ears flapping. No dialogue.",
+    "nota": "ref82 plano 7: de 7,0 a 8,7 s · EDICIÓN: blanco y negro · PINTEREST V82-5; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P08-ARRASTRA",
+    "titulo": "Antes: arrastra la cola por la alfombra (B/N)",
+    "para": "c3 [DOLOR 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su dormitorio",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón sentado sobre una alfombra gris clara de dormitorio, las patas delanteras estiradas hacia adelante, zapatero al fondo. no text.",
+    "veo": "Handheld shot. The dog drags its bottom along the carpet with its front legs. No dialogue.",
+    "nota": "ref82 plano 8: de 8,7 a 10,0 s · EDICIÓN: blanco y negro · PINTEREST V82-6; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P09-BANO",
+    "titulo": "Baño con champú",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su baño",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en una bañera blanca, el lomo mojado, una mano de mujer apoyada con espuma de champú. no text.",
+    "veo": "Handheld shot. The hand scrubs shampoo foam into the dog's back. No dialogue.",
+    "nota": "ref82 plano 9: de 10,0 a 11,0 s · «champus» · PINTEREST V82-7; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P10-TOALLITA",
+    "titulo": "Toallita húmeda",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su baño",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Close-up de una mano de mujer con una toallita húmeda blanca apoyada sobre el lomo de un jack russell blanco y marrón, piso de baño blanco. no text.",
+    "veo": "Handheld shot. The hand wipes the dog's fur with the wet wipe. No dialogue.",
+    "nota": "ref82 plano 10: de 11,0 a 11,6 s · «toallitas» · PINTEREST V82-8; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P11-DUENA-PLATO",
+    "titulo": "Dueña le pone el plato",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "adjuntar": "m (39).jpeg",
+    "lugar": "en el pasillo de su casa",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. MISMA mujer de la foto adjunta, argentina de 32 años agachada en el pasillo de su casa, buzo blanco, con un plato de comida en la mano junto a un perro blanco y marrón, no mira a cámara, cansada. no text.",
+    "veo": "Handheld shot. She sets the bowl down on the floor in front of the dog. No dialogue.",
+    "nota": "ref82 plano 11: de 11,6 a 12,4 s · «cambios en la alimentación» · PINTEREST V82-9; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P12-BALANCEADO",
+    "titulo": "Balanceado cae en el plato",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "lugar": "en su cocina",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Close-up de un plato rosa de comedero lento sobre una mesada de cocina, una pala negra llena de balanceado inclinada sobre el plato. no text.",
+    "veo": "Handheld shot. The dry kibble pours from the scoop into the bowl. No dialogue.",
+    "nota": "ref82 plano 12: de 12,4 a 13,4 s · «cambios en la alimentación» · PINTEREST V82-10; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P14-SILLON-OTRA-VEZ",
+    "titulo": "Otra vez rascándose en el sillón",
+    "para": "c3 [DOLOR 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su living",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón sentado en un sillón de cuero negro de living, la cabeza girada hacia la pata trasera, luz de tarde. no text.",
+    "veo": "Handheld shot. The dog scratches its side and then licks its paw. No dialogue.",
+    "nota": "ref82 plano 14: de 13,5 a 18,0 s · «nada funcionaba por más de un par de días» · PINTEREST V82-11; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P15-3D-HONGOS",
+    "titulo": "3D: proliferación de hongos",
+    "para": "c3 [SEMILLA DE CONSECUENCIA 1/2]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "lugar": "sobre la piel, por dentro",
+    "nanobanana": "render 3d macro de levaduras ovaladas color crema multiplicándose sobre un tejido rosado húmedo, burbujas pequeñas, luz cálida. no text.",
+    "veo": "Push in. The yeast cells bud and multiply across the tissue. No dialogue.",
+    "nota": "ref82 plano 15: de 18,0 a 22,0 s · 3D de levaduras → «una proliferación de hongos»."
+  },
+  {
+    "id": "c3-P16-SPRAY",
+    "titulo": "Spray en la piel del perro",
+    "para": "c3 [SEMILLA DE CONSECUENCIA 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su living",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón parado en un piso de madera, una mano de mujer con un pote de spray blanco sin marca apuntando a su lomo. no text.",
+    "veo": "Handheld shot. The hand sprays the dog's back while it stands still. No dialogue.",
+    "nota": "ref82 plano 16: de 22,0 a 24,4 s · «nunca llegaban a la raíz del problema» · PINTEREST V82-12; RESPALDO con IA."
+  },
+  {
+    "id": "c3-P17-REVUELCA",
+    "titulo": "Se revuelca en la alfombra",
+    "para": "c3 [SEMILLA DE CONSECUENCIA 2/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "en su living",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Jack russell blanco y marrón panza arriba sobre una alfombra beige de living, las patas en el aire, una caja de cartón al fondo. no text.",
+    "veo": "Handheld shot. The dog rolls on its back, rubbing its itchy back on the carpet. No dialogue.",
+    "nota": "ref82 plano 17: de 24,4 a 28,0 s · «dejaban de hacer efecto» · PINTEREST V82-13 (✅ Klickpin #8); RESPALDO con IA."
+  },
+  {
+    "id": "c3-P18-POLVO-COMIDA",
+    "titulo": "Medida de Huellitas sobre la comida humedecida",
+    "para": "c3 [PRODUCTO 1/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "en su cocina",
+    "nanobanana": "ugc, iphone shot. Close-up de una mano de mujer con uñas rojas que sostiene una medida blanca llena de polvo blanco sobre un plato con comida de perro humedecida, sobre una mesada blanca, al lado el doypack verde Huellitas de la foto adjunta. no text.",
+    "veo": "Handheld shot. The hand sprinkles the white powder over the wet food. No dialogue.",
+    "nota": "ref82 plano 18: de 28,0 a 31,2 s · masticable en la mano → POLVO sobre la comida humedecida (Leandro 25-11) · «El probiotico de Huellitas actúa sobre el intestino».",
+    "manos": {
+      "der": "medida blanca con polvo",
+      "izq": null
+    }
+  },
+  {
+    "id": "c3-P19-3D-INTESTINO",
+    "titulo": "3D: el intestino por dentro, bacterias que llegan",
+    "para": "c3 [PRODUCTO 1/2]",
+    "org": "madre",
+    "estilo": "3D DIGITAL",
+    "lugar": "dentro del intestino",
+    "nanobanana": "render 3d del interior de un intestino, túnel rosado y rojizo con pliegues, partículas celestes brillantes entrando desde el fondo. no text.",
+    "veo": "Push in. The glowing particles travel through the intestine and settle on its walls. No dialogue.",
+    "nota": "ref82 plano 19: de 31,2 a 33,3 s · 3D del intestino → «en lugar de sobre la piel»."
+  },
+  {
+    "id": "c3-P20-COME-PLATO",
+    "titulo": "Perro come del plato con el polvo, doypack al lado",
+    "para": "c3 [PRODUCTO 2/2]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "en su cocina",
+    "nanobanana": "ugc, iphone shot. Jack russell blanco y marrón con la cabeza sobre un plato de comida humedecida con polvo blanco espolvoreado, en el piso de la cocina, al lado el doypack verde Huellitas de la foto adjunta. no text.",
+    "veo": "Handheld shot. The dog eats happily from the bowl. No dialogue.",
+    "nota": "ref82 plano 20: de 33,3 a 36,2 s · perro con el pote al lado → «se lo espolvoreo en la comida y no no hay ninguna complicación»."
+  },
+  {
+    "id": "c3-P21-DOYPACK-MESA",
+    "titulo": "Doypack Huellitas en la mesa con la medida",
+    "para": "c3 [PRUEBA SOCIAL]",
+    "org": "madre",
+    "estilo": "PRODUCT",
+    "adjuntar": "productoHuellitas.png",
+    "lugar": "sobre una mesa de madera",
+    "nanobanana": "ugc, iphone shot. El doypack verde Huellitas de la foto adjunta parado sobre una mesa de madera clara, delante una medida blanca con polvo blanco y una huellita dibujada con el polvo, luz de día. no text.",
+    "veo": "Handheld shot. The camera slowly moves closer to the bag. No dialogue.",
+    "nota": "ref82 plano 21: de 36,2 a 38,7 s · los masticables en forma de corazón junto al pote → doypack + medida · «entre cuatro y seis semanas»."
+  },
+  {
+    "id": "c3-P22-MOSAICO",
+    "titulo": "Mosaico de dueños y veterinarios con perros",
+    "para": "c3 [OFERTA 1/2]",
+    "org": "madre",
+    "estilo": "ACTING",
+    "lugar": "varios lugares",
+    "nanobanana": "ugc, iphone shot, POV, snapshot. Mujer argentina de 40 años sentada en el piso de su living con un labrador apoyado en el regazo, mira a cámara, sonriente. no text.",
+    "veo": "Handheld shot. She pets the dog and smiles. No dialogue.",
+    "nota": "ref82 plano 22: de 38,7 a 41,9 s · mosaico de veterinarios con perros → «mucha gente lo está comprando» · PINTEREST V82-14 (6 a 9 clips de 1 s); RESPALDO con IA: este + los otros 3 de `H80-CLIPS-RESPALDO-IA.md` (V82-14 B, C, D). EDICIÓN: mosaico."
+  }
+]

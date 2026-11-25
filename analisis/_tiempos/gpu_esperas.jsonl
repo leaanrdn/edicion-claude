@@ -415,3 +415,6 @@
 {"ts": "2026-11-24 18:20:00", "quien": "transcribir transcribir.py [transcribir.py pid 10216]", "dev": "cuda", "espera_s": 50.7, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\H79", "pieza": "ad2"}
 {"ts": "2026-11-24 19:23:15", "quien": "transcribir_vo [transcribir_vo.py pid 29360]", "dev": "cuda", "espera_s": 5.0, "motivo": "turno", "tanda": "C:/Users/user/Downloads/H79/ad4", "pieza": "VO-ad4.mp3"}
 {"ts": "2026-11-24 20:45:17", "quien": "transcribir_vo [transcribir_vo.py pid 4216]", "dev": "cuda", "espera_s": 12.5, "motivo": "turno", "tanda": "C:/Users/user/Downloads/H79/ad9", "pieza": "VO-ad9.mp3"}
+{"ts": "2026-11-25 19:45:08", "quien": "quitar_subs ref83 plano 0 [quitar_subs.py pid 2496]", "dev": "cuda", "espera_s": 373.4, "motivo": "gpu", "tanda": "../H80/_referencias/ref83.mp4", "pieza": null}
+{"ts": "2026-11-25 19:45:32", "quien": "espacios ref84,ref80,ref83,ref82,ref81 [analizar_referencias.py pid 32104]", "dev": "cuda", "espera_s": 24.5, "motivo": "gpu", "tanda": "../H80", "pieza": null}
+{"ts": "2026-11-25 19:45:58", "quien": "quitar_subs ref83 plano 1 [quitar_subs.py pid 2496]", "dev": "cuda", "espera_s": 25.0, "motivo": "gpu", "tanda": "../H80/_referencias/ref83.mp4", "pieza": null}

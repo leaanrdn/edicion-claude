@@ -177,3 +177,5 @@
 - (25-11) otro país: si hay avatares del país en AVATARS, se usan (madre «MISMA mujer de la foto adjunta»); avatar SIEMPRE con extensión (H79-MX: m (24).png ≠ m (24).j… → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
 - (25-11) doc de producción: la foto del avatar a adjuntar va al lado del prompt (miniatura + nombre con extensión), la pone la herramienta → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
 - (25-11) dualcast = GÉNERO MIXTO siempre, aunque la referencia tenga los dos del mismo sexo (vo.mismo_genero no se usa para calcar la ref) → `reglas/BLOQUES-Y-GENERACION.md` § Dualcast: GÉNERO MIXTO (25-11)
+- (25-11) (25-11) réplica: plano con PERSONA de la ref → de cero con prompt + avatar + producto; nunca reusar ni cambiar sólo el producto → reglas/PROMPTS-E-IMAGENES.m… → `reglas/PROMPTS-E-IMAGENES.md` § Réplica: personas de la referencia (25-11, H80)
+- (25-11) Huellitas: el producto por dentro es POLVO BLANCO; medida espolvoreada sobre el balanceado (→ reglas/PROMPTS-E-IMAGENES) → `reglas/PROMPTS-E-IMAGENES.md` § Huellitas: el producto por dentro (25-11, H80)
