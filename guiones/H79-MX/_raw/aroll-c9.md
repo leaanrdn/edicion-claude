@@ -14,7 +14,7 @@ AVATAR Narradora: genero FEMALE · edad 40 · prompt: (no sale en cuadro; sólo 
 - P19 m (73).jpeg: ~50 · P20 m (54).jpeg: ~42 · P22/P22b m (51).jpeg: ~40, rulos · P23 m (69).jpeg: ~47, rulos y lentes
 - P26 m (67).jpeg: ~52 · P27-P30 m (65).jpeg: ~55 (UNA sola mujer en 4 planos, como en la ref: remera violeta)
 - P34-P35 m (71).jpeg: ~57, lentes · P36-P37 m (56).jpeg: ~50 · P40-P41 m (62).jpeg: ~46 · P46 m (68).jpeg: ~58
-- Todas mujeres argentinas 38-58 años, sin canas declaradas en el prompt. Frasco: `productoEmma.png` (P38-P47).
+- Todas mujeres mexicanas 38-58 años, sin canas declaradas en el prompt. Frasco: `productoEmma.png` (P38-P47).
 
 ## Planos de la ref (47 → 48 clips)
 - 3D (15 clips): P01, P02, P03, P05, P12, P13, P14, P16, P18, P21, P24, P25, P31, P32, P33 (sin avatar). Cada uno otra parte, otro color y otra cosa que se mueve.

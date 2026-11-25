@@ -4,7 +4,7 @@ Leé PRIMERO el brief común `guiones/REPLICAS-LEAN/_BRIEF-AGENTES-PLANOS.md` (f
 Este archivo lo PISA en todo lo que diga distinto (la marca no es Mentra).
 
 ## La marca: EMMA (no Mentra)
-- Suplemento DIGESTIVO en cápsulas (panza inflada, gases, digestión trabada); público: mujeres argentinas 30-60.
+- Suplemento DIGESTIVO en cápsulas (panza inflada, gases, digestión trabada); público: mujeres mexicanas 30-60.
 - Producto = **frasco blanco de cápsulas Emma** (se NOMBRA así, siempre igual; foto oficial `Downloads/AVATARS/productoEmma.png`).
   Nunca «gotero», nunca «Mentra», nunca líquido. Toma: la persona saca UNA cápsula y la toma con agua (la cápsula SÍ entra
   a la boca; no hay 3D sublingual). Todo plano con el frasco lleva `"adjuntar": "productoEmma.png"` (o lista con el avatar)
@@ -24,7 +24,7 @@ Este archivo lo PISA en todo lo que diga distinto (la marca no es Mentra).
 
 ## Personas REALISTAS = SIEMPRE con avatar de `Downloads/AVATARS` (Leandro 23-11)
 - La persona del a-roll en un b-roll → `"adjuntar": ["avatar", "productoEmma.png"]` (o sólo `"avatar"` si no hay frasco),
-  nota «= MISMA PERSONA DEL A-ROLL» y prompt «MISMA mujer de la foto adjunta, argentina de NN años…».
+  nota «= MISMA PERSONA DEL A-ROLL» y prompt «MISMA mujer de la foto adjunta, mexicana de NN años…».
 - Otra persona realista (montajes de c6/c9, mujeres que se aprietan la panza en c2, etc.) → `"adjuntar": "<archivo de
   Downloads/AVATARS>"` elegido por vos (prefijo `m (` = mujer, `h (` = hombre; usá `mcp__ugc-generadores__listar_avatares`
   si lo tenés, si no `ls Downloads/AVATARS`): CADA plano otra mujer si la ref muestra otra; la misma mujer en varios
@@ -38,7 +38,7 @@ Este archivo lo PISA en todo lo que diga distinto (la marca no es Mentra).
   último cuadro; null = vacía; `"no_hay": [ … ]` = lista de lo que NO está).
 
 ## Voz y CTA
-- Rioplatense (voseo). El CTA no nombra país ni precios. Carteles/stickers de la ref → traducidos al rioplatense, van en EDICIÓN (nota).
+- Mexicano (tuteo). El CTA no nombra país ni precios. Carteles/stickers de la ref → traducidos al mexicano, van en EDICIÓN (nota).
 - Calle → interior equivalente (regla común). Nunca canas.
 
 ## Encargos extra por pieza

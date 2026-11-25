@@ -1,0 +1,1502 @@
+{
+  "out": "C:/Users/user/Downloads/EMMA-H79-MX-FALTA-GENERAR.pdf",
+  "pie": "EdicionClaude · EMMA · H79-MX · lo que falta generar",
+  "titulo": "EMMA — H79-MX · LO QUE FALTA GENERAR (México)",
+  "subtitulo": "Sólo lo que falta generar para la versión <b>MÉXICO</b>: las <b>imágenes madre</b> con los avatares nuevos, <b>todo el a-roll</b> (Veo 3.1 Lite, 8 s, <b>×2</b>; se bajan las dos tomas) y <b>8 b-roll</b> donde aparece la persona del a-roll (c3 y c5). ad4, ad6 y ad9 no generan nada (sólo la VO de ElevenLabs); el resto del b-roll se reusa de H79.",
+  "resumen": [
+    [
+      "Qué hay acá",
+      "Sólo lo que falta generar para la versión <b>MÉXICO</b>: las <b>imágenes madre</b> con los avatares nuevos, <b>todo el a-roll</b> (Veo 3.1 Lite, 8 s, <b>×2</b>; se bajan las dos tomas) y <b>8 b-roll</b> donde aparece la persona del a-roll (c3 y c5). ad4, ad6 y ad9 no generan nada (sólo la VO de ElevenLabs); el resto del b-roll se reusa de H79."
+    ],
+    [
+      "Adjuntos",
+      "Avatares nuevos: médica <code>m (16).jpeg</code> · auto <code>m (18).png</code> · pareja <code>m (20).jpeg</code> + <code>h (7).png</code> · vocera <code>m.png</code> · pódcast Ana <code>m (60).jpeg</code> y Sofi <code>m (11).jpg</code> · frasco <code>productoEmma.png</code> (todos en <code>Downloads/AVATARS</code>)."
+    ]
+  ],
+  "tablero": {
+    "titulo": "QUÉ FALTA GENERAR (21 imágenes · 71 a-roll ×2 · 8 b-roll)",
+    "cols": [
+      "pieza",
+      "referencia",
+      "formato",
+      "a generar"
+    ],
+    "widths": [
+      55,
+      60,
+      215,
+      140
+    ],
+    "rows": [
+      [
+        "H79-MX · c1",
+        "1316544467060016",
+        "Entrevista a médica que puntúa",
+        "2 imágenes + 12 a-roll ×2"
+      ],
+      [
+        "H79-MX · c2",
+        "1869709217338175",
+        "Selfie en el auto + b-roll",
+        "1 imagen + 10 a-roll ×2"
+      ],
+      [
+        "H79-MX · c3",
+        "2306815480144603",
+        "Testimonio de pareja",
+        "1 imagen + 7 a-roll ×2 + 3 b-roll"
+      ],
+      [
+        "H79-MX · c4",
+        "3161639687376451",
+        "Pizarrón, sólo manos",
+        "nada (sólo VO ElevenLabs)"
+      ],
+      [
+        "H79-MX · c5",
+        "4387458088184818",
+        "Vocera + 3D por dentro",
+        "1 imagen + 12 a-roll ×2 + 5 b-roll"
+      ],
+      [
+        "H79-MX · c6",
+        "glov1",
+        "Voz en off sobre montaje UGC + 3D",
+        "nada (sólo VO ElevenLabs)"
+      ],
+      [
+        "H79-MX · c7",
+        "glov2",
+        "Animación 3D: personajes que hablan",
+        "14 imágenes + 14 a-roll ×2"
+      ],
+      [
+        "H79-MX · c8",
+        "ref-aqo1l",
+        "Falso pódcast de dos amigas",
+        "2 imágenes + 16 a-roll ×2"
+      ],
+      [
+        "H79-MX · c9",
+        "ref-aqp2",
+        "Línea de tiempo con voz en off + 3D",
+        "nada (sólo VO ElevenLabs)"
+      ]
+    ]
+  },
+  "lectura": [
+    [
+      "Qué es un bloque",
+      "Un bloque = <b>un clip de Veo de 8 s</b> con la voz. El relleno (en rojo) va pegado al final del audioline y se corta en edición."
+    ],
+    [
+      "Qué es un clip",
+      "Un clip = un plano de la referencia: prompt de imagen (Nanobanana) + prompt de Veo, MUDO. «DEL BANCO» no se genera."
+    ]
+  ],
+  "videos": [
+    {
+      "n": "H79-MX · c1",
+      "archivo": "1 · de 1316544467060016 — Doctora puntúa del 1 al 10 · NIVEL SOLUCIÓN (Entrevista a médica)",
+      "meta": "Referencia <b>1316544467060016</b> · Solución.",
+      "veredicto_badge": "12 CLIPS",
+      "secciones": [
+        {
+          "t": "REFERENCIA",
+          "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/1316544467060016.jpg",
+          "img_w": 44,
+          "img_cap": "1316544467060016 @ 33,0 s · persona habla a cámara · sentado · frente · mujer (plano 8, 31,0-35,0 s): es nuestro a-roll."
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICA",
+          "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, médica mexicana de 52 años, guardapolvo blanco, sentada en su consultorio luminoso con biblioteca detrás, plano medio, mira a cámara, asiente con media sonrisa, serena. no text.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc1 Medica MADRE",
+            "adjuntos": [
+              "m (16).jpeg"
+            ]
+          },
+          "texto": "<i>adjuntá: <code>m (16).jpeg</code></i> → renombrar «H79-MXc1 Medica MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — MEDICAFRASCO · derivada",
+          "cita": "Sobre «Medica»: ahora sostiene con la mano derecha, a la altura del pecho, el frasco blanco de cápsulas Emma de la segunda foto adjunta, con la etiqueta hacia cámara; mismo consultorio, misma luz, todo lo demás igual. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "flow": {
+            "copia_de": "H79-MXc1 Medica MADRE",
+            "renombrar": "H79-MXc1 MedicaFrasco",
+            "adjuntos": []
+          },
+          "texto": "<i>copia de «H79-MXc1 Medica MADRE»</i> → renombrar «H79-MXc1 MedicaFrasco»"
+        },
+        {
+          "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
+          "tabla": {
+            "cols": [
+              "#",
+              "lo dice",
+              "etiqueta",
+              "duración",
+              "imagen"
+            ],
+            "widths": [
+              22,
+              90,
+              190,
+              80,
+              112
+            ],
+            "rows": [
+              [
+                "1",
+                "Medica",
+                "HOOK",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "2",
+                "Medica",
+                "DOLOR 1/4",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "3",
+                "Medica",
+                "DOLOR 2/4",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "4",
+                "Medica",
+                "DOLOR 3/4",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "5",
+                "Medica",
+                "DOLOR 4/4",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "6",
+                "Medica",
+                "SEMILLA DE CONSECUENCIA 1/3",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "7",
+                "Medica",
+                "SEMILLA DE CONSECUENCIA 2/3",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "8",
+                "Medica",
+                "SEMILLA DE CONSECUENCIA 3/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Medica"
+              ],
+              [
+                "9",
+                "Medica",
+                "PRODUCTO 1/2",
+                "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>118 fonemas</font>",
+                "MedicaFrasco"
+              ],
+              [
+                "10",
+                "Medica",
+                "PRODUCTO 2/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "MedicaFrasco"
+              ],
+              [
+                "11",
+                "Medica",
+                "PRUEBA SOCIAL",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "MedicaFrasco"
+              ],
+              [
+                "12",
+                "Medica",
+                "OFERTA",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+                "MedicaFrasco"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+          "tabla": {
+            "cols": [
+              "#",
+              "bloque completo"
+            ],
+            "widths": [
+              34,
+              460
+            ],
+            "rows": [
+              [
+                "1<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 35 años(no-lipsync) DICE: \"Doctora, le nombro lo que toman las mujeres para la panza inflada y usted lo califica del uno al diez.\" mujer mexicana de 52 años(perfect lipsync): \"Va, te adelanto que casi ninguno funciona.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 35 NO-TALKING NO-LIPSYNC just desde 'Doctora, le' hasta 'diez.'. FEMALE 52 TALKING just desde 'Va, te' hasta 'funciona.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/4</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 35 años(no-lipsync): \"El té de manzanilla.\" mujer mexicana de 52 años(perfect lipsync): \"Un dos. Te calma la panza un rato y ya. Es un parche. Se pasa el efecto y vuelves a estar inflada. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 35 NO-TALKING NO-LIPSYNC just desde 'El té' hasta 'manzanilla.'. FEMALE 52 TALKING just desde 'Un dos.' hasta 'inflada.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/4</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 35 años(no-lipsync): \"Los laxantes de farmacia.\" mujer mexicana de 52 años(perfect lipsync): \"Un uno. Ni te ayudan de verdad. Eso te vacía a la fuerza, no te ordena la digestión. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 35 NO-TALKING NO-LIPSYNC just desde 'Los laxantes' hasta 'farmacia.'. FEMALE 52 TALKING just desde 'Un uno.' hasta 'digestión.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 3/4</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 52 años(perfect lipsync): \"Te lo venden para todo y no es para esto.\" mujer mexicana de 35 años(no-lipsync): \"¿Y los probióticos que venden por internet?\" mujer mexicana de 52 años(perfect lipsync): \"Un tres. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 52 TALKING just desde 'Te lo' hasta 'esto.'. FEMALE 35 NO-TALKING NO-LIPSYNC just desde '¿Y los' hasta 'internet?'. FEMALE 52 TALKING just desde 'Un tres.' hasta 'tres.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "5<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>DOLOR 4/4</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: \"A: Ahí la idea sirve, las bacterias buenas importan, pero te traen bacterias y no les dan de comer a las tuyas. Es un concepto correcto mal aplicado.\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "6<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/3</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 35 años(no-lipsync): \"¿Y entonces qué sirve?\" mujer mexicana de 52 años(perfect lipsync): \"Escúchame, desinflarte es que tu digestión avance en vez de quedarse atorada, nada más. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 35 NO-TALKING NO-LIPSYNC just desde '¿Y entonces' hasta 'sirve?'. FEMALE 52 TALKING just desde 'Escúchame, desinflarte' hasta 'más.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "7<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/3</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 52 años(perfect lipsync): \"Y cuando la flora de tu intestino se desequilibra, lo que comes se queda ahí y fermenta.\" mujer mexicana de 35 años(no-lipsync): \"Claro, entiendo. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Neta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 52 TALKING just desde 'Y cuando' hasta 'fermenta.'. FEMALE 35 NO-TALKING NO-LIPSYNC just desde 'Claro, entiendo.' hasta 'entiendo.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 3/3</font>",
+                "[UGC, FEMALE, 52, MEXICAN.]<br/>Audioline: mujer mexicana de 52 años(perfect lipsync): \"Por más sano que comas, si tu flora no está en equilibrio, no pasa nada.\" mujer mexicana de 35 años(no-lipsync): \"¿Y hay alguno que lo haga bien?\" mujer mexicana de 52 años(perfect lipsync): \"Uno solo, y le pongo un diez. Emma. <font color='#D32F2F'><b>Es un punto clave.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 52 TALKING just desde 'Por más' hasta 'nada.'. FEMALE 35 NO-TALKING NO-LIPSYNC just desde '¿Y hay' hasta 'bien?'. FEMALE 52 TALKING just desde 'Uno solo,' hasta 'Emma.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "9<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+                "[UGC, FEMALE, 52, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"A: Porque tiene seis ingredientes que trabajan juntos. La raíz de achicoria es fibra prebiótica, que alimenta a las bacterias buenas de tu intestino.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+                "[UGC, FEMALE, 52, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: mujer mexicana de 35 años(no-lipsync): \"¿Y qué más tiene?\" mujer mexicana de 52 años(perfect lipsync): \"El anís estrellado ayuda a aliviar los gases. Y la berberina apoya el equilibrio de tu digestión. <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 35 NO-TALKING NO-LIPSYNC just desde '¿Y qué' hasta 'tiene?'. FEMALE 52 TALKING just desde 'El anís' hasta 'digestión.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "11<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+                "[UGC, FEMALE, 52, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: mujer mexicana de 35 años(no-lipsync): \"¿Qué pasa a la semana?\" mujer mexicana de 52 años(perfect lipsync): \"A la semana ya te sientes más ligera.\" mujer mexicana de 35 años(no-lipsync): \"¿Y después?\" mujer mexicana de 52 años(perfect lipsync): \"A las dos semanas comes y no te inflas como antes. <font color='#D32F2F'><b>Es importante que lo sepas.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. FEMALE 35 NO-TALKING NO-LIPSYNC just desde '¿Qué pasa' hasta 'semana?'. FEMALE 52 TALKING just desde 'A la' hasta 'ligera.'. FEMALE 35 NO-TALKING NO-LIPSYNC just desde '¿Y después?' hasta 'después?'. FEMALE 52 TALKING just desde 'A las' hasta 'antes.'. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada. FEMALE 35 NO-LIPSYNC"
+              ],
+              [
+                "12<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+                "[UGC, FEMALE, 52, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"A: Al mes ya vas al baño con regularidad. Diez de diez. En el link está al dos por uno, con envío gratis a todo México. Sesenta días de garantía. <font color='#D32F2F'><b>Neta.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "RELLENO",
+          "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+        }
+      ]
+    },
+    {
+      "n": "H79-MX · c2",
+      "archivo": "2 · de 1869709217338175 — Apretá tu panza en el auto · NIVEL PROBLEMA (Selfie en el auto + b-roll)",
+      "meta": "Referencia <b>1869709217338175</b> · Problema.",
+      "veredicto_badge": "10 CLIPS",
+      "secciones": [
+        {
+          "t": "REFERENCIA",
+          "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/1869709217338175.jpg",
+          "img_w": 44,
+          "img_cap": "1869709217338175 @ 9,4 s · persona habla a cámara · sentado · frente · mujer (plano 4, 6,8-12,1 s): es nuestro a-roll."
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — AUTOSELFIE",
+          "cita": "ugc, iphone selfie shot. MISMA mujer de la foto adjunta, mexicana de 31 años, sentada al volante de un auto estacionado en una cochera, buzo gris, brazo estirado, mira a cámara, seria y cómplice. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. no text.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc2 AutoSelfie MADRE",
+            "adjuntos": [
+              "m (18).png"
+            ]
+          },
+          "texto": "<i>adjuntá: <code>m (18).png</code></i> → renombrar «H79-MXc2 AutoSelfie MADRE»"
+        },
+        {
+          "t": "ÍNDICE DE BLOQUES DE GUIÓN · 10 clips",
+          "tabla": {
+            "cols": [
+              "#",
+              "lo dice",
+              "etiqueta",
+              "duración",
+              "imagen"
+            ],
+            "widths": [
+              22,
+              90,
+              190,
+              80,
+              112
+            ],
+            "rows": [
+              [
+                "1",
+                "AutoSelfie",
+                "HOOK",
+                "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>118 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "2",
+                "AutoSelfie",
+                "DOLOR 1/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "3",
+                "AutoSelfie",
+                "DOLOR 2/3",
+                "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "4",
+                "AutoSelfie",
+                "SEMILLA DE CONSECUENCIA 1/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "5",
+                "AutoSelfie",
+                "SEMILLA DE CONSECUENCIA 2/2",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "6",
+                "AutoSelfie",
+                "DOLOR 3/3",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "7",
+                "AutoSelfie",
+                "PRODUCTO 1/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "8",
+                "AutoSelfie",
+                "PRODUCTO 2/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "9",
+                "AutoSelfie",
+                "PRUEBA SOCIAL",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "AutoSelfie"
+              ],
+              [
+                "10",
+                "AutoSelfie",
+                "OFERTA",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "AutoSelfie"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+          "tabla": {
+            "cols": [
+              "#",
+              "bloque completo"
+            ],
+            "widths": [
+              34,
+              460
+            ],
+            "rows": [
+              [
+                "1<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Aprieta tu panza a la altura del ombligo ahora mismo, fuerte. Si la sientes dura y tirante, como si estuviera llena de aire y no cediera, eso no es grasa.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/3</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Es tu digestión atorada. Es lo que comiste, que se quedó ahí adentro en vez de avanzar, y ahora te tiene inflada todo el día. <font color='#D32F2F'><b>Escucha bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "3<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>DOLOR 2/3</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Si la panza no baja aunque comas sano, si en la tarde ya te tienes que desabrochar el pantalón, no es por la edad. Es tu flora intestinal desequilibrada.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Tu intestino tiene un trabajo: mover lo que comes y sacar lo que no sirve. Pero cuando las bacterias buenas no alcanzan, todo va más lento. <font color='#D32F2F'><b>Neta.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "5<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y lo que comes fermenta, por poco que comas. Por eso la panza no baja. Por eso te inflas después de cada comida. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "6<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 3/3</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Por eso no vas al baño como deberías. El té, los laxantes, dejar las harinas. Te alivian un rato, pero nunca arreglan por qué tu digestión se atora.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/2</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Emma usa seis ingredientes: berberina, anís estrellado, raíz de regaliz, quercetina, raíz de achicoria y resveratrol. <font color='#D32F2F'><b>Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/2</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Son cápsulas que sumas a tu día a día, sin cambiar nada más. Y las mujeres cuentan que a la semana ya se sienten más ligeras. <font color='#D32F2F'><b>Piénsalo un segundo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "9<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Que después de comer ya no se inflan como antes y que la ropa les queda más cómoda, sin cambiar nada más. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber. Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ],
+              [
+                "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+                "[UGC SELFIE SHOT, FEMALE, 31, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el teléfono con el brazo estirado (selfie); su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Toca el link de abajo. Ahora está al dos por uno, te llega a cualquier parte de México y tiene sesenta días de garantía. <font color='#D32F2F'><b>Es importante que lo sepas.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. siempre handheld camera. audio sin microfono, voz no aislada."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "RELLENO",
+          "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+        }
+      ]
+    },
+    {
+      "n": "H79-MX · c3",
+      "archivo": "3 · de 2306815480144603 — La pareja: lo terminó tomando él · NIVEL SOLUCIÓN (Testimonio de pareja)",
+      "meta": "Referencia <b>2306815480144603</b> · Solución.",
+      "veredicto_badge": "7 CLIPS",
+      "secciones": [
+        {
+          "t": "REFERENCIA",
+          "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/2306815480144603.jpg",
+          "img_w": 44,
+          "img_cap": "2306815480144603 @ 2,1 s · persona habla a cámara · de pie · frente · hombre (plano 1 de 17)."
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — PAREJACOCINA",
+          "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 44 años, de pie en su cocina con el frasco blanco de cápsulas Emma, mira a cámara y habla; su pareja (segunda foto) la abraza, sonríe, no habla. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc3 ParejaCocina MADRE",
+            "adjuntos": [
+              "m (20).jpeg"
+            ]
+          },
+          "texto": "<i>adjuntá: <code>m (20).jpeg</code></i> → renombrar «H79-MXc3 ParejaCocina MADRE»"
+        },
+        {
+          "t": "ÍNDICE DE BLOQUES DE GUIÓN · 7 clips",
+          "tabla": {
+            "cols": [
+              "#",
+              "lo dice",
+              "etiqueta",
+              "duración",
+              "imagen"
+            ],
+            "widths": [
+              22,
+              90,
+              190,
+              80,
+              112
+            ],
+            "rows": [
+              [
+                "1",
+                "ParejaCocina",
+                "HOOK",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "ParejaCocina"
+              ],
+              [
+                "2",
+                "ParejaCocina",
+                "DOLOR",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "ParejaCocina"
+              ],
+              [
+                "3",
+                "ParejaCocina",
+                "PRODUCTO 1/3",
+                "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>",
+                "ParejaCocina"
+              ],
+              [
+                "4",
+                "ParejaCocina",
+                "PRODUCTO 2/3",
+                "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>",
+                "ParejaCocina"
+              ],
+              [
+                "5",
+                "ParejaCocina",
+                "PRODUCTO 3/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "ParejaCocina"
+              ],
+              [
+                "6",
+                "ParejaCocina",
+                "PRUEBA SOCIAL + OFERTA",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "ParejaCocina"
+              ],
+              [
+                "7",
+                "ParejaCocina",
+                "OFERTA",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "ParejaCocina"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+          "tabla": {
+            "cols": [
+              "#",
+              "bloque completo"
+            ],
+            "widths": [
+              34,
+              460
+            ],
+            "rows": [
+              [
+                "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Compré Emma al dos por uno porque quería deshinchar la panza. Y cuando él vio mi cambio, lo empezó a tomar también. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Esto nos cambió hasta la relación. Yo era la típica que pensaba que esto era puro cuento. Ya había probado de todo. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "3<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/3</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"A la semana empecé a notar la panza menos inflada y me sentía más ligera después de comer. Cuando él vio el cambio, me preguntó qué estaba tomando.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "4<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/3</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Le mostré los ingredientes: raíz de achicoria, regaliz, anís estrellado, berberina. Y entendió que no era cosa de mujeres. Empezó a tomarlo también.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/3</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Son seis ingredientes que trabajan juntos, cada uno para algo distinto: los gases, la flora, el estómago, el tránsito. <font color='#D32F2F'><b>Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL + OFERTA</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Por eso vamos por el tercer paquete y no lo soltamos. Si entras con el link de aquí abajo, no arriesgas nada. Sesenta días de garantía. <font color='#D32F2F'><b>Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+                "[UGC, FEMALE, 44, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto: no hay objetos en las manos de él ni nada más. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y si no notas el cambio, te regresan tu dinero. Dos por uno, envío gratis a todo México, no lo dejes pasar. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "RELLENO",
+          "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+        },
+        {
+          "t": "B-ROLL A GENERAR · 3 (con la persona del a-roll)",
+          "tabla": {
+            "cols": [
+              "plano",
+              "prompts"
+            ],
+            "widths": [
+              110,
+              384
+            ],
+            "rows": [
+              [
+                "<b>c3-P02-PAREJA-SILLON</b><br/>los dos en el sillón, ella con el frasco en la falda, se miran sonriendo<br/><font size=6 color='#888888'>ACTING · entra en [HOOK]</font>",
+                "<i>adjuntá: <code>m (20).jpeg</code> + <code>h (7).png</code> + <code>productoEmma.png</code></i> → renombrar «H79-MXc3 B1»<br/><b>Nanobanana:</b> ugc, iphone shot. Mujer mexicana de 44 años y hombre mexicano de 46 años sentados en el sillón del living, de la cintura para arriba, ella con el frasco blanco de cápsulas Emma sobre la falda, mirándose entre sí, sonrientes.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) sostiene el frasco blanco de cápsulas Emma sobre la falda, etiqueta hacia un costado; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no objetos en las manos de él and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She looks at him and smiles; he turns toward her, warm and relaxed. No dialogue.<br/><i>2306815480144603 plano 2 · 4,2-7,2 s · pantalla completa · VIDEO. OTRO ESPACIO (no es la cocina del a-roll: la ref lo filma en un sillón con fondo desenfocado). Función en la ref: el momento en que él ve el cambio de ella («cuando él vio mi cambio lo…») → acá: la misma frase del HOOK («cuando él vio mi cambio, lo empezó a tomar también»): los dos juntos, el frasco entre ambos, él mirándola a ella. = LA MISMA PAREJA DEL A-ROLL (ella m (20).jpeg, él h (7).png), misma ropa que en la cocina: ella remera blanca, él camisa azul. El prompt no repite rasgos de cara: los da la foto. Entra sobre la voz de ella, sin lip-sync.</i>"
+              ],
+              [
+                "<b>c3-P05-ESPEJO-LIVING</b><br/>ella de pie frente al espejo de cuerpo entero del living, sonriente y segura<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/3]</font>",
+                "<i>adjuntá: <code>m (20).jpeg</code></i> → renombrar «H79-MXc3 B2»<br/><b>Nanobanana:</b> ugc, iphone shot. Mujer mexicana de 44 años de pie en el living frente a un espejo de cuerpo entero de marco de madera, suéter tejido claro y jean, brazos a los costados; mira a cámara, sonriente y segura.<br/><b>Veo:</b> Handheld shot. She smooths her sweater, steps a little closer to the mirror and smiles. No dialogue.<br/><i>2306815480144603 plano 5 · 13,3-15,3 s · pantalla completa · VIDEO. Función en la ref: la mujer se ve distinta frente al espejo a las dos semanas («a las dos semanas empecé a notar…») → acá: «A la semana empecé a notar…» (PRODUCTO 1/3): ella de pie ante el espejo, de cuerpo entero, sonriendo, el mismo tipo de plano frontal. = MISMA PERSONA DEL A-ROLL (cambia de ropa: otro día; la ref también). Entra con la voz sobre ella.</i>"
+              ],
+              [
+                "<b>c3-P07-DESPERTAR-LIVIANA</b><br/>ella se despierta y se estira en la cama, liviana y descansada<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/3]</font>",
+                "<i>adjuntá: <code>m (20).jpeg</code></i> → renombrar «H79-MXc3 B4»<br/><b>Nanobanana:</b> ugc, iphone shot. Mujer mexicana de 44 años acostada boca arriba en la cama de su dormitorio con pijama gris, recién despierta, los brazos todavía junto al cuerpo; no mira a cámara, tranquila y aliviada. no text.<br/><b>Veo:</b> Handheld shot. She stretches both arms above her head, eyes closed, smiling with relief. No dialogue.<br/><i>2306815480144603 plano 7 · 17,3-18,8 s · pantalla completa · VIDEO. Función en la ref: el resultado se siente en el cuerpo («y más energía en el día»: se despierta estirándose, contenta) → acá: «me sentía más liviana después de comer» (PRODUCTO 1/3): la misma escena de bienestar, ella liviana y descansada, sin pesadez en la panza. = MISMA PERSONA DEL A-ROLL (la ref usa otra mujer: acá es ella porque cuenta SU cambio).</i>"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "n": "H79-MX · c5",
+      "archivo": "5 · de 4387458088184818 — Qué pasa adentro desde la primera cápsula · NIVEL SOLUCIÓN (Vocera + 3D)",
+      "meta": "Referencia <b>4387458088184818</b> · Solución.",
+      "veredicto_badge": "12 CLIPS",
+      "secciones": [
+        {
+          "t": "REFERENCIA",
+          "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/4387458088184818.jpg",
+          "img_w": 44,
+          "img_cap": "4387458088184818 @ 6,7 s · persona habla a cámara · sentado · frente · mujer (plano 2, 4,3-9,0 s): es nuestro a-roll."
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — VOCERALIVING",
+          "cita": "ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sweater crema, sentada en el sillón del living luminoso con ventanal y plantas, plano medio, sostiene el frasco blanco de cápsulas Emma, mira a cámara, segura. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc5 VoceraLiving MADRE",
+            "adjuntos": [
+              "m.png"
+            ]
+          },
+          "texto": "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 VoceraLiving MADRE»"
+        },
+        {
+          "t": "ÍNDICE DE BLOQUES DE GUIÓN · 12 clips",
+          "tabla": {
+            "cols": [
+              "#",
+              "lo dice",
+              "etiqueta",
+              "duración",
+              "imagen"
+            ],
+            "widths": [
+              22,
+              90,
+              190,
+              80,
+              112
+            ],
+            "rows": [
+              [
+                "1",
+                "VoceraLiving",
+                "HOOK",
+                "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "2",
+                "VoceraLiving",
+                "PRODUCTO 1/6",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "3",
+                "VoceraLiving",
+                "PRODUCTO 2/6",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "4",
+                "VoceraLiving",
+                "PRODUCTO 3/6",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "5",
+                "VoceraLiving",
+                "PRODUCTO 4/6",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "6",
+                "VoceraLiving",
+                "PRODUCTO 5/6",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "7",
+                "VoceraLiving",
+                "PRODUCTO 6/6",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "8",
+                "VoceraLiving",
+                "PRUEBA SOCIAL 1/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "9",
+                "VoceraLiving",
+                "PRUEBA SOCIAL 2/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "10",
+                "VoceraLiving",
+                "PRUEBA SOCIAL 3/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "11",
+                "VoceraLiving",
+                "OFERTA 1/2",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "VoceraLiving"
+              ],
+              [
+                "12",
+                "VoceraLiving",
+                "OFERTA 2/2",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "VoceraLiving"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+          "tabla": {
+            "cols": [
+              "#",
+              "bloque completo"
+            ],
+            "widths": [
+              34,
+              460
+            ],
+            "rows": [
+              [
+                "1<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"La mayoría de las mujeres no saben lo rápido que Emma empieza a desinflar la panza. Esto es lo que pasa adentro de tu cuerpo en las primeras semanas.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "2<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/6</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Con tu primera toma, tu cuerpo recibe seis ingredientes que trabajan juntos, todos de origen natural. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "3<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/6</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Primero, la achicoria: una fibra que llega entera a tu intestino y nutre a tu flora, en vez de pasar de largo. <font color='#D32F2F'><b>Es una de esas cosas que conviene saber.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/6</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Así que de verdad entra en tu sistema y se pone a trabajar. En los primeros días, el anís estrellado te echa la mano con los gases. <font color='#D32F2F'><b>Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 4/6</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y la berberina mantiene pareja tu digestión, justo lo que se desordena cuando comes con prisas o con estrés. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 5/6</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"A medida que tu flora vuelve al equilibrio, lo que comes avanza en vez de quedarse fermentando. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "7<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 6/6</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y el regaliz cuida la mucosa de tu estómago. A la semana es cuando las mujeres notan los primeros cambios. <font color='#D32F2F'><b>Es algo que casi nadie te explica.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/3</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Se sienten más ligeras después de comer y la panza amanece más plana. La pesadez de la tarde se va. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Sin rodeos.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/3</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y ya no le tienen miedo a la cena, porque su digestión por fin volvió a fluir. Ese es el poder de seis ingredientes juntos, apuntando a la causa.\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "10<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 3/3</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Nueve de cada diez cuentan que se sienten más ligeras después de comer, y ya la eligieron cuarenta y cinco mil mujeres, y siguen sumando. <font color='#D32F2F'><b>Neta.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "11<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>OFERTA 1/2</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Pero apúrate, porque cada vez que se corre la voz, se agota rápido. Si todavía ves el botón de abajo, Emma está en stock, y con la promo dos por uno. <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "12<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>OFERTA 2/2</font>",
+                "[UGC, FEMALE, 50, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Seguramente no por mucho tiempo. Toca abajo y pruébala con sesenta días de garantía. Llega a todo México. <font color='#D32F2F'><b>Lo repito porque importa mucho. Es así.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "RELLENO",
+          "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+        },
+        {
+          "t": "B-ROLL A GENERAR · 5 (con la persona del a-roll)",
+          "tabla": {
+            "cols": [
+              "plano",
+              "prompts"
+            ],
+            "widths": [
+              110,
+              384
+            ],
+            "rows": [
+              [
+                "<b>c5-P03-TOMA-CAPSULA</b><br/>Insert: la vocera toma la cápsula con agua<br/><font size=6 color='#888888'>ACTING · entra en [PRODUCTO 1/6]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
+                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B3»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada en un living luminoso con ventanal y plantas, sweater crema, vaso de agua y una cápsula en las manos, mira a cámara, sonriente. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) cápsula blanca entre los dedos; the left hand (frame right) vaso de agua. These are the only two objects: there is no frasco and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She raises the glass and takes the capsule with a sip of water. No dialogue.<br/><i>4387458088184818 plano 3 · 9,0-13,0 s · INSERT sobre el a-roll (la voz sigue de fondo) · VIDEO. Función en la ref: la primera dosis, ella toma/sostiene el producto con una taza → acá: la primera toma de Emma (una cápsula con agua; la cápsula SÍ entra a la boca; el frasco no entra en cuadro). = MISMA PERSONA DEL A-ROLL (misma ropa y living). Detector: E1 (living). Guía exacta del plano: _broll-4387/p03-insert-vocera-taza-sachet.mp4.</i>"
+              ],
+              [
+                "<b>c5-P16-PANTALON</b><br/>La vocera nota el pantalón flojo<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 1/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
+                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B10»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, de pie en el vestidor del dormitorio, plano medio, sosteniendo con las dos manos la cintura floja del jean, mira hacia abajo, sorprendida. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tira de la cintura del jean; the left hand (frame right) tira de la cintura del jean. These are the only two objects: there is no frasco, cápsulas and nothing else. Each one stays in ITS hand the whole clip: nothing is dropped, switches hands, is set down or floats. She pulls the loose waistband away from her belly, amazed. No dialogue.<br/><i>4387458088184818 plano 16 · 56,3-58,6 s · pantalla completa · VIDEO. Función en la ref: resultado visible a las tres semanas, el pantalón que queda flojo → acá: «la panza amanece más chata». = MISMA PERSONA DEL A-ROLL (distinta ropa, como en la ref). OTRO ESPACIO (el detector lo junta con P20 como E2: mirando, P16 es el vestidor y P20 el living). Guía exacta del plano: _broll-4387/p16-vocera-jeans-flojos.mp4. NOTA DE EDICIÓN: cartel «in the morning,» traducido.</i>"
+              ],
+              [
+                "<b>c5-P18-PLATO</b><br/>La vocera aparta el plato pesado<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que el a-roll</b></font>",
+                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B11»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 50 años, sentada a la mesa de la cocina frente a un plato de milanesas con papas fritas, mira el plato, no mira a cámara, tranquila. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) aparta el plato; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She slides the heavy plate away with one hand and smiles calmly. No dialogue.<br/><i>4387458088184818 plano 18 · 62,0-64,8 s · pantalla completa · VIDEO. Función en la ref: la tentación a la mesa (docena de donas) que ya no la domina → acá: «ya no le tienen miedo a la cena» (plato pesado que aparta sin miedo). = MISMA PERSONA DEL A-ROLL. Detector: sin espacio (cocina propia). Guía exacta del plano (mesa en primer plano, ella detrás): _broll-4387/p18-vocera-dona-mira.mp4. NOTA DE EDICIÓN: cartel «quietly drop off» traducido.</i>"
+              ],
+              [
+                "<b>c5-P20-ANTES-VOCERA</b><br/>Split resultado: antes, la vocera de perfil<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA: vuelve en «c5-P20b-DESPUES-VOCERA»</b></font>",
+                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B12»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, encorvada, una mano sobre la panza hinchada, mira al piso, agobiada. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) apoyada sobre la panza; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She presses her belly gently and sighs, still in profile. No dialogue.<br/><i>4387458088184818 plano 20 · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad izquierda = ANTES) · VIDEO. Función en la ref: la vocera misma, antes/después de perfil, cierre del resultado («el poder de los ingredientes juntos») → acá: «tu digestión volvió a fluir» (la misma vocera, panza inflada ↔ chata). = MISMA PERSONA DEL A-ROLL. OTRO ESPACIO (el detector lo mete en E2 con P16; mirando es el living del a-roll). Se diferencia del hook (P01): otra mujer, otro lugar, ropa negra, mano en la panza. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4. NOTA DE EDICIÓN: cartel «of berberine» traducido.</i>"
+              ],
+              [
+                "<b>c5-P20b-DESPUES-VOCERA</b><br/>Split resultado: después, la vocera de perfil<br/><font size=6 color='#888888'>ACTING · entra en [PRUEBA SOCIAL 2/3]</font><br/><font size=7 color='#E65100'><b>■ MISMA PERSONA que «c5-P20-ANTES-VOCERA»</b></font>",
+                "<i>adjuntá: <code>m.png</code></i> → renombrar «H79-MXc5 B13»<br/><b>Nanobanana:</b> ugc, iphone shot. MISMA mujer de la foto adjunta, de pie de perfil en el living, plano medio, ropa deportiva negra, erguida, panza chata, una mano sobre el pelo, mira al frente, sonrisa amplia. no text.<br/><b>Veo:</b> Handheld shot. HANDS, from the first to the last frame, never changing: the right hand (frame left) tocando el pelo; the left hand (frame right) stays empty, holding nothing. This is the only object: there is no frasco, cápsulas and nothing else. It stays in ITS hand the whole clip: it is never dropped, never switches hands, is never set down and never floats. She lifts her chin proudly and smooths her hair, still in profile. No dialogue.<br/><i>4387458088184818 plano 20 (2.º clip) · 66,8-69,2 s · pantalla completa SPLIT vertical (mitad derecha = DESPUÉS) · VIDEO. Función en la ref: el «después» de la vocera → acá: panza chata, orgullo tranquilo. = MISMA PERSONA DEL A-ROLL y misma ropa que P20. OTRO ESPACIO (ver P20). NOTA DE EDICIÓN: se pega a la derecha de c5-P20-ANTES-VOCERA. Guía exacta del plano: _broll-4387/p20-split-vocera-perfil.mp4.</i>"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "n": "H79-MX · c7",
+      "archivo": "7 · de glov2 — La hinchazón habla · ANIMADO (3D estilo Pixar, personajes que hablan)",
+      "meta": "Referencia <b>glov2</b> · Solución.",
+      "veredicto_badge": "14 CLIPS",
+      "secciones": [
+        {
+          "t": "REFERENCIA",
+          "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/glov2.jpg",
+          "img_w": 44,
+          "img_cap": "glov2 @ 1,2 s · render_3d full · frente (plano 1 de 12)."
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — HINCHAZON",
+          "cita": "Render 3d: personaje animado estilo Pixar, una burbuja de gas verdosa con cara de villano, sonrisa pícara y bracitos cruzados, flotando en un intestino rosado, luz cálida, de frente, mira a cámara. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Hinchazon MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Hinchazon MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — TEMANZANILLA",
+          "cita": "Render 3d: personaje animado estilo Pixar, una taza de té de manzanilla con cara amable y culpable y bracitos, apoyada sobre un pliegue rosado de un intestino, luz cálida, de frente, mira a cámara. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 TeManzanilla MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 TeManzanilla MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — LAXANTE",
+          "cita": "Render 3d: personaje animado estilo Pixar, un blíster de pastillas laxantes con cara apurada y nerviosa, ojos grandes y bracitos, parado sobre un pliegue rosado de un intestino, luz cálida tenue, de frente, mira a cámara. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Laxante MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Laxante MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — PROBIOTICO",
+          "cita": "Render 3d: personaje animado estilo Pixar, un frasco genérico de probiótico con cara despistada y bracitos abiertos, flotando entre bacterias de colores en un intestino, luz cálida, de frente, mira a cámara. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Probiotico MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Probiotico MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — AGUALIMON",
+          "cita": "Render 3d: personaje animado estilo Pixar, un vaso de agua con rodaja de limón, cara presumida y bracitos, apoyado sobre un pliegue rosado de un intestino, luz cálida, de frente, mira a cámara. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 AguaLimon MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 AguaLimon MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — ACHICORIA",
+          "cita": "Render 3d: personaje animado estilo Pixar, una raíz de achicoria con hojitas, cara amable y bracitos, de pie entre bacterias buenas felices en un intestino, luz dorada, de frente, mira a cámara, sonriente. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Achicoria MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Achicoria MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — ANIS",
+          "cita": "Render 3d: personaje animado estilo Pixar, una estrella de anís con cara sabia, bigote y bracitos, flotando en un intestino entre burbujas de gas que se deshacen, luz dorada, de frente, mira a cámara, sonriente. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Anis MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Anis MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — REGALIZ",
+          "cita": "Render 3d: personaje animado estilo Pixar, una raíz de regaliz con cara tranquila y anteojitos, ojos grandes y bracitos, recostada sobre la pared rosada de un estómago, luz dorada cálida, de frente, mira a cámara, serena. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Regaliz MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Regaliz MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — BERBERINA",
+          "cita": "Render 3d: personaje animado estilo Pixar, una ramita de agracejo con bayas rojas y cara decidida, ojos grandes y bracitos, de pie dentro de un intestino, luz dorada cálida, de frente, mira a cámara, segura. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Berberina MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Berberina MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — QUERCETINARESVERATROL",
+          "cita": "Render 3d: personajes animados estilo Pixar, una cebolla morada y un racimo de uvas con caras simpáticas, de pie y abrazados en un intestino, plano medio, luz dorada, mirando a cámara, sonrientes; habla la cebolla. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 QuercetinaResveratrol MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 QuercetinaResveratrol MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — EMMA",
+          "cita": "Render 3d: personaje animado estilo Pixar, el frasco blanco de cápsulas Emma con cara alegre y bracitos, de pie en un intestino sano, luz dorada, de frente, mira a cámara, sonriente. La etiqueta, tal cual la foto adjunta. perfect lipsync. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc7 Emma MADRE",
+            "adjuntos": []
+          },
+          "texto": "<i>adjuntá: nada (sólo texto)</i> → renombrar «H79-MXc7 Emma MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — EMMALINK · derivada ← Emma (cambio MÍNIMO",
+          "cita": "Sobre «Emma»: mismo intestino brillante, misma luz, el frasco igual; ahora señala hacia abajo con un bracito, mira a cámara, entusiasmado. perfect lipsync. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": "H79-MXc7 Emma MADRE",
+            "renombrar": "H79-MXc7 EmmaLink",
+            "adjuntos": []
+          },
+          "texto": "<i>copia de «H79-MXc7 Emma MADRE»</i> → renombrar «H79-MXc7 EmmaLink»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — HINCHAZONINFLA · derivada ← Hinchazon (cambio MÍNIMO",
+          "cita": "Sobre «Hinchazon»: mismo intestino, misma luz, la burbuja igual; ahora más inflada, bracitos abiertos, mira a cámara, burlona. perfect lipsync. no text. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": "H79-MXc7 Hinchazon MADRE",
+            "renombrar": "H79-MXc7 HinchazonInfla",
+            "adjuntos": []
+          },
+          "texto": "<i>copia de «H79-MXc7 Hinchazon MADRE»</i> → renombrar «H79-MXc7 HinchazonInfla»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — EMMAPULGAR · derivada ← Emma (cambio MÍNIMO",
+          "cita": "Sobre «Emma»: mismo intestino brillante, misma luz, el frasco igual; ahora con un bracito hace pulgar arriba, mira a cámara, orgulloso. perfect lipsync. NO BLUR, 9:16.",
+          "flow": {
+            "copia_de": "H79-MXc7 Emma MADRE",
+            "renombrar": "H79-MXc7 EmmaPulgar",
+            "adjuntos": []
+          },
+          "texto": "<i>copia de «H79-MXc7 Emma MADRE»</i> → renombrar «H79-MXc7 EmmaPulgar»"
+        },
+        {
+          "t": "ÍNDICE DE BLOQUES DE GUIÓN · 14 clips",
+          "tabla": {
+            "cols": [
+              "#",
+              "lo dice",
+              "etiqueta",
+              "duración",
+              "imagen"
+            ],
+            "widths": [
+              22,
+              90,
+              190,
+              80,
+              112
+            ],
+            "rows": [
+              [
+                "1",
+                "Hinchazon",
+                "HOOK",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Hinchazon"
+              ],
+              [
+                "2",
+                "Emma",
+                "DOLOR 1/5",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "HinchazonInfla"
+              ],
+              [
+                "3",
+                "TeManzanilla",
+                "DOLOR 2/5",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "TeManzanilla"
+              ],
+              [
+                "4",
+                "Laxante",
+                "DOLOR 3/5",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Laxante"
+              ],
+              [
+                "5",
+                "Probiotico",
+                "DOLOR 4/5",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Probiotico"
+              ],
+              [
+                "6",
+                "AguaLimon",
+                "DOLOR 5/5",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "AguaLimon"
+              ],
+              [
+                "7",
+                "Achicoria",
+                "PRODUCTO 1/5",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "Achicoria"
+              ],
+              [
+                "8",
+                "Anis",
+                "PRODUCTO 2/5",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Anis"
+              ],
+              [
+                "9",
+                "Regaliz",
+                "PRODUCTO 3/5",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "Regaliz"
+              ],
+              [
+                "10",
+                "Berberina",
+                "PRODUCTO 4/5",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+                "Berberina"
+              ],
+              [
+                "11",
+                "QuercetinaResveratrol",
+                "PRODUCTO 5/5",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "QuercetinaResveratrol"
+              ],
+              [
+                "12",
+                "Emma",
+                "PRUEBA SOCIAL 1/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Emma"
+              ],
+              [
+                "13",
+                "Emma",
+                "PRUEBA SOCIAL 2/2",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>115 fonemas</font>",
+                "EmmaPulgar"
+              ],
+              [
+                "14",
+                "Emma",
+                "OFERTA",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "EmmaLink"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+          "tabla": {
+            "cols": [
+              "#",
+              "bloque completo"
+            ],
+            "widths": [
+              34,
+              460
+            ],
+            "rows": [
+              [
+                "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+                "[UGC, MALE, 45, MEXICAN.]<br/>Audioline: \"Soy la hinchazón detrás de tu panza inflada. Hace años que te inflo. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "2<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 1/5</font>",
+                "[UGC, MALE, 45, MEXICAN.]<br/>Audioline: \"Me aseguro de que comas y te infles, de que el pantalón apriete y de que la panza nunca baje. <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/5</font>",
+                "[UGC, FEMALE, 60, MEXICAN.]<br/>Audioline: \"Soy el té de manzanilla. Te calmo la panza un rato, pero no toco lo que en realidad te infla. <font color='#D32F2F'><b>Es algo que casi nadie te explica. Tenlo muy en cuenta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "4<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 3/5</font>",
+                "[UGC, MALE, 40, MEXICAN.]<br/>Audioline: \"Soy el laxante. Te vacío a la fuerza unas horas, mientras la hinchazón vuelve en la próxima comida. <font color='#D32F2F'><b>Eso es lo que quiero que entiendas. Ojo con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 4/5</font>",
+                "[UGC, MALE, 30, MEXICAN.]<br/>Audioline: \"Soy el probiótico común. Traigo bacterias, pero nadie les da de comer y paso de largo. <font color='#D32F2F'><b>Y esto le pasa a muchísima gente. Te lo cuento tal cual es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 5/5</font>",
+                "[UGC, FEMALE, 30, MEXICAN.]<br/>Audioline: \"Soy el agua con limón en ayunas. Me ves en todos lados, pero paso por tu panza y nunca toco la causa. <font color='#D32F2F'><b>Lo repito porque importa mucho. Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "7<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/5</font>",
+                "[UGC, FEMALE, 40, MEXICAN.]<br/>Audioline: \"Soy la raíz de achicoria. Soy fibra prebiótica: les doy de comer a las bacterias buenas que viven en tu panza. <font color='#D32F2F'><b>Y nadie te lo dice así de claro. Neta.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/5</font>",
+                "[UGC, MALE, 55, MEXICAN.]<br/>Audioline: \"Soy el anís estrellado. Ayudo a aliviar los gases para que tu digestión sea más ligera. <font color='#D32F2F'><b>Lo digo con toda tranquilidad. Escucha bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "9<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/5</font>",
+                "[UGC, MALE, 60, MEXICAN.]<br/>Audioline: \"Soy la raíz de regaliz. Cuido por dentro las paredes de tu estómago. <font color='#D32F2F'><b>Esto conviene tenerlo claro. Es algo que se repite muchísimo. Quédate con esto.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "10<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 4/5</font>",
+                "[UGC, FEMALE, 35, MEXICAN.]<br/>Audioline: \"Soy la berberina. Apoyo el equilibrio de tu digestión. <font color='#D32F2F'><b>Mira lo que te estoy diciendo. Es más común de lo que parece. Es importante que lo sepas. Así es.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "11<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRODUCTO 5/5</font>",
+                "[UGC, FEMALE, 30, MEXICAN.]<br/>Audioline: \"Y nosotras somos la quercetina y el resveratrol. Cuidamos tu salud intestinal y a tu cuerpo entero. <font color='#D32F2F'><b>Por eso te lo quiero contar. Es un punto clave.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "12<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/2</font>",
+                "[UGC, FEMALE, 35, MEXICAN.]<br/>Audioline: \"Soy Emma. Los tengo a todos. Nunca más te vas a preguntar por qué se te infla la panza cuando comes. <font color='#D32F2F'><b>Vale la pena que lo escuches. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "13<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/2</font>",
+                "[UGC, FEMALE, 35, MEXICAN.]<br/>Audioline: \"Ni vas a gastar otro mes en cosas que nunca tocan la causa. Y te doy sesenta días de garantía para demostrártelo. <font color='#D32F2F'><b>No hay que darle más vueltas. Es así.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "14<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA</font>",
+                "[UGC, FEMALE, 35, MEXICAN.]<br/>Audioline: \"Gracias a mí, cuarenta y cinco mil mujeres se volvieron a sentir ligeras. Estoy al dos por uno y llego a todo México. Toca abajo. <font color='#D32F2F'><b>Así de simple.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "RELLENO",
+          "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+        }
+      ]
+    },
+    {
+      "n": "H79-MX · c8",
+      "archivo": "8 · de ref-aqo1l — Pódcast de dos amigas · NIVEL SOLUCIÓN (Falso pódcast)",
+      "meta": "Referencia <b>ref-aqo1l</b> · Solución.",
+      "veredicto_badge": "16 CLIPS",
+      "secciones": [
+        {
+          "t": "REFERENCIA",
+          "img": "C:/Users/user/Downloads/EdicionClaude/analisis/_img-h79/ref-aqo1l.jpg",
+          "img_w": 44,
+          "img_cap": "ref-aqo1l @ 53,6 s · persona habla a cámara · sentado · frente · mujer (plano 11, 51,2-56,0 s): es nuestro a-roll."
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — ANA",
+          "cita": "ugc, podcast shot, plano frontal. MISMA mujer de la foto adjunta, mexicana de 40 años, conjunto verde bosque, sentada en un sillón rosa, estudio de pódcast, micrófono delante, sostiene el frasco blanco de cápsulas Emma, mira a cámara, entusiasmada. En cada mano: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc8 Ana MADRE",
+            "adjuntos": [
+              "m (60).jpeg"
+            ]
+          },
+          "texto": "<i>adjuntá: <code>m (60).jpeg</code></i> → renombrar «H79-MXc8 Ana MADRE»"
+        },
+        {
+          "t": "PROMPT DE IMAGEN (Nanobanana) — SOFI",
+          "cita": "ugc, podcast shot, plano medio. MISMA mujer de la foto adjunta, mexicana de 44 años, camisa verde, sentada en un sillón beige, estudio de pódcast, micrófono delante, manos sobre las piernas, mirando a su amiga, curiosa. no text.",
+          "flow": {
+            "copia_de": null,
+            "renombrar": "H79-MXc8 Sofi MADRE",
+            "adjuntos": [
+              "m (11).jpg"
+            ]
+          },
+          "texto": "<i>adjuntá: <code>m (11).jpg</code></i> → renombrar «H79-MXc8 Sofi MADRE»"
+        },
+        {
+          "t": "ÍNDICE DE BLOQUES DE GUIÓN · 16 clips",
+          "tabla": {
+            "cols": [
+              "#",
+              "lo dice",
+              "etiqueta",
+              "duración",
+              "imagen"
+            ],
+            "widths": [
+              22,
+              90,
+              190,
+              80,
+              112
+            ],
+            "rows": [
+              [
+                "1",
+                "Ana",
+                "HOOK",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "2",
+                "Ana",
+                "DOLOR 1/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "3",
+                "Sofi",
+                "DOLOR 2/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Sofi"
+              ],
+              [
+                "4",
+                "Ana",
+                "DOLOR 3/3",
+                "<b>≈8,5 s</b> habla<br/><font size=6 color='#888888'>113 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "5",
+                "Sofi",
+                "SEMILLA DE CONSECUENCIA 1/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Sofi"
+              ],
+              [
+                "6",
+                "Ana",
+                "SEMILLA DE CONSECUENCIA 2/2",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "7",
+                "Ana",
+                "PRODUCTO 1/4",
+                "<b>≈8,7 s</b> habla<br/><font size=6 color='#888888'>116 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "8",
+                "Sofi",
+                "PRODUCTO 2/4",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Sofi"
+              ],
+              [
+                "9",
+                "Ana",
+                "PRODUCTO 3/4",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "10",
+                "Ana",
+                "PRODUCTO 4/4",
+                "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>119 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "11",
+                "Sofi",
+                "PRUEBA SOCIAL 1/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Sofi"
+              ],
+              [
+                "12",
+                "Ana",
+                "PRUEBA SOCIAL 2/3",
+                "<b>≈8,9 s</b> habla<br/><font size=6 color='#888888'>118 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "13",
+                "Ana",
+                "PRUEBA SOCIAL 3/3",
+                "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "14",
+                "Sofi",
+                "OFERTA 1/3",
+                "<b>≈8,8 s</b> habla<br/><font size=6 color='#888888'>117 fonemas</font>",
+                "Sofi"
+              ],
+              [
+                "15",
+                "Ana",
+                "OFERTA 2/3",
+                "<b>≈8,4 s</b> habla<br/><font size=6 color='#888888'>112 fonemas</font>",
+                "Ana"
+              ],
+              [
+                "16",
+                "Ana",
+                "OFERTA 3/3",
+                "<b>≈8,6 s</b> habla<br/><font size=6 color='#888888'>114 fonemas</font>",
+                "Ana"
+              ]
+            ]
+          }
+        },
+        {
+          "t": "BLOQUES DE PRODUCCIÓN (= bloque Veo 3.1) · listos para copiar",
+          "tabla": {
+            "cols": [
+              "#",
+              "bloque completo"
+            ],
+            "widths": [
+              34,
+              460
+            ],
+            "rows": [
+              [
+                "1<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>HOOK</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Bueno, conseguí Emma. Llevo semanas hablando de esto a gritos. Mis amigas ya le dicen «la pastilla de la panza plana». <font color='#D32F2F'><b>Lo repito porque importa mucho.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "2<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 1/3</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Esto se trata de acompañar tu digestión. ¿Y has visto esos tés detox que te tienen todo el día corriendo al baño? <font color='#D32F2F'><b>Eso es lo que quiero que entiendas.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "3<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>DOLOR 2/3</font>",
+                "[UGC, FEMALE, 44, MEXICAN.]<br/>Audioline: \"Sí, los probé todos, y la mitad no te hacen bien. <font color='#D32F2F'><b>Esto lo tendría que saber todo el mundo. Es una de esas cosas que conviene saber. Te lo digo en serio.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "4<br/><b>≈8,5 s</b><br/><font size=6 color='#888888'>DOLOR 3/3</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Exacto, esto no es eso. Simplemente ayuda a tu digestión a hacer lo que tiene que hacer: que lo que comes avance en vez de quedarse ahí inflándote. <font color='#D32F2F'><b>Neta.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "5<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 1/2</font>",
+                "[UGC, FEMALE, 44, MEXICAN.]<br/>Audioline: \"¿Y cómo funciona, en realidad? <font color='#D32F2F'><b>Y te lo digo con conocimiento de causa. Es algo que casi nadie te explica. Y esto le pasa a muchísima gente. Es real.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "6<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>SEMILLA DE CONSECUENCIA 2/2</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Va a la verdadera razón por la que te inflas, que es la flora intestinal desequilibrada. <font color='#D32F2F'><b>Y nadie te lo dice así de claro. Escucha bien lo que te digo.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "7<br/><b>≈8,7 s</b><br/><font size=6 color='#888888'>PRODUCTO 1/4</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Si te faltan bacterias buenas, lo que comes fermenta y se hace gas. Y la berberina ayuda a ordenar tu digestión. <font color='#D32F2F'><b>Lo digo con toda tranquilidad. Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "8<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 2/4</font>",
+                "[UGC, FEMALE, 44, MEXICAN.]<br/>Audioline: \"Eso no lo sabía. <font color='#D32F2F'><b>Esto conviene tenerlo claro. Es algo que se repite muchísimo. Mira lo que te estoy diciendo. Es más común de lo que parece. Tal cual.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "9<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRODUCTO 3/4</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y aquí está la clave. Un probiótico común te trae bacterias, pero no les da de comer. <font color='#D32F2F'><b>Es importante que lo sepas. Por eso te lo quiero contar. Es así.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "10<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>PRODUCTO 4/4</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Este suma achicoria: su fibra les da de comer a tus bacterias de siempre. Además de anís estrellado, para los gases. <font color='#D32F2F'><b>Vale la pena que lo escuches. De verdad.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "11<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 1/3</font>",
+                "[UGC, FEMALE, 44, MEXICAN.]<br/>Audioline: \"O sea que no es uno de esos que te alivian una hora y después vuelve todo. <font color='#D32F2F'><b>No hay que darle más vueltas. Te lo cuento tal cual es. No lo tomes a la ligera.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "12<br/><b>≈8,9 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 2/3</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Para nada. Es sentirte ligera todo el día. Y honestamente, lo principal para mí es que se me quitó el miedo a comer fuera. <font color='#D32F2F'><b>Ponle atención a esto. Te lo juro.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "13<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>PRUEBA SOCIAL 3/3</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Esa cosa de pensar todo el tiempo qué me va a inflar, simplemente se fue. <font color='#D32F2F'><b>Sígueme un segundo más. Piénsalo un segundo. No es un detalle menor. Sin rodeos.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "14<br/><b>≈8,8 s</b><br/><font size=6 color='#888888'>OFERTA 1/3</font>",
+                "[UGC, FEMALE, 44, MEXICAN.]<br/>Audioline: \"Bueno, eso me caería súper bien. <font color='#D32F2F'><b>Vale la pena saberlo. Y no lo digo por decir. Es exactamente así. Tenlo muy en cuenta. Fíjate bien en esto. Clarísimo.</b></font>\"<br/>Expresiones: tono tranquilo, gesticula activamente con manos.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "15<br/><b>≈8,4 s</b><br/><font size=6 color='#888888'>OFERTA 2/3</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Así que, chicas, si tienen curiosidad pero no quieren andar con laxantes y todo eso, de verdad vale la pena. <font color='#D32F2F'><b>Guárdate este dato. Es así, de verdad.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ],
+              [
+                "16<br/><b>≈8,6 s</b><br/><font size=6 color='#888888'>OFERTA 3/3</font>",
+                "[UGC, FEMALE, 40, MEXICAN.] MANOS, del primer al último cuadro, sin cambiar nunca: su mano derecha (a la izquierda del cuadro) sostiene el frasco blanco de cápsulas Emma a la altura del pecho; su mano izquierda (a la derecha del cuadro) queda vacía, sin agarrar nada. Es el único objeto. Queda en SU mano todo el clip: no se suelta, no cambia de mano, no se apoya ni flota.<br/>Audioline: \"Y Emma trae los seis ingredientes juntos. Hoy está al dos por uno, lo mandan a todo el país y tienes sesenta días de garantía. ¡Vayan a verlo! <font color='#D32F2F'><b>Así es.</b></font>\"<br/>Expresiones: tono tranquilo.<br/>ACCENT: Mexican Spanish (neutral, Ciudad de México), tuteo, acento mexicano natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada."
+              ]
+            ]
+          }
+        },
+        {
+          "t": "RELLENO",
+          "texto": "Lo que va en <font color='#D32F2F'><b>rojo</b></font> es <b>relleno</b>: el motor lo dice para no estirar la voz y <b>se corta en edición</b>. No es guión: no se sube a subtítulos ni queda en el video."
+        }
+      ]
+    }
+  ],
+  "cierre": [
+    {
+      "t": "ESTADO DE LOS CONTROLES",
+      "secciones": [
+        {
+          "t": "qa_reno 25-11: TANDA OK",
+          "bullets": [
+            "<b>H79-MX</b> — qa_tanda 8/8 · sync_bloques 71/71 · qa_prompts_imagen 154/154 · qa_coherencia 9/9 · qa_cruzado sin repetidas.",
+            "Voz: <b>mexicana</b> en todos los bloques (tuteo, ACCENT Mexican Spanish, header MEXICAN)."
+          ]
+        }
+      ]
+    }
+  ]
+}

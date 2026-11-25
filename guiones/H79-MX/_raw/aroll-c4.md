@@ -3,8 +3,8 @@
 PLANO FUERA: ninguno: pieza VO (voz en off de mujer sobre un pizarrón; nadie habla a cámara). Los 9 planos de la ref son manos con tiza sobre el mismo pizarrón (jump cuts que revelan el dibujo): todos van como b-roll en broll-c4.json.
 
 ## Narradora (voz en off, no sale en cuadro)
-AVATAR Narradora: genero FEMALE · edad 45 · prompt: ugc, iphone shot. Mujer argentina de 45 años de pie, mira a cámara, serena y cercana, suéter gris jaspeado, luz de día. no text.
-(Sólo pone la voz ElevenLabs rioplatense, UNA lectura de todo el guión; no se usa en cuadro, y ningún b-roll lleva avatar: son sus manos, sin cara. Spec: `generacion: silencio`, clip 8 s. Avatares de AVATARS: ninguno elegido, por eso no hay foto mirada.)
+AVATAR Narradora: genero FEMALE · edad 45 · prompt: ugc, iphone shot. Mujer mexicana de 45 años de pie, mira a cámara, serena y cercana, suéter gris jaspeado, luz de día. no text.
+(Sólo pone la voz ElevenLabs mexicano, UNA lectura de todo el guión; no se usa en cuadro, y ningún b-roll lleva avatar: son sus manos, sin cara. Spec: `generacion: silencio`, clip 8 s. Avatares de AVATARS: ninguno elegido, por eso no hay foto mirada.)
 
 ## Persona de la ref (planos 1-9: sólo manos)
 - Mujer +40, suéter gris jaspeado (manga a la derecha del cuadro), anillos en la mano derecha. Mano derecha con tiza (blanca; amarilla para los títulos); la mano izquierda sólo aparece en el plano 9 levantando el frasco.

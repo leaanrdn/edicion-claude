@@ -6,7 +6,7 @@ EN LA MANO: nada hasta el plano 18 de la ref; desde ahí (ref) sostiene el frasc
 ENTREVISTADORA: voz en off, mujer ~35 años, NO sale en cuadro (NO-TALKING).
 
 PROMPT AVATAR
-AVATAR Medica: genero FEMALE · edad 52 · prompt: ugc, iphone shot. MISMA mujer de la foto adjunta (m (63).png), médica argentina de 52 años, guardapolvo blanco sobre ambo azul marino con estetoscopio, sentada en su consultorio con diploma y lámina anatómica detrás, mira a cámara, asiente con media sonrisa, serena. no text.
+AVATAR Medica: genero FEMALE · edad 52 · prompt: ugc, iphone shot. MISMA mujer de la foto adjunta (m (63).png), médica mexicana de 52 años, guardapolvo blanco sobre ambo azul marino con estetoscopio, sentada en su consultorio con diploma y lámina anatómica detrás, mira a cámara, asiente con media sonrisa, serena. no text.
 OBJETO EN MANO: desde el bloque [PRODUCTO 1/2] — derivada MedicaFrasco (frasco blanco de cápsulas Emma, productoEmma.png, en la mano derecha a la altura del pecho; mismo consultorio, misma luz).
 
 EDICIÓN DE LA REF

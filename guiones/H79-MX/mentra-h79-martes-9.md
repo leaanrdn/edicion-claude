@@ -6,7 +6,7 @@
 >
 > ⛔ 25-11 (Leandro): **versión MÉXICO** de H79 — voz MEXICANA (tuteo, léxico de México: ligera, atorada, plana, te
 > regresan tu dinero), avatares NUEVOS, a-roll regenerado ×2; los CTA suman «envío a todo México» (texto de la tienda).
-> Sale de `guiones/H79/` (rioplatense, ENTREGADA: no se pisa). Mismos bloques de **8 s** y mismos planos.
+> Sale de `guiones/H79/` (la versión anterior, ENTREGADA: no se pisa). Mismos bloques de **8 s** y mismos planos.
 >
 > De la referencia se copia la FORMA (planos, estilo, encuadre, ritmo, cortes, carteles, música); el contenido de cada
 > plano es lo que dice NUESTRO guión ahí (cada b-roll por su FUNCIÓN en el guión, nunca objeto → objeto). Su producto
@@ -56,7 +56,7 @@ PLANO FUERA: 1316544467060016 plano 1, 2, 3, 5, 7, 8, 10, 11, 13, 15, 16, 18, 20
 `[PRODUCTO 1/2]` A: Porque tiene seis ingredientes que trabajan juntos. La raíz de achicoria es fibra prebiótica, que alimenta a las bacterias buenas de tu intestino.
 `[PRODUCTO 2/2]` VO: ¿Y qué más tiene? / A: El anís estrellado ayuda a aliviar los gases. Y la berberina apoya el equilibrio de tu digestión.
 `[PRUEBA SOCIAL]` VO: ¿Qué pasa a la semana? / A: A la semana ya te sientes más ligera. / VO: ¿Y después? / A: A las dos semanas comes y no te inflas como antes.
-`[OFERTA]` A: Y al mes ya vas al baño con regularidad. Diez de diez. Abajo, en el link, lo tienes al dos por uno, con envío gratis a todo México. Tienes sesenta días de garantía.
+`[OFERTA]` A: Al mes ya vas al baño con regularidad. Diez de diez. En el link está al dos por uno, con envío gratis a todo México. Sesenta días de garantía.
 
 ## 2 · de 1869709217338175 — Apretá tu panza en el auto · NIVEL PROBLEMA (Selfie en el auto + b-roll)
 
@@ -198,7 +198,7 @@ PLANO FUERA: ref-aqo1l plano 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 
 `[PRUEBA SOCIAL 3/3]` Esa cosa de pensar todo el tiempo qué me va a inflar, simplemente se fue.
 `[OFERTA 1/3]` Bueno, eso me caería súper bien.
 `[OFERTA 2/3]` Así que, chicas, si tienen curiosidad pero no quieren andar con laxantes y todo eso, de verdad vale la pena.
-`[OFERTA 3/3]` Y esta es la versión que trae los seis ingredientes juntos. Hoy está al dos por uno, lo mandan a todo el país y tienes sesenta días de garantía. ¡Vayan a verlo!
+`[OFERTA 3/3]` Y Emma trae los seis ingredientes juntos. Hoy está al dos por uno, lo mandan a todo el país y tienes sesenta días de garantía. ¡Vayan a verlo!
 
 ## 9 · de ref-aqp2 — Línea de tiempo del intestino trabado · NIVEL SOLUCIÓN (Línea de tiempo con voz en off + 3D)
 

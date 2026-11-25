@@ -10,7 +10,7 @@ PLANO FUERA: 1869709217338175 planos 1, 2, 3, 5, 6 — la vocera aparece sólo c
 - Distancia: cara y hombros, la cabeza ocupa ~45 % del alto.
 
 ## PROMPT AVATAR
-AVATAR AutoSelfie: genero FEMALE · edad 31 · prompt: ugc, iphone selfie shot. MISMA mujer de la foto adjunta (m (7).jpg), argentina de 31 años, sentada en el asiento del conductor de un auto estacionado dentro de una cochera techada, sin calle a la vista, buzo gris claro, mira a cámara, seria y cómplice, luz natural suave. no text.
+AVATAR AutoSelfie: genero FEMALE · edad 31 · prompt: ugc, iphone selfie shot. MISMA mujer de la foto adjunta (m (7).jpg), mexicana de 31 años, sentada en el asiento del conductor de un auto estacionado dentro de una cochera techada, sin calle a la vista, buzo gris claro, mira a cámara, seria y cómplice, luz natural suave. no text.
 (Idéntico al spec de `_bloques-h79.json`; sin OBJETO EN MANO: la ref no muestra producto en la selfie. El frasco Emma entra sólo en los b-roll de [PRODUCTO 1/2] y [PRODUCTO 2/2].)
 
 ## Edición de la ref
@@ -19,7 +19,7 @@ AVATAR AutoSelfie: genero FEMALE · edad 31 · prompt: ugc, iphone selfie shot. 
 - PIP de la vocera abajo a la derecha, ~45 % del ancho, sobre los b-roll de 0 a 14,9 s (planos 1-3, 5-6; en el 4 ya es a pantalla completa). El PIP no tapa el sub: el sub va aparte en la altura de la casa.
 - Inserts P09 (tarjeta blanca sobre el a-roll, 20,5-23,4 s) con zoom suave.
 - Cartel de ingrediente en P22 («berberina», texto negro grande sobre rosa; 52,8-54,8 s); los demás ingredientes, nombre en cartel sólo si el sub no lo cubre.
-- Oferta (plano 35, 71,2 s al final): flechas rojas «↓ TOCÁ ABAJO ↓» abajo (blanco, borde negro, letra pesada); «2x1» arriba (74,7-75,4 s, caja naranja, texto oscuro; en la ref «BUY 2 GET…» se anima); sello «60 DÍAS DE GARANTÍA» (76,7-78,3 s, blanco sin caja). Textos en rioplatense, sin nombrar país ni precios.
+- Oferta (plano 35, 71,2 s al final): flechas rojas «↓ TOCÁ ABAJO ↓» abajo (blanco, borde negro, letra pesada); «2x1» arriba (74,7-75,4 s, caja naranja, texto oscuro; en la ref «BUY 2 GET…» se anima); sello «60 DÍAS DE GARANTÍA» (76,7-78,3 s, blanco sin caja). Textos en mexicano, sin nombrar país ni precios.
 - Transiciones: cortes secos entre a-roll y b-roll. Música: pista suave de fondo, sin golpes (confirmar con el análisis de transiciones de la ref). Endcard: no hay en la ref; si el sistema pide una, RECICLADA.
 - Ritmo: b-roll cada 1-4 s alternado con a-roll; la ref llega a 5 planos seguidos sin la persona a pantalla completa (planos 28-34 salvo el 33-34 con ella en el PIP): manda la ref y se replica.
 

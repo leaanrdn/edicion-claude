@@ -6,7 +6,7 @@ EN LA MANO: el frasco desde el plano 1 de la ref, durante TODO el video (P15: lo
 Variaciones de actuación entre planos (todo en la MISMA imagen madre): P8 ella gira la cabeza y lo mira a él; P4 abre la mano libre; P15 baja el frasco a la mesada con las dos manos; P16-P17 lo sostiene con las dos manos.
 
 PROMPT AVATAR
-AVATAR Pareja: genero FEMALE · edad 44 · prompt: ugc, iphone shot. MISMA mujer de la foto adjunta, argentina de 44 años, remera blanca, en la cocina, sostiene el frasco blanco de cápsulas Emma a la altura del pecho, mira a cámara y habla; su pareja de la otra foto adjunta, camisa azul, la abraza y sonríe. (Resumen: el prompt vigente es el de «ParejaCocina» del spec; adjuntar m (29).jpeg + h (10).jpeg + productoEmma.png.)
+AVATAR Pareja: genero FEMALE · edad 44 · prompt: ugc, iphone shot. MISMA mujer de la foto adjunta, mexicana de 44 años, remera blanca, en la cocina, sostiene el frasco blanco de cápsulas Emma a la altura del pecho, mira a cámara y habla; su pareja de la otra foto adjunta, camisa azul, la abraza y sonríe. (Resumen: el prompt vigente es el de «ParejaCocina» del spec; adjuntar m (29).jpeg + h (10).jpeg + productoEmma.png.)
 OBJETO EN MANO: desde el bloque [HOOK] — el frasco ya está en la imagen madre ParejaCocina (productoEmma.png).
 
 EDICIÓN DE LA REF

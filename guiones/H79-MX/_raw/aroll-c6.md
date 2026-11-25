@@ -3,8 +3,8 @@
 PLANO FUERA: ninguno: pieza VO (voz en off de mujer sobre montaje; nadie habla a cámara). Los planos 22 y 33/34 de la ref (mujer en cuadro) son mudos: van como b-roll con VO.
 
 ## Narradora (voz en off, no sale en cuadro)
-AVATAR Narradora: genero FEMALE · edad 42 · prompt: ugc, iphone shot. Mujer argentina 42 años de pie en una cocina, mira a cámara, serena y cercana, remera lisa, luz de día. no text.
-(Sólo pone la voz ElevenLabs rioplatense, UNA lectura de todo el guión; no se usa en cuadro. Spec: `generacion: silencio`, clip 8 s.)
+AVATAR Narradora: genero FEMALE · edad 42 · prompt: ugc, iphone shot. Mujer mexicana 42 años de pie en una cocina, mira a cámara, serena y cercana, remera lisa, luz de día. no text.
+(Sólo pone la voz ElevenLabs mexicano, UNA lectura de todo el guión; no se usa en cuadro. Spec: `generacion: silencio`, clip 8 s.)
 
 ## Mujeres del montaje (cada plano otra; todas con avatar de AVATARS en `adjuntar`)
 - A `m (13).jpeg` (48, anteojos): P02, P03, P11 · baño con espejo + sillón del living.
@@ -18,7 +18,7 @@ Cortes cada 1-3 s; racha de b-roll a pantalla completa en toda la pieza (manda l
 
 ## Edición de la ref
 - Subtítulo: el de glov1 (sólo esta réplica) → `Downloads/H79-EMMA/_referencias/_ESTILO-SUBS-GLOV1.md`.
-- Carteles de la ref (inglés) traducidos al rioplatense; van en edición, cada uno anotado en la `nota` de su plano (ej. «2 AL DÍA» + flecha en P01, «¡IMPOSIBLE!» en P04, «60 DÍAS DE GARANTÍA» en P31-32). Los carteles de «Made in USA / FDA / GMP» de P24-P25 NO se copian: P24 = placa con los 6 íconos de ingredientes.
+- Carteles de la ref (inglés) traducidos al mexicano; van en edición, cada uno anotado en la `nota` de su plano (ej. «2 AL DÍA» + flecha en P01, «¡IMPOSIBLE!» en P04, «60 DÍAS DE GARANTÍA» en P31-32). Los carteles de «Made in USA / FDA / GMP» de P24-P25 NO se copian: P24 = placa con los 6 íconos de ingredientes.
 - Transiciones: apertura + luz en 5,8 s, 20,3 s, 31,7 s y 56,8 s (ref); el resto corte seco. Música: sí (tono cálido, de ritmo medio).
 - Endcard: la ref no tiene placa final de oferta aparte; cierra en el producto (P35). Si se recicla la endcard de Emma, P35 se descarta.
 - P02, P15, P30 son PIP en la ref; P03, P06, P19, P26 `insert`; P10, P12, P21, P35 `split_h`: en pieza VO se arman a pantalla completa (confirmar con `caja_sobre_aroll`).
