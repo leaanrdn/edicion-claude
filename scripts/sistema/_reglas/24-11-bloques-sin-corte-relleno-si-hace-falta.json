@@ -1,0 +1,7 @@
+{"fecha": "24-11", "quien": "Leandro", "cita": "NO. SIN 'CORTE.' PERO CON RELLENO SI ES NECESARIO PARA CUMPLIR EL RANGO DE SILABAS POR BLOQUE.",
+ "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+ "reglas_seccion": "## ⛔⛔ 24-11: bloques SIN «Corte.» · relleno SÓLO si hace falta para el rango",
+ "reglas_texto": "⛔⛔ (24-11, auditoría) Los bloques/audiolines van SIN «Corte.» (nunca). RELLENO sí, pero SÓLO cuando hace falta para cumplir el rango de fonemas/sílabas por bloque (112-119, `fonemas.ESTANDAR`); si el bloque ya entra en rango, no se rellena. Cierra el «EN SUSPENSO» de 23-09 sobre `generacion-silencio-sin-relleno`: la parte «sin Corte.» queda ESTÁNDAR; la parte «sin relleno» NO (relleno condicionado al rango).",
+ "resumen": "bloques SIN «Corte.»; relleno SÓLO si hace falta para llegar al rango 112-119",
+ "skills": ["prompteo", "renovacion"],
+ "recordatorio": "bloques SIN «Corte.»; relleno sólo si hace falta para el rango de fonemas"}

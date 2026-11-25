@@ -1,0 +1,7 @@
+{"fecha": "24-11", "quien": "Leandro", "cita": "7- opus medium · 9- 100 pasos · 10- uno a la vez; NO AGENTES (aclaró: hablaba de editar)",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## ⛔⛔⛔ EDITAR = coordinador Opus 5.5 medium, UNA pieza por vez, SIN agentes (24-11)",
+ "reglas_texto": "⛔⛔⛔ (24-11, auditoría de reglas) EDITAR lo hace el COORDINADOR directo con Opus 5.5 effort MEDIUM, UNA pieza por vez, SIN agentes `editor` (rige el sistema V2 aceptado el 22-11). PISA «editar = SIEMPRE con agentes `editor` Sonnet» (26-09), «objetivo 3 editores a la vez» (15-10) y el tope de 2-3 editores simultáneos (07-10/31-10). Si alguna vez se lanza un agente `editor` (excepción pedida por Leandro): corte a 350 k de contexto o 100 pasos (pisa 380 k / 150 pasos del 08-10). GENERAR en Flow es otra cosa (ver BLOQUES § Flow 24-11).",
+ "resumen": "EDITAR = coordinador con Opus 5.5 medium, una pieza por vez, SIN agentes editor (24-11)",
+ "skills": ["edicion-aroll", "renovacion"],
+ "recordatorio": "EDITAR = coordinador Opus 5.5 medium, una pieza por vez, SIN agentes editor"}

@@ -1,0 +1,7 @@
+{"fecha": "24-11", "quien": "Leandro", "cita": "VEO LITE PARA TODO COMO ESTANDAR; SIEMPRE PUEDO CAMBIAR MOMENTANEAMENTE ALGO DEL ESTANDAR PARA CIERTO/CIERTOS VIDEOS · en flow se genera 3 prompts en simultaneo, 4 imagenes en simultaneo se puede; MIENTRAS SE DESCARGAN LOS ARCHIVOS ESTAS HABILITADO PARA CONTINUAR CON LO SIGUIENTE",
+ "reglas_archivo": "reglas/BLOQUES-Y-GENERACION.md",
+ "reglas_seccion": "## ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)",
+ "reglas_texto": "⛔⛔ (24-11, auditoría) ESTÁNDAR DE GENERACIÓN: **Veo 3.1 Lite para TODO** (a-roll, b-roll, pizarra, formatos). Omni u otro modelo SÓLO cuando Leandro lo pide para cierto/s video/s: es un cambio MOMENTÁNEO del estándar, no una regla nueva (no se asienta como regla). Simultáneo: ≤3 prompts de VIDEO y ≤4 de IMAGEN generándose; MIENTRAS SE DESCARGAN los archivos se sigue con lo siguiente. PISA las «ráfagas hasta 8 videos en curso / 6 ×1» (10-11) en la cantidad. Las reglas de Cola Flow del 03/04-11 (3-4 cuentas gratis, 360p, esperas por reloj) quedan ARCHIVADAS.",
+ "resumen": "Flow: Veo 3.1 Lite = estándar para TODO (Omni sólo si Leandro lo pide para ese video) · ≤3 videos y ≤4 imágenes a la vez, se sigue mientras baja",
+ "skills": ["prompteo", "renovacion"],
+ "recordatorio": "Flow: Veo 3.1 Lite estándar para TODO; ≤3 videos/≤4 imágenes a la vez; se sigue mientras baja"}

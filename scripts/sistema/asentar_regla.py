@@ -7,10 +7,17 @@ Por qué existe (04-10): «una corrección de Leandro se asienta en los CUATRO l
 (CLAUDE.md, Protocolo). A mano costó ~40 M tokens en R68 (leer CLAUDE.md/IMPREVISTOS/reglas enteros,
 grep, cinco Edit). Acá el modelo escribe un JSON chico y el script inserta cada texto en su lugar:
 
-  1. recordatorio automático → `.claude/hooks/reglas_recientes.md` (viñeta con fecha; lo imprime
+⛔⛔ 24-11 (auditoría de reglas, Leandro «sí»): la REGLA se escribe en UN solo lugar = `reglas/<TAREA>.md`
+(+ IMPREVISTOS si es falla). Skill y recordatorio reciben sólo un PUNTERO de 1 línea («resumen → reglas/X § Y»);
+antes se copiaba el texto entero 3-5 veces y la copia vieja quedaba viva cuando otra la pisaba. Cada escritura
+poda el historial (`podar_historial.py`: skill > 14 días, recordatorio > 25 días → `reglas/_archivo/`).
+«pisa»: lista de fragmentos EXACTOS de reglas viejas → se marcan «(PISADO <fecha> → …)» en reglas/*.md.
+Test: `python scripts/sistema/test_asentar_regla.py`.
+
+  1. recordatorio automático → `.claude/hooks/reglas_recientes.md` (PUNTERO con fecha; lo imprime
      `protocolo_renovacion.py` al final de su texto, bajo «CORRECCIONES RECIENTES»)
-  2. skill(s)  → `<skills-dir>/<skill>/SKILL.md`, sección `## Correcciones recientes` (la más nueva arriba;
-     si no existe se crea antes del primer `## ` después del título)
+  2. skill(s)  → `<skills-dir>/<skill>/SKILL.md`, sección `## Correcciones recientes` (PUNTERO, la más nueva
+     arriba; si no existe se crea antes del primer `## ` después del título)
   3. CLAUDE.md → `- <linea_claude>` al FINAL de `claude_seccion` — ⛔ SÓLO con `"indice": true` (09-10: CLAUDE.md
      es un índice ≤ 20 KB que se carga en cada paso; la regla normal vive en reglas/)
   4. reglas/   → párrafo al final de `reglas_seccion` en `reglas_archivo` (si no existe, se crea al final)
@@ -19,8 +26,9 @@ grep, cinco Edit). Acá el modelo escribe un JSON chico y el script inserta cada
 JSON (claves opcionales entre []):
   {"fecha":"04-10","quien":"Leandro",["cita":"…",]"linea_claude":"…","claude_seccion":"## Reglas duras — EDICIÓN",
    "reglas_archivo":"reglas/EDICION-CORTES-Y-MOTOR.md","reglas_seccion":"## …","reglas_texto":"…",
-   "skills":["renovacion"],"skill_texto":"…","recordatorio":"1-3 líneas",
-   ["imprevisto":{"sintoma":"…","causa":"…","accion":"…"}]}
+   "skills":["renovacion"],["resumen":"≤160 car. para el puntero",]"recordatorio":"1 línea",
+   ["pisa":["fragmento exacto de la regla vieja"],]["imprevisto":{"sintoma":"…","causa":"…","accion":"…"}]}
+  («skill_texto» viejo se acepta como resumen si falta «resumen».)
   Un destino cuya clave falta se saltea (y se dice).
 
 Idempotente: si el texto ya está en el destino, no lo duplica («ya estaba»).
@@ -122,11 +130,21 @@ def destino_reglas(texto, r):
     return nuevo, ("párrafo en «%s»" if existia else "sección NUEVA «%s» al final") % r["reglas_seccion"]
 
 
+def puntero(r, texto_base=None):
+    """«resumen → `reglas/X.md` § Y» (24-11: skill y recordatorio sólo apuntan; la regla vive en reglas/)."""
+    resumen = una_linea(texto_base or r.get("resumen") or r.get("skill_texto") or r.get("reglas_texto") or "")
+    if len(resumen) > 160:
+        resumen = resumen[:157].rstrip() + "…"
+    if r.get("reglas_archivo") and r.get("reglas_seccion"):
+        resumen += f" → `{r['reglas_archivo']}` § {r['reglas_seccion'].lstrip('#').strip()}"
+    return resumen
+
+
 def destino_skill(texto, r):
-    cuerpo = una_linea(r["skill_texto"])
+    cuerpo = puntero(r)
     if cuerpo in texto:
         return texto, "ya estaba"
-    vineta = f"- **{r['fecha']}** ({firma(r, con_fecha=False)}) — {cuerpo}"
+    vineta = f"- **{r['fecha']}** — {cuerpo}"
     lineas = texto.split("\n")
     i = buscar_titulo(lineas, "## Correcciones recientes")
     if i >= 0:   # la más nueva arriba
@@ -151,12 +169,39 @@ def destino_skill(texto, r):
 
 
 def destino_recordatorio(texto, r):
-    lineas = [ln.strip() for ln in str(r["recordatorio"]).strip().splitlines() if ln.strip()]
-    if " ".join(lineas) in " ".join(texto.split()):
+    cuerpo = puntero(r, str(r["recordatorio"]))
+    if cuerpo in texto:
         return texto, "ya estaba"
-    vineta = [f"- ({r['fecha']}) {lineas[0]}"] + [f"  {ln}" for ln in lineas[1:]]
     base = texto.rstrip("\n") if texto.strip() else COMENTARIO_RECIENTES
-    return base + "\n" + "\n".join(vineta) + "\n", "viñeta"
+    return base + "\n" + f"- ({r['fecha']}) {cuerpo}" + "\n", "puntero"
+
+
+def marcar_pisadas(base, r, seco):
+    """«pisa»: cada fragmento exacto de una regla vieja en reglas/*.md → prefijo «(PISADO <fecha> → …)»."""
+    salida = []
+    marca = f"(PISADO {r['fecha']} → `{r.get('reglas_archivo', 'reglas/')}` § " \
+            f"{str(r.get('reglas_seccion', '')).lstrip('#').strip()}) "
+    archivos = [p for p in (base / "reglas").rglob("*.md") if "_archivo" not in p.parts]
+    for frag in r.get("pisa") or []:
+        hecho = False
+        for p in archivos:
+            texto, eol = leer(p)
+            lineas = texto.split("\n")
+            for k, ln in enumerate(lineas):
+                if frag in ln and f"PISADO {r['fecha']}" not in ln:
+                    ini = len(ln) - len(ln.lstrip(" -*>⛔"))
+                    lineas[k] = ln[:ini] + marca + ln[ini:]
+                    if not seco:
+                        with open(p, "w", encoding="utf-8", newline="") as f:
+                            f.write("\n".join(lineas).replace("\n", eol))
+                    salida.append(f"{'~' if seco else '+'}  pisa: marcada en {p.name}:{k + 1}")
+                    hecho = True
+                    break
+            if hecho:
+                break
+        if not hecho:
+            salida.append(f"!! pisa: NO encontré «{frag[:60]}» en reglas/ (¿ya marcada o texto distinto?)")
+    return salida
 
 
 def celda(s):
@@ -187,7 +232,12 @@ def main():
     ap.add_argument("--base", default=str(RAIZ))
     ap.add_argument("--skills-dir", default=str(Path.home() / ".claude" / "skills"))
     ap.add_argument("--seco", action="store_true")
+    ap.add_argument("--hoy", default=None, help="AAAA-MM-DD para la poda del historial (pruebas)")
     a = ap.parse_args()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import podar_historial
+    from datetime import date
+    hoy = date.fromisoformat(a.hoy) if a.hoy else date.today()
     r = json.loads(Path(a.regla).read_text(encoding="utf-8"))
     if not r.get("fecha"):
         sys.exit("falta «fecha» en el JSON")
@@ -197,7 +247,7 @@ def main():
     tareas = []   # (etiqueta, ruta, función, claves necesarias)
     tareas.append(("recordatorio", base / ".claude/hooks/reglas_recientes.md", destino_recordatorio, ["recordatorio"]))
     for s in r.get("skills") or []:
-        tareas.append((f"skill {s}", skills / s / "SKILL.md", destino_skill, ["skill_texto"]))
+        tareas.append((f"skill {s}", skills / s / "SKILL.md", destino_skill, []))
     # 09-10 (plan de tokens): CLAUDE.md es un índice ≤ 20 KB que se carga en cada paso → la línea va SÓLO con
     # "indice": true (tarea nueva o algo que rompe en silencio en todas las tareas). Si no, el destino es reglas/.
     if r.get("indice"):
@@ -234,6 +284,16 @@ def main():
                 f.write(nuevo.replace("\n", eol))
         corta = ruta.relative_to(base) if base in ruta.parents else ruta.relative_to(skills) if skills in ruta.parents else ruta
         salida.append(f"{'~' if a.seco else '+'}  {etiqueta}: {msg} → {corta}")
+        if not a.seco and etiqueta.startswith("skill "):
+            kb, n = podar_historial.podar_skill_archivo(ruta, base, hoy)
+            if n:
+                salida.append(f"+  {etiqueta}: {n} renglones viejos → reglas/_archivo/ ({kb / 1024:.1f} KB)")
+        elif not a.seco and etiqueta == "recordatorio":
+            kb, n = podar_historial.podar_recordatorio_archivo(ruta, base, hoy)
+            if n:
+                salida.append(f"+  recordatorio: {n} renglones viejos → reglas/_archivo/ ({kb / 1024:.1f} KB)")
+
+    salida.extend(marcar_pisadas(base, r, a.seco))
 
     if hook.exists():
         try:

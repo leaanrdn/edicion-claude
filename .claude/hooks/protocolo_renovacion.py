@@ -32,10 +32,10 @@ MAX_RECIENTE = 260     # caracteres por corrección mostrada
 PROTOCOLO = """RECORDATORIO — renovación/tanda/guión/pieza. Abrí SÓLO el `reglas/<TAREA>.md` de lo que vas a hacer (tabla de CLAUDE.md).
 0) Cabecera del guión: ¿`TEXTO DEL CLIENTE:`? → está bien como viene, verbatim, NO se señala ni corrige (`reglas/GUION-Y-COPY.md`).
 1) Renovación nueva → `/renovacion` + `costo_renovacion.py --plan` ANTES (decírselo a Leandro); réplica = PLANO A PLANO (`reglas/PROMPTS-E-IMAGENES.md`).
-2) Editar → ficha (`ficha_pieza.py <T> <p> --decisiones-auto`, mirar «Material en disco») → agente `editor` Sonnet con `[TAREA: …]`, máximo 2 a la vez (31-10; commit de RAM < 90 % antes de lanzar otro, 10-11). Réplica: cortes, b-roll y música MEDIDOS de su referencia antes de lanzar. Antes del 1.er editor: `variedad_tanda.py <T> --aviso` (piezas DIFERENTES; réplica no aplica).
-3) Coordinador = criterio: agente terminado → `estado_reno.py <T>` en una línea; `_INFORME.json` sólo si rojo; NO re-medir a mano lo que midió el cierre.
-4) Gates en local (`qa_reno.py`, `editar.py --solo cierre`); nada se entrega en rojo; rojo → `edit/_ROJO.md`.
-5) Corrección de Leandro → `scripts/sistema/asentar_regla.py` (recordatorio + skill + reglas/ + IMPREVISTOS; CLAUDE.md sólo con "indice": true).
+2) Editar (24-11) = el COORDINADOR con Opus 5.5 medium, UNA pieza por vez, SIN agentes → ficha (`ficha_pieza.py <T> <p> --decisiones-auto`, «Material en disco»). Réplica: cortes, b-roll y música MEDIDOS de su referencia antes. Antes de la 1.ª pieza: `variedad_tanda.py <T> --aviso` (piezas DIFERENTES; réplica no aplica).
+3) Coordinador = criterio: estado → `estado_reno.py <T>` en una línea; NO re-medir a mano.
+4) Editar, corregir y entregar SIN controles (24-11): `EDITAR_SIN_ETAPAS=1 editar.py <T> <p> --hasta fx --sin-etapas --seguir`; los gates del cierre = alarmas opcionales. SIGUEN `qa_reno.py` y fonemas (guión/generación).
+5) Corrección de Leandro → `scripts/sistema/asentar_regla.py` (la regla va SÓLO a reglas/; skill y recordatorio reciben un puntero; «pisa» marca la vieja; CLAUDE.md sólo con "indice": true).
 6) Imprevisto, hasta el más mínimo → `IMPREVISTOS.md` (grep del síntoma antes)."""
 
 

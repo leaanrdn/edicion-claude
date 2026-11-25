@@ -1,0 +1,7 @@
+{"fecha": "24-11", "quien": "Leandro", "cita": "8- si (sin controles también al corregir y entregar)",
+ "reglas_archivo": "reglas/SISTEMA-Y-PROTOCOLO.md",
+ "reglas_seccion": "## ⛔⛔⛔ SIN CONTROLES al editar, corregir y entregar (24-11)",
+ "reglas_texto": "⛔⛔⛔ (24-11) EDITAR, CORREGIR (`parche_ventana.py`, ruta completa) y ENTREGAR (FINAL CLAUDE, Drive) van SIN controles: `EDITAR_SIN_ETAPAS=1 python editar.py <T> <p> [--desde X] --hasta fx --sin-etapas --seguir`; sin cierre, sin `rojos_entrega.json`. Los gates del cierre (lista «NO declarables» de CLAUDE.md incluida) quedan como ALARMAS OPCIONALES: no frenan una entrega. El criterio (cara tapada, frase cortada, coherencia) lo pone Claude al mirar. SIGUEN los controles de GUIÓN y GENERACIÓN (`qa_reno.py`, fonemas). PISA «nada se entrega con un gate en rojo», «gate NO declarable + OK de Leandro» (SISTEMA § Rojos) y el punto 4 del recordatorio.",
+ "resumen": "editar, CORREGIR y entregar SIN controles; los gates del cierre = alarmas opcionales; qa_reno y fonemas siguen (24-11)",
+ "skills": ["edicion-aroll", "renovacion"],
+ "recordatorio": "SIN controles también al corregir y entregar; gates del cierre = alarmas opcionales; qa_reno/fonemas siguen"}

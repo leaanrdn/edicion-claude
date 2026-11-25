@@ -1,0 +1,7 @@
+# PROMPTS-E-IMAGENES — reglas PISADAS (archivo)
+
+Sacadas por `scripts/sistema/archivar_pisadas.py`. NO son vigentes: la vigente está en `reglas/PROMPTS-E-IMAGENES.md`.
+
+### PDF de producción: prompts COPIABLES (19-10) — era la línea 704
+
+⚠ PISADA 03-11 en lo del prefijo (Leandro: b-roll REALISTA siempre con «ugc, iphone shot.» o similar → § 03-11 «B-roll realista»). ⛔⛔ (19-10, Leandro, H39 chat 11) Prompts de IMAGEN para INSERT y B-ROLL que genera Leandro: SÓLO LO QUE SE DEBE VER — los elementos que hay en el cuadro y cómo se relacionan entre sí (p. ej. «Una oreja en el centro. La mano de una mujer argentina de 45 años la tapa. Ella está acostada, despierta, con cara de cansancio.»). ~~SIN «ugc, iphone shot»~~ (PISADO 03-11), sin estilo de cámara ni muletillas, sin describir el fondo (ni paredes, ni luz de ventana, ni mar y arena, ni muebles); a lo sumo UNA palabra de lugar si la frase la necesita («de noche», «en una reposera»). (Leandro 19-10, 2.º mensaje: «unicamente poniendo lo que se debe ver. sin "ugc iphone shot" ni nada de más. solo viendo los elementos que hay y como se relaciona») · ❓ pendiente de Leandro: si se sacan también «no text» (choca con «b-roll sin texto en pantalla» 12-10) y «Vertical 9:16». Pendiente de Leandro: si vale también para los prompts del AVATAR (choca con «el fondo es un lugar, no un vacío» 20-08 y «misma persona, otro fondo → se describe» 27-09). (Leandro 19-10: «las imagenes que sean sencillas. no describir fondos») (Leandro 19-10: «las imagenes que sean sencillas. no describir fondos»)

@@ -1,0 +1,7 @@
+{"fecha": "24-11", "quien": "Leandro", "cita": "LOS B-ROLLS QUE SON COMPLEMENTOS DE A-ROLLS (O SEA NO LOS B-ROLLS DE VIDEOS SOLO B-ROLL) DEBEN DURAR SIEMPRE 4SEGS Y GENERADOS CON LITE FOTOGRAMA. (aclaró: 4 s = el clip generado)",
+ "reglas_archivo": "reglas/BROLL.md",
+ "reglas_seccion": "## ⛔⛔ 24-11: b-roll complemento de a-roll = CLIP de 4 s con Veo 3.1 Lite FOTOGRAMA",
+ "reglas_texto": "⛔⛔ (24-11, auditoría) Todo b-roll que COMPLEMENTA un a-roll (NO los de videos sólo b-roll / VO sobre b-roll) se GENERA de 4 s con Veo 3.1 Lite en modo FOTOGRAMA (frames-to-video, desde su imagen). En PANTALLA sigue durando el habla de sus palabras ancla (17-11; no cruza un punto). Los 4 s son del clip generado, no del corte. Pisa en la parte de b-roll complemento los topes viejos de 2,5/3/4 s.",
+ "resumen": "b-roll complemento de a-roll: CLIP de 4 s con Veo 3.1 Lite fotograma; en pantalla dura su frase",
+ "skills": ["prompteo", "renovacion"],
+ "recordatorio": "b-roll complemento de a-roll = clip de 4 s con Veo 3.1 Lite fotograma (en pantalla dura su frase)"}
