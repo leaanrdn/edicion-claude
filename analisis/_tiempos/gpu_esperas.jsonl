@@ -424,3 +424,4 @@
 {"ts": "2026-11-26 13:58:49", "quien": "sin_gemini gemma-4-E4B ref1 [analizar_referencias.py pid 18936]", "dev": "cuda", "espera_s": 737.1, "motivo": "gpu", "tanda": "../ARKON", "pieza": null}
 {"ts": "2026-11-26 15:49:11", "quien": "transcribir transcribir.py [transcribir.py pid 28712]", "dev": "cuda", "espera_s": 119.9, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\ARKON", "pieza": "ad1"}
 {"ts": "2026-11-26 18:45:30", "quien": "transcribir_vo [transcribir_vo.py pid 21664]", "dev": "cuda", "espera_s": 524.1, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\H80\\ad3", "pieza": "VO-ad3-pausa1000.wav"}
+{"ts": "2026-11-26 19:25:31", "quien": "transcribir transcribir.py [transcribir.py pid 4984]", "dev": "cuda", "espera_s": 230.2, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\ARKON", "pieza": "ad1"}
