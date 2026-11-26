@@ -31,7 +31,10 @@ CMP = EDIT / "_compose"; CMP.mkdir(exist_ok=True)
 CFG = json.load(open(EDIT / "pausa_sfx.json", encoding="utf-8"))
 J = json.load(open(EDIT / "job.json", encoding="utf-8"))
 FPS = 30
-VOX = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"          # = build.py VOX
+# 25-11 (Leandro: «los a-rolls deben tener siempre el MISMO LUFS»): voz y música = `comun/voz_lufs.py` (= build.py::music_mux).
+# Antes acá había una copia del `loudnorm` dinámico que separaba las tomas 0,4 LU sobre un spine ya igualado (H80 ad2).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import voz_lufs as VL  # noqa: E402
 MUSDIR = Path(r"C:\Users\user\Downloads\EdicionClaude\MUSIC")    # = build.py MUSDIR
 
 def run(cmd):
@@ -141,18 +144,16 @@ if CFG.get("clicks"):
     print(f"clicks (ataque a {onset/SR*1000:.0f} ms del archivo): " + " · ".join(f"{k} {t:.2f}" for k, t in clicks))
 sfx_w = CMP / "_sfx_pausa.wav"; sf.write(sfx_w, pista, SR)
 
-# --- MEZCLA = build.py::music_mux + la pista de sfx
-if J.get("music"):
-    # música más corta que el video → sin loop: degradé al final y el resto sin música (Leandro 03-10)
-    mdur = dur(MUSDIR / J["music"])
-    fin, fd = (mdur, float(J.get("music_fade_s", 3.0))) if mdur < adur - 0.05 else (adur, 2.0)
+# --- MEZCLA = build.py::music_mux (voz_lufs: voz lineal + limitador; música sin loop, fin audible, music_desde) + sfx
+VOX = VL.vox_lineal(sp_new)
+_mus = VL.musica_de_job(J, MUSDIR, adur)
+if _mus:
+    _mp, _maf, _, _ = _mus
     fc = (f"[1:a]{VOX},volume={J.get('vvol',1.0)},aformat=sample_rates=48000:channel_layouts=mono[v];"
           f"[3:a]aformat=sample_rates=48000:channel_layouts=mono[s];"
-          f"[2:a]atrim=0:{adur:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=mono,"
-          f"loudnorm=I={J.get('music_lufs',-31)}:TP=-2.0:LRA=11,aresample=48000,afade=t=in:st=0:d=0.5,"
-          f"afade=t=out:st={max(0,fin-fd):.3f}:d={fd:.3f}[m];"
+          f"[2:a]{_maf}[m];"
           f"[v][s][m]amix=inputs=3:duration=first:normalize=0[mx];[mx]alimiter=limit=0.9:level=false[a]")
-    ins = ["-i", str(vout), "-i", str(sp_new), "-i", str(MUSDIR / J["music"]), "-i", str(sfx_w)]
+    ins = ["-i", str(vout), "-i", str(sp_new), "-i", str(_mp), "-i", str(sfx_w)]
 else:
     fc = (f"[1:a]{VOX}[v];[2:a]anull[s];"
           f"[v][s]amix=inputs=2:duration=first:normalize=0[a]")

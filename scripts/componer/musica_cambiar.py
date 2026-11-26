@@ -9,13 +9,13 @@ mismo parche de `parchar_job.py --musica`, sin re-armar el job) y en `_edicion.j
 que un `--desde build` posterior no los pise. Sin flags usa lo que ya dice el job (sirve para re-aplicar / verificar).
 
 Después re-mezcla el AUDIO de `edit/av_nosubs.mp4` (y de `av_nosubs_sin_*.mp4`, los respaldos que usan zoom/whip) con la MISMA
-cadena de `build.py::music_mux` (voz `edit/spine.wav` loudnorm −14, música a `music_lufs`, fade, corte al largo de la voz);
+cadena de `build.py::music_mux` = `comun/voz_lufs.py` (voz `edit/spine.wav` a −14 LUFS con ganancia LINEAL + limitador,
+música a `music_lufs`, fade, `music_desde`, corte al largo de la voz);
 el video se copia (`-c:v copy`). Siguiente paso: `editar.py <T> <pieza> --desde subs` (subs + fx + cierre).
 No toca nada si falta `spine.wav` (pieza sin voz suelta) → rc 2: usar la ruta completa (`--desde build`).
 """
 import argparse
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -25,8 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))   # 16-11: con `python 
 EDIC = Path(__file__).resolve().parents[2]
 DL = Path.home() / "Downloads"
 MUS = EDIC / "MUSIC"
-VOX = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
-VOZ_LUFS = -14.0
+# 25-11 (Leandro: «los a-rolls deben tener siempre el MISMO LUFS»): la voz y la música salen de `comun/voz_lufs.py`
+# (= build.py::music_mux). Antes acá había una copia del `loudnorm` dinámico que separaba las tomas 0,3 LU (H80 ad2).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
+import voz_lufs as VL  # noqa: E402
+VOZ_LUFS = VL.VOX_I
 
 
 def _dlx(n, estricto=False):
@@ -44,24 +47,12 @@ def dur(f):
     return float(r.stdout.strip())
 
 
-def fin_audible(f, umbral_db=-50.0):
-    """segundo donde la música deja de sonar (como build.py::fin_audible): cola en silencio no cuenta."""
-    r = subprocess.run(["ffmpeg", "-v", "info", "-i", str(f), "-af", f"silencedetect=noise={umbral_db}dB:d=0.5", "-f", "null", "-"],
-                       capture_output=True, text=True)
-    total = dur(f)
-    ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
-    fin = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
-    if not ini:
-        return total
-    if len(fin) < len(ini) or fin[-1] >= total - 0.1:
-        return max(0.5, min(total, ini[-1]))
-    return total
-
-
-def remezclar(video, spine, musica, lufs, fade_s, salida):
-    """misma cadena que build.py::music_mux; devuelve rc. `musica` None (16-11 `--sin`) = la voz sola, misma cadena sin la canción."""
+def remezclar(video, spine, musica, lufs, fade_s, salida, desde=0.0):
+    """misma cadena que build.py::music_mux (voz_lufs: voz lineal + limitador, música `musica_cadena`); devuelve rc.
+    `musica` None (16-11 `--sin`) = la voz sola, misma cadena sin la canción."""
+    vox = VL.vox_lineal(spine)
     if musica is None:
-        fc = f"[1:a]{VOX},volume=1.0,aformat=sample_rates=48000:channel_layouts=mono[v];[v]alimiter=limit=0.9:level=false[a]"
+        fc = f"[1:a]{vox},volume=1.0,aformat=sample_rates=48000:channel_layouts=mono[v];[v]alimiter=limit=0.9:level=false[a]"
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(spine), "-filter_complex", fc,
                             "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(salida)],
                            capture_output=True, text=True)
@@ -69,13 +60,9 @@ def remezclar(video, spine, musica, lufs, fade_s, salida):
             print("!! ffmpeg:", r.stderr[-600:])
         return r.returncode
     adur = dur(spine)
-    fin, fd = adur, 2.0
-    aud = fin_audible(musica)
-    if aud < adur - 0.05:
-        fin, fd = aud, float(fade_s)
-    fc = (f"[1:a]{VOX},volume=1.0,aformat=sample_rates=48000:channel_layouts=mono[v];"
-          f"[2:a]atrim=0:{adur:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=mono,"
-          f"loudnorm=I={lufs}:TP=-2.0:LRA=11,aresample=48000,afade=t=in:st=0:d=0.5,afade=t=out:st={max(0, fin - fd):.3f}:d={fd:.3f}[m];"
+    maf, _, _ = VL.musica_cadena(musica, adur, lufs, fade_s, desde)
+    fc = (f"[1:a]{vox},volume=1.0,aformat=sample_rates=48000:channel_layouts=mono[v];"
+          f"[2:a]{maf}[m];"
           f"[v][m]amix=inputs=2:duration=first:normalize=0[mx];[mx]alimiter=limit=0.9:level=false[a]")
     r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(spine), "-i", str(musica),
                         "-filter_complex", fc, "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -169,7 +156,7 @@ def main():
         edf.write_text(json.dumps(ed, ensure_ascii=False, indent=1), encoding="utf-8")
     for q in objetivos:
         tmp = q.with_name(q.stem + "_musica.mp4")
-        if remezclar(q, spine, mf, lufs, job.get("music_fade_s", 3.0), tmp):
+        if remezclar(q, spine, mf, lufs, job.get("music_fade_s", 3.0), tmp, job.get("music_desde", 0)):
             tmp.unlink(missing_ok=True)
             return 1
         tmp.replace(q)
