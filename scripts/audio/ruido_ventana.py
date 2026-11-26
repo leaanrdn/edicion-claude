@@ -7,7 +7,7 @@ Config (si faltan flags) en `<proyecto>/_edicion.json[adN]["ruido_blanco"] = {"d
 Qué hace sobre `edit/final.mp4` (el video va por stream copy; sólo cambia el audio):
   1. Ruido ROSA (`anoisesrc`), calibrado por EBU R128 integrado en la ventana a `lufs` (default −30; `--db` = ganancia fija).
      Fade-in 0,2 s, fade-out 0,05 s que TERMINA en `hasta`. Se SUMA (el sonido de apertura de la luz no se toca).
-  2. MÚSICA fuera de la ventana: se reconstruye la música con la MISMA cadena de `voz_fv4_en_base.py` (loudnorm, fades,
+  2. MÚSICA fuera de la ventana: se reconstruye la música con la MISMA cadena del motor (`comun/voz_lufs.musica_cadena`, fades,
      recorte al largo) y se RESTA de la ventana (1 − g(t)); g = 0 hasta `hasta`, rampa lineal de `musica_in` s (default
      0,25) y 1 después → la música entra con fade corto justo en el corte. No hace falta tocar el build.
   3. Idempotente: la primera vez guarda `edit/final.sin_ruido.mp4`; se re-aplica sobre esa copia mientras `final.mp4` sea
@@ -24,6 +24,8 @@ import soundfile as sf
 E = Path(__file__).resolve().parents[2]
 MUSDIR = E / "MUSIC"
 SR = 48000
+sys.path.insert(0, str(E / "scripts" / "comun"))
+import voz_lufs as VL  # noqa: E402
 
 
 def run(cmd, cap=False):
@@ -97,17 +99,14 @@ def main():
     x, _ = sf.read(str(base), dtype="float64")
     n = len(x)
 
-    # música reconstruida (misma cadena que voz_fv4_en_base.py)
+    # música reconstruida (25-11: la MISMA cadena del motor, `comun/voz_lufs.musica_cadena` = build.py::music_mux —
+    # fin audible, `music_desde`—; antes, una copia que usaba el largo del archivo y no veía `music_desde`)
     mus = np.zeros(n)
-    if J.get("music"):
-        mp = MUSDIR / J["music"]
-        mdur = dur(mp)
-        fin_m, fd = (mdur, float(J.get("music_fade_s", 3.0))) if mdur < adur - 0.05 else (adur, 2.0)
+    _mus = VL.musica_de_job(J, MUSDIR, adur)
+    if _mus:
+        mp, maf, _, _ = _mus
         mw = W / "musica.wav"
-        run(["ffmpeg", "-y", "-i", mp, "-af",
-             f"atrim=0:{adur:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=mono,"
-             f"loudnorm=I={J.get('music_lufs', -31)}:TP=-2.0:LRA=11,aresample=48000,afade=t=in:st=0:d=0.5,"
-             f"afade=t=out:st={max(0, fin_m - fd):.3f}:d={fd:.3f}", "-t", f"{adur:.3f}", "-ar", SR, mw])
+        run(["ffmpeg", "-y", "-i", mp, "-af", maf, "-t", f"{adur:.3f}", "-ar", SR, mw])
         m, _ = sf.read(str(mw), dtype="float64")
         if m.ndim > 1:
             m = m.mean(1)

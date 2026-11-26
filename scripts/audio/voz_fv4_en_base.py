@@ -4,8 +4,8 @@
     python scripts/audio/voz_fv4_en_base.py <proyecto> <adN>        (Python312; el FV4 lo corre en .venv-voz)
 
 1. `edit/spine.wav` → `edit/spine_fv4.wav` (aislar_voz.py --motor voz-llena; si ya existe, se reusa).
-2. Re-mezcla con la MISMA cadena de build.py::music_mux (loudnorm −14 · vvol · música job["music"] a music_lufs,
-   fades 0,5/2 s, amix + alimiter 0.9) y largo = dur(spine).
+2. Re-mezcla con la MISMA cadena de build.py::music_mux = `comun/voz_lufs.py` (voz −14 LINEAL + limitador · vvol ·
+   música job["music"] a music_lufs, fades 0,5/2 s, music_desde, amix + alimiter 0.9) y largo = dur(spine).
 3. Verifica sincronía por ENVOLVENTE contra el audio actual de av_nosubs (lag 0 ±10 ms, corr ≥0,8) — si la
    composición hubiera corrido el audio, frena.
 4. Backup `edit/_old/pre-fv4/av_nosubs.mp4` y remux (video copy). Después: `editar.py … --desde subs --seguir`.
@@ -22,6 +22,8 @@ import numpy as np
 E = Path(__file__).resolve().parents[2]
 VENV = E / ".venv-voz" / "Scripts" / "python.exe"
 MUSDIR = E / "MUSIC"
+sys.path.insert(0, str(E / "scripts" / "comun"))
+import voz_lufs as VL  # noqa: E402
 
 
 def run(cmd):
@@ -114,18 +116,15 @@ def main():
     print(f"[fv4] spine {adur:.3f} s · fv4 {dur(fv4):.3f} s")
 
     nuevo = ED / "_audio_fv4.m4a"
-    vox = f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume={J.get('vvol', 1.0)}"
-    if J.get("music"):
-        lufs = J.get("music_lufs", -31)
-        # música más corta que el video → sin loop: degradé al final y el resto sin música (Leandro 03-10)
-        mdur = dur(MUSDIR / J["music"])
-        fin, fd = (mdur, float(J.get("music_fade_s", 3.0))) if mdur < adur - 0.05 else (adur, 2.0)
+    # 25-11 (Leandro: «los a-rolls deben tener siempre el MISMO LUFS»): voz y música = `comun/voz_lufs.py`
+    # (= build.py::music_mux); antes, una copia del `loudnorm` dinámico que separaba las tomas 0,3-0,4 LU.
+    vox = f"{VL.vox_lineal(fv4)},volume={J.get('vvol', 1.0)}"
+    _mus = VL.musica_de_job(J, MUSDIR, adur)
+    if _mus:
         fc = (f"[0:a]{vox},aformat=sample_rates=48000:channel_layouts=mono[v];"
-              f"[1:a]atrim=0:{adur:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=mono,"
-              f"loudnorm=I={lufs}:TP=-2.0:LRA=11,aresample=48000,afade=t=in:st=0:d=0.5,"
-              f"afade=t=out:st={max(0, fin - fd):.3f}:d={fd:.3f}[m];"
+              f"[1:a]{_mus[1]}[m];"
               f"[v][m]amix=inputs=2:duration=first:normalize=0[mx];[mx]alimiter=limit=0.9:level=false[a]")
-        run(["ffmpeg", "-y", "-i", fv4, "-i", MUSDIR / J["music"], "-filter_complex", fc,
+        run(["ffmpeg", "-y", "-i", fv4, "-i", _mus[0], "-filter_complex", fc,
              "-map", "[a]", "-t", f"{adur:.3f}", "-c:a", "aac", "-b:a", "192k", nuevo])
     else:
         run(cmd_sin_musica(fv4, vox, adur, nuevo))   # X1: con el flag, `-t {adur}` igual que la rama con música

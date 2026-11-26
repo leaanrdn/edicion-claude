@@ -2,7 +2,7 @@
 
 El build mezcla job["music"] en el av_nosubs del hook, hook_pip_founder le aplica atempo=cadencia, y el pegado
 (_COMPOSICION.md §4) vuelve a mezclar la canción -> dos copias desfasadas. Acá la voz se reconstruye desde
-edit/spine.wav (la voz del build, sin música) con la MISMA cadena (loudnorm -14 + vvol + atempo cadencia),
+edit/spine.wav (la voz del build, sin música) con la MISMA cadena (comun/voz_lufs: −14 lineal + vvol + atempo cadencia),
 se verifica sincronía contra el audio del hook actual (correlación cruzada) y recién ahí se pega + música UNA vez + fx.
 
 uso: python pegar_hook_solovoz.py <proyecto> <adN> [--pad S] [--cuts "a b c"] [--musica monton/X.WAV] [--cuerpo ruta]
@@ -18,7 +18,11 @@ except ImportError:
     sys.exit('!! este python no tiene cv2 (¿video-use/.venv?): correr con "C:/Program Files/Python312/python" sin VIRTUAL_ENV')
 
 E = Path(__file__).resolve().parents[2]
-FX = Path.home() / ".claude/skills/edicion-aroll/scripts/fx_pass.py"
+# 25-11 (Leandro: «los a-rolls deben tener siempre el MISMO LUFS»): voz y música = `comun/voz_lufs.py` (= build.py::music_mux).
+# Antes acá había dos copias del `loudnorm` dinámico (voz del hook y total) que separaban las tomas 0,3-0,4 LU.
+sys.path.insert(0, str(E / "scripts" / "comun"))
+import voz_lufs as VL  # noqa: E402
+FX =Path.home() / ".claude/skills/edicion-aroll/scripts/fx_pass.py"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("proyecto"); ap.add_argument("pieza")
@@ -71,8 +75,9 @@ def p5(f, t0, t1):
 
 dH_a = dur(H, "a:0"); dH_v = dur(H, "v:0")
 voz = PG / "voz.wav"
-run(["ffmpeg", "-y", "-i", a.spine or ED / "spine.wav", "-af",
-     f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume={job.get('vvol', 1.0)},atempo={fac}",
+_sp = a.spine or ED / "spine.wav"
+run(["ffmpeg", "-y", "-i", _sp, "-af",
+     f"{VL.vox_lineal(_sp)},volume={job.get('vvol', 1.0)},atempo={fac}",
      "-t", f"{dH_a:.4f}", voz])
 # sincronía: voz nueva vs audio actual del hook (la música va a -32, la voz manda la correlación)
 x = pcm(H); y = pcm(voz)
@@ -107,10 +112,11 @@ run(["ffmpeg", "-y", "-i", hp, "-i", cuerpo, "-filter_complex",
 D = dur(cc_, "v:0")
 am = PG / "avmusic.mp4"
 lufs = job.get("music_lufs", -32)
-run(["ffmpeg", "-y", "-i", cc_, "-stream_loop", "-1", "-i", E / "MUSIC" / musica, "-filter_complex",
-     f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[v];[1:a]atrim=0:{D:.3f},asetpts=N/SR/TB,"
-     f"aformat=sample_rates=48000:channel_layouts=mono,loudnorm=I={lufs}:TP=-2.0:LRA=11,aresample=48000,"
-     f"afade=t=in:st=0:d=0.5,afade=t=out:st={D - 2:.3f}:d=2.0[m];[v][m]amix=inputs=2:duration=first:normalize=0[mx];"
+# 25-11: música = build.py::music_mux (voz_lufs.musica_cadena: UNA vez, sin `-stream_loop`; degradé al fin audible si es
+# más corta — regla 03-10, que este script de 30-09 no tenía). La voz del pegado (hook + cuerpo) va lineal a −14.
+_maf, _, _ = VL.musica_cadena(E / "MUSIC" / musica, D, lufs, job.get("music_fade_s", 3.0))
+run(["ffmpeg", "-y", "-i", cc_, "-i", E / "MUSIC" / musica, "-filter_complex",
+     f"[0:a]{VL.vox_lineal(cc_)}[v];[1:a]{_maf}[m];[v][m]amix=inputs=2:duration=first:normalize=0[mx];"
      f"[mx]alimiter=limit=0.9:level=false[a]", "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
      "-b:a", "192k", "-t", f"{D:.3f}", am])
 cuts = a.cuts.split() if a.cuts else [f"{dHP:.3f}"]

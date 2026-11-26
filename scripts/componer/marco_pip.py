@@ -26,7 +26,7 @@ Todo lo que es de la pieza vive en `<edit>/compose.json` (este script no lleva r
 Rutas relativas de compose.json se resuelven contra la carpeta del job (`root`).
 
 Idempotente: lee SIEMPRE video_concat.mp4 + spine.wav (salidas del build), nunca su propia salida.
-La música sale del job.json con la MISMA cadena que build.py::music_mux (voz −14, música music_lufs).
+La música sale del job.json con la MISMA cadena que build.py::music_mux (`comun/voz_lufs.py`: voz −14 lineal, música music_lufs).
 """
 import json, subprocess, sys, math, re
 from pathlib import Path
@@ -251,17 +251,17 @@ run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[vout]", "-
      "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-video_track_timescale", "30000", str(VID)])
 
 # ---------------------------------------------------------------- mezcla (idéntica a build.py::music_mux)
+# 25-11 (Leandro: «los a-rolls deben tener siempre el MISMO LUFS»): voz y música = `comun/voz_lufs.py`; antes, una copia
+# del `loudnorm` dinámico que separaba las tomas 0,3-0,4 LU sobre un spine ya igualado (H80 ad2).
+import voz_lufs as VL
 OUT = EDIT / "av_nosubs.mp4"
-VOX = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
-mus = (MUSDIR / J["music"]) if J.get("music") else None
+VOX = VL.vox_lineal(VOZ)
 adur = dur(VOZ)
+_mus = VL.musica_de_job(J, MUSDIR, adur)
+mus = _mus[0] if _mus else None
 if mus:
-    # música más corta que el video → sin loop: degradé al final y el resto sin música (Leandro 03-10)
-    mdur = dur(mus)
-    fin, fd = (mdur, float(J.get("music_fade_s", 3.0))) if mdur < adur - 0.05 else (adur, 2.0)
     fa = (f"[1:a]{VOX},volume={J.get('vvol',1.0)},aformat=sample_rates=48000:channel_layouts=mono[v];"
-          f"[2:a]atrim=0:{adur:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=mono,"
-          f"loudnorm=I={J.get('music_lufs',-31)}:TP=-2.0:LRA=11,aresample=48000,afade=t=in:st=0:d=0.5,afade=t=out:st={max(0,fin-fd):.3f}:d={fd:.3f}[m];"
+          f"[2:a]{_mus[1]}[m];"
           f"[v][m]amix=inputs=2:duration=first:normalize=0[mx];[mx]alimiter=limit=0.9:level=false[a]")
     run(["ffmpeg", "-y", "-i", str(VID), "-i", str(VOZ), "-i", str(mus), "-filter_complex", fa,
          "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(OUT)])
