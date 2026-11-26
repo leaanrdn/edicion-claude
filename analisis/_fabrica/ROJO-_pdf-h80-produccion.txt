@@ -1,5 +1,5 @@
 C:\Users\user\Downloads\EdicionClaude\analisis\_pdf-h80-produccion.json
-falló: qa_reno · 25-11 20:49
+falló: qa_reno · 25-11 21:18
 
 ── qa_reno (rc 1)
 ok    qa_tanda — 8/8  (dispersión >20%: 0  ·  NO ENTRAN en su clip (8 o 10 s): 0  ·  bloques CORTOS: 0 (amarillo, no corta))

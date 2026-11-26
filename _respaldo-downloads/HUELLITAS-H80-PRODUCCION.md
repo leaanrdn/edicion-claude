@@ -220,7 +220,7 @@ ugc, iphone shot. MISMO hombre de la foto adjunta, veterinario argentino de 33 a
 _relleno (se corta al editar): Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Te voy a contar algo que casi nadie sabe sobre el rascado de los perros. Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Te voy a contar algo que casi nadie sabe sobre el rascado de los perros. Esto lo tendría que saber todo el mundo. Es algo que casi nadie te explica." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 2 · Dolor 1/2 · 8,6 s (Veo 3.1)
@@ -228,7 +228,7 @@ _relleno (se corta al editar): Esto lo tendría que saber todo el mundo. Es algo
 _relleno (se corta al editar): Es una de esas cosas que conviene saber. Así es._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "La gente suele enfocarse en shampoos, cremas o en cambiarle el balanceado, pero eso ya no alcanza. Es una de esas cosas que conviene saber. Así es." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "La gente suele enfocarse en shampoos, cremas o en cambiarle el balanceado, pero eso ya no alcanza. Es una de esas cosas que conviene saber. Así es." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 3 · Dolor 2/2 · 8,4 s (Veo 3.1)
@@ -236,7 +236,7 @@ _relleno (se corta al editar): Es una de esas cosas que conviene saber. Así es.
 _relleno (se corta al editar): Escuchá bien lo que te digo._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Ninguna bolsa, por más que te prometa frenar la picazón, le devuelve a su intestino las bacterias buenas que perdió. Escuchá bien lo que te digo." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Ninguna bolsa, por más que te prometa frenar la picazón, le devuelve a su intestino las bacterias buenas que perdió. Escuchá bien lo que te digo." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 4 · Semilla de consecuencia 1/2 · 8,5 s (Veo 3.1)
@@ -244,7 +244,7 @@ _relleno (se corta al editar): Escuchá bien lo que te digo._
 _relleno (se corta al editar): Y te lo digo con conocimiento de causa. Es así, de verdad._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y ahí está la clave: el 70 % de las defensas del perro vive en el intestino. Y te lo digo con conocimiento de causa. Es así, de verdad." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y ahí está la clave: el 70 % de las defensas del perro vive en el intestino. Y te lo digo con conocimiento de causa. Es así, de verdad." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 5 · Semilla de consecuencia 2/2 · 8,6 s (Veo 3.1)
@@ -252,7 +252,7 @@ _relleno (se corta al editar): Y te lo digo con conocimiento de causa. Es así, 
 _relleno (se corta al editar): Eso es lo que quiero que entiendas. Posta._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Cuando a ese intestino le faltan bacterias buenas, las defensas se descontrolan, y eso sale por la piel. Eso es lo que quiero que entiendas. Posta." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Cuando a ese intestino le faltan bacterias buenas, las defensas se descontrolan, y eso sale por la piel. Eso es lo que quiero que entiendas. Posta." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 6 · Producto 1/3 · 8,4 s (Veo 3.1)
@@ -260,7 +260,7 @@ _relleno (se corta al editar): Eso es lo que quiero que entiendas. Posta._
 _relleno (se corta al editar): Lo repito porque importa mucho._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Por eso los probióticos son tan interesantes, y yo los considero un pequeño superalimento de todos los días. Lo repito porque importa mucho." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Por eso los probióticos son tan interesantes, y yo los considero un pequeño superalimento de todos los días. Lo repito porque importa mucho." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 7 · Producto 2/3 · 8,6 s (Veo 3.1)
@@ -268,7 +268,7 @@ _relleno (se corta al editar): Lo repito porque importa mucho._
 _relleno (se corta al editar): Es así._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "En una sola medida de Huellitas tenés aproximadamente 5 mil millones de bacterias buenas, que ayudan a cuidar al perro desde adentro. Es así." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "En una sola medida de Huellitas tenés aproximadamente 5 mil millones de bacterias buenas, que ayudan a cuidar al perro desde adentro. Es así." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 8 · Producto 3/3 · 8,4 s (Veo 3.1)
@@ -276,13 +276,13 @@ _relleno (se corta al editar): Es así._
 _relleno (se corta al editar): Y esto le pasa a muchísima gente. Lo digo con total tranquilidad._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y como no tiene olor ni sabor, se lo espolvoreás sobre su comida y ni se entera. Y esto le pasa a muchísima gente. Lo digo con total tranquilidad." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y como no tiene olor ni sabor, se lo espolvoreás sobre su comida y ni se entera. Y esto le pasa a muchísima gente. Lo digo con total tranquilidad." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 9 · Prueba social · 8,9 s (Veo 3.1)
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y no solo vas a ver cambios en la digestión, sino también en la piel, en la picazón y hasta en las ganas de jugar de tu perro. Le mejorás la calidad de vida." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y no solo vas a ver cambios en la digestión, sino también en la piel, en la picazón y hasta en las ganas de jugar de tu perro. Le mejorás la calidad de vida." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 10 · Oferta 1/2 · 8,4 s (Veo 3.1)
@@ -290,7 +290,7 @@ _relleno (se corta al editar): Y esto le pasa a muchísima gente. Lo digo con to
 _relleno (se corta al editar): Y nadie te lo dice así de claro. Así de simple._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Por eso, para mí, cuidar el intestino tendría que ser parte de la rutina diaria de todos los perros. Y nadie te lo dice así de claro. Así de simple." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Por eso, para mí, cuidar el intestino tendría que ser parte de la rutina diaria de todos los perros. Y nadie te lo dice así de claro. Así de simple." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 #### Bloque 11 · Oferta 2/2 · 8,4 s (Veo 3.1)
@@ -298,7 +298,7 @@ _relleno (se corta al editar): Y nadie te lo dice así de claro. Así de simple.
 _relleno (se corta al editar): Esto conviene tenerlo claro. Ojo con esto._
 
 ```
-[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y para no cortarlo nunca, lo más cómodo es la suscripción: te llega solo todos los meses, más barato. Esto conviene tenerlo claro. Ojo con esto." Expresiones: tono tranquilo, gesticula activamente con manos. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
+[UGC, MALE, 33, ARGENTINIAN.] Audioline: "Y para no cortarlo nunca, lo más cómodo es la suscripción: te llega solo todos los meses, más barato. Esto conviene tenerlo claro. Ojo con esto." Expresiones: tono tranquilo, gesticula activamente con manos. MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador. ACCENT: Argentinian Spanish (Rioplatense), voseo, acento porteño natural. encuadre fijo. misma imagen exacta. audio sin microfono, voz no aislada.
 ```
 
 ### B-ROLL A GENERAR · 11

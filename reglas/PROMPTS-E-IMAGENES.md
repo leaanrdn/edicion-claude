@@ -862,3 +862,15 @@ acercar) → 📌🥤 sólo para marcas que se toman diluidas (`se_diluye`: VELI
 ## Huellitas: el producto por dentro (25-11, H80)
 
 (25-11, Leandro) HUELLITAS = probiótico en POLVO BLANCO dentro del doypack verde. Todo prompt (a-roll o b-roll) que abra o muestre el producto por dentro: polvo blanco fino adentro, nunca comida, bolitas ni cápsulas. Modo de uso (imagen oficial de la marca): una MEDIDA chica (cucharita dosificadora blanca) de polvo espolvoreada DIRECTO sobre el balanceado del plato de acero; TIP 1: si come seco, se humedece apenas con agua de una jarrita para que el polvo se adhiera; TIP 2: se puede sumar a premios caseros. La comida del perro es balanceado marrón; el polvo blanco es el producto. (Leandro 25-11: «cuando muestres el producto (atento a los b-rolls), el producto tiene polvo blanco dentro (prebiótico)»)
+
+## Acción en el prompt de video = anclada a UNA palabra (25-11, H80)
+
+(25-11, Leandro) Toda acción física dentro de un prompt de video que habla (verter, levantar el producto, señalar, poner algo en un vaso) se ancla a la PALABRA exacta del diálogo en la que ocurre: «At the word "<palabra>" he pours the powder from the tiny spoon into the THIRD glass («6 semanas»).» Nunca «as he finishes the sentence» ni «while talking». Con ordinal + rótulo cuando hay varios objetos iguales. (Leandro 25-11: «debes indicar cuando (en que momento) coloca el polvo de la cuchara. por ejemplo: At '(palabra)' coloca el polvo de la cuchara dentro del tercer vaso»)
+
+## Réplica: la MIRADA del a-roll se copia de la referencia (25-11, H80)
+
+(25-11, Leandro, H80 c2) Si la persona del a-roll de la referencia NO mira a cámara (entrevista, pódcast, habla a alguien fuera de cuadro), CADA bloque Veo lo dice en «Expresiones:» — «MIRADA: NUNCA mira a cámara, del primer al último cuadro mira fuera de cámara hacia un costado, como hablándole a un entrevistador.» — y el prompt de imagen tampoco dice «mira a cámara». No alcanza con la imagen: Veo la hace mirar a cámara si el bloque no lo prohíbe. Un «habla a cámara (dudoso)» del análisis de la ref se resuelve mirando la ref antes de escribir los bloques. (Leandro 25-11: «el c2 NUNCA MIRA A CAMARA. CORREGIR BLOQUES, EL PROMPT AVATAR YA LO GENERÉ A MANO.»)
+
+## Personaje 3D que habla (producto animado) — NO PERSON ON-SCREEN (25-11)
+
+⛔⛔ (25-11, Leandro, H79-MX ad7) Todo prompt de VIDEO cuyo hablante es un PRODUCTO/PERSONAJE 3D animado (el frasco Emma, ingredientes con cara) lleva «NO PERSON ON-SCREEN.» al inicio y repetido en la ESCENA, el header sin «[UGC, FEMALE…]» (va «[3D ANIMATED, PIXAR STYLE, FEMALE VOICE: adult woman NN, <PAÍS>.]») y la voz explícita «voz de mujer/hombre ADULTO de NN años (never a child voice, never a male/female voice)». Causa: con Ingredientes + «[UGC, FEMALE, 35…] Soy Emma», Veo inventó mujeres reales (12, 13, 14: 3 de 6 tomas) y el reintento sin voz explícita salió con voz de niño. Los ingredientes no-Emma (té, laxante…) no fallaron. (Leandro 25-11: «LOS CLIPS DE EMMA SE GENERAN MAL. VAS A TENER QUE PONER EN EL PROMPT: NO PERSON ON-SCREEN.») (Leandro 25-11: «LOS CLIPS DE EMMA SE GENERAN MAL. VAS A TENER QUE PONER EN EL PROMPT: NO PERSON ON-SCREEN.»)
