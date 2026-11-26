@@ -53,6 +53,7 @@
 
 ## Criterios al editar (los gates del cierre = ALARMAS OPCIONALES desde 24-11; el criterio lo pone Claude)
 Split sin degradé · ningún texto tapa la cara · b-roll exacto al cuadro, no cruza el fin de frase (≤2,0 s caminando; inserts: su tramo + 2) · sub quemado = guión · ningún «corte bug» ni plano < 0,3 s · sub nunca sobre la cabeza del pip (se mueve el sub, nunca se achica el pip) · FOUNDER: b-roll de HOOK una vez en la vida, nunca repetido en un video (→ BROLL) · cartel del hook en UNA altura · JAMÁS achicar/bajar el a-roll · cartel con contraste ≥ 4,5 (GRANDE ≥ 3:1; si no llega, sombreado fuerte o caja). Lo feo de verdad (coherencia, frase cortada, cara tapada) se ARREGLA.
+- ⛔⛔⛔ **NARRAR VISUALMENTE EL GUIÓN (26-11, TODO video, todo formato):** antes de elegir/generar un plano, cada frase → «¿qué tiene que VER el espectador?» como lo haría cualquier editor; enumeración = un clip por cosa nombrada; transformación = ANTES extremo vs DESPUÉS impecable, mismo sujeto (si lleva días: 2 clips de momentos distintos); el daño por la causa del guión y como es en la realidad → `reglas/EDICION-CORTES-Y-MOTOR.md` § Narrar visualmente.
 
 ## ⛔ Lo que rompe en silencio en CUALQUIER tarea (una línea; el detalle en su `reglas/`)
 - **TEXTO DEL CLIENTE = verbatim y está bien como viene** (no se señalan dosis, «riego», listas; `guion_vs_cliente.py` mide; marcadores «___»/[EJEMPLO] tal cual) → GUION-Y-COPY.

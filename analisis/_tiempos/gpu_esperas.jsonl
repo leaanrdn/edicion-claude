@@ -418,3 +418,6 @@
 {"ts": "2026-11-25 19:45:08", "quien": "quitar_subs ref83 plano 0 [quitar_subs.py pid 2496]", "dev": "cuda", "espera_s": 373.4, "motivo": "gpu", "tanda": "../H80/_referencias/ref83.mp4", "pieza": null}
 {"ts": "2026-11-25 19:45:32", "quien": "espacios ref84,ref80,ref83,ref82,ref81 [analizar_referencias.py pid 32104]", "dev": "cuda", "espera_s": 24.5, "motivo": "gpu", "tanda": "../H80", "pieza": null}
 {"ts": "2026-11-25 19:45:58", "quien": "quitar_subs ref83 plano 1 [quitar_subs.py pid 2496]", "dev": "cuda", "espera_s": 25.0, "motivo": "gpu", "tanda": "../H80/_referencias/ref83.mp4", "pieza": null}
+{"ts": "2026-11-26 13:24:18", "quien": "transcribir analizar_referencias.py [analizar_referencias.py pid 4316]", "dev": "cpu", "espera_s": 600.5, "motivo": "gpu", "tanda": "../ARKON", "pieza": null}
+{"ts": "2026-11-26 13:45:15", "quien": "sin_gemini banco B ref1 [analizar_referencias.py pid 18936]", "dev": "cuda", "espera_s": 760.1, "motivo": "gpu", "tanda": "../ARKON", "pieza": null}
+{"ts": "2026-11-26 13:45:39", "quien": "fabrica foco vidal-v09.mp4 [fabrica.py pid 24468]", "dev": "cuda", "espera_s": 23.5, "motivo": "gpu", "tanda": null, "pieza": null}

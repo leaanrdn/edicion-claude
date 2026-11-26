@@ -131,42 +131,11 @@
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h80-produccion.json": "7c4c68bc0fa1de81812feca310deabc335795ffb",
   "c:\\users\\user\\downloads\\huellitas-h80-c1-omni.md": "899b3bc2035db98a87766b0ce4c48778bdf51393",
-  "c:\\users\\user\\downloads\\huellitas-h80-c1-omni-b5-b12.md": "59e3b4e45abd007d18141ddecfa5a3752e991176"
+  "c:\\users\\user\\downloads\\huellitas-h80-c1-omni-b5-b12.md": "59e3b4e45abd007d18141ddecfa5a3752e991176",
+  "c:\\users\\user\\downloads\\final claude\\vidal": "2b44ccdc4a6cca134e0f4ab9bef791151294d2f4"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "19-11 03:05",
-   "receta": "foco-renovada",
-   "fuente": "H77-V2",
-   "seg": 591,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
-  },
-  {
-   "t": "19-11 13:22",
-   "receta": "foco-renovada",
-   "fuente": "H77-V2",
-   "seg": 1013,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\H77-V2\\FOCO-H77-V2.pdf"
-  },
-  {
-   "t": "19-11 21:30",
-   "receta": "foco-renovada",
-   "fuente": "SOLVIS",
-   "seg": 1385,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
-  },
-  {
-   "t": "19-11 21:44",
-   "receta": "foco-renovada",
-   "fuente": "SOLVIS",
-   "seg": 748,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\SOLVIS\\FOCO-SOLVIS.pdf"
-  },
   {
    "t": "19-11 22:18",
    "receta": "foco-renovada",
@@ -614,6 +583,38 @@
    "seg": 2,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\HUELLITAS-H80-c1-OMNI-B5-B12.pdf"
+  },
+  {
+   "t": "26-11 10:27",
+   "receta": "foco-renovada",
+   "fuente": "VIDAL",
+   "seg": 575,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\VIDAL\\FOCO-VIDAL.pdf"
+  },
+  {
+   "t": "26-11 11:26",
+   "receta": "foco-renovada",
+   "fuente": "VIDAL",
+   "seg": 1256,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\VIDAL\\FOCO-VIDAL.pdf"
+  },
+  {
+   "t": "26-11 11:52",
+   "receta": "foco-renovada",
+   "fuente": "VIDAL",
+   "seg": 1361,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\VIDAL\\FOCO-VIDAL.pdf"
+  },
+  {
+   "t": "26-11 12:28",
+   "receta": "foco-renovada",
+   "fuente": "VIDAL",
+   "seg": 1086,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\VIDAL\\FOCO-VIDAL.pdf"
   }
  ],
  "recetas": [
