@@ -39,6 +39,7 @@ detección es un bug del instrumento, no un hallazgo.* Antes de explicar un núm
 
 | síntoma | causa | qué hacer |
 |---|---|---|
+| (26-11) clips 3D de Omni arrancan todos con el mismo encuadre (el de la imagen del lugar) | la imagen del lugar va de ingrediente y Omni copia su encuadre como primer cuadro | una imagen del lugar por ángulo + cada SHOT con encuadre de cine distinto (reglas/PROMPTS-E-IMAGENES § Clips 3D Pixar) |
 | (26-11) El CTA final suena abierto/raro después de cortar el relleno | relleno puesto al final del último bloque: el avatar entona la frase de cierre como si siguiera | en el bloque final, relleno AL PRINCIPIO y sin «Corte.» |
 | (26-11) Imagen POV de Flow sale con un iPhone en cuadro | el prompt decía «POV en primera persona, celular en la mano» | «snapshot iphone shot, en primera persona. NO PHONE ON-SCREEN.» en imagen y video |
 | (26-11) Leandro: «ni yo noto la diferencia de las patas» (antes/después del hook) | prompt del antes tibio («piel roja e irritada»), antes pasado a B/N (mata el rojo) y fondos distintos (alfombra vs manta) | antes EXTREMO + después impecable, mismo encuadre y fondo, antes en color → reglas/BROLL § Transformación MAL vs BIEN |
