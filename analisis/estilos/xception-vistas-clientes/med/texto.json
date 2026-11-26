@@ -1,0 +1,135 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 174.0,
+ "subtitulo": {
+  "posicion": "55% del alto (nivel del pecho del clon que habla)",
+  "composicion": "1 renglón corto en cápsula, palabras agrupadas por frase, centrado sobre la oradora",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "800",
+   "caja": "oración / minúsculas",
+   "tracking": "apretado"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "900",
+   "caja": "MAYÚSCULAS",
+   "tracking": "apretado"
+  },
+  "color_chico": "#FF3815",
+  "color_grande": "#FF3815",
+  "color_destacado": "#FFFFFF sobre fondo de cápsula",
+  "contorno": "no",
+  "sombra": "no",
+  "caja_fondo": "cápsula blanca sólida con esquinas totalmente redondeadas (pill shape) que se adapta al ancho del texto",
+  "sobre_placa": "mantiene la cápsula flotante sobrepuesta al recorte o video insertado"
+ },
+ "placas": {
+  "fondos": [
+   "#FFFFFF liso en cápsulas de subtítulos",
+   "#FF3815 sólido en píldoras de categorías fijas",
+   "transparente / video real de fondo continuo con efecto clon triplicado"
+  ],
+  "tarjetas": "píldoras redondeadas (border-radius alto) para categorías fijas y subtítulos; recortes verticales 9:16 con bordes redondeados y sombra suave para videos insertados",
+  "tipografias": [
+   "Sans-serif geométrica ultra bold en rojo (#FF3815) y blanco (#FFFFFF) para titulares de gancho y etiquetas superiores"
+  ],
+  "numeros": "no aplica",
+  "paleta": [
+   "#FF3815 (rojo-naranja principal para título DIFERENCIA y badges de cabecera)",
+   "#FFFFFF (blanco para textos sobre rojo y fondo de cápsulas de subtítulo)",
+   "#2B3B6B (azul índigo de los pantalones de la presentadora, contraste visual)"
+  ],
+  "recursos": [
+   {
+    "recurso": "Titular fijo superior 'cuál es la DIFERENCIA'",
+    "t": [
+     0.0,
+     89.0
+    ],
+    "como": "Texto estático centrado en el tercio superior; 'cuál es la' en blanco y 'DIFERENCIA' en rojo condensado gigante"
+   },
+   {
+    "recurso": "Píldoras fijas de categorías (Autoridad, Conexión personal, Viralidad)",
+    "t": [
+     0.0,
+     89.0
+    ],
+    "como": "Tres rectángulos rojos redondeados fijos sobre las cabezas de cada clon"
+   },
+   {
+    "recurso": "Insert picture-in-picture (ejemplos de videos/pantallas)",
+    "t": [
+     9.0,
+     16.5,
+     21.0,
+     22.5,
+     31.0,
+     32.0,
+     33.0,
+     56.5,
+     58.0,
+     60.0
+    ],
+    "como": "Miniatura vertical flotante que hace pop-in en el torso/piernas de la oradora para ilustrar el ejemplo citado"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "oradora→oradora (clones)",
+   "tipo": "corte directo de micrófono y cambio de posición de subtítulo",
+   "dur_ms": 0,
+   "t": [
+    1.5,
+    5.0,
+    8.0,
+    25.0,
+    40.0,
+    66.0,
+    78.0
+   ]
+  },
+  {
+   "entre": "ejemplos PIP",
+   "tipo": "pop / escala rápida",
+   "dur_ms": 150,
+   "t": [
+    9.0,
+    16.5,
+    21.0,
+    31.0,
+    56.5
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "pop / swoosh",
+   "cuando": "aparición de miniaturas de ejemplo y cambio de oradora",
+   "t": [
+    9.0,
+    16.5,
+    21.0,
+    31.0,
+    40.0,
+    56.5
+   ]
+  }
+ ],
+ "otros": [
+  "Efecto de clonación triplicada estática en toma fija vertical",
+  "Interacción alternada con un único micrófono de corbata sostenido a mano",
+  "Subtítulos dinámicos en píldora blanca pegada a la figura activa"
+ ]
+}

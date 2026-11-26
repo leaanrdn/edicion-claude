@@ -1,0 +1,197 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.503,
+  "altura_fija": false,
+  "frac_en_sitio": 0.839,
+  "tramos": [
+   {
+    "t0": 0.0,
+    "t1": 6.08,
+    "y": 0.502
+   },
+   {
+    "t0": 6.22,
+    "t1": 8.12,
+    "y": 0.436
+   },
+   {
+    "t0": 8.27,
+    "t1": 43.66,
+    "y": 0.502
+   },
+   {
+    "t0": 43.76,
+    "t1": 45.75,
+    "y": 0.579
+   },
+   {
+    "t0": 46.81,
+    "t1": 57.55,
+    "y": 0.502
+   },
+   {
+    "t0": 57.57,
+    "t1": 64.22,
+    "y": 0.553
+   },
+   {
+    "t0": 64.2,
+    "t1": 69.27,
+    "y": 0.504
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.026,
+  "n_carteles": 105,
+  "h_letra": 0.0318
+ },
+ "overlays": [
+  {
+   "t0": 6.22,
+   "t1": 7.29,
+   "texto": "cinthyaacosta.angeloterapia5sem La ame!!!",
+   "caja": [
+    0.239,
+    0.521,
+    0.615,
+    0.557
+   ],
+   "tipo": "globo",
+   "contraste": 158.0
+  },
+  {
+   "t0": 6.22,
+   "t1": 7.29,
+   "texto": "marketingebi5sem Jajajajpuraretencionmeencantaaaaa",
+   "caja": [
+    0.207,
+    0.577,
+    0.713,
+    0.616
+   ],
+   "tipo": "rotulo",
+   "contraste": 177.0
+  },
+  {
+   "t0": 17.82,
+   "t1": 19.09,
+   "texto": "GUARDALOOO",
+   "caja": [
+    0.176,
+    0.728,
+    0.887,
+    0.775
+   ],
+   "tipo": "rotulo",
+   "contraste": 233.0
+  },
+  {
+   "t0": 21.82,
+   "t1": 22.93,
+   "texto": "Interrupcion de patron",
+   "caja": [
+    0.1,
+    0.529,
+    0.98,
+    0.584
+   ],
+   "tipo": "rotulo",
+   "contraste": 213.8
+  },
+  {
+   "t0": 51.02,
+   "t1": 51.88,
+   "texto": "inesperado",
+   "caja": [
+    0.241,
+    0.508,
+    0.765,
+    0.592
+   ],
+   "tipo": "rotulo",
+   "contraste": 240.0
+  },
+  {
+   "t0": 67.83,
+   "t1": 69.02,
+   "texto": "Follow",
+   "caja": [
+    0.659,
+    0.555,
+    0.765,
+    0.576
+   ],
+   "tipo": "sello",
+   "contraste": 55.0
+  },
+  {
+   "t0": 67.83,
+   "t1": 69.06,
+   "texto": "@araaprudente",
+   "caja": [
+    0.304,
+    0.555,
+    0.528,
+    0.578
+   ],
+   "tipo": "rotulo",
+   "contraste": 189.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 3.47,
+   "t1": 5.54,
+   "texto": "Comoperderelmiedoa hablarle ala camara:",
+   "caja": [
+    0.409,
+    0.578,
+    0.618,
+    0.605
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.26,
+   "t1": 7.29,
+   "texto": "del autor Nopuedocreerquehayavistotodoel video!iaia sos una aenia!! lizroteladigital4sem Buen ganchovisual. Responder Ocultar",
+   "caja": [
+    0.209,
+    0.653,
+    0.702,
+    0.782
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 31.75,
+   "t1": 32.73,
+   "texto": "una oportunidad",
+   "caja": [
+    0.161,
+    0.513,
+    0.869,
+    0.583
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 47.26,
+   "t1": 48.54,
+   "texto": "Como perderel miedoa hablarlealacamara:",
+   "caja": [
+    0.383,
+    0.614,
+    0.641,
+    0.646
+   ],
+   "motivo": "reaparece en otro tramo"
+  }
+ ],
+ "_meta": {
+  "dur_s": 69.5,
+  "seg_ocr": 78.9,
+  "fps": 15.0
+ }
+}

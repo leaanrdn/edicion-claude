@@ -1,0 +1,43 @@
+{
+  "entrada": "analisis\\estilos\\xception-vistas-clientes\\ref\\ref.mp4",
+  "fuente": "musica",
+  "ventanas": 7,
+  "ranking": [
+    {
+      "ventanas": 3,
+      "tramos": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          6.0,
+          18.0
+        ],
+        [
+          12.0,
+          24.0
+        ]
+      ],
+      "key": "342158320",
+      "titulo": "Dark Red",
+      "artista": "Steve Lacy",
+      "shazam": "https://www.shazam.com/track/342158320/dark-red",
+      "en_cancion": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          6.0,
+          12.4
+        ],
+        [
+          12.0,
+          24.0
+        ]
+      ],
+      "sigue_en_s": 36.0
+    }
+  ]
+}

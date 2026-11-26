@@ -1,0 +1,1711 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.528,
+  "altura_fija": false,
+  "frac_en_sitio": 0.19,
+  "tramos": [
+   {
+    "t0": 2.58,
+    "t1": 2.88,
+    "y": 0.914
+   },
+   {
+    "t0": 6.08,
+    "t1": 6.25,
+    "y": 0.621
+   },
+   {
+    "t0": 9.92,
+    "t1": 10.08,
+    "y": 0.341
+   },
+   {
+    "t0": 11.92,
+    "t1": 12.08,
+    "y": 0.946
+   },
+   {
+    "t0": 12.42,
+    "t1": 13.38,
+    "y": 0.209
+   },
+   {
+    "t0": 15.08,
+    "t1": 16.25,
+    "y": 0.47
+   },
+   {
+    "t0": 21.08,
+    "t1": 22.08,
+    "y": 0.337
+   },
+   {
+    "t0": 21.08,
+    "t1": 22.25,
+    "y": 0.413
+   },
+   {
+    "t0": 21.08,
+    "t1": 21.88,
+    "y": 0.477
+   },
+   {
+    "t0": 21.42,
+    "t1": 21.58,
+    "y": 0.396
+   },
+   {
+    "t0": 22.42,
+    "t1": 22.75,
+    "y": 0.071
+   },
+   {
+    "t0": 29.08,
+    "t1": 30.58,
+    "y": 0.079
+   },
+   {
+    "t0": 29.72,
+    "t1": 30.88,
+    "y": 0.491
+   },
+   {
+    "t0": 39.08,
+    "t1": 41.38,
+    "y": 0.594
+   },
+   {
+    "t0": 44.58,
+    "t1": 46.08,
+    "y": 0.56
+   },
+   {
+    "t0": 45.92,
+    "t1": 46.08,
+    "y": 0.548
+   },
+   {
+    "t0": 51.22,
+    "t1": 53.88,
+    "y": 0.598
+   },
+   {
+    "t0": 57.58,
+    "t1": 58.38,
+    "y": 0.544
+   },
+   {
+    "t0": 64.58,
+    "t1": 64.88,
+    "y": 0.149
+   },
+   {
+    "t0": 64.72,
+    "t1": 65.38,
+    "y": 0.572
+   },
+   {
+    "t0": 65.42,
+    "t1": 65.58,
+    "y": 0.164
+   },
+   {
+    "t0": 65.58,
+    "t1": 66.25,
+    "y": 0.529
+   },
+   {
+    "t0": 65.92,
+    "t1": 66.08,
+    "y": 0.092
+   },
+   {
+    "t0": 69.42,
+    "t1": 69.58,
+    "y": 0.074
+   },
+   {
+    "t0": 69.92,
+    "t1": 70.88,
+    "y": 0.587
+   },
+   {
+    "t0": 70.08,
+    "t1": 70.75,
+    "y": 0.222
+   },
+   {
+    "t0": 71.42,
+    "t1": 72.25,
+    "y": 0.12
+   },
+   {
+    "t0": 72.92,
+    "t1": 73.38,
+    "y": 0.376
+   },
+   {
+    "t0": 85.08,
+    "t1": 86.38,
+    "y": 0.511
+   },
+   {
+    "t0": 87.58,
+    "t1": 87.88,
+    "y": 0.392
+   },
+   {
+    "t0": 87.72,
+    "t1": 88.08,
+    "y": 0.558
+   },
+   {
+    "t0": 87.92,
+    "t1": 88.08,
+    "y": 0.5
+   },
+   {
+    "t0": 99.58,
+    "t1": 100.08,
+    "y": 0.624
+   },
+   {
+    "t0": 104.42,
+    "t1": 105.08,
+    "y": 0.596
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.133,
+  "n_carteles": 46,
+  "h_letra": 0.0271
+ },
+ "overlays": [
+  {
+   "t0": 1.92,
+   "t1": 2.88,
+   "texto": "ESP LAA",
+   "caja": [
+    0.778,
+    0.928,
+    0.806,
+    0.944
+   ],
+   "tipo": "sello",
+   "contraste": 52.0
+  },
+  {
+   "t0": 14.92,
+   "t1": 16.25,
+   "texto": "Guardado automatico:10:05",
+   "caja": [
+    0.616,
+    0.234,
+    0.998,
+    0.283
+   ],
+   "tipo": "rotulo",
+   "contraste": 164.4
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Mend~",
+   "caja": [
+    0.402,
+    0.242,
+    0.509,
+    0.267
+   ],
+   "tipo": "rotulo",
+   "contraste": 84.0
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "ZCapCut",
+   "caja": [
+    0.224,
+    0.245,
+    0.357,
+    0.271
+   ],
+   "tipo": "rotulo",
+   "contraste": 158.5
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.08,
+   "texto": "Stickers",
+   "caja": [
+    0.707,
+    0.31,
+    0.815,
+    0.328
+   ],
+   "tipo": "rotulo",
+   "contraste": 101.0
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Audio",
+   "caja": [
+    0.487,
+    0.314,
+    0.559,
+    0.331
+   ],
+   "tipo": "rotulo",
+   "contraste": 98.0
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Archlvos multimedla",
+   "caja": [
+    0.233,
+    0.314,
+    0.457,
+    0.334
+   ],
+   "tipo": "rotulo",
+   "contraste": 93.0
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Idioma de origen Espaniol (Latinoamerica)",
+   "caja": [
+    0.515,
+    0.355,
+    0.835,
+    0.417
+   ],
+   "tipo": "rotulo",
+   "contraste": 144.0
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Agregar texto",
+   "caja": [
+    0.246,
+    0.364,
+    0.414,
+    0.385
+   ],
+   "tipo": "rotulo",
+   "contraste": 71.5
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Efectos de t... Plantlla de..",
+   "caja": [
+    0.25,
+    0.443,
+    0.413,
+    0.51
+   ],
+   "tipo": "rotulo",
+   "contraste": 71.0
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Eliminar los subtitulos actuales",
+   "caja": [
+    0.533,
+    0.713,
+    0.941,
+    0.753
+   ],
+   "tipo": "rotulo",
+   "contraste": 104.0
+  },
+  {
+   "t0": 21.08,
+   "t1": 22.25,
+   "texto": "ucca/AppData/Local/CapCut/UserData/Projects/com.lvedlitor.draft/1oo9",
+   "caja": [
+    0.002,
+    0.103,
+    0.752,
+    0.141
+   ],
+   "tipo": "rotulo",
+   "contraste": 122.0
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.38,
+   "texto": "Atajo1",
+   "caja": [
+    0.743,
+    0.244,
+    0.818,
+    0.265
+   ],
+   "tipo": "sello",
+   "contraste": 58.5
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.25,
+   "texto": "Borrarala derecha Mostrar/ocultarelpanelde fotogramasclave Agregarfotogramaclaveenel panefdefotogramasclave Agregarun fotograma",
+   "caja": [
+    0.387,
+    0.476,
+    0.693,
+    0.604
+   ],
+   "tipo": "rotulo",
+   "contraste": 176.0
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.38,
+   "texto": "Aceleracionydesaceleracion",
+   "caja": [
+    0.38,
+    0.702,
+    0.669,
+    0.72
+   ],
+   "tipo": "rotulo",
+   "contraste": 187.0
+  },
+  {
+   "t0": 45.08,
+   "t1": 46.08,
+   "texto": "Aplicar en todos los subtitulos principales",
+   "caja": [
+    0.353,
+    0.349,
+    0.87,
+    0.372
+   ],
+   "tipo": "rotulo",
+   "contraste": 149.0
+  },
+  {
+   "t0": 45.22,
+   "t1": 46.08,
+   "texto": "Sistema",
+   "caja": [
+    0.582,
+    0.53,
+    0.681,
+    0.552
+   ],
+   "tipo": "rotulo",
+   "contraste": 66.0
+  },
+  {
+   "t0": 71.42,
+   "t1": 72.25,
+   "texto": "Clip combinado",
+   "caja": [
+    0.226,
+    0.549,
+    0.428,
+    0.568
+   ],
+   "tipo": "rotulo",
+   "contraste": 63.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 0.58,
+   "t1": 2.75,
+   "texto": "ARIHJIN",
+   "caja": [
+    0.322,
+    0.743,
+    0.659,
+    0.847
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 1.22,
+   "t1": 2.88,
+   "texto": "Reproductor-Lnea de tiempo 01",
+   "caja": [
+    0.185,
+    0.213,
+    0.443,
+    0.235
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 1.42,
+   "t1": 2.88,
+   "texto": "Compartir",
+   "caja": [
+    0.607,
+    0.177,
+    0.709,
+    0.195
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 1.42,
+   "t1": 4.25,
+   "texto": "EditPllot",
+   "caja": [
+    0.893,
+    0.884,
+    0.965,
+    0.898
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 3.22,
+   "t1": 4.25,
+   "texto": "MOrAEHINE2",
+   "caja": [
+    0.407,
+    0.808,
+    0.637,
+    0.867
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 4.08,
+   "t1": 5.08,
+   "texto": "ARIHJIN",
+   "caja": [
+    0.241,
+    0.768,
+    0.7,
+    0.899
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 4.92,
+   "t1": 7.58,
+   "texto": "[Comp",
+   "caja": [
+    0.832,
+    0.97,
+    0.884,
+    0.984
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 5.58,
+   "t1": 6.58,
+   "texto": "AAIHJIN",
+   "caja": [
+    0.282,
+    0.779,
+    0.779,
+    0.897
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.58,
+   "t1": 7.58,
+   "texto": "VARIHJIM",
+   "caja": [
+    0.157,
+    0.719,
+    0.68,
+    0.901
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 11.22,
+   "t1": 12.08,
+   "texto": "AICHICH",
+   "caja": [
+    0.525,
+    0.78,
+    0.869,
+    0.9
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Texto",
+   "caja": [
+    0.59,
+    0.311,
+    0.662,
+    0.328
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 15.08,
+   "t1": 16.25,
+   "texto": "Subtitulos loca...",
+   "caja": [
+    0.247,
+    0.57,
+    0.436,
+    0.597
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.58,
+   "t1": 17.58,
+   "texto": "Ajuste",
+   "caja": [
+    0.359,
+    0.047,
+    0.443,
+    0.066
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.58,
+   "t1": 17.58,
+   "texto": "Espaclo cromatico",
+   "caja": [
+    0.561,
+    0.181,
+    0.809,
+    0.211
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.58,
+   "t1": 17.58,
+   "texto": "Archivosmultimedla Importados:",
+   "caja": [
+    0.563,
+    0.233,
+    0.828,
+    0.283
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 16.58,
+   "t1": 17.58,
+   "texto": "Disposicion de capas Proxy:",
+   "caja": [
+    0.58,
+    0.312,
+    0.89,
+    0.356
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 16.58,
+   "t1": 17.58,
+   "texto": "Nombre de la linea de",
+   "caja": [
+    0.579,
+    0.422,
+    0.862,
+    0.442
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 16.72,
+   "t1": 17.58,
+   "texto": "Dotal",
+   "caja": [
+    0.569,
+    0.031,
+    0.678,
+    0.055
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 19.08,
+   "t1": 20.38,
+   "texto": "de tiempo01",
+   "caja": [
+    0.008,
+    0.503,
+    0.37,
+    0.544
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.25,
+   "texto": "Basico",
+   "caja": [
+    0.076,
+    0.235,
+    0.157,
+    0.258
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.38,
+   "texto": "Lineal",
+   "caja": [
+    0.389,
+    0.744,
+    0.457,
+    0.76
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 24.88,
+   "texto": "Revertir",
+   "caja": [
+    0.089,
+    0.119,
+    0.228,
+    0.145
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 24.88,
+   "texto": "Reflejar",
+   "caja": [
+    0.094,
+    0.182,
+    0.233,
+    0.211
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 24.88,
+   "texto": "Girar",
+   "caja": [
+    0.104,
+    0.248,
+    0.198,
+    0.274
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 24.88,
+   "texto": "Recortar clip",
+   "caja": [
+    0.126,
+    0.369,
+    0.323,
+    0.395
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 23.25,
+   "texto": "Generar subttulos",
+   "caja": [
+    0.193,
+    0.453,
+    0.464,
+    0.479
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 23.38,
+   "texto": "Generar subttulos Sincronizar videoy audio",
+   "caja": [
+    0.165,
+    0.488,
+    0.53,
+    0.52
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.42,
+   "t1": 24.88,
+   "texto": "Transcripcion Abrir la ubicacion delarchivo",
+   "caja": [
+    0.133,
+    0.424,
+    0.553,
+    0.615
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.58,
+   "t1": 24.88,
+   "texto": "Congelar",
+   "caja": [
+    0.08,
+    0.047,
+    0.241,
+    0.082
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.58,
+   "t1": 24.88,
+   "texto": "Recortar",
+   "caja": [
+    0.115,
+    0.311,
+    0.257,
+    0.334
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 22.92,
+   "t1": 24.88,
+   "texto": "Guardar",
+   "caja": [
+    0.604,
+    0.634,
+    0.704,
+    0.653
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 23.72,
+   "t1": 24.88,
+   "texto": "Abrir la ubicacion del archivo",
+   "caja": [
+    0.141,
+    0.573,
+    0.546,
+    0.614
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.08,
+   "t1": 28.38,
+   "texto": "Recortarclip",
+   "caja": [
+    0.0,
+    0.38,
+    0.122,
+    0.404
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.08,
+   "t1": 26.25,
+   "texto": "rarsubttulos onizar videoy audio scripcion rla ubicacion delarchivo",
+   "caja": [
+    0.0,
+    0.429,
+    0.343,
+    0.604
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.42,
+   "t1": 27.58,
+   "texto": "Guardar",
+   "caja": [
+    0.398,
+    0.631,
+    0.5,
+    0.653
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 25.92,
+   "t1": 28.38,
+   "texto": "Shift",
+   "caja": [
+    0.511,
+    0.021,
+    0.572,
+    0.041
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 26.08,
+   "t1": 28.38,
+   "texto": "bompara ajustar la tiempo",
+   "caja": [
+    0.0,
+    0.005,
+    0.29,
+    0.051
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 26.08,
+   "t1": 27.38,
+   "texto": "nscripcion rirlaubicaciondelarchivo",
+   "caja": [
+    0.0,
+    0.541,
+    0.351,
+    0.618
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 26.08,
+   "t1": 28.38,
+   "texto": "Cancelar",
+   "caja": [
+    0.581,
+    0.63,
+    0.683,
+    0.651
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 26.22,
+   "t1": 28.38,
+   "texto": "Recortar",
+   "caja": [
+    0.0,
+    0.328,
+    0.059,
+    0.351
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 26.22,
+   "t1": 27.25,
+   "texto": "erarsubttulos",
+   "caja": [
+    0.0,
+    0.433,
+    0.202,
+    0.461
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 26.22,
+   "t1": 27.25,
+   "texto": "cronizarvideoy:Hazclicparamodificarelacceso directo",
+   "caja": [
+    0.0,
+    0.462,
+    0.72,
+    0.517
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 27.42,
+   "t1": 28.38,
+   "texto": "Congelar",
+   "caja": [
+    0.0,
+    0.106,
+    0.106,
+    0.133
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 27.42,
+   "t1": 28.38,
+   "texto": "Revertir",
+   "caja": [
+    0.0,
+    0.165,
+    0.09,
+    0.193
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 29.08,
+   "t1": 31.38,
+   "texto": "Recortadora deIA",
+   "caja": [
+    0.113,
+    0.045,
+    0.411,
+    0.072
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 29.58,
+   "t1": 30.58,
+   "texto": "Empezararecor",
+   "caja": [
+    0.787,
+    0.055,
+    0.994,
+    0.076
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 31.08,
+   "t1": 32.25,
+   "texto": "IMG0117.MOV00:00:03:15",
+   "caja": [
+    0.148,
+    0.419,
+    0.42,
+    0.442
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 34.42,
+   "t1": 36.38,
+   "texto": "Generando subtitulos...45%",
+   "caja": [
+    0.207,
+    0.503,
+    0.673,
+    0.539
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 37.08,
+   "t1": 38.58,
+   "texto": "SiTengusto Este",
+   "caja": [
+    0.456,
+    0.55,
+    0.698,
+    0.598
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 38.92,
+   "t1": 41.58,
+   "texto": "AT Si Te IMG.0117.NOV00:00:03:15",
+   "caja": [
+    0.109,
+    0.587,
+    0.481,
+    0.641
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 39.08,
+   "t1": 41.58,
+   "texto": "Selecciona archivos mul",
+   "caja": [
+    0.317,
+    0.013,
+    0.737,
+    0.051
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 39.08,
+   "t1": 41.38,
+   "texto": "Recortadora de IA",
+   "caja": [
+    0.002,
+    0.029,
+    0.299,
+    0.066
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 39.58,
+   "t1": 41.58,
+   "texto": "Empezara",
+   "caja": [
+    0.786,
+    0.011,
+    0.994,
+    0.038
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 42.22,
+   "t1": 43.58,
+   "texto": "gust",
+   "caja": [
+    0.451,
+    0.51,
+    0.602,
+    0.563
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.08,
+   "t1": 49.38,
+   "texto": "Subtitulos",
+   "caja": [
+    0.279,
+    0.227,
+    0.431,
+    0.252
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.08,
+   "t1": 49.38,
+   "texto": "Animacion",
+   "caja": [
+    0.622,
+    0.221,
+    0.781,
+    0.246
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.22,
+   "t1": 49.38,
+   "texto": "Seguimlento",
+   "caja": [
+    0.83,
+    0.218,
+    0.996,
+    0.244
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.22,
+   "t1": 49.38,
+   "texto": "Texto",
+   "caja": [
+    0.48,
+    0.225,
+    0.572,
+    0.249
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.22,
+   "t1": 46.08,
+   "texto": "Basico",
+   "caja": [
+    0.485,
+    0.308,
+    0.58,
+    0.332
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.22,
+   "t1": 46.88,
+   "texto": "si te gusto este",
+   "caja": [
+    0.333,
+    0.388,
+    0.557,
+    0.413
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.58,
+   "t1": 49.38,
+   "texto": "Ajuste",
+   "caja": [
+    0.074,
+    0.246,
+    0.159,
+    0.269
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.72,
+   "t1": 49.25,
+   "texto": "ezararecortar",
+   "caja": [
+    0.004,
+    0.66,
+    0.209,
+    0.681
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 45.92,
+   "t1": 49.38,
+   "texto": "Buscar",
+   "caja": [
+    0.333,
+    0.285,
+    0.422,
+    0.308
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 46.08,
+   "t1": 49.38,
+   "texto": "videono",
+   "caja": [
+    0.353,
+    0.417,
+    0.493,
+    0.439
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 46.08,
+   "t1": 49.38,
+   "texto": "de seguirme",
+   "caja": [
+    0.341,
+    0.548,
+    0.546,
+    0.572
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 47.08,
+   "t1": 49.38,
+   "texto": "si Te gusto este",
+   "caja": [
+    0.345,
+    0.34,
+    0.581,
+    0.373
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 47.08,
+   "t1": 49.38,
+   "texto": "3teolvides",
+   "caja": [
+    0.319,
+    0.477,
+    0.513,
+    0.499
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.22,
+   "t1": 55.08,
+   "texto": "Subtitulos",
+   "caja": [
+    0.157,
+    0.144,
+    0.315,
+    0.169
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.22,
+   "t1": 57.58,
+   "texto": "Animaclon",
+   "caja": [
+    0.524,
+    0.16,
+    0.692,
+    0.19
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.22,
+   "t1": 57.58,
+   "texto": "Buscar",
+   "caja": [
+    0.222,
+    0.226,
+    0.319,
+    0.25
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.22,
+   "t1": 54.58,
+   "texto": "gusto este",
+   "caja": [
+    0.243,
+    0.348,
+    0.457,
+    0.382
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.22,
+   "t1": 54.58,
+   "texto": "video no",
+   "caja": [
+    0.252,
+    0.42,
+    0.4,
+    0.448
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.22,
+   "t1": 55.38,
+   "texto": "te olvides",
+   "caja": [
+    0.253,
+    0.514,
+    0.405,
+    0.539
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.42,
+   "t1": 53.88,
+   "texto": "Seguimiento",
+   "caja": [
+    0.757,
+    0.105,
+    0.967,
+    0.134
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 51.58,
+   "t1": 57.58,
+   "texto": "Texto",
+   "caja": [
+    0.378,
+    0.164,
+    0.474,
+    0.191
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 54.58,
+   "t1": 56.88,
+   "texto": "Seguimlento",
+   "caja": [
+    0.74,
+    0.179,
+    0.932,
+    0.208
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 55.08,
+   "t1": 57.08,
+   "texto": "Subttulos",
+   "caja": [
+    0.168,
+    0.184,
+    0.327,
+    0.209
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 55.58,
+   "t1": 56.75,
+   "texto": "olvides",
+   "caja": [
+    0.254,
+    0.524,
+    0.372,
+    0.565
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 58.92,
+   "t1": 61.88,
+   "texto": "Reproductor-Linea de tiempo 01",
+   "caja": [
+    0.043,
+    0.085,
+    0.338,
+    0.115
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 58.92,
+   "t1": 59.88,
+   "texto": "AaIHJIN",
+   "caja": [
+    0.289,
+    0.725,
+    0.652,
+    0.856
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 59.42,
+   "t1": 61.88,
+   "texto": "Compartir",
+   "caja": [
+    0.491,
+    0.066,
+    0.6,
+    0.087
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 62.42,
+   "t1": 63.88,
+   "texto": "seguime",
+   "caja": [
+    0.335,
+    0.616,
+    0.743,
+    0.684
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 62.42,
+   "t1": 63.75,
+   "texto": "AAIHJIN",
+   "caja": [
+    0.085,
+    0.783,
+    0.674,
+    0.948
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 69.92,
+   "t1": 70.88,
+   "texto": "Selecciona archivos muL",
+   "caja": [
+    0.423,
+    0.11,
+    0.874,
+    0.144
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 69.92,
+   "t1": 70.75,
+   "texto": "Recortadora de IA",
+   "caja": [
+    0.089,
+    0.115,
+    0.443,
+    0.142
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 69.92,
+   "t1": 70.88,
+   "texto": "IMG.0117.MOV00:00:03:15",
+   "caja": [
+    0.208,
+    0.648,
+    0.556,
+    0.681
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 71.42,
+   "t1": 72.25,
+   "texto": "Recortadora de IA",
+   "caja": [
+    0.048,
+    0.103,
+    0.402,
+    0.129
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 71.42,
+   "t1": 72.25,
+   "texto": "IMG_0117.MOV00:00:03:15",
+   "caja": [
+    0.17,
+    0.62,
+    0.515,
+    0.649
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 74.92,
+   "t1": 79.38,
+   "texto": "Libre",
+   "caja": [
+    0.35,
+    0.821,
+    0.418,
+    0.841
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 74.92,
+   "t1": 81.08,
+   "texto": "Recortar",
+   "caja": [
+    0.215,
+    0.826,
+    0.326,
+    0.854
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 79.92,
+   "t1": 81.08,
+   "texto": "Libre",
+   "caja": [
+    0.413,
+    0.808,
+    0.477,
+    0.827
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 81.08,
+   "t1": 82.38,
+   "texto": "AICHICH",
+   "caja": [
+    0.315,
+    0.741,
+    0.76,
+    0.869
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 82.08,
+   "t1": 84.25,
+   "texto": "MUrAEHINEE",
+   "caja": [
+    0.459,
+    0.841,
+    0.743,
+    0.922
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 82.72,
+   "t1": 84.38,
+   "texto": "NICHICH",
+   "caja": [
+    0.427,
+    0.775,
+    0.873,
+    0.906
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 89.42,
+   "t1": 91.08,
+   "texto": "NICHICH",
+   "caja": [
+    0.169,
+    0.815,
+    0.682,
+    0.96
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 89.58,
+   "t1": 91.08,
+   "texto": "EditPllot",
+   "caja": [
+    0.841,
+    0.933,
+    0.924,
+    0.959
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 90.22,
+   "t1": 92.88,
+   "texto": "MOrAEHINEE",
+   "caja": [
+    0.211,
+    0.883,
+    0.531,
+    0.968
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 91.42,
+   "t1": 93.88,
+   "texto": "EditPllot",
+   "caja": [
+    0.797,
+    0.913,
+    0.88,
+    0.94
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 91.58,
+   "t1": 92.75,
+   "texto": "NICHICH",
+   "caja": [
+    0.135,
+    0.794,
+    0.639,
+    0.933
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 92.72,
+   "t1": 94.25,
+   "texto": "AaIHJIN",
+   "caja": [
+    0.128,
+    0.782,
+    0.639,
+    0.934
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 94.22,
+   "t1": 96.25,
+   "texto": "NICHICH",
+   "caja": [
+    0.177,
+    0.769,
+    0.673,
+    0.905
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 94.92,
+   "t1": 96.38,
+   "texto": "EditPllot",
+   "caja": [
+    0.857,
+    0.872,
+    0.937,
+    0.894
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 95.22,
+   "t1": 96.08,
+   "texto": "MUrAEBINEE",
+   "caja": [
+    0.269,
+    0.84,
+    0.576,
+    0.921
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 101.42,
+   "t1": 103.75,
+   "texto": "AaIHJIN",
+   "caja": [
+    0.221,
+    0.739,
+    0.753,
+    0.902
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 102.42,
+   "t1": 106.75,
+   "texto": "Comg",
+   "caja": [
+    0.815,
+    0.966,
+    0.87,
+    0.98
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 103.72,
+   "t1": 105.58,
+   "texto": "AAIHJIN",
+   "caja": [
+    0.208,
+    0.757,
+    0.744,
+    0.91
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 105.58,
+   "t1": 106.75,
+   "texto": "WICHICH",
+   "caja": [
+    0.144,
+    0.71,
+    0.706,
+    0.911
+   ],
+   "motivo": "reaparece en otro tramo"
+  }
+ ],
+ "_meta": {
+  "dur_s": 107.0,
+  "seg_ocr": 69.6,
+  "fps": 6.0
+ }
+}

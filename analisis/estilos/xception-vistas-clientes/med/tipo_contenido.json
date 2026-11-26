@@ -1,0 +1,167 @@
+{
+ "video": "ref.mp4",
+ "palabras": [
+  {
+   "t": 12.379,
+   "texto": "contenido",
+   "limpio_t": "umbral",
+   "positivo": true,
+   "color": "#FEF9F4",
+   "contraste": 1.06,
+   "oscurece_anillo_1a6px": [
+    14.3,
+    9.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sombra_corrida_px": [
+    7.7,
+    8.8
+   ],
+   "alto_tinta_px": 41,
+   "ancho_tinta_px": 92,
+   "ranking": [
+    {
+     "fuente": "Pacifico-Regular",
+     "puntaje": -0.197,
+     "iou": 0.734,
+     "proporcion": 0.608,
+     "tinta": 0.04
+    },
+    {
+     "fuente": "Fjalla_One-Regular",
+     "puntaje": -0.333,
+     "iou": 0.621,
+     "proporcion": 0.585,
+     "tinta": 0.155
+    },
+    {
+     "fuente": "FjallaOne-Regular",
+     "puntaje": -0.333,
+     "iou": 0.621,
+     "proporcion": 0.585,
+     "tinta": 0.155
+    },
+    {
+     "fuente": "63-fjalla_one",
+     "puntaje": -0.333,
+     "iou": 0.621,
+     "proporcion": 0.585,
+     "tinta": 0.155
+    },
+    {
+     "fuente": "Anton-Regular",
+     "puntaje": -0.558,
+     "iou": 0.667,
+     "proporcion": 0.646,
+     "tinta": 0.513
+    },
+    {
+     "fuente": "61-anton",
+     "puntaje": -0.558,
+     "iou": 0.667,
+     "proporcion": 0.646,
+     "tinta": 0.513
+    },
+    {
+     "fuente": "BarlowCondensed-SemiBold",
+     "puntaje": -0.585,
+     "iou": 0.639,
+     "proporcion": 0.742,
+     "tinta": 0.223
+    },
+    {
+     "fuente": "InstrumentSerif-Regular",
+     "puntaje": -0.632,
+     "iou": 0.56,
+     "proporcion": 0.694,
+     "tinta": 0.302
+    }
+   ]
+  }
+ ],
+ "total": [
+  {
+   "fuente": "Pacifico-Regular",
+   "promedio": -0.197
+  },
+  {
+   "fuente": "Fjalla_One-Regular",
+   "promedio": -0.333
+  },
+  {
+   "fuente": "FjallaOne-Regular",
+   "promedio": -0.333
+  },
+  {
+   "fuente": "63-fjalla_one",
+   "promedio": -0.333
+  },
+  {
+   "fuente": "Anton-Regular",
+   "promedio": -0.558
+  },
+  {
+   "fuente": "61-anton",
+   "promedio": -0.558
+  },
+  {
+   "fuente": "BarlowCondensed-SemiBold",
+   "promedio": -0.585
+  },
+  {
+   "fuente": "InstrumentSerif-Regular",
+   "promedio": -0.632
+  },
+  {
+   "fuente": "Allura-Regular",
+   "promedio": -0.648
+  },
+  {
+   "fuente": "InstrumentSerif-Italic",
+   "promedio": -0.698
+  },
+  {
+   "fuente": "BarlowCondensed-ExtraBold",
+   "promedio": -0.725
+  },
+  {
+   "fuente": "PlayfairSemiItalic",
+   "promedio": -0.726
+  },
+  {
+   "fuente": "CrimsonPro-Italic[wght] w600",
+   "promedio": -0.738
+  },
+  {
+   "fuente": "BebasNeue-Regular",
+   "promedio": -0.742
+  },
+  {
+   "fuente": "62-bebas_neue",
+   "promedio": -0.742
+  },
+  {
+   "fuente": "CrimsonPro-Italic[wght] w700",
+   "promedio": -0.768
+  },
+  {
+   "fuente": "PinyonScript-Regular",
+   "promedio": -0.772
+  },
+  {
+   "fuente": "CrimsonPro-Italic[wght] w500",
+   "promedio": -0.781
+  },
+  {
+   "fuente": "helvetica-compressed-5871d14b6903a",
+   "promedio": -0.781
+  },
+  {
+   "fuente": "64-helvetica_compressed",
+   "promedio": -0.781
+  }
+ ]
+}

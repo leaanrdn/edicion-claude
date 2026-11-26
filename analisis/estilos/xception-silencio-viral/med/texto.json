@@ -1,0 +1,181 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 1071.8,
+ "subtitulo": {
+  "posicion": "50% a 55% del alto del cuadro (a la altura del pecho)",
+  "composicion": "1 a 2 renglones breves, palabras sincronizadas al habla, tamaño mediano constante",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "500-600",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Playfair Display Italic",
+    "Bickham Script",
+    "Cormorant Garamond Italic"
+   ],
+   "peso": "400-600 cursiva",
+   "caja": "minúsculas cursivas",
+   "tracking": "apretado"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#FFFFFF en tipografía cursiva serif destacada para palabras clave emocionales o punchlines",
+  "contorno": "no",
+  "sombra": "difusa, negra suave, baja opacidad (20-30%)",
+  "caja_fondo": "no",
+  "sobre_placa": "mantiene ubicación y color blanco sobre popups o tarjetas flotantes"
+ },
+ "placas": {
+  "fondos": [
+   "tomas de cámara en color natural",
+   "filtro blanco y negro directo para momentos de contraste/énfasis negativo o dramático"
+  ],
+  "tarjetas": "tarjetas flotantes UI estilo iOS/Instagram con esquinas redondeadas (radio 16-24px), fondo blanco translúcido u opaco con sombra difusa",
+  "tipografias": [
+   "sans-serif moderna estilo UI (tipo SF Pro/Roboto) para nombres de usuario y comentarios",
+   "sans bold para llamados a la acción y botones",
+   "serif cursiva para términos destacados en pantalla"
+  ],
+  "numeros": "sans-serif estándar limpia en color blanco plano",
+  "paleta": [
+   "#FFFFFF",
+   "#000000",
+   "#FF2D55",
+   "#333333"
+  ],
+  "recursos": [
+   {
+    "recurso": "tarjeta flotante de Reel embebido",
+    "t": [
+     3.5,
+     47.0
+    ],
+    "como": "popup rectangular vertical con bordes redondeados y reproducción de video interno"
+   },
+   {
+    "recurso": "notificaciones de comentarios de Instagram apilados",
+    "t": [
+     6.2,
+     7.2
+    ],
+    "como": "cápsulas blancas apiladas que aparecen secuencialmente en escala"
+   },
+   {
+    "recurso": "ícono de guardado y texto 'GUARDALOOO'",
+    "t": [
+     17.8
+    ],
+    "como": "gráfico blanco plano en ángulo inferior izquierdo sobre toma B&N"
+   },
+   {
+    "recurso": "letra capitular gigante 'I'",
+    "t": [
+     22.0
+    ],
+    "como": "letra blanca grande enmascarada/integrada detrás de la palabra de título"
+   },
+   {
+    "recurso": "doodle animado de bombita de luz",
+    "t": [
+     58.7
+    ],
+    "como": "ilustración lineal blanca estilo tiza dibujándose sobre la cabeza"
+   },
+   {
+    "recurso": "botón de seguimiento de Instagram con cursor",
+    "t": [
+     67.5
+    ],
+    "como": "cápsula blanca con foto de perfil, cursor que hace click y cambia de Follow a Following"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara→cámara",
+   "tipo": "light leak / flash de sobreexposición analógica (destello cálido/blanco)",
+   "dur_ms": 300,
+   "t": [
+    2.8,
+    6.0,
+    8.2,
+    11.2,
+    16.0,
+    20.0,
+    21.8,
+    28.2,
+    32.8,
+    40.2,
+    43.5,
+    46.8,
+    50.2,
+    53.2,
+    57.5,
+    64.2
+   ]
+  },
+  {
+   "entre": "color→blanco y negro",
+   "tipo": "corte directo o destello de luz",
+   "dur_ms": 0,
+   "t": [
+    17.5,
+    25.2,
+    36.8,
+    49.2
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "whoosh analógico con destello",
+   "cuando": "con transiciones de light leak",
+   "t": [
+    2.8,
+    11.2,
+    20.0,
+    32.8,
+    46.8,
+    53.2
+   ]
+  },
+  {
+   "tipo": "pop / notification sound",
+   "cuando": "al entrar comentarios y stickers en pantalla",
+   "t": [
+    6.2,
+    7.2,
+    17.8
+   ]
+  },
+  {
+   "tipo": "alarma de emergencia",
+   "cuando": "menciona el sonido de alarma en blanco y negro",
+   "t": [
+    37.0
+   ]
+  },
+  {
+   "tipo": "mouse click",
+   "cuando": "el cursor presiona el botón de seguir",
+   "t": [
+    68.5
+   ]
+  }
+ ],
+ "otros": [
+  "cambios continuos de plano (plano medio, plano entero, sentada en mesa, selfie celular)",
+  "efecto de destello de rollo fotográfico vintage en cada cambio temático",
+  "enfoque selectivo y desenfoques rápidos al inicio de tomas",
+  "intercambio rítmico entre color saturado y blanco y negro para acentuar objeciones o errores"
+ ]
+}

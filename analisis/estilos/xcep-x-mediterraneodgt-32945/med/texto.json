@@ -1,0 +1,153 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 181.5,
+ "subtitulo": {
+  "posicion": "80% del alto de la pantalla, centrado en tercio inferior",
+  "composicion": "1 a 2 renglones, interlineado compacto; palabras clave apiladas abajo en tamaño mayor o mayúsculas",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Roboto",
+    "Helvetica Neue"
+   ],
+   "peso": "700",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat",
+    "Impact",
+    "Arial Black"
+   ],
+   "peso": "900",
+   "caja": "MAYÚSCULAS",
+   "tracking": "apretado"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#FFE600 para palabras cómicas/énfasis, #E50914 en hook y chistes, #00FF37 en clímax temporal",
+  "contorno": "1px sutil #000000",
+  "sombra": "difusa, #000000, 70% opacidad",
+  "caja_fondo": "no",
+  "sobre_placa": "mantiene estilo y posición flotando sobre insertos de memes"
+ },
+ "placas": {
+  "fondos": [
+   "no aplica fondos completos; mantiene video de cámara o clips de fondo"
+  ],
+  "tarjetas": "tarjeta flotante rectangular centrada para memes, borde redondeado leve, sombra paralela oscura",
+  "tipografias": [
+   "Sans-serif Bold itálica para textos de contexto entre asteriscos (*comentario*)"
+  ],
+  "numeros": "destacados en amarillo o verde en misma tipografía bold del subtítulo",
+  "paleta": [
+   "#FFFFFF texto base",
+   "#FFE600 énfasis",
+   "#E50914 remate/hook",
+   "#00FF37 clímax",
+   "#000000 sombras"
+  ],
+  "recursos": [
+   {
+    "recurso": "stickers superpuestos (pensamientos)",
+    "t": [
+     8.0,
+     11.5
+    ],
+    "como": "recortes PNG apareciendo secuencialmente sobre la frente con pop"
+   },
+   {
+    "recurso": "meme Spiderman señalándose",
+    "t": [
+     23.5,
+     26.0
+    ],
+    "como": "tarjeta meme superpuesta al centro con texto en rojo arriba"
+   },
+   {
+    "recurso": "póster parodia",
+    "t": [
+     72.0,
+     74.0
+    ],
+    "como": "insert de carátula parodia centrada con fade in"
+   },
+   {
+    "recurso": "clip de archivo",
+    "t": [
+     81.0,
+     92.0
+    ],
+    "como": "corte a pantalla completa a video antiguo con texto editorial contextual"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara Jordi → cámara Charlie",
+   "tipo": "corte directo",
+   "dur_ms": 0,
+   "t": [
+    3.0,
+    11.7,
+    13.3,
+    17.2,
+    18.7,
+    22.8,
+    26.2,
+    35.6,
+    37.2,
+    53.2,
+    54.5,
+    64.2,
+    65.8,
+    70.8,
+    74.0,
+    75.0,
+    76.8,
+    81.0
+   ]
+  },
+  {
+   "entre": "cámara → insert meme",
+   "tipo": "corte directo con micro fade",
+   "dur_ms": 100,
+   "t": [
+    23.5,
+    72.0
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "pop / efecto cómico",
+   "cuando": "aparición de stickers en frente",
+   "t": [
+    8.5,
+    9.5,
+    11.0
+   ]
+  },
+  {
+   "tipo": "risas orgánicas de Jordi",
+   "cuando": "reacción a las declaraciones",
+   "t": [
+    12.0,
+    17.5,
+    36.0,
+    53.5,
+    64.5,
+    70.0
+   ]
+  }
+ ],
+ "otros": [
+  "formato vertical 9:16",
+  "cámara web/videollamada con encuadre medio y primer plano",
+  "micro-zoom digital de énfasis en remates",
+  "rótulos contextuales en rojo entre asteriscos para aportar humor del editor"
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 160.9,
+ "subtitulo": {
+  "posicion": "70% a 75% del alto de la pantalla (altura del pecho)",
+  "composicion": "1 a 2 renglones, tamaño uniforme, frases cortas de 1 a 4 palabras sincronizadas al habla",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat Bold",
+    "Poppins Bold",
+    "Inter ExtraBold"
+   ],
+   "peso": "800",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat ExtraBold",
+    "Poppins Black",
+    "Futura Bold"
+   ],
+   "peso": "900",
+   "caja": "oración",
+   "tracking": "apretado"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#FFFFFF (destaca por tamaño o signo de interrogación)",
+  "contorno": "Trazo negro fino sutil de 2px",
+  "sombra": "Dura/difusa, color #000000, 80% opacidad, desplazamiento vertical medio",
+  "caja_fondo": "no",
+  "sobre_placa": "no cambia, mantiene tipografía blanca con sombra sobre la imagen real"
+ },
+ "placas": {
+  "fondos": [
+   "Video directo en tienda/probadores sin fondos sólidos",
+   "Flashes de sobreexposición total blanca y naranja cálido en cortes"
+  ],
+  "tarjetas": "Píldoras redondeadas (border-radius completo) simulando stickers de Instagram Stories; tarjeta blanca para ubicación y tarjeta negra semitransparente para mención",
+  "tipografias": [
+   "San Francisco / Roboto Regular para stickers de Instagram",
+   "Sans-serif geométrica ultra bold para cifra de descuento"
+  ],
+  "numeros": "Texto '40%' en verde lima (#39FF14) con brillo y sombra suave flotando sobre la cabeza",
+  "paleta": [
+   "#FFFFFF (textos y cápsula de ubicación)",
+   "#000000 (sombra y etiqueta de mención)",
+   "#39FF14 (cifra de porcentaje de descuento)",
+   "#6C5CE7 (ícono de pin de ubicación)"
+  ],
+  "recursos": [
+   {
+    "recurso": "Sticker de ubicación Instagram",
+    "t": [
+     1.0,
+     2.8
+    ],
+    "como": "Píldora blanca con pin violeta '📍 Unicenter Shopping', aparece con pop de escala"
+   },
+   {
+    "recurso": "Badge de mención fija",
+    "t": [
+     0.0,
+     59.7
+    ],
+    "como": "Píldora negra fija inferior con texto blanco '@BALMOHK'"
+   },
+   {
+    "recurso": "Texto flotante 3D / AR",
+    "t": [
+     56.0,
+     57.5
+    ],
+    "como": "Cartel '40%' verde fluorescente que pulsa sobre la cabeza del presentador"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara→cámara",
+   "tipo": "Light leak / flash blanco sobreexpuesto",
+   "dur_ms": 300,
+   "t": [
+    7.5,
+    20.2,
+    31.5
+   ]
+  },
+  {
+   "entre": "cámara→cámara",
+   "tipo": "Whip pan con desenfoque de movimiento horizontal",
+   "dur_ms": 250,
+   "t": [
+    14.0,
+    44.0
+   ]
+  },
+  {
+   "entre": "cámara→cámara",
+   "tipo": "Flash cálido anaranjado",
+   "dur_ms": 350,
+   "t": [
+    27.2,
+    34.0,
+    36.8
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "Whoosh suave",
+   "cuando": "Aparición de sticker de ubicación y transiciones de flash",
+   "t": [
+    1.0,
+    7.5,
+    20.2,
+    34.0
+   ]
+  },
+  {
+   "tipo": "Whip whoosh rápido",
+   "cuando": "Barrido de cámara en cambios de sección",
+   "t": [
+    14.0,
+    44.0
+   ]
+  }
+ ],
+ "otros": [
+  "Cortes dinámicos por salto de eje",
+  "Plano medio vertical constante centrado en el presentador",
+  "Efecto de exposición quemada en transiciones para disimular cortes en probador"
+ ]
+}

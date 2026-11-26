@@ -1,0 +1,110 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.6-flash",
+ "seg": 156.2,
+ "subtitulo": {
+  "posicion": "Superior, 10% a 25% del alto del cuadro (sobre la cabeza del hablante)",
+  "composicion": "1 a 3 renglones centrados, formato mixto chico/GRANDE apilado dinámicamente",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "800",
+   "caja": "minúsculas",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "900",
+   "caja": "minúsculas",
+   "tracking": "apretado"
+  },
+  "color_chico": "#FFE600",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#FFE600 para palabras clave iniciales o énfasis",
+  "contorno": "no",
+  "sombra": "dura sutil negra para legibilidad sobre fondo claro",
+  "caja_fondo": "no",
+  "sobre_placa": "desaparece al pasar a la placa final"
+ },
+ "placas": {
+  "fondos": [
+   "Fondo negro sólido (#000000) con destello horizontal azul/blanco (lens flare)"
+  ],
+  "tarjetas": "no aplica",
+  "tipografias": [
+   "Sans-serif bold blanca para la sigla FBA y textos institucionales"
+  ],
+  "numeros": "no aplica",
+  "paleta": [
+   "#FFE600",
+   "#FFFFFF",
+   "#000000",
+   "#FF0055"
+  ],
+  "recursos": [
+   {
+    "recurso": "Badge de marca 'DataDiario'",
+    "t": [
+     0.0,
+     29.0
+    ],
+    "como": "Cápsula fija color rojo/rosado con logo blanco en el centro inferior del video"
+   },
+   {
+    "recurso": "Cierre institucional FBA",
+    "t": [
+     23.0,
+     29.0
+    ],
+    "como": "Animación de texto FBA con destello de luz, seguido de divisor vertical y logo del Gobierno de la Provincia de Buenos Aires"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara→cámara (plano medio a primer plano)",
+   "tipo": "corte directo",
+   "dur_ms": 0,
+   "t": [
+    14.5
+   ]
+  },
+  {
+   "entre": "cámara→placa final",
+   "tipo": "corte directo",
+   "dur_ms": 0,
+   "t": [
+    23.0
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "música de fondo sutil",
+   "cuando": "durante toda la locución",
+   "t": [
+    0.0
+   ]
+  },
+  {
+   "tipo": "efecto de sonido de cierre / síntesis",
+   "cuando": "al ingresar la placa final FBA",
+   "t": [
+    23.0
+   ]
+  }
+ ],
+ "otros": [
+  "Formato vertical 9:16",
+  "Cambio de encuadre en 00:14.5 para acentuar la conclusión del discurso",
+  "Corte a placa institucional limpia de cierre"
+ ]
+}

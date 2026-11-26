@@ -1,0 +1,635 @@
+{
+ "subtitulo": {
+  "hay": true,
+  "y_centro": 0.387,
+  "altura_fija": false,
+  "frac_en_sitio": 0.757,
+  "tramos": [
+   {
+    "t0": 2.94,
+    "t1": 3.54,
+    "y": 0.565
+   },
+   {
+    "t0": 5.0,
+    "t1": 20.02,
+    "y": 0.387
+   },
+   {
+    "t0": 26.43,
+    "t1": 29.9,
+    "y": 0.574
+   },
+   {
+    "t0": 36.54,
+    "t1": 39.27,
+    "y": 0.566
+   },
+   {
+    "t0": 56.69,
+    "t1": 61.76,
+    "y": 0.387
+   },
+   {
+    "t0": 79.95,
+    "t1": 83.62,
+    "y": 0.565
+   }
+  ],
+  "mayusculas": false,
+  "prop_mayusculas": 0.005,
+  "n_carteles": 20,
+  "h_letra": 0.0177
+ },
+ "overlays": [
+  {
+   "t0": 0.0,
+   "t1": 89.49,
+   "texto": "cualesla",
+   "caja": [
+    0.146,
+    0.162,
+    0.374,
+    0.192
+   ],
+   "tipo": "rotulo",
+   "contraste": 175.0
+  },
+  {
+   "t0": 0.0,
+   "t1": 89.49,
+   "texto": "DIFERENCIA",
+   "caja": [
+    0.15,
+    0.191,
+    0.854,
+    0.251
+   ],
+   "tipo": "rotulo",
+   "contraste": 30.0
+  },
+  {
+   "t0": 0.0,
+   "t1": 89.49,
+   "texto": "Conexion",
+   "caja": [
+    0.406,
+    0.356,
+    0.589,
+    0.382
+   ],
+   "tipo": "rotulo",
+   "contraste": 153.0
+  },
+  {
+   "t0": 0.0,
+   "t1": 89.49,
+   "texto": "Autoridad",
+   "caja": [
+    0.104,
+    0.366,
+    0.304,
+    0.389
+   ],
+   "tipo": "rotulo",
+   "contraste": 154.0
+  },
+  {
+   "t0": 0.0,
+   "t1": 89.49,
+   "texto": "Viralidad",
+   "caja": [
+    0.694,
+    0.365,
+    0.872,
+    0.39
+   ],
+   "tipo": "rotulo",
+   "contraste": 153.0
+  },
+  {
+   "t0": 61.36,
+   "t1": 62.5,
+   "texto": "especificono",
+   "caja": [
+    0.678,
+    0.555,
+    0.887,
+    0.577
+   ],
+   "tipo": "rotulo",
+   "contraste": 154.0
+  }
+ ],
+ "texto_de_imagen": [
+  {
+   "t0": 3.54,
+   "t1": 4.47,
+   "texto": "quedeberias",
+   "caja": [
+    0.393,
+    0.554,
+    0.594,
+    0.577
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 6.01,
+   "t1": 6.94,
+   "texto": "conexion personal",
+   "caja": [
+    0.709,
+    0.548,
+    0.856,
+    0.587
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 6.94,
+   "t1": 8.01,
+   "texto": "yviralidad",
+   "caja": [
+    0.698,
+    0.552,
+    0.863,
+    0.578
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 8.07,
+   "t1": 8.94,
+   "texto": "Autoridad",
+   "caja": [
+    0.161,
+    0.554,
+    0.324,
+    0.575
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 10.54,
+   "t1": 11.68,
+   "texto": "tecompra",
+   "caja": [
+    0.157,
+    0.554,
+    0.326,
+    0.579
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 11.68,
+   "t1": 12.48,
+   "texto": "necesitas contenido",
+   "caja": [
+    0.157,
+    0.542,
+    0.326,
+    0.59
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 12.48,
+   "t1": 13.35,
+   "texto": "deautoridad",
+   "caja": [
+    0.141,
+    0.555,
+    0.343,
+    0.575
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 13.88,
+   "t1": 14.75,
+   "texto": "demuestreque",
+   "caja": [
+    0.118,
+    0.554,
+    0.361,
+    0.577
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 15.88,
+   "t1": 16.68,
+   "texto": "Porejemplo",
+   "caja": [
+    0.144,
+    0.553,
+    0.335,
+    0.578
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 18.28,
+   "t1": 19.35,
+   "texto": "tusclientes",
+   "caja": [
+    0.148,
+    0.554,
+    0.335,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 21.35,
+   "t1": 22.49,
+   "texto": "LSABIAS QUE.",
+   "caja": [
+    0.198,
+    0.665,
+    0.283,
+    0.692
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 21.42,
+   "t1": 22.36,
+   "texto": "tumetodologia",
+   "caja": [
+    0.118,
+    0.553,
+    0.357,
+    0.578
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 22.49,
+   "t1": 23.62,
+   "texto": "explicar conceptos",
+   "caja": [
+    0.156,
+    0.546,
+    0.33,
+    0.587
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 24.96,
+   "t1": 50.02,
+   "texto": "personal",
+   "caja": [
+    0.413,
+    0.378,
+    0.583,
+    0.396
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 25.02,
+   "t1": 26.36,
+   "texto": "Conexion personal",
+   "caja": [
+    0.417,
+    0.546,
+    0.57,
+    0.585
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 30.03,
+   "t1": 31.1,
+   "texto": "deconexion",
+   "caja": [
+    0.4,
+    0.555,
+    0.589,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 31.1,
+   "t1": 31.97,
+   "texto": "Tuhistoria",
+   "caja": [
+    0.411,
+    0.553,
+    0.576,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 31.97,
+   "t1": 32.83,
+   "texto": "tusvalores",
+   "caja": [
+    0.406,
+    0.554,
+    0.582,
+    0.577
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 32.83,
+   "t1": 33.87,
+   "texto": "tufilosofia",
+   "caja": [
+    0.411,
+    0.555,
+    0.576,
+    0.575
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 34.07,
+   "t1": 35.14,
+   "texto": "quehaces",
+   "caja": [
+    0.411,
+    0.556,
+    0.576,
+    0.577
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 40.01,
+   "t1": 40.81,
+   "texto": "Viralidad",
+   "caja": [
+    0.711,
+    0.554,
+    0.854,
+    0.575
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 41.67,
+   "t1": 42.74,
+   "texto": "teconozca",
+   "caja": [
+    0.693,
+    0.555,
+    0.87,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 42.74,
+   "t1": 43.54,
+   "texto": "necesitas contenido",
+   "caja": [
+    0.697,
+    0.545,
+    0.865,
+    0.587
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 44.28,
+   "t1": 45.21,
+   "texto": "Peroojo",
+   "caja": [
+    0.713,
+    0.554,
+    0.85,
+    0.578
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 45.21,
+   "t1": 46.95,
+   "texto": "porviralidad",
+   "caja": [
+    0.685,
+    0.553,
+    0.876,
+    0.577
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 47.55,
+   "t1": 48.48,
+   "texto": "servirales",
+   "caja": [
+    0.702,
+    0.555,
+    0.863,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 53.55,
+   "t1": 54.55,
+   "texto": "exactaque",
+   "caja": [
+    0.694,
+    0.555,
+    0.87,
+    0.577
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 54.55,
+   "t1": 55.36,
+   "texto": "necesitalo",
+   "caja": [
+    0.694,
+    0.555,
+    0.867,
+    0.576
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 55.96,
+   "t1": 56.96,
+   "texto": "Porejemplo",
+   "caja": [
+    0.685,
+    0.553,
+    0.876,
+    0.578
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 57.89,
+   "t1": 58.83,
+   "texto": "tuindustria",
+   "caja": [
+    0.689,
+    0.554,
+    0.87,
+    0.575
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 59.63,
+   "t1": 60.43,
+   "texto": "tunicho",
+   "caja": [
+    0.713,
+    0.555,
+    0.85,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 61.96,
+   "t1": 89.49,
+   "texto": "personal",
+   "caja": [
+    0.413,
+    0.378,
+    0.583,
+    0.396
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 65.5,
+   "t1": 66.3,
+   "texto": "solouno",
+   "caja": [
+    0.711,
+    0.555,
+    0.85,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 72.41,
+   "t1": 73.34,
+   "texto": "perono conectan",
+   "caja": [
+    0.704,
+    0.548,
+    0.863,
+    0.584
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 73.61,
+   "t1": 74.88,
+   "texto": "realmente",
+   "caja": [
+    0.696,
+    0.546,
+    0.865,
+    0.569
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 76.41,
+   "t1": 77.34,
+   "texto": "lostres",
+   "caja": [
+    0.722,
+    0.555,
+    0.841,
+    0.576
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 78.14,
+   "t1": 79.68,
+   "texto": "Comenta",
+   "caja": [
+    0.394,
+    0.544,
+    0.533,
+    0.564
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 80.41,
+   "t1": 81.48,
+   "texto": "personalizadas",
+   "caja": [
+    0.374,
+    0.545,
+    0.615,
+    0.57
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 80.41,
+   "t1": 81.48,
+   "texto": "para",
+   "caja": [
+    0.452,
+    0.567,
+    0.537,
+    0.585
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  },
+  {
+   "t0": 81.88,
+   "t1": 82.88,
+   "texto": "usar autoridad",
+   "caja": [
+    0.411,
+    0.547,
+    0.574,
+    0.587
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 83.95,
+   "t1": 84.75,
+   "texto": "viralidaden",
+   "caja": [
+    0.406,
+    0.553,
+    0.585,
+    0.576
+   ],
+   "motivo": "reaparece en otro tramo"
+  },
+  {
+   "t0": 86.35,
+   "t1": 87.22,
+   "texto": "enclientes",
+   "caja": [
+    0.696,
+    0.555,
+    0.869,
+    0.576
+   ],
+   "motivo": "el subtitulo no cambia mientras persiste"
+  }
+ ],
+ "_meta": {
+  "dur_s": 89.6,
+  "seg_ocr": 213.6,
+  "fps": 15.0
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3-flash-preview",
+ "seg": 134.3,
+ "subtitulo": {
+  "posicion": "20% y 60%",
+  "composicion": "2 renglones, tamaño uniforme, apilado estándar, interlineado estrecho",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Inter",
+    "Poppins"
+   ],
+   "peso": "700",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat",
+    "Inter",
+    "Poppins"
+   ],
+   "peso": "800",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#000000",
+  "color_destacado": "#FFD700 usado en llamados a la acción",
+  "contorno": "no",
+  "sombra": "no",
+  "caja_fondo": "negra redondeada para impacto inicial",
+  "sobre_placa": "desaparece para dar prioridad al diseño UI"
+ },
+ "placas": {
+  "fondos": [
+   "#F0F0F0 (Brutalismo)",
+   "#0A0A1A (Neo futurismo)",
+   "Degradado pastel (Claymorfismo)",
+   "Desenfoque de cristal (Glassmorphism)"
+  ],
+  "tarjetas": "Rectangulares con radio de 12px a 30px, sombras suaves o bordes gruesos según estilo",
+  "tipografias": [
+   "Sans bold para títulos",
+   "Monospace para etiquetas técnicas",
+   "Serif elegante para minimalismo"
+  ],
+  "numeros": "Cifras grandes en paneles de analítica, estilo plano o con leve gradiente",
+  "paleta": [
+   "#BDFF00 (Cyber lime)",
+   "#7000FF (Electric purple)",
+   "#FF6B6B (Soft red)"
+  ],
+  "recursos": [
+   {
+    "recurso": "Gráfico de barras animado",
+    "t": [
+     5,
+     12,
+     18
+    ],
+    "como": "Barras que crecen progresivamente en el panel lateral"
+   },
+   {
+    "recurso": "Cursor de mouse",
+    "t": [
+     6,
+     11,
+     15
+    ],
+    "como": "Simula navegación real sobre botones de la interfaz"
+   },
+   {
+    "recurso": "Cápsula de estilo (Label)",
+    "t": [
+     4,
+     20
+    ],
+    "como": "Barra inferior indicando el nombre de la tendencia de diseño"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara→placa",
+   "tipo": "barrido de mano (wipe)",
+   "dur_ms": 300,
+   "t": [
+    4.5
+   ]
+  },
+  {
+   "entre": "placa→placa",
+   "tipo": "corte rápido con sutil zoom in",
+   "dur_ms": 150,
+   "t": [
+    6.8,
+    8.6,
+    10.4,
+    13.7
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "whoosh",
+   "cuando": "transición de mano al inicio",
+   "t": [
+    4.5
+   ]
+  },
+  {
+   "tipo": "pop/click",
+   "cuando": "aparición de nuevos estilos de UI",
+   "t": [
+    7,
+    9,
+    11,
+    14
+   ]
+  },
+  {
+   "tipo": "beat rítmico",
+   "cuando": "música de fondo constante",
+   "t": [
+    0
+   ]
+  }
+ ],
+ "otros": [
+  "Zoom digital dinámico sobre elementos específicos de la UI",
+  "Encuadre vertical centrado",
+  "Final con texto de cierre sobre fondo oscuro"
+ ]
+}

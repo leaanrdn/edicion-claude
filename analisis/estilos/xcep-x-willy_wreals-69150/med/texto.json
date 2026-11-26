@@ -1,0 +1,133 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.6-flash",
+ "seg": 122.2,
+ "subtitulo": {
+  "posicion": "75-80% del alto, sobre el pecho/abdomen",
+  "composicion": "1 a 2 renglones, palabras grandes apiladas al centro con resaltado dinámico",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Roboto",
+    "Inter"
+   ],
+   "peso": "700",
+   "caja": "MAYÚSCULAS",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Anton",
+    "Bebas Neue",
+    "Impact"
+   ],
+   "peso": "900",
+   "caja": "MAYÚSCULAS",
+   "tracking": "abierto"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#FFD700 para enfatizar palabras clave al pronunciarse",
+  "contorno": "grosor fino, color #000000",
+  "sombra": "no",
+  "caja_fondo": "no",
+  "sobre_placa": "permanece en la zona inferior central con fondo negro o transparente"
+ },
+ "placas": {
+  "fondos": [
+   "#000000 sólido",
+   "Video con desenfoque de fondo"
+  ],
+  "tarjetas": "Rectangulares blancas/oscuras con bordes redondeados y sombra suave tipo notificación/comentario",
+  "tipografias": [
+   "Sans-serif Bold para títulos principales",
+   "Sans-serif Regular para comentarios sociales"
+  ],
+  "numeros": "Estilo plano sans-serif blanco de alto contraste",
+  "paleta": [
+   "#000000",
+   "#FFFFFF",
+   "#FFD700",
+   "#FF0000"
+  ],
+  "recursos": [
+   {
+    "recurso": "Censura en ojos",
+    "t": [
+     0.0,
+     4.0,
+     5.0,
+     7.5,
+     26.0
+    ],
+    "como": "Barra negra rectangular fija sobre la zona de los ojos"
+   },
+   {
+    "recurso": "Pila de hojas / comentarios de redes",
+    "t": [
+     0.5,
+     2.0
+    ],
+    "como": "Tarjetas de comentarios que aparecen apiladas con animación de entrada rápida"
+   },
+   {
+    "recurso": "Placa de título central",
+    "t": [
+     10.0
+    ],
+    "como": "Fondo negro con texto en blanco 'MAESTRO SHIFU' en mayúsculas sostenidas"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara→placa",
+   "tipo": "corte rápido con desenfoque de movimiento (whip zoom)",
+   "dur_ms": 150,
+   "t": [
+    0.5,
+    3.0,
+    8.5,
+    12.0
+   ]
+  },
+  {
+   "entre": "placa→cámara",
+   "tipo": "zoom in de impacto",
+   "dur_ms": 200,
+   "t": [
+    10.0,
+    18.5,
+    25.5,
+    50.0
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "whoosh",
+   "cuando": "cambios de plano y apariciones de comentarios",
+   "t": [
+    0.5,
+    3.0,
+    8.5,
+    12.0,
+    18.5
+   ]
+  },
+  {
+   "tipo": "riser / impacto grave",
+   "cuando": "placa de título y revelación de autos",
+   "t": [
+    10.0,
+    50.0
+   ]
+  }
+ ],
+ "otros": [
+  "Formato vertical 9:16",
+  "Música instrumental hip-hop/trap de fondo continua",
+  "Movimiento de cámara en mano con reencuadres y zooms digitales rápidos"
+ ]
+}

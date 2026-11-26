@@ -1,0 +1,167 @@
+{
+ "video": "ref.mp4",
+ "palabras": [
+  {
+   "t": 4.972,
+   "texto": "DIFERENCIA",
+   "limpio_t": "umbral",
+   "positivo": true,
+   "color": "#FCFCFC",
+   "contraste": 7.17,
+   "oscurece_anillo_1a6px": [
+    25.7,
+    66.0,
+    66.0,
+    66.7,
+    68.7,
+    49.7
+   ],
+   "sombra_corrida_px": [
+    -3.8,
+    5.5
+   ],
+   "alto_tinta_px": 4,
+   "ancho_tinta_px": 47,
+   "ranking": [
+    {
+     "fuente": "Syncopate-Bold",
+     "puntaje": 0.707,
+     "iou": 0.958,
+     "proporcion": 0.047,
+     "tinta": 0.36
+    },
+    {
+     "fuente": "Unbounded[wght] w900",
+     "puntaje": 0.674,
+     "iou": 0.963,
+     "proporcion": 0.165,
+     "tinta": 0.082
+    },
+    {
+     "fuente": "Unbounded[wght] w800",
+     "puntaje": 0.616,
+     "iou": 0.961,
+     "proporcion": 0.175,
+     "tinta": 0.164
+    },
+    {
+     "fuente": "Unbounded-ExtraBold",
+     "puntaje": 0.616,
+     "iou": 0.961,
+     "proporcion": 0.175,
+     "tinta": 0.164
+    },
+    {
+     "fuente": "LexendDeca[wght] w900",
+     "puntaje": 0.554,
+     "iou": 0.965,
+     "proporcion": 0.228,
+     "tinta": 0.139
+    },
+    {
+     "fuente": "Lexend%5Bwght%5D.ttf w900",
+     "puntaje": 0.554,
+     "iou": 0.965,
+     "proporcion": 0.228,
+     "tinta": 0.139
+    },
+    {
+     "fuente": "Archivo[wdth,wght] w900",
+     "puntaje": 0.552,
+     "iou": 0.969,
+     "proporcion": 0.218,
+     "tinta": 0.181
+    },
+    {
+     "fuente": "Archivo[wdth,wght] w900",
+     "puntaje": 0.552,
+     "iou": 0.969,
+     "proporcion": 0.218,
+     "tinta": 0.181
+    }
+   ]
+  }
+ ],
+ "total": [
+  {
+   "fuente": "Archivo[wdth,wght] w900",
+   "promedio": 1.103
+  },
+  {
+   "fuente": "Montserrat-VariableFont_wght w900",
+   "promedio": 1.062
+  },
+  {
+   "fuente": "Montserrat-Black",
+   "promedio": 1.051
+  },
+  {
+   "fuente": "Montserrat-Italic-VariableFont_wght w900",
+   "promedio": 1.039
+  },
+  {
+   "fuente": "Montserrat-BlackItalic",
+   "promedio": 1.025
+  },
+  {
+   "fuente": "Montserrat-ExtraBoldItalic",
+   "promedio": 0.927
+  },
+  {
+   "fuente": "SchibstedGrotesk[wght] w900",
+   "promedio": 0.915
+  },
+  {
+   "fuente": "Montserrat-ExtraBold",
+   "promedio": 0.907
+  },
+  {
+   "fuente": "Montserrat-Italic-VariableFont_wght w800",
+   "promedio": 0.88
+  },
+  {
+   "fuente": "Montserrat-VariableFont_wght w800",
+   "promedio": 0.865
+  },
+  {
+   "fuente": "MontserratApretada-ExtraBold",
+   "promedio": 0.84
+  },
+  {
+   "fuente": "Archivo[wdth,wght] w800",
+   "promedio": 0.804
+  },
+  {
+   "fuente": "Montserrat-Bold",
+   "promedio": 0.804
+  },
+  {
+   "fuente": "Montserrat-BoldItalic",
+   "promedio": 0.801
+  },
+  {
+   "fuente": "Montserrat-Italic-VariableFont_wght w700",
+   "promedio": 0.785
+  },
+  {
+   "fuente": "Montserrat-VariableFont_wght w700",
+   "promedio": 0.778
+  },
+  {
+   "fuente": "SchibstedGrotesk[wght] w800",
+   "promedio": 0.735
+  },
+  {
+   "fuente": "Syncopate-Bold",
+   "promedio": 0.707
+  },
+  {
+   "fuente": "Outfit[wght] w900",
+   "promedio": 0.698
+  },
+  {
+   "fuente": "Unbounded[wght] w900",
+   "promedio": 0.674
+  }
+ ]
+}

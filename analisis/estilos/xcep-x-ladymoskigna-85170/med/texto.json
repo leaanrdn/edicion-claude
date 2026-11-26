@@ -1,0 +1,104 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 181.1,
+ "subtitulo": {
+  "posicion": "65% del alto del cuadro (pecho / tercio inferior)",
+  "composicion": "1 a 3 renglones centrados, tamaño uniforme, interlineado compacto",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "700",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Inter"
+   ],
+   "peso": "700",
+   "caja": "oración",
+   "tracking": "normal"
+  },
+  "color_chico": "#FFFFFF",
+  "color_grande": "#FFFFFF",
+  "color_destacado": "#FFE815 cuando habla el invitado",
+  "contorno": "no",
+  "sombra": "difusa, color #000000, opacidad 40%",
+  "caja_fondo": "no",
+  "sobre_placa": "no aplica"
+ },
+ "placas": {
+  "fondos": [
+   "video de cámara en vivo y material b-roll"
+  ],
+  "tarjetas": "esquinas redondeadas (~20px), bordes limpios sin trazo, flotantes",
+  "tipografias": [
+   "sans-serif medium para sticker de pregunta"
+  ],
+  "numeros": "no presenta",
+  "paleta": [
+   "#1E88E5",
+   "#FFE815",
+   "#FFFFFF"
+  ],
+  "recursos": [
+   {
+    "recurso": "cápsula con viñeta / sticker de pregunta",
+    "t": [
+     0.0,
+     3.0
+    ],
+    "como": "caja azul redondeada en zona superior con texto blanco centrado"
+   },
+   {
+    "recurso": "pila de fotos / insert de archivo",
+    "t": [
+     0.7,
+     5.6
+    ],
+    "como": "tarjetas con bordes redondeados superpuestas en tercio inferior que van alternando por corte directo"
+   }
+  ]
+ },
+ "transiciones": [
+  {
+   "entre": "cámara→video b-roll",
+   "tipo": "zoom rápido con desenfoque de movimiento",
+   "dur_ms": 250,
+   "t": [
+    7.8,
+    8.1
+   ]
+  },
+  {
+   "entre": "b-roll→b-roll",
+   "tipo": "corte directo",
+   "dur_ms": 0,
+   "t": [
+    11.8
+   ]
+  },
+  {
+   "entre": "b-roll→cámara",
+   "tipo": "flash blanco / fundido rápido con brillo",
+   "dur_ms": 300,
+   "t": [
+    15.4,
+    15.7
+   ]
+  }
+ ],
+ "sonido": [],
+ "otros": [
+  "cámara vertical fija en mano",
+  "b-roll vertical de video real a pantalla completa",
+  "diferenciación de interlocutores por color de subtítulo (blanco conductora, amarillo invitado)"
+ ]
+}

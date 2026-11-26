@@ -1,0 +1,43 @@
+{
+  "entrada": "C:\\Users\\user\\Downloads\\EdicionClaude\\analisis\\estilos\\xcep-x-gigaxspreennews-58306\\ref\\ref.mp4",
+  "fuente": "mezcla",
+  "ventanas": 6,
+  "ranking": [
+    {
+      "ventanas": 3,
+      "tramos": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          6.0,
+          18.0
+        ],
+        [
+          12.0,
+          24.0
+        ]
+      ],
+      "key": "838505432",
+      "titulo": "Orange County (feat. Bizarrap, Kara Jackson & Anoushka Shankar)",
+      "artista": "Gorillaz",
+      "shazam": "https://www.shazam.com/track/838505432/orange-county-feat-bizarrap-kara-jackson-anoushka-shankar",
+      "en_cancion": [
+        [
+          0.0,
+          30.1
+        ],
+        [
+          6.0,
+          36.1
+        ],
+        [
+          12.0,
+          42.1
+        ]
+      ],
+      "sigue_en_s": 54.1
+    }
+  ]
+}

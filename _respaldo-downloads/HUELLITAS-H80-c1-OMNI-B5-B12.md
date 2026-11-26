@@ -1,4 +1,24 @@
+<!-- pdf -->
 # HUELLITAS · H80 · c1 · OMNI 10 s · B5 a B12 (completos, copiar y pegar)
+
+## Orden del video (12 bloques) · qué ya está y qué falta
+
+| # | bloque | estado | clip |
+|---|---|---|---|
+| B1 | HOOK · vuelca en «1 semana» | ✅ YA GENERADO | `Man_explaining_dog_probiotic_ben…_cb880cbb.mp4` |
+| B2 | PRUEBA SOCIAL 1/3 · vuelca en «3 semanas» | ✅ YA GENERADO | `Man_pouring_powder_into_glass_4c6f9e8b.mp4` |
+| B3 | PRUEBA SOCIAL 2/3 · vuelca en «6 semanas» | ✅ YA GENERADO | `Man_pouring_powder_into_glass_644539b5.mp4` |
+| B4 | PRUEBA SOCIAL 3/3 · vuelca en «2 meses» | ✅ YA GENERADO | `Man_pouring_powder_into_glass_f7eaf42d.mp4` (toma extra: `Man_pours_powder_into_glass_0632f393.mp4`) |
+| **B5** | **DOLOR** | ⬜ GENERAR (abajo) | — |
+| **B6** | **SEMILLA 1/2** | ⬜ GENERAR (abajo) | — |
+| **B7** | **SEMILLA 2/2** | ⬜ GENERAR (abajo) | — |
+| **B8** | **PRODUCTO 1/3** | ⬜ GENERAR (abajo) | — |
+| **B9** | **PRODUCTO 2/3** | ⬜ GENERAR (abajo) | — |
+| **B10** | **PRODUCTO 3/3** | ⬜ GENERAR (abajo) | — |
+| **B11** | **OFERTA 1/2** | ⬜ GENERAR (abajo) | — |
+| **B12** | **OFERTA 2/2** | ⬜ GENERAR (abajo) | — |
+
+Los 8 de abajo van DESPUÉS de los 4 vasos (B1-B4) y en este orden: B5 → B12.
 
 Omni 1.2 Flash · 10 s · 9:16 · 720p · x1 (30 créditos c/u). **Adjuntar en TODOS:** `AVATARS/h (16).jpeg` + `AVATARS/productoHuellitas.png`. Los 4 vasos ya con polvo, sin la acción de la cucharita. Guardar: `Downloads/H80/ad1/`.
 

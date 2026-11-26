@@ -1,0 +1,111 @@
+{
+  "entrada": "analisis\\estilos\\xception-silencio-viral\\ref\\ref.mp4",
+  "fuente": "musica",
+  "ventanas": 7,
+  "ranking": [
+    {
+      "ventanas": 2,
+      "tramos": [
+        [
+          0.0,
+          12.0
+        ],
+        [
+          30.0,
+          42.0
+        ]
+      ],
+      "key": "702738761",
+      "titulo": "Tommy Richman (MILLION DOLLAR BABY)",
+      "artista": "papi drumz",
+      "shazam": "https://www.shazam.com/track/702738761/tommy-richman-million-dollar-baby",
+      "en_cancion": [
+        [
+          0.0,
+          9.6
+        ],
+        [
+          30.0,
+          61.8
+        ]
+      ],
+      "sigue_en_s": 73.8
+    },
+    {
+      "ventanas": 2,
+      "tramos": [
+        [
+          6.0,
+          18.0
+        ],
+        [
+          18.0,
+          30.0
+        ]
+      ],
+      "key": "707275358",
+      "titulo": "MDB",
+      "artista": "M-Cray",
+      "shazam": "https://www.shazam.com/track/707275358/mdb",
+      "en_cancion": [
+        [
+          6.0,
+          98.8
+        ],
+        [
+          18.0,
+          108.2
+        ]
+      ],
+      "sigue_en_s": 120.2
+    },
+    {
+      "ventanas": 2,
+      "tramos": [
+        [
+          12.0,
+          24.0
+        ],
+        [
+          36.0,
+          45.0
+        ]
+      ],
+      "key": "703473132",
+      "titulo": "apollo 11 (intro)",
+      "artista": "MECHSIMB",
+      "shazam": "https://www.shazam.com/track/703473132/apollo-11-intro",
+      "en_cancion": [
+        [
+          12.0,
+          21.3
+        ],
+        [
+          36.0,
+          36.9
+        ]
+      ],
+      "sigue_en_s": 45.9
+    },
+    {
+      "ventanas": 1,
+      "tramos": [
+        [
+          24.0,
+          36.0
+        ]
+      ],
+      "key": "710159934",
+      "titulo": "Million Dollar (feat. TGTheGoat & NSE Duke) [Remix]",
+      "artista": "Nse",
+      "shazam": "https://www.shazam.com/track/710159934/million-dollar-feat-tgthegoat-nse-duke-remix",
+      "en_cancion": [
+        [
+          24.0,
+          27.7
+        ]
+      ],
+      "sigue_en_s": 39.7
+    }
+  ]
+}

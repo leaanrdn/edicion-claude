@@ -1,0 +1,2 @@
+NO_VIDEO xcep-x-kitchendiy_-16359: ERROR: [twitter] 2115738700877316359: No video could be found in this tweet
+exit 3

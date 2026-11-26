@@ -1,0 +1,127 @@
+{
+ "video": "ref.mp4",
+ "fps": 4.0,
+ "modelo": "gemini-3.8-flash",
+ "seg": 215.9,
+ "subtitulo": {
+  "posicion": "65% del alto, ubicado bajo el mentón y trackeado al movimiento facial",
+  "composicion": "1 palabra por cuadro, tamaño mediano, centrado dinámico",
+  "tipografia_chico": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Arial"
+   ],
+   "peso": "800",
+   "caja": "minúsculas",
+   "tracking": "normal"
+  },
+  "tipografia_grande": {
+   "parecida_a": [
+    "Montserrat",
+    "Poppins",
+    "Arial"
+   ],
+   "peso": "800",
+   "caja": "minúsculas",
+   "tracking": "normal"
+  },
+  "color_chico": "#FFD700",
+  "color_grande": "#FFD700",
+  "color_destacado": "#FFD700 constante",
+  "contorno": "trazo fino negro (#000000)",
+  "sombra": "sombra difusa negra, opacidad media",
+  "caja_fondo": "no",
+  "sobre_placa": "no aplica"
+ },
+ "placas": {
+  "fondos": [],
+  "tarjetas": "no aplica",
+  "tipografias": [],
+  "numeros": "no aplica",
+  "paleta": [
+   "#FFD700",
+   "#000000"
+  ],
+  "recursos": []
+ },
+ "transiciones": [
+  {
+   "entre": "pantalla→teclado",
+   "tipo": "whip pan de cámara",
+   "dur_ms": 250,
+   "t": [
+    32.5
+   ]
+  },
+  {
+   "entre": "teclado→pantalla",
+   "tipo": "whip pan de cámara",
+   "dur_ms": 250,
+   "t": [
+    34.0
+   ]
+  },
+  {
+   "entre": "pantalla→teclado",
+   "tipo": "whip pan de cámara",
+   "dur_ms": 250,
+   "t": [
+    49.5
+   ]
+  },
+  {
+   "entre": "teclado→pantalla",
+   "tipo": "whip pan de cámara",
+   "dur_ms": 250,
+   "t": [
+    50.8
+   ]
+  },
+  {
+   "entre": "pantalla→teclado",
+   "tipo": "whip pan de cámara",
+   "dur_ms": 250,
+   "t": [
+    106.5
+   ]
+  },
+  {
+   "entre": "teclado→pantalla",
+   "tipo": "whip pan de cámara",
+   "dur_ms": 250,
+   "t": [
+    109.0
+   ]
+  }
+ ],
+ "sonido": [
+  {
+   "tipo": "foley mecánico (tecleo)",
+   "cuando": "pulsación de tecla G",
+   "t": [
+    33.1
+   ]
+  },
+  {
+   "tipo": "foley mecánico (click Enter)",
+   "cuando": "corte de subtítulo con Enter",
+   "t": [
+    50.1
+   ]
+  },
+  {
+   "tipo": "foley mecánico (combinación Alt+G)",
+   "cuando": "creación de clip compuesto",
+   "t": [
+    107.5
+   ]
+  }
+ ],
+ "otros": [
+  "Grabación directa con smartphone a mano alzada enfocando monitor y teclado",
+  "Whip pans rápidos entre periféricos y pantalla para dinamismo",
+  "Zoom óptico/digital hacia elementos específicos de la interfaz",
+  "Efecto de subtítulos con motion tracking anclado a la nariz/boca"
+ ]
+}

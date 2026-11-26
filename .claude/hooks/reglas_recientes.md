@@ -9,10 +9,6 @@
 - (AJUSTADO 24-10: el tono va en el b-roll o pausa justo DESPUÉS de la palabra; a-roll = insert SIN tono) (18-10) Hooks FOUNDER (18-10): donde se DICE «pitido/zumbido en el oído» → b-roll = tono tinnitus «que pasa» sólo en ese b-roll · a-roll = INSERT claro del oído (generado por Leandro), el sub NO se mueve. reglas/FOUNDER-GRABACION-REAL.md
 - (PISADO 24-10 → hasta 2 acentos si uno domina, ver reglas/SUBS-CARTELES-OVERLAYS.md § PALETA) (20-10) (20-10 tarde) UN color de acento por video, CARTEL INCLUIDO (pisa «el cartel no cuenta») · k-bold = tamaño del sub estándar, siempre → reglas/SUBS-CARTELES-OVERLAYS.md.
 - (PISADO 24-10 → CHICO sólo con capa gráfica densa y declarado, reglas/SUBS-CARTELES-OVERLAYS.md § Subtítulo) (22-10) (22-10) Sub de UNA palabra por encuadre (estilo palabra) = SÓLO GRANDE, nunca CHICO, FOUNDER y cualquier otro (ROJO en subs.py y armar_job.py) (Leandro 22-10 noche).
-- (31-10) 31-10 ⛔⛔: texto EVENTUAL de 1 renglón NUNCA en tipografía B (Instrument Serif cursiva), ni una palabra; «1 renglón» = como se VE (gate `eventual_serif_un_renglon`) → SUBS § TEXTO EVENTUAL SIN BORDE.
-- (31-10) Agentes `editor`: MÁXIMO 2 a la vez (31-10, pisa el «3»; medido: 2 rinde igual que 3 con la mitad de cuelgues) · commit de RAM < 85 % antes de lanzar otro → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes
-- (31-10) Prompts: NUNCA «Static camera» (31-10; persona → «Handheld shot.», 3D → «Push in.») → reglas/PROMPTS-E-IMAGENES.md
-- (31-10) Prompts: la IMAGEN = cuadro 0 → estado ANTES de la acción (cerrar → abierto en la imagen) (31-10) → reglas/PROMPTS-E-IMAGENES.md
 - (01-11) 01-11 Leandro: CARTEL sobre persona del B-ROLL de fondo = vale (pelo, espalda, manos); sólo NO tapa la CARA. El que habla: cabeza+cuello intocables → reglas/SUBS-CARTELES-OVERLAYS.md
 - (01-11) (01-11) Sub tapado por el cartel → `"sub_encima_cartel": true` en la pieza · corregir cartel/sub de una ENTREGADA = `parche_ventana.py … --capas texto` (≈10 s), no la ruta completa → reglas/SUBS-CARTELES-OVERLAYS.md
 - (01-11) (01-11) Tinnitus elegible: `post_fx --agregar tinnitus --sonido grillo|4000|<ruta> --desde-tramo-que-dice <palabra>` (tramo < 1 s → el anterior; mín. 1,2 s) → reglas/TRANSICIONES-RITMO-SONIDO.md
@@ -185,3 +181,5 @@
 - (25-11) 25-11 Luz sólo entre clips: --cuts al cambio de clip más cercano, nunca a mitad de plano (TRANSICIONES-RITMO-SONIDO) → `reglas/TRANSICIONES-RITMO-SONIDO.md` § Luz: dónde va (25-11)
 - (25-11) Scooting de perro: 5 s generado + ×1,05 en edición (→ reglas/BROLL) → `reglas/BROLL.md` § Perro con SCOOTING (arrastra el culo) — 25-11, H80
 - (25-11) 25-11 A-roll: cada toma al mismo LUFS (−14 por toma, antes del concat) (TRANSICIONES-RITMO-SONIDO) → `reglas/TRANSICIONES-RITMO-SONIDO.md` § A-roll: MISMO LUFS en todas las tomas (25-11)
+- (26-11) 26-11 copiar-estilo: cada estilo se guarda con CONDICIONES (⛔) + fila en analisis/estilos/CATALOGO.md → reglas/SISTEMA-Y-PROTOCOLO § Copiar estilo → `reglas/SISTEMA-Y-PROTOCOLO.md` § Copiar estilo — catálogo de estilos guardados (26-11)
+- (26-11) 26-11 copiar-estilo: ⛔ sólo si bloquea de verdad; lo suplible con edición = preferencia → reglas/SISTEMA-Y-PROTOCOLO § Copiar estilo → `reglas/SISTEMA-Y-PROTOCOLO.md` § Copiar estilo — catálogo de estilos guardados (26-11)
