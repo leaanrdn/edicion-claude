@@ -547,3 +547,7 @@ Un clip que ya salió en cualquier proyecto FOUNDER (GON/FOUNDER-R0-GONZA, GON/F
 ## ⛔⛔ 24-11: b-roll complemento de a-roll = CLIP de 4 s con Veo 3.1 Lite FOTOGRAMA
 
 ⛔⛔ (24-11, auditoría) Todo b-roll que COMPLEMENTA un a-roll (NO los de videos sólo b-roll / VO sobre b-roll) se GENERA de 4 s con Veo 3.1 Lite en modo FOTOGRAMA (frames-to-video, desde su imagen). En PANTALLA sigue durando el habla de sus palabras ancla (17-11; no cruza un punto). Los 4 s son del clip generado, no del corte. Pisa en la parte de b-roll complemento los topes viejos de 2,5/3/4 s. (Leandro 24-11: «LOS B-ROLLS QUE SON COMPLEMENTOS DE A-ROLLS (O SEA NO LOS B-ROLLS DE VIDEOS SOLO B-ROLL) DEBEN DURAR SIEMPRE 4SEGS Y GENERADOS CON LITE FOTOGRAMA. (aclaró: 4 s = el clip generado)»)
+
+## Perro con SCOOTING (arrastra el culo) — 25-11, H80
+
+(25-11, Leandro) B-roll de perro haciendo SCOOTING (sentado, se arrastra con las patas de adelante para rascarse la cola): se GENERA de 5 s (Omni, texto a video, sin imagen) y en EDICIÓN se acelera ×1,05. Prompt que funcionó (H80 c5 B1-alt, `Downloads/H80/_flow/omni-3s.json`): vista 3/4 de costado, «sitting with its rear end pressed flat on the rug», «The dog is scooting FAST: it pulls itself forward quickly and frantically with its front paws, dragging its bottom along the rug in quick jerky bursts», «it never lies down and never scratches with its paw». Sin la palabra «scooting» o sin la pose sentada, la IA lo acuesta o lo hace rascarse. (Leandro 25-11: «para los proximos clips de scooting hazlo de 5segs y en edición lo aceleras x1.05»)
