@@ -1902,6 +1902,53 @@
   }
  },
  "H79-MX": {
-  "inicio": "2026-11-25 16:22:14"
+  "inicio": "2026-11-25 16:22:14",
+  "cierre": "2026-11-25 21:39:45",
+  "total_M": 96.2,
+  "agentes_M": 0.0,
+  "coordinador_M": 96.2,
+  "ventana": [
+   "2026-11-25 13:22",
+   "2026-11-25 21:39"
+  ],
+  "agentes_u": {
+   "crudo": 0,
+   "eq": 0,
+   "eq_modelo": 0,
+   "pasos": 0,
+   "in": 0,
+   "cw": 0,
+   "cr": 0,
+   "out": 0,
+   "por_modelo": {}
+  },
+  "coordinador_u": {
+   "crudo": 96210317,
+   "eq": 11860294,
+   "eq_modelo": 20768052,
+   "pasos": 442,
+   "in": 914,
+   "cw": 800717,
+   "cr": 95139785,
+   "out": 268901,
+   "por_modelo": {
+    "claude-opus-5-5": {
+     "pasos": 442,
+     "crudo": 96210317,
+     "eq": 11860294,
+     "eq_modelo": 20768052
+    }
+   }
+  },
+  "piezas_n": 0,
+  "piezas": [],
+  "total_crudo": 96210317,
+  "total_eq": 11860294,
+  "total_eq_modelo": 20768052,
+  "total_pasos": 442,
+  "verificacion_M": 0.0,
+  "verificacion_n": 0,
+  "fuera_M": 0.0,
+  "fuera": {}
  }
 }
