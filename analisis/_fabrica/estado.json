@@ -125,82 +125,18 @@
   "c:\\users\\user\\downloads\\final claude\\h77-v2": "236e693ca413dd4b8e7f227580a9125244854f63",
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
   "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052",
-  "c:\\users\\user\\downloads\\final claude\\chiara": "8e46e17a0ae3e52fadccc7b3042d0286bd299016",
+  "c:\\users\\user\\downloads\\final claude\\chiara": "5a74965415f380b799c959c6bf5a28d62c7b20ce",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "df7c21d47a403d9615c39f139a6a668c54bb8b4c",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-produccion.json": "fe13af9d33b4148e1538edff7f631c09e43ced5b",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h80-produccion.json": "7c4c68bc0fa1de81812feca310deabc335795ffb",
   "c:\\users\\user\\downloads\\huellitas-h80-c1-omni.md": "899b3bc2035db98a87766b0ce4c48778bdf51393",
   "c:\\users\\user\\downloads\\huellitas-h80-c1-omni-b5-b12.md": "59e3b4e45abd007d18141ddecfa5a3752e991176",
-  "c:\\users\\user\\downloads\\final claude\\vidal": "fb31f54d067b859c74811afcf3ced278d829b8ee",
+  "c:\\users\\user\\downloads\\final claude\\vidal": "5d6020d48e612323ea56466e3211a9a5c6e4ee36",
   "c:\\users\\user\\downloads\\arkon-prompts-flow.md": "6a3e7cd24273c12a9ae192e14903ff1fe6599218"
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "24-11 14:48",
-   "receta": "produccion",
-   "fuente": "_pdf-h79-produccion.json",
-   "seg": 5,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
-  },
-  {
-   "t": "24-11 14:49",
-   "receta": "produccion",
-   "fuente": "_pdf-h79-produccion.json",
-   "seg": 5,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-PRODUCCION.pdf"
-  },
-  {
-   "t": "25-11 00:51",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 325,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
-  {
-   "t": "25-11 01:45",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 418,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
-  {
-   "t": "25-11 01:51",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 205,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
-  {
-   "t": "25-11 02:03",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 481,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
-  {
-   "t": "25-11 02:13",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 459,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
-  {
-   "t": "25-11 12:37",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 967,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
   {
    "t": "25-11 12:58",
    "receta": "foco-renovada",
@@ -614,6 +550,70 @@
    "receta": "foco-renovada",
    "fuente": "CHIARA",
    "seg": 1001,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "26-11 20:42",
+   "receta": "foco-renovada",
+   "fuente": "VIDAL",
+   "seg": 425,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\VIDAL\\FOCO-VIDAL.pdf"
+  },
+  {
+   "t": "26-11 21:25",
+   "receta": "foco-renovada",
+   "fuente": "VIDAL",
+   "seg": 2449,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\VIDAL\\FOCO-VIDAL.pdf"
+  },
+  {
+   "t": "26-11 21:43",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 1049,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "26-11 22:04",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 1035,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "26-11 22:29",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 1076,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "26-11 22:31",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "26-11 23:12",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 1727,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "26-11 23:15",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 3,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
   }

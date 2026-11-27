@@ -2010,13 +2010,15 @@
     }
     await log('· ' + que + ': por ' + como);
     armarDesde();   // (H5) desde acá hasta el clic = el armado (⏱ si tarda)
-    if (idRef && !ref.key) {
-      const ch = chips()[chips().length - 1];
-      const img = ch && ch.querySelector('img:not([alt=cancel])');
-      const h = img ? huella(img.currentSrc || img.src) : '';
-      const tile = h && tarjetasImagen().find((o) => o.srcH === h);
-      if (h) await setProg(idRef, { ref_aprendida: { key: tile ? tile.key : null, srcH: h, titulo: ref.titulo || idRef } });
-    }
+    await aprenderRef(idRef, ref, chips()[chips().length - 1]);
+  }
+  // (0.7.2.39) lo que ponerImagen aprendía del ingrediente recién puesto (su huella → la tarjeta): también lo usa la mención
+  async function aprenderRef(idRef, ref, ch) {
+    if (!idRef || ref.key || !ch) return;
+    const img = ch.querySelector('img:not([alt=cancel])');
+    const h = img ? huella(img.currentSrc || img.src) : '';
+    const tile = h && tarjetasImagen().find((o) => o.srcH === h);
+    if (h) await setProg(idRef, { ref_aprendida: { key: tile ? tile.key : null, srcH: h, titulo: ref.titulo || idRef } });
   }
   // (0.7.2.13) la elegida de un ítem: la de esta corrida o la que quedó en Flow (en_flow.elegida: clave + huella), si tiene con qué buscarla
   const elegidaDe = (p) => (p && p.elegida) || (p && p.en_flow && p.en_flow.elegida && (p.en_flow.elegida.key || p.en_flow.elegida.srcH) ? p.en_flow.elegida : null);
@@ -4124,11 +4126,14 @@
     const g = await conRepreparar(item, async () => {
       try { await prepararModo('Imagen', ajustes, nombre); }
       catch (e) { if (e && e.noOfrece && norm(e.noOfrece) === norm(nombre)) await modeloNoOfrecido(item, nombre, e.cuales, antes); throw e; }
-      if (item.derivada_de) await ponerImagen(await refDe(item.derivada_de), 'Imagen', 'la imagen madre', item.derivada_de);
-      if (Array.isArray(item.adjuntos)) await ponerAdjuntos(item, 'Imagen');   // (0.7.2.18) la cola del doc: sus adjuntos y nada más
-      else if (producto(item, item.prompt_imagen)) await ponerImagen({ titulo: X.producto_nombre }, 'Imagen', 'el producto');
-      await escribirPrompt(item.prompt_imagen);
-      return esperado(['Imagen', ...ajustes], nombre, item.prompt_imagen, false);
+      // (0.7.2.39, Leandro 26-11) la madre + los adjuntos (o el producto) como MENCIÓN «@nombre» en la caja, nunca con el «+»
+      // (escribirPromptConMenciones; el camino viejo sólo de RESPALDO 🔴)
+      const refs = [];
+      if (item.derivada_de) refs.push({ nombre: '', ref: await refDe(item.derivada_de), que: 'la imagen madre', idRef: item.derivada_de, op: undefined });
+      if (Array.isArray(item.adjuntos)) refs.push(...(await refsAdjuntos(item)));   // (0.7.2.18) la cola del doc: sus adjuntos y nada más
+      else if (producto(item, item.prompt_imagen)) refs.push({ nombre: X.producto_nombre, ref: { titulo: X.producto_nombre }, que: 'el producto', idRef: null, op: undefined });
+      const quedo = await escribirPromptConMenciones(item.prompt_imagen, refs, 'Imagen');
+      return esperado(['Imagen', ...ajustes], nombre, quedo, false);
     }, 'imagen', 'img_enviada');
     await log('Imagen enviada · ' + item.id + ' (' + g.atrib + ')');
     await logGenerando(item, g);
@@ -4182,21 +4187,210 @@
   }
   // (0.7.2.38, en vivo 23-11 CHIARA ch-B1..B10) sin «la imagen de la pieza» (CF.adjuntosSinLaPieza): la madre de depende_de[0] que
   // la cola trae también en `ingredientes` ya está en la petición y la lista de Flow no la vuelve a ofrecer → antes, la mano «No encuentro»
-  async function ponerAdjuntos(item, modo) {
+  // (0.7.2.39) ya no los PONE: devuelve sus referencias {nombre, ref, que, idRef, op} para escribirPromptConMenciones (la mención «@»);
+  // op (sinSubir + la mano) queda para el RESPALDO (ponerImagen, el camino viejo) si la mención falla
+  async function refsAdjuntos(item) {
     const lista = CF.adjuntosSinLaPieza(item, ITEMS);
     const fuera = item.adjuntos.filter((n) => !lista.includes(n));
     if (fuera.length) await log('· ' + item.id + ': ' + fuera.map((n) => '«' + n + '»').join(', ') + ' ya va como la imagen de la pieza: no lo pongo otra vez');
+    const out = [];
     for (const nom of lista) {
       const de = itemDeAdjunto(item, nom);
       const ref = de ? await refDe(de.id) : { titulo: String(nom), exacto: true };   // (captura 13-11) el nombre entero, con la extensión
-      await ponerImagen(ref, modo, 'el adjunto «' + nom + '»', null, {
+      out.push({ nombre: String(nom), ref, que: 'el adjunto «' + nom + '»', idRef: null, op: {
         sinSubir: true,
         // (0.7.2.38) si la tarjeta apareció y su menú no la puso, la mano dice ESO (no «no encuentro»: en CHIARA la madre estaba)
         mano: (vista) => (vista
           ? 'Encontré «' + nom + '» en Flow pero su menú no la puso en la petición (¿ya está puesta? Flow no repite una imagen en la misma petición): revisá la petición, agregala vos si falta y tocá Seguir'
           : 'No encuentro «' + nom + '» en el proyecto «' + MARCA() + '» (lo busqué por su nombre; no subo nada): agregalo vos a la petición y tocá Seguir'),
-      });
+      } });
     }
+    return out;
+  }
+  // ------------------------------------------------------------------ (0.7.2.39) las imágenes por MENCIÓN «@nombre»
+  // Leandro 26-11 ~21:0x: «no debes de apretar en el signo + de la caja del prompt. debes poner @[nombre de la imagen de referencia
+  // que está subida o generada] … reemplazas como lo hacías antes». MEDIDO en Flow real (26-11, Claude in Chrome, sin generar):
+  //  · «@» tipeado en la caja (execCommand insertText) abre el selector «Buscar activos» (flow-add-menu-popover-content) con el FOCO
+  //    en su búsqueda (input.search-input, aria-label «Buscar activos»), que filtra por nombre (pedazo)
+  //  · un clic en la opción (button[role=option], real o sintético) cierra el selector, reemplaza el «@» por
+  //    span.mention-chip[data-mention-id][data-reference-type=media] con el NOMBRE + un espacio, vuelve el foco a la caja y agrega el
+  //    ingrediente (flow-image-ingredient-chip): huellasChips / esperado siguen igual
+  //  · la misma imagen mencionada 2 veces = el mismo data-mention-id, el ingrediente NO se duplica
+  //  · Escape en la búsqueda: cierra y Flow BORRA el «@» · vaciar el texto (selectAll + delete) NO saca el ingrediente
+  // Selectores en selectores-v2 `mencion` (con sus defaults acá). Sin selector / sin opción EXACTA → la mención falla y la imagen va
+  // por el camino viejo (ponerImagen: el ⋮ de la tarjeta / la lista del «+») con su renglón 🔴 RESPALDO: nunca en silencio
+  const MENC = () => V.mencion || {};
+  const buscadorMencion = () => qsa(MENC().buscar_css || "flow-add-menu-popover-content input, input[aria-label='Buscar activos'], input[placeholder*='Buscar activos']").find(vis) || null;
+  const chipsMencion = (ed) => (ed ? qsa(MENC().chip_css || 'span.mention-chip', ed) : []);
+  const sinExtCrudo = (s) => String(s || '').replace(/\.(png|jpe?g|webp)$/i, '').trim();
+  // el nombre con el que la imagen aparece en «Buscar activos»: el de la cola (exacto / su `ren`) o, si sólo hay clave/huella, el
+  // título de su tarjeta (sin el genérico «Imagen generada»). '' = no hay con qué mencionarla → el camino viejo (🔴)
+  function nombreMencion(ref) {
+    if (!ref) return '';
+    if (ref.exacto || (ref.titulo && !ref.soloId && !ref.key && !ref.srcH)) return String(ref.titulo || '').trim();
+    const t = buscarTarjeta(ref, true);
+    const tt = t ? tituloTarjeta(t.tile) : '';
+    if (tt && !GENERICO.test(tt)) return tt;
+    return ref.soloId ? '' : String(ref.titulo || '').trim();
+  }
+  // (0.7.2.39, MEDIDO 26-11 en Flow real) tras una mención fallida el cursor de ProseMirror volvía al PRINCIPIO de la caja (el texto
+  // siguiente quedaba adelante y la mención siguiente también): antes de CADA inserción (texto o «@») el cursor va al FINAL
+  // (MEDIDO) con selectAllChildren + collapseToEnd en la caja VACÍA el cursor quedaba después del <br> final y el «@» no abría nada:
+  // va dentro del último párrafo, antes de sus <br> del final
+  function alFinal(ed) {
+    if (!cajaEnfocada(ed)) ed.focus();
+    const s = getSelection();
+    if (!s) return;
+    const p = ed.lastElementChild || ed;
+    let n = p.childNodes.length;
+    while (n > 0 && p.childNodes[n - 1].nodeName === 'BR') n--;
+    const r = document.createRange();
+    r.setStart(p, n);
+    r.collapse(true);
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  // (0.7.2.39, MEDIDO 26-11 en Flow real) el «@» abre «Buscar activos» SÓLO con la caja vacía o justo después de un ESPACIO; pegado
+  // a una letra, a «(», a «:» o tras un salto de línea queda como texto. → '' o ' ' (el espacio que se tipeó antes del «@»)
+  function espacioAntesDelArroba(ed) {
+    const p = ed.lastElementChild || ed;
+    if (!txt(ed) || /[  ]$/.test(p.textContent || '')) return '';
+    tipearEnCaja(' ');
+    return ' ';
+  }
+  // (0.7.2.39, MEDIDO 26-11) la búsqueda de «Buscar activos» filtra ~0,1 s DESPUÉS de escribir y REEMPLAZA los nodos de la lista: la
+  // opción tomada antes (de la lista sin filtrar) queda desconectada y el clic no hace nada (= «sin mención»). Se espera la lista
+  // FILTRADA: todas las opciones con lo buscado, o la misma lista quieta mencion.quieta_ms (500 ms) — tope opcion_s
+  function listaFiltrada(buscado) {
+    const b = norm(buscado);
+    let firma = null;
+    let desde = 0;
+    const t0 = Date.now();
+    return () => {
+      const os = opciones();
+      const f = os.map((o) => norm(txt(o))).join('|');
+      const ahora = Date.now();
+      if (f !== firma) { firma = f; desde = ahora; }
+      if (ahora - t0 < 150) return false;
+      if (os.length && os.every((o) => norm(txt(o)).includes(b)) && ahora - desde >= 150) return true;
+      return ahora - desde >= (Number(MENC().quieta_ms) || 500);
+    };
+  }
+  // → {ok, texto (lo que dice el chip), ch (el ingrediente nuevo, si sumó uno)} | {ok: false, motivo}
+  async function mencionar(nombre, ref) {
+    const ed = cajaPrompt();
+    if (!ed) return { ok: false, motivo: 'no veo la caja del prompt' };
+    alFinal(ed);
+    if (!cajaEnfocada(ed)) return { ok: false, motivo: 'la caja no tomó el foco' };
+    cuentaYa();
+    const n0 = chipsMencion(ed).length;
+    const c0 = chips().length;
+    // (MEDIDO 26-11) tras una mención FALLIDA (Escape con «No se encontró ningún recurso») y con menciones antes, el «@» siguiente no
+    // abre nada hasta que la caja pierde el foco: no abrió → se borra el «@», blur, se vuelve a enfocar y 2.º intento
+    let inp = null;
+    for (let k = 0; k < 2 && !inp; k++) {
+      if (k) { const e1 = cajaPrompt(); if (!e1) break; e1.blur(); await raw(300); alFinal(e1); }
+      tipearEnCaja('@');
+      inp = await blando(esperar(buscadorMencion, Number(MENC().abrir_s) || 4, 'el buscador de la mención («Buscar activos»)'), null);
+      if (!inp) { const e2 = cajaPrompt(); if (e2 && /@$/.test(txt(e2))) { alFinal(e2); document.execCommand('delete', false, null); } }
+    }
+    if (!inp) return { ok: false, motivo: 'el «@» no abrió «Buscar activos» (2 intentos)' };
+    await escribirEn(inp, sinExtCrudo(nombre));
+    await blando(esperar(listaFiltrada(sinExtCrudo(nombre)), Number(MENC().opcion_s) || 6, 'la lista filtrada por «' + sinExtCrudo(nombre) + '»', 50), null);
+    // el nombre EXACTO (opcionDe exacto: la búsqueda es por pedazo, «VIDRIERA» también trae «VIDRIERA2»); la cola puede traerlo con
+    // o sin la extensión que Flow le dejó al subirla («CH MADRE CHIARA.jpg»): se prueba tal cual, sin extensión y con las comunes
+    const base = sinExtCrudo(nombre);
+    const alts = [nombre, base, ...['.jpg', '.png', '.jpeg', '.webp'].map((x) => base + x)].filter((n, k, a) => n && a.indexOf(n) === k);
+    const op = await blando(esperar(() => opcionDe({ ...ref, titulo: nombre, exacto: true }) || alts.slice(1).map((n) => opcionDe({ titulo: n, exacto: true })).find(Boolean) || null,
+      Number(MENC().opcion_s) || 6, '«' + nombre + '» en «Buscar activos»'), null);
+    if (!op) {
+      const n = opciones().length;
+      escape();   // Flow cierra el selector y borra el «@» (medido)
+      await blando(esperar(() => !buscadorMencion(), 3, 'que se cierre «Buscar activos»'), null);
+      const e2 = cajaPrompt();
+      if (e2 && /@$/.test(txt(e2))) { alFinal(e2); document.execCommand('delete', false, null); }
+      return { ok: false, motivo: n ? n + ' opciones y ninguna se llama exactamente «' + nombre + '»' : 'no hay ninguna imagen con ese nombre' };
+    }
+    const conMencion = () => { const e = cajaPrompt(); return e && chipsMencion(e).length > n0 ? e : null; };
+    await clicReal(op, '«' + nombre + '» en «Buscar activos»');
+    let e3 = await blando(esperar(conMencion, 4, 'la mención «@' + nombre + '» en la caja'), null);
+    if (!e3 && buscadorMencion()) {   // el selector sigue abierto: la opción se redibujó bajo el clic → se busca de nuevo y otro clic
+      const op2 = alts.map((n) => opcionDe({ titulo: n, exacto: true })).find(Boolean);
+      if (op2) { await clicReal(op2, '«' + nombre + '» en «Buscar activos» (2.º clic)'); e3 = await blando(esperar(conMencion, 4, 'la mención «@' + nombre + '» en la caja'), null); }
+    }
+    if (!e3) {
+      if (buscadorMencion()) { escape(); await raw(400); }
+      const e4 = cajaPrompt();
+      if (e4 && /@$/.test(txt(e4))) { alFinal(e4); document.execCommand('delete', false, null); }
+      return { ok: false, motivo: 'toqué la opción y no apareció la mención en la caja' };
+    }
+    // la mención nueva = la que no estaba antes; por las dudas, la ÚLTIMA de la caja (el cursor va siempre al final)
+    const cs = chipsMencion(e3);
+    alFinal(e3);
+    await pausaAccion();
+    return { ok: true, texto: txt(cs[cs.length - 1]), ch: chips().length > c0 ? chips()[chips().length - 1] : null };
+  }
+  // El prompt + sus imágenes de referencia, en UNA pasada por la caja: el texto se tipea (o se pega si es largo) y cada imagen entra
+  // como «@nombre» donde la cita el prompt («@[nombre]» o «…» con el nombre: CF.mencionesDelPrompt) o, si no la cita, al principio.
+  // refs = [{nombre, ref, que, idRef, op}] (la imagen de la pieza, los adjuntos, el producto). La que no se puede mencionar va por el
+  // camino VIEJO (ponerImagen: ⋮ de la tarjeta / «+») con su renglón 🔴 RESPALDO. → el texto que quedó en la caja (para esperado())
+  async function escribirPromptConMenciones(texto, refs, modo) {
+    if (!ARM.ms) armarDesde();
+    const ed = await esperar(cajaPrompt, T.timeout_selector_s || 15, 'la caja del prompt');
+    cuentaYa();
+    ed.focus();
+    if (!cajaEnfocada(ed)) throw new Error('La caja del prompt no tomó el foco: no tipeo a ciegas');
+    vaciarCaja();
+    for (const r of refs) if (!r.nombre) r.nombre = nombreMencion(r.ref);
+    const conNombre = refs.filter((r) => r.nombre);
+    const otros = ITEMS.map((o) => o.ren).filter(Boolean);
+    const plan = CF.mencionesDelPrompt(texto, conNombre.map((r) => r.nombre), { otros });
+    if (plan.citasSueltas.length) await log('⚠ el prompt cita ' + plan.citasSueltas.map((n) => '«' + n + '»').join(', ') + ' y no va adjunta: queda como TEXTO (Flow puede pintarla en el video). Que la cola la saque del prompt o la sume a sus ingredientes');
+    const largo = String(texto).length > TIPEO.maxCaracteres;
+    if (largo) await log('· el prompt tiene ' + String(texto).length + ' caracteres: lo pego entero (no se tipea), con sus menciones');
+    const puesto = [];
+    const fallidas = refs.filter((r) => !r.nombre);
+    for (const s of plan.segs) {
+      if (s.t != null) {
+        const e = cajaPrompt();
+        if (!e) throw new Error('La caja del prompt desapareció mientras escribía');
+        alFinal(e);
+        if (largo) tipearEnCaja(s.t); else await escribirRealista(e, s.t);
+        puesto.push(s.t);
+        continue;
+      }
+      const r = conNombre.find((x) => CF.mismoNombre(x.nombre, s.m)) || { nombre: s.m, ref: { titulo: s.m, exacto: true }, que: 'la mención «' + s.m + '» del prompt', idRef: null, op: { sinSubir: true } };
+      const e0 = cajaPrompt();
+      if (!e0) throw new Error('La caja del prompt desapareció mientras escribía');
+      alFinal(e0);
+      puesto.push(espacioAntesDelArroba(e0));   // sin espacio antes, el «@» no abre la mención (medido)
+      const m = await mencionar(r.nombre, r.ref);
+      if (m.ok) {
+        puesto.push(m.texto + ' ');
+        if (!r.mencionada) await log('· ' + r.que + ': por la mención «@' + m.texto + '»');
+        r.mencionada = true;
+        if (m.ch) await aprenderRef(r.idRef, r.ref, m.ch);
+        continue;
+      }
+      await log('🔴 ' + r.que + ': la mención «@' + r.nombre + '» no anduvo (' + m.motivo + ')');
+      const e = cajaPrompt();
+      if (e) { e.blur(); await raw(300); alFinal(e); }   // (medido) sin el blur, el «@» siguiente no abre
+      tipearEnCaja(r.nombre);   // la frase no queda sin su referencia; la imagen va por el respaldo
+      puesto.push(r.nombre);
+      if (!fallidas.includes(r) && !r.mencionada) fallidas.push(r);
+    }
+    const b = norm(puesto.join('').replace(/\s+/g, ' ').trim());
+    const ed2 = () => cajaPrompt();
+    const completo = () => { const e = ed2(); const a = e ? norm(txt(e)) : ''; return a === b || (a.startsWith(b.slice(0, 40)) && a.endsWith(b.slice(-20))); };
+    if (!(await blando(esperar(completo, T.timeout_prompt_s || 60, 'el prompt completo con sus menciones')))) throw new Error('El prompt con menciones no quedó bien escrito');
+    for (const r of fallidas) {
+      if (r.mencionada) continue;
+      await log('🔴 RESPALDO: ' + r.que + ' va por el camino VIEJO (⋮ de la tarjeta / el «+» de la caja), no por la mención «@' + (r.nombre || '?') + '»');
+      await ponerImagen(r.ref, modo, r.que, r.idRef, r.op);
+    }
+    await pausaAccion();
+    tramo('prompt');
+    return txt(cajaPrompt());
   }
   // (0.7.2.18, PROCEDIMIENTO «Generar videos sin sonido») APAGADO antes del 1.er a-roll; PRENDIDO para reintentar un b-roll que volvió
   // con «No se pudo generar el audio» (fallo pasajero: reintentoPasajero lo deja en prog.reintento.motivo). null = no se toca
@@ -4314,7 +4508,7 @@
   // (0.7.2.18, PROCEDIMIENTO «renombrar»; captura 13-11) la elegida pasa a llamarse su `ren`: ⋮ › «Cambiar nombre» › la caja › el
   // nombre › Enter REAL. Copiado de favoritoPorMenu (el ⋮ y su ítem) y de ponerTitulo (el foco y el valor se miran otra vez justo antes
   // del Enter: si Flow movió el foco a la caja del prompt, el Enter mandaría una generación). No frena: si falla se anota «⚠ … no la
-  // renombré» y «Iniciar» / los adjuntos de esta cola la toman por su tarjeta (refVideo / ponerAdjuntos → refDe). SIN VERIFICAR en
+  // renombré» y «Iniciar» / los adjuntos de esta cola la toman por su tarjeta (refVideo / refsAdjuntos → refDe). SIN VERIFICAR en
   // Flow real: la caja del nombre (selectores-v2 renombrar.caja_css) y que el Enter la cierre
   // (0.7.2.20, real 15-11 esp11 HABITACION) en «Cambiar nombre» el ✓ NO guarda y el Enter SÍ: acá se confirma SÓLO con Enter (el ✓
   // nunca se toca). Y el renombre SUBE la tarjeta arriba de la grilla: Flow puede reusar los nodos, así que el `elegida.tile` de antes
@@ -4381,7 +4575,7 @@
   }
   async function refVideo(item) {
     // (0.7.2.18) «Iniciar» por nombre (cola del doc): la elegida de la imagen de esta cola que se llama así; si no, por su nombre
-    // (0.7.2.38) la decisión vive en CF.imagenDeLaPieza (la misma que saca la madre de los adjuntos: ponerAdjuntos)
+    // (0.7.2.38) la decisión vive en CF.imagenDeLaPieza (la misma que saca la madre de los adjuntos: refsAdjuntos)
     const pieza = CF.imagenDeLaPieza(item, ITEMS);
     if (pieza && !pieza.id) return { titulo: pieza.nombre, exacto: true };
     if (item.tipo === 'video_broll') return (await prog(item.id)).elegida;
@@ -4420,15 +4614,26 @@
       enCompositor = { id: item.id, costo: el.costo };
       if (forzar) await alcanza(el.costo || 0, item, 'video');
       primera = false;
-      await ponerImagen(ref, modo, modo === 'Fotogramas' ? 'la imagen en «Inicio»' : 'la imagen de la pieza', broll || item.origen === 'ugc' || ref.como === 'subida' ? null : (item.depende_de || [])[0]);
+      const idPieza = broll || item.origen === 'ugc' || ref.como === 'subida' ? null : (item.depende_de || [])[0];
+      if (modo === 'Fotogramas') {   // b-roll: su imagen en «Inicio» (no es un ingrediente: sin mención) y el prompt solo
+        await ponerImagen(ref, modo, 'la imagen en «Inicio»', idPieza);
+        await escribirPrompt(item.prompt_video);
+        return { ...esperado(el.etiquetas, el.modelo, item.prompt_video, true), costo: el.costo, res: el.res };
+      }
+      // (0.7.2.39, Leandro 26-11) Ingredientes: la imagen de la pieza + los adjuntos (o el producto) como MENCIÓN «@nombre» en la
+      // caja, nunca con el «+» (escribirPromptConMenciones; el «+» sólo de RESPALDO 🔴). La subida (otra cuenta) no tiene nombre
+      // seguro: va por el camino de siempre (es la imagen recién soltada en el proyecto)
       // (15-11 H77 VELIA) la cola trae los adjuntos del a-roll (el paquete de OTRA marca): ésos y nada más, como enviarImagen;
       // sin adjuntos (cola.py --doc los deja []), el producto de siempre (X.producto_nombre)
-      if (modo === 'Ingredientes' && Array.isArray(item.adjuntos) && item.adjuntos.length) await ponerAdjuntos(item, modo);
-      else if (modo === 'Ingredientes' && (item.origen === 'ugc' ? producto(item, item.prompt_video) : X.producto_en_aroll && producto(item, item.prompt_video))) {
-        await ponerImagen({ titulo: X.producto_nombre }, modo, 'el producto');
+      const refs = [];
+      if (ref.como === 'subida') await ponerImagen(ref, modo, 'la imagen de la pieza', idPieza);
+      else refs.push({ nombre: '', ref, que: 'la imagen de la pieza', idRef: idPieza, op: undefined });
+      if (Array.isArray(item.adjuntos) && item.adjuntos.length) refs.push(...(await refsAdjuntos(item)));
+      else if (item.origen === 'ugc' ? producto(item, item.prompt_video) : X.producto_en_aroll && producto(item, item.prompt_video)) {
+        refs.push({ nombre: X.producto_nombre, ref: { titulo: X.producto_nombre }, que: 'el producto', idRef: null, op: undefined });   // ponerImagen (respaldo) busca solo el ya subido
       }
-      await escribirPrompt(item.prompt_video);
-      return { ...esperado(el.etiquetas, el.modelo, item.prompt_video, modo === 'Fotogramas'), costo: el.costo, res: el.res };
+      const quedo = await escribirPromptConMenciones(item.prompt_video, refs, modo);
+      return { ...esperado(el.etiquetas, el.modelo, quedo, false), costo: el.costo, res: el.res };
     }, 'video', 'vid_enviada');
     RITMO.desde += copiasDe(item);   // (0.7.2.18) la cuenta del ritmo (un ×2 cuenta 2)
     await log('Video enviado · ' + item.id + ' · ' + dur + ' · ' + el.modelo + (el.res ? ' ' + el.res : '') + ' · ' + (el.costo ?? '?') + ' ' + unidadCosto + ' (' + g.atrib + ')');

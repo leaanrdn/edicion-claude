@@ -825,3 +825,8 @@
 {"ts": "2026-11-26 02:19:59", "quien": "coordinador", "agent_id": "", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/medir_estilo_ref.py", "tool": "Edit", "resultado": "permitido"}
 {"ts": "2026-11-26 02:20:00", "quien": "coordinador", "agent_id": "", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/medir_estilo_ref.py", "tool": "Edit", "resultado": "permitido"}
 {"ts": "2026-11-26 02:20:01", "quien": "coordinador", "agent_id": "", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/medir_estilo_ref.py", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-26 21:17:11", "quien": "agente", "agent_id": "af6ad792937e69685", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_flow_menciones.py", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-26 21:17:17", "quien": "agente", "agent_id": "af6ad792937e69685", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_flow_menciones.py", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-26 21:19:17", "quien": "agente", "agent_id": "af6ad792937e69685", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_flow_menciones.py", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-26 21:19:18", "quien": "agente", "agent_id": "af6ad792937e69685", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_flow_menciones.py", "tool": "Edit", "resultado": "permitido"}
+{"ts": "2026-11-26 21:19:45", "quien": "agente", "agent_id": "af6ad792937e69685", "archivo": "c:/users/user/downloads/edicionclaude/scripts/verificar/test_aroll_ingredientes.py", "tool": "Edit", "resultado": "permitido"}

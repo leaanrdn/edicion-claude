@@ -54,6 +54,47 @@
     if (!p || !p.nombre) return adj;
     return adj.filter((n) => nomAdj(n) !== nomAdj(p.nombre));
   };
+  // (0.7.2.39, Leandro 26-11 ~21:0x: «no debes de apretar en el signo + de la caja del prompt. debes poner @[nombre de la imagen…]»)
+  // Las imágenes de referencia entran como MENCIÓN «@nombre» en la caja del prompt (Flow: «@» abre «Buscar activos», el clic en la
+  // opción deja un span.mention-chip + el ingrediente). Esto decide DÓNDE va cada una → {segs: [{t: texto} | {m: nombre}], citasSueltas}:
+  //  · «@[nombre]» en el prompt = mención ahí (el nombre de `nombres` si calza sin «.png/.jpg»; si no, el escrito)
+  //  · «…» cuyo contenido es una de `nombres` = mención ahí, SIN las comillas (CHIARA V4 26-11: Flow PINTÓ «CH4 CAFE VIDRIERA» en el
+  //    vidrio y «CH4 CAFE BARRA2» en un delantal porque el prompt los citaba así). Cada vez que aparece (Flow reusa la misma
+  //    mención: medido, no duplica el ingrediente). Otro «…» (un diálogo) queda texto
+  //  · las de `nombres` que el prompt no cita van AL PRINCIPIO, en su orden
+  //  · citasSueltas = «…» que es el nombre de una imagen de la cola (o.otros) y NO va adjunta: queda texto (Flow la puede pintar) → aviso
+  // Flow pone un espacio después de cada mención: el texto que sigue pierde el suyo. Consumidor: escribirPromptConMenciones (content.js)
+  // Test: scripts/verificar/test_flow_menciones.py
+  CF.mencionesDelPrompt = (prompt, nombres, o) => {
+    const lista = [];
+    for (const n of Array.isArray(nombres) ? nombres : []) {
+      const s = String(n || '').trim();
+      if (s && !lista.some((x) => nomAdj(x) === nomAdj(s))) lista.push(s);
+    }
+    const otros = ((o && o.otros) || []).map((n) => nomAdj(n)).filter(Boolean);
+    const deLista = (s) => lista.find((x) => nomAdj(x) === nomAdj(s)) || null;
+    const enLinea = [];
+    const citasSueltas = [];
+    const re = /@\[([^\]\n]{1,160})\]|«([^»\n]{1,160})»/g;
+    const texto = String(prompt == null ? '' : prompt);
+    let ult = 0;
+    let m;
+    while ((m = re.exec(texto))) {
+      let nom = null;
+      if (m[1] != null) nom = deLista(m[1]) || m[1].trim();
+      else if (deLista(m[2])) nom = deLista(m[2]);
+      else { if (otros.includes(nomAdj(m[2])) && !citasSueltas.includes(m[2].trim())) citasSueltas.push(m[2].trim()); continue; }
+      if (!nom) continue;
+      enLinea.push({ t: texto.slice(ult, m.index) }, { m: nom });
+      ult = m.index + m[0].length;
+    }
+    enLinea.push({ t: texto.slice(ult) });
+    const citadas = enLinea.filter((s) => s.m).map((s) => nomAdj(s.m));
+    const segs = lista.filter((n) => !citadas.includes(nomAdj(n))).map((n) => ({ m: n })).concat(enLinea);
+    for (let k = 1; k < segs.length; k++) if (segs[k].t != null && segs[k - 1].m) segs[k].t = segs[k].t.replace(/^ /, '');
+    return { segs: segs.filter((s) => s.m || s.t), citasSueltas };
+  };
+  CF.mismoNombre = (a, b) => !!String(a || '').trim() && nomAdj(a) === nomAdj(b);
   // (0.6.0 v2l, Leandro 27-10 14:25: «siempre pero siempre Veo 3.1 Lite [Lower Priority]») el modelo de VIDEO es FIJO y
   // vive SÓLO acá (el puente lo lee de este archivo). cfg.modeloVideo se ignora; nunca hay otro (ni Fast, ni Quality, ni Lite a secas)
   CF.MODELO_VIDEO = 'Veo 3.1 - Lite [Lower Priority]';

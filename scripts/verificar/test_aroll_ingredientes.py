@@ -101,7 +101,10 @@ chk("CF.CAMPOS lleva `modelo_imagen` (CHIARA ch-IMG-CHIARA salió con el default
 content = (EXT / "content.js").read_text(encoding="utf-8")
 chk("content.js · enviarVideo decide el modo con CF.modoVideo", "const modo = CF.modoVideo(item);" in content)
 # 15-11 H77: el a-roll en Ingredientes con `adjuntos` de la cola pone ESOS (el paquete VELIA), no X.producto_nombre (productoMentra)
-chk("content.js · a-roll Ingredientes con adjuntos → ponerAdjuntos", "if (modo === 'Ingredientes' && Array.isArray(item.adjuntos) && item.adjuntos.length) await ponerAdjuntos(item, modo);" in content)
+# (0.7.2.39, Leandro 26-11) los adjuntos ya no se PONEN con el «+» (ponerAdjuntos): entran como mención «@nombre»
+# (refsAdjuntos → escribirPromptConMenciones). Lo de la mención: test_flow_menciones.py
+chk("content.js · a-roll Ingredientes con adjuntos → refsAdjuntos (mención «@»)", "if (Array.isArray(item.adjuntos) && item.adjuntos.length) refs.push(...(await refsAdjuntos(item)));" in content
+    and "await escribirPromptConMenciones(item.prompt_video, refs, modo)" in content)
 chk("content.js · ya no hay «con Iniciar → Fotogramas»", "broll || item.iniciar ? 'Fotogramas'" not in content)
 comun = COMUN.read_text(encoding="utf-8")
 chk("comun.js · el panel UGC no deja elegir Fotogramas", "o.modo === 'Fotogramas' ? 'Fotogramas'" not in comun)
