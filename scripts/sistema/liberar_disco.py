@@ -77,6 +77,7 @@ def temp_viejos(dias=2):
 # Test: scripts/verificar/test_liberar_hf.py
 HF_FUERA_DEL_REPO = (
     "lj1995--VoiceConversionWebUI",   # RVC (voz «fede», FORMATOS-13): hubert_base, rmvpe, pretrained_v2, mute
+    "JusperLee--Apollo",              # Apollo (C:/Users/user/code/apollo): restaura voz comprimida de WhatsApp, 27-11
 )
 
 
