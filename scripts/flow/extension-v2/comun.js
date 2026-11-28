@@ -19,7 +19,9 @@
     'modo', 'ingredientes',
     // (23-11, CHIARA ch-IMG-CHIARA: pidió «Nano Banana Pro» y salió con 2.1, el default) el modelo de imagen POR ÍTEM: se perdía al
     // cargar la cola (sólo la lista pegada lo copiaba). Lo leen modeloImagenPara / modelosDe / modeloNoOfrecido (content.js)
-    'modelo_imagen'];
+    'modelo_imagen',
+    // (27-11 LAUCA) animar_imagen: true = b-roll que anima una imagen YA elegida (❤ de Leandro) por depende_de/iniciar → Fotogramas
+    'animar_imagen'];
   const nomAdj = (s) => CF.norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));   // sin «.png»: como itemDeAdjunto (content.js)
   // (23-11) los adjuntos de un ítem de la cola: `adjuntos` si trae; si no, `ingredientes` SIN el `iniciar` (enviarVideo ya lo pone
   // como «la imagen de la pieza»; comparado sin «.png», como itemDeAdjunto). Test: verificar/test_aroll_ingredientes.py
@@ -941,6 +943,9 @@
   CF.modoVideo = (it) => {
     if (!it || it.tipo === 'imagen') return null;
     if (it.tipo === 'video_broll') return 'Fotogramas';
+    // (27-11 LAUCA, Leandro: «lo que yo le di me gusta, generalo en clip») la imagen ❤ ya hecha va en «Inicio», no de ingrediente.
+    // Campo propio (no `modo`): un a-roll con modo Fotogramas sigue en Ingredientes (regla 15-11)
+    if (it.animar_imagen === true) return 'Fotogramas';
     // (15-11 H77 VELIA, Leandro: «los vas a generar con OMNI INGREDIENTS estos videos ugc») Omni con modo «Ingredientes» explícito
     // en el ítem → Ingredientes; sin modo (la pizarra faceless) sigue en Fotogramas
     if (CF.norm(String(it.modelo || '')) === 'omni') return CF.norm(String(it.modo || '')) === CF.norm('Ingredientes') ? 'Ingredientes' : 'Fotogramas';

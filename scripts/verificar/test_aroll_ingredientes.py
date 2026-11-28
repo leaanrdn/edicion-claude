@@ -37,6 +37,8 @@ const casos = {
   broll: { tipo: 'video_broll', iniciar: 'H70c7 B3', modelo: 'lp' },
   pizarra_omni: { tipo: 'video_aroll', iniciar: 'H76c2 PIZARRA', modelo: 'omni' },
   omni_ingredientes: { tipo: 'video_aroll', modelo: 'omni', modo: 'Ingredientes', adjuntos: ['velia-paquete.png'] },
+  // (27-11 LAUCA) b-roll que ANIMA una imagen ya elegida (la ❤ de Leandro): va como a-roll (depende_de/iniciar) pero en «Inicio»
+  animar_imagen: { tipo: 'video_aroll', modelo: 'veo-lite', animar_imagen: true, iniciar: 'LAUCA P3 b10' },
 };
 const out = {};
 for (const [k, it] of Object.entries(casos)) out[k] = typeof CF.modoVideo === 'function' ? CF.modoVideo(it) : 'NO_EXISTE';
@@ -60,6 +62,7 @@ out.imagen_dep_adjunto = sinPieza({ tipo: 'imagen', derivada_de: null, depende_d
 out.broll_adj = sinPieza({ tipo: 'video_broll', depende_de: ['ch-IMG-FAMILIA'], adjuntos: ['CH MADRE FAMILIA'] });
 // (23-11, CHIARA ch-IMG-CHIARA: «modelo_imagen»: «Nano Banana Pro» salió con 2.1) CF.CAMPOS tiraba `modelo_imagen` al cargar la cola
 out.campos_modelo_imagen = CF.CAMPOS.includes('modelo_imagen');
+out.animar_cargado = CF.modoVideo(Object.fromEntries(CF.CAMPOS.map((k) => [k, casos.animar_imagen[k] ?? null])));
 console.log(JSON.stringify(out));
 """
 
@@ -77,6 +80,9 @@ chk("CF.modoVideo · pizarra faceless (omni) → Fotogramas (pendiente de Leandr
 # 15-11 H77 VELIA (Leandro: «los vas a generar con OMNI INGREDIENTS estos videos ugc»): Omni con modo «Ingredientes» explícito
 chk("CF.modoVideo · omni con modo Ingredientes (H77 VELIA) → Ingredientes", r.get("omni_ingredientes") == "Ingredientes",
     repr(r.get("omni_ingredientes")))
+# 27-11 LAUCA (Leandro: «lo que yo le di me gusta, generalo en clip»): animar la imagen ❤ ya hecha → Fotogramas (también tras cargar)
+chk("CF.modoVideo · animar_imagen → Fotogramas", r.get("animar_imagen") == "Fotogramas", repr(r.get("animar_imagen")))
+chk("cargarCola · animar_imagen sobrevive a CF.CAMPOS", r.get("animar_cargado") == "Fotogramas", repr(r.get("animar_cargado")))
 
 # 23-11 FORMATOS-13: CF.CAMPOS tiraba `modo` al cargar → todo Omni «Ingredientes» salía en Fotogramas con sólo su iniciar
 chk("cargarCola · Omni con modo Ingredientes SIGUE en Ingredientes tras cargarlo (CF.CAMPOS lleva modo)",

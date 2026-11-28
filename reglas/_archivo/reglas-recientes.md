@@ -495,3 +495,25 @@ Historial podado por `scripts/sistema/podar_historial.py`. NO es regla vigente: 
 - (31-10) Agentes `editor`: MÁXIMO 2 a la vez (31-10, pisa el «3»; medido: 2 rinde igual que 3 con la mitad de cuelgues) · commit de RAM < 85 % antes de lanzar otro → reglas/SISTEMA-Y-PROTOCOLO.md § Agentes
 - (31-10) Prompts: NUNCA «Static camera» (31-10; persona → «Handheld shot.», 3D → «Push in.») → reglas/PROMPTS-E-IMAGENES.md
 - (31-10) Prompts: la IMAGEN = cuadro 0 → estado ANTES de la acción (cerrar → abierto en la imagen) (31-10) → reglas/PROMPTS-E-IMAGENES.md
+
+- (01-11) 01-11 Leandro: CARTEL sobre persona del B-ROLL de fondo = vale (pelo, espalda, manos); sólo NO tapa la CARA. El que habla: cabeza+cuello intocables → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) (01-11) Sub tapado por el cartel → `"sub_encima_cartel": true` en la pieza · corregir cartel/sub de una ENTREGADA = `parche_ventana.py … --capas texto` (≈10 s), no la ruta completa → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) (01-11) Tinnitus elegible: `post_fx --agregar tinnitus --sonido grillo|4000|<ruta> --desde-tramo-que-dice <palabra>` (tramo < 1 s → el anterior; mín. 1,2 s) → reglas/TRANSICIONES-RITMO-SONIDO.md
+- (01-11) ORDEN de capas: primero CARTEL, después SUB (sub ENCIMA del cartel = DEFAULT del motor, no se declara; `false` = orden viejo; entregadas y Remotion conservan el viejo con aviso) → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) (01-11) Entregado hace MÁS de 5 h = CERRADO: ni se arregla ni se pregunta, aunque un gate nuevo le encuentre algo (sólo si Leandro nombra el video); < 5 h → se arregla sin pedir OK → reglas/SISTEMA-Y-PROTOCOLO.md
+- (01-11) (01-11) TOPE 30 min de edición por HOOK (vara 25 min promedio; se pasa → qué traba + causa medida) → reglas/SISTEMA-Y-PROTOCOLO.md
+- (01-11) (01-11) INSERTS (recuadro/detrás/pegado): su tramo + hasta 2 tramos más mientras no cambie el objeto, cruzan el punto, FUERA del tope 2,2 s (sigue para full/split/fondo croma) → reglas/BROLL.md
+- (01-11) Zoom de GOLPE mantenido ×1,07-1,17 = opción más de «cada 3 s» (01-11, prueba en 1 pieza; `zoom_tramos` tipo seco) → reglas/TRANSICIONES-RITMO-SONIDO.md § Zoom
+- (01-11) Música −14/−15 dB bajo la voz (≈ −28 LUFS) = PRUEBA en 1 completo (01-11); default −32 hasta el OK → reglas/TRANSICIONES-RITMO-SONIDO.md § Música: nivel
+- (01-11) Nunca luz sigue; whip y desenfoque valen ENTRE FORMATOS (01-11, refs v13/v23) → reglas/TRANSICIONES-RITMO-SONIDO.md § Luz
+- (01-11) Hooks FOUNDER nuevos: MÍNIMO 2 golpes en 0-3 s (texto cuadro 0 + zoom/insert/sonido; 01-11, pisa «mínimo 1») → reglas/FOUNDER-GRABACION-REAL.md § Arranque
+- (01-11) Hooks FOUNDER: el PITIDO se MUESTRA en algún momento (sonido+b-roll lo mejor · oreja · ondas rojas · oído en corte); 3D anatómico confuso → con sonido (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
+- (01-11) Insert del oído sobre a-roll → CON tono de tinnitus ≥ 1,2 s (01-11, pisa «SIN tono» 24-10) → reglas/TRANSICIONES-RITMO-SONIDO.md § Sonido sobre el b-roll
+- (01-11) HOOK: sin 3D anatómico de detalle (músculo/tensor → al CUERPO); pitido = oreja · ondas rojas · oído en corte · sonido+b-roll (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
+- (01-11) Pitido en hook: `pitido/first pitido/` vale (nunca usado) y es la inspiración de los prompts de Flow (01-11) → reglas/FOUNDER-GRABACION-REAL.md § PITIDO
+- (01-11) Texto EVENTUAL: NUNCA DM Serif Display (ni cursiva Instrument Serif) (01-11) → reglas/SUBS-CARTELES-OVERLAYS.md
+- (01-11) Prompt IMAGEN de b-roll ACTING/SELFIE en lugar PÚBLICO real → al final «plano muy cercano, like snapshot low-angle.» (no avatar) (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) Doc de LO QUE FALTA: bloque a-roll cuyo avatar ya se usó → imagen en el PDF + copia Downloads/<T>-AVATAR-<pieza>-<imagen>.png (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) PDF con prompts/bloques/producción: bajo CADA clip «Oración: «…»» con las palabras que cubre COLOREADAS (≠ naranja/morado), verbatim; Claude mira 2-3 páginas en PNG antes de entregar (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) PDF de prompts: el renglón chico PARA COPIAR lleva SÓLO el prompt; la nota de producción (plano de la ref, tiempos, disolvencia) va en la columna «plano», nunca pegada al prompt (01-11) → reglas/PROMPTS-E-IMAGENES.md
+- (01-11) Drive de una renovada FOUNDER: subir SÓLO los completos (`-adN-completo.mp4`), nunca los hooks sueltos (01-11) → reglas/SISTEMA-Y-PROTOCOLO.md § Entregas

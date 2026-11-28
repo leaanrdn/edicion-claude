@@ -4591,7 +4591,7 @@
     const modo = CF.modoVideo(item);   // (0.7.2.19, Leandro 15-11) a-roll SIEMPRE Ingredientes (la madre de `iniciar` = ingrediente) · b-roll Fotogramas
     const op = { nv: copiasDe(item), omni: esOmni(item) };   // (0.7.2.18) ×2 a-roll · ×1 b-roll / pizarra · la pizarra con Omni
     await ponerSinSonido(await sinSonidoQuiero(item));
-    const dur = item.dur || (broll ? X.duracion_broll || '8 s' : item.origen === 'ugc' ? V.duracion_ugc || '8 s' : X.duracion_aroll || '8 s');
+    const dur = item.dur || (broll ? X.duracion_broll || '4 s' : item.origen === 'ugc' ? V.duracion_ugc || '8 s' : X.duracion_aroll || '8 s');
     const ref0 = await refVideo(item);
     if (!ref0 || (!ref0.key && !ref0.titulo)) throw new Salteo('sin imagen para el video');
     // (0.7.2 T6, §12.6) ANTES de abrir el menú de modelos: si el saldo conocido no paga ni lo más barato que ya se midió en esta

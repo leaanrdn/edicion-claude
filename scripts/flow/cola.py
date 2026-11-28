@@ -428,7 +428,8 @@ def cola_desde_doc(T, docs, x1=(), quiero=(), ddmm=None):
                 continue
             it = item(fid.id_broll(n, K), pieza, carpeta, "video_broll", titulo=x["titulo"] or f"B{K}", etiqueta=f"B{K}",
                       prompt_imagen=x["prompt_imagen"], prompt_video=x["prompt_video"], ren=x["ren"],
-                      iniciar=x["ini_video"], copias=1, modelo="lp", dur="8 s", destino=f"{raiz}/broll/{carpeta}-B{K}.mp4")
+                      iniciar=x["ini_video"], copias=1, modelo="lp", dur="4 s",   # 27-11 Leandro: b-roll = 4 s SIEMPRE
+                      destino=f"{raiz}/broll/{carpeta}-B{K}.mp4")
             deriva(it, x["copia"], x["adj"])
             if not x["prompt_video"]:
                 avisos.append(f"{carpeta} B{K}: el doc no trae su «Veo:» (B{K}-video)")

@@ -24,7 +24,8 @@ Mientras vos laburás, el sol se está comiendo tu auto. Los rayos entran por el
 ---
 
 ## P3 · Parasol · «Me pegó una trompada el sol» (Musical — Lyria, CANTADO)
-**Archivo:** `P3-MUSICAL.mp3` · **Duración:** 20-25 s
+✅ **La canción ya está hecha** (Gemini › Crear música): `LAUCA/_vo/P3-MUSICAL-gemini-1.mp3`, la letra completa en 0-21 s.
+👉 **De este video sólo grabás el CTA** (abajo) → `P3-CTA.mp3`, ~6 s.
 
 **Prompt de estilo:** Cumbia pop veraniega argentina, alegre y pegadiza, 100 BPM, güiro, bajo saltarín, teclados, voz cantante masculina argentina con acento rioplatense, coros festivos en el estribillo, para un jingle publicitario de 25 segundos.
 
