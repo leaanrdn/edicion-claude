@@ -517,3 +517,14 @@ Historial podado por `scripts/sistema/podar_historial.py`. NO es regla vigente: 
 - (01-11) PDF con prompts/bloques/producción: bajo CADA clip «Oración: «…»» con las palabras que cubre COLOREADAS (≠ naranja/morado), verbatim; Claude mira 2-3 páginas en PNG antes de entregar (01-11) → reglas/PROMPTS-E-IMAGENES.md
 - (01-11) PDF de prompts: el renglón chico PARA COPIAR lleva SÓLO el prompt; la nota de producción (plano de la ref, tiempos, disolvencia) va en la columna «plano», nunca pegada al prompt (01-11) → reglas/PROMPTS-E-IMAGENES.md
 - (01-11) Drive de una renovada FOUNDER: subir SÓLO los completos (`-adN-completo.mp4`), nunca los hooks sueltos (01-11) → reglas/SISTEMA-Y-PROTOCOLO.md § Entregas
+
+- (02-11) (02-11) TEXTO DINÁMICO = TEXTO EVENTUAL · letra A = lista cerrada `fonts/EventualA/` (UNA por video, varía en la tanda) · B = Instrument Serif Italic · una sola letra → A, nunca B · mezcla A+B sólo en 2+ renglones (02-11) → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
+- (02-11) (02-11) Texto dinámico: todo en B = NO (aunque lleve color) · MAYÚS como el video: sola A → MAYÚS; mezcla → renglón A en oración, palabra A en renglón B en MAYÚS, B en oración · la herramienta lo hace bien de entrada (02-11) → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
+- (02-11) (02-11) Controles = BIEN DE ENTRADA: la regla de cada gate vive en la herramienta que hace la cosa; el gate sólo es alarma de la herramienta (02-11) → reglas/SISTEMA-Y-PROTOCOLO.md § Controles bien de entrada
+- (02-11) Capturas/frames con Claude: SÓLO en videos para COPIAR UN ESTILO de edición (hoja 1 fps, agente aparte); renovadas con referencias y piezas editadas siguen sin frames (02-11) → reglas/SISTEMA-Y-PROTOCOLO.md
+- (02-11) Réplica/análisis (02-11): cada recurso se ancla al GUIÓN (palabra, fin de oración, corte) y se replica por FUNCIÓN, nunca por el segundo de la ref; luz/transición JAMÁS a mitad de oración.
+- (02-11) Muestra de estilo (02-11): ANTES de mostrarla, el coordinador mira UNA hoja del lado a lado (16 cuadros); la tabla del agente sola dio «IGUAL» a cosas distintas.
+- (02-11) Texto dinámico (02-11 noche): todo texto con elaboración ACTIVA, puntual o CORRIDO todo el video (v16); subtítulo = FIJO. Pirámide: renglón 2 misma familia, más gruesa, color, +10-15 %, NO serif.
+- (02-11) (02-11) Texto dinámico: RENGLÓN conserva su diseño (r1 conector · r2 CLAVE MAYÚS) en la A y SIN B · LUMINA = base y clave en la misma A, jerarquía sólo por tamaño → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
+- (02-11) (02-11) Texto dinámico: la A no se repite en TODA la H (una H puede traer varias renovadas: H66 = R1-R4) · `editar.py` pone la A si falta → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
+- (02-11) 02-11: toda PROPUESTA visual (paleta, letra, efecto, layout, recurso) va con MUESTRA (imagen o video) en el mismo mensaje, nunca una tabla sola → SISTEMA-Y-PROTOCOLO § Recursos nombrados.

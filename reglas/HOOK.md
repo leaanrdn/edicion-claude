@@ -121,3 +121,7 @@
   desmiente con su comentario más votado), **sin autoridad fabricada** y **sin sonar vendido**.
   Banco de construcciones: `guiones/banco-hooks-virales.md`. `qa_tanda.py` gate **4/7 CONTEXTO**.
   Memoria `copy-hook-punchy-6palabras`.
+
+## Variar un hook del banco viral: 6 familias de arranque (28-11)
+
+**28-11 (Leandro, aceptó la recomendación).** El hook SIGUE saliendo del banco viral (las reglas de hook siguen dormidas); estas 6 familias sirven SÓLO para VARIAR un hook ya elegido del banco (mismo cuerpo, otro arranque), nunca para reemplazar el banco: 1) promesa directa («Ejercicios para…») · 2) condición de identificación («Si escuchás un pitido…») · 3) duración del problema («Hace más de un año que…», apunta al que ya probó) · 4) creencia rota («Te dijeron que es para siempre… no es cierto») · 5) prevención («Si querés que no empeore…») · 6) caso/testimonio («Mi paciente de 70…» + testimonio). Por qué: da variedad de hooks en una tanda sin tocar el cuerpo ni salir del banco. Fuente: reel plantandofloress (Df7sDBEggGr), colección IG «ask claude»; detalle en el segundo cerebro, nota «Anuncios - Hooks formatos y acabado». (Leandro 28-11: «2- reco aceptada»)

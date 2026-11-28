@@ -6,7 +6,7 @@
 - **Encuadres: con UNO alcanza** (corregido 26-11, Leandro «¿qué te bloquea?»: nada). La ref cambia de lugar en cada
   bloque del guión, pero dentro de cada lugar ya alterna medio ↔ cerrado con jump-cut; con una toma, el cambio de
   bloque = salto de zoom digital fuerte (100 → 115-120 %) + light leak + cambio de tono. 2-4 lugares = mejor, no
-  obligatorio. Cámara en mano suma (temblor del estilo), trípode también sirve.
+  obligatorio. ⛔ (corregido 28-11, Leandro): TODAS las tomas son ESTÁTICAS (trípode); el «temblor» medido era el zoom digital, no cámara en mano.
 - ⛔ **Guión con REMATES:** ≥ 1 frase cada ~10 s que termine en una palabra-golpe (la que va en serif). Guión plano,
   enumerativo sin remates → NO (el serif quedaría puesto al azar).
 - ⛔ **Bloques NOMBRADOS** (un método, pasos, una técnica con nombre): son los títulos T3/T4. Si el guión no nombra
@@ -26,7 +26,7 @@ Ref: https://www.instagram.com/p/DGRMqZayI8b/ · archivo `analisis/estilos/xcept
 `musica.json`, recortes `med/crops/`). Px = nativos 1080×1920.
 
 ## Qué es, en una línea
-Talking head de UNA creadora, cámara en mano, en 4 locaciones de la casa; montaje rápido con **light leaks** en cada
+Talking head de UNA creadora, cámara FIJA (trípode), en 4 locaciones de la casa; montaje rápido con **light leaks** en cada
 cambio de tema, **blanco y negro** en las objeciones, sub chiquito blanco en el centro y el **remate de cada frase en
 serif cursiva gigante** debajo.
 
@@ -63,7 +63,7 @@ Contraste: T3 4,74:1 · T5 7,09:1 · T1/T2 sobre piel/jean 1,4-2,4:1 (medido por
   banco) · D 47-69 (mesa con tablet). Cambio de locación = cambio de BLOQUE del guión (gancho · método · técnica · CTA).
 - Dentro de cada locación: saltos de plano medio ↔ más cerrado (jump-cut con zoom).
 - **Arranque 0-3 s:** silencio + gesto, y **doble zoom de apertura** (medido): −12 % en 0,25 s ease-out (cuadros 6-10)
-  y enseguida **+20 % progresivo en 1,75 s**. Cámara en mano con temblor (1,5 px con zoom).
+  y enseguida **+20 % progresivo en 1,75 s**. Cámara FIJA en todas las tomas (corregido 28-11, Leandro; el 1,5 px medido era el zoom, no temblor de mano).
 - Silencios: recortados (habla continua; 249 palabras en 69 s ≈ 3,6 palabras/s).
 
 ### 3. B-roll, inserts y overlays

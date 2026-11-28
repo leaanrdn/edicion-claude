@@ -426,3 +426,4 @@
 {"ts": "2026-11-26 18:45:30", "quien": "transcribir_vo [transcribir_vo.py pid 21664]", "dev": "cuda", "espera_s": 524.1, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\H80\\ad3", "pieza": "VO-ad3-pausa1000.wav"}
 {"ts": "2026-11-26 19:25:31", "quien": "transcribir transcribir.py [transcribir.py pid 4984]", "dev": "cuda", "espera_s": 230.2, "motivo": "gpu", "tanda": "C:\\Users\\user\\Downloads\\ARKON", "pieza": "ad1"}
 {"ts": "2026-11-27 17:01:24", "quien": "transcribir_vo [transcribir_vo.py pid 4208]", "dev": "cuda", "espera_s": 58.2, "motivo": "gpu", "tanda": "../LAUCA/_vo", "pieza": "P3-MUSICAL-gemini-1.mp3"}
+{"ts": "2026-11-28 15:43:05", "quien": "cadencia_clip [cadencia_clip.py pid 27380]", "dev": "cuda", "espera_s": 2.1, "motivo": "gpu", "tanda": "C:/Users/user/Downloads/ARA-REPLICA/aroll/_variantes/ara-C5__v4.mp4", "pieza": null}
