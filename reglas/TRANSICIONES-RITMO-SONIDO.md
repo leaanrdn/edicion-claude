@@ -296,3 +296,7 @@ Al analizar una referencia, cada recurso (corte, luz, transición, zoom, texto, 
 ## A-roll: MISMO LUFS en todas las tomas (25-11)
 
 ⛔⛔ (25-11, Leandro, H80 ad2) Todas las tomas de a-roll de un video suenan al MISMO nivel (mismo LUFS integrado por toma, −14). El motor normalizaba a −14 sólo el audio YA UNIDO (`build.py`, `concat … loudnorm`), así que la diferencia entre tomas quedaba: H80 ad2 medía −14,3 a −15,4 LUFS por toma (1,1 LU). Arreglo: cada toma se normaliza a −14 ANTES de la unión (en el motor, por default). (Leandro 25-11: «los a-rolls deben tener siempre el MISMO LUFS»)
+
+## Canción generada (Lyria/Gemini): activa desde el primer segundo (28-11)
+
+Toda canción generada para un anuncio (Lyria en Gemini «Crear música») arranca ACTIVA desde el segundo 0: beat y voz enseguida, sin intro instrumental ni fade-in. En el prompt: «Start IMMEDIATELY at 0:00 with full beat and lead vocal on the first word, no intro, no fade-in». Al bajarla: `silencedetect` (n=-35dB) y recortar el silencio inicial; si la voz entra después de ~1 s, regenerar. Medido 28-11 (Maylen 1383): Gemini dejó 0,7 s de silencio y la voz a 1,6 s → se recortó 0,7 s. (Leandro 28-11: «las canciones deben empezar activos desde el primer segundo. obligatorio.»)
