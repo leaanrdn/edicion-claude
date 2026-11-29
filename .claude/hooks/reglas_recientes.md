@@ -176,3 +176,4 @@
 - (29-11) Réplica: la apertura del Veo copia `camara.veo` del _PLANOS.json (estática → «Locked-off tripod shot.»; seguro false → la de siempre) → `reglas/PROMPTS-E-IMAGENES.md` § ⛔⛔ Réplica: la apertura de cámara del Veo = el movimiento MEDIDO de la referencia (29-11)
 - (29-11) Cartel inicial / textos dinámicos = opcionales, los decide Claude por pieza; réplica = como su ref (pisa «cartel en TODOS» 29-10) → `reglas/SUBS-CARTELES-OVERLAYS.md` § ⛔⛔⛔ Cartel inicial / textos: OPCIONALES (29-11)
 - (29-11) Recurso visual pedido («subs bold», cartel, texto) = el del SISTEMA LOCAL (RECURSOS-EDICION.md → id → motor); «bold» = K-BOLD; nunca inventado → `reglas/SUBS-CARTELES-OVERLAYS.md` § ⛔⛔⛔ Editor Opus medium: todo recurso visual = el del SISTEMA LOCAL (29-11)
+- (29-11) Prompt de diálogo → «mira a <persona>, nunca a cámara» en cada SHOT; a cámara sólo el CTA (29-11) → `reglas/PROMPTS-E-IMAGENES.md` § ⛔⛔ Mirada en diálogos: se mira a la persona, NUNCA a cámara (29-11)

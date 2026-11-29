@@ -125,7 +125,7 @@
   "c:\\users\\user\\downloads\\final claude\\h77-v2": "236e693ca413dd4b8e7f227580a9125244854f63",
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
   "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052",
-  "c:\\users\\user\\downloads\\final claude\\chiara": "5a74965415f380b799c959c6bf5a28d62c7b20ce",
+  "c:\\users\\user\\downloads\\final claude\\chiara": "2b080d81c2ecd30ff47481703243aa8620a95153",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "df7c21d47a403d9615c39f139a6a668c54bb8b4c",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-produccion.json": "fe13af9d33b4148e1538edff7f631c09e43ced5b",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21",
@@ -137,14 +137,6 @@
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "25-11 12:58",
-   "receta": "foco-renovada",
-   "fuente": "CHIARA",
-   "seg": 1098,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
-  },
   {
    "t": "25-11 14:59",
    "receta": "config",
@@ -614,6 +606,14 @@
    "receta": "foco-renovada",
    "fuente": "CHIARA",
    "seg": 3,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "29-11 14:16",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 1430,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
   }
