@@ -125,7 +125,7 @@
   "c:\\users\\user\\downloads\\final claude\\h77-v2": "236e693ca413dd4b8e7f227580a9125244854f63",
   "c:\\users\\user\\downloads\\final claude\\solvis": "786cd118a8df38e62ce546a1f412e7862a0ea446",
   "c:\\users\\user\\downloads\\final claude\\formatos-13": "be39b30169f27704739a22d2f04b3385f83e2052",
-  "c:\\users\\user\\downloads\\final claude\\chiara": "4276ddc8f6a5e90f09e52f0eaf19a2f3639cb388",
+  "c:\\users\\user\\downloads\\final claude\\chiara": "0d8c51be0c55dad688fe03fc4266b33a7f7e3b49",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-produccion.json": "df7c21d47a403d9615c39f139a6a668c54bb8b4c",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-produccion.json": "fe13af9d33b4148e1538edff7f631c09e43ced5b",
   "c:\\users\\user\\downloads\\edicionclaude\\analisis\\_pdf-h79-mx-falta.json": "be3dd4b8be92813995f2c9f4ef72b1206a467b21",
@@ -137,22 +137,6 @@
  },
  "copias": {},
  "hechos": [
-  {
-   "t": "25-11 15:06",
-   "receta": "config",
-   "fuente": "_pdf-h79-mx-produccion.json",
-   "seg": 2,
-   "ok": true,
-   "pdf": "C:\\Users\\user\\Downloads\\EMMA-H79-MX-PRODUCCION.pdf"
-  },
-  {
-   "t": "25-11 15:11",
-   "receta": "config",
-   "fuente": "_pdf-h79-mx-falta.json",
-   "seg": 0,
-   "ok": false,
-   "fallo": "pdf_auditoria"
-  },
   {
    "t": "25-11 15:12",
    "receta": "config",
@@ -614,6 +598,22 @@
    "receta": "foco-renovada",
    "fuente": "CHIARA",
    "seg": 1489,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "29-11 15:44",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 1198,
+   "ok": true,
+   "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
+  },
+  {
+   "t": "29-11 16:01",
+   "receta": "foco-renovada",
+   "fuente": "CHIARA",
+   "seg": 930,
    "ok": true,
    "pdf": "C:\\Users\\user\\Downloads\\FOCO VISUAL\\CHIARA\\FOCO-CHIARA.pdf"
   }

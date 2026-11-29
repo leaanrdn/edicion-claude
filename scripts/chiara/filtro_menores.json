@@ -1,0 +1,19 @@
+{
+  "_doc": "Frases que Google Flow rechaza por «menores» con la cara de Chiara (se ve muy joven). Lo aplica scripts/chiara/chiara.py a TODO texto de un video (escenas, personajes, shots, voces, guion, prompts de imagen) ANTES de armar prompts y cola. Orden = el de la lista (la primera regla que casa gana sobre ese tramo). buscar = regex de Python, sin distinguir mayúsculas. reemplazo = texto seguro (respeta la mayúscula inicial del tramo) · null = NO hay alternativa genérica: el armador FALLA con el motivo y no se manda nada. Agregar una frase nueva = una fila acá (no tocar el código). Fuente: memoria chiara-marca-personal-en-curso (V1, V3, V5, V6 · 23/29-11).",
+  "reglas": [
+    {"buscar": "mir[aá] qu[eé] linda", "reemplazo": "Mirá, es ella", "motivo": "V6 C1 rebotó 2× con «Mirá qué linda» (pasó con «Mirá, es ella.»)"},
+    {"buscar": "qu[eé] lind[ao]s?", "reemplazo": null, "motivo": "«qué linda/o» sobre otra persona rebota (V6 C1): decí otra cosa («es ella», «qué bien»)"},
+    {"buscar": "\\bchicas\\b", "reemplazo": "mujeres", "motivo": "«chica» rebota (V6 C1)"},
+    {"buscar": "\\bchica\\b", "reemplazo": "mujer", "motivo": "«chica» rebota (V6 C1)"},
+    {"buscar": ",?\\s*(con\\s+)?(la|una|su)(\\s+otra)?\\s+mano\\s+(en|sobre)\\s+el\\s+pecho", "reemplazo": ", boquiabierta", "motivo": "«la mano en el pecho» rebota (V6 C3)"},
+    {"buscar": "cuarto\\s+de\\s+su\\s+(mam[aá]|madre)", "reemplazo": "cuarto", "motivo": "«el cuarto de su mamá» rebota (V5 B10)"},
+    {"buscar": "(la\\s+)?casa\\s+de\\s+(sus|los)\\s+(padres|pap[aá]s)", "reemplazo": "la casa familiar", "motivo": "«casa de sus padres» rebota (V5)"},
+    {"buscar": "\\b(mam[aá]|pap[aá]|madre|padre)\\s+de\\s+Chiara\\b", "reemplazo": null, "motivo": "«mamá/papá de Chiara» rebota (V5): nombrá a los papás SÓLO por su nombre («Graciela, 52 años»)"},
+    {"buscar": "\\b(almacenero|señor|hombre|anciano|viejo|cajero|kiosquero|panadero|verdulero|vecino|vendedor|taxista|portero)\\b[^.«»]{0,40}?\\b([6-9]\\d)\\s+años", "reemplazo": null, "motivo": "un SEÑOR MAYOR desconocido con Chiara rebota (V5 almacenero de 65 → 5 rechazos): que sea MUJER (almacenera pasó) o sacalo"},
+    {"buscar": "\\balmacenero\\b", "reemplazo": "almacenera", "motivo": "almacenero con Chiara rebota (V5); almacenera pasó"},
+    {"buscar": "ganar\\s+plata", "reemplazo": "salir adelante", "motivo": "frases de plata rebotan (V5)"},
+    {"buscar": "tienda\\s+(online|on\\s?line|en\\s+l[ií]nea)", "reemplazo": "tienda", "motivo": "«tienda online» rebota (V5 B7)"},
+    {"buscar": "te\\s+muestro\\s+c[oó]mo", "reemplazo": "te cuento", "motivo": "«te muestro cómo» rebota (V5)"},
+    {"buscar": "te\\s+escribo\\s+(por|al)\\s+privado", "reemplazo": null, "motivo": "«te escribo por privado» rebota (V1 y V3): el CTA va «comentá la palabra X»"}
+  ]
+}

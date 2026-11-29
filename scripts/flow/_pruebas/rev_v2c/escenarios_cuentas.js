@@ -8,7 +8,7 @@
 // NADA de Chrome, perfiles ni extensiones de verdad: todo es la página falsa de jsdom (regla 03-11 e).
 // (0.7.2.17 A2) el grupo se escribió con el proyecto «MentraLabs» y creándolo si falta: se le da EXPLÍCITO (el default pasó a
 // «Mentra Labs» y crear_proyecto: false). Los nuevos de la 0.7.2.17 corren con el default de selectores-v2.json
-const NUEVOS_0717 = ['cu-pr12-marca-espacio', 'cu-pr13-sin-marca', 'cu-a3-empezar-limpio', 'cu-pr14-tarjeta-real', 'cu-pr15-tarjeta-real-sin-marca'];
+const NUEVOS_0717 = ['cu-pr16-lista-proyecto', 'cu-pr12-marca-espacio', 'cu-pr13-sin-marca', 'cu-a3-empezar-limpio', 'cu-pr14-tarjeta-real', 'cu-pr15-tarjeta-real-sin-marca'];
 if (!NUEVOS_0717.includes(MODO)) Object.assign(V2J, { proyecto_marca: 'MentraLabs', crear_proyecto: true });
 if (/^cu-u(1|2-|4)/.test(MODO)) V2J.video_solo_lp = true;   // 0.7.2.16: el default de selectores-v2.json (el arnés lo apaga): el LP y la marca Ultra con «sólo el LP»
 const CU =['leannnroldan@gmail.com', 'leaaroldan@gmail.com', 'lean.rldn@gmail.com', 'kojicobeauty@gmail.com'];
@@ -1206,6 +1206,35 @@ const E = {
   //      leaaroldan (/u/1/) y toca Empezar SOBRE LA MISMA LISTA (una lista nueva ya borra run: CF.cargarPegado). Desde ese Empezar,
   //      run.cuenta es la de la pestaña (nunca la de la 1) y lo que queda sale en leaaroldan. Copia de cu-cambio (montar + cargar +
   //      Empezar + terminado) con la Pausa a mitad de frenoadv-ventana-recarga y la navegación de la pestaña de navegarA
+  // ---- (29-11, HERRAMIENTA Chiara) PR16. Una lista con `proyecto` (cola.proyecto = «Chiara V5») corre SÓLO en ese proyecto aunque
+  //      la pestaña esté en «Mentra Labs» (el anotado de la cuenta): va ahí, manda ahí y la cuenta NO lo adopta (su anotado sigue ML).
+  //      Después, una lista SIN proyecto (el uso de siempre, MAYLEN) vuelve a «Mentra Labs». Copia de cu-pr12-marca-espacio
+  async 'cu-pr16-lista-proyecto'() {
+    const CH = '1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d';   // «Chiara V5»
+    await montarInicio(perfil({ 0: { proyectos: [{ id: ML, titulo: 'Mentra Labs' }, { id: CH, titulo: 'Chiara V5' }] } }),
+      { sinAnotar: [], cfg: { proyectos: { [CU[0]]: ML } } });
+    await cargar({ broll: 1 });
+    Object.assign(store.cola, { proyecto: CH, ignorar_ajenas: true });
+    const r = await panel('empezar');
+    chequeo(r && r.ok, 'Empezar (lista con proyecto): ' + JSON.stringify(r));
+    await hasta(() => estado() === 'terminado' || estado() === 'pausa', 200e3, 'terminado (lista Chiara)');
+    // (el 1.er ítem de una lista en esta maqueta puede caer en «El prompt con menciones no quedó bien escrito», el ENGANCHE de la
+    //  maqueta; también en cu-pr8 de base): se mide DÓNDE sale, no cuántos salen
+    const env1 = ENVIOS.slice();
+    chequeo(env1.length >= 1 && env1.every((e) => e.proyecto === CH), 'envíos de la lista Chiara fuera de «Chiara V5»: ' + envTxt());
+    chequeo(((store.cfg || {}).proyectos || {})[CU[0]] === ML, 'la cuenta ADOPTÓ el proyecto de la lista: ' + JSON.stringify((store.cfg || {}).proyectos));
+    chequeo(logTiene(new RegExp('📁 leannnroldan: esta lista va a su proyecto \\(…' + CH.slice(-12) + '\\)')), 'sin «📁 … esta lista va a su proyecto»: ' + ultimas(10));
+    // 2) la de siempre (lista nueva SIN proyecto, como `cola` de MAYLEN): la pestaña quedó en «Chiara V5» → vuelve a «Mentra Labs»
+    store.cola = null; store.prog = {};
+    await cargar({ broll: 2 });
+    chequeo(!store.cola.proyecto, 'la lista nueva heredó el proyecto: ' + store.cola.proyecto);
+    const r2 = await panel('empezar');
+    chequeo(r2 && r2.ok, 'Empezar (lista de siempre): ' + JSON.stringify(r2));
+    await hasta(() => estado() === 'terminado' || estado() === 'pausa', 240e3, 'terminado (lista de siempre)');
+    const env2 = ENVIOS.slice(env1.length);
+    chequeo(env2.length >= 1 && env2.every((e) => e.proyecto === ML), 'la lista de siempre no salió en «Mentra Labs»: ' + envTxt());
+    return 'Chiara …' + CH.slice(-6) + ' ×' + env1.length + ' · después Mentra …' + ML.slice(-6) + ' ×' + env2.length;
+  },
   async 'cu-a3-empezar-limpio'() {
     await montar(perfil({ 1: { saldo: 500 } }));
     await cargar({ ugc: 3, aLaVez: 1 });

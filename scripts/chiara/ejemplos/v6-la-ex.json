@@ -1,0 +1,124 @@
+{
+ "_doc": "CHIARA V6 «La ex» (29-11) en el formato de scripts/chiara/chiara.py (convertido de CHIARA-V6-2026-11-29/armar_v6fmt.py + armar_v6.py).",
+ "carpeta": "CHIARA-V6-2026-11-29",
+ "prefijo": "ch6",
+ "rotulo": "CH6",
+ "proyecto": "f498d226-5f03-4774-9cca-8af49502585e",
+ "salida": "chiara-la-ex",
+ "ref": "_ref/ref.mp4",
+ "personajes": {
+  "CHI": "Chiara, mujer argentina ADULTA de 25 años, cara ovalada y alargada con mentón angosto, nariz larga y fina, ojos celeste grisáceo con el párpado superior pesado, pelo largo lacio castaño claro con puntas rubio ceniza, gorra negra lisa y buzo negro con capucha (la MISMA Chiara de la foto adjunta de Chiara, misma cara). ",
+  "MICA": "Mica, la cita de Chiara, mujer argentina ADULTA de 25 años, pelo rubio platinado en cola alta, vestido rojo de hombros descubiertos, aros grandes (la misma Mica de la hoja de personajes adjunta). ",
+  "FLOR": "Flor, mujer argentina ADULTA de 26 años, pelo castaño ondulado, campera de jean (la misma Flor de la hoja de personajes adjunta). ",
+  "CHI_CTA": "Chiara, mujer argentina ADULTA de 25 años, cara ovalada y alargada con mentón angosto, nariz larga y fina, ojos celeste grisáceo con el párpado superior pesado, pelo largo lacio castaño claro con puntas rubio ceniza, sweater verde oliva, pelo suelto (la MISMA Chiara de la foto adjunta de Chiara, misma cara). "
+ },
+ "escenas": {
+  "MESA": "De noche, la terraza de un restaurante de barrio con guirnaldas de luces; una mesa para dos con velas y platos de bife. ",
+  "VEREDA": "De noche, la vereda del mismo restaurante de barrio con guirnaldas de luces; junto al cordón, una motocicleta de reparto estacionada con una caja de cartón llena de paquetes atada atrás. ",
+  "CAFE": "De día, una cafetería luminosa con plantas; Chiara SOLA sentada a una mesa con su notebook abierta y un café, pegando etiquetas en unos paquetes. "
+ },
+ "imagenes": [
+  {
+   "id": "HOJA",
+   "prompt": "Hoja de personajes vertical 9:16 de una película de animación 3D de estudio clásico: dos personajes originales ADULTOS de cuerpo entero, de pie y de frente, sobre fondo gris neutro claro #C8C8C8. A la IZQUIERDA: Mica, mujer argentina de 25 años, pelo rubio platinado en cola alta, ojos celestes grandes, labios rojos, vestido rojo de hombros descubiertos, aros dorados grandes. A la DERECHA: Flor, mujer argentina de 26 años, pelo castaño ondulado a los hombros, pecas, campera de jean sobre remera blanca, jean, zapatillas. Proporciones apelativas, ojos con doble catchlight, cejas expresivas, groom de pelo, subsurface scattering suave, render PBR de cine. Debajo de cada una, una fila con 3 cabezas de expresión (orgullo, sorpresa, alegría). No text, sin marca de agua. NO BLUR, 9:16."
+  }
+ ],
+ "clips": [
+  {
+   "id": "B1",
+   "n": "C1",
+   "dur": 8,
+   "escena": "MESA",
+   "personajes": [
+    "CHI",
+    "MICA"
+   ],
+   "shots": "Chiara a la IZQUIERDA, Mica a la DERECHA. SHOT 1 (0-1.5 s): plano general de la mesa, Chiara corta su bife; Mica, orgullosa: «Mi ex tenía su propia marca de ropa.» HARD CUT. SHOT 2 (1.5-2.5 s): primer plano de Chiara, sin levantar la vista del plato, tranquila: «Mirá vos.» HARD CUT. SHOT 3 (2.5-4 s): plano medio de Mica, sonrisa orgullosa, le muestra a Chiara la foto de una chica en su celular: «Mirá qué linda.» HARD CUT. SHOT 4 (4-5.5 s): primer plano de Chiara mirando el celular de Mica, cara neutra: «Qué bien.» Sobre la mesa, el celular de Chiara vibra con notificaciones. HARD CUT. SHOT 5 (5.5-8 s): primer plano de Mica, la cara apoyada en las manos, ojos cerrados, soñadora: «Le iba re bien.»",
+   "voces": "Voces: Mica = voz femenina, presumida; Chiara = voz femenina, tranquila y seca.",
+   "hablan": [
+    "X",
+    "CH",
+    "X",
+    "CH",
+    "X"
+   ]
+  },
+  {
+   "id": "B2",
+   "n": "C2",
+   "dur": 6,
+   "escena": "MESA",
+   "personajes": [
+    "CHI",
+    "MICA"
+   ],
+   "shots": "Chiara a la IZQUIERDA, Mica a la DERECHA. SHOT 1 (0-1.5 s): primer plano de Chiara, seria, una ceja levantada, mirando a Mica mientras mastica. HARD CUT. SHOT 2 (1.5-4 s): primer plano de Mica, mentón en la mano, mirada perdida, nostálgica: «Vendía un montón… La verdad, la extraño.» HARD CUT. SHOT 3 (4-6 s): plano medio, Chiara deja la servilleta en la mesa y se para, tranquila, mirando a Mica: «Ya pagué. Vamos.» La llama de la vela tiembla.",
+   "voces": "Voces: Mica = voz femenina, nostálgica; Chiara = voz femenina, tranquila.",
+   "hablan": [
+    "X",
+    "CH"
+   ]
+  },
+  {
+   "id": "B3",
+   "n": "C3",
+   "dur": 6,
+   "escena": "VEREDA",
+   "personajes": [
+    "CHI",
+    "MICA",
+    "FLOR"
+   ],
+   "shots": "SHOT 1 (0-2 s): plano general, Chiara y Mica salen por la puerta del restaurante a la vereda; Flor, parada junto a su moto, ajusta la caja de paquetes atada atrás y levanta la vista. HARD CUT. SHOT 2 (2-3.5 s): primer plano de Flor junto a la moto, se le ilumina la cara, mirando a Chiara: «¿Chiara?» HARD CUT. SHOT 3 (3.5-4.5 s): primer plano de Chiara, sonrisa tranquila, mirando a Flor: «Hola, Flor.» HARD CUT. SHOT 4 (4.5-6 s): plano medio de Mica, boquiabierta, ojos enormes, mirando a Chiara: «¿La conocés?»",
+   "voces": "Voces: Flor = voz femenina, alegre; Chiara = voz femenina, tranquila; Mica = voz femenina, desconcertada.",
+   "hablan": ["X", "CH", "X"],
+   "_guion": "si el clip generado dice OTRA cosa que las «» del shot (p. ej. Flor repite «¿Chiara? ¿Chiara?»), se pone \"guion\": [[quién, línea], …] y pisa las comillas para los subs"
+  },
+  {
+   "id": "B4",
+   "n": "C4",
+   "dur": 6,
+   "escena": "VEREDA",
+   "personajes": [
+    "CHI",
+    "MICA",
+    "FLOR"
+   ],
+   "shots": "SHOT 1 (0-2.5 s): plano medio de Flor junto a su moto, una mano sobre la caja de paquetes atada atrás, eufórica, mirando a Chiara: «¡Gracias por el curso! Este mes vendí el doble.» HARD CUT. SHOT 2 (2.5-4 s): primer plano de Chiara, media sonrisa, mirando a Mica: «Le va re bien, ¿eh?» HARD CUT. SHOT 3 (4-6 s): primerísimo primer plano de Mica, boca abierta, ojos enormes, sin palabras; detrás de ella, fuera de foco, la moto de Flor con la caja de paquetes.",
+   "voces": "Voces: Flor = voz femenina, eufórica; Chiara = voz femenina, tranquila.",
+   "hablan": [
+    "X",
+    "CH"
+   ]
+  },
+  {
+   "id": "B12b",
+   "n": "C5",
+   "dur": 8,
+   "escena": "CAFE",
+   "personajes": [
+    "CHI_CTA"
+   ],
+   "cta": true,
+   "shots": "SHOT 1 (0-8 s): plano medio, Chiara levanta la vista del paquete y habla a cámara, cálida y segura, gestos de manos naturales: «Si vos también querés tu propia marca, comentá la palabra ESCALA.» Sonríe tranquila al terminar.",
+   "voces": "Voces: Chiara = voz femenina joven, cálida y segura.",
+   "hablan": [
+    "CH"
+   ]
+  }
+ ],
+ "montaje": {
+  "vel": 1.12,
+  "desde_cero": [
+   "B2",
+   "B3"
+  ],
+  "hasta_fin": [
+   "B4"
+  ],
+  "cta_txt": [
+   "Comentá ",
+   "\"ESCALA\""
+  ]
+ }
+}

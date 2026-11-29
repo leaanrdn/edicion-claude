@@ -20,6 +20,9 @@
     // (23-11, CHIARA ch-IMG-CHIARA: pidió «Nano Banana Pro» y salió con 2.1, el default) el modelo de imagen POR ÍTEM: se perdía al
     // cargar la cola (sólo la lista pegada lo copiaba). Lo leen modeloImagenPara / modelosDe / modeloNoOfrecido (content.js)
     'modelo_imagen',
+    // (29-11, HERRAMIENTA Chiara) calidad_imagen POR ÍTEM («Medio» del Nivel de pensamiento de 2.1): calidadImagen (content.js) la lee
+    // del ítem, pero sin esto se perdía al cargar la cola y quedaba la de selectores
+    'calidad_imagen',
     // (27-11 LAUCA) animar_imagen: true = b-roll que anima una imagen YA elegida (❤ de Leandro) por depende_de/iniciar → Fotogramas
     'animar_imagen'];
   const nomAdj = (s) => CF.norm(String(s || '').replace(/\.(png|jpe?g|webp)$/i, ''));   // sin «.png»: como itemDeAdjunto (content.js)
@@ -222,7 +225,13 @@
   CF.cuentasDe = (cfg) => (Array.isArray((cfg || {}).cuentas) && cfg.cuentas.length ? cfg.cuentas : CF.CUENTAS_DEF).map((e) => String(e).trim().toLowerCase()).filter(Boolean);
   CF.usuario = (email) => String(email || '').split('@')[0];   // «leaaroldan»: lo que se muestra (sin el dominio)
   CF.RESOLUCIONES = ['360p', '720p'];
-  CF.vivo = (run) => !!run && Date.now() - (run.vivo || 0) < 90e3;
+  // (29-11, HERRAMIENTA Chiara) el proyecto propio de una LISTA (cola.proyecto): un id de Flow (uuid), o la dirección de un proyecto
+  // (…/project/<id>) → el id en minúsculas · cualquier otra cosa (o nada) → null (= la lista corre donde siempre)
+  CF.proyectoLista = (p) => {
+    const m = /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$/i.exec(String(p || '').split(/[?#]/)[0].replace(/\/+$/, ''));
+    return m && (/^[0-9a-f-]{36}$/i.test(String(p).trim()) || /\/project\/[0-9a-f-]{36}$/i.test(String(p).split(/[?#]/)[0].replace(/\/+$/, ''))) ? m[1].toLowerCase() : null;
+  };
+  CF.vivo =(run) => !!run && Date.now() - (run.vivo || 0) < 90e3;
   CF.corriendo = (run) => !!run && CF.ACTIVOS.includes(run.estado) && CF.vivo(run);
 
   // ---------------------------------------------------------------- texto
@@ -814,6 +823,13 @@
     const c = o.cola;
     if (c) {
       if (!Array.isArray(c.items) || !c.tanda) return { ok: false, error: 'eso no es una cola.json' };
+      // (29-11, HERRAMIENTA Chiara) PROYECTO DE LA LISTA: `proyecto` = id (uuid) del proyecto de Flow donde corre ESTA lista (p. ej.
+      // «Chiara V5»); sin él, como siempre («Mentra Labs» / el anotado de la cuenta). `ignorar_ajenas` (por defecto: sí con proyecto) =
+      // los textos de error dentro de tarjetas de la grilla que NO son de esta lista (las viejas del proyecto) no pausan.
+      // `resolucion_minima` = la de generación para ESTA lista (pisa la del panel; p. ej. Omni 720p)
+      const lp = CF.proyectoLista(c.proyecto);
+      if (c.proyecto != null && c.proyecto !== '' && !lp) return { ok: false, error: 'cola.proyecto no es un id de proyecto de Flow (uuid): ' + String(c.proyecto).slice(0, 60) };
+      if (c.resolucion_minima != null && !CF.RESOLUCIONES.includes(String(c.resolucion_minima))) return { ok: false, error: 'cola.resolucion_minima: ' + CF.RESOLUCIONES.join(' o ') };
       // (T2-bis 28-10) una lista PEGADA (b-roll/UGC) sin terminar no se pisa en silencio con una cola de tanda: sus ítems hechos en
       // Flow y no bajados se perderían y, al volver a pegarla, se reenviarían. Igual que cargarPegado sobre una cola: pide «reemplazar».
       // (0.6.1 G2) también si sólo le quedan LISTOS EN FLOW sin bajar: su `prog` es el único rastro (antes se borraba en silencio y,
@@ -825,6 +841,8 @@
       base = {
         origen: 'cola', tanda: c.tanda, corrida: CF.sello(), piezas: c.piezas || {}, cargada: CF.hora(),
         bajarImagenes: c.bajarImagenes === true,   // (0.7.2.13) la cola pide bajar las imágenes elegidas (por defecto quedan en Flow)
+        proyecto: lp, ignorar_ajenas: c.ignorar_ajenas === undefined ? !!lp : c.ignorar_ajenas === true,   // (29-11 Chiara)
+        resolucion_minima: c.resolucion_minima != null ? String(c.resolucion_minima) : null,
         items: c.items.map((i) => {
           const it = Object.fromEntries(CF.CAMPOS.map((k) => [k, i[k] ?? null]));
           it.adjuntos = CF.adjuntosDe(i);   // (23-11) `ingredientes` → adjuntos (sin el iniciar)

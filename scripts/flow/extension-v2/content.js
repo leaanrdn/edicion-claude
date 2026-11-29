@@ -648,17 +648,26 @@
     const sf = SEN_FALLO();
     const c = {};
     const ej = {};
+    const aj = tarjetasAjenas();   // (29-11 Chiara) con cola.ignorar_ajenas: las tarjetas de la grilla (las viejas del proyecto) no cuentan
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       const s0 = n.nodeValue;
       if (!s0 || s0.length > 400) continue;
       const s = conocida(norm(s0), sf);
       const el = s && n.parentElement;
-      if (!el || enComposer(el) || el.closest('[data-cola-flow]') || roots.some((R) => R.contains(el))) continue;
+      if (!el || enComposer(el) || el.closest('[data-cola-flow]') || roots.some((R) => R.contains(el)) || aj.some((R) => R.contains(el))) continue;
       c[s] = (c[s] || 0) + 1;
       ej[s] = s0.trim().slice(0, 200);
     }
     return { c, ej };
+  }
+  // (29-11, HERRAMIENTA Chiara) con una lista que pide ignorar_ajenas (por defecto, la que trae su `proyecto`): las raíces de TODAS las
+  // tarjetas de la grilla. Un texto de error dentro de una tarjeta que no es nuestra (un rechazo viejo del proyecto que Flow vuelve a
+  // montar al desplazar la grilla) no es un «error nuevo» de la página. Lo nuestro sigue por sus anclas; toasts y ventanas, igual.
+  // Sin el flag (MAYLEN, toda cola vieja): [] = como siempre
+  function tarjetasAjenas() {
+    if (!(COLA && COLA.ignorar_ajenas)) return [];
+    try { return tiles().map((t) => t.root); } catch (e) { return []; }
   }
   function marcarBase() {
     baseErr = fallosFuera().c;
@@ -696,11 +705,12 @@
       const sc = mirarSeñales();   // (27-10 v2j) un LÍMITE se anota (espera), no frena
       if (sc) { dispararCuenta(sc); return; }
       const mias = nuestrasRaices();
+      const aj = tarjetasAjenas();   // (29-11 Chiara) [] salvo cola.ignorar_ajenas
       const sl = SEN_LIMITE();
       const reP = rx(V.progreso_regex || '^\\s*\\d{1,3}\\s?%\\s*$');
       for (const a of textosAviso()) {
         // (una región aria-live que ENVUELVE nuestras tarjetas es la grilla, no un aviso)
-        if (avisosVistos.has(a.t) || mias.some((R) => R.contains(a.el) || a.el.contains(R)) || reP.test(a.crudo)) continue;
+        if (avisosVistos.has(a.t) || mias.some((R) => R.contains(a.el) || a.el.contains(R)) || aj.some((R) => R.contains(a.el)) || reP.test(a.crudo)) continue;
         avisosVistos.add(a.t);
         if (avisosVistos.size < 60) log('· aviso de Flow: «' + a.crudo.slice(0, 200) + '»');   // TEXTUAL: así se aprenden
         if (enSubida && conocida(a.t, titulosCarteles())) continue;   // (0.7.2 hotfix H1 → H4) un cartel conocido (derechos, novedades) EN una subida: lo cierra ella
@@ -2573,7 +2583,7 @@
     const nv = (op && op.nv) || NV;
     const omni = !!(op && op.omni);
     const rel = X.relacion || '9:16';
-    const min = norm(CFG.resolucionMinima || '360p');
+    const min = norm((COLA && CF.RESOLUCIONES.includes(COLA.resolucion_minima) && COLA.resolucion_minima) || CFG.resolucionMinima || '360p');   // (29-11 Chiara) la de la lista pisa la del panel
     const k = [CUENTA, modo, norm(dur), min, rel, 'x' + nv, omni ? 'omni' : ''].join('|');
     const eti = (e) => ['Vídeo', modo, rel, dur, ...(e && e.res ? [e.res] : []), 'x' + nv];
     // (13-11, memoria de la caja) con el modelo ya elegido para esta combinación y la caja como la dejó la extensión → el panel NO se
@@ -3803,7 +3813,12 @@
   // después de sus n reintentos: suma 1 en 3 de 5 (Leandro 05-11, #1) y es la ÚNICA notificación del pasajero (pasajero-<id>)
   async function rechazar(a, texto, clase, tras) {   // Flow rechazó el envío entero: el clip queda en error y NO se reenvía solo
     cerrarEnError(a, texto);
+    // (29-11, HERRAMIENTA Chiara) rechazo por MENORES («…menores de edad», «minors»): el ítem queda marcado reescribir = 'menores'
+    // (el coordinador cambia la frase con scripts/chiara/chiara.py y lo vuelve a cargar); nunca se reenvía igual
+    const menores = clase === 'politicas' && /\bmenor(es)?\b|\bminors?\b|\bchild(ren)?\b/i.test(String(texto || ''));
+    if (menores) await log('✎ REESCRIBIR ' + a.item.id + ': Flow lo rechazó por MENORES (cambiar el prompt; no lo reenvío igual)');
     await setProg(a.item.id, { [a.campo]: a.g, estado: 'error', rechazo: true, reintento: null, fase: a.g.tipo === 'imagen' ? 'img_rechazada' : 'vid_rechazado',
+      reescribir: menores ? 'menores' : null,
       error: tras ? 'Flow falló ' + (tras + 1) + ' veces seguidas (fallo pasajero): «' + texto + '»' : 'Flow lo rechazó: «' + texto + '»' });
     await log(tras ? '✗ ' + a.item.id + ': rechazado tras ' + tras + ' reintentos (Flow: «' + texto + '»)'
       : clase === 'politicas' ? '✗ ' + a.item.id + ': Flow lo rechazó por políticas: «' + texto + '» (no lo reenvío)'
@@ -5686,7 +5701,14 @@
   }
   // la cuenta de la pestaña adopta el proyecto abierto si no tenía uno anotado (uno por cuenta). (0.7.2 T7) Pisa el «nunca se
   // crean proyectos» de la 0.7.1: sin anotado ni ninguno «MentraLabs» en la lista, entrarProyectoMarca lo crea y lo adopta acá
+  // (29-11, HERRAMIENTA Chiara) el proyecto propio de la LISTA cargada (cola.proyecto, CF.proyectoLista) o null. Con él, la lista corre
+  // SÓLO ahí (rutaProyecto) y la cuenta NO lo adopta: su anotado («Mentra Labs») sigue para las listas de siempre
+  async function proyectoDeLista() {
+    const c = await leer('cola');
+    return (c && CF.proyectoLista(c.proyecto)) || null;
+  }
   async function adoptarProyecto(forzar) {
+    if (await proyectoDeLista()) return;   // (29-11 Chiara) el proyecto de una lista no pisa el de la cuenta
     const id = idProyecto();
     const antes = (CFG.proyectos || {})[CUENTA];
     if (!CUENTA || !id || antes === id || (antes && !forzar)) return;
@@ -5987,6 +6009,13 @@
         if (e instanceof Stop) return pausaProyecto(cta, 'No fui al proyecto «' + MARCA() + '» de ' + u + ': ' + e.message, 'No cambié de página');
       });
     };
+    // (29-11, HERRAMIENTA Chiara) la lista trae SU proyecto (cola.proyecto): ahí y sólo ahí; ni «Mentra Labs» ni el anotado de la cuenta
+    const dl = await proyectoDeLista();
+    if (dl) {
+      if (id === dl) return principal();
+      await log('📁 ' + u + ': esta lista va a su proyecto (…' + dl.slice(-12) + '), no al de la cuenta: voy ahí');
+      return ir({ motivo: 'proyecto', fase: 'anotado', email: cta, como: 'proyecto', id: dl }, CF.urlFlow({ base: location.href, proyecto: dl }));
+    }
     if (id) {
       const mirar = creando || (tipo === 'empezar' && anotado !== id);
       const t = mirar ? tituloProyecto() : null;
