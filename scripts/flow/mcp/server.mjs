@@ -104,7 +104,7 @@ const HERRAMIENTAS = [
   {
     name: "mando",
     description: "Los 4 botones: empezar · pausa · seguir · frenar (el «Seguir» del cartel de la mano es este mismo seguir). "
-      + "avisado=true SÓLO tras avisarle a Leandro en el chat (actividad inusual: freno total / cambio de cuenta). "
+      + "avisado=true SÓLO tras avisarle a Leandro en el chat (un freno de actividad inusual que no sea de UNA tarjeta / cambio de cuenta). "
       + "Con FRENO DE CUENTA (desafío de Google, costo) el puente lo niega: eso lo sigue Leandro desde el panel.",
     inputSchema: {
       type: "object", required: ["accion"],
@@ -316,7 +316,8 @@ async function atender({ id, method, params }) {
         capabilities: { tools: {} },
         serverInfo: { name: "cola-flow", version: "1.0.0" },
         instructions: "Maneja Cola Flow (la extensión que genera en Google Flow, proyecto «Mentra Labs») por su puente local. "
-          + "Mirá «estado» antes y después de cada orden. Reglas que no cambian: al 1.er «actividad inusual» se frena; primero le escribís "
+          + "Mirá «estado» antes y después de cada orden. Reglas que no cambian: «actividad inusual» en UNA tarjeta = la extensión "
+          + "reintenta ese ítem y sigue (regla 28-11, no frena); si igual queda un FRENO de inusual, primero le escribís "
           + "a Leandro qué tiene que hacer y después suena `python -P C:/Users/user/.claude/sonidos/sonar.py`; `avisado` sólo tras avisarle. "
           + "El FRENO DE CUENTA (desafío de Google, captcha, costo ≠ 0) lo levanta sólo Leandro: nunca se resuelve ni se esquiva un desafío. "
           + "Los flags `lo_pidio_leandro` sólo si Leandro lo pidió en el chat. Nunca «Mover a la papelera» en Flow.",

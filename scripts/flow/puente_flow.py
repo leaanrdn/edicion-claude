@@ -29,7 +29,7 @@ Uso:
   python scripts/flow/puente_flow.py ajustes --bajar-videos si|no --lo-pidio-leandro   # 0.7.2.20: con la corrida viva, si Leandro lo pidió en el chat
   python scripts/flow/puente_flow.py ajustes --cuentas a@gmail.com,b@gmail.com [--resolucion-minima 360p|720p] [--olvidar-proyecto a@gmail.com]   # 0.7.1 parte B
   python scripts/flow/puente_flow.py ajustes --ventana-fija si|no   # 0.7.2.23/24 (Leandro 20-11): la ventana PROPIA de Flow arriba de todo, a la derecha 1/3 + 100 px, + la franja, SÓLO durante las corridas de Cola Flow (sí por defecto; no = nunca; ventana_flow.py)
-  python scripts/flow/puente_flow.py rebajar-1080 [--tanda T] [--aplicar]   # 0.7.2.35 E: lista los clips bajados < 1080 (ffprobe); --aplicar los vuelve a bajar en 1080p (reintentar rebajar)
+  python scripts/flow/puente_flow.py rebajar-1080   # SIN USO desde 0.7.2.42 (Leandro 26-11 «BAJAR en 720p, siempre»): sólo dice por qué
   python scripts/flow/puente_flow.py regenerar p05 [--tanda T]   # 0.7.2.35 F: rehace la pieza: sus imágenes (madre → derivada) y después sus videos; reabre su PIEZA COMPLETA
   # 0.7.2.35 (autonomia_flow.py, selectores «autonomia»): con el puente prendido, solo: PIEZA COMPLETA pNN → _flow/piezas_completas.jsonl + `estado` (I) ·
   #   GPU de Brave colgada → mata SÓLO brave.exe --type=gpu-process + F5 (D) · FRENO del inusual sin desafío ni costo → Seguir a los 10 min (C)
@@ -1208,9 +1208,9 @@ def lineas_cuentas(f: dict) -> list[str]:
     if not cs:
         return []
     cfg = f.get("cfg") or {}
-    # (0.7.2.35, E) `resolucionMinima` es la de GENERACIÓN (Flow); la BAJADA es siempre 1080p (Veo Lite gratis; Omni hasta 4 puntos
-    # autorizado): el rótulo viejo «resolución mínima del video 720p» se leía como «bajó en 720p» (FORMATOS-13: estaban en 1080)
-    out = [f"Cuenta: {f.get('cuenta') or '(no la veo)'} · generación ≥ {cfg.get('resolucionMinima') or '360p'} · bajada 1080p"]
+    # (0.7.2.35, E) `resolucionMinima` es la de GENERACIÓN (Flow). (0.7.2.42, Leandro 26-11 «BAJAR en 720p, siempre») la BAJADA es
+    # 720p «Tamaño original» (sale al instante; la 1080p reescala ~45-60 s por clip y frenaba el envío siguiente)
+    out = [f"Cuenta: {f.get('cuenta') or '(no la veo)'} · generación ≥ {cfg.get('resolucionMinima') or '360p'} · bajada 720p (tamaño original)"]
     for c in cs:
         if c.get("no_esta"):
             det = "no está en el perfil de Chrome (la salteo)"
@@ -1462,6 +1462,33 @@ def enflow_de_manifiestos(base: Path, cp: Path, items: list, est: dict, ya: dict
     return out
 
 
+def en_disco_de(base: Path, items: list, pieza: str = "") -> dict:
+    """{id: [rutas «Downloads/<T>/…»]} de lo que de la cola YA está en disco: `<T>/*/_variantes/<id>__vN.*` (T2-bis 28-10), y
+    (0.7.2.42, FLOW-RAPIDO 29-11: `cola --reemplazar` regeneraba lo ya bajado) `flow/<id>.*` (la bajada por ID, en la tanda o en una
+    subcarpeta) y su `destino` (con {T}; uno con «{j}» —a-roll ×2— no se puede mirar). Sólo los ítems de `pieza` si viene."""
+    ids = {str(i.get("id")) for i in items if isinstance(i, dict) and (not pieza or i.get("pieza") == pieza)}
+    rel = lambda f: "Downloads/" + base.name + "/" + f.relative_to(base).as_posix()
+    out: dict = {}
+    for f in sorted(base.glob("*/_variantes/*")):
+        m = re.match(r"(.+?)__v(\d+)\.\w+$", f.name)
+        if m and m.group(1) in ids:
+            out.setdefault(m.group(1), []).append(rel(f))
+    for f in sorted(list(base.glob("flow/*")) + list(base.glob("*/flow/*"))):
+        if f.is_file() and f.stem in ids and f.suffix.lower() in (".mp4", ".jpg", ".jpeg", ".png", ".webp", ".mov"):
+            out.setdefault(f.stem, []).append(rel(f))
+    for i in items:
+        if not isinstance(i, dict) or str(i.get("id")) not in ids:
+            continue
+        d = str(i.get("destino") or "").replace("{T}", base.name)
+        if not d or "{" in d:
+            continue
+        p = Path(d)
+        f = base.parent / Path(*p.parts[1:]) if p.parts and p.parts[0] == "Downloads" else (p if p.is_absolute() else base / p)
+        if f.is_file() and rel(f) not in out.get(str(i["id"]), []):
+            out.setdefault(str(i["id"]), []).append(rel(f))
+    return out
+
+
 def cmd_cola(a) -> None:
     t = Path(a.tanda)
     base = t if t.is_absolute() else DOWNLOADS / a.tanda
@@ -1469,27 +1496,24 @@ def cmd_cola(a) -> None:
     if not cp.exists():
         sys.exit(f"No existe {cp}")
     datos = {"cola": json.loads(cp.read_text(encoding="utf-8")), "pieza": a.pieza or "", "reemplazar": a.reemplazar}
+    # (0.7.2.42) lo que ya está en disco se mira SIEMPRE (también sin --estado: `cola --reemplazar` sin estado.json regeneraba lo bajado)
+    ep = base / "_flow" / "estado.json"
+    est: dict = {}
     if a.estado:
-        ep = base / "_flow" / "estado.json"
-        est: dict = {}
         if ep.exists():
             e = json.loads(ep.read_text(encoding="utf-8"))
             est = e.get("items", e) if isinstance(e, dict) else {}
             est = est if isinstance(est, dict) else {}
         else:
             print(f"(sin {ep}: cargo sin estado)")
+    if True:
         # (T2-bis 28-10) lo que YA está en <T>/*/_variantes/ y estado.json no tiene (registrar_bajadas.py no corrió desde esa
         # bajada) se carga «en disco»: sin esto `--estado` lo dejaba pendiente y la extensión lo REGENERABA (H29 c6: 11 de 12)
         items_c = [i for i in datos["cola"].get("items") or [] if isinstance(i, dict)]
-        ids = {str(i.get("id")) for i in items_c if not a.pieza or i.get("pieza") == a.pieza}
         # (0.6.1 G2) sólo lo que estado.json NO conoce (registrar_bajadas.py no corrió desde esa bajada). Un ítem que elegir.py dejó en
         # «fallo» (+ regenerar) tiene sus archivos en _variantes/ y TIENE que regenerarse: no se completa — salvo que haya archivos
         # NUEVOS (no listados en su `variantes`: ya se regeneró y no se registró), como haría registrar_bajadas.py
-        faltan: dict = {}
-        for f in sorted(base.glob("*/_variantes/*")):
-            m = re.match(r"(.+?)__v(\d+)\.\w+$", f.name)
-            if m and m.group(1) in ids:
-                faltan.setdefault(m.group(1), []).append(f"Downloads/{base.name}/{f.parent.parent.name}/_variantes/{f.name}")
+        faltan: dict = en_disco_de(base, items_c, a.pieza or "")
         sigue_fallo = []
         no_regen: dict = {}
         for k in list(faltan):
@@ -1508,7 +1532,7 @@ def cmd_cola(a) -> None:
                     sigue_fallo.append(k)
                 del faltan[k]
         if faltan:
-            print(f"⚠ {len(faltan)} ítem(s) con archivos en _variantes/ que {ep.name} no tiene: los cargo «en disco» (no se regeneran). "
+            print(f"⚠ {len(faltan)} ítem(s) con archivos en disco (_variantes/, flow/<id> o su destino) que {ep.name} no tiene: los cargo «en disco» (no se regeneran). "
                   f"Para dejarlo asentado: registrar_bajadas.py {base.name} · {', '.join(sorted(faltan))[:400]}")
             for k, vs in faltan.items():
                 est[k] = {**(est.get(k) or {}), "estado": "bajado", "variantes": vs}
@@ -1536,7 +1560,7 @@ def cmd_cola(a) -> None:
         # `if ef_img:` y una cola con sólo videos en Flow los dejaba pendientes (se GENERABAN DE NUEVO) — prueba_puente G2 H4 / H4-bis
         for k, ef in en_flow.items():
             est[k] = {**(est.get(k) or {}), "estado": "en flow", "en_flow": ef}
-        if ep.exists() or faltan or en_flow:
+        if (a.estado and ep.exists()) or faltan or en_flow:
             datos["estado"] = est
     mostrar(encargar("cargar_cola", datos, a.esperar))
 
@@ -1683,19 +1707,11 @@ def _base_tanda(a_tanda: str | None) -> Path:
 
 def cmd_rebajar(a) -> None:
     """(0.7.2.35 E) Mide (ffprobe, sin ventana) los videos bajados de la tanda y lista los < 1080; con --aplicar los vuelve a BAJAR
-    (las mismas tarjetas de Flow: no se genera nada; lo bajado antes no se pisa)."""
-    if not AU:
-        sys.exit("Falta scripts/flow/autonomia_flow.py")
-    base = _base_tanda(a.tanda)
-    malos = AU.bajo_1080(base, DOWNLOADS)
-    if not malos:
-        return print(f"✓ {base.name}: todos los videos bajados tienen ≥ 1080 de lado corto")
-    for m in malos:
-        print(f"  {m['id']:<28} {m['ancho'] or '?'}x{m['alto'] or '?'}  {m['archivo']}")
-    ids = list(dict.fromkeys(m["id"] for m in malos if m.get("id")))
-    if not a.aplicar:
-        return print(f"{len(ids)} ítem(s) por debajo de 1080 → `puente_flow.py rebajar-1080 --aplicar` los vuelve a bajar en 1080p")
-    mostrar(encargar("reintentar", {"items": ids, "rebajar": True}, a.esperar))
+    (las mismas tarjetas de Flow: no se genera nada; lo bajado antes no se pisa).
+    (0.7.2.42) SIN USO: desde el 26-11 (Leandro «BAJAR en 720p, siempre») la bajada es 720p «Tamaño original»; volver a bajar en
+    1080p contradice la regla y esperaría el reescalado. Queda el comando para que un `rebajar-1080` viejo diga por qué no anda."""
+    sys.exit("rebajar-1080: sin uso desde el 26-11 — la bajada es 720p «Tamaño original» (Leandro: «BAJAR en 720p, siempre»). "
+             "No se vuelve a bajar nada en 1080p.")
 
 
 def cmd_regenerar(a) -> None:
@@ -1874,7 +1890,7 @@ def main() -> None:
                    help="0.7.2.34: un DUDOSO sin memoria tras un F5 que Claude VIO que no salió (el prompt seguía en la caja): la extensión "
                         "igual exige 0 tarjetas GENERANDO que puedan ser suyas (0.7.2.36: no cuentan las de ítems en vuelo ni las del "
                         "otro tipo); las TERMINADAS sin dueño se ignoran y se nombran en el registro (0.7.2.36). `regenerar` usa la misma prueba")
-    p = con_espera(sub.add_parser("rebajar-1080", help="0.7.2.35: mide los videos bajados y lista los < 1080; --aplicar los vuelve a bajar en 1080p"))
+    p = con_espera(sub.add_parser("rebajar-1080", help="SIN USO (0.7.2.42): la bajada es 720p «Tamaño original»"))
     p.add_argument("--tanda", help="carpeta de la tanda (por defecto, la cola cargada)")
     p.add_argument("--aplicar", action="store_true", help="volver a bajarlos (las mismas tarjetas: no se genera nada)")
     p = con_espera(sub.add_parser("regenerar", help="0.7.2.35: rehace una pieza entera (imágenes y después videos) — orden de Leandro"))

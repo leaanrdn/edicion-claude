@@ -1661,15 +1661,25 @@
   const descChips = () => chips().map((c) => '«' + String(c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30) + '»' + (CF.chipEsAgregar(c, X) ? ' (add)' : '')).join(', ');
   async function quitarChips() {
     const esperas = (Array.isArray(X.chip_quitar_esperas_ms) && X.chip_quitar_esperas_ms.length ? X.chip_quitar_esperas_ms : CF.CHIP_ESPERAS_MS).map(Number);
+    // (0.7.2.42, 29-11 «No encuentro la cruz…» intermitente: la ✕ sólo aparece con hover) RONDAS (ext.chip_quitar_rondas, 2): si la
+    // 1.ª no la ve (hover sólo en el 1.º ingrediente), la 2.ª saca el ratón, lo pasa por CADA ingrediente y vuelve a mirar tras cada
+    // espera; recién después de la última ronda, el respaldo (tocarlo) y el error
+    const rondas = Math.max(1, +X.chip_quitar_rondas || 2);
     for (let i = 0; i < 10 && ingredientes().length; i++) {
       let q = null;
-      for (let r = 0; r <= esperas.length && !q; r++) {
-        q = CF.quitarDeChips(ingredientes(), X, r === esperas.length);
-        if (q || r === esperas.length) break;
-        const c0 = ingredientes()[0];
-        if (c0) await blando(hover(c0));
-        await raw(esperas[r]);
-        if (!ingredientes().length) return;
+      for (let ronda = 0; ronda < rondas && !q; ronda++) {
+        const ultima = ronda === rondas - 1;
+        if (ronda > 0) { await blando(Promise.resolve().then(() => moverA(2, 2))); await raw(250); }   // el ratón afuera: el hover vuelve a entrar
+        for (let r = 0; r <= esperas.length && !q; r++) {
+          q = CF.quitarDeChips(ingredientes(), X, ultima && r === esperas.length);
+          if (q || r === esperas.length) break;
+          const cs = ingredientes();
+          const c0 = ronda === 0 ? cs[0] : ingredientes()[(r % Math.max(1, cs.length))];
+          if (c0) await blando(hover(c0));
+          await raw(esperas[r]);
+          if (!ingredientes().length) return;
+        }
+        if (!q && !ultima) await log('· no veo la cruz del ingrediente (ronda ' + (ronda + 1) + ' de ' + rondas + '): paso el ratón por cada uno y miro de nuevo');
       }
       if (!q) throw new Error('No encuentro la cruz para sacar el ingrediente (tras ' + esperas.length + ' esperas; chips: ' + descChips() + ')');
       if (q.como === 'tocar') await log('· sin la cruz del ingrediente tras ' + esperas.length + ' esperas: lo toco (respaldo 13-11)');
@@ -2953,7 +2963,9 @@
     g.dudoso = motivo;
     await setProg(item.id, { [campo]: g, estado: 'dudoso', error: motivo });
     await log('⚠ DUDOSO ' + item.id + ': ' + motivo + ' — no lo reenvío; si llegan sus tarjetas, las tomo');
-    if (pausar) pausarSuave(CF.etiqueta(item) + ' quedó dudoso (' + motivo.slice(0, 120) + '): mirá Flow y tocá Seguir; ese ítem no se reenvía solo', 'mano');
+    // (0.7.2.42, 27/28-11: un dudoso pausaba TODA la corrida hasta un Seguir, 20-40 min por tanda) sin pausa: frena los envíos nuevos
+    // sólo sus primeros ext.dudoso_tope_s (CF.dudosoFrena) y la corrida lo resuelve sola (autoDudosos). ext.dudoso_pausa true = como antes
+    if (pausar && X.dudoso_pausa === true) pausarSuave(CF.etiqueta(item) + ' quedó dudoso (' + motivo.slice(0, 120) + '): mirá Flow y tocá Seguir; ese ítem no se reenvía solo', 'mano');
   }
   const rechazosCfg = () => (Array.isArray(V.rechazos_freno) && V.rechazos_freno.length === 2 ? V.rechazos_freno : [3, 5]);
   // «3 rechazos en los últimos 5 envíos» = los últimos 5 CON RESULTADO (listo o rechazado). 26-10 v2c: los que vuelan
@@ -2982,7 +2994,9 @@
     // nunca 0 «porque ya pasó tiempo» (vale para la sonda, los reintentos, alternar y el 1.er envío tras Empezar). El mínimo desde el
     // último clic sale solo: ahora es después de ese clic, así que entre dos clics hay al menos la pausa sorteada (≥ el mínimo del
     // rango) más el armado. pausa_desde_ultimo_clic true = la de H5 (0.7.2.13): se descontaba lo ya esperado desde el último clic
-    const pz = azar(CFG.pausaEnvio) * 1000;
+    // (0.7.2.42, Leandro 29-11) con el ritmo por minuto, los envíos de una tanda salen seguidos: 1-3 s (ext.ritmo_minuto.pausa_s); el
+    // minuto entre tandas lo pone tandaTraba. Pisa la pausa del panel (CFG.pausaEnvio, que puede haber quedado guardada en [8, 25])
+    const pz = azar(RMIN() ? RMIN().pausa_s : CFG.pausaEnvio) * 1000;
     const h5 = V.pausa_desde_ultimo_clic === true;
     const ya = h5 && ultimoClic && ultimoClic.ms ? Date.now() - ultimoClic.ms : 0;
     if (!ARM.ms) armarDesde();
@@ -3100,6 +3114,7 @@
           if (cobra.length && elegido) throw frenoCosto(Math.max(...cobra), item.id, esp.costo);
           if (cobra.length) throw frenoCosto(Math.max(...cobra), item.id);
           ultimoClic = { id: item.id, tipo, g, m, t: g.clic, ms: g.clicMs };   // (27-10 v2i) pasó el último vistazo: el clic sale ahora
+          tandaAnotarTipo(tipo);   // (0.7.2.42) el ritmo por minuto: este envío entra en la tanda de su tipo
           if (bq === 'listo') marcarSonda(item.id, g.seq, tipo);
           // (0.7.2 T5) lo NUESTRO en curso en esta cuenta cuando sale el clic (por envío): si Flow rechaza ESTE envío por el límite,
           // el tope aprendido es lo que había en curso ENTONCES (decidirLimite), no lo que salió después
@@ -3459,9 +3474,11 @@
         a.g.avisado = hora();
         await setProg(a.item.id, { [a.campo]: a.g });
         const min = Math.round((Date.now() - (a.g.clicMs || 0)) / 60000);
-        const tipos = 'imágenes ni videos nuevos';   // un dudoso (de imagen o de video) frena los dos (H2)
-        await log('⚠ ' + a.item.id + ': dudoso hace ' + min + ' min (no aparecieron sus tarjetas): no mando ' + tipos + ' hasta que lo resuelvas en el panel');
-        avisar('dudoso', 'Cola Flow: ' + CF.etiqueta(a.item) + ' dudoso hace ' + min + ' min', 'Resolvelo en el panel: mirá Flow; si no salió nada, tocá la fila (1 toque = saltear, 2 = reenviar). Mientras, no mando ' + tipos + '.');
+        // (0.7.2.42) pasados ext.dudoso_tope_s ya NO frena (CF.dudosoFrena): ocupa sólo su lugar y la corrida lo mira sola
+        const frena = CF.dudosoFrena(a.g, Date.now(), X.dudoso_tope_s);
+        const sigue = frena ? 'no mando imágenes ni videos nuevos hasta que lo resuelvas en el panel' : 'ya no frena la cola (ocupa sólo su lugar; la corrida lo mira sola y lo reenvía UNA vez si no salió nada)';
+        await log('⚠ ' + a.item.id + ': dudoso hace ' + min + ' min (no aparecieron sus tarjetas): ' + sigue);
+        avisar('dudoso', 'Cola Flow: ' + CF.etiqueta(a.item) + ' dudoso hace ' + min + ' min', 'Mirá Flow; si no salió nada, tocá la fila (1 toque = saltear, 2 = reenviar). ' + (frena ? 'Mientras, no mando imágenes ni videos nuevos.' : 'La cola sigue con lo demás.'));
       }
     }
     const tardeSinFoto = (a) => !a.g.llegada && a.g.clic && !a.m.snapOk;   // dudoso tras recargar
@@ -3970,18 +3987,15 @@
         return { el: p, mejorada: true, autorizada };
       }
     }
+    // (0.7.2.42, Leandro 26-11 «BAJAR en 720p, siempre») la elección vive en CF.calidadBajada (comun.js, probada con node): el video
+    // nunca en 1080p / 4K / «Resolución mejorada» / «Reescalado» (reescalar tarda ~45-60 s por clip y frenaba el envío siguiente) y el
+    // respaldo «la más alta» nunca pasa de 720p. Sin ninguna que sirva → «ninguna» → pausa con lo que se vio (como antes)
     const campo = esImagen ? 'descarga_calidad_imagen_regex' : 'descarga_calidad_video_regex';
-    const lista = conSust(X, campo, esImagen ? 'original' : 'tamano original');
-    const malo = rx(X.descarga_excluir_regex || 'punto|credito|gif|actualizar');
-    const ops = itemsMenu().filter((e) => e !== d && !deshabilitada(e) && !malo.test(norm(txt(e))) && !/punto/.test(norm(txt(e))));
-    for (let k = 0; k < lista.length; k++) {
-      const q = ops.find((e) => rx(lista[k]).test(norm(txt(e))));
-      if (q) { notaClave('ext.' + campo, k); return { el: q, sinPref }; }
-    }
-    const alto = (e) => { const t = norm(txt(e)); const m = /\b(\d{3,4})p\b/.exec(t) || /\b(\d)k\b/.exec(t); return !m ? 0 : /k$/.test(m[0]) ? +m[1] * 1000 : +m[1]; };
-    const q = ops.filter((e) => alto(e) > 0).sort((a, c) => alto(c) - alto(a))[0];
-    if (q) notaClave('ext.' + campo, 'la resolución más alta (' + txt(q) + ')');
-    return q ? { el: q, sinPref } : null;
+    const ops = itemsMenu().filter((e) => e !== d && !deshabilitada(e));
+    const i = CF.calidadBajada(ops.map((e) => norm(txt(e))), esImagen, X);
+    if (i < 0) return null;
+    notaClave('ext.' + campo, txt(ops[i]));
+    return { el: ops[i], sinPref };
   }
   // lo que mostró el submenú (los ítems fuera del menú de «Descargar»; si el submenú REEMPLAZÓ al menú, todos)
   const submenuDe = (d) => { const m = d.isConnected ? d.closest('[role=menu]') : null; return itemsMenu().filter((e) => e !== d && !(m && m.contains(e))); };
@@ -5981,14 +5995,30 @@
   const esperaReintento = (p) => !!(p && p.estado === 'pendiente' && p.reintento && p.reintento.ms > Date.now());
   function plan() {
     CUPO_ESP = null;   // (0.7.2 T5) lo que espera un cupo lo vuelve a decir esta vuelta
+    const baja = pasoBajada();
+    if (!baja) return planEnvio();
+    if (pausa) return baja;
+    // (0.7.2.42, Leandro 29-11; H79/CHIARA: la extensión esperaba la bajada antes de mandar el próximo) un ENVÍO que puede salir YA
+    // (imagen o video) va antes que la bajada: lo terminado queda en la grilla y se baja en la vuelta siguiente. Lo demás que decide
+    // planEnvio (sonda, cambio de cuenta, ?hl, modelos) sigue esperando a que no quede nada por bajar, como antes.
+    // ext.enviar_antes_de_bajar false = como antes (primero la bajada)
+    if (X.enviar_antes_de_bajar === false) return baja;
+    const e = planEnvio();
+    return e && (e.que === 'imagen' || e.que === 'video') ? e : baja;
+  }
+  // 1) bajar lo terminado (asegura el resultado y libera la grilla) — también en PAUSA
+  function pasoBajada() {
     const grupos = gruposActivos().filter((a) => !parado(a.p));   // (hallazgo 6) error/dudoso no vuelven solos
-    // 1) bajar lo terminado (asegura el resultado y libera la grilla) — también en PAUSA
     const v = grupos.find((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !bajaEspera(a));   // (0.7.2.34) el que espera SU decisión no tapa a los demás
     // (0.6.1 v2q) «bajar videos» apagado (por defecto) → el ítem queda LISTO EN FLOW, sin bajar nada
     if (v) return { que: 'bajar', a: v, fn: () => (CFG.bajarVideos ? bajarVideos(v) : listoEnFlow(v)) };
     const im = grupos.find((a) => a.campo === 'g_img' && a.g.completo && a.p.elegida && a.item.tipo === 'imagen' && !Object.keys(a.p.bajados || {}).length && !a.p.en_flow && !bajaEspera(a));
     // (0.7.2.13) la elegida NO se baja (por defecto): «lista en Flow», sin hover ni scroll; bajarla sólo si la cola o el ítem lo piden
     if (im) return { que: 'bajar', a: im, fn: () => (bajaImagen(im.item) ? bajarImagen(im) : listoEnFlowImagen(im)) };
+    return null;
+  }
+  // 2) …) lo nuevo: sonda, cuenta, envíos (sin pausa)
+  function planEnvio() {
     if (pausa) return null;   // PAUSA SUAVE: nada nuevo (tampoco «Reutilizar petición», que usa la caja del prompt)
     // (0.7.2.14 A) la pestaña de Flow OCULTA: nada nuevo (ni prompt, ni clic de envío, ni subida, ni la sonda del bloqueo, ni cambio de
     // cuenta, ni ?hl=es). Lo que ya genera sigue: arriba se baja; observar / revisarElecciones lo ven llegar y toman el ❤
@@ -6037,7 +6067,9 @@
     // 3) enviar, si hay lugar (aLaVez envíos) · (0.7.2 T5) y si entra en los CUPOS de Flow aprendidos en esta cuenta (cupoTraba): lo
     // que no entra espera a que termine algo nuestro (CUPO_ESP: el estado y su fila lo dicen). Un aviso de límite solo no frena nada
     const vuelo = enVuelo();
-    const K = Math.max(1, Math.min(4, CFG.aLaVez || V.a_la_vez || 3));   // (0.7.2.41, Leandro 28-11 «genera 4 en lugar de 3») tope 4
+    // (0.7.2.42) con el ritmo por minuto el cupo de VIDEOS es el tope de seguridad (vuelo_max, 6: dos tandas superpuestas); lo que
+    // espacia es el minuto (tandaTraba), no esperar a que termine la tanda anterior
+    const K = RMIN() && RMIN().videos ? Math.max(1, +RMIN().vuelo_max || 6) : Math.max(1, Math.min(4, CFG.aLaVez || V.a_la_vez || 3));   // (0.7.2.41, Leandro 28-11 «genera 4 en lugar de 3») tope 4
     // (0.7.2.40, Leandro 28-11 «cupo separado 3 videos + 4 imágenes» / «debes mandar más generaciones»): `a la vez` = el cupo de
     // VIDEOS; las imágenes tienen el suyo (ext.a_la_vez_imagen, 4). Sin a_la_vez_imagen = como antes (K envíos de cualquier tipo).
     const KI = Math.max(0, +X.a_la_vez_imagen || 0);
@@ -6047,7 +6079,8 @@
     // llegar tarde y otro envío se las quedaría. Se libera si llegan o si Leandro lo resuelve en el panel.
     // (revisor H2, v2d) de CUALQUIER tipo: los marcadores «NN %» no dicen su tipo (un video dudoso y una imagen derivada
     // mandada después se cruzaban las tarjetas). Los envíos van en serie: bloqueado el plan, el cruce es imposible.
-    const hayDudoso = gruposActivos().some((a) => a.g.clic && !a.g.llegada);
+    // (0.7.2.42) sólo sus primeros ext.dudoso_tope_s (300 s, «ninguna acción en Flow > 5 min»): después ocupa SÓLO su lugar
+    const hayDudoso = gruposActivos().some((a) => CF.dudosoFrena(a.g, Date.now(), X.dudoso_tope_s));
     // (0.7.2 T3) + la máquina BLOQUEO de esta cuenta (inusual: ningún tipo; límite: el suyo; «en límite» tras rotar: ese tipo)
     const libre = (tipo) => !hayDudoso && cupoTipo(tipo) && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo)) && !bloqNoSale(tipo);
     const corre = (p) => !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo;
@@ -6110,7 +6143,7 @@
       faltaImagen = true;
       // (27-10 v2g) falta el producto en el proyecto: lo que lo pide espera a que no haya imágenes nuestras generándose (así la subida no se confunde)
       if (PRODUCTO.falta && producto(it, it.prompt_imagen) && imagenEnVuelo()) continue;
-      if (libre('imagen')) {   // (0.7.2 T5) todas piden N: si ésta no entra en el cupo, ninguna (espera la primera de la cola)
+      if (libre('imagen') && !tandaTraba('imagen', N)) {   // (0.7.2 T5) todas piden N: si ésta no entra en el cupo, ninguna (espera la primera de la cola) · (0.7.2.42) + la tanda del minuto
         const c = cupoTraba('imagen', N);
         if (!c) return { que: 'imagen', item: it, fn: () => enviarImagen(it) };
         CUPO_ESP = { ...c, id: it.id };
@@ -6132,7 +6165,7 @@
     // además del cupo de Flow, el RITMO de la pestaña (ritmoTraba: en curso ≤ 8 con ×2 / ≤ 6 con ×1 y la pausa cada ~15 videos)
     if (RITMO.hasta > Date.now()) return null;   // en la pausa del ritmo no sale ningún video (las imágenes ya salieron arriba)
     const vid = (it) => {
-      const cv = cupoTraba('video', copiasDe(it)) || ritmoTraba(it);
+      const cv = cupoTraba('video', copiasDe(it)) || ritmoTraba(it) || tandaTraba('video', copiasDe(it));   // (0.7.2.42) + la tanda del minuto
       if (!cv) return { que: 'video', item: it, fn: () => enviarVideo(it) };
       if (cv.k) CUPO_ESP = { ...cv, id: it.id };
       return null;
@@ -6251,6 +6284,7 @@
     urlInicio = '';
     PRODUCTO = { falta: false, fallo: null };   // (27-10 v2g) cada corrida vuelve a probar la subida automática del producto
     RITMO = { desde: 0, hasta: 0 };   // (0.7.2.18) el ritmo y «sin sonido» se cuentan / se ponen de nuevo en cada corrida
+    TANDA = { video: { inicio: 0, n: 0 }, imagen: { inicio: 0, n: 0 } };   // (0.7.2.42) el ritmo por minuto, también
     SIN_SONIDO = null;
     CAJA = null;   // (13-11) memoria de la caja: cada corrida la revisa entera la 1.ª vez
     SIN_RUEDA = false;
@@ -6435,7 +6469,11 @@
         }
         const vuelo = enVuelo();
         const dudosos = gruposActivos().filter((a) => a.g.clic && !a.g.llegada);
-        if (!pausa && !vuelo.length && (await autoDudosos(dudosos))) continue;   // (0.7.2.35 A) los resuelve la corrida sola
+        // (0.7.2.42) los VENCIDOS (más de ext.dudoso_tope_s desde el clic) se miran aunque haya algo en vuelo: antes sólo con la
+        // corrida vacía, y con envíos generando no llegaba nunca a mirarlos
+        const dudososVencidos = dudosos.filter((a) => !CF.dudosoFrena(a.g, Date.now(), X.dudoso_tope_s));
+        const dudososFrenan = dudosos.filter((a) => !dudososVencidos.includes(a));
+        if (!pausa && (!vuelo.length || dudososVencidos.length) && (await autoDudosos(dudosos))) continue;   // (0.7.2.35 A) los resuelve la corrida sola
         const pendientes = ITEMS.some((x) => { const p = PROG[x.id] || {}; return !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo && x.tipo !== 'imagen_fija'; });
         if (pausa && ultimoEstado !== 'pausa:' + pausa.motivo) {
           ultimoEstado = 'pausa:' + pausa.motivo;
@@ -6457,9 +6495,11 @@
             ultimoEstado = msg;
             await setRun({ estado: 'espera', msg, activos, mano: false, cupos: null });
           }
-        } else if (dudosos.length && !vuelo.length) {   // un dudoso frena más que una elección: va primero (lo resuelve Leandro)
-          const img = dudosos.some((a) => a.g.tipo === 'imagen');   // imagen dudosa: tampoco salen videos (H2)
-          const msg = 'Dudoso: ' + dudosos.map((a) => CF.etiqueta(a.item)).join(', ') + (img ? ' — resolvelo para seguir con los videos' : ' — no mando envíos nuevos hasta que lo resuelvas')
+        } else if ((dudososFrenan.length || (dudosos.length && !quedan.length)) && !vuelo.length) {   // un dudoso que frena va antes que una elección (uno vencido, después)
+          const img = dudososFrenan.some((a) => a.g.tipo === 'imagen');   // imagen dudosa: tampoco salen videos (H2)
+          const tope = Math.round((Number(X.dudoso_tope_s) || 300) / 60);
+          const msg = (dudososFrenan.length ? 'Dudoso: ' + dudososFrenan.map((a) => CF.etiqueta(a.item)).join(', ') + (img ? ' — resolvelo para seguir con los videos' : ' — no mando envíos nuevos hasta que lo resuelvas') + ' (a los ' + tope + ' min deja de frenar)'
+            : 'Dudoso en su lugar (ya no frena la cola; la corrida lo mira sola): ' + dudososVencidos.map((a) => CF.etiqueta(a.item)).join(', '))
             + ' (mirá Flow; si no salió nada, tocá su fila en el panel · Claude: `reintentar <id>` mira Flow y lo reenvía si no salió nada, `alternar <id>` lo saltea)' + (limTxt ? ' · ' + limTxt : '');
           if (ultimoEstado !== msg) {
             ultimoEstado = msg;
@@ -6576,12 +6616,31 @@
   // (0.7.2.18, 13-11) el RITMO de UNA pestaña (PROCEDIMIENTO §3b = cupos_flow.UNA_PESTANA; selectores-v2.json `ritmo_video`, CF.ritmo):
   // desde = videos enviados desde la última pausa (un ×2 cuenta 2) · hasta = fin de la pausa en curso (ms). Cada corrida empieza en 0
   let RITMO = { desde: 0, hasta: 0 };
+  // (0.7.2.42, Leandro 29-11) RITMO POR MINUTO (ext.ritmo_minuto, CF.ritmoMinuto): cada minuto una tanda de 3 videos mandados seguidos
+  // (1-3 s entre uno y otro) y, aparte, una de 3 imágenes; ≤ vuelo_max (6) videos generándose. TANDA = la tanda en curso de cada tipo
+  // (se anota al clic: tandaAnotarTipo). null/false = como antes (a la vez + pausa_entre_envios_s + la pausa cada 15 videos)
+  const RMIN = () => (X.ritmo_minuto && (X.ritmo_minuto.videos || X.ritmo_minuto.imagenes) ? X.ritmo_minuto : null);
+  let TANDA = { video: { inicio: 0, n: 0 }, imagen: { inicio: 0, n: 0 } };
+  function tandaAnotarTipo(tipo) {
+    const t = tipoK(tipo);
+    if (RMIN()) TANDA[t] = CF.tandaAnotar(TANDA[t], Date.now(), RMIN(), t);
+  }
+  // null = sale · {tanda: true} = espera el minuto o el tope de videos en vuelo
+  function tandaTraba(tipo, copias) {
+    const r = RMIN();
+    if (!r) return null;
+    const t = tipoK(tipo);
+    const vuelo = t === 'video' ? sumaCurso(enCursoLista(false)).video : 0;
+    const d = CF.ritmoMinuto(r, TANDA[t], Date.now(), vuelo, copias, t);
+    return d.sale ? null : { tanda: true, espera_ms: d.espera_ms, vuelo: !!d.vuelo };
+  }
   // null = sale · {ritmo: true} = espera (videos nuestros en curso de ESTA cuenta) · si toca la pausa, la arranca acá y lo anota
   function ritmoTraba(it) {
     const r = V.ritmo_video;
     if (!r) return null;
     const enCurso = sumaCurso(enCursoLista(false)).video;
-    const d = CF.ritmo(r, enCurso, copiasDe(it), RITMO.desde);
+    // (0.7.2.42) con el ritmo por minuto, la pausa cada ~15 videos sobra (el minuto ya espacia): sólo el tope de en curso
+    const d = CF.ritmo(RMIN() ? { ...r, pausa_cada: null } : r, enCurso, copiasDe(it), RITMO.desde);
     if (d.pausa) {
       const s = azar(r.pausa_s || [35, 50]);
       RITMO = { desde: 0, hasta: Date.now() + s * 1000 };
@@ -6864,6 +6923,15 @@
     let B = BLOQ.get(clave);
     if (B && id && B.golpes.includes(id)) return B;   // el mismo envío ya golpeó: varias tarjetas en la misma ventana = UN intento
     const flow = String(texto || '').slice(0, 300);
+    // (0.7.2.42, regla de Leandro 28-11) «actividad inusual» en la tarjeta de UN envío nuestro = se reintenta ESE ítem y la cola SIGUE:
+    // ni FRENO TOTAL ni la máquina BLOQUEO (Flow se recupera solo). El ítem vuelve a la cola por porInusual/reencolar, que CUENTA el
+    // reintento (tope V.limite_max_reintentos, 10: nunca para siempre). Sin envío (un aviso de página suelto) = como antes. Freno de
+    // verdad sólo desafío / captcha / costo ≠ 0 (señalCuenta). V.inusual_tarjeta_reintenta false = como 0.7.2.41
+    if (clase === 'inusual' && envio && V.inusual_tarjeta_reintenta !== false && !B) {
+      const k = 'inu-tarjeta:' + id;
+      if (!INU_TARJ.has(k)) { INU_TARJ.add(k); log('↻ Flow dice actividad inusual en ' + (itemId || envio.id) + ': «' + flow.slice(0, 160) + '» — reintento ESE ítem y sigo con la cola (regla 28-11: no frena)').catch(() => {}); }
+      return null;
+    }
     // (0.7.2.14 G) el PRIMER inusual (una clave nueva, o una de T3 que no llegó a su pausa): FRENO TOTAL, sin sonda
     if (clase === 'inusual' && inuFreno() && (!B || B.fase !== 'pausa')) return frenoInusual(B, clave, id, flow, s, itemId || (envio && envio.id) || null);
     if (!B) {
@@ -7093,8 +7161,10 @@
   // ACTIVIDAD INUSUAL en un envío nuestro → BLOQUEO (nunca freno, nunca rota) y el ítem vuelve a la cola
   async function porInusual(item, campo, g, motivo, eran, extra, s, texto) {
     const B = bloqueoGolpe('inusual', null, g ? { id: item.id, seq: g.seq } : null, texto || motivo, s, item.id);
-    await reencolar(item, campo, g, motivo, eran, extra, notaBloq(B), 'actividad inusual', true);
+    // (0.7.2.42) sin bloqueo (inusual en UNA tarjeta, regla 28-11) el reintento CUENTA contra el tope de reenvíos (nunca para siempre)
+    await reencolar(item, campo, g, motivo, eran, extra, notaBloq(B), 'actividad inusual', !!B);
   }
+  const INU_TARJ = new Set();   // (0.7.2.42) los envíos con inusual en su tarjeta ya dichos en el registro (una línea por envío)
   // un aviso de página NUEVO con inusual (el vigía, frenos): golpea UNA vez por elemento; es del último clic si fue hace < 2 min
   function inusualPagina(s) {
     INUV = { ms: Date.now(), s: s.s, texto: s.texto };
@@ -7328,10 +7398,22 @@
   async function autoDudosos(dudosos) {
     if (X.dudoso_auto === false || Date.now() - AUTO_DUD.ms < (Number(X.dudoso_auto_s) || 30) * 1000) return false;
     const salt = X.dudoso_auto_salteados === false ? [] : ITEMS.filter((it) => { const p = PROG[it.id] || {}; return ['saltear', 'salteado'].includes(p.estado) && p.exDudoso && p.exDudoso.por !== 'panel'; }).map((it) => it.id);
-    const ids = [...new Set(dudosos.map((a) => a.item.id).concat(salt))];
+    // (0.7.2.42, Leandro 29-11 «si no salió, reenvía una vez») cada ítem se reenvía solo hasta ext.dudoso_auto_reenvios (1) veces
+    // (prog.dud_auto, que sobrevive al registro nuevo de CF.reintentar); después queda dudoso EN SU LUGAR (no frena: CF.dudosoFrena)
+    const maxR = Number.isFinite(+X.dudoso_auto_reenvios) ? +X.dudoso_auto_reenvios : 1;
+    const ya = (id) => (PROG[id] || {}).dud_auto || 0;
+    const todos = [...new Set(dudosos.map((a) => a.item.id).concat(salt))];
+    for (const id of todos.filter((i) => ya(i) >= maxR)) {
+      if (AUTO_DUD.dicho.get(id) === 'tope') continue;
+      AUTO_DUD.dicho.set(id, 'tope');
+      await log('Dudoso ' + id + ': ya lo reenvié sola ' + ya(id) + ' vez/veces; queda en su lugar (no frena la cola) para Leandro o `reintentar ' + id + '`');
+    }
+    const ids = todos.filter((i) => ya(i) < maxR);
     if (!ids.length) return false;
     AUTO_DUD.ms = Date.now();
+    const antes = Object.fromEntries(ids.map((i) => [i, ya(i)]));
     const r = await reintentarPuente({ items: ids, origen: 'corrida' });
+    for (const id of (r && r.reintentar) || []) await setProg(id, { dud_auto: (antes[id] || 0) + 1 });
     return !!(r && (r.reintentar || []).length);
   }
   async function reintentarPuente(c) {

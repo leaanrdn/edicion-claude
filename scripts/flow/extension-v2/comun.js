@@ -109,6 +109,50 @@
     const tope = copias >= 2 ? r.en_curso_x2 : r.en_curso_x1;
     return { sale: enCurso + copias <= tope, pausa: false, tope };
   };
+  // (0.7.2.42, Leandro 29-11 «cada minuto 1 tanda de 3 videos, se mandan seguidos» + aparte 1 tanda de 3 imágenes) el RITMO POR
+  // MINUTO de un tipo. r = ext.ritmo_minuto ({videos, imagenes, cada_s, pausa_s, vuelo_max}) · st = {inicio, n} la tanda en curso de
+  // ese tipo · vuelo = copias de ESE tipo generándose · copias = las de este envío · tipo 'video' | 'imagen'. → {sale, nueva, espera_ms}
+  // Una tanda = hasta N envíos dentro de cada_s desde el 1.º; llena → espera al minuto. Videos: ≤ vuelo_max copias en vuelo (2 tandas
+  // superpuestas: la del minuto N baja mientras sale la del N+1). Sin r = como antes (sale). Test: verificar/test_cola_flow_trabas.py
+  CF.ritmoMinuto = (r, st, ahora, vuelo, copias, tipo) => {
+    if (!r || !(r.videos || r.imagenes)) return { sale: true, nueva: false, espera_ms: 0 };
+    const N = Math.max(1, +(tipo === 'imagen' ? r.imagenes : r.videos) || 3);
+    const cada = Math.max(1, +r.cada_s || 60) * 1000;
+    const tope = tipo === 'imagen' ? Infinity : Math.max(1, +r.vuelo_max || 6);
+    if ((vuelo || 0) + (copias || 1) > tope) return { sale: false, nueva: false, espera_ms: 0, vuelo: true };
+    st = st || {};
+    const nueva = !st.inicio || ahora - st.inicio >= cada;
+    if (nueva || (st.n || 0) < N) return { sale: true, nueva, espera_ms: 0 };
+    return { sale: false, nueva: false, espera_ms: st.inicio + cada - ahora };
+  };
+  CF.tandaAnotar = (st, ahora, r, tipo) => {
+    const d = CF.ritmoMinuto(r, st, ahora, 0, 1, tipo);
+    return d.nueva || !st || !st.inicio ? { inicio: ahora, n: 1 } : { inicio: st.inicio, n: (st.n || 0) + 1 };
+  };
+  // (0.7.2.42, Leandro: ninguna acción en Flow > 5 min) un envío DUDOSO (clic hecho, sus tarjetas sin ver) frena los envíos nuevos
+  // sólo sus primeros tope_s (300): sus tarjetas tardías no se cruzan con otro envío. Después ocupa SÓLO su lugar (27 y 28-11: un
+  // dudoso frenaba TODO 20-40 min). Sin clicMs (no se sabe desde cuándo) no frena. Consumidores: hayDudoso / el aviso (content.js)
+  CF.dudosoFrena = (g, ahora, tope_s) => !!(g && g.clic && !g.llegada && Number.isFinite(g.clicMs) && ahora - g.clicMs < (Number(tope_s) || 300) * 1000);
+  // (0.7.2.42, Leandro 26-11 «BAJAR en 720p, siempre») la calidad de bajada entre los textos NORMALIZADOS del submenú → índice o -1.
+  // Video: ext.descarga_calidad_video_regex (+ sustitutos); nunca lo que REESCALA o cobra (ext.descarga_excluir_video_regex: 1080p,
+  // 4K, «Resolución mejorada», «Reescalado»: ~45-60 s por clip que frenaban el envío siguiente) y el respaldo «la más alta» nunca
+  // pasa de 720p. Imagen: como siempre (original|1k|2k, la más alta). Consumidor: calidadDescarga (content.js)
+  CF.calidadBajada = (textos, esImagen, X) => {
+    X = X || {};
+    const rx = (s) => new RegExp(s, 'i');
+    const campo = esImagen ? 'descarga_calidad_imagen_regex' : 'descarga_calidad_video_regex';
+    const lista = [X[campo] || (esImagen ? 'original' : 'tamano original'), ...(Array.isArray(X[campo + '_sustitutos']) ? X[campo + '_sustitutos'] : [])];
+    const malo = rx(X.descarga_excluir_regex || 'punto|credito|gif|actualizar');
+    const maloV = esImagen ? null : rx(X.descarga_excluir_video_regex || 'mejorad|reescal|upscal|\\b1080p\\b|\\b4k\\b');
+    const ok = (t) => !malo.test(t) && !/punto/.test(t) && !(maloV && maloV.test(t));
+    const ts = (textos || []).map((t) => String(t || ''));
+    for (const l of lista) { const i = ts.findIndex((t) => ok(t) && rx(l).test(t)); if (i >= 0) return i; }
+    const alto = (t) => { const m = /\b(\d{3,4})p\b/.exec(t) || /\b(\d)k\b/.exec(t); return !m ? 0 : /k$/.test(m[0]) ? +m[1] * 1000 : +m[1]; };
+    const techo = esImagen ? Infinity : 720;
+    let best = -1;
+    ts.forEach((t, i) => { const a = alto(t); if (ok(t) && a > 0 && a <= techo && (best < 0 || a > alto(ts[best]))) best = i; });
+    return best;
+  };
   CF.ERR_MODELO_VIDEO = 'el modelo de video es fijo: ' + CF.MODELO_VIDEO + ' (regla de Leandro)';
   // (0.7.0) el MISMO proyecto abre como /project/<id> y como /u/N/project/<id> (N = orden de inicio de sesión en Chrome; FLOW-MAPA
   // § 03-11). La cola lo guarda siempre como /project/<id> (igual que la 0.6.1: las corridas viejas siguen calzando). ENGANCHE

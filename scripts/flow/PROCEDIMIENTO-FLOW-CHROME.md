@@ -1,5 +1,12 @@
 # Flow con Claude in Chrome — procedimiento validado (10-11)
 
+> ⛔⛔ **29-11: MANDA `scripts/flow/FLOW-RAPIDO.md`** (ritmo por minuto: 3 videos + 3 imágenes · bajada 720p desde la
+> grilla con el archivo ya nombrado por ID · tabla traba → acción). PISADO acá abajo: «actividad inusual UNA vez →
+> FRENO TOTAL» (28-11: en una tarjeta se reintenta y se sigue; freno sólo desafío/captcha/costo) · bajada «1080p» y
+> clic por coordenadas en el editor (26-11: 720p «Tamaño original», desde la grilla por JS) · el «+» para adjuntar
+> (26-11: mención «@nombre») · «Nano Banana 2.1 ×2» de imagen (lo que pida la tanda) · «un solo agente Sonnet» (genera
+> el coordinador).
+
 Validado a mano por Opus sobre H70 ad6 (DraPaula). Lo usa el agente Sonnet que maneja Flow.
 Regla madre: `reglas/BLOQUES-Y-GENERACION.md` § 10-11 · memoria `flow-claude-in-chrome-genera`.
 

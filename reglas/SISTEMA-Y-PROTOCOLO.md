@@ -828,7 +828,9 @@ Se mide con `python -P scripts/analisis/tasa_rojos_gates.py [tandas] [--desde AA
 
 ## Modelos y esfuerzo de los agentes
 
-⛔⛔ **22-11 (Leandro, PERMANENTE; pisa el `xhigh` del 26-10 y el `MAX` de visuales del 28-10): TODO agente HERRAMIENTA = Opus 5.5 con `effort: "high"`** (scripts, extensiones, apps y visuales con código; tool Agent `subagent_type: "herramienta-max"` + `model: "opus"` + `effort: "high"`; el frontmatter del agente ya dice `effort: high`). Nunca dentro de un Workflow (ahí corre en Sonnet). Cita: «que sea en opus high (no xhigh)» → «permanente para toda herramienta». (Leandro 22-11: «que sea en opus high (no xhigh) → permanente para toda herramienta»)
+⛔⛔ **(PISADO 29-11 → `reglas/SISTEMA-Y-PROTOCOLO.md` § Modelos y esfuerzo de los agentes) 22-11 (Leandro, PERMANENTE; pisa el `xhigh` del 26-10 y el `MAX` de visuales del 28-10): TODO agente HERRAMIENTA = Opus 5.5 con `effort: "high"`** (scripts, extensiones, apps y visuales con código; tool Agent `subagent_type: "herramienta-max"` + `model: "opus"` + `effort: "high"`; el frontmatter del agente ya dice `effort: high`). Nunca dentro de un Workflow (ahí corre en Sonnet). Cita: «que sea en opus high (no xhigh)» → «permanente para toda herramienta». (Leandro 22-11: «que sea en opus high (no xhigh) → permanente para toda herramienta»)
+
+⛔⛔⛔ 29-11 (Leandro; pisa el `high` del 22-11): TODO agente HERRAMIENTA = Opus 5.5 con `effort: "medium"` (scripts, extensiones, apps, visuales con código) — «deliran los modelos más altos». Sólo si el agente medium se TRABA (no converge, vuelve sin resolver) se manda UNO con `effort: "high"` para ese arreglo. Ya cambiado en `.claude/agents/herramienta-max.md` (`effort: medium`) y en CLAUDE.md. (Leandro 29-11: «que sea en opus medium porque deliran los modelos mas altos · si se traban si manda un opus high»)
 
 ## ⛔⛔⛔ Prioridad y jerarquía de reglas (24-11)
 

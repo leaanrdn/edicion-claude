@@ -167,3 +167,5 @@
 - (28-11) (28-11) Flow «actividad inusual» en tarjeta = reintentar y seguir, NO frenar → reglas/BLOQUES-Y-GENERACION.md § actividad inusual no frena → `reglas/BLOQUES-Y-GENERACION.md` § Flow: «actividad inusual» en una TARJETA no frena (28-11)
 - (29-11) (29-11) réplica = sólo la canción de SU referencia (original o su réplica Lyria), 2 versiones → reglas/TRANSICIONES-RITMO-SONIDO.md § Canción de una réplica → `reglas/TRANSICIONES-RITMO-SONIDO.md` § Canción de una réplica: sólo la de SU referencia (29-11)
 - (29-11) (29-11) canción réplica también para refs en español; la original en inglés no se monta → reglas/TRANSICIONES-RITMO-SONIDO.md § Canción de una réplica → `reglas/TRANSICIONES-RITMO-SONIDO.md` § Canción de una réplica: sólo la de SU referencia (29-11)
+- (29-11) (29-11) Flow: cada minuto 3 videos lanzados+generados+bajados + 3 imágenes; cómo y trabas → scripts/flow/FLOW-RAPIDO.md → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ Ritmo de Flow por minuto: 3 videos + 3 imágenes (29-11)
+- (29-11) (29-11) Agentes HERRAMIENTA = Opus MEDIUM (deliran los más altos); trabado → recién ahí Opus high → `reglas/SISTEMA-Y-PROTOCOLO.md` § Modelos y esfuerzo de los agentes
