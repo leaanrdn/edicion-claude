@@ -1854,6 +1854,9 @@ def main() -> None:
     p.add_argument("item")
     p.add_argument("--lo-pidio-leandro", dest="lo_pidio_leandro", action="store_true",
                    help="0.7.2.20: un RECHAZADO por Flow lo alterna Claude SÓLO si Leandro lo pidió en el chat (sin esto se niega)")
+    p.add_argument("--forzar", action="store_true",
+                   help="28-11: un ítem «generando» SIN tarjetas a la vista hace > 4 min (huérfano, p. ej. su tarjeta salió en error y "
+                        "se recargó la pestaña) vuelve a PENDIENTE (lo hecho queda: la elegida de un b-roll). Sin ser huérfano se niega")
     p = con_espera(sub.add_parser("vaciar", help="0.7.2.20: el «Vaciar lista» del panel (lo bajado queda en el disco) · sólo con la corrida frenada"))
     p.add_argument("--lo-pidio-leandro", dest="lo_pidio_leandro", action="store_true",
                    help="0.7.2.20: obligatorio: Leandro pidió vaciar la lista en el chat (sin esto se niega)")
@@ -1878,7 +1881,7 @@ def main() -> None:
     p.add_argument("pieza", help="p05")
     p.add_argument("--tanda", help="carpeta de la tanda (por defecto, la cola cargada)")
     p = con_espera(sub.add_parser("ajustes"))
-    p.add_argument("--a-la-vez", dest="a_la_vez", type=int, choices=[1, 2, 3])
+    p.add_argument("--a-la-vez", dest="a_la_vez", type=int, choices=[1, 2, 3, 4])
     p.add_argument("--pausa-envio", dest="pausa_envio", help="desde-hasta en s, p. ej. 8-25")
     p.add_argument("--pausa-accion", dest="pausa_accion", help="desde-hasta en s, p. ej. 1.2-3.5")
     p.add_argument("--modelo-imagen", dest="modelo_imagen")
@@ -1958,7 +1961,10 @@ def main() -> None:
     if a.cmd == "alternar":
         if a.lo_pidio_leandro:   # (0.7.2.20) mismo patrón que `reintentar --lo-pidio-leandro`
             escribir_log(f"alternar --lo-pidio-leandro: {a.item}")
-        return mostrar(encargar("alternar", {"item": a.item, **({"lo_pidio_leandro": True} if a.lo_pidio_leandro else {})}, a.esperar))
+        if a.forzar:   # 28-11: suelta un huérfano «generando» (CF.huerfano, comun.js)
+            escribir_log(f"alternar --forzar: {a.item}")
+        return mostrar(encargar("alternar", {"item": a.item, **({"lo_pidio_leandro": True} if a.lo_pidio_leandro else {}),
+                                             **({"forzar": True} if a.forzar else {})}, a.esperar))
     if a.cmd == "vaciar":
         if a.lo_pidio_leandro:
             escribir_log("vaciar --lo-pidio-leandro")

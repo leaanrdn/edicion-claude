@@ -343,6 +343,17 @@
   // con filtro. Test: scripts/verificar/test_ambiguo_parado_reenviable.py
   CF.sinCompletar = (p) => (!(p || {}).ambiguo && (vuela((p || {}).g_img) || vuela((p || {}).g_vid)) ? 'está generando'
     : sinLlegada((p || {}).g_img) || sinLlegada((p || {}).g_vid) ? 'su envío pudo haber salido (dudoso)' : null);
+  // (28-11 MAYLEN may1383-P21) HUÉRFANO = «está generando» pero NINGUNA tarjeta suya se ve hace > CF.HUERFANO_MS: g.sinVer lo anota
+  // content.js observar() (el ms en que dejó de ver sus tarjetas; null al volver a verlas). Caso real: la tarjeta salió en ERROR
+  // («actividad inusual»), se recargó la pestaña y se perdió la atribución → generando para siempre, ocupaba cupo y trababa
+  // alternar y recargar. Consumidores: CF.ocupado (no cuenta como «en vuelo») · CF.alternar (`--forzar` lo suelta) · content
+  // 'ocupado'. Prueba: scripts/verificar/test_huerfano_generando.py
+  CF.HUERFANO_MS = 4 * 60e3;
+  CF.huerfanoG = (g, ahora) => vuela(g) && Number.isFinite(g.sinVer) && (ahora || Date.now()) - g.sinVer > CF.HUERFANO_MS;
+  CF.huerfano = (p, ahora) => {
+    const gs = ['g_img', 'g_vid'].map((c) => (p || {})[c]).filter(vuela);
+    return !(p || {}).ambiguo && gs.length > 0 && gs.every((g) => CF.huerfanoG(g, ahora));
+  };
   // (27-10 v2m) el envío DUDOSO de un ítem (clic hecho, sus tarjetas sin ver) o el de un dudoso ya SALTEADO (exDudoso: el
   // 1.er toque lo guarda): es lo que el puente mira en Flow antes de reenviarlo · → {campo, g, ex} o null
   CF.dudosoG = (p) => {
@@ -693,6 +704,7 @@
       if (p.subiendo) { m.push(id + ': subiendo una imagen a Flow'); continue; }
       if (CF.SALTEAR.includes(p.estado)) continue;
       const sc = CF.sinCompletar(p);
+      if (sc === 'está generando' && CF.huerfano(p, ahora)) continue;   // (28-11) huérfano: no es «en vuelo» (sus tarjetas no se ven hace > 4 min)
       if (sc) { m.push(id + ': ' + sc); continue; }
       if (p.estado === 'dudoso') { m.push(id + ': dudoso (saltealo o reintentalo: su fila en el panel o `alternar`/`reintentar` del puente)'); continue; }
       if (vivo && run.estado === 'pausa' && !['error'].includes(p.estado) && porBajar(p)) m.push(id + ': listo para bajar (la pausa lo baja)');
@@ -968,6 +980,24 @@
     if (X.chip_quitar_tocando === false || t(ch) === 'add' || cands.some((x) => t(x) === 'add')) return null;
     return { el: ch, como: 'tocar' };
   };
+  // (28-11 MAYLEN, b-roll con madre adjunta: «No encuentro la cruz para sacar el ingrediente» ~40 %, el reintento anda) quitarChips
+  // miraba SÓLO chips()[0] una vez: si ése era un «add» (un hueco/botón de agregar, no un ingrediente de la petición) o el chip
+  // todavía no tenía su cruz (Flow lo redibuja al pasar de motor), cortaba. Ahora: (1) un «add» no es un ingrediente: no se cuenta
+  // ni se toca (CF.chipEsAgregar) · (2) entre TODOS los chips, el primero con cruz · (3) sin cruz, quitarChips espera y vuelve a
+  // mirar (ext.chip_quitar_esperas_ms) y recién en la última vuelta (respaldo) toca el ingrediente. → {el, como, ch} o null
+  // Consumidor: content.js quitarChips. Prueba: scripts/verificar/test_quitar_ingrediente_fotograma.py (casos lista_*)
+  CF.chipEsAgregar = (ch, X) => {
+    const t = (x) => (x.textContent || '').trim();
+    return t(ch) === 'add' || [...ch.querySelectorAll((X || {}).chip_quitar_css || 'img[alt=cancel]')].some((x) => t(x) === 'add');
+  };
+  CF.quitarDeChips = (chs, X, respaldo) => {
+    const ok = (chs || []).filter((c) => c && !CF.chipEsAgregar(c, X));
+    for (const c of ok) { const q = CF.quitarDeChip(c, X); if (q && q.como === 'cruz') return { ...q, ch: c }; }
+    if (!respaldo) return null;
+    for (const c of ok) { const q = CF.quitarDeChip(c, X); if (q) return { ...q, ch: c }; }
+    return null;
+  };
+  CF.CHIP_ESPERAS_MS = [600, 1200, 2500];
   // (13-11, Leandro 23:10) MEMORIA DE LA CAJA: «que la extensión tenga conciencia de la configuración de la caja de prompt que hay y
   // no tenga que estar constantemente verificando … no cambia a menos que vos lo cambies» (y 03-11: «si ya lo selecciona
   // correctamente que no lo vuelva a chequear»). content.js recuerda lo que DEJÓ puesto (motor, variante, proporción, duración,
@@ -1109,7 +1139,24 @@
     const p = prog[id] || {};
     if (p.rechazo && origen !== 'panel' && o.lo_pidio_leandro !== true) return { ok: false, error: id + ': Flow lo rechazó; lo reintenta o saltea Leandro desde el panel (mirá Flow), o Claude con --lo-pidio-leandro si Leandro se lo pidió en el chat' };
     const sc = CF.sinCompletar(p);
-    if (sc === 'está generando') return { ok: false, error: 'Ese ítem está generando: esperá a que termine' };
+    // (28-11) `alternar <id> --forzar` (o.forzar): un HUÉRFANO (CF.huerfano: generando sin tarjetas a la vista hace > 4 min) vuelve a
+    // PENDIENTE sin perder lo hecho (la elegida de un b-roll queda: fase 'elegida'), como reencolar() de content.js; el envío
+    // soltado queda en huerfano_soltado y sus claves en keys_antes. Sin --forzar, o sin ser huérfano, como siempre
+    if (sc === 'está generando') {
+      const huer = CF.huerfano(p);
+      if (!(o.forzar === true && huer)) {
+        const g0 = [p.g_vid, p.g_img].find((g) => vuela(g) && Number.isFinite(g.sinVer));
+        const pista = huer ? ' (sus tarjetas no se ven hace ' + CF.durTexto(Date.now() - g0.sinVer) + ': `alternar ' + id + ' --forzar` lo suelta y lo vuelve a la cola)'
+          : g0 ? ' (sus tarjetas no se ven hace ' + CF.durTexto(Date.now() - g0.sinVer) + '; --forzar recién pasados ' + CF.durTexto(CF.HUERFANO_MS) + ')' : '';
+        return { ok: false, error: 'Ese ítem está generando: esperá a que termine' + pista };
+      }
+      const campos = ['g_img', 'g_vid'].filter((c) => vuela(p[c]));
+      const fase = campos.includes('g_img') ? null : p.elegida ? 'elegida' : null;
+      prog[id] = { ...p, ...Object.fromEntries(campos.map((c) => [c, null])), fase, estado: 'pendiente', error: null,
+        huerfano_soltado: { campos, g: campos.map((c) => ({ campo: c, clic: p[c].clic || null, sinVer: p[c].sinVer, seq: p[c].seq })), t: CF.hora(), por: origen === 'panel' ? 'panel' : 'puente' }, ...keysAntes(p) };
+      await S.set({ prog });
+      return { ok: true, item: id, estado: 'pendiente', huerfano_soltado: true };
+    }
     // (0.6.1 F2b) un LISTO EN FLOW (hecho + en_flow: los videos están en Flow y no se bajaron) vive sólo acá: volverlo a pendiente
     // borra su registro y lo GENERA DE NUEVO (videos duplicados en Flow). Desde el puente no; el panel sí (Leandro confirma)
     if (origen !== 'panel' && p.en_flow) return { ok: false, error: id + ': ya está listo en Flow (' + queEnFlow(p.en_flow) + '): está terminado (tocarlo lo volvería a pendiente y lo generaría DE NUEVO sin recordar los que ya están). Generarlo de nuevo lo decide Leandro (en el panel, confirma; o, si lo pidió, `reintentar ' + id + ' --todo --de-nuevo`)' };   // (fusión G, RC F1) sin el «Para volver a tomarlo: reintentar» (no conserva nada)
@@ -1133,7 +1180,7 @@
   CF.ajustarCfg = async (S, o) => {
     const cfg = (await leer(S, 'cfg')).cfg || {};
     const rango = (r) => (Array.isArray(r) && r.length === 2 && r.every((x) => Number.isFinite(+x)) && +r[0] <= +r[1] ? [+r[0], +r[1]] : null);
-    if (o.a_la_vez !== undefined) { const k = Math.round(+o.a_la_vez); if (k >= 1 && k <= 3) cfg.aLaVez = k; else return { ok: false, error: 'a la vez: 1 a 3' }; }
+    if (o.a_la_vez !== undefined) { const k = Math.round(+o.a_la_vez); if (k >= 1 && k <= 4) cfg.aLaVez = k; else return { ok: false, error: 'a la vez: 1 a 4' }; }   // (0.7.2.41) tope 4
     if (o.pausa_envio !== undefined) { const r = rango(o.pausa_envio); if (!r) return { ok: false, error: 'pausa_envio: [desde, hasta]' }; cfg.pausaEnvio = r; }
     if (o.pausa_accion !== undefined) { const r = rango(o.pausa_accion); if (!r) return { ok: false, error: 'pausa_accion: [desde, hasta]' }; cfg.pausaAccion = r; }
     if (o.modelo_imagen !== undefined) cfg.modeloImagen = String(o.modelo_imagen || '');

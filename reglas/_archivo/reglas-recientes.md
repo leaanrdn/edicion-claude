@@ -528,3 +528,21 @@ Historial podado por `scripts/sistema/podar_historial.py`. NO es regla vigente: 
 - (02-11) (02-11) Texto dinámico: RENGLÓN conserva su diseño (r1 conector · r2 CLAVE MAYÚS) en la A y SIN B · LUMINA = base y clave en la misma A, jerarquía sólo por tamaño → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
 - (02-11) (02-11) Texto dinámico: la A no se repite en TODA la H (una H puede traer varias renovadas: H66 = R1-R4) · `editar.py` pone la A si falta → reglas/SUBS-CARTELES-OVERLAYS.md § TEXTO DINÁMICO
 - (02-11) 02-11: toda PROPUESTA visual (paleta, letra, efecto, layout, recurso) va con MUESTRA (imagen o video) en el mismo mensaje, nunca una tabla sola → SISTEMA-Y-PROTOCOLO § Recursos nombrados.
+
+- (03-11) 03-11: todo recurso tiene INTENCIÓN: EN EL ESPACIO = pegado, sin hueco (declarable) · SOBRE la cara del a-roll = foco, ≤ ritmo de cortes del video (NO declarable; card de comentario = excepción) → BROLL § INSERTS (01-11).
+- (03-11) 03-11: silencios ENTRE oraciones = se recortan siempre · mini-silencios DENTRO de la oración (entre palabras / minipausas) = según el ritmo del video: dinámico (default) se recortan, pausado se dejan → EDICION-CORTES § Silencios (03-11).
+- (03-11) 03-11 Cola Flow: 3 cuentas propias en el perfil «leo» con créditos gratis; video = 0 créditos o el más barato, ×1; cambia de cuenta sola, sin saldo en ninguna → frena; los videos los baja la extensión → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 b Cola Flow: 4 cuentas (+ leaaroldan); pruebas a 360p (lo más barato) hasta la suscripción; la 0.6.1 no anda en cuentas con Flow en es-419 → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 c Cola Flow: nombres originales intactos + SUSTITUTOS (sólo si el original no aparece); Flow sigue el idioma de la CUENTA (es / es-419) → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 d Cola Flow: Flow siempre con `?hl=es` (nombres originales); sustitutos es-419 = respaldo → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 e Cola Flow: CERO interacción (Cola Flow, Claude, scripts, agentes) con las extensiones de proveedores y su perfil «a» → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) (03-11) Costo de tokens = TODO desde cero hasta la entrega (ubicar/ordenar, planear, docs, editar, corregir, entregar), por video y total; nunca una etapa sola.
+- (03-11) PROMPTS (03-11): mujer u hombre → NUNCA canas/pelo o barba gris, salvo REF con el pelo COMPLETAMENTE canoso; con 55+ nombrar un color no gris.
+- (03-11) DOC PRODUCCIÓN (03-11): b-roll ■ MISMA PERSONA con a-roll ya generado → frame del avatar en el PDF + Downloads/<T>-AVATAR-…png → `scripts/pdf/avatar_a_adjuntar.py`.
+- (03-11) AVATAR de un a-roll (03-11): el frame = el CUADRO 0 del clip («suele ser el ideal»); nunca uno del medio.
+- (03-11) PROMPTS (03-11): b-roll realista → Nanobanana SIEMPRE con «ugc, iphone shot.» (o «ugc, POV:»); sin prefijo sólo 3D/render/ilustración/derivada «Sobre». `scripts/pdf/prefijo_ugc.py`.
+- (03-11) RÉPLICA (03-11): b-roll de la ref → su FUNCIÓN en el guión articulada con NUESTRO problema, con su encuadre (persona/cara/manos/superficie); nunca objeto→objeto; fila «Función en la ref: X → acá: Y»; metáforas siguen prohibidas.
+- (03-11) 03-11 RÉPLICA: la ref encadena >3 b-roll seguidos → MANDA LA REF (se copia, fila «racha de la ref <ref> planos X-Y»); ≤3 / ≤5 s sigue fuera de réplica y en planos que la ref no tiene → reglas/BROLL.md § Posición.
+- (03-11) 03-11 f Cola Flow: elegir opciones bien de entrada, sin re-chequeo antes de cada envío (el freno de costo sigue) → reglas/BLOQUES-Y-GENERACION.md.
+- (03-11) 03-11 RÉPLICA a-roll más larga que la ref: (1) TONO/EMOCIÓN de la frase decide cara/b-roll (gemela = ritmo de su pasaje, ≥×1,5 → +1; frase sin par = pasaje de la ref con el mismo tono) · (2) ninguna cara > el a-roll más largo de la ref → alternar → reglas/TRANSICIONES-RITMO-SONIDO.md § Réplica a-roll más larga.
+- (03-11) 03-11 archivar 8+ días: `archivar_tandas.py` (entregados/repetidos → Papelera; importante → Drive 100 GB leaaroldan u/1; texto queda) → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive.

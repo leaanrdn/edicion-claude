@@ -922,3 +922,7 @@ CRITERIO (28-11, Leandro «revisá tu criterio, está mal»): el STATIC/HANDHELD
 ## Réplica: cada clip prompteado entero — acción, expresiones y cámara (28-11)
 
 Todo prompt de video de una réplica describe TODO lo que pasa en ese plano de la referencia, en orden: la ACCIÓN (qué hace cada personaje, gesto por gesto: levanta el dedo, se da vuelta, guiña), la EXPRESIÓN de cada avatar y sus cambios (sonrisa pícara → sorpresa → ojos cerrados), y el MOVIMIENTO DE CÁMARA (STATIC/HANDHELD + push-in, paneo, órbita, travelling; lo da la referencia). Nada queda librado a Veo: lo que no se escribe, Veo lo inventa y el plano deja de ser réplica. Fuente: `scripts/verificar/planos_referencia.py` (Gemini describe cada plano) completado a mano donde falte expresión o cámara. (Leandro 28-11: «recuerda que lo que sucede en cada clip se debe promptear. incluso las expresiones de los avatares. tambien los movimientos de camara»)
+
+## Persona de piel clara: tono NATURAL, nunca «white skin» (28-11)
+
+Para pedir una persona de piel clara (p. ej. reemplazar avatares para el mercado argentino) NUNCA escribir «white skin» / «FAIR WHITE skin» / «porcelain»: Nano Banana Pro y Veo la pintan BLANCA PAPEL. Escribir: «light natural skin tone (warm light-beige with a peach undertone, realistic healthy human skin color, NOT paper-white, NOT pale)». Caso Maylen 28-11: 2 avatares 3D salieron blanco literal con «FAIR WHITE skin». (Leandro 28-11: «2 AVATARES TIENEN PIEL BLANCA LITERAL, NO TEZ CLARA, SINO BLANCA BLANCA»)

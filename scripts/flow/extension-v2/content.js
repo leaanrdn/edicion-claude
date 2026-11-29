@@ -1652,15 +1652,33 @@
   const opciones = () => qsa(X.opciones_css || '[role=listbox] [role=option]').filter(vis);
   // la cruz de un ingrediente (img[alt=cancel] o el mat-icon «cancel», ext.chip_quitar_textos); sin cruz (13-11: el que quedó en un
   // fotograma de Vídeo) se toca el ingrediente mismo. Un «add» NUNCA. La elección: CF.quitarDeChip (comun.js)
+  // (28-11 MAYLEN, ~40 % «No encuentro la cruz…» al pasar del b-roll con madre a Vídeo; el reintento andaba = timing) antes: SÓLO
+  // chips()[0], una mirada, y error. Ahora (CF.quitarDeChips): un «add» no cuenta (no es un ingrediente de la petición), la cruz se
+  // busca en TODOS los chips; sin cruz se acerca el ratón (la cruz es un hover-icon) y se vuelve a mirar tras cada espera de
+  // ext.chip_quitar_esperas_ms (0,6 / 1,2 / 2,5 s); recién en la última vuelta se toca el ingrediente (respaldo 13-11) y, si ni eso,
+  // el error (con lo que había, para la próxima). Un clic que no lo sacó vuelve a intentarse (hasta 10 vueltas), no corta
+  const ingredientes = () => chips().filter((c) => !CF.chipEsAgregar(c, X));
+  const descChips = () => chips().map((c) => '«' + String(c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30) + '»' + (CF.chipEsAgregar(c, X) ? ' (add)' : '')).join(', ');
   async function quitarChips() {
-    for (let i = 0; i < 10 && chips().length; i++) {
-      const n = chips().length;
-      const q = CF.quitarDeChip(chips()[0], X);
-      if (!q) throw new Error('No encuentro la cruz para sacar el ingrediente');
+    const esperas = (Array.isArray(X.chip_quitar_esperas_ms) && X.chip_quitar_esperas_ms.length ? X.chip_quitar_esperas_ms : CF.CHIP_ESPERAS_MS).map(Number);
+    for (let i = 0; i < 10 && ingredientes().length; i++) {
+      let q = null;
+      for (let r = 0; r <= esperas.length && !q; r++) {
+        q = CF.quitarDeChips(ingredientes(), X, r === esperas.length);
+        if (q || r === esperas.length) break;
+        const c0 = ingredientes()[0];
+        if (c0) await blando(hover(c0));
+        await raw(esperas[r]);
+        if (!ingredientes().length) return;
+      }
+      if (!q) throw new Error('No encuentro la cruz para sacar el ingrediente (tras ' + esperas.length + ' esperas; chips: ' + descChips() + ')');
+      if (q.como === 'tocar') await log('· sin la cruz del ingrediente tras ' + esperas.length + ' esperas: lo toco (respaldo 13-11)');
+      const n = ingredientes().length;
       await clicReal(q.el, q.como === 'cruz' ? 'la cruz del ingrediente' : 'el ingrediente (se quita al tocarlo)');
-      await esperar(() => chips().length < n, 6, 'que se vaya el ingrediente');
+      await blando(esperar(() => ingredientes().length < n, 6, 'que se vaya el ingrediente'));
       await pausaAccion();
     }
+    if (ingredientes().length) throw new Error('No aparece que se vaya el ingrediente (10 vueltas; chips: ' + descChips() + ')');
   }
   // (0.7.2.31) + la HUELLA (srcH, la que guarda en_flow.elegida) después de la clave · soloClave (desdeAbajo): con clave o huella,
   // SÓLO por ellas — bajando la grilla aparecen otras imágenes con el mismo nombre (una regenerada); sin las dos, el nombre como siempre
@@ -3041,6 +3059,7 @@
     m.snap = new WeakSet(ts.map((t) => t.root));
     m.snapOk = true;
     m.cursoFoto = ts.filter((t) => t.clase === 'curso').map((t) => t.root);   // para ver si Flow redibuja algo ajeno
+    m.errFoto = ts.filter((t) => t.clase === 'error').map((t) => ({ root: t.root, f: firmaError(t.root) }));   // (0.7.2.41) ídem, las de ERROR
     m.st = null;
     m.cand = '';
     m.demas = 0;
@@ -3148,10 +3167,42 @@
   // Un envío nace como marcador («NN %», «en cola»): una tarjeta YA terminada que aparece es de otro envío que Flow
   // volvió a dibujar, nunca de éste. Hallazgo 4: si desde la foto se fue alguna tarjeta EN CURSO (Flow la redibujó)
   // y no apareció una terminada en su lugar, entre las «nuevas» hay una ajena → por identidad NO se atribuye.
+  // (0.7.2.41, 28-11 MAYLEN 22:13-22:30: CADA video «aparecieron 2 tarjetas nuevas y pedí 1») una tarjeta de ERROR no es final ni tiene
+  // clave: si Flow la vuelve a dibujar (elemento nuevo) o la monta (otra página de la grilla), `nuevos` la contaba como de ESTE envío.
+  // firmaError = su medio (si trae) + su texto: la que se fue desde la foto y vuelve con la misma firma es la misma tarjeta
+  function firmaError(root) {
+    const md = root.querySelector('[data-media-id]');
+    const v = md ? null : root.querySelector('video[src],img[src]');
+    return (md ? md.getAttribute('data-media-id') : v ? huella(v.getAttribute('src') || '') : '') + '|' + norm(textoSuelto(root)).slice(0, 200);
+  }
+  // (0.7.2.41) las de error que NO son de este envío: (1) la redibujada de una de la foto (se fue y volvió con su firma) y (2) con más
+  // nuevas que las pedidas, la de error SEPARADA de todo marcador en curso nuevo por una tarjeta vieja (un envío llega en bloque)
+  function errAjenasLlegada(m, st, ts, ajenas) {
+    const viejo = (t) => m.snap.has(t.root) || !!(t.key && st.keys.has(t.key)) || ajenas.some((A) => ligado(A, t.root));
+    const out = new Set();
+    const idas = (m.errFoto || []).filter((e) => !e.root.isConnected).map((e) => e.f);
+    for (const t of ts) {
+      if (!idas.length) break;
+      if (t.clase !== 'error' || viejo(t)) continue;
+      const i = idas.indexOf(firmaError(t.root));
+      if (i >= 0) { idas.splice(i, 1); out.add(t.root); }
+    }
+    return { out, viejo };
+  }
+  function errSueltas(g, ts, nuevos, viejo) {
+    if (nuevos.length <= g.n || !nuevos.some((t) => t.clase === 'curso') || !nuevos.some((t) => t.clase === 'error')) return nuevos;
+    const orden = ts.slice().sort((a, b) => (a.root === b.root ? 0 : a.root.compareDocumentPosition(b.root) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const pos = new Map(orden.map((t, i) => [t.root, i]));
+    const viejos = orden.map((t, i) => (viejo(t) ? i : -1)).filter((i) => i >= 0);
+    const curso = nuevos.filter((t) => t.clase === 'curso').map((t) => pos.get(t.root));
+    const pegada = (i) => curso.some((c) => !viejos.some((k) => k > Math.min(c, i) && k < Math.max(c, i)));
+    return nuevos.filter((t) => t.clase !== 'error' || pegada(pos.get(t.root)));
+  }
   function evaluarLlegada(item, g, m, ts, st) {
     if (!st.keys) st.keys = new Set(g.snapKeys);
     const ajenas = anclasAjenas(item.id, g.tipo);
-    const nuevos = ts.filter((t) => !esFinal(t) && !m.snap.has(t.root) && !(t.key && st.keys.has(t.key)) && !ajenas.some((A) => ligado(A, t.root)));
+    const ea = errAjenasLlegada(m, st, ts, ajenas);
+    const nuevos = errSueltas(g, ts, ts.filter((t) => !esFinal(t) && !m.snap.has(t.root) && !(t.key && st.keys.has(t.key)) && !ajenas.some((A) => ligado(A, t.root)) && !ea.out.has(t.root)), ea.viejo);
     const firma = nuevos.map((t) => idElem(t.root)).join(',');
     st.estable = firma && firma === st.prev ? st.estable + 1 : 0;
     st.prev = firma;
@@ -3175,7 +3226,8 @@
       if (pp.length === g.n) return { ...r, lista: pp, como: 'prompt' };
       if (reserva && !redibujadas) return { ...r, ambiguo: 'Mientras llegaban las de ' + item.id + ', a otro envío que llegó parcial le faltaba un marcador: no sé cuáles son suyas' };
       return { ...r, ambiguo: redibujadas ? 'Mientras llegaban las de ' + item.id + ', Flow volvió a dibujar ' + redibujadas + ' tarjeta(s) en curso de otro envío: no sé cuáles son suyas'
-        : 'Tras enviar ' + item.id + ' aparecieron ' + nuevos.length + ' tarjetas nuevas y pedí ' + g.n };
+        : 'Tras enviar ' + item.id + ' aparecieron ' + nuevos.length + ' tarjetas nuevas y pedí ' + g.n
+          + ' (' + nuevos.map((t) => t.clase + (t.clase === 'error' ? ' «' + textoSuelto(t.root).slice(0, 50) + '»' : '')).join(', ') + ')' };   // (0.7.2.41) cuáles: la próxima se sabe
     }
     const parcial = st.tPrimero && Date.now() - st.tPrimero > (V.llegada_parcial_s || 15) * 1000;
     if (!redibujadas && nuevos.length && nuevos.length < g.n && st.estable >= vc && parcial) return { ...r, lista: nuevos, como: 'identidad-parcial' };
@@ -3483,6 +3535,40 @@
         }
       }
     }
+    // (28-11 MAYLEN may1383-P21) ERROR HUÉRFANO: la recuperación de arriba mira sólo TERMINADAS (esFinal); un envío que perdió su
+    // identidad (F5 / pestaña reabierta) y cuya tarjeta salió en ERROR («actividad inusual…») quedaba «generando» para siempre. Una
+    // tarjeta de error sin dueño se le atribuye a un perdido SIN tarjetas cuando (1) su texto es el de SU prompt (dueñoPorPrompt contra
+    // los prompts de imagen y video de TODOS los ítems: los 4-gramas compartidos no cuentan), (2) ninguna tarjeta generando puede ser
+    // suya (cursoQuePuedeSer) y (3) lo mismo dos vueltas seguidas. Sin el texto del prompt → «Reutilizar petición» (PENDIENTES_SONDA,
+    // como el reparto de abajo). Atribuida, la sigue el camino de siempre (claseEnvio → porInusual / reintentoPasajero / rechazar)
+    const perdidosSin = grupos.filter((a) => (a.g.llegada || tardeSinFoto(a)) && !a.g.completo && a.perdio && !a.ligadas.length);
+    if (perdidosSin.length) {
+      const enRech = (t) => rechazadas.some((R) => R.isConnected && (R === t.root || ligado(R, t.root)));
+      const errLibres = ts.filter((t) => t.clase === 'error' && !dueño.has(t.root) && !(t.key && conocidas.has(t.key)) && !anclada(t) && !enRech(t));
+      const ps = ITEMS.flatMap((i) => [['imagen', i.prompt_imagen], ['video', i.prompt_video]].filter((x) => x[1]).map(([tipo, prompt]) => ({ id: i.id + '\u0001' + tipo, prompt })));
+      const porA = new Map();
+      for (const t of errLibres) {
+        const w = dueñoPorPrompt(t.root, ps);
+        const a = w && perdidosSin.find((x) => x.item.id + '\u0001' + x.g.tipo === w);
+        if (a) { if (!(t.key && (a.g.snapKeys || []).includes(t.key))) porA.set(a, (porA.get(a) || []).concat(t)); continue; }
+        if (w || V.sonda_reutilizar === false || !t.clase) continue;
+        for (const tipo of [...new Set(perdidosSin.map((x) => x.g.tipo))]) {
+          if (PENDIENTES_SONDA.some((x) => x.root === t.root && x.tipo === tipo) || PENDIENTES_SONDA.filter((x) => !x.hecho).length >= 4) continue;
+          PENDIENTES_SONDA.push({ root: t.root, t, ids: perdidosSin.filter((x) => x.g.tipo === tipo).map((x) => x.item.id), tipo });
+        }
+      }
+      for (const a of perdidosSin) {
+        const sus = (porA.get(a) || []).slice(0, a.g.n || 1);
+        const firma = sus.map((t) => t.key || idElem(t.root)).sort().join(',');
+        const quieto = !!firma && firma === a.m.errFirma;
+        a.m.errFirma = firma;
+        if (!quieto || cursoQuePuedeSer(ts, a.item.id, a.g.tipo).n) continue;
+        for (const t of sus) { a.m.anclas.push(t.root); a.ligadas.push(t); dueño.set(t.root, a); }
+        a.g.atrib = (a.g.atrib || '') + '+error-prompt';
+        if (!a.g.llegada) { a.g.llegada = true; await recuperado(a, 'su tarjeta de ERROR apareció (por su prompt)'); }
+        await log('· ' + a.item.id + ': su tarjeta de ERROR re-encontrada por su prompt (se había perdido la atribución): la tomo');
+      }
+    }
     // (0.7.2 T5) los rechazos por LÍMITE de esta vuelta se anotan ANTES de decidir ninguno (RECH_LIM): Flow no los dejó generar, así
     // que no ocupaban cupo; el tope que aprende uno no cuenta a otro rechazado en la misma vuelta (sea cual sea el orden de la cola)
     for (const a of grupos) {
@@ -3499,6 +3585,13 @@
       a.fin = fin;
       a.m.curso = { seq: a.g.seq, n: curso.length };   // (0.7.2 T5) sus tarjetas en curso (Queued incluidas) en esta vuelta: los cupos
       if (!a.g.llegada) continue;
+      // (28-11, may1383-P21) desde cuándo NO se ve ninguna tarjeta suya (g.sinVer; null al volver a verlas): CF.huerfano lo lee
+      // (`alternar --forzar`, recargar). Se guarda sólo al cambiar
+      const sinTarjetas = a.ligadas.length === 0;
+      if (!a.g.completo && sinTarjetas !== Number.isFinite(a.g.sinVer)) {
+        a.g.sinVer = sinTarjetas ? Date.now() : null;
+        await setProg(a.item.id, { [a.campo]: a.g });
+      }
       if (!a.g.completo) await verPct(a, curso);
       const errs = a.ligadas.filter((t) => t.clase === 'error');
       if (errs.length) {   // CUENTA escrita en una tarjeta nuestra («límite alcanzado» en la celda) → freno total
@@ -5944,15 +6037,19 @@
     // 3) enviar, si hay lugar (aLaVez envíos) · (0.7.2 T5) y si entra en los CUPOS de Flow aprendidos en esta cuenta (cupoTraba): lo
     // que no entra espera a que termine algo nuestro (CUPO_ESP: el estado y su fila lo dicen). Un aviso de límite solo no frena nada
     const vuelo = enVuelo();
-    const K = Math.max(1, Math.min(3, CFG.aLaVez || V.a_la_vez || 3));
-    if (vuelo.length >= K) return null;
+    const K = Math.max(1, Math.min(4, CFG.aLaVez || V.a_la_vez || 3));   // (0.7.2.41, Leandro 28-11 «genera 4 en lugar de 3») tope 4
+    // (0.7.2.40, Leandro 28-11 «cupo separado 3 videos + 4 imágenes» / «debes mandar más generaciones»): `a la vez` = el cupo de
+    // VIDEOS; las imágenes tienen el suyo (ext.a_la_vez_imagen, 4). Sin a_la_vez_imagen = como antes (K envíos de cualquier tipo).
+    const KI = Math.max(0, +X.a_la_vez_imagen || 0);
+    const cupoTipo = (tipo) => !KI || vuelo.filter((a) => a.g.tipo === tipo).length < (tipo === 'imagen' ? KI : K);
+    if (vuelo.length >= (KI ? K + KI : K)) return null;
     // (hallazgo 3) un envío con el clic hecho y sin llegada (dudoso) BLOQUEA todo envío nuevo: sus tarjetas pueden
     // llegar tarde y otro envío se las quedaría. Se libera si llegan o si Leandro lo resuelve en el panel.
     // (revisor H2, v2d) de CUALQUIER tipo: los marcadores «NN %» no dicen su tipo (un video dudoso y una imagen derivada
     // mandada después se cruzaban las tarjetas). Los envíos van en serie: bloqueado el plan, el cruce es imposible.
     const hayDudoso = gruposActivos().some((a) => a.g.clic && !a.g.llegada);
     // (0.7.2 T3) + la máquina BLOQUEO de esta cuenta (inusual: ningún tipo; límite: el suyo; «en límite» tras rotar: ese tipo)
-    const libre = (tipo) => !hayDudoso && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo)) && !bloqNoSale(tipo);
+    const libre = (tipo) => !hayDudoso && cupoTipo(tipo) && (!grillaInestable || !vuelo.some((a) => a.g.tipo === tipo)) && !bloqNoSale(tipo);
     const corre = (p) => !CF.SALTEAR.includes(p.estado) && !parado(p) && !p.ambiguo;
     // (0.7.2 T2) esperaReintento(p): espera su reintento del fallo pasajero → no es candidato hasta su hora (los demás siguen)
     const invalido = (it, dep) => ({ que: 'invalido', item: it, fn: async () => { throw new Salteo(dep); } });
@@ -5991,7 +6088,13 @@
     const porPieza = X.orden_por_pieza !== false;
     if (porPieza && !hayDudoso) { const v0 = videoAhora(); if (v0) return v0; }
     const conVideo = (id) => ITEMS.some((i) => { const q = PROG[i.id] || {}; return !q.g_vid && corre(q) && ((i.id === id && i.tipo === 'video_broll') || (i.tipo === 'video_aroll' && (i.depende_de || []).includes(id))); });
-    const esperaEleccion = porPieza && ITEMS.some((i) => { const q = PROG[i.id] || {}; return q.g_img && q.g_img.completo && !q.g_img.fallo && !q.elegida && corre(q) && conVideo(i.id); });
+    // (0.7.2.40, Leandro 28-11 21:1x «debes hacer 1 tanda de 3»): TANDA de `lote_imagenes` (3) — salen hasta 3 imágenes juntas
+    // (enviadas, generándose, esperando elección o elegidas sin su video), se eligen y salen sus 3 videos; recién al soltar una
+    // entra la imagen siguiente. lote_imagenes 1 = como 0.7.2.33 (imagen → elección → video → siguiente).
+    const LOTE = Math.max(1, +X.lote_imagenes || 1);
+    const enLote = ITEMS.filter((i) => { const q = PROG[i.id] || {}; return q.g_img && !q.g_img.fallo && corre(q) && conVideo(i.id); });
+    const esperaEleccion = porPieza && (LOTE > 1 ? enLote.length >= LOTE
+      : ITEMS.some((i) => { const q = PROG[i.id] || {}; return q.g_img && q.g_img.completo && !q.g_img.fallo && !q.elegida && corre(q) && conVideo(i.id); }));
     const dependientes = (id) => ITEMS.filter((i) => (i.depende_de || []).includes(id) || i.derivada_de === id).length;
     const imgs = ITEMS.filter((it) => { const p = PROG[it.id] || {}; return (!solo || it.id === solo) && ['video_broll', 'imagen'].includes(it.tipo) && !p.g_img && !p.g_vid && !p.elegida && corre(p) && !esperaReintento(p); })
       .map((it, i) => ({ it, i, d: dependientes(it.id) })).sort((x, y) => y.d - x.d || x.i - y.i);
@@ -7369,7 +7472,13 @@
       if (traba) return { ok: false, error: id + ': dudoso con ' + traba + ': no lo toco; sigue Leandro, desde el panel' };
     }
     const pidio = origen !== 'panel' && c.lo_pidio_leandro === true;
-    const r = await alternar(id, origen, pidio ? { lo_pidio_leandro: true } : {});
+    const forzar = c.forzar === true;   // (28-11) `alternar <id> --forzar`: suelta un HUÉRFANO (CF.huerfano) y lo vuelve a la cola
+    const r = await alternar(id, origen, { ...(pidio ? { lo_pidio_leandro: true } : {}), ...(forzar ? { forzar: true } : {}) });
+    if (r && r.ok && r.huerfano_soltado) {
+      MEM.delete(id + ':imagen');
+      MEM.delete(id + ':video');
+      await log('↻ ' + id + ': estaba «generando» sin ninguna tarjeta a la vista hace más de ' + CF.durTexto(CF.HUERFANO_MS) + ' → lo solté y vuelve a la cola (' + (origen === 'panel' ? 'Leandro, panel' : 'Claude, puente, --forzar') + ')');
+    }
     if (r && r.ok && r.era_dudoso && origen !== 'panel') await log('Dudoso ' + id + ' salteado (Claude, puente)');
     if (r && r.ok && pidio && (p[id] || {}).rechazo) await log('↷ ' + id + ' (rechazado por Flow) → ' + r.estado + ' (Claude, puente, lo pidió Leandro)');
     return r;
@@ -7687,7 +7796,7 @@
           if (!pausa) m.push('la corrida está corriendo (pausala y esperá a que termine lo que genera)');
           if (enEnvio) m.push('preparando un envío');
           if (mano) m.push('espera tu mano: ' + String(msgEspera || '').slice(0, 80));
-          const v = gruposActivos().filter((a) => a.g.clic && !a.g.completo);
+          const v = gruposActivos().filter((a) => a.g.clic && !a.g.completo && !CF.huerfanoG(a.g));   // (28-11) un huérfano no traba
           if (v.length) m.push('generándose o dudoso: ' + v.map((a) => CF.etiqueta(a.item)).join(', '));
           if (gruposActivos().some((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !parado(a.p))) m.push(CFG.bajarVideos ? 'hay videos listos para bajar' : 'hay videos listos (los anoto en Flow)');
         }
@@ -7760,7 +7869,7 @@
       filtroPieza: c.filtroPieza || '',
       modeloImagen: c.modeloImagen || '',
       modeloVideo: c.modeloVideo || '',
-      aLaVez: [1, 2, 3].includes(c.aLaVez) ? c.aLaVez : V.a_la_vez || 3,
+      aLaVez: [1, 2, 3, 4].includes(c.aLaVez) ? c.aLaVez : V.a_la_vez || 3,
       producto: c.producto || 'auto',
       avisos: c.avisos !== undefined ? c.avisos : V.avisos !== false,
       // (0.7.1 parte B, Leandro 03-11) PRENDIDO por defecto: «los videos los baja Leandro» (27-10) ya no rige. El interruptor sigue

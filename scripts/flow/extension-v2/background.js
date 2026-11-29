@@ -618,9 +618,12 @@ async function ejecutar(t) {
       // --lo-pidio-leandro`): copia de `reintentar --lo-pidio-leandro` (13-11). Sin la llave, como siempre: sólo el panel
       const pidio = origen !== 'panel' && d.lo_pidio_leandro === true;
       if (origen !== 'panel' && p.rechazo && !pidio) return { ok: false, error: 'Flow lo rechazó: lo reintenta o saltea Leandro desde el panel (mirá Flow), o Claude con --lo-pidio-leandro si Leandro se lo pidió en el chat' };
+      const forzar = d.forzar === true;   // (28-11) `alternar <id> --forzar`: suelta un HUÉRFANO generando (CF.huerfano, comun.js)
+      const op = { ...(pidio ? { lo_pidio_leandro: true } : {}), ...(forzar ? { forzar: true } : {}) };
       const tab = CF.corriendo(run) || (origen !== 'panel' && dudoso) ? await pestana() : null;
-      if (tab) return aTab(tab, { tipo: 'alternar', item: d.item, origen, ...(pidio ? { lo_pidio_leandro: true } : {}) });
-      const r = await CF.alternar(S, d.item, origen, pidio ? { lo_pidio_leandro: true } : {});
+      if (tab) return aTab(tab, { tipo: 'alternar', item: d.item, origen, ...op });
+      const r = await CF.alternar(S, d.item, origen, op);
+      if (r && r.ok && r.huerfano_soltado) await CF.anotar(S, '↻ ' + d.item + ': huérfano «generando» soltado, vuelve a la cola (' + (origen === 'panel' ? 'panel' : 'Claude, puente, --forzar') + ')');
       if (r && r.ok && r.era_dudoso && origen !== 'panel') await CF.anotar(S, 'Dudoso ' + d.item + ' salteado (Claude, puente)');
       if (r && r.ok && pidio && p.rechazo) await CF.anotar(S, '↷ ' + d.item + ' (rechazado por Flow) → ' + r.estado + ' (Claude, puente, lo pidió Leandro)');
       return r;

@@ -215,7 +215,7 @@ const HERRAMIENTAS = [
     inputSchema: {
       type: "object",
       properties: {
-        a_la_vez: n("1, 2 o 3"), pausa_envio: s("desde-hasta en s, p. ej. 6-19"), pausa_accion: s("desde-hasta en s, p. ej. 0.9-2.7"),
+        a_la_vez: n("1, 2, 3 o 4"), pausa_envio: s("desde-hasta en s, p. ej. 6-19"), pausa_accion: s("desde-hasta en s, p. ej. 0.9-2.7"),
         modelo_imagen: s("modelo de imagen"), modelo_video: s("modelo de video"),
         producto: s("", { enum: ["auto", "siempre", "nunca"] }), pieza: s("filtro de pieza"),
         avisos: s("", { enum: ["si", "no"] }), bajar_videos: s("", { enum: ["si", "no"] }),
