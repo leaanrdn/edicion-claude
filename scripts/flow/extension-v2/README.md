@@ -64,7 +64,7 @@ antes, el b-roll de 4 s y (cuentas) «MentraLabs» con `crear_proyecto: true`. P
    - Opcional: un renglón suelto arriba del bloque funciona como título.
 2. Elegí:
    - **Producto**: Auto pone el frasco cuando el prompt dice Mentra, frasco o gotero.
-   - **Imagen**: el modelo de imagen (por defecto Nano Banana 2.1; el «Nanobanana Pro:» del texto es sólo la etiqueta).
+   - **Imagen**: el modelo de imagen (por defecto Nano Banana 2.1 con «Nivel de pensamiento: Medio», 29-11; el «Nanobanana Pro:» del texto es sólo la etiqueta).
    - **Carpeta** (opcional), por ejemplo `H29/ad2`.
 
    Después tocá **Cargar**.

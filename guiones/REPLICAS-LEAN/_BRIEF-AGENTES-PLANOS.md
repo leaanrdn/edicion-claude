@@ -28,6 +28,10 @@ cliente, verbatim — no se toca ni se comenta).
   + arriba `espacios[]` (`id`, `planos`, `lugar_tentativo` «≈ cocina», orientativo) y `espacios_dudosos` (pares
   «¿mismo lugar?»). Hoja `…/_planos/<ref>_ESPACIOS-NN.jpg`: una fila por espacio con sus cuadros + los pares DUDOSOS
   al final; los rótulos de las hojas suman «· E2 · HC» («?» = dudoso).
+  (29-11) `camara` = `{tipo, seguro, veo}`: movimiento de cámara MEDIDO (estatica · paneo_izq/der · tilt_arriba/abajo
+  · push_in · pull_back · handheld; tracking sale como paneo) → `veo` = la apertura del Veo (ver «Veo» abajo).
+  `camara.corte_interno` = `[t…]` s → ese «plano» son VARIAS tomas pegadas (el detector de límites no vio esos
+  cortes): mirá el video en esos tiempos y escribí un clip por toma.
 - Mirá CADA cuadro con Read (uno por plano; no extraigas más cuadros ni abras videos). ⛔ TODOS, sin excepción:
   deducir el plano por tiempos/texto NO vale. En el informe: «cuadros mirados: N de M».
   Ref LARGA (≥ 40 planos; 06-11, S05 tenía 184 y el agente miró 32): si existen `…/_planos/<ref>_HOJA-NN.jpg`
@@ -154,6 +158,12 @@ cliente, verbatim — no se toca ni se comenta).
 - **Veo** (~15 palabras, UNA acción): inglés, abre con la cámara: `Handheld shot.` (persona) · `Push in.` (render 3D) · `Handheld POV.` ·
   `Macro static shot.` · `Tracking shot …`. ⛔ NUNCA «Static camera» ni «Slow push-in». Termina `No dialogue.` TODO plano
   lleva Veo; foto con zoom en la ref → igual VIDEO y nota «en la ref es foto con zoom: zoom en edición».
+  ⛔ **RÉPLICA (29-11, Leandro): la cámara del Veo COPIA el movimiento MEDIDO de la ref.** Cada plano del
+  `_PLANOS.json` trae `camara` (`scripts/analisis/camara_plano.py`). Si `camara.seguro` es true, el Veo abre con
+  `camara.veo` TAL CUAL: estatica → `Locked-off tripod shot.` · `Pan left.` / `Pan right.` · `Tilt up.` / `Tilt down.`
+  · `Push in.` · `Pull back.` · `Handheld shot.` (vale también para 3D: un 3D quieto en la ref = `Locked-off tripod
+  shot.`, no `Push in.`). `seguro: false`, `tipo: "n/d"` (pip/split/insert) o plano sin `camara` → la apertura de
+  arriba. «Static camera» sigue PROHIBIDO (la estática se dice `Locked-off tripod shot.`). Fuera de réplicas, nada cambia.
 - Persona de b-roll que es la MISMA del a-roll → nota «= MISMA PERSONA DEL A-ROLL», descripción igual (ropa igual salvo
   que la ref la cambie). Selfie en espejo → `selfie mirror shot`.
 - Dos prompts casi iguales → diferenciá lugar, encuadre y acción en CADA uno. Ningún clip repetido en la pieza.

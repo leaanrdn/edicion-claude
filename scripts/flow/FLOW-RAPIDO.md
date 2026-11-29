@@ -8,11 +8,14 @@ Herramienta: `scripts/flow/flow_rapido.js` + `scripts/flow/flow_rapido.py` (Clau
 
 | qué | cada minuto | cómo |
 |---|---|---|
-| VIDEO | 1 tanda de **4 prompts distintos** lanzada, generada y BAJADA (29-11, pisa 3) | los 4 se mandan seguidos, sin esperar que termine el 1.º |
+| VIDEO | 1 tanda de **4 prompts distintos** lanzada y generada; la bajada 1080p corre en paralelo (29-11, pisa 3) | los 4 se mandan seguidos, sin esperar que termine el 1.º |
 | IMAGEN | 1 tanda de **3 prompts** (aparte de los videos) | ídem; Claude elige la candidata, siempre |
 
-- Meta = **3 clips/min**. Veo 3.1 Lite tarda ~1-1,1 min (medido 28-11): la tanda del minuto N baja mientras sale la del N+1.
-  Tope de seguridad: 2 tandas superpuestas (≤ 6 videos en vuelo). Mientras se baja, SIEMPRE se sigue generando.
+- Meta = **3 clips/min**. Veo 3.1 Lite tarda ~1-1,1 min (medido 28-11).
+- ⛔ **La tanda siguiente sale apenas la anterior TERMINÓ DE GENERARSE** (no espera la bajada: la 1080p reescala
+  ~45-60 s por clip y corre en paralelo). Leandro 29-11 ~03:00, pisa «la siguiente recién con la anterior BAJADA»
+  (~02:00) y «2 tandas superpuestas / ≤ 6-8 en vuelo». `flow_rapido.js` (`puedeEnviar`) y Cola Flow (`CF.ritmoMinuto`)
+  lo hacen solos.
 - Medido: récord = **2,3 clips/min** (H80 25-11, corredor JS en la página, 66 clips en 29 min). Lo normal de la
   semana fue 0,3-0,8 clips/min: lo que frenó NO fue Flow, fueron las trabas de abajo.
 - Un solo generador por proyecto/pestaña (2 agentes o 2 sesiones en la misma cola = «actividad inusual» y colas pisadas).
@@ -24,9 +27,11 @@ Herramienta: `scripts/flow/flow_rapido.js` + `scripts/flow/flow_rapido.py` (Clau
 `FR.estado()`. Receta exacta: `scripts/_RECETAS.md` § flow_rapido. Medido 29-11: 3 videos + 3 imágenes armados y enviados en
 19 s; los 3 videos 720x1280 3,92 s en disco con su id a los 57-80 s del 1.er envío; F5 en medio = reconocidos solos.
 
-1. **720p «Tamaño original»** (26-11, pisa 1080p): sale al instante (la 1080p reescala ~45-60 s por clip y frenaba el
-   envío siguiente). Nunca 4K (el renglón «4K Reescalado · 50 créditos»).
-2. **Desde la GRILLA, sin abrir el editor**: tarjeta → «Más opciones» → «Descargar» → renglón que contiene «720p».
+1. **1080p** (Leandro 29-11 ~03:00, ESTÁNDAR; pisa el 720p del 26-11): Flow la reescala ~45-60 s por clip, por eso la
+   bajada corre en paralelo y no frena el envío. Submenú confirmado en vivo 29-11 ([role=menuitem]): «270p GIF animado» ·
+   «720p Tamaño original» · **«1080p Reescalado»** (Veo Lite = sin costo) · «4K Reescalado · 50 créditos». Se elige el
+   renglón que EMPIEZA con «1080p»; nunca 4K (también dice «Reescalado»). Costo ≠ 0 en la 1080p de un Veo → aviso.
+2. **Desde la GRILLA, sin abrir el editor**: tarjeta → «Más opciones» → «Descargar» → renglón que empieza con «1080p».
    Medido 28-11: 11 clips en ~1,5-2 min de un solo script.
 3. **El archivo baja ya con el ID** (`<id>.mp4`), nunca con el título de Flow (`Woman_holding_bottle_79a41ddc.mp4`).
    Renombrar por ORDEN de llegada falló (H80: «el renombrado quedó corrido un lugar»); por título, los títulos se
@@ -73,17 +78,20 @@ volverlo default). Lo que rige si nadie dice otra cosa:
 
 | qué | estándar | de dónde |
 |---|---|---|
-| tanda de video | **4 prompts DISTINTOS por minuto**, lanzados juntos (medido 29-11: 2 tandas de 4 = 8 clips en 2,5 min ≈ 3,2 clips/min, 0 errores); tope 8 en vuelo | Leandro 29-11 «que ese sea el estándar» (pisa el 3) |
+| tanda de video | **4 prompts DISTINTOS por minuto**, lanzados juntos (medido 29-11: 2 tandas de 4 = 8 clips en 2,5 min ≈ 3,2 clips/min, 0 errores); ⛔ la siguiente sale apenas la anterior terminó de GENERARSE (la bajada corre en paralelo) | Leandro 29-11 «que ese sea el estándar» (pisa el 3) · 29-11 ~03:00 |
 | tanda de imagen | 3 prompts por minuto, aparte de los videos | Leandro 29-11 |
-| b-roll | **4 s · Veo 3.1 Lite [Lower Priority] · ×1** | 27-11 · 26-11 «x1, no x2» |
+| copias | Veo 3.1 Lite LP (0 créditos): **b-roll ×2 · a-roll ×3** · modelo que COBRA (Omni…): **×1** | Leandro 29-11 (el «x1, no x2» de VIDAL 26-11 fue momentáneo) |
+| b-roll | **4 s · Veo 3.1 Lite [Lower Priority] · ×2** | 27-11 · 29-11 |
+| modelo de imagen | **Nano Banana 2.1 · «Nivel de pensamiento: Medio»** («Profundidad equilibrada», 0 créditos; radios «Bajo · Medio · Alto», default Alto; sólo aparece con 2.1 — confirmado en vivo 29-11) | Leandro 29-11 (pisa Nano Banana Pro) |
 | b-roll que salió mal | se rehace con la corrección de Leandro; en **Omni** si hay créditos (si no, Lite) | Leandro 29-11 |
-| a-roll | Veo 3.1 Lite, **Ingredientes** (nunca Fotogramas), 8 s; avatar de `Downloads/AVATARS` | 15-11 · 23-11 |
+| a-roll | Veo 3.1 Lite, **Ingredientes** (nunca Fotogramas), 8 s, ×3; avatar de `Downloads/AVATARS` | 15-11 · 23-11 · 29-11 |
 | formato | 9:16 | — |
-| bajada | 720p «Tamaño original», archivo ya con su ID, apenas termina | 26-11 · 29-11 |
+| bajada | **1080p** («1080p Reescalado»; nunca 4K), archivo ya con su ID, apenas termina, en paralelo al envío | 29-11 ~03:00 (pisa 720p 26-11) |
 | referencias | mención `@[nombre exacto]`, nunca el «+» ni el nombre entre «…» | 26-11 |
 | imagen | Claude elige la candidata, siempre, sin esperar a Leandro | 28-11 |
 | prompt de b-roll | cámara DECLARADA (static / handheld) · «Soft room ambience, no dialogue» · «no subtitles, no captions, no text» · sin música de fondo · un plano y una acción | 24-11 · 28-11 |
 | persona real (réplica) | sílabas por clip según SU cadencia medida, clip lleno de habla, tono tranquilo | 28-11 |
-| tiempos | ninguna acción en Flow > 5 min; mientras baja, se sigue generando | 25-11 · 24-11 |
+| tiempos | ninguna acción en Flow > 5 min; mientras baja (1080p), se sigue generando; la tanda nueva espera sólo a que la anterior termine de GENERARSE | 25-11 · 29-11 |
 | avisos | «actividad inusual» en una tarjeta = reintentar y seguir; freno sólo desafío/captcha/costo ≠ 0 | 28-11 |
-| quién genera | UNA sola sesión/agente por proyecto de Flow | 24-11 |
+| quién genera | Claude genera TODO (a-roll y b-roll), por cualquiera de las dos vías (Claude in Chrome/`flow_rapido` o Cola Flow); si agiliza, PROPONE «vos hacés el a-roll y yo sigo con el resto» (momentáneo, por proyecto). UNA sola sesión por proyecto de Flow | 24-11 · 29-11 |
+| órdenes | atada a un proyecto/momento («este video», «esta vez», H80) = MOMENTÁNEA; sólo «siempre / estándar / de ahora en adelante» = regla | 29-11 |

@@ -3931,11 +3931,21 @@
   // de otro ítem sin dlId (su descarga todavía no arrancó, o nunca arranca), la descarga de ESTE se lo llevaría: archivos
   // cruzados. Nunca hay dos pendientes a la vez: uno joven se espera a que Chrome lo tome (tope 60 s), uno de > 60 s se olvida.
   // (lente nombres) antes se olvidaba a los 20 s: Chrome lo tomaba después (28 s) y se llevaba el nombre de la descarga siguiente.
+  // (0.7.2.46, Leandro 29-11: «la bajada tiene que correr EN PARALELO»; ejemplo más cercano = flow_rapido.js bajar() + mirarBajando())
+  // la 1080p se PIDE y se SUELTA: bajar() clica la calidad, persiste {nombre,id,campo,k0,j,directo,t0,intento} en storage
+  // `bajando1080` (sobrevive F5) y sale; vigia1080() (cada vuelta, antes de plan()) la anota cuando el SW la tiene `listo`.
+  // UNA a la vez (el SW reparte un nombre por tipo): con B1080 vivo pasoBajada no ofrece otra bajada de VIDEO; envíos, elecciones e
+  // imágenes siguen. repedir = vencida → re-pedirla (mismo nombre) · a720 = vencida 2 veces → la 720p (CF.calidadBajada)
+  let B1080 = null;
+  const PENDIENTE_1080 = Symbol('pendiente-1080');
+  const leerB1080 = async () => (B1080 = (await leer('bajando1080')) || null);
+  const ponerB1080 = async (v) => { B1080 = v || null; if (v) await S.set({ bajando1080: v }); else await S.remove('bajando1080'); };
   async function despejarPendientes(nombre) {
     const t0 = Date.now();
     for (;;) {
       await gate();
-      const otros = (((await S.get(['nombres'])).nombres) || []).filter((n) => n.name !== nombre && n.dlId == null);
+      // (0.7.2.46) el nombre de la 1080p en vuelo NO se olvida (Flow tarda ~1 min en reescalarla: sin dlId todo ese rato)
+      const otros = (((await S.get(['nombres'])).nombres) || []).filter((n) => n.name !== nombre && n.dlId == null && !(B1080 && n.name === B1080.nombre));
       if (!otros.length) return;
       const viejo = Date.now() - t0 > 60e3;
       let quedan = false;
@@ -3965,10 +3975,10 @@
   // (0.7.2.26, Leandro 22-11 18:15 «1-si») la 1080p de un video OMNI que cobra EXACTAMENTE ext.descarga_1080_omni_costo_autorizado
   // (2; null/0 = apagado; 0.7.2.28 Leandro 22-11 22:5x «autorizar 3»: también una LISTA [2, 3] — Omni de 13 s cobra 3) se pide igual. Sólo ese caso: otro costo, un Veo que cobre o el 4K siguen en pausa.
   const costoDe1080 = (e) => { const m = norm(txt(e)).match(/(\d+)\s*(punto|credito)s?\b/); return m ? +m[1] : null; };
-  function calidadDescarga(d, esImagen, omni) {
+  function calidadDescarga(d, esImagen, omni, sin1080) {   // (0.7.2.46) sin1080 = la 1080p ya venció 2 veces: la 720p (CF.calidadBajada)
     let sinPref = false;
     let autorizada = '';
-    if (!esImagen && X.descarga_video_preferida_regex) {
+    if (!esImagen && X.descarga_video_preferida_regex && !sin1080) {
       const pref = rx(X.descarga_video_preferida_regex);
       const p = itemsMenu().find((e) => e !== d && pref.test(norm(txt(e))));
       if (!p) { prefVista = null; if ((X.descarga_video_sin_preferida || 'pausa') !== 'original') return null; sinPref = true; }   // pausa: → «ninguna» a los 1,5 s
@@ -4004,7 +4014,20 @@
   // guarda GLOBAL acá (`pausa.motivo === pausaBajada` → Aplazar) + el `find` de plan() dejaban toda bajada detrás de la decisión
   const BAJA_ESPERA = new Map();
   const bajaEspera = (a) => BAJA_ESPERA.get(a.item.id + ':' + a.campo) === levantadas;
-  async function bajar(o, nombre, esImagen, anotar, omni) {
+  // (0.7.2.47, IMPREVISTOS 22-11 «el submenú de la tarjeta ANTERIOR seguía abierto» → leyó «1080p · 2 créditos» en una que no cobra;
+  // con la 1080p en paralelo se abren menús más seguido) ANTES de abrir el menú de una tarjeta no queda NINGÚN menú abierto: Escape,
+  // el fondo y verificación; si sigue abierto, no se abre (calidadDescarga / submenuDe leen TODO menuitem visible = sólo el de ESA)
+  const menuAbierto = () => qsa('[role=menu]').some(vis) || itemsMenu().length > 0;
+  async function sinMenuAbierto(nombre) {
+    if (!menuAbierto()) return;
+    escape();
+    await raw(200);
+    if (menuAbierto()) await cerrarFondo();
+    if (await blando(esperar(() => !menuAbierto(), 1.5, 'que se cierre el menú que quedó abierto', 100), false)) return;
+    throw new Error('Quedó abierto un menú de otra tarjeta y no se cerró: no abro el de ' + corto(nombre) + ' (leería su calidad / costo)');
+  }
+  // (0.7.2.46) par = {id, k0, j, campo, directo, intento} (sólo bajarVideos): con él la 1080p se pide y se SUELTA (→ PENDIENTE_1080)
+  async function bajar(o, nombre, esImagen, anotar, omni, par, sin1080) {
     await despejarPendientes(nombre);
     const r0 = await bg({ type: 'nombre', name: nombre, tipo: esImagen ? 'imagen' : 'video' });
     if (!r0.ok) throw new Error('No pude preparar el nombre: ' + r0.error);
@@ -4015,6 +4038,7 @@
     let pedida = false;   // pedida y todavía sin anotar
     let guardar = false;
     try {
+      await sinMenuAbierto(nombre);   // (0.7.2.47) ningún menú de otra tarjeta abierto
       const mb = await botonMenu(o);
       if (!mb) throw new Error('La tarjeta no tiene «Más opciones»');
       pulsar(mb);
@@ -4026,7 +4050,7 @@
       let vi = [];
       const q = await esperar(async () => {
         if (await estado()) return 'directa';
-        const c = calidadDescarga(d, esImagen, omni);
+        const c = calidadDescarga(d, esImagen, omni, sin1080);
         if (c) return c;
         vi = submenuDe(d);
         if (!vi.length) { visto = 0; return null; }
@@ -4043,18 +4067,25 @@
         throw new Aplazar('descarga');
       }
       const mejorada = !!(q && q.mejorada);
+      if (mejorada && !par) throw new Error('La 1080p de ' + corto(nombre) + ' se pidió sin su ítem (bajada en paralelo): no la pido');   // (0.7.2.46) antes del clic
       if (q && q.sinPref) await log('⚠ DESCARGA: ' + corto(nombre) + ' sin 1080p: bajo «' + txt(q.el) + '» (ext.descarga_video_sin_preferida = original)');
       if (q !== 'directa') pulsar(q.el);
       pedida = true;
       const t0 = Date.now();
-      if (mejorada) await log('⏳ ' + (q.autorizada || '1080p') + ': Flow mejora la resolución de ' + corto(nombre) + ' antes de bajarlo (~1 min)');
+      if (mejorada) {
+        // (0.7.2.46) pedida y SUELTA (antes: esperar() hasta 270 s acá, ~1 min por clip sin enviar ni elegir nada): el nombre queda en
+        // el SW (guardar) y vigia1080 la anota cuando llegue (o la re-pide / baja la 720p al vencer: CF.bajada1080). Sólo videos (par)
+        await ponerB1080({ nombre, id: par.id, campo: par.campo, k0: par.k0, j: par.j, directo: par.directo || null, t0, intento: par.intento || 1, autorizada: q.autorizada || '' });
+        guardar = true;
+        await log('⏳ ' + (q.autorizada || '1080p') + ': Flow mejora la resolución de ' + corto(nombre) + (par.intento > 1 ? ' (2.º pedido)' : '') + ' — sigo con lo demás y lo anoto cuando llegue');
+        return PENDIENTE_1080;
+      }
       const fin = await esperar(async () => { const b = await estado(); return b && b.estado === 'listo' ? b : null; },
-        mejorada ? (X.timeout_descarga_mejorada_s || 270) : (X.timeout_descarga_s || 120),
-        mejorada ? 'la descarga en 1080p (Flow mejora la resolución; ¿Chrome pregunta dónde guardar?)' : 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
+        X.timeout_descarga_s || 120, 'la descarga (¿Chrome pregunta dónde guardar?)', 500);
       if (!fin.ok) throw new Error('La descarga de ' + corto(nombre) + ' falló: ' + fin.error);
       if (anotar) await anotar(fin.archivo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
       pedida = false;
-      await log('Bajado ' + corto(fin.archivo) + (mejorada ? ' (' + (q.autorizada || '1080p') + ', ' + Math.round((Date.now() - t0) / 1000) + ' s)' : ''));
+      await log('Bajado ' + corto(fin.archivo) + (sin1080 ? ' (720p: la 1080p no llegó 2 veces)' : ''));
       await avisarFuera(fin);
       await dormir(azar(T.pausa_entre_descargas_s) * 1000);
       return fin.archivo;
@@ -4075,8 +4106,10 @@
   // nueva bajaba la MISMA tarjeta otra vez como __v<k+1> (duplicado). Antes de pulsar se anota qué nombre lleva cada
   // tarjeta (prog.bajando) y el archivo se anota (anotar) ANTES de olvidar el nombre en el SW; al volver, si el SW la
   // tiene bajada (o bajando), se adopta ese archivo.
-  async function bajarUna(item, k0, o, ext, esImagen, anotar, nombreFijo) {   // (0.7.1 parte B) nombreFijo = el destino (×1)
-    const pend = k0 !== 'x' && ((await prog(item.id)).bajando || {})[k0];
+  async function bajarUna(item, k0, o, ext, esImagen, anotar, nombreFijo, par) {   // (0.7.1 parte B) nombreFijo = el destino (×1) · (0.7.2.46) par: ver bajar()
+    // (0.7.2.46) la 1080p de ESTA tarjeta venció (vigia1080): se re-pide con el MISMO nombre (nunca dos archivos) o se baja la 720p
+    const re = par && B1080 && (B1080.repedir || B1080.a720) && B1080.id === item.id && B1080.k0 === k0 ? B1080 : null;
+    const pend = !re && k0 !== 'x' && ((await prog(item.id)).bajando || {})[k0];
     if (pend) {
       // lo que el SW sabe de ese nombre: bajada en curso / lista, o entrada PENDIENTE (Chrome todavía no empezó: pasa con un
       // freno justo tras pulsar la calidad, 26-10 H1) · nada = 'no' · un pendiente de > 60 s no arrancó: se olvida y se baja de nuevo
@@ -4097,9 +4130,17 @@
         return b.archivo;
       }
     }
-    const nombre = nombreFijo || `${CF.rutaLimpia(item.ruta)}__v${await siguienteK(item)}${ext}`;   // (0.7.2.38) sin «./» (CHIARA)
-    if (k0 !== 'x') await setProg(item.id, { bajando: { ...((await prog(item.id)).bajando || {}), [k0]: nombre } });
-    return bajar(o, nombre, esImagen, anotar, esOmni(item));
+    const nombre = re ? re.nombre : (nombreFijo || `${CF.rutaLimpia(item.ruta)}__v${await siguienteK(item)}${ext}`);   // (0.7.2.38) sin «./» (CHIARA)
+    if (k0 !== 'x' && !re) await setProg(item.id, { bajando: { ...((await prog(item.id)).bajando || {}), [k0]: nombre } });
+    if (!re) return bajar(o, nombre, esImagen, anotar, esOmni(item), par ? { ...par, id: item.id, k0 } : null);
+    try {
+      const r = await bajar(o, nombre, esImagen, anotar, esOmni(item), { ...par, id: item.id, k0, intento: re.intento + 1 }, !!re.a720);
+      if (r !== PENDIENTE_1080) await ponerB1080(null);   // la 720p llegó: libre
+      return r;
+    } catch (e) {
+      if (B1080 === re) await ponerB1080(null);   // no se pudo re-pedir: no traba las demás bajadas (el ítem queda con su error / pausa)
+      throw e;
+    }
   }
   // (0.7.2.38, CHIARA 23-11) la bajada que Chrome dejó en otra carpeta (background: CF.bajadaFuera) se AVISA, no se calla
   async function avisarFuera(b) {
@@ -4215,6 +4256,20 @@
       }
     }
   }
+  // (0.7.2.45, Leandro 29-11) imagen estándar = Nano Banana 2.1 con «Nivel de pensamiento» = «Medio» (ext.calidad_imagen; el ítem
+  // puede traer calidad_imagen). MEDIDO en vivo 29-11: con Nano Banana 2.1 aparecen 3 [role=radio] «Bajo» · «Medio» · «Alto»
+  // (default Alto; aria-checked el elegido; 0 créditos); Pro y 2 Lite no lo muestran → sólo con 2.1. Se marca con ajuste() (texto
+  // exacto, en sel.ajustes.textos) y se verifica aria-checked; si no quedó, ⚠ una vez y la imagen sale igual (nunca pausa por esto)
+  let AVISO_CALIDAD = false;
+  async function calidadImagen(item, nombre) {
+    const c = (item && item.calidad_imagen) || X.calidad_imagen;
+    if (!c || !/nano banana 2\.1/.test(norm(nombre || ''))) return;
+    try { await ajuste(c); } catch (e) { /* abajo lo dice */ }
+    const r = radio(c);
+    const ok = !!r && r.getAttribute('aria-checked') === 'true';
+    await cerrarAjustes();
+    if (!ok && !AVISO_CALIDAD) { AVISO_CALIDAD = true; await log('⚠ no pude marcar «' + c + '» (Nivel de pensamiento de ' + nombre + '): la imagen sale con lo que tenga Flow'); }
+  }
   async function enviarImagen(item) {
     if (!item.prompt_imagen) throw new Salteo('sin prompt de imagen');
     enEnvio = true;
@@ -4233,6 +4288,7 @@
     const g = await conRepreparar(item, async () => {
       try { await prepararModo('Imagen', ajustes, nombre); }
       catch (e) { if (e && e.noOfrece && norm(e.noOfrece) === norm(nombre)) await modeloNoOfrecido(item, nombre, e.cuales, antes); throw e; }
+      await calidadImagen(item, nombre);   // (0.7.2.45) «Medio» de Nano Banana 2.1 (Nivel de pensamiento)
       // (0.7.2.39, Leandro 26-11) la madre + los adjuntos (o el producto) como MENCIÓN «@nombre» en la caja, nunca con el «+»
       // (escribirPromptConMenciones; el camino viejo sólo de RESPALDO 🔴)
       const refs = [];
@@ -4777,35 +4833,128 @@
   // nombre final (uniquify: si ya hay uno, Chrome le suma « (1)» y registrar_bajadas avisa en vez de darlo por elegido)
   // (0.7.2.18, cola del doc) → la LISTA de nombres, uno por tarjeta: ×1 como siempre; ×N (las copias del ítem, p. ej. el a-roll ×2)
   // sólo si el destino trae «{j}» (= 1..N: `aroll/ad1-b1-{j}.mp4`, PROCEDIMIENTO §bajadas). Si no, null (a _variantes/, como antes)
+  // (0.7.2.44) + «{-j}» (b-roll ×2: la 1.ª = el principal sin sufijo) → CF.nombresCopias
   function destinoDirecto(item, lista) {
     const n = copiasDe(item);
-    if (COLA.origen !== 'cola' || lista.length !== n || !item.destino || (n > 1 && !String(item.destino).includes('{j}'))) return null;
+    if (COLA.origen !== 'cola' || lista.length !== n || !item.destino) return null;
     const m = /^downloads\/(.+)$/i.exec(String(item.destino).replace(/\\/g, '/'));
     if (!m || /(^|\/)\.\.(\/|$)|[:*?"<>|]/.test(m[1])) return null;
     const d = /\.[a-z0-9]{2,4}$/i.test(m[1]) ? m[1] : m[1] + '.mp4';
-    return lista.map((_, j) => d.split('{j}').join(String(j + 1)));
+    return CF.nombresCopias(d, n);
+  }
+  // (0.7.2.46) anota UNA variante bajada (leyendo el prog del momento: la usa también vigia1080, una vuelta después del pedido)
+  async function anotarVideo(id, k0, arch, directo) {
+    const p = await prog(id);
+    await setProg(id, { bajados: { ...(p.bajados || {}), [k0]: arch }, t_bajadas: (p.t_bajadas || []).concat(hora()), t_bajado: hora(), ...(directo ? { directo } : {}) });
+  }
+  // (0.7.2.46) la 1080p pedida y soltada: cada vuelta, ANTES de plan(), mira lo que el SW tiene en `bajadas[nombre]` (CF.bajada1080).
+  // listo → se anota (mismo log «Bajado … (1080p, N s)» que antes) y queda libre · vencida → re-pedirla una vez (pasoBajada la toma) ·
+  // vencida otra vez → la 720p con ⚠. Tras una recarga hace lo mismo con lo persistido: lo que ya llegó se anota, nunca se re-pide
+  async function vigia1080() {
+    if (!B1080) return;
+    const B = B1080;
+    if (B.repedir || B.a720) {   // espera a que pasoBajada la tome; si su ítem ya no está para bajar (otra lista, error, salteado) → libre
+      const sigue = gruposActivos().some((x) => x.item.id === B.id && x.campo === 'g_vid' && x.g.completo && !x.p.vid_bajado && !parado(x.p));
+      if (!sigue) { await ponerB1080(null); await log('· la 1080p de ' + corto(B.nombre) + ' quedó sin pedir de nuevo: su ítem ya no está para bajar'); }
+      return;
+    }
+    const b = ((await leer('bajadas')) || {})[B.nombre];
+    const d = CF.bajada1080({ t0: B.t0, intento: B.intento, bajada: b }, Date.now(), X);
+    if (d === 'esperar') return;
+    if (d === 'listo') {
+      await anotarVideo(B.id, B.k0, b.archivo, B.directo);   // anotado ANTES de olvidar el nombre (una recarga en el medio no la duplica)
+      await bg({ type: 'olvidar', name: B.nombre });
+      await ponerB1080(null);
+      await log('Bajado ' + corto(b.archivo) + ' (' + (B.autorizada || '1080p') + ', ' + Math.round((Date.now() - B.t0) / 1000) + ' s)');
+      await avisarFuera(b);
+      return;
+    }
+    const porque = b && b.estado === 'listo' && !b.ok ? 'se cortó (' + (b.error || '?') + ')' : 'no llegó en ' + (X.timeout_descarga_mejorada_s || 270) + ' s';
+    if (d === 'reintentar') {
+      await log('⚠ 1080p de ' + corto(B.nombre) + ' ' + porque + ': la pido una vez más (mismo nombre)');
+      await ponerB1080({ ...B, repedir: true });
+      return;
+    }
+    await log('⚠ 1080p de ' + corto(B.nombre) + ' ' + porque + ' otra vez: la bajo en 720p');
+    await ponerB1080({ ...B, a720: true });
+  }
+  // (0.7.2.47) la 1080p que vigia1080 manda re-pedir (o bajar en 720p) y su tarjeta ya NO está dibujada (la grilla de Flow es
+  // virtual, ~7 tarjetas; IMPREVISTOS 22/23-11): antes tarjetasDe tiraba «No veo las tarjetas» → el ítem en ERROR, o (con otras
+  // copias a la vista) se cerraba «hecho» SIN esa copia. Ahora: la búsqueda ACOTADA de siempre (desdeAbajo: buscar_abajo_pasos 25 /
+  // buscar_abajo_s 30, vuelve la vista; nunca por el id crudo — 23-11 02:09 recorrer la grilla = «actividad inusual») y, si no
+  // aparece, ⚠ + el ítem queda LISTO SIN BAJAR (fase vid_lista, `sin_bajar`, su ⚠ en `estado`): B1080 libre (las demás bajadas
+  // siguen), nada se regenera y se reintenta al próximo Seguir / Empezar (BAJA_ESPERA). s = B1080 (re-pedido) o una entrada de
+  // `sin_bajar` ({k0, nombre, j, directo}, el reintento). Consumidor: bajarVideos
+  async function rebajarFuera(a, s) {
+    const item = a.item;
+    let r = null;
+    let err = null;
+    const hacer = async (o) => {
+      try {
+        r = await bajarUna(item, s.k0, o, '.mp4', false, (arch) => anotarVideo(item.id, s.k0, arch, s.directo), s.directo || s.nombre, { campo: a.campo, j: s.j, directo: s.directo || null });
+        return true;
+      } catch (e) { if (e instanceof Corte || e instanceof Stop) throw e; err = e; return false; }
+    };
+    const ok = /^[mu]:/.test(s.k0 || '') && (await desdeAbajo({ key: s.k0 }, 0, null, hacer));   // «e:»/«x» = sólo esta carga: no hay qué buscar
+    if (ok && r === PENDIENTE_1080) { await setProg(item.id, { fase: 'bajando' }); return; }
+    if (ok && !err) return;   // la 720p llegó: la vuelta siguiente cierra el ítem con las demás copias
+    if (B1080 && B1080.id === item.id && B1080.k0 === s.k0) await ponerB1080(null);
+    const p = await prog(item.id);
+    const msg = '1080p de ' + corto(s.nombre) + ' SIN BAJAR: su tarjeta no aparece en la grilla (búsqueda acotada' + (err ? '; ' + String(err.message || err).slice(0, 80) : '')
+      + '). Queda LISTA EN FLOW (no se regenera): se reintenta al tocar Seguir / Empezar';
+    const sb = (p.sin_bajar || []).filter((x) => x.k0 !== s.k0).concat({ k0: s.k0, nombre: s.nombre, j: s.j, directo: s.directo || null });
+    await setProg(item.id, { fase: 'vid_lista', sin_bajar: sb, error: '⚠ ' + msg });
+    await log('⚠ ' + item.id + ': ' + msg);
+    throw new Aplazar('descarga');   // BAJA_ESPERA: sólo ÉL espera el Seguir; las demás bajadas siguen
   }
   async function bajarVideos(a) {
     const item = a.item;
-    const p = await prog(item.id);
-    const bajados = { ...(p.bajados || {}) };
-    const tb = (p.t_bajadas || []).slice();
-    const lista = tarjetasDe(a, 'bajarlas', 'bajar');
+    const re = B1080 && (B1080.repedir || B1080.a720) && B1080.id === item.id ? B1080 : null;
+    // (0.7.2.47) el reintento de lo que quedó LISTO SIN BAJAR: si la 1080p llegó tarde se anota; si no, su pedido viejo se olvida
+    // (bajarUna no espera 120 s un nombre muerto) y se busca de nuevo (a la vista: el bucle; fuera: rebajarFuera)
+    const p0 = await prog(item.id);
+    const falta = (p0.sin_bajar || []).filter((s) => s && s.k0 && !(p0.bajados || {})[s.k0]);
+    for (const s of falta) {
+      const b = ((await leer('bajadas')) || {})[s.nombre];
+      if (b && b.estado === 'listo' && b.ok) { await anotarVideo(item.id, s.k0, b.archivo, s.directo); await bg({ type: 'olvidar', name: s.nombre }); await log('Bajado ' + corto(b.archivo) + ' (la 1080p llegó tarde)'); continue; }
+      await bg({ type: 'olvidar', name: s.nombre });
+      const bj = { ...((await prog(item.id)).bajando || {}) };
+      delete bj[s.k0];
+      await setProg(item.id, { bajando: bj });
+    }
+    let lista;
+    try {
+      lista = tarjetasDe(a, 'bajarlas', 'bajar');
+    } catch (e) {
+      if (!/^No veo las tarjetas/.test(String((e && e.message) || e))) throw e;
+      if (re) return rebajarFuera(a, re);
+      const bj0 = (await prog(item.id)).bajados || {};
+      const s = falta.find((x) => !bj0[x.k0]);
+      if (s) return rebajarFuera(a, s);
+      throw e;
+    }
+    if (re && !lista.some((o) => (o.key || 'x') === re.k0)) return rebajarFuera(a, re);   // las otras copias se ven, ÉSA no
+    for (const s of falta) {
+      if (!((await prog(item.id)).bajados || {})[s.k0] && !lista.some((o) => o.key === s.k0)) return rebajarFuera(a, s);
+    }
     const directos = destinoDirecto(item, lista);   // (0.7.2.18) uno por tarjeta, en su orden
     for (const [j, o] of lista.entries()) {
       const k0 = o.key || 'x';
-      if (bajados[k0]) continue;
+      if (((await prog(item.id)).bajados || {})[k0]) continue;
       const directo = directos ? directos[j] : null;
-      await bajarUna(item, k0, o, '.mp4', false, async (arch) => {
-        bajados[k0] = arch;
-        tb.push(hora());
-        await setProg(item.id, { bajados, t_bajadas: tb, t_bajado: hora(), ...(directo ? { directo } : {}) });
-      }, directo);
+      const r = await bajarUna(item, k0, o, '.mp4', false, (arch) => anotarVideo(item.id, k0, arch, directo), directo, { campo: a.campo, j, directo });
+      if (r === PENDIENTE_1080) {   // (0.7.2.46) la 1080p se reescala en Flow: el ítem queda «bajando» y la acción termina (la corrida sigue)
+        await setProg(item.id, { fase: 'bajando' });
+        return;
+      }
     }
+    const bajados = (await prog(item.id)).bajados || {};
     const fav = lista.find(esFavorito);
     const favorito = fav ? corto(bajados[fav.key || 'x']) : null;
-    await setProg(item.id, { vid_bajado: true, favorito, estado: 'hecho', fase: 'hecho', t_fin: hora() });
-    if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: lista.map((o) => bajados[o.key || 'x']), favorito_leandro: favorito, directo: !!directos, directos });
+    // (0.7.2.47) lo que quedó «sin bajar» y ya bajó: fuera su ⚠; sus archivos también van al manifiesto (su tarjeta no estaba a la vista)
+    const fuera = (p0.sin_bajar || []).map((s) => bajados[s.k0]).filter((f) => f && !lista.some((o) => bajados[o.key || 'x'] === f));
+    await setProg(item.id, { vid_bajado: true, favorito, estado: 'hecho', fase: 'hecho', t_fin: hora(), ...((p0.sin_bajar || []).length ? { sin_bajar: null, error: null } : {}) });
+    if (COLA.origen === 'cola') await manifiestoItem(item, { variantes: lista.map((o) => bajados[o.key || 'x']).concat(fuera), favorito_leandro: favorito, directo: !!directos, directos });
     else await manifiestosCorrida(false);
     await log('Listo · ' + item.id);
     await log(CF.finTexto(item.id, await prog(item.id)));   // (27-10 v2i) ✓ TERMINÓ BIEN · <id>: 3 de 3 videos listos y bajados
@@ -6009,7 +6158,9 @@
   // 1) bajar lo terminado (asegura el resultado y libera la grilla) — también en PAUSA
   function pasoBajada() {
     const grupos = gruposActivos().filter((a) => !parado(a.p));   // (hallazgo 6) error/dudoso no vuelven solos
-    const v = grupos.find((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !bajaEspera(a));   // (0.7.2.34) el que espera SU decisión no tapa a los demás
+    // (0.7.2.46) con una 1080p en vuelo (B1080) no sale otra bajada de video: sólo su ítem, cuando hay que re-pedirla o bajar la 720p
+    const libre1080 = (a) => !B1080 || ((B1080.repedir || B1080.a720) && B1080.id === a.item.id);
+    const v = grupos.find((a) => a.campo === 'g_vid' && a.g.completo && !a.p.vid_bajado && !bajaEspera(a) && libre1080(a));   // (0.7.2.34) el que espera SU decisión no tapa a los demás
     // (0.6.1 v2q) «bajar videos» apagado (por defecto) → el ítem queda LISTO EN FLOW, sin bajar nada
     if (v) return { que: 'bajar', a: v, fn: () => (CFG.bajarVideos ? bajarVideos(v) : listoEnFlow(v)) };
     const im = grupos.find((a) => a.campo === 'g_img' && a.g.completo && a.p.elegida && a.item.tipo === 'imagen' && !Object.keys(a.p.bajados || {}).length && !a.p.en_flow && !bajaEspera(a));
@@ -6379,6 +6530,8 @@
         }
       }
       await refrescar();
+      // (0.7.2.46) recarga en plena 1080p: la retoma el vigía (lista en el SW → se anota sin re-pedir; sin vencer → espera; vencida → 1 vez más)
+      if (await leerB1080()) await log('⏳ retomo la 1080p pedida antes de recargar: ' + corto(B1080.nombre) + ' (' + B1080.id + ')');
       await reanudarRelojes(true);   // lo que vuela: ventana de tiempo nueva (no lo estuvimos mirando)
       // (revisor H10) también ATRIBUTOS, TODOS (sin lista: un aviso puede mostrarse con hidden, class, style, data-state, aria-…): el
       // debounce de 400 ms deja mirarAhora en ≤ 2,5 por segundo; si en Flow real molesta el CPU, subir ese debounce (no recortar atributos)
@@ -6410,6 +6563,12 @@
           continue;
         }
         const activos = gruposActivos().map((x) => x.item.id);
+        try {   // (0.7.2.46) la 1080p pedida y soltada: ¿llegó, venció? (nunca rompe la vuelta)
+          await vigia1080();
+        } catch (e) {
+          if (e instanceof Corte || e instanceof Stop) throw e;
+          await log('⚠ mirar la 1080p en vuelo falló (' + String((e && e.message) || e).slice(0, 120) + '): pruebo en la vuelta siguiente');
+        }
         const paso = plan();
         if (paso) {
           if (!pausa) await setRun({ activos: [...new Set(activos.concat(paso.item ? [paso.item.id] : []))], estado: 'corriendo', msg: '', cupos: null });
@@ -6484,7 +6643,7 @@
         // (0.7.2 T5) un cupo que espera SIEMPRE tiene algo nuestro en vuelo (cupoTraba cuenta sólo lo que vuela): nunca llega acá solo
         // (0.7.2 T2) un reintento del fallo pasajero esperando su hora también es trabajo que queda
         const reint = ITEMS.filter((x) => esperaReintento(PROG[x.id]));
-        if (!vuelo.length && !quedan.length && !dudosos.length && !reint.length && !((pausa || rotar || bloqVivo() || enLimiteAca() || retenerOculta() || RITMO.hasta > Date.now()) && pendientes)) break;   // (0.7.1) + rotar · (0.7.2 T3) + el bloqueo y la cuenta «en límite» · (0.7.2.14 A) + la pestaña oculta
+        if (!B1080 && !vuelo.length && !quedan.length && !dudosos.length && !reint.length && !((pausa || rotar || bloqVivo() || enLimiteAca() || retenerOculta() || RITMO.hasta > Date.now()) && pendientes)) break;   // (0.7.1) + rotar · (0.7.2 T3) + el bloqueo y la cuenta «en límite» · (0.7.2.14 A) + la pestaña oculta
         if (pausa) { await recordar(); await dormir(1000 * Math.max(1, Math.min(5, T.poll_s || 5))); continue; }
         // (v2k) orden de lo que se dice: dudoso > elección de Leandro > bloqueo > cupos > reintentos (el bloqueo se suma al final)
         const limTxt = bloqTxt();   // (0.7.2 T3) la máquina BLOQUEO
@@ -6625,14 +6784,18 @@
     const t = tipoK(tipo);
     if (RMIN()) TANDA[t] = CF.tandaAnotar(TANDA[t], Date.now(), RMIN(), t);
   }
-  // null = sale · {tanda: true} = espera el minuto o el tope de videos en vuelo
+  // (0.7.2.45, Leandro 29-11, 2.º cambio: la tanda siguiente sale apenas la anterior TERMINA DE GENERARSE; la bajada 1080p va en
+  // paralelo) los envíos de ESE tipo todavía GENERÁNDOSE (en gruposActivos y sin g.completo); los parados (error / dudoso, esperan
+  // la mano de Leandro) no traban la tanda siguiente
+  const sinGenerar = (t) => gruposActivos().filter((a) => (a.campo === 'g_vid' ? 'video' : 'imagen') === t && !parado(a.p) && !a.g.completo).length;
+  // null = sale · {tanda: true} = espera el minuto, la bajada de la tanda anterior o el tope de videos en vuelo
   function tandaTraba(tipo, copias) {
     const r = RMIN();
     if (!r) return null;
     const t = tipoK(tipo);
     const vuelo = t === 'video' ? sumaCurso(enCursoLista(false)).video : 0;
-    const d = CF.ritmoMinuto(r, TANDA[t], Date.now(), vuelo, copias, t);
-    return d.sale ? null : { tanda: true, espera_ms: d.espera_ms, vuelo: !!d.vuelo };
+    const d = CF.ritmoMinuto(r, TANDA[t], Date.now(), vuelo, copias, t, sinGenerar(t));
+    return d.sale ? null : { tanda: true, espera_ms: d.espera_ms, vuelo: !!d.vuelo, generacion: !!d.generacion };
   }
   // null = sale · {ritmo: true} = espera (videos nuestros en curso de ESTA cuenta) · si toca la pausa, la arranca acá y lo anota
   function ritmoTraba(it) {

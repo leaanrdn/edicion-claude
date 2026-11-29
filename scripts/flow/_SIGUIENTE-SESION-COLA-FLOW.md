@@ -1,5 +1,10 @@
 # Cola Flow · qué hacer la próxima sesión (13-11 03:3x)
 
+> ⛔⛔ **VIEJO (13-11). Manda `scripts/flow/FLOW-RAPIDO.md` (29-11)**: «actividad inusual» en una tarjeta = reintentar y
+> seguir (freno sólo desafío/captcha/costo ≠ 0) · Lite LP gratis: b-roll 4 s ×2, a-roll ×3; modelo que cobra ×1 ·
+> imagen Nano Banana 2.1 «Medio» · 4 videos + 3 imágenes por minuto, la tanda siguiente apenas la anterior terminó de
+> GENERARSE · bajada 1080p en paralelo (nunca 4K).
+
 Plan aprobado: `C:\Users\user\.claude\plans\drifting-exploring-seal.md` · memoria `cola-flow-vuelve`.
 Paso 0 ✅ (imágenes + video LP a 0 créditos, 0 avisos) · **Paso 1 A ✅ en el árbol vivo** · Paso 1 B+C+D ⏳ · Paso 2 ⏳.
 Hasta que el piloto ande, Flow se genera con **Claude in Chrome** (Brave «Browser 1», leaaroldan, «Mentra Labs»).

@@ -141,9 +141,11 @@
     if (vivas.length !== vp.length) await S.set({ ventanasPropias: vivas });
     return vivas.sort((a, b) => (b.t || 0) - (a.t || 0)).map((x) => x.id);
   }
+  // (29-11, Leandro «ventana ÚNICA de Cola Flow») UNA sola propia anotada: la nueva reemplaza a las de antes (que quedan como
+  // cualquier otra ventana: no se cierran ni se tocan; el puente suelta la que tenía fija). Antes eran hasta 10 y con `abrir` + una
+  // mudanza quedaban dos «propias»: la del abrir flotando a la derecha y la de la corrida.
   async function anotarPropia(id) {
-    const { ventanasPropias: vp } = await S.get('ventanasPropias');
-    await S.set({ ventanasPropias: [...(Array.isArray(vp) ? vp : []).filter((x) => x && x.id !== id), { id, t: Date.now() }].slice(-10) });
+    await S.set({ ventanasPropias: [{ id, t: Date.now() }] });
   }
   // dónde nace: el lugar que calcula el puente (ventana_flow.objetivo, DIP con los bordes invisibles; /api/pendientes →
   // `ventanaObjetivo`). Con --ventana-fija no o sin dato: donde Chrome quiera ({}). state 'normal' sí se combina con bounds
@@ -152,18 +154,30 @@
     if ((cfg || {}).ventanaFija === false || !o || ![o.left, o.top, o.width, o.height].every(Number.isFinite) || o.width < 300 || o.height < 300) return {};
     return { left: o.left, top: o.top, width: o.width, height: o.height };
   }
-  // la pestaña de la corrida a una ventana PROPIA (Empezar / Seguir): si ya está sola en una propia, nada. Si no, SÓLO con nada en
-  // vuelo: chrome.windows.create({tabId}) la MUDA (mismo id, sin recargar; la ventana vieja queda con lo suyo, Chrome activa otra
-  // pestaña ahí), sin foco. Devuelve null (lista) o el motivo por el que no la mudó (va al registro)
+  // la pestaña de la corrida a LA ventana PROPIA (Empezar / Seguir): si ya está sola en la propia, nada. Si no, salvo clics en curso
+  // o una subida (CF.noMudar, 29-11: mudar no recarga; antes pedía «nada en vuelo» como recargar y tras una pausa nunca mudaba):
+  //  · hay una propia viva con SÓLO pestañas de Flow (las abrió `abrir`) → la de la corrida ENTRA ahí (tabs.move, mismo id, sin
+  //    recargar) y esas otras se cierran (son de Cola Flow; nunca una de Leandro): una sola ventana, la de siempre.
+  //  · si no, chrome.windows.create({tabId}) la MUDA a una nueva (sin foco, en el lugar del puente); la ventana vieja queda con lo suyo.
+  // Devuelve null (lista) o el motivo por el que no la mudó (va al registro)
   async function aPropia(tabId) {
     if (!hayVentanas()) return null;
     const t = await chrome.tabs.get(tabId).catch(() => null);
     if (!t || !ES_FLOW(t.url)) return null;
-    if ((await propias()).includes(t.windowId) && (await chrome.tabs.query({ windowId: t.windowId })).length === 1) return null;
-    const m = [...(await ocupadoAhora())];
-    const { run } = await S.get('run');
-    if (run && CF.corriendo(run) && !m.length) m.push('la corrida está ' + run.estado);
+    const pv = await propias();
+    if (pv.includes(t.windowId) && (await chrome.tabs.query({ windowId: t.windowId })).length === 1) return null;
+    const m = CF.noMudar(await S.get(CF.CLAVES_OCUPADO));
     if (m.length) return 'no mudé ' + nombre(t) + ' a una ventana propia: hay algo en vuelo — ' + [...new Set(m)].join(' · ').slice(0, 300);
+    for (const wid of pv) {
+      if (wid === t.windowId) continue;
+      const otras = await chrome.tabs.query({ windowId: wid });
+      if (!otras.length || !otras.every((x) => ES_FLOW(x.url))) continue;
+      await chrome.tabs.move(t.id, { windowId: wid, index: -1 });
+      for (const x of otras) await chrome.tabs.remove(x.id).catch(() => {});
+      await anotarPropia(wid);
+      await registrar('Mudé ' + nombre(t) + ' a la ventana propia (' + wid + ') y cerré ' + (otras.length === 1 ? 'su otra pestaña de Flow ' + otras[0].id : 'sus otras ' + otras.length + ' pestañas de Flow') + ' (abiertas por Cola Flow) (Claude)');
+      return null;
+    }
     const w = await chrome.windows.create({ tabId: t.id, focused: false, type: 'normal', state: 'normal', ...(await limites()) });
     await anotarPropia(w.id);
     await registrar('Mudé ' + nombre(t) + ' a una ventana propia (' + w.id + ') (Claude)');

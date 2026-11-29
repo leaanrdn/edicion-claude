@@ -17,6 +17,7 @@ Formato de la cola (lista JSON): {id, tipo: video|imagen, prompt, menciones: [no
 inicio: <nombre imagen de inicio>, destino: <carpeta|archivo>, dur: "4 s"|"6 s"|"8 s", bajar}. Test: scripts/verificar/test_flow_rapido.py
 """
 import argparse
+import filecmp
 import functools
 import http.server
 import json
@@ -205,6 +206,42 @@ def mover_una_vez(items, cola_dir, desc, hechos, bitacora, probe=ffprobe, espera
     return movidos
 
 
+COLA_S = 15   # (IMPREVISTOS 29-11) el vigía sigue 15 s tras el último movido: Flow a veces baja el último clip 2 veces
+
+
+def apartar_duplicados(items, cola_dir, desc, bitacora, espera_estable=0.6, avisados=None):
+    """Copias que Flow bajó DE MÁS de un id ya movido (IMPREVISTOS 29-11: t4-v8 bajó 2 veces, idéntico, 2 s después): idéntica byte
+    a byte a la movida → `<cola>/_flow_rapido/_duplicados/` (nunca se borra); distinta → queda en Downloads y se avisa una vez.
+    → ids con alguna copia apartada en esta pasada."""
+    movido = {}
+    if bitacora.exists():
+        for ln in bitacora.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(ln)
+                movido[r["id"]] = Path(r["a"])
+            except Exception:
+                pass
+    out = []
+    for it in items:
+        a = movido.get(it["id"])
+        if not a or not a.is_file():
+            continue
+        for p in candidatos(desc, it["id"]):
+            if not estable(p, espera_estable):
+                continue
+            if p.stat().st_size == a.stat().st_size and filecmp.cmp(p, a, shallow=False):
+                d = libre(cola_dir / "_flow_rapido" / "_duplicados" / p.name)
+                d.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(p, d)
+                if it["id"] not in out:
+                    out.append(it["id"])
+                print(f"{datetime.now():%H:%M:%S} ⧉ {it['id']}: copia idéntica de más → {d}", flush=True)
+            elif avisados is not None and p.name not in avisados:
+                avisados.add(p.name)
+                print(f"⚠ {p.name}: otro archivo de {it['id']} (ya movido) y NO es idéntico: queda en Downloads, miralo", flush=True)
+    return out
+
+
 def ya_hechos(bitacora):
     h = set()
     if bitacora.exists():
@@ -225,11 +262,13 @@ def mover(a):
     ult = time.time()
     falta = [i["id"] for i in items if i["id"] not in hechos]
     print(f"vigía: {len(falta)} por bajar de {len(items)} · Downloads = {desc} · tope {a.tope} s sin novedades", flush=True)
+    avisados, cola_s = set(), getattr(a, "cola_s", COLA_S)
     while True:
         if mover_una_vez(items, cola.parent, desc, hechos, bit):
             ult = time.time()
+        apartar_duplicados(items, cola.parent, desc, bit, avisados=avisados)
         falta = [i["id"] for i in items if i["id"] not in hechos]
-        if not falta:
+        if not falta and time.time() - ult >= cola_s:   # sigue cola_s tras el último: la bajada doble llega ~2 s después
             print("✓ todos bajados y movidos")
             return 0
         if time.time() - ult > a.tope:
@@ -273,6 +312,7 @@ def main():
     m.add_argument("cola")
     m.add_argument("--descargas", default=str(DESCARGAS))
     m.add_argument("--tope", type=int, default=300)
+    m.add_argument("--cola-s", type=int, default=COLA_S, help="segundos que sigue mirando tras el último (copias de más)")
     r = sub.add_parser("ritmo")
     r.add_argument("cola")
     a = ap.parse_args()

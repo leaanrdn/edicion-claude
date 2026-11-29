@@ -69,7 +69,7 @@ for T, docs in DOCS.items():
                            capture_output=True, text=True, encoding="utf-8").stdout.splitlines()
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        V.main([T, *sum((["--doc", str(d)] for d in docs), []), "--estado"])
+        V.main([T, *sum((["--doc", str(d)] for d in docs), []), "--estado", "--copias-10-11"])   # tandas de antes del 29-11
     nuevo = out.getvalue().splitlines()
     sacar = (lambda ls: [x for x in ls if not x.startswith("ad4:")]) if T == "H73" else (lambda ls: ls)
     chk(f"{T}: --estado sobre las bajadas reales = la copia vieja", bool(viejo) and sacar(viejo) == sacar(nuevo),
@@ -77,11 +77,17 @@ for T, docs in DOCS.items():
 
 # 3. reglas, sobre una tanda falsa
 H74 = DL / "MENTRA-H74-PRODUCCION.md"
-esp = V.esperado("H74", [H74], {"ad1"})
+esp = V.esperado("H74", [H74], {"ad1"}, lite=V.COPIAS_10_11)   # H74 = tanda de antes del 29-11
 chk("H74: ×1 en ad1 (pizarra), ×2 en el resto",
     set(esp[1]["aroll"].values()) == {1} and all(set(p["aroll"].values()) <= {2} for n, p in esp.items() if n != 1),
     f"({ {n: (len(p['aroll']), len(p['broll'])) for n, p in esp.items()} })")
-chk("H74 c2: los clips mudos cuentan como b-roll (B1-B3)", esp[2] == {"aroll": {}, "broll": [1, 2, 3], "fija": []}, f"({esp[2]})")
+chk("H74 c2: los clips mudos cuentan como b-roll (B1-B3)",
+    esp[2] == {"aroll": {}, "broll": [1, 2, 3], "broll_copias": 1, "fija": []}, f"({esp[2]})")
+# 29-11: estándar nuevo (sin --copias-10-11) = Lite a-roll ×3 · b-roll ×2 · el que cobra (x1) ×1
+e29 = V.esperado("H74", [H74], {"ad1"})
+chk("29-11: Lite a-roll ×3 · b-roll ×2 · cobra ×1",
+    set(e29[1]["aroll"].values()) == {1} and all(set(p["aroll"].values()) <= {3} for n, p in e29.items() if n != 1)
+    and all(p["broll_copias"] == 2 for p in e29.values()), f"({ {n: p['broll_copias'] for n, p in e29.items()} })")
 
 # 13-11 (H76): b-roll IMAGEN FIJA («Veo: — IMAGEN fija, no se anima») = imagen que se baja como `ad<N>-B<K>.jpg`
 H76 = DL / "MENTRA-H76-PRODUCCION.md"

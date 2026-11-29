@@ -1,5 +1,6 @@
-// flow_rapido.js — generar en Google Flow con Claude in Chrome a RITMO (29-11, Leandro): cada minuto 1 tanda de ≤3 videos
-// lanzada, generada y BAJADA + aparte 1 tanda de ≤3 imágenes. Especificación: scripts/flow/FLOW-RAPIDO.md (52 sesiones).
+// flow_rapido.js — generar en Google Flow con Claude in Chrome a RITMO (29-11, Leandro): cada minuto 1 tanda de ≤4 videos
+// lanzada, generada y BAJADA + aparte 1 tanda de ≤3 imágenes; la tanda siguiente sale recién con la anterior BAJADA (29-11 ~02:00).
+// Especificación: scripts/flow/FLOW-RAPIDO.md (52 sesiones).
 //
 // Se inyecta en la pestaña de Flow con UNA llamada de javascript_tool (servido por `flow_rapido.py servir`):
 //   for (const f of ['extension-v2/comun.js','flow_rapido.js']) eval(await (await fetch('http://127.0.0.1:8767/'+f)).text());
@@ -26,18 +27,23 @@
     tanda: 3,                 // prompts por tanda (imagen; y video si no hay tanda_video)
     tanda_video: 4,           // 29-11 Leandro «que ese sea el estándar»: 4 videos DISTINTOS por minuto (medido 3,2 clips/min)
     ventana_ms: 60000,        // una tanda por tipo cada 60 s
-    tope_videos_vuelo: 8,     // 2 tandas de video superpuestas
-    tope_imagenes_vuelo: 6,
+    // (29-11 ~02:00 Leandro, pisa «2 tandas superpuestas / 8 en vuelo»): la tanda siguiente sale recién con la anterior BAJADA
+    // (imagen sin bajar: terminada en Flow) → L.puedeEnviar; sin tope de vuelo propio (en vuelo ≤ la tanda)
     perdida_ms: 5 * 60000,    // tarjeta sin terminar a los 5 min (99 % trabado) = perdida → se reenvía
     sin_tarjeta_ms: 45000,    // envío que no mostró tarjeta en 45 s = no salió → se reenvía
     confirmar_ms: 5000,       // armar() espera hasta 5 s que el envío anterior muestre su tarjeta
     entre_bajadas_ms: 2000,
-    bajada_espera_ms: 30000,  // el <a download> tiene que llegar en 30 s
+    bajada_espera_ms: 30000,  // el <a download> de una IMAGEN tiene que llegar en 30 s
+    bajada_1080_espera_ms: 270000,   // la 1080p: Flow reescala antes de bajar (~42-60 s medido 22-11; Cola Flow timeout_descarga_mejorada_s)
+    sin_tarjeta_bajar: 5,     // (29-11 tarde) «listo» cuya tarjeta no está dibujada 5 ticks seguidos (~15 s, la grilla arriba cada
+                              // tick) → SIN BAJAR (queda en Flow; FR.rebajar). Nunca se recorre la grilla (23-11 02:09 = inusual)
     reintentos: 1,            // inusual / audio / genérico: UNA vez y si vuelve, ERROR
     reenvios: 2,              // perdida / no salió: hasta 2 reenvíos
     tick_ms: 3000,
     modelo_video: 'Veo 3.1 - Lite [Lower Priority]',   // el ÚNICO de 0 créditos (Cola Flow CF.MODELO_VIDEO)
-    modelo_imagen: 'Nano Banana Pro',
+    modelo_imagen: 'Nano Banana 2.1',   // 29-11 Leandro: ESTÁNDAR de imagen (pisa Nano Banana Pro); cambia si él lo dice
+    calidad_imagen: 'Medio',            // 29-11: «medium» = «Nivel de pensamiento» «Medio» de Nano Banana 2.1 (MEDIDO en vivo: radios
+                                        // «Bajo» · «Medio» · «Alto», default Alto; Pro y 2 Lite no lo tienen) → calidad() en ajustar
   };
 
   L.norm = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
@@ -63,6 +69,7 @@
       inicio: o.inicio ? String(o.inicio) : null, destino: o.destino || null,
       dur: tipo === 'video' ? (String(o.dur || '8').replace(/\s*s$/, '') + ' s') : null,
       modelo: o.modelo || (tipo === 'video' ? L.CFG.modelo_video : L.CFG.modelo_imagen),
+      calidad: tipo === 'imagen' ? (o.calidad || L.CFG.calidad_imagen || null) : null,
       bajar: tipo === 'video' ? o.bajar !== false : o.bajar === true,
       st: 'pendiente', intentos: 0, reenvios: 0, hist: [],
     };
@@ -75,21 +82,79 @@
   L.EN_VUELO = ['armado', 'enviado', 'generando', 'reintento'];
   L.enVuelo = (st, tipo) => st.cola.filter((i) => i.tipo === tipo && L.EN_VUELO.includes(i.st)).length;
 
-  // CADENCIA: ¿sale otro envío de este tipo ahora? ≤ tanda en los últimos 60 s y, en video, ≤ 6 en vuelo
+  // TANDA (29-11, 2.º cambio de Leandro: la tanda siguiente sale apenas la anterior TERMINA DE GENERARSE; la bajada 1080p corre en
+  // paralelo; pisa el «esperar la bajada» de ~02:00): st.tandas[tipo] = {t0, ids} la tanda en curso de cada tipo. Se llena hasta
+  // tanda_video/tanda envíos dentro de ventana_ms desde el 1.º; la siguiente sale con la ventana vencida Y cada ítem de la anterior
+  // GENERADO (listo / bajado / hecho; error / salteado / dudoso no traban: esperan la mano de Claude). Se anota al ARMAR.
+  L.TERMINADO = ['listo', 'bajado', 'hecho', 'error', 'salteado', 'dudoso', 'sin_bajar'];
+  L.tamTanda = (tipo, cfg) => (tipo === 'video' && cfg.tanda_video ? cfg.tanda_video : cfg.tanda);
+  const abierta = (t, tipo, ahora, cfg) => !!t && t.ids.length < L.tamTanda(tipo, cfg) && ahora - t.t0 < cfg.ventana_ms;
+  L.anotarEnTanda = (st, it, ahora, cfg) => {
+    cfg = cfg || L.CFG;
+    st.tandas = st.tandas || {};
+    const t = st.tandas[it.tipo];
+    if (t && t.ids.includes(it.id)) return t;   // reenvío: ya es de esta tanda
+    if (abierta(t, it.tipo, ahora, cfg)) { t.ids.push(it.id); return t; }
+    st.tandas[it.tipo] = { t0: ahora, ids: [it.id] };
+    return st.tandas[it.tipo];
+  };
+  // CADENCIA: ¿sale otro envío de este tipo ahora? → {sale, item} | {sale: false, motivo[, espera]}
   L.puedeEnviar = (st, tipo, ahora, cfg) => {
     cfg = cfg || L.CFG;
     if (st.freno) return { sale: false, motivo: 'FRENO: ' + st.freno };
-    const env = (st.envios || []).filter((e) => e.tipo === tipo && ahora - e.t < cfg.ventana_ms);
-    const tanda = tipo === 'video' && cfg.tanda_video ? cfg.tanda_video : cfg.tanda;
-    if (env.length >= tanda) {
-      const espera = Math.ceil((cfg.ventana_ms - (ahora - Math.min(...env.map((e) => e.t)))) / 1000);
-      return { sale: false, motivo: 'tanda de ' + tipo + ' completa, la próxima en ' + espera + ' s', espera };
-    }
-    const tope = tipo === 'video' ? cfg.tope_videos_vuelo : cfg.tope_imagenes_vuelo;
-    if (L.enVuelo(st, tipo) >= tope) return { sale: false, motivo: tope + ' ' + tipo + 's en vuelo (tope)' };
+    const t = (st.tandas || {})[tipo];
+    // el reenvío (perdida / sin tarjeta / reintentar) de un ítem de la tanda en curso: sale ya, ocupa su propio lugar
+    const re = t && st.cola.find((i) => i.tipo === tipo && i.st === 'pendiente' && t.ids.includes(i.id));
+    if (re) return { sale: true, item: re };
     const sig = st.cola.find((i) => i.tipo === tipo && i.st === 'pendiente');
     if (!sig) return { sale: false, motivo: 'no quedan ' + tipo + 's pendientes' };
+    if (!t || abierta(t, tipo, ahora, cfg)) return { sale: true, item: sig };
+    if (ahora - t.t0 < cfg.ventana_ms) {
+      const espera = Math.ceil((cfg.ventana_ms - (ahora - t.t0)) / 1000);
+      return { sale: false, motivo: 'tanda de ' + tipo + ' completa, la próxima en ' + espera + ' s', espera };
+    }
+    const falta = t.ids.filter((id) => { const i = st.cola.find((x) => x.id === id); return i && !L.TERMINADO.includes(i.st); });
+    if (falta.length) return { sale: false, motivo: 'tanda anterior de ' + tipo + ' sin terminar de generar: ' + falta.join(', ') };
     return { sale: true, item: sig };
+  };
+
+  // RENGLÓN DE BAJADA (29-11, Leandro: BAJADA ESTÁNDAR = 1080p, nunca 4K; pisa la 720p del 26-11) entre los textos del submenú
+  // «Descargar» → {i} | {error[, costo]}. VIDEO = el renglón que EMPIEZA con «1080p» (es «1080p Resolución mejorada», es-419 «1080p
+  // Reescalado»; el 4K también dice «Reescalado» y cobra: nunca). Si la 1080p muestra un costo ≠ 0 → no se baja (aviso). IMAGEN =
+  // «Tamaño original» o 1K, nunca lo que cobra.
+  L.renglonBajada = (textos, tipo) => {
+    const ts = (textos || []).map((t) => String(t || '').replace(/\s+/g, ' ').trim());
+    const costo = (t) => { const m = t.match(/(\d+)\s*(cr[ée]ditos?|puntos?)/i); return m ? Number(m[1]) : 0; };
+    if (tipo === 'video') {
+      const i = ts.findIndex((t) => /^1080p\b/i.test(t));
+      if (i < 0) return { error: 'sin el renglón 1080p (' + ts.map((t) => t.slice(0, 20)).join('/') + ')' };
+      if (costo(ts[i])) return { error: 'la 1080p cobra («' + ts[i] + '»): no la bajo', costo: costo(ts[i]) };
+      return { i };
+    }
+    let i = ts.findIndex((t) => /tama[nñ]o original/i.test(t) && !costo(t));
+    if (i < 0) i = ts.findIndex((t) => /\b1K\b/.test(t) && !costo(t));
+    return i < 0 ? { error: 'sin el renglón tamaño original/1K (' + ts.map((t) => t.slice(0, 20)).join('/') + ')' } : { i };
+  };
+
+  // QUÉ SE BAJA AHORA (29-11 tarde; IMPREVISTOS 22/23-11: la grilla es virtual, ~7 tarjetas dibujadas) entre los «listo», con
+  // tiene(it) = ¿su tarjeta está dibujada? → el 1.º CON tarjeta (uno sin tarjeta ya no frena a los demás: antes `find` tomaba el
+  // 1.º «listo» y, sin su nodo, cortaba las bajadas del tick) · cada «listo» sin tarjeta suma it.sin_tarjeta (con tarjeta vuelve
+  // a 0) y a los cfg.sin_tarjeta_bajar → st 'sin_bajar' (⚠; queda en Flow, FR.rebajar lo reintenta; nunca se regenera). Llamar
+  // UNA vez por tick (cuenta ticks). → {item | null, sinBajar: [ids que pasaron a sin_bajar]}
+  L.elegirBajada = (cola, tiene, cfg) => {
+    cfg = cfg || L.CFG;
+    let elegido = null;
+    const sinBajar = [];
+    for (const it of cola.filter((i) => i.st === 'listo')) {
+      if (tiene(it)) { it.sin_tarjeta = 0; if (!elegido) elegido = it; continue; }
+      it.sin_tarjeta = (it.sin_tarjeta || 0) + 1;
+      if (it.sin_tarjeta >= cfg.sin_tarjeta_bajar) {
+        it.st = 'sin_bajar';
+        it.error = 'su tarjeta no está dibujada en la grilla: queda en Flow SIN BAJAR (FR.rebajar)';
+        sinBajar.push(it.id);
+      }
+    }
+    return { item: elegido, sinBajar };
   };
 
   // ATRIBUCIÓN: la tarjeta de un envío = una que NO estaba en la foto de antes, sin dueño, cuyo texto trae la huella del prompt.
@@ -149,7 +214,8 @@
     const pi = L.puedeEnviar(st, 'imagen', ahora);
     return [st.freno ? '⛔ FRENO ' + st.freno + ' ·' : '',
       'env ' + c((i) => !!i.t_envio) + '/' + st.cola.length, 'gen ' + c((i) => L.EN_VUELO.includes(i.st)),
-      'listo ' + n('listo'), 'bajados ' + n('bajado'), 'en Flow ' + n('hecho'), 'err ' + n('error') + (err.length ? ' [' + err.join(', ') + ']' : ''),
+      'listo ' + n('listo'), 'bajados ' + n('bajado'), 'en Flow ' + n('hecho'),
+      n('sin_bajar') ? '⚠ sin bajar ' + n('sin_bajar') + ' [' + st.cola.filter((i) => i.st === 'sin_bajar').map((i) => i.id).slice(0, 4).join(', ') + '] → FR.rebajar(id)' : '', 'err ' + n('error') + (err.length ? ' [' + err.join(', ') + ']' : ''),
       'dudosos ' + n('dudoso'), 'faltan ' + falta, ritmo + ' clips/min',
       'próx: video ' + (pv.sale ? 'YA' : pv.motivo) + ' · imagen ' + (pi.sale ? 'YA' : pi.motivo)].filter(Boolean).join(' · ');
   };
@@ -228,8 +294,17 @@
   const marcado = (b) => b && b.getAttribute('aria-checked') === 'true';
   async function elegir(t) { const b = radio(t); if (!b) throw new Error('no veo «' + t + '» en los ajustes'); if (!marcado(b)) { b.click(); await S(350); } }
   let ULT_CFG = null;
+  let AVISO_CALIDAD = false;
+  // (29-11) «Nivel de pensamiento» de Nano Banana 2.1 (MEDIDO en vivo: 3 [role=radio] de texto exacto «Bajo» · «Medio» · «Alto»):
+  // se marca el pedido y se verifica aria-checked; sólo con 2.1 (Pro y 2 Lite no lo muestran). Si no queda, ⚠ una vez y sigue
+  async function calidad(c, modelo) {
+    if (!/nano banana 2\.1/i.test(modelo || '')) return;
+    const b = qsa('[role=radio]').filter(vis).find((x) => txt(x).replace(/\s+/g, ' ').trim() === c);
+    if (b && !marcado(b)) { b.click(); await S(350); }
+    if (!(b && marcado(b)) && !AVISO_CALIDAD) { AVISO_CALIDAD = true; log('⚠ no pude marcar «' + c + '» (Nivel de pensamiento de ' + modelo + '): sale con lo que tenga Flow'); }
+  }
   async function ajustar(it) {
-    const firma = [it.tipo, it.modo, it.dur, it.modelo].join('|');
+    const firma = [it.tipo, it.modo, it.dur, it.modelo, it.calidad].join('|');
     const resumen = txt(btn('Botón de configuración')).replace(/\s+/g, ' ');
     if (ULT_CFG === firma && /x1/.test(resumen)) return;   // ya puesto (el resumen lo confirma)
     await abrirAjustes();
@@ -243,6 +318,7 @@
         op.click(); await S(600);
       }
       if (it.tipo === 'video') { await elegir(it.modo); await elegir(it.dur); }
+      if (it.tipo === 'imagen' && it.calidad) await calidad(it.calidad, it.modelo);
       await elegir('9:16');
       await elegir('x1');
       await S(250);
@@ -372,6 +448,7 @@
           return 'ERROR ' + it.id + ': ' + e.message + ' (sigue con el próximo en el próximo armar)';
         }
         NODOS = new WeakSet(tarjetas());
+        L.anotarEnTanda(st, it, Date.now());   // (29-11) entra en la tanda de su tipo (un reenvío ya estaba)
         it.st = 'armado'; it.huella = L.huellaPrompt(it.prompt);
         st.armado = { id: it.id, t: Date.now(), huella: it.huella };
         guardar();
@@ -403,7 +480,11 @@
     HTMLAnchorElement.prototype.__frParche = true;
   }
   const esc = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  // (29-11 tarde, IMPREVISTOS 22-11: el submenú de la tarjeta ANTERIOR seguía abierto → leyó el costo de otra) ¿hay un menú abierto?
+  const menuAbierto = () => qsa('[role=menu], [role=menuitem]').some(vis);
   async function bajar(it, t) {
+    if (menuAbierto()) { esc(); await S(200); esc(); await S(300); }
+    if (menuAbierto()) return 'quedó abierto un menú de otra tarjeta: no abro el de ésta (leería su costo)';
     t.scrollIntoView({ block: 'center' }); await S(300);
     for (const ev of ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'mousemove']) t.dispatchEvent(new MouseEvent(ev, { bubbles: true }));
     await S(300);
@@ -414,20 +495,36 @@
     if (!d) { esc(); return 'sin «Descargar»'; }
     d.click(); await S(500);
     const ops = qsa('[role=menuitem]').filter(vis);
-    // video: SIEMPRE el renglón con «720p» (Tamaño original); NUNCA 1080p/4K (reescalan, 4K cobra) · imagen: «Tamaño original» o 1K
-    const q = it.tipo === 'video'
-      ? ops.find((x) => /720p/.test(txt(x)) && !/1080|4K|cr[eé]dito|punto/i.test(txt(x)))
-      : ops.find((x) => /tama[nñ]o original/i.test(txt(x)) && !/cr[eé]dito|punto/i.test(txt(x))) || ops.find((x) => /\b1K\b/.test(txt(x)) && !/cr[eé]dito|punto/i.test(txt(x)));
-    if (!q) { esc(); esc(); return 'sin el renglón ' + (it.tipo === 'video' ? '720p' : 'tamaño original') + ' (' + ops.map((x) => txt(x).replace(/\s+/g, ' ').slice(0, 20)).join('/') + ')'; }
+    // (29-11) video: el renglón que EMPIEZA con «1080p» (nunca 720p ni 4K; costo ≠ 0 → no) · imagen: «Tamaño original» o 1K (L.renglonBajada)
+    const r = L.renglonBajada(ops.map(txt), it.tipo);
+    if (r.error) { esc(); esc(); return (r.costo ? 'COSTO ' : '') + r.error; }
     G.__frUsado = null; G.__frNombre = it.id;
-    q.click();
-    const ok = await esperar(() => G.__frUsado, L.CFG.bajada_espera_ms, 250);
-    G.__frNombre = null; esc(); await S(150); esc();
-    if (!ok) return 'Flow no bajó nada en ' + L.CFG.bajada_espera_ms / 1000 + ' s';
-    it.archivo = ok; it.nombre_flow = G.__frFlow;
+    ops[r.i].click();
+    // la 1080p tarda (Flow reescala ~1 min): NO se espera acá con el candado puesto; el tick mira BAJANDO y el envío sigue
+    BAJANDO = { id: it.id, t0: Date.now(), tope: it.tipo === 'video' ? L.CFG.bajada_1080_espera_ms : L.CFG.bajada_espera_ms };
+    await S(400);
+    if (qsa('[role=menuitem]').filter(vis).length) { esc(); await S(150); esc(); }
     return '';
   }
   let ULT_BAJADA = 0;
+  let BAJANDO = null;   // {id, t0, tope}: la bajada pedida (UNA a la vez: el nombre <id> va en G.__frNombre) que todavía no llegó
+  function mirarBajando() {   // → true si sigue pendiente
+    if (!BAJANDO) return false;
+    const ab = item(BAJANDO.id);
+    if (G.__frUsado) {
+      if (ab) { ab.st = 'bajado'; ab.t_bajado = Date.now(); ab.archivo = G.__frUsado; ab.nombre_flow = G.__frFlow; log('⬇ ' + ab.id + ' → ' + ab.archivo + ' (' + ((Date.now() - BAJANDO.t0) / 1000).toFixed(0) + ' s)'); }
+      BAJANDO = null; G.__frNombre = null; G.__frUsado = null; guardar();
+      return false;
+    }
+    if (Date.now() - BAJANDO.t0 > BAJANDO.tope) {
+      // (29-11 tarde) vencida: el ítem sigue «listo» (se re-pide si su tarjeta está a la vista; si no, L.elegirBajada → sin_bajar);
+      // a la 3.ª, SIN BAJAR (no «error»: FR.reintentar lo regeneraría; FR.rebajar lo baja de nuevo)
+      if (ab) { ab.fallas_bajada = (ab.fallas_bajada || 0) + 1; log('⚠ bajar ' + ab.id + ': Flow no bajó nada en ' + BAJANDO.tope / 1000 + ' s'); if (ab.fallas_bajada >= 3) { ab.st = 'sin_bajar'; ab.error = 'bajada: no llegó (3 veces) — queda en Flow, FR.rebajar'; } }
+      BAJANDO = null; G.__frNombre = null; guardar();
+      return false;
+    }
+    return true;
+  }
 
   // ------------------------------------------------------------------ TICK
   async function tick() {
@@ -495,18 +592,27 @@
     guardar();
     // UNA bajada por tick, ≥ 2 s de la anterior, apenas termina cada clip
     // (MEDIDO 29-11: con 1 por tick salían cada ~11 s) hasta 3 por tick, siempre ≥ 2 s entre una y otra
+    // (29-11) la 1080p se pide y se sigue: mirarBajando() la cierra cuando llega; mientras, no se pide otra (un solo nombre en vuelo)
+    // (29-11 tarde) un «listo» sin su tarjeta dibujada ya no frena a los demás ni se busca recorriendo la grilla: L.elegirBajada
+    // (una vez por tick) lo cuenta y a los sin_tarjeta_bajar ticks lo deja SIN BAJAR con ⚠ (FR.rebajar)
+    const eb = L.elegirBajada(st.cola, (i) => !!tarjetaDe(i));
+    for (const id of eb.sinBajar) log('⚠ ' + id + ' SIN BAJAR: su tarjeta no está dibujada en la grilla (queda en Flow; FR.rebajar(\'' + id + '\'))');
+    if (eb.sinBajar.length) guardar();
     for (let n = 0; n < 3; n++) {
-      const ab = st.cola.find((i) => i.st === 'listo');
+      if (mirarBajando()) break;
+      const ab = n === 0 ? eb.item : st.cola.find((i) => i.st === 'listo' && !!tarjetaDe(i));
       if (!ab || st.armado) break;   // con un envío armado no se tocan menús: el Enter de Claude va a la caja
       const falta = L.CFG.entre_bajadas_ms - (Date.now() - ULT_BAJADA);
       if (falta > 0) await S(falta);
       const ok = await conCandado('bajar', async () => {
         const t = tarjetaDe(ab);
-        if (!t) { ab.fallas_bajada = (ab.fallas_bajada || 0) + 1; if (ab.fallas_bajada > 20) { ab.st = 'error'; ab.error = 'no encuentro su tarjeta para bajarla'; } return false; }
+        if (!t) return false;   // se des-dibujó entre medio: lo cuenta L.elegirBajada en el tick siguiente
         const e = await bajar(ab, t);
         ULT_BAJADA = Date.now();
         if (e) { ab.fallas_bajada = (ab.fallas_bajada || 0) + 1; log('⚠ bajar ' + ab.id + ': ' + e); if (ab.fallas_bajada >= 3) { ab.st = 'error'; ab.error = 'bajada: ' + e; } }
-        else { ab.st = 'bajado'; ab.t_bajado = Date.now(); log('⬇ ' + ab.id + ' → ' + ab.archivo); }
+        // (29-11 tarde) pedida, NO bajada: la anota mirarBajando cuando llega (antes quedaba «bajado» sin archivo y, si la 1080p
+        // vencía, nunca se re-pedía)
+        else log('⏳ ' + ab.id + ' bajada pedida');
         guardar();
         return !e;
       });
@@ -523,7 +629,7 @@
       if (typeof fuente === 'string') arr = /^https?:/.test(fuente) ? await (await fetch(fuente, { cache: 'no-store' })).json() : JSON.parse(fuente);
       if (arr && !Array.isArray(arr)) arr = arr.items || arr.cola || [];
       const nuevos = arr.map(L.normItem);
-      if (o && o.reemplazar) { st.cola = []; st.envios = []; st.armado = null; }
+      if (o && o.reemplazar) { st.cola = []; st.envios = []; st.tandas = {}; st.armado = null; }
       let n = 0;
       for (const it of nuevos) { if (item(it.id)) continue; st.cola.push(it); n++; }
       guardar(); this.correr();
@@ -534,7 +640,7 @@
     log: (n) => st.log.slice(-(n || 10)).join('\n'),
     items: (f) => st.cola.filter((i) => !f || i.st === f).map((i) => i.id + ' ' + i.st + (i.error ? ' (' + i.error + ')' : '') + (i.archivo ? ' ' + i.archivo : '')).join('\n'),
     reintentar(id) { const i = item(id); if (!i) return 'no existe ' + id; i.st = 'pendiente'; i.error = null; i.k = null; i.intentos = 0; const t = tarjetas().find((x) => x.getAttribute('data-fr') === id); if (t) t.removeAttribute('data-fr'); guardar(); return id + ' → pendiente'; },
-    rebajar(id) { const i = item(id); if (!i || !i.k) return 'sin tarjeta conocida'; i.st = 'listo'; i.fallas_bajada = 0; guardar(); return id + ' → se baja de nuevo'; },
+    rebajar(id) { const i = item(id); if (!i || !i.k) return 'sin tarjeta conocida'; i.st = 'listo'; i.fallas_bajada = 0; i.sin_tarjeta = 0; i.error = null; guardar(); this.correr(); return id + ' → se baja de nuevo'; },
     saltear(id) { const i = item(id); if (!i) return 'no existe'; i.st = 'salteado'; guardar(); return id + ' salteado'; },
     levantarFreno() { st.freno = null; guardar(); return 'freno levantado (sólo con el OK de Leandro)'; },
     // coordenadas del botón «Iniciar generación» (si alguna vez el Enter real no alcanza): centro en px CSS + tamaño de la ventana
@@ -542,9 +648,9 @@
     correr() { if (!TIMER) TIMER = setInterval(() => { tick().catch((e) => log('tick: ' + e.message)); }, L.CFG.tick_ms); return 'tick cada ' + L.CFG.tick_ms / 1000 + ' s'; },
     parar() { if (TIMER) clearInterval(TIMER); TIMER = null; return 'parado'; },
     tick,
-    borrarEstado() { st = { cola: [], envios: [], log: [], freno: null, armado: null }; guardar(); return 'estado vacío'; },
+    borrarEstado() { st = { cola: [], envios: [], tandas: {}, log: [], freno: null, armado: null }; guardar(); return 'estado vacío'; },
     exportar: () => JSON.stringify(st.cola.map((i) => ({ id: i.id, st: i.st, t_envio: i.t_envio_1 || i.t_envio, t_listo: i.t_listo, t_bajado: i.t_bajado, archivo: i.archivo, error: i.error, reenvios: i.reenvios, intentos: i.intentos }))),
   };
   G.FR = FR;
-  if (st.cola.some((i) => !['bajado', 'hecho', 'error', 'salteado'].includes(i.st))) FR.correr();
+  if (st.cola.some((i) => !['bajado', 'hecho', 'error', 'salteado', 'sin_bajar'].includes(i.st))) FR.correr();
 })(typeof window !== 'undefined' ? window : globalThis);

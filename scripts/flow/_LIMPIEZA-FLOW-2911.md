@@ -61,6 +61,29 @@ Todo lo de abajo vale IGUAL para Cola Flow (config `ritmo_minuto` ya en 4/3/8, v
   y en Cola Flow (`CF.ritmoMinuto`: tanda nueva sólo con la anterior bajada); tests + FLOW-RAPIDO §1/§5 + regla.
 - Nano Banana 2.1 medium = ESTÁNDAR (cambia si Leandro lo dice).
 
+## ✅ APLICADO 29-11 (sesión nueva)
+- Reglas: `asentar_regla.py` → párrafo nuevo en BLOQUES § Ritmo de Flow por minuto; PISADOS :190 :243 :273 y el «4 prompts / tope 8»;
+  a mano: título 22-11 1080p, «Simultáneo ≤3/≤4» (:277), § 10-11 (2)(3)(6)(8). CLAUDE.md:47 al día. reglas_recientes :14/:15/:40/:104/:118/:123.
+- Docs: FLOW-RAPIDO §1/§5 (no lanzar hasta bajar · copias · Nano Banana 2.1 medium · quién genera · órdenes momentáneas) ·
+  PROCEDIMIENTO (banner + :10 :21 :27 :29 :30 :94 :147 + §4 pisada) · BRIEF-FLOW-COMUN · BRIEF-TANDA-PLANTILLA · FICHA · FLOW-MAPA · README · _SIGUIENTE-SESION-COLA-FLOW.
+- Memoria: `a-roll-lo-genera-leandro` (momentánea + regla general) · `flow-generar-mientras-baja-siempre` (pisado) · `flow-sin-conexion-automatica` · MEMORY.md.
+- Lectura de copias: Lite LP (gratis) → a-roll ×3 · b-roll ×2; cobra → ×1. Código: agente HERRAMIENTA (ver su informe).
+- 29-11 ~03:00 Leandro: bajada ESTÁNDAR 1080p + «tandas pegadas» (la siguiente al terminar de GENERARSE). UI confirmada en vivo:
+  Nano Banana 2.1 › «Nivel de pensamiento» Bajo/Medio/Alto («medium» = Medio) · Descargar ▸ «1080p Reescalado». Cola Flow 0.7.2.45.
+- ✅ 0.7.2.46: Cola Flow baja la 1080p EN PARALELO (`CF.bajada1080` + `vigia1080`, estado `bajando1080` en storage, sobrevive F5;
+  270 s → re-pide 1 vez con el mismo nombre → 720p con ⚠). Tests verdes; SIN probar en Flow real (ver «⏳ … sigo con lo demás» y
+  «Bajado … (1080p, N s)» en la próxima corrida). Riesgo no medido: F5 con una 1080p en vuelo de tarjeta con clave `e:` → posible doble bajada.
+- ✅ 0.7.2.47 (cruce con IMPREVISTOS 22-29/11): `cupos_flow.nombres_copias` (lo bajado con `{-j}` ya no se regenera:
+  puente_flow.en_disco_de + vigilar_bajadas) · 1080p re-pedida con la tarjeta fuera de la grilla → búsqueda acotada, si no
+  aparece «listo sin bajar» (nunca regenera) · menú de otra tarjeta abierto → Escape + verificación antes de abrir
+  (`sinMenuAbierto`/`menuAbierto`) · `vigilar_bajadas.py --copias-10-11` para tandas de antes del 29-11.
+- ✅ 0.7.2.48 VENTANAS (diseño 20-11 sin cambios: 1/3 + 100 px, franja, sólo con corrida): la pestaña ahora SÍ se muda a la
+  propia al Seguir (`CF.noMudar`) · una sola ventana propia (`anotarPropia`) · ventanas NO maximizadas se corren a 0–1180 y vuelven
+  (`correr_fuera`) · pausa «Se recargó / Se cortó» suelta la división (`PAUSAS_ESPERAN_SEGUIR`). Probado en vivo sin generar.
+  Sin arreglar: ⚙ escondido a 740 px («vídeos silenciosos» pide la mano) · clic sin foco · puente muerto deja corridas las ajenas.
+- PENDIENTE:
+  a-roll ×3 frenado por `ritmo_video.en_curso_x2: 8` · flow_rapido sólo ×1 por prompt · `test_cola_cero.py` rojo (medio H71 borrado).
+
 ## C · Cómo aplicarlo (sesión nueva, Opus medium, sin agentes salvo que sea código)
 - Reglas: UN `asentar_regla.py` con `"pisa": [...]` de los fragmentos EXACTOS de A (reglas/*.md) + `"indice": true` para CLAUDE.md:47.
 - Docs de Flow (PROCEDIMIENTO, BRIEF-*, FICHA, FLOW-MAPA, README, _SIGUIENTE-SESION-COLA-FLOW): Edit puntual o nota ⛔ arriba que remita a FLOW-RAPIDO.

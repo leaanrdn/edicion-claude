@@ -34,6 +34,7 @@ const NORMALES = [{ id: 1, type: 'normal' }];   // (17-11) las ventanas normales
 const WUPD = [];              // (0.7.2.24) chrome.windows.update (mover / enfocar una ventana: nunca la de otro)
 const LUGARES = {};           // (0.7.2.24) bounds pedidos a windows.create, por id de ventana (windows.get los devuelve)
 let TAB7_VENTANA = 1;         // (0.7.2.24) la ventana de la pestaña 7 (la página): windows.create({tabId: 7}) la muda
+const MOVIDAS = [];           // (29-11) chrome.tabs.move (a la ventana propia que ya había)
 
 // ---- parche 1: la instancia carga mirar.js después de content.js (mismo «mundo aislado», mismo chrome)
 const nuevaInstancia0 = nuevaInstancia;
@@ -93,6 +94,13 @@ function parcharSW(C) {
   };
   const wu0 = ch.windows.update;
   ch.windows.update = async (id, o) => { WUPD.push([id, clone(o)]); return wu0 ? wu0(id, o) : {}; };
+  // (29-11) tabs.move a otra ventana (mismo id, sin recargar): la 7 es la página
+  ch.tabs.move = async (id, o) => {
+    MOVIDAS.push([id, clone(o)]);
+    if (id === 7) TAB7_VENTANA = o.windowId;
+    else { const t = TABS_EXTRA.find((x) => x.id === id); if (!t) throw new Error('No tab with id: ' + id + '.'); t.windowId = o.windowId; }
+    return ch.tabs.get(id);
+  };
   ch.tabs.remove = async (id) => {
     const k = TABS_EXTRA.findIndex((x) => x.id === id);
     if (k < 0) throw new Error('No tab with id: ' + id + '.');
@@ -580,6 +588,42 @@ const E = {
     await hasta(() => estado() === 'terminado', 150e3, 'terminado');
     verdadOk();
     return 'propia ' + o.left + ',' + o.top + ' ' + o.width + '×' + o.height + ' · mudó la 7 a ' + TAB7_VENTANA + ' · en vuelo: «' + String(no).slice(0, 50) + '»';
+  },
+  // (29-11, Leandro «arreglá y dejá clean el re-sizing de las ventanas: ventana ÚNICA de Cola Flow en el tercio derecho») el caso de
+  // todos los días: la corrida en PAUSA con un video generándose, su pestaña en la ventana de Leandro (la 2, con su búsqueda, la 9) y
+  // una propia de un `abrir` con su pestaña de Flow. Seguir → la pestaña de la corrida ENTRA a esa propia (tabs.move, sin ventana
+  // nueva), la otra pestaña de Flow de la propia se cierra, queda UNA propia anotada y la ventana de Leandro, intacta. Antes: «hay algo
+  // en vuelo» (la pausa y el video generándose) → no mudaba nunca, el puente no fijaba nada y quedaban dos ventanas de Flow.
+  async 'v2l-seguir-a-propia'() {
+    await cargar({ ugc: 2, aLaVez: 1 });
+    FLOW.alEnviar = (g) => (g === 1 ? { dura: 20000 } : null);
+    await panel('empezar');
+    await hasta(() => estado() === 'corriendo', 40e3, 'corriendo');
+    await esperar(2500);   // (29-11: la maqueta ya no llega a ENVIOS ≥ 1 ni con la extensión de HEAD; v2l-ventana-ajena igual) armando el 1.º
+    let r = await puente('pausa');
+    chequeo(r && r.ok, 'pausa: ' + JSON.stringify(r));
+    await hasta(() => estado() === 'pausa', 10e3, 'pausa');
+    TAB7_VENTANA = 2;   // Leandro arrastró la pestaña de Flow a SU ventana (la 1, propia, se cierra sola: sin pestañas)
+    r = await puente('abrir', {});
+    chequeo(r && r.ok && r.ventana === 50 && VENTANAS.length === 1, 'abrir: ' + JSON.stringify(r));
+    r = await puente('abrir', {});   // un 2.º abrir: UNA sola propia anotada (la última)
+    chequeo(r && r.ok && r.ventana === 51 && JSON.stringify((store.ventanasPropias || []).map((x) => x.id)) === '[51]', '2.º abrir: propias ' + JSON.stringify(store.ventanasPropias));
+    const sw = vm.runInContext('self.ColaFlowControl', SW.actual.ctx);
+    chequeo(JSON.stringify(await sw.propias()) === '[51]', 'propias() tras 2 abrir: ' + JSON.stringify(await sw.propias()));
+    const vuelo = await vm.runInContext('ocupadoAhora()', SW.actual.ctx);   // el criterio de RECARGAR (el que usaba la mudanza antes)
+    chequeo(vuelo.length > 0, 'la prueba no tiene nada «en vuelo» para recargar (debía: la pausa con el video generándose): ' + JSON.stringify(vuelo));
+    r = await puente('seguir');
+    chequeo(r && r.ok, 'seguir: ' + JSON.stringify(r));
+    await hasta(() => TAB7_VENTANA === 51 || logTiene(/no mudé/), 10e3, 'mudanza');
+    chequeo(TAB7_VENTANA === 51 && MOVIDAS.length === 1 && VENTANAS.length === 2, 'Seguir no metió la 7 en la propia 51: ventana ' + TAB7_VENTANA + ' · ' + JSON.stringify({ MOVIDAS, VENTANAS: VENTANAS.length }) + ' · ' + (store.log || []).filter((l) => /mud/i.test(l)).slice(-2).join(' | '));
+    chequeo(CERRADAS.includes(201) && !CERRADAS.includes(9), 'cerradas: ' + JSON.stringify(CERRADAS));
+    chequeo(logTiene(/Mudé la pestaña 7 \S+ a la ventana propia \(51\) y cerré su otra pestaña de Flow 201/), 'registro: ' + (store.log || []).slice(-4).join(' | '));
+    chequeo(TABS_EXTRA.find((t) => t.id === 9).windowId === 2 && !WUPD.length && !ENFOCADAS.length, 'la ventana de Leandro cambió: ' + JSON.stringify({ WUPD, ENFOCADAS }));
+    const v = (await SW.actual.ctx.foto()).ventana_corrida || {};
+    chequeo(v.windowId === 51 && v.propia === true && v.pestanas === 1, 'foto tras Seguir: ' + JSON.stringify(v));
+    chequeo((await sw.aPropia(7)) === null && MOVIDAS.length === 1 && VENTANAS.length === 2, 'ya sola en la propia: aPropia volvió a mover');
+    await hasta(() => estado() === 'terminado', 150e3, 'terminado');
+    return 'la 7 en ' + TAB7_VENTANA + ' · ventanas ' + VENTANAS.length + ' · cerradas ' + CERRADAS.join();
   },
   // (20-11, Leandro «esta reorganización que sea SOLO cuando debas generar en google flow con colaflow») las fotos REALES de cada
   // fase de una corrida → MAQ_FOTOS (json); test_ventana_solo_corrida.py las clasifica con ventana_flow.corrida y las pasa al

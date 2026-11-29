@@ -5,6 +5,12 @@
 > la tanda. Lo propio de una tanda (piezas, nombres, adjuntos, fotogramas, pestañas) va en `<T>/_flow/brief-<t>.md`.
 > Lo que una tanda pise se dice ahí; si algo de acá cambia para siempre, se cambia ACÁ, no en el brief de la tanda.
 
+> ⛔⛔ **29-11: MANDA `scripts/flow/FLOW-RAPIDO.md`** §1/§5 (Claude in Chrome/`flow_rapido` y Cola Flow por igual):
+> 4 videos + 3 imágenes por minuto, la tanda siguiente apenas la anterior terminó de GENERARSE · Lite LP (gratis): b-roll
+> 4 s ×2, a-roll 8 s ×3; modelo que cobra ×1 · imagen Nano Banana 2.1 «Medio» · bajada 1080p en paralelo (nunca 4K) · «actividad inusual» en una tarjeta =
+> reintentar y seguir (freno sólo desafío/captcha/costo ≠ 0) · pizarra en Lite · genera el coordinador (las pestañas/
+> agentes por pestaña de abajo son de 11-12/11).
+
 **Variables** (te las da tu brief de pestaña): `<T>` = la tanda (p. ej. `H74`) · `<DOC>` = el doc de producción, relativo
 a `EdicionClaude` (p. ej. `../MENTRA-H74-PRODUCCION.md`) · `<pN>` = tu pestaña (`p1`, `p2`) · `<tabId>` = su número.
 Cwd `C:\Users\user\Downloads\EdicionClaude`. Python `python -P`, con `PYTHONIOENCODING=utf-8`.
@@ -58,13 +64,13 @@ Adjuntos, ingredientes y fotograma PRIMERO; recién después el pegado. El turno
 La pantalla muestra en curso los videos de TODAS las pestañas: **tu cuenta es la del script, no las tarjetas con %.**
 Antes de CADA envío de video:
 1. En la captura, cada tarjeta TUYA terminada → `python -P scripts/flow/bitacora_flow.py <T> LISTO <adN> <bK|BK>`. Nunca LISTO de tarjetas de otra pestaña.
-2. `python -P scripts/flow/cupos_flow.py <T> ver <pN>`: ×2 (a-roll) sólo si dice SÍ · ×1 (b-roll) sólo si dice SÍ · NO → pasá a imágenes y volvé a mirar cada 2–3 · ⏸ → `cupos_flow.py <T> pausa <pN>` ANTES del próximo video (no la saltees ni la acortes). Para acercarte al objetivo: imágenes en tandas largas y después los videos seguidos.
+2. `python -P scripts/flow/cupos_flow.py <T> ver <pN>`: ×3 (a-roll) sólo si dice SÍ · ×2 (b-roll) sólo si dice SÍ · NO → pasá a imágenes y volvé a mirar cada 2–3 · ⏸ → `cupos_flow.py <T> pausa <pN>` ANTES del próximo video (no la saltees ni la acortes). Para acercarte al objetivo: imágenes en tandas largas y después los videos seguidos.
 3. Pegado con turno, zoom, enviar.
 4. Pegaste un video y NO lo enviaste, o la tarjeta falló → `python -P scripts/flow/cupos_flow.py <T> cerrar <pN> <adN> <bK|BK> "<motivo>"`.
 - Imágenes: sin pausa. **Después de CADA envío: ~8 s, captura y mirá las tarjetas nuevas.**
 
 ## Freno (lo más importante)
-«actividad inusual» / «unusual activity», un captcha, «inténtalo más tarde», error de cuota o de límite → UNA vez alcanza:
+(28-11: «actividad inusual» en UNA tarjeta ya NO frena → reintentar ese ítem y seguir.) ~~«actividad inusual» / «unusual activity»,~~ un captcha / desafío, «inténtalo más tarde», error de cuota o de límite, costo ≠ 0 → UNA vez alcanza:
 1. `python -P scripts/flow/portapapeles.py frenar <pN> "<texto exacto>"` (frena también a la otra pestaña);
 2. `python -P scripts/flow/bitacora_flow.py <T> AVISO "<texto exacto> (<pN>, <adN> <etiqueta>)"`;
 3. `python -P scripts/flow/tiempos_flow.py <T>`;
@@ -74,8 +80,8 @@ Antes de CADA envío de video:
 
 ## Ajustes
 - ⛔⛔ **A-ROLL = SIEMPRE «Ingredientes», NUNCA «Fotogramas»/«Iniciar» (Leandro 15-11, en mayúsculas).** La madre (o derivada) del bloque va como INGREDIENTE + el producto si el prompt lo nombra. Antes de CADA envío de a-roll, zoom: el chip de ajustes dice «Ingredientes», en la caja están los chips (madre + producto) y NO hay slot «Inicio/Iniciar» con imagen. Si un brief o doc dice «Iniciar» para un a-roll, está mal: va como ingrediente.
-- **Imagen:** Nano Banana 2.1 · 9:16 · ×2. **Video:** a-roll **Ingredientes** · b-roll **Fotogramas** · 9:16 · «Veo 3.1 - Lite [Lower Priority]» · 8 s · a-roll ×2 · b-roll ×1.
-- **Ingredientes del a-roll:** botón «Añadir ingredientes…» de la caja → «Buscar recursos» → nombre exacto → vista previa → clic en la fila → «Añadir a petición» (en Vídeo). Repetí con el producto. Los chips quedan para el bloque siguiente: con la MISMA madre sólo se repega el texto. Cambiar de madre = hover sobre SU chip de la caja → la cruz «cancel» → agregar la otra (el producto queda). ⛔ Nunca toques los chips de las tarjetas de la grilla (su ícono es «add»: los agrega). **Pizarra faceless:** Omni (la más barata que haga 10 s) · 10 s · ×1 (§ Reglas del PROCEDIMIENTO). Verificá con zoom antes del 1.er envío y cada vez que cambies.
+- **Imagen:** Nano Banana 2.1 «medium» · 9:16 · ×2. **Video:** a-roll **Ingredientes** 8 s ×3 · b-roll **Fotogramas** 4 s ×2 · 9:16 · «Veo 3.1 - Lite [Lower Priority]»; modelo que cobra ×1 (29-11; era 8 s · a-roll ×2 · b-roll ×1).
+- **Ingredientes del a-roll:** botón «Añadir ingredientes…» de la caja → «Buscar recursos» → nombre exacto → vista previa → clic en la fila → «Añadir a petición» (en Vídeo). Repetí con el producto. Los chips quedan para el bloque siguiente: con la MISMA madre sólo se repega el texto. Cambiar de madre = hover sobre SU chip de la caja → la cruz «cancel» → agregar la otra (el producto queda). ⛔ Nunca toques los chips de las tarjetas de la grilla (su ícono es «add»: los agrega). **Pizarra faceless:** ~~Omni (la más barata que haga 10 s) · 10 s · ×1~~ (PISADO 24-11: Lite como todo; Omni sólo si Leandro lo pide). Verificá con zoom antes del 1.er envío y cada vez que cambies.
 - Cambiar Imagen↔Video y a-roll↔b-roll tiene trampas (el modo salta solo entre «Ingredientes» y «Fotogramas», miniatura vieja, ×N): hacelo en tandas y verificá el modo con zoom (a-roll Ingredientes · b-roll Fotogramas).
 - **Fotograma «Iniciar» (SÓLO b-roll):** clic en la miniatura → se vacía → clic otra vez → escribí el nombre (filtra) → confirmá en la vista previa → «Agregar a la instrucción» → zoom al nombre antes de enviar. Nombres que son prefijo de otros: mirá la vista previa.
 - **«Generar videos sin sonido» OFF** (el a-roll lleva voz): verificalo con zoom antes del 1.er a-roll. Única excepción: un b-roll da «No se pudo generar el audio» → ⚙ ON, `NOTA "ajuste: sin sonido = ON (<pN>)"`, reintentá UNA vez, y antes del próximo a-roll OFF + `NOTA`.

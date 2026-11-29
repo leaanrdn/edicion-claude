@@ -12,7 +12,7 @@
 - (04-11) 04-11 CUERPO EDITADO (el que se concatena a cada hook) JAMÁS se elimina, ni archivando 8+ días ni liberando disco (el crudo sí); lo frena `liberar_tandas.es_cuerpo_editado()` → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive cada renovación.
 - (04-11) 04-11 CARDS, INSERTS y CLIPS B-ROLL JAMÁS se eliminan (como el cuerpo editado: ni Papelera ni Drive-y-borrar ni intermedio; NI las copias repetidas; en la Papelera → `papelera_protegidos.py --restaurar` sin preguntar); lo frena `liberar_tandas.es_material_guardado()` → reglas/SISTEMA-Y-PROTOCOLO.md § Dónde vive cada renovación.
 - (04-11) 04-11 Cola Flow: límite diario de un modelo de imagen → otro Nano Banana y sigue (a implementar en la 0.7.2) → reglas/BLOQUES-Y-GENERACION.md.
-- (04-11) 04-11 b Cola Flow (0.7.2): fallo pasajero reintenta 10 veces; actividad inusual/límite general = aviso + reintentos cortos + enfriar 5 min ×3 → pausa; sin rotar cuenta → reglas/BLOQUES-Y-GENERACION.md.
+- (04-11) (PISADO 28-11: inusual en una tarjeta = reintentar y seguir) 04-11 b Cola Flow (0.7.2): fallo pasajero reintenta 10 veces; actividad inusual/límite general = aviso + reintentos cortos + enfriar 5 min ×3 → pausa; sin rotar cuenta → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 c Cola Flow (0.7.2): límite = CUPOS (cada generación nuestra que termina libera 1 cupo; un envío ×3 ocupa 3); reloj sólo sin nada nuestro en curso → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 e Cola Flow (0.7.2): límite de uso que persiste → otra cuenta gratis (en la Ultra no) → reglas/BLOQUES-Y-GENERACION.md.
 - (04-11) 04-11 f Cola Flow (0.7.2): un proyecto por marca y cuenta («MentraLabs»): existe → entra; no → lo crea una vez → reglas/BLOQUES-Y-GENERACION.md.
@@ -37,7 +37,7 @@
 - (07-11) (07-11) Producto Mentra en pizarra = DIBUJADO con etiqueta MENTRA/LABS (+ginkgo) o REAL en la mano con la imagen del gotero MENTRA LABS declarada (pisa «gotero sin letras»), antes del relleno → reglas/PROMPTS-E-IMAGENES.md
 - (07-11) (07-11) .html de producción: prompt con frasco Mentra → a la izquierda la ruta de productoMentra.png con «Copiar ruta» (sale solo, html_produccion.py) → reglas/PROMPTS-E-IMAGENES.md
 - (07-11) (07-11) Doc de producción: ORDEN DEL FLUJO + íconos madre/derivada + diseño aprobado, sale SOLO del motor (flujo_produccion.py · pdf_flujo.py · html_produccion.py); Omni = "omni" en el config → reglas/PROMPTS-E-IMAGENES.md
-- (10-11) 10-11 · Flow: Claude genera con Claude in Chrome (leaaroldan, Lite Lower Priority); COLA FLOW NUNCA; 1.er inusual → freno; elige Claude; a-roll ×2 · b-roll ×1 → reglas/BLOQUES-Y-GENERACION.md
+- (10-11) (PISADO 29-11 → scripts/flow/FLOW-RAPIDO.md: Cola Flow vale, inusual no frena, Lite b-roll ×2/a-roll ×3) 10-11 · Flow: Claude genera con Claude in Chrome (leaaroldan, Lite Lower Priority); COLA FLOW NUNCA; 1.er inusual → freno; elige Claude; a-roll ×2 · b-roll ×1 → reglas/BLOQUES-Y-GENERACION.md
 - (10-11) Flow 10-11: cada envío con `bitacora_flow.py <T> pegar …` + ctrl+V (no `type`), LISTO/AVISO anotados; `tiempos_flow.py <T>` al cerrar cada tanda de envíos.
 - (10-11) 10-11: texto de VO para ElevenLabs → SIEMPRE con duración aprox. (`scripts/verificar/duracion_vo.py <doc> --escribir`).
 - (10-11) 10-11: pizarra faceless = A-ROLL con la voz de Veo; jamás pedir su VO en ElevenLabs.
@@ -101,7 +101,7 @@
 - (21-11) 21-11: FOUNDER cuerpo compartido = SIN texto dinámico (sub básico + cartel estático, una sola A por completo) · énfasis que sigue la voz fuera de eso = dinámico puntual con --eventual desde la ficha.
 - (22-11) 22-11: HERRAMIENTA (scripts, extensiones, visuales con código) = Opus 5.5 effort HIGH, nunca xhigh/max.
 - (22-11) (22-11) TODA pieza = UNA idea específica dentro del nicho, nunca el tema general («¿qué UNA cosa recuerda?»); texto del cliente general → avisar a Leandro con la idea propuesta antes de producir → GUION-Y-COPY
-- (22-11) Flow: bajada = 1080p SIEMPRE (Veo Lite gratis, Omni 2 créditos autorizados; nunca 720p en silencio) → reglas/BLOQUES-Y-GENERACION.md § 22-11
+- (22-11) (PISADO 26-11: bajada 720p) Flow: bajada = 1080p SIEMPRE (Veo Lite gratis, Omni 2 créditos autorizados; nunca 720p en silencio) → reglas/BLOQUES-Y-GENERACION.md § 22-11
 - (22-11) 22-11 Inter Bold = −74/1000 en subs (`inter`) y eventuales; no en carteles ni en la vara del mínimo → SUBS-CARTELES-OVERLAYS § INTER −74.
 - (22-11) 22-11 montserrat2/palabra = interletrado 0 (el −12 del preset NO se aplica; sólo `inter` usa el suyo, −74).
 - (23-11) ⛔ 23-11 Leandro: TODO prompt de video declara «sin música de fondo» (No background music) → reglas/PROMPTS-E-IMAGENES.md
@@ -115,12 +115,12 @@
 - (24-11) bloques SIN «Corte.»; relleno sólo si hace falta para el rango de fonemas → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: bloques SIN «Corte.» · relleno SÓLO si hace falta para el rango
 - (24-11) b-roll complemento de a-roll = clip de 4 s con Veo 3.1 Lite fotograma (en pantalla dura su frase) → `reglas/BROLL.md` § ⛔⛔ 24-11: b-roll complemento de a-roll = CLIP de 4 s con Veo 3.1 Lite FOTOGRAMA
 - (24-11) EDITAR = coordinador Opus 5.5 medium, una pieza por vez, SIN agentes editor → `reglas/SISTEMA-Y-PROTOCOLO.md` § ⛔⛔⛔ EDITAR = coordinador Opus 5.5 medium, UNA pieza por vez, SIN agentes (24-11)
-- (24-11) Flow: Veo 3.1 Lite estándar para TODO; ≤3 videos/≤4 imágenes a la vez; se sigue mientras baja → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)
+- (24-11) (ritmo PISADO 29-11: 4 videos + 3 imágenes/min, la siguiente recién con la anterior bajada; Lite para todo sigue) Flow: Veo 3.1 Lite estándar para TODO; ≤3 videos/≤4 imágenes a la vez; se sigue mientras baja → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)
 - (24-11) réplica: el subtítulo copia el color de su referencia → `reglas/SUBS-CARTELES-OVERLAYS.md` § PALETA del video: tipografías y color de los textos (23-10)
 - (24-11) SIN controles también al corregir y entregar; gates del cierre = alarmas opcionales; qa_reno/fonemas siguen → `reglas/SISTEMA-Y-PROTOCOLO.md` § ⛔⛔⛔ SIN CONTROLES al editar, corregir y entregar (24-11)
 - (25-11) Google Flow: tope 5 min por acción; a los 5 min se corta y se toma la salida → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ 25-11: en Google Flow NINGUNA acción tarda más de 5 minutos
 - (25-11) Config de generación: puede variar (no siempre) por pedido de Leandro; estándar = Veo Lite para todo, pizarra incluida; nada fijo por formato → reglas/BLOQUE… → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 24-11: Flow = mientras se BAJA, SIEMPRE se sigue GENERANDO (tandas de 3 prompts superpuestas)
-- (25-11) Flow: bajada = «1080p Reescalado» (el renglón que EMPIEZA con 1080p); el 4K también dice Reescalado → NUNCA 4K → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 22-11: Bajada de Flow = 1080p SIEMPRE (Cola Flow y Claude in Chrome)
+- (25-11) (PISADO 26-11: bajada 720p; nunca 4K sigue) Flow: bajada = «1080p Reescalado» (el renglón que EMPIEZA con 1080p); el 4K también dice Reescalado → NUNCA 4K → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔ 22-11: Bajada de Flow = 1080p SIEMPRE (Cola Flow y Claude in Chrome)
 - (25-11) (25-11) otro país: `"pais": "MX"` en el spec, cero «argentino» en prompts; persona sin avatar → madre descrita + b-roll `adjuntar: [madre]` → reglas/PROMPTS-… → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
 - (25-11) otro país: si hay avatares del país en AVATARS, se usan (madre «MISMA mujer de la foto adjunta»); avatar SIEMPRE con extensión (H79-MX: m (24).png ≠ m (24).j… → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
 - (25-11) doc de producción: la foto del avatar a adjuntar va al lado del prompt (miniatura + nombre con extensión), la pone la herramienta → `reglas/PROMPTS-E-IMAGENES.md` § Versión de OTRO PAÍS (25-11, H79-MX)
@@ -171,3 +171,6 @@
 - (29-11) (29-11) Agentes HERRAMIENTA = Opus MEDIUM (deliran los más altos); trabado → recién ahí Opus high → `reglas/SISTEMA-Y-PROTOCOLO.md` § Modelos y esfuerzo de los agentes
 - (29-11) (29-11) Flow: todo variable pero con estándares (tanda 3 distintos · b-roll 4 s Lite LP ×1 · rehecho Omni si hay créditos) → scripts/flow/FLOW-RAPIDO.md § 5 → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ Ritmo de Flow por minuto: 3 videos + 3 imágenes (29-11)
 - (29-11) (29-11) Flow: tanda estándar = 4 videos DISTINTOS por minuto + 3 imágenes; tope 8 en vuelo (pisa el 3) → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ Ritmo de Flow por minuto: 3 videos + 3 imágenes (29-11)
+- (29-11) Flow (29-11): tanda 4 videos + 3 imágenes/min; la siguiente sale recién con la anterior BAJADA · Lite: b-roll ×2, a-roll ×3; Omni/cobra ×1 · imagen Nano Bana… → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ Ritmo de Flow por minuto
+- (29-11) Flow (29-11 ~03): bajada estándar 1080p (nunca 4K); tanda siguiente apenas la anterior termina de GENERARSE (no espera la bajada) → `reglas/BLOQUES-Y-GENERACION.md` § ⛔⛔⛔ Ritmo de Flow por minuto
+- (29-11) Réplica: la apertura del Veo copia `camara.veo` del _PLANOS.json (estática → «Locked-off tripod shot.»; seguro false → la de siempre) → `reglas/PROMPTS-E-IMAGENES.md` § ⛔⛔ Réplica: la apertura de cámara del Veo = el movimiento MEDIDO de la referencia (29-11)

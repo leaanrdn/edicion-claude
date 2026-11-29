@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-process.env.MAQ_ESCS = 'v2l-mirar-tarjetas,v2l-mirar-corrida,v2l-desafio,v2l-url-query,v2l-f5-en-vuelo,v2l-f5-sin-contestar,v2l-recargar-desafio,v2l-descartada,v2l-f5-freno,v2l-enfocar-corriendo,v2l-abrir,v2l-abrir-mentra,v2l-abrir-ventana,v2l-abrir-traba,v2l-abrir-huerfana,v2l-abrir-huerfana-vuelo,v2l-ventana-ajena,v2l-corrida-ventana,v2l-costo,v2l-costo-elegido,v2l-sin-duracion,v2l-huellas,v2l-huerfano,v2l-modelo-cfg-viejo,v2l-modelo-ajustes,v2l-modelo-no-esta,v2l-modelo-no-confirma,v2l-modelo-reintento,v2l-limite-postfusion,v2l-captura-no-dibuja';
+process.env.MAQ_ESCS = 'v2l-mirar-tarjetas,v2l-mirar-corrida,v2l-desafio,v2l-url-query,v2l-f5-en-vuelo,v2l-f5-sin-contestar,v2l-recargar-desafio,v2l-descartada,v2l-f5-freno,v2l-enfocar-corriendo,v2l-abrir,v2l-abrir-mentra,v2l-abrir-ventana,v2l-abrir-traba,v2l-abrir-huerfana,v2l-abrir-huerfana-vuelo,v2l-ventana-ajena,v2l-seguir-a-propia,v2l-corrida-ventana,v2l-costo,v2l-costo-elegido,v2l-sin-duracion,v2l-huellas,v2l-huerfano,v2l-modelo-cfg-viejo,v2l-modelo-ajustes,v2l-modelo-no-esta,v2l-modelo-no-confirma,v2l-modelo-reintento,v2l-limite-postfusion,v2l-captura-no-dibuja';
 const src = fs.readFileSync(path.join(__dirname, 'arnes_v2c.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'escenarios_v2l.js'), 'utf8');
 // eslint-disable-next-line no-new-func
 new Function('require', '__filename', '__dirname', 'process', 'module', src)(require, __filename, __dirname, process, module);

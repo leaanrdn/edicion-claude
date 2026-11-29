@@ -366,5 +366,67 @@ if hasattr(VF, "log_a"):
         and "en el medio" in _ls[1] and _ls[2].endswith(" dos"), repr(_ls))
 chk("puente: prender y la franja lanzan por el MISMO helper (lanzar_fondo)", SRCP.count("lanzar_fondo(") >= 3 and "def lanzar_fondo" in SRCP)
 
+# ── 9) (29-11, Leandro «… y el resto la otra ventana») las ventanas NO maximizadas de otros programas debajo de la franja se corren a
+# 0–1180 SIN activarlas, una vez por corrida (sin vaivén), y vuelven a su lugar al soltar si siguen donde las dejé ──
+cf = getattr(VF, "correr_fuera", None)
+chk("correr_fuera: VS Code 16–1820 (1804 de ancho, ajustable) → ocupa el área 0–1180", cf and cf((16, 5, 1804, 1032), 0, 1180) == (0, 5, 1180, 1032),
+    str(cf and cf((16, 5, 1804, 1032), 0, 1180)))
+chk("correr_fuera: 900–1700 (800 de ancho) → pegada a la franja, mismo tamaño: 380–1180", cf and cf((900, 100, 800, 600), 0, 1180) == (380, 100, 800, 600))
+chk("correr_fuera: una que ya está en 0–1180 no se mueve", cf and cf((16, 5, 757, 1032), 0, 1180) == (16, 5, 757, 1032))
+chk("correr_fuera: no ajustable y más ancha que el área → pegada a la izquierda, mismo ancho", cf and cf((100, 0, 1500, 800), 0, 1180, False) == (0, 0, 1500, 800))
+
+
+class ConOtras(Falsa):
+    """+ las ventanas de los demás programas (otras · mover_otra) y lo que Leandro les hace."""
+    def __init__(self, vs, otras, **kw):
+        super().__init__(vs, **kw)
+        self.o = {c["hwnd"]: dict(c) for c in otras}
+
+    def otras(self):
+        return [copy.deepcopy(c) for c in self.o.values()]
+
+    def info(self, hwnd):
+        return copy.deepcopy(self.v.get(hwnd) or self.o.get(hwnd))
+
+    def mover_otra(self, hwnd, rect):
+        self.llamadas.append(("mover_otra", hwnd, tuple(rect)))
+        x, y, w, h = rect
+        self.o[hwnd].update(rect=tuple(rect), marco=(x + 7, y, w - 14, h - 7))
+
+
+VSC = cand(3001, (9, 5, 1818, 1039), "EdicionClaude - Visual Studio Code")            # visible 16–1820: se mete en la franja
+IZQ = cand(3002, (9, 5, 771, 1039), "Explorador")                                      # visible 16–773: no la toca
+MAXI = dict(cand(3003, (-8, -8, 1936, 1048), "Otra maximizada"), zoomed=True)         # la acomoda Windows
+WO = ConOtras([BIEN], [VSC, IZQ, MAXI], principal={"trabajo": (0, 0, 1180, 1032), "escala": 1.0, "franja": F0})
+FJO = VF.Fijador(WO, franja=FranjaFalsa())
+r9 = FJO.paso(foto())
+mov = [x for x in WO.llamadas if x[0] == "mover_otra"]
+chk("con la franja puesta: corre SÓLO la que se mete (VS Code) a 0–1180 visible (con sus bordes: −7,5 1194×1039)",
+    mov == [("mover_otra", 3001, (-7, 5, 1194, 1039))], str(mov))
+chk("…y lo dice en lo que hizo (va a puente.log)", any("3001" in h for h in r9.get("hizo", [])), str(r9.get("hizo")))
+WO.o[3001].update(rect=(9, 5, 1818, 1039), marco=(16, 5, 1804, 1032))   # Leandro la vuelve a llevar a la derecha
+WO.llamadas.clear()
+for _ in range(5):
+    FJO.paso(foto())
+chk("sin vaivén: la que Leandro volvió a poner a la derecha no se corre otra vez en la misma corrida", not [x for x in WO.llamadas if x[0] == "mover_otra"],
+    str(WO.llamadas))
+# otra corrida: la corre de nuevo; al soltar (sin corrida) vuelve a su lugar original
+FJO.paso({**foto(), "run": {"estado": "terminado"}})
+WO.llamadas.clear()
+FJO.paso(foto())
+chk("corrida nueva: la vuelve a correr", [x[1] for x in WO.llamadas if x[0] == "mover_otra"] == [3001], str(WO.llamadas))
+WO.llamadas.clear()
+r9 = FJO.paso({**foto(), "run": {"estado": "terminado"}})
+chk("al soltar (la cola terminó): VS Code vuelve a su lugar (9,5 1818×1039), sin activarla", [x for x in WO.llamadas if x[0] == "mover_otra"] == [("mover_otra", 3001, (9, 5, 1818, 1039))],
+    str(WO.llamadas))
+WO.llamadas.clear()
+FJO.paso(foto())
+WO.o[3001].update(rect=(200, 100, 900, 700), marco=(207, 100, 886, 693))   # Leandro la acomodó a mano durante la corrida
+WO.llamadas.clear()
+FJO.soltar_todo("el puente se apaga")
+chk("al apagar el puente: la que Leandro movió a mano queda como él la dejó", not [x for x in WO.llamadas if x[0] == "mover_otra"], str(WO.llamadas))
+chk("Win32 de verdad: otras() y mover_otra() existen y mover_otra no activa ni cambia el orden (SWP_NOACTIVATE | SWP_NOZORDER)",
+    hasattr(VF.Win32, "otras") and hasattr(VF.Win32, "mover_otra") and "SWP_NOACTIVATE | 0x4 | 0x200" in SRC)
+
 print("\n✓ todo pasa" if not fallas else f"\n✗ {len(fallas)} falla(s)")
 sys.exit(1 if fallas else 0)

@@ -364,10 +364,13 @@ def cola_desde_doc(T, docs, x1=(), quiero=(), ddmm=None):
     los agentes y `vigilar_bajadas`). → {"items", "avisos", "piezas"}. Cada ítem, además de los campos de siempre:
     ren (nombre a poner en Flow) · adjuntos (por nombre, «Buscar activos») · iniciar (por nombre: b-roll = fotograma
     «Iniciar»; a-roll = la imagen que va como INGREDIENTE, Video · Ingredientes SIEMPRE, Leandro 15-11 → CF.modoVideo) ·
-    copias (a-roll 2 · b-roll 1 · pizarra faceless 1) · modelo ("lp" · "omni" la pizarra faceless) · dur ("8 s" · "10 s").
+    copias (`cupos_flow.copias`, 29-11: Lite a-roll 3 · Lite b-roll 2 · modelo que cobra —Omni, la pizarra faceless— 1) ·
+    modelo ("lp" · "omni" la pizarra faceless) · dur (a-roll "8 s" · Omni "10 s" · b-roll "4 s").
     Destinos = los de `vigilar_bajadas.esperado`: `…/_flow/bajadas-<ddmm>/aroll/ad<N>-b<K>-{j}.mp4` ({j} = 1..copias) y
-    `…/broll/ad<N>-B<K>.mp4`. x1 = piezas «adN» con a-roll ×1 (además de las pizarras faceless, que se detectan solas)."""
+    `…/broll/ad<N>-B<K>{-j}.mp4` (la 1.ª copia = `ad<N>-B<K>.mp4`, el principal; la j.ª `-j`: CF.nombresCopias). x1 = piezas
+    «adN» con a-roll ×1 (además de las pizarras faceless, que se detectan solas)."""
     import brief_tanda_flow as BT
+    from cupos_flow import copias as copias_de
     T = T.upper().removesuffix("-LEAN")
     D = BT.datos(T, [Path(d) for d in docs])
     ddmm = ddmm or time.strftime("%d%m")
@@ -405,7 +408,7 @@ def cola_desde_doc(T, docs, x1=(), quiero=(), ddmm=None):
         for a in p["aroll"]:
             k = int(a["b"][1:])
             ini = p["ini"].get(a["b"])
-            c = 1 if omni else 2
+            c = copias_de("aroll", cobra=omni)
             it = item(fid.id_bloque(n, k), pieza, carpeta, "video_aroll", titulo=a["b"], etiqueta=a["b"],
                       prompt_video=a["prompt"], ren=None, adjuntos=[], iniciar=ini, copias=c,
                       modelo="omni" if omni else "lp", dur="10 s" if omni else "8 s",
@@ -428,8 +431,8 @@ def cola_desde_doc(T, docs, x1=(), quiero=(), ddmm=None):
                 continue
             it = item(fid.id_broll(n, K), pieza, carpeta, "video_broll", titulo=x["titulo"] or f"B{K}", etiqueta=f"B{K}",
                       prompt_imagen=x["prompt_imagen"], prompt_video=x["prompt_video"], ren=x["ren"],
-                      iniciar=x["ini_video"], copias=1, modelo="lp", dur="4 s",   # 27-11 Leandro: b-roll = 4 s SIEMPRE
-                      destino=f"{raiz}/broll/{carpeta}-B{K}.mp4")
+                      iniciar=x["ini_video"], copias=copias_de("broll"), modelo="lp", dur="4 s",   # 27-11 Leandro: b-roll = 4 s SIEMPRE
+                      destino=f"{raiz}/broll/{carpeta}-B{K}" + ("{-j}" if copias_de("broll") > 1 else "") + ".mp4")
             deriva(it, x["copia"], x["adj"])
             if not x["prompt_video"]:
                 avisos.append(f"{carpeta} B{K}: el doc no trae su «Veo:» (B{K}-video)")

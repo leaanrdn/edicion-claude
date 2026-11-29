@@ -1210,7 +1210,8 @@ def lineas_cuentas(f: dict) -> list[str]:
     cfg = f.get("cfg") or {}
     # (0.7.2.35, E) `resolucionMinima` es la de GENERACIÓN (Flow). (0.7.2.42, Leandro 26-11 «BAJAR en 720p, siempre») la BAJADA es
     # 720p «Tamaño original» (sale al instante; la 1080p reescala ~45-60 s por clip y frenaba el envío siguiente)
-    out = [f"Cuenta: {f.get('cuenta') or '(no la veo)'} · generación ≥ {cfg.get('resolucionMinima') or '360p'} · bajada 720p (tamaño original)"]
+    # (0.7.2.45, Leandro 29-11) BAJADA ESTÁNDAR = 1080p (nunca 4K; la reescala corre en paralelo al envío siguiente)
+    out = [f"Cuenta: {f.get('cuenta') or '(no la veo)'} · generación ≥ {cfg.get('resolucionMinima') or '360p'} · bajada 1080p (reescalado, nunca 4K)"]
     for c in cs:
         if c.get("no_esta"):
             det = "no está en el perfil de Chrome (la salteo)"
@@ -1465,7 +1466,9 @@ def enflow_de_manifiestos(base: Path, cp: Path, items: list, est: dict, ya: dict
 def en_disco_de(base: Path, items: list, pieza: str = "") -> dict:
     """{id: [rutas «Downloads/<T>/…»]} de lo que de la cola YA está en disco: `<T>/*/_variantes/<id>__vN.*` (T2-bis 28-10), y
     (0.7.2.42, FLOW-RAPIDO 29-11: `cola --reemplazar` regeneraba lo ya bajado) `flow/<id>.*` (la bajada por ID, en la tanda o en una
-    subcarpeta) y su `destino` (con {T}; uno con «{j}» —a-roll ×2— no se puede mirar). Sólo los ítems de `pieza` si viene."""
+    subcarpeta) y su `destino` (con {T}; «{j}»/«{-j}» → cada copia, cupos_flow.nombres_copias). Sólo los ítems de `pieza` si viene."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from cupos_flow import nombres_copias
     ids = {str(i.get("id")) for i in items if isinstance(i, dict) and (not pieza or i.get("pieza") == pieza)}
     rel = lambda f: "Downloads/" + base.name + "/" + f.relative_to(base).as_posix()
     out: dict = {}
@@ -1480,12 +1483,16 @@ def en_disco_de(base: Path, items: list, pieza: str = "") -> dict:
         if not isinstance(i, dict) or str(i.get("id")) not in ids:
             continue
         d = str(i.get("destino") or "").replace("{T}", base.name)
-        if not d or "{" in d:
-            continue
-        p = Path(d)
-        f = base.parent / Path(*p.parts[1:]) if p.parts and p.parts[0] == "Downloads" else (p if p.is_absolute() else base / p)
-        if f.is_file() and rel(f) not in out.get(str(i["id"]), []):
-            out.setdefault(str(i["id"]), []).append(rel(f))
+        # (29-11 tarde) «{-j}»/«{j}» se expanden con las copias del ítem (cupos_flow.nombres_copias = CF.nombresCopias): antes se
+        # salteaban y `cola --reemplazar` REGENERABA el b-roll ×2 / a-roll ×3 ya bajado (IMPREVISTOS 23-11 p01, 26-11 VIDAL)
+        ds = (nombres_copias(d, i.get("copias") or 1) or [d]) if d else []   # ×N sin marcador: el destino tal cual, como antes
+        for d in ds:
+            if "{" in d:
+                continue
+            p = Path(d)
+            f = base.parent / Path(*p.parts[1:]) if p.parts and p.parts[0] == "Downloads" else (p if p.is_absolute() else base / p)
+            if f.is_file() and rel(f) not in out.get(str(i["id"]), []):
+                out.setdefault(str(i["id"]), []).append(rel(f))
     return out
 
 

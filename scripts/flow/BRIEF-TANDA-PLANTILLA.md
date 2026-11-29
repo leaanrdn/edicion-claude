@@ -12,7 +12,7 @@ Las reglas comunes están en `scripts/flow/BRIEF-FLOW-COMUN.md`. Esto agrega lo 
 ## Nombres
 - **Madre:** `{T}c<N> <Nombre> MADRE` · **derivada:** `{T}c<N> <Nombre>` (el nombre de la imagen en el doc, sin
   tildes ni «de/en/la…»). **B-roll y clips mudos:** `{T}c<N> B<K>` (los clips mudos «01 · 02 · 03» son B1 · B2 · B3).
-- Cada video de b-roll (×1) lleva Iniciar = `{T}c<N> B<K>`, su imagen ya renombrada.
+- Cada video de b-roll (×2) lleva Iniciar = `{T}c<N> B<K>`, su imagen ya renombrada.
 - «nada» = sólo texto: sacá con ✕ lo que quedó en el composer. «copia de X» = §2 del PROCEDIMIENTO (derivada).
 
 {TABLAS}
@@ -26,7 +26,7 @@ Las reglas comunes están en `scripts/flow/BRIEF-FLOW-COMUN.md`. Esto agrega lo 
 ## Orden en cada pestaña
 1. Imágenes primero, en tanda larga: las madres de tus piezas, después las imágenes de b-roll. Las que adjuntan
    «la imagen …» van después de esa imagen.
-2. Después los videos, según `cupos_flow.py {T} ver <pN>`: a-roll ×2 y videos de b-roll ×1. Sin cupo, volvé a
+2. Después los videos, según `cupos_flow.py {T} ver <pN>`: a-roll ×3 y videos de b-roll ×2 (Lite LP; modelo que cobra ×1 · 29-11, `scripts/flow/FLOW-RAPIDO.md` §5). Sin cupo, volvé a
    imágenes si te quedan.
 3. Prioridad: **la primera pieza de tu lista completa antes que la segunda** (editar a medida que baja).
 

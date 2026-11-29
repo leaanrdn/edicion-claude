@@ -42,6 +42,32 @@ VENTANA_MIN, OBJETIVO = 25, 63
 # 6 si es ×1; cada ~15 videos enviados (un ×2 cuenta 2) una pausa de 35-50 s; imágenes sin pausa. Los topes de arriba son POR
 # PESTAÑA con varias. La extensión lo lee de selectores-v2.json `ritmo_video` (paridad: test_cola_desde_doc.py)
 UNA_PESTANA = {"en_curso_x2": 8, "en_curso_x1": 6, "pausa_cada": 15, "pausa_s": [35, 50]}
+# (29-11 ~02:00, Leandro) COPIAS por envío de video — UNA definición. Modelo que COBRA créditos (Omni…) = ×1 («el ×2 cobra el doble;
+# con Omni ×1 casi no falla») · Veo 3.1 Lite [Lower Priority] (0 créditos): b-roll ×2 · a-roll ×3 (pisa «a-roll ×2 · b-roll ×1» del
+# 10-11 y el «×1» de VIDAL 26-11, momentáneo). Consumidores: cola.cola_desde_doc (copias + destino) · vigilar_bajadas.esperado (lo
+# que falta bajar). Test: verificar/test_cola_desde_doc.py
+COPIAS_COBRA = 1
+COPIAS_LITE = {"aroll": 3, "broll": 2}
+# Tandas generadas ANTES del 29-11 (regla 10-11: a-roll ×2 · b-roll ×1): para medir lo bajado de una tanda vieja
+# (`vigilar_bajadas.py --copias-10-11`, test_vigilar_bajadas sobre H73/H29/H74).
+COPIAS_10_11 = {"aroll": 2, "broll": 1}
+
+
+def copias(clase, cobra=False, lite=None):
+    """Copias de un envío de video: `clase` "aroll" | "broll"; `cobra` = modelo con créditos (Omni…) → ×1;
+    `lite` = otra tabla para Lite (p. ej. COPIAS_10_11 en tandas viejas); por defecto COPIAS_LITE."""
+    return COPIAS_COBRA if cobra else (lite or COPIAS_LITE)[clase]
+
+
+def nombres_copias(destino, n):
+    """Los nombres de bajada de las `n` copias de un `destino` — gemela de CF.nombresCopias (comun.js): «{j}» → 1..n (a-roll
+    ad1-b2-1..3) · «{-j}» → la 1.ª SIN sufijo (ad2-B3.mp4, el principal) y la j.ª «-j» · ×1 tal cual · ×N sin marcador → None.
+    (29-11 tarde) Consumidores: puente_flow.en_disco_de (lo ya bajado no se regenera) · vigilar_bajadas.faltan."""
+    d = str(destino or "")
+    n = max(1, int(n or 1))
+    if n > 1 and not re.search(r"\{-?j\}", d):
+        return None
+    return [d.replace("{-j}", f"-{j + 1}" if j else "").replace("{j}", str(j + 1)) for j in range(n)]
 
 
 def carpeta_flow(T):

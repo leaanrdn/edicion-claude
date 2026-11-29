@@ -48,9 +48,10 @@ def _hist(f):
     return cv2.normalize(h, h).flatten()
 
 
-def _par(g0, g1):
-    """-> (s, tx, ty, fx, fy, inliers, n_pts) de g0->g1 (coords del cuadro de análisis) o None."""
-    p0 = cv2.goodFeaturesToTrack(g0, 500, 0.01, 6)
+def _par(g0, g1, mask=None):
+    """-> (s, tx, ty, fx, fy, inliers, n_pts) de g0->g1 (coords del cuadro de análisis) o None.
+    `mask` (u8, 255 = buscar puntos) = sólo el FONDO (29-11, camara_plano.py excluye a la persona)."""
+    p0 = cv2.goodFeaturesToTrack(g0, 500, 0.01, 6, mask=mask)
     if p0 is None or len(p0) < 15:
         return None
     p1, st, _ = cv2.calcOpticalFlowPyrLK(g0, g1, p0, None, winSize=(21, 21), maxLevel=4)

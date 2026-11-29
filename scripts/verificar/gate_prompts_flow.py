@@ -8,7 +8,8 @@ y frena (rc 1) lo que ya rompió 3 veces en docs entregados (30/31-10):
 1. CÁMARA (reglas/PROMPTS-E-IMAGENES.md § «Push in.», NUNCA «Slow push-in»): ROJO si un prompt dice «Static camera»
    (cualquier mayúscula, también «static camera on tripod») o un «slow … push-in» («Slow push-in», «Very slow push-in»,
    «Slow camera push-in»). «Macro static shot.» está PERMITIDO. Apertura del Veo fuera de la lista («Push in.» ·
-   «Handheld shot.» · «Handheld POV.» · «Tracking shot …» · «Macro static shot.») = AMARILLO.
+   «Handheld shot.» · «Handheld POV.» · «Tracking shot …» · «Macro static shot.»; 29-11, réplica = cámara medida de la
+   ref: «Locked-off tripod shot.» · «Pan left/right.» · «Tilt up/down.» · «Pull back.») = AMARILLO.
 2. IMAGEN = CUADRO 0 (misma regla § Imagen = CUADRO 0, 31-10): si el Veo hace una acción que CAMBIA UN ESTADO
    (cerrar/abrir, apagar/prender, ponerse/sacarse, sentarse/pararse/acostarse, llenar/vaciar, agarrar/apoyar, tender
    la cama, llevarse las manos a la cara, estirarse, despertarse, contraerse, vibrar…; léxico `CONCEPTOS`), la imagen
@@ -58,7 +59,10 @@ def _rx(p):
 RX_STATIC = _rx(r"\bstatic\s+camera\b")
 RX_SLOW_PUSH = _rx(r"\bslow(ly)?\b[^.\n]{0,30}?\bpush(es|ing)?[\s-]*in\b|\bpush(es|ing)?[\s-]*in\b[^.\n]{0,15}?\bslow(ly)?\b")
 # lista de reglas/PROMPTS-E-IMAGENES.md (29/31-10). «Handheld selfie.» NO está en la lista → AMARILLO (no frena)
-APERTURAS = _rx(r"^\s*(push in\.|handheld shot\.|handheld pov\.|macro static shot\.|tracking shot\b)")
+# 29-11 (Leandro): RÉPLICA = la apertura copia la cámara MEDIDA de la ref (scripts/analisis/camara_plano.py, `camara.veo`)
+# → «Locked-off tripod shot.» (ref estática) · «Pan left/right.» · «Tilt up/down.» · «Pull back.» también valen
+APERTURAS = _rx(r"^\s*(push in\.|handheld shot\.|handheld pov\.|macro static shot\.|tracking shot\b|locked-off tripod shot\.|"
+                r"pan (left|right)\.|tilt (up|down)\.|pull back\.)")
 
 
 # ───────────────────────────── 2. cuadro 0: léxico de cambios de estado ─────────────────────────────
@@ -489,7 +493,8 @@ def revisar(md_path, debug=False):
             if p["texto"] and not APERTURAS.search(p["texto"]) and not RX_STATIC.search(p["texto"]) \
                     and not RX_SLOW_PUSH.search(p["texto"]):
                 add(AMARILLO, c, "apertura del Veo fuera de la lista", f"«{p['texto'][:40]}…»",
-                    "«Push in.» (3D) · «Handheld shot.» (persona/producto en mano) · «Handheld POV.» · «Tracking shot …» · «Macro static shot.»")
+                    "«Push in.» (3D) · «Handheld shot.» (persona/producto en mano) · «Handheld POV.» · «Tracking shot …» · «Macro static shot.»"
+                    " · réplica: `camara.veo` del _PLANOS.json («Locked-off tripod shot.» · «Pan left/right.» · «Tilt up/down.» · «Pull back.»)")
 
         # 2) cuadro 0
         decl0 = any(RX_DECL_CUADRO0.match(norm(l)) for l in c["texto"])

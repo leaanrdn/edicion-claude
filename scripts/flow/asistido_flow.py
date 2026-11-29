@@ -220,15 +220,16 @@ def main():
             if not ok:
                 print("  ✗ el portapapeles no quedó igual: NO pegues. r = reintentar")
             print(f"\n▶ {i}/{len(U)} · {pieza} {et}" + (f" · fotograma: {fg[bloque]}" if bloque in fg else ""))
+            from cupos_flow import copias as copias_de   # 29-11: las copias de video, UNA definición
             if c == "broll" and et.endswith("video"):
-                print("  (video del b-roll: Fotogramas, ×1, con la imagen elegida de este b-roll en «Iniciar»)")
+                print(f"  (video del b-roll: Fotogramas, 4 s, ×{copias_de('broll')}, con la imagen elegida de este b-roll en «Iniciar»)")
             elif t.startswith("Sobre «"):
                 print("  (DERIVADA: ⋮ de la madre → Copiar → ctrl+V en la grilla → renombrar el duplicado → abrirlo"
                       " → «¿Qué quieres cambiar?» → pegá esto. La madre NO se edita directo)")
             elif c in ("img", "broll"):
-                print("  (imagen: Nano Banana, 9:16, ×2)")
+                print("  (imagen: Nano Banana 2.1 «medium», 9:16, ×2)")   # 29-11 Leandro: Nano Banana 2.1 medium = estándar
             else:
-                print("  (a-roll: Veo 3.1 - Lite [Lower Priority], Ingredientes (madre + producto, «Iniciar» vacío), 9:16, 8 s, ×2)")   # 15-11 Leandro
+                print(f"  (a-roll: Veo 3.1 - Lite [Lower Priority], Ingredientes (madre + producto, «Iniciar» vacío), 9:16, 8 s, ×{copias_de('aroll')})")   # 15-11 / 29-11 Leandro
             print(f"  «{t[:110]}…»" if len(t) > 110 else f"  «{t}»")
             if ultimo:
                 print(f"  último envío hace {time.time() - ultimo:.0f} s")

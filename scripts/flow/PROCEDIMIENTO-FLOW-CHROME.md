@@ -1,13 +1,14 @@
 # Flow con Claude in Chrome — procedimiento validado (10-11)
 
-> ⛔⛔ **29-11: MANDA `scripts/flow/FLOW-RAPIDO.md`** (ritmo por minuto: 3 videos + 3 imágenes · bajada 720p desde la
-> grilla con el archivo ya nombrado por ID · tabla traba → acción). PISADO acá abajo: «actividad inusual UNA vez →
-> FRENO TOTAL» (28-11: en una tarjeta se reintenta y se sigue; freno sólo desafío/captcha/costo) · bajada «1080p» y
-> clic por coordenadas en el editor (26-11: 720p «Tamaño original», desde la grilla por JS) · el «+» para adjuntar
-> (26-11: mención «@nombre») · «Nano Banana 2.1 ×2» de imagen (lo que pida la tanda) · «un solo agente Sonnet» (genera
-> el coordinador).
+> ⛔⛔ **29-11: MANDA `scripts/flow/FLOW-RAPIDO.md`** (ritmo por minuto: 4 videos + 3 imágenes, la tanda siguiente apenas
+> la anterior terminó de GENERARSE · bajada **1080p** desde la grilla, en paralelo, con el archivo ya nombrado por ID ·
+> tabla traba → acción). PISADO acá abajo: «actividad inusual UNA vez → FRENO TOTAL» (28-11: en una tarjeta se reintenta
+> y se sigue; freno sólo desafío/captcha/costo) · clic por coordenadas en el editor para bajar (29-11: desde la grilla
+> por JS, renglón «1080p Reescalado») · el «+» para adjuntar (26-11: mención «@nombre») · copias «a-roll ×2 · b-roll ×1» (29-11: Lite b-roll
+> ×2 / a-roll ×3, modelo que cobra ×1) · b-roll 8 s (29-11: 4 s) · pizarra Omni 10 s ×1 (24-11: Lite para todo) ·
+> imagen = **Nano Banana 2.1 «medium»** (29-11) · «el agente Sonnet que maneja Flow» (genera el coordinador).
 
-Validado a mano por Opus sobre H70 ad6 (DraPaula). Lo usa el agente Sonnet que maneja Flow.
+Validado a mano por Opus sobre H70 ad6 (DraPaula). ~~Lo usa el agente Sonnet que maneja Flow.~~ (PISADO 29-11: genera el coordinador, un solo generador por proyecto)
 Regla madre: `reglas/BLOQUES-Y-GENERACION.md` § 10-11 · memoria `flow-claude-in-chrome-genera`.
 
 ## Reglas que no se negocian
@@ -18,16 +19,16 @@ Regla madre: `reglas/BLOQUES-Y-GENERACION.md` § 10-11 · memoria `flow-claude-i
   ahí ya están TODOS los avatares (las estrellas `h …`/`m …`), `productoMentra.png` y las bolsas de envío. Se buscan por
   nombre exacto con «+» → «Buscar activos». No se crea ni se abre otro proyecto; si la pestaña no es éste, FRENÁ y
   reportá. Si un nombre no aparece en la búsqueda, reportá ése (no pidas subir nada «por las dudas»).
-- **«actividad inusual» UNA sola vez → FRENO TOTAL.** Después de cada envío, captura y buscá ese aviso (o «unusual
+- (PISADO 28-11: «actividad inusual» en UNA tarjeta = reintentar ese ítem y seguir; freno sólo desafío/captcha/costo ≠ 0) **«actividad inusual» UNA sola vez → FRENO TOTAL.** Después de cada envío, captura y buscá ese aviso (o «unusual
   activity», captcha, «inténtalo más tarde», error de cuota). Si aparece: no reintentes, no cambies nada, reportá.
 - **Después del aviso lo destraba LEANDRO, a mano (10-11):** cierra la pestaña, escribe 1 prompt cualquiera ×1 y dice «sigue». El agente y el coordinador NO hacen nada de eso: no cierran la pestaña, no mandan prompts «de prueba» ni simulan tecleo humano. Eso es evadir la detección de bots y no se hace. Después del «sigue», se abre una pestaña MCP nueva en el proyecto.
 - **Rechazo de POLÍTICA** («…incumpla nuestras políticas sobre generación de contenido dañino…») NO es freno (10-11):
   `bitacora_flow.py <T> ERROR "política b<K>: …"`, seguí con el próximo bloque y reintentá ése UNA vez al final, tal
   cual. Si vuelve a fallar → al coordinador: el audioline es texto del cliente y no se reescribe sin Leandro.
-- Video: **Veo 3.1 - Lite [Lower Priority]**, 9:16, 8 s. **a-roll ×2** · **b-roll ×1**.
+- Video: **Veo 3.1 - Lite [Lower Priority]**, 9:16; a-roll 8 s **×3** · b-roll **4 s ×2**; modelo que cobra (Omni) ×1 (29-11; era a-roll ×2 · b-roll ×1, 8 s).
 - ⛔⛔ **A-ROLL = SIEMPRE «Ingredientes», NUNCA «Fotogramas»/«Iniciar» (Leandro 15-11: «los a-roll SIEMPRE PERO SIEMPRE, con INGREDIENTS; NUNCA FOTOGRAMA CON A-ROLL»).** La madre/derivada del bloque va como ingrediente, + el producto si el prompt lo nombra (§3). B-roll sigue en Fotogramas con su imagen en «Iniciar».
-- ⛔ **PIZARRA FACELESS (Leandro 10-11):** modelo **Omni, 10 s, ×1**, el más barato, en vez de Lite LP ×2. Si hay varias opciones Omni, la más barata que haga 10 s. Fotogramas 9:16 con la imagen de pizarra de su bloque como «Iniciar». Mirá el costo en el chip antes del primer envío y anotalo con `bitacora_flow.py <T> NOTA "Omni 10 s: <costo>"`.
-- Imagen: **Nano Banana 2.1**, 9:16, ×2. Con avatar adjunto: «ugc, iphone shot. MISMO hombre/MISMA mujer PERO de NN
+- (PISADO 24-11/25-11: pizarra también en Veo Lite; Omni sólo si Leandro lo pide) ⛔ **PIZARRA FACELESS (Leandro 10-11):** modelo **Omni, 10 s, ×1**, el más barato, en vez de Lite LP ×2. Si hay varias opciones Omni, la más barata que haga 10 s. Fotogramas 9:16 con la imagen de pizarra de su bloque como «Iniciar». Mirá el costo en el chip antes del primer envío y anotalo con `bitacora_flow.py <T> NOTA "Omni 10 s: <costo>"`.
+- Imagen: **Nano Banana 2.1 «medium»** (29-11), 9:16, ×2. Con avatar adjunto: «ugc, iphone shot. MISMO hombre/MISMA mujer PERO de NN
   años, sin canas, …» — **siempre «sin canas»**.
 - No borrar nada en Flow (ni imágenes descartadas ni videos).
 - No barrer `Downloads` con `find` (Avast). Rutas puntuales.
@@ -91,7 +92,7 @@ Correcciones del agente (10-11, ad7):
   - «Copiar»: (355, 278);
   - «Cambiar nombre»: (378, 307);
   - enviar en la vista de edición: (798, 840).
-- **El aviso de actividad inusual aparece EN LAS TARJETAS del envío** (no como popup), a veces unos segundos después. Esperá ~8 s y mirá las tarjetas nuevas antes del envío siguiente.
+- **El aviso de actividad inusual aparece EN LAS TARJETAS del envío** (no como popup), a veces unos segundos después. Esperá ~8 s y mirá las tarjetas nuevas antes del envío siguiente. (28-11: si aparece en una tarjeta, se reintenta ESE ítem y se sigue; no frena.)
 
 **Viewport 1554×784 (agente H71 ad1, 10-11 noche)**
 - El ⋮ de una tarjeta aparece SÓLO con el mouse encima: hover y clic en el mismo paso. Menú en (503, 66) → «Copiar» (543, 245) · «Cambiar nombre» (565, 271).
@@ -143,7 +144,7 @@ Editar una imagen agrega una versión al MISMO activo y reemplaza la que se ve �
 ⛔⛔ Hasta el 14-11 este paso decía «Fotogramas» con la madre en «Iniciar». Leandro, 15-11: «los a-roll SIEMPRE PERO
 SIEMPRE, con INGREDIENTS; NUNCA FOTOGRAMA CON A-ROLL». La madre/derivada va como INGREDIENTE.
 
-1. Chip de ajustes → **Video** → **Ingredientes**, 9:16, «Veo 3.1 - Lite [Lower Priority]», 8 s, **×2**.
+1. Chip de ajustes → **Video** → **Ingredientes**, 9:16, «Veo 3.1 - Lite [Lower Priority]», 8 s, **×3** (29-11; era ×2).
 2. Botón «Añadir ingredientes…» de la caja → «Buscar recursos» → nombre exacto de la madre (p. ej. `H70c7 Roberto MADRE`)
    → vista previa → clic en la fila → «Añadir a petición». Repetí con el producto (`productoMentra.png` o el de la marca)
    si el prompt lo nombra (memoria `mentra-en-prompt-adjuntar-producto`).
@@ -209,6 +210,10 @@ SIEMPRE, con INGREDIENTS; NUNCA FOTOGRAMA CON A-ROLL». La madre/derivada va com
 - ⛔ Nunca extensión y asistido a la vez sobre la misma pieza: el coordinador frena al agente antes.
 
 ## 4 · Descargar
+
+> ⛔⛔ **29-11:** la bajada es **1080p** («1080p Reescalado») desde la GRILLA (tarjeta → «Más opciones» → «Descargar» →
+> renglón que EMPIEZA con «1080p»), en paralelo al envío, con el archivo ya nombrado por su ID → `scripts/flow/FLOW-RAPIDO.md`
+> §2. Lo de abajo (clic por coordenadas en el editor) queda como registro; nunca 4K sigue valiendo.
 
 ⛔ **11-11 ~09:00 (H73): la vista «Vídeos» YA NO TIENE FILAS con ⬇ «Descargar lote».** Es una grilla de miniaturas y
 cada clip es una tarjeta suelta (los ×2 de un a-roll = dos tarjetas). Se baja **de a un mp4 desde el editor**:

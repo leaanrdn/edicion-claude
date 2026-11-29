@@ -340,7 +340,8 @@ CTRL = (EXT / "control.js").read_text(encoding="utf-8")
 chk("control.js: `abrir` crea SIEMPRE una ventana propia (chrome.windows.create con url)", bool(re.search(r"windows\.create\(\{\s*url", CTRL)) and "ventanasNormales" not in CTRL)
 chk("control.js: exporta aPropia y propias", bool(re.search(r"ColaFlowControl = Object\.freeze\(\{[^}]*aPropia[^}]*propias", CTRL)))
 MAN = json.loads((EXT / "manifest.json").read_text(encoding="utf-8"))
-chk("manifest 0.7.2.24 sin permisos nuevos", MAN.get("version") == "0.7.2.24"
+chk("manifest ≥ 0.7.2.24 sin permisos nuevos (la versión sube con cada arreglo; los permisos, no)",   # (29-11) fijaba "0.7.2.24": rojo desde la .25
+    tuple(int(x) for x in str(MAN.get("version", "0")).split(".")) >= (0, 7, 2, 24)
     and sorted(MAN.get("permissions", [])) == sorted(["debugger", "downloads", "storage", "unlimitedStorage", "sidePanel", "notifications", "alarms"]), str(MAN.get("version")))
 
 JS = r"""
@@ -363,6 +364,24 @@ except Exception:
 chk("CF.ajustarCfg ventana_fija false → cfg.ventanaFija false", not out.get("error") and out["no"].get("ok") is True and out["cfgA"].get("ventanaFija") is False, str(out)[:200])
 chk("CF.ajustarCfg ventana_fija true → ok", not out.get("error") and out["si"].get("cfg", {}).get("ventanaFija") is True, str(out)[:200])
 chk("CF.ajustarCfg ventana_fija «no» (texto) → error, no guarda", not out.get("error") and out["txt"].get("ok") is False and out["cfgC"] is None, str(out)[:200])
+
+# ── 7b) (29-11, vivo 03:02) la pausa automática por RECARGA no se retoma sola (espera un Seguir, a veces horas) → suelta; las que se
+# retoman solas (límite, inusual…) siguen fijas, y la del freno de cuenta, quieta ──
+_rec = {"estado": "pausa", "msg": "Se cortó (¿se cerró Chrome?): Seguir (Claude por el puente o vos en el panel) y retomo donde quedó",
+        "cartel": {"clave": "recarga", "corto": "Se cortó (¿se cerró Chrome?)"}}
+chk("pausa por recarga («Se cortó» / «Se recargó la pestaña»): SIN corrida (suelta)", VF.corrida({"run": _rec})[0] is False, str(VF.corrida({"run": _rec})))
+chk("pausa por límite (se retoma sola): sigue viva", VF.corrida({"run": {**_rec, "cartel": {"clave": "limite", "corto": "Límite de uso"}}})[0] is True)
+chk("comun.js sigue llamando 'recarga' a esa pausa (el nombre que mira ventana_flow)", "recarga: 'Se recargó la pestaña'" in COMUN.read_text(encoding="utf-8"))
+
+# ── 8) (29-11, Leandro «ventana ÚNICA de Cola Flow en el tercio derecho») la MUDANZA al Seguir: con la pausa y un video generándose
+# la pestaña de la corrida entra a LA propia (no quedaba nunca: «hay algo en vuelo»); una sola propia anotada (maqueta v2l, sin Chrome)
+MAQ = FLOW / "_pruebas" / "rev_v2c" / "maqueta_v2l.js"
+p = subprocess.run(["node", str(MAQ), "v2l-seguir-a-propia"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+ver = [ln for ln in p.stdout.splitlines() if ln.startswith("VEREDICTO")]
+chk("maqueta v2l-seguir-a-propia: Seguir tras una pausa mete la pestaña en la propia y deja UNA sola", bool(ver) and " OK" in ver[-1],
+    (ver[-1] if ver else p.stdout[-600:] + p.stderr[-400:]))
+chk("comun.js: CF.noMudar (mudar ≠ recargar) y control.js lo usa en aPropia", "CF.noMudar = " in COMUN.read_text(encoding="utf-8")
+    and "CF.noMudar(" in CTRL and "ocupadoAhora()" not in CTRL[CTRL.find("async function aPropia"):CTRL.find("async function cerrarHuerfanas")])
 
 print("\n✓ todo pasa" if not fallas else f"\n✗ {len(fallas)} falla(s)")
 sys.exit(1 if fallas else 0)

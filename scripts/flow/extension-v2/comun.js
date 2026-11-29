@@ -112,9 +112,12 @@
   // (0.7.2.42, Leandro 29-11 «cada minuto 1 tanda de 3 videos, se mandan seguidos» + aparte 1 tanda de 3 imágenes) el RITMO POR
   // MINUTO de un tipo. r = ext.ritmo_minuto ({videos, imagenes, cada_s, pausa_s, vuelo_max}) · st = {inicio, n} la tanda en curso de
   // ese tipo · vuelo = copias de ESE tipo generándose · copias = las de este envío · tipo 'video' | 'imagen'. → {sale, nueva, espera_ms}
-  // Una tanda = hasta N envíos dentro de cada_s desde el 1.º; llena → espera al minuto. Videos: ≤ vuelo_max copias en vuelo (2 tandas
-  // superpuestas: la del minuto N baja mientras sale la del N+1). Sin r = como antes (sale). Test: verificar/test_cola_flow_trabas.py
-  CF.ritmoMinuto = (r, st, ahora, vuelo, copias, tipo) => {
+  // Una tanda = hasta N envíos dentro de cada_s desde el 1.º; llena → espera al minuto. Videos: ≤ vuelo_max copias en vuelo (tope de
+  // seguridad: 12 = tanda 4 × a-roll ×3). (0.7.2.45, Leandro 29-11, 2.º cambio: la tanda siguiente sale apenas la anterior TERMINA
+  // DE GENERARSE; la bajada 1080p corre en paralelo; pisa el «esperar la bajada» de la 0.7.2.44): sinGenerar = envíos de ESE tipo
+  // todavía generándose; con r.esperar_generacion, una tanda NUEVA sale sólo con sinGenerar 0 → {sale: false, generacion: true}.
+  // Llenar la tanda en curso no espera. Sin r = como antes (sale). Test: verificar/test_cola_flow_trabas.py
+  CF.ritmoMinuto = (r, st, ahora, vuelo, copias, tipo, sinGenerar) => {
     if (!r || !(r.videos || r.imagenes)) return { sale: true, nueva: false, espera_ms: 0 };
     const N = Math.max(1, +(tipo === 'imagen' ? r.imagenes : r.videos) || 3);
     const cada = Math.max(1, +r.cada_s || 60) * 1000;
@@ -122,8 +125,17 @@
     if ((vuelo || 0) + (copias || 1) > tope) return { sale: false, nueva: false, espera_ms: 0, vuelo: true };
     st = st || {};
     const nueva = !st.inicio || ahora - st.inicio >= cada;
+    if (nueva && r.esperar_generacion && (sinGenerar || 0) > 0) return { sale: false, nueva: true, espera_ms: 0, generacion: true };
     if (nueva || (st.n || 0) < N) return { sale: true, nueva, espera_ms: 0 };
     return { sale: false, nueva: false, espera_ms: st.inicio + cada - ahora };
+  };
+  // (0.7.2.44, Leandro 29-11: Lite b-roll ×2 · a-roll ×3) los nombres de bajada de las `n` copias de un `destino`: «{j}» → 1..n
+  // (a-roll: ad1-b2-1..3) · «{-j}» → la 1.ª SIN sufijo (el principal: ad2-B3.mp4, lo que esperan vigilar_bajadas y ordenar_ads) y
+  // la j.ª «-j» (ad2-B3-2.mp4 → ordenar_ads la deja en _variantes/) · ×1 tal cual · ×N sin marcador → null. Consumidor: destinoDirecto
+  CF.nombresCopias = (d, n) => {
+    d = String(d || '');
+    if (n > 1 && !/\{-?j\}/.test(d)) return null;
+    return Array.from({ length: Math.max(1, n || 1) }, (_, j) => d.split('{-j}').join(j ? '-' + (j + 1) : '').split('{j}').join(String(j + 1)));
   };
   CF.tandaAnotar = (st, ahora, r, tipo) => {
     const d = CF.ritmoMinuto(r, st, ahora, 0, 1, tipo);
@@ -133,6 +145,22 @@
   // sólo sus primeros tope_s (300): sus tarjetas tardías no se cruzan con otro envío. Después ocupa SÓLO su lugar (27 y 28-11: un
   // dudoso frenaba TODO 20-40 min). Sin clicMs (no se sabe desde cuándo) no frena. Consumidores: hayDudoso / el aviso (content.js)
   CF.dudosoFrena = (g, ahora, tope_s) => !!(g && g.clic && !g.llegada && Number.isFinite(g.clicMs) && ahora - g.clicMs < (Number(tope_s) || 300) * 1000);
+  // (0.7.2.46, Leandro 29-11: la bajada 1080p corre EN PARALELO; ejemplo = flow_rapido.js mirarBajando) la 1080p pedida y soltada
+  // (BAJANDO_1080 = {t0, intento, bajada: lo que el SW tiene en `bajadas[nombre]`}) → 'esperar' | 'listo' | 'reintentar' | 'bajar720'.
+  // Lista en el SW = 'listo' aunque haya vencido (tras una recarga: se anota, nunca se re-pide). Vence a cfg.timeout_descarga_mejorada_s
+  // (270) o la descarga se interrumpió → la 1.ª vez se re-pide (mismo nombre), la 2.ª se baja la 720p. Con Chrome ya bajándola al vencer,
+  // se le da cfg.timeout_descarga_s (120) más: pedir otra duplicaría el archivo. Consumidor: vigia1080 (content.js)
+  CF.bajada1080 = (e, ahora, cfg) => {
+    cfg = cfg || {};
+    const b = (e && e.bajada) || null;
+    if (b && b.estado === 'listo' && b.ok) return 'listo';
+    const tope = (Number(cfg.timeout_descarga_mejorada_s) || 270) * 1000;
+    const pasado = ahora - ((e && e.t0) || 0);
+    const falla = (b && b.estado === 'listo' && !b.ok)
+      || (pasado > tope && !(b && b.estado !== 'listo' && pasado <= tope + (Number(cfg.timeout_descarga_s) || 120) * 1000));
+    if (!falla) return 'esperar';
+    return ((e && e.intento) || 1) < 2 ? 'reintentar' : 'bajar720';
+  };
   // (0.7.2.42, Leandro 26-11 «BAJAR en 720p, siempre») la calidad de bajada entre los textos NORMALIZADOS del submenú → índice o -1.
   // Video: ext.descarga_calidad_video_regex (+ sustitutos); nunca lo que REESCALA o cobra (ext.descarga_excluir_video_regex: 1080p,
   // 4K, «Resolución mejorada», «Reescalado»: ~45-60 s por clip que frenaban el envío siguiente) y el respaldo «la más alta» nunca
@@ -759,6 +787,19 @@
     return [...new Set(m)];
   };
   CF.CLAVES_OCUPADO = ['run', 'prog', 'bajadas', 'nombres', 'frenoCuenta', 'recarga', 'productoSubido'];
+  // (29-11, Leandro «arreglá y dejá clean el re-sizing de las ventanas») MUDAR la pestaña a la ventana propia (Empezar / Seguir) NO
+  // es recargar: misma pestaña, sin F5, Flow sigue generando y las descargas siguen. Sólo la frenan los CLICS en curso (la corrida
+  // 'corriendo') y una subida (arrastrar a otra ventana la cortaría). Con CF.ocupado (lo de recargar) casi nunca se mudaba: tras una
+  // pausa siempre hay algo «generando» / «listo para bajar» y la pausa misma contaba como en vuelo → la ventana nunca quedaba fija.
+  CF.noMudar = (o) => {
+    const { run = {}, prog = {}, productoSubido = null } = o || {};
+    const m = [];
+    const ahora = Date.now();
+    if (CF.vivo(run || {}) && (run || {}).estado === 'corriendo') m.push('la corrida está corriendo (clics en curso)');
+    for (const [id, p] of Object.entries(prog || {})) if (p && typeof p === 'object' && p.subiendo) m.push(id + ': subiendo una imagen a Flow');
+    for (const [proy, x] of Object.entries(productoSubido || {})) if (x && x.subiendo && ahora - (x.subiendo.t || 0) < 5 * 60e3) m.push('subiendo el producto (…' + String(proy).slice(-8) + ')');
+    return m;
+  };
 
   CF.cargarCola = async (S, o) => {
     const { run, cola: previa, prog = {}, cfg = {}, enFlowGuardado = {} } = await leer(S, ['run', 'cola', 'prog', 'cfg', 'enFlowGuardado']);

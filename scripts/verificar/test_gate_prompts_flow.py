@@ -106,6 +106,16 @@ H = correr(doc([("1", "x", "Render 3d: oído.", "Push in. The ear glows.", ""),
 chk("aperturas de la lista: sin hallazgos", not H, H)
 H = correr(doc([("1", "x", "Hombre.", "Handheld selfie. The man talks.", "")]))
 chk("«Handheld selfie.» fuera de lista = AMARILLO (no frena)", amarillos(H, "apertura") == {"1"} and not rojos(H), H)
+# 29-11 (Leandro): en réplicas la apertura copia la cámara MEDIDA de la ref (camara_plano.py) → esas aperturas valen
+H = correr(doc([("1", "x", "Hombre.", "Locked-off tripod shot. The man waits.", ""),
+                ("2", "x", "Hombre.", "Pan left. The man waits.", ""),
+                ("3", "x", "Hombre.", "Pan right. The man waits.", ""),
+                ("4", "x", "Hombre.", "Tilt up. The man waits.", ""),
+                ("5", "x", "Hombre.", "Tilt down. The man waits.", ""),
+                ("6", "x", "Render 3d: oído.", "Pull back. The ear glows.", "")]))
+chk("aperturas de réplica (Locked-off tripod / Pan / Tilt / Pull back): sin hallazgos", not H, H)
+H = correr(doc([("1", "x", "Hombre.", "Locked-off static camera. The man waits.", "")]))
+chk("«…static camera» sigue ROJO aunque diga locked-off", "1" in rojos(H, "cámara"), H)
 
 print("── cuadro 0")
 H = correr(doc([("4", "x", "ugc, iphone shot. Hombre, cierra el baúl del auto.", "Handheld shot. The man closes the car trunk.", "")]))

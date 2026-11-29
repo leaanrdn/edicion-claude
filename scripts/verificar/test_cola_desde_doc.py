@@ -5,7 +5,7 @@ propia lectura de `_bloques-*.json` / `*-avatar-bloques.md` / `broll-planos.json
 Copia la forma de test_brief_tanda_flow.py (chk + fallas + exit 1). H75 = el doc del árbol (`<raíz>/../MENTRA-H75-
 PRODUCCION.md`); H74 = el doc armado en un temporal con `test_doc_flow_adjuntos.armar` + `doc_pdf` (como el otro test).
 Cada ítem lleva: el nombre a renombrar (`ren`), los adjuntos por nombre, el fotograma «Iniciar» por nombre, las copias
-(a-roll ×2, b-roll ×1, pizarra ×1) y el modelo (LP; la pizarra faceless = Omni 10 s). Los destinos de las bajadas son los
+(29-11, `cupos_flow.copias`: Lite a-roll ×3, Lite b-roll ×2 → destino `ad<N>-B<K>{-j}.mp4`, modelo que cobra ×1) y el modelo (LP; la pizarra faceless = Omni 10 s). Los destinos de las bajadas son los
 de `vigilar_bajadas.esperado` (paridad). El ritmo de una pestaña (8/6 en curso, pausa 35-50 s cada ~15) sale de
 `cupos_flow.UNA_PESTANA` y la extensión lo lee de selectores-v2.json `ritmo_video` (paridad).
 """
@@ -22,7 +22,7 @@ sys.path.insert(0, str(EDIC / "scripts" / "flow"))
 DOC75 = EDIC.parent / "MENTRA-H75-PRODUCCION.md"
 EXT = EDIC / "scripts" / "flow" / "extension-v2"
 DEST_A = re.compile(r"^Downloads/.+/_flow/bajadas-\d{4}/aroll/ad(\d+)-b(\d+)-(\{j\}|1)\.mp4$")
-DEST_B = re.compile(r"^Downloads/.+/_flow/bajadas-\d{4}/broll/ad(\d+)-B(\d+)\.mp4$")
+DEST_B = re.compile(r"^Downloads/.+/_flow/bajadas-\d{4}/broll/ad(\d+)-B(\d+)(\{-j\})?\.mp4$")   # 29-11: b-roll ×2 → «{-j}»
 DEST_F = re.compile(r"^Downloads/.+/_flow/bajadas-\d{4}/broll/ad(\d+)-B(\d+)\.jpg$")   # b-roll IMAGEN fija (13-11, H76)
 DOC76 = EDIC.parent / "MENTRA-H76-PRODUCCION.md"
 
@@ -49,7 +49,7 @@ def nombres_de(items):
         nombre = x["destino"].rsplit("/", 1)[1]
         sub = "aroll" if x["tipo"] == "video_aroll" else "broll"
         for j in range(1, (x.get("copias") or 1) + 1):
-            out.add((int(m.group(1)), sub, nombre.replace("{j}", str(j))))
+            out.add((int(m.group(1)), sub, nombre.replace("{j}", str(j)).replace("{-j}", "" if j == 1 else f"-{j}")))
     return out
 
 
@@ -57,7 +57,8 @@ def nombres_vigilar(esp):
     out = set()
     for n, p in esp.items():
         out |= {(n, "aroll", f"ad{n}-b{k}-{j}.mp4") for k, m in p["aroll"].items() for j in range(1, m + 1)}
-        out |= {(n, "broll", f"ad{n}-B{k}.mp4") for k in p["broll"]}
+        out |= {(n, "broll", f"ad{n}-B{k}" + ("" if j == 1 else f"-{j}") + ".mp4") for k in p["broll"]
+                for j in range(1, p.get("broll_copias", 1) + 1)}
         out |= {(n, "broll", f"ad{n}-B{k}.jpg") for k in p.get("fija", [])}
     return out
 
@@ -95,19 +96,22 @@ if __name__ == "__main__":
         m1 and s and f3 and s["derivada_de"] == m1["id"] and m1["id"] in s["depende_de"] and f3["derivada_de"] == s["id"]
         and s["adjuntos"] == [], f"({s and s['derivada_de']} · {f3 and f3['derivada_de']})")
     b2 = next((x for x in its if x["id"] == "c1-aroll-b2"), None)
-    chk("H75 c1 b2: a-roll ×2 LP 8 s, Iniciar «H75c1 Sangre» por nombre, depende de esa imagen",
-        b2 and b2["tipo"] == "video_aroll" and b2["iniciar"] == "H75c1 Sangre" and b2["copias"] == 2 and b2["modelo"] == "lp"
+    chk("H75 c1 b2: a-roll ×3 LP 8 s (29-11: Lite a-roll ×3), Iniciar «H75c1 Sangre» por nombre, depende de esa imagen",
+        b2 and b2["tipo"] == "video_aroll" and b2["iniciar"] == "H75c1 Sangre" and b2["copias"] == 3 and b2["modelo"] == "lp"
         and b2["dur"] == "8 s" and b2["depende_de"] == [s["id"]] and b2["prompt_video"].startswith("[UGC")
         and b2["etiqueta"] == "b2", f"({b2 and {k: b2[k] for k in ('iniciar', 'copias', 'modelo', 'dur', 'depende_de')}})")
     chk("H75 c1 b2: destino Downloads/<T>/_flow/bajadas-<ddmm>/aroll/ad1-b2-{j}.mp4", b2 and DEST_A.match(b2["destino"])
         and b2["destino"].endswith("/aroll/ad1-b2-{j}.mp4"), f"({b2 and b2['destino']})")
     B1 = next((x for x in its if x["id"] == "c2-broll-B1"), None)
     B3 = next((x for x in its if x["id"] == "c2-broll-B3"), None)
-    chk("H75 c2 B3: b-roll ×1 LP 8 s, copia de B1 (derivada_de), renombrar e Iniciar «H75c2 B3», su «Veo:»",
+    chk("H75 c2 B3: b-roll ×2 LP 4 s (29-11; 27-11 «b-roll = 4 s»), copia de B1 (derivada_de), renombrar e Iniciar «H75c2 B3», su «Veo:»",
         B1 and B3 and B3["tipo"] == "video_broll" and B3["derivada_de"] == B1["id"] and B1["id"] in B3["depende_de"]
-        and B3["ren"] == B3["iniciar"] == "H75c2 B3" and B3["copias"] == 1 and B3["modelo"] == "lp" and B3["dur"] == "8 s"
+        and B3["ren"] == B3["iniciar"] == "H75c2 B3" and B3["copias"] == 2 and B3["modelo"] == "lp" and B3["dur"] == "4 s"
         and len(B3["prompt_imagen"] or "") > 50 and (B3["prompt_video"] or "").startswith("Static shot")
-        and B3["destino"].endswith("/broll/ad2-B3.mp4"), f"({B3 and {k: B3[k] for k in ('derivada_de', 'iniciar', 'destino')}})")
+        and B3["destino"].endswith("/broll/ad2-B3{-j}.mp4"), f"({B3 and {k: B3[k] for k in ('derivada_de', 'iniciar', 'copias', 'dur', 'destino')}})")
+    chk("copias: UNA fuente (cupos_flow.copias): cobra ×1 · Lite b-roll ×2 · Lite a-roll ×3",
+        hasattr(CU, "copias") and (CU.copias("aroll"), CU.copias("broll"), CU.copias("aroll", cobra=True), CU.copias("broll", cobra=True)) == (3, 2, 1, 1),
+        f"({getattr(CU, 'COPIAS_LITE', None)})")
     c3b1 = next((x for x in its if x["id"] == "c3-broll-B1"), None)
     c3m = por_ren(its, "H75c3 EllaCama MADRE")
     chk("H75 c3 B1: adjunta la madre POR NOMBRE y depende de ella (va después)", c3b1 and c3m and
@@ -170,7 +174,7 @@ if __name__ == "__main__":
             x["copias"] == 1 and x["modelo"] == "omni" and x["dur"] == "10 s" and x["destino"].endswith(f"/aroll/ad1-{x['etiqueta']}-1.mp4")
             for x in p1), f"({[(x['id'], x['copias'], x['modelo'], x['dur']) for x in p1][:2]})")
         p3 = [x for x in i4 if x["pieza"] == "c3" and x["tipo"] == "video_aroll"]
-        chk("H74 c3: a-roll ×2 LP 8 s", p3 and all(x["copias"] == 2 and x["modelo"] == "lp" and x["dur"] == "8 s" for x in p3))
+        chk("H74 c3: a-roll ×3 LP 8 s", p3 and all(x["copias"] == 3 and x["modelo"] == "lp" and x["dur"] == "8 s" for x in p3))
         chk("H74: paridad de nombres con vigilar_bajadas (--x1 ad1)", nombres_de(i4) == nombres_vigilar(VB.esperado("H74", [md], x1={"ad1"})),
             f"({len(nombres_de(i4))} vs {len(nombres_vigilar(VB.esperado('H74', [md], x1={'ad1'})))})")
         chk("H74: cada ítem va después de lo que necesita", orden_ok(i4) is None, f"({orden_ok(i4)})")
@@ -197,6 +201,20 @@ if __name__ == "__main__":
     campos = set(re.findall(r"'(\w+)'", m.group(1))) if m else set()
     chk("comun.js CF.CAMPOS lleva ren, adjuntos, iniciar, copias, modelo, dur", {"ren", "adjuntos", "iniciar", "copias", "modelo", "dur"} <= campos,
         f"({sorted(campos)})")
+    # 29-11: «{-j}» = copia 1 SIN sufijo (el principal ad<N>-B<K>.mp4), copia j → «-j» (CF.nombresCopias, comun.js)
+    jn = subprocess.run(["node", "-e", "const CF=require(process.argv[1]);const f=CF.nombresCopias||(()=>null);console.log(JSON.stringify("
+                         "[f('x/ad2-B3{-j}.mp4',2),f('x/ad1-b2-{j}.mp4',3),f('x/ad1-b1-1.mp4',1),f('x/ad2-B3.mp4',2)]))", str(EXT / "comun.js")],
+                        capture_output=True, text=True, encoding="utf-8")
+    try:
+        nc = json.loads(jn.stdout.strip().splitlines()[-1])
+    except Exception:
+        nc = None
+    chk("CF.nombresCopias: {-j} → ad2-B3.mp4 + ad2-B3-2.mp4 · {j} → -1..-3 · ×1 tal cual · ×2 sin marcador → null",
+        nc == [["x/ad2-B3.mp4", "x/ad2-B3-2.mp4"], ["x/ad1-b2-1.mp4", "x/ad1-b2-2.mp4", "x/ad1-b2-3.mp4"], ["x/ad1-b1-1.mp4"], None],
+        f"({nc} {jn.stderr[-200:]})")
+    ct = (EXT / "content.js").read_text(encoding="utf-8")
+    md = re.search(r"function destinoDirecto\(item, lista\) \{(.+?)\n  \}", ct, re.S)
+    chk("content.js destinoDirecto usa CF.nombresCopias", bool(md and "CF.nombresCopias(" in md.group(1)), "")
 
     # ---- el ritmo: UNA fuente (cupos_flow.UNA_PESTANA) y la extensión con lo mismo (selectores-v2.json ritmo_video)
     v2 = json.loads((EXT / "selectores-v2.json").read_text(encoding="utf-8"))

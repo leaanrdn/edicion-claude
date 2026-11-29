@@ -1,0 +1,15 @@
+{
+ "fecha": "29-11",
+ "quien": "Leandro",
+ "reglas_archivo": "reglas/PROMPTS-E-IMAGENES.md",
+ "reglas_seccion": "## ⛔⛔ Réplica: la apertura de cámara del Veo = el movimiento MEDIDO de la referencia (29-11)",
+ "reglas_texto": "⛔⛔ (29-11, Leandro) Réplica: la apertura de cámara del Veo = el movimiento MEDIDO de la ref (`scripts/analisis/camara_plano.py`; `planos_a_cuadros.py` lo deja en cada plano del `_PLANOS.json` como `camara {tipo, seguro, veo}`); ref estática → `Locked-off tripod shot.` («Static camera» sigue PROHIBIDO) · paneo → `Pan left.`/`Pan right.` · tilt → `Tilt up.`/`Tilt down.` · push_in → `Push in.` · pull_back → `Pull back.` · handheld → `Handheld shot.` (vale también para 3D). `seguro: false` (plano corto, persona que llena el cuadro, sin textura, cerca del umbral, pip/split/insert) → la apertura de siempre. Tracking no se distingue de paneo (sale como paneo). Fuera de réplicas sigue `Handheld shot.` / `Push in.`. `gate_prompts_flow.py` acepta esas aperturas. Motivo: los prompts no reflejaban la cámara de la ref (29-11, Leandro). Brief: `guiones/REPLICAS-LEAN/_BRIEF-AGENTES-PLANOS.md` § Veo.",
+ "skills": ["renovacion"],
+ "resumen": "Réplica: apertura de cámara del Veo = `camara.veo` medido de la ref (estática → Locked-off tripod shot.)",
+ "recordatorio": "Réplica: la apertura del Veo copia `camara.veo` del _PLANOS.json (estática → «Locked-off tripod shot.»; seguro false → la de siempre)",
+ "imprevisto": {
+  "sintoma": "Réplicas: todo Veo salía «Handheld shot.»/«Push in.» aunque la ref fuera trípode o paneo",
+  "causa": "planos_a_cuadros no medía cámara, el brief fijaba la apertura y shot_analysis.camera_movement promediaba 6 cuadros salteados (handheld→estática, paneo invertido)",
+  "accion": "scripts/analisis/camara_plano.py (cuadros seguidos, fondo sin persona, afín RANSAC) → `camara.veo` en _PLANOS.json; brief y gate lo usan; test_camara_plano.py"
+ }
+}

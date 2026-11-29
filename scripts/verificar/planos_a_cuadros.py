@@ -11,7 +11,8 @@ Uso:  python scripts/verificar/planos_a_cuadros.py Downloads/R74 [t4 t5 …] [--
 Sale: <T>/_referencias/_analisis/_planos/<ref>_pNN.jpg + <ref>_PLANOS.json
       (por plano: n, t0, t1, quien, composicion, tipo_imagen, medio, persona, dice = lo que la VOZ de la
        referencia dice en ese tramo, la respuesta de `_dudosos/_RESPUESTAS.json` si el plano fue dudoso,
-       07-11: `habla_camara` {modo, seguro, por} y `espacio` "E2"; arriba `habla_camara` (resumen) y `espacios`)
+       07-11: `habla_camara` {modo, seguro, por} y `espacio` "E2"; arriba `habla_camara` (resumen) y `espacios`;
+       29-11: `camara` {tipo, seguro, veo, por} = movimiento de cámara medido por `scripts/analisis/camara_plano.py`)
 
 07-11 (Leandro: «que identifique cuando la persona habla a cámara» + «misma escenografía entre planos»): si el
 análisis es anterior y no trae esos campos, se calculan acá desde la caché (`_work_sin_gemini/<ref>/b_boca.json`,
@@ -65,6 +66,19 @@ def habla_y_espacios(ref_dir, ref, d, words, cache_esp=None, modelos=None):
     return hc, esp
 
 
+def camara(ref_dir, ref, d):
+    """29-11 (Leandro: el movimiento de cámara de la ref no llegaba al Veo): `camara` por plano {tipo, seguro, por, mov,
+    veo} — la del análisis si ya viene; si no, `camara_plano.por_planos` (CPU, caché `_work_sin_gemini/<ref>/camara.json`)."""
+    planos = d["planos"]
+    if planos and all(p.get("camara") for p in planos):
+        return [p["camara"] for p in planos]
+    p = str(RAIZ / "scripts" / "analisis")
+    if p not in sys.path:
+        sys.path.insert(0, p)
+    import camara_plano as CP
+    return CP.por_planos(Path(ref_dir) / f"{ref}.mp4", planos, Path(ref_dir) / "_analisis" / "_work_sin_gemini" / ref)
+
+
 def esp_v4(esp):
     """True si los espacios ya traen `repetidos` (v4). Sin eso, «0 clips reusados» sería mentira: no se midió."""
     return esp is not None and "repetidos" in esp
@@ -114,6 +128,11 @@ def main(T, refs, out_dir=None, cache_esp=None):
     for ref, (d, words, hc, esp) in datos.items():
         gp = an / "_work_sin_gemini" / ref / "gemma.json"
         gem = json.loads(gp.read_text(encoding="utf-8"))["planos"] if gp.exists() else []
+        try:
+            cam = camara(ref_dir, ref, d)
+        except Exception as e:  # noqa: BLE001 — sin cámara el manifiesto sale igual (el brief usa la apertura de siempre)
+            print(f"{ref}: cámara FALLÓ ({str(e)[:160]}) — sigue sin `camara`")
+            cam = []
         out = []
         for n, p in enumerate(d["planos"]):
             t0, t1 = p["t0"], p["t1"]
@@ -131,6 +150,10 @@ def main(T, refs, out_dir=None, cache_esp=None):
             h = p.get("habla_camara")
             if h:   # 07-11: HC habla a cámara (= PLANO FUERA) · HP habla sin mirar · MC mira muda (= VO, NO es a-roll)
                 e["habla_camara"] = {k: h[k] for k in ("modo", "seguro", "por") if k in h}
+            if n < len(cam) and cam[n]:   # 29-11: movimiento de cámara medido; `veo` = apertura del Veo (sólo si seguro)
+                # `corte_interno` [t…] = tomas pegadas que limites_plano no separó → ahí hay planos de más (O03 p2)
+                e["camara"] = {k: cam[n][k] for k in ("tipo", "seguro", "veo", "por", "temblor", "corte_interno")
+                               if k in cam[n]}
             if esp is not None:
                 e["espacio"] = (esp.get("plano_espacio") or {}).get(str(n + 1))
                 # 07-11 noche (Leandro: «son el mismo clip invertido» · «p125 es un clip pero 4 a la vez»): el plano

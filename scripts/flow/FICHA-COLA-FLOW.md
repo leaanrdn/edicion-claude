@@ -22,10 +22,10 @@ La ficha junta todo **por pieza**, con sólo lo que decide Claude. Lo demás sal
 
 ```ficha
 tanda: FORMATOS-13-2026-11-22
-resolucion: 1080p          # la bajada de video. Siempre 1080p (regla 22-11; `rebajar-1080` repara lo viejo).
+resolucion: 1080p          # la bajada de video. Estándar 1080p «Reescalado» (29-11, pisa el 720p del 26-11); nunca 4K.
                            # La resolución de GENERACIÓN es cfg.resolucionMinima y no va acá.
-modelo: omni               # por defecto para los clips: omni | veo-lite (Veo 3.1 - Lite [Lower Priority])
-copias: 1                  # por defecto: a-roll ×2 y b-roll ×1 (regla 10-11) salvo que la ficha diga otra cosa
+modelo: omni               # ejemplo de FORMATOS-13 (pedido momentáneo); ESTÁNDAR = veo-lite (Veo 3.1 - Lite [Lower Priority], 24-11)
+copias: 1                  # modelo que cobra (omni) = ×1 · veo-lite: a-roll ×3, b-roll ×2 (29-11, FLOW-RAPIDO §5) salvo que la ficha diga otra cosa
 piezas:
   p01:
     carpeta: p01-oculia-doctor-split          # destino = Downloads/<tanda>/<carpeta>/flow/

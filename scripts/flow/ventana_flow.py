@@ -15,7 +15,7 @@ la de Flow) queda:
   · SIN activarla nunca: SetWindowPos con SWP_NOACTIVATE y SetWindowPlacement con SW_SHOWNOACTIVATE. Este archivo no nombra
     ninguna función que dé el foco (el test lo mira). Sólo se llama a Windows si algo está mal (nada de parpadeo).
 Una ventana AJENA (la de Leandro, con sus pestañas) NO se toca nunca, aunque tenga la pestaña de Flow: `estado` dice por qué y la
-pestaña se muda sola a una ventana propia al Empezar/Seguir (con nada en vuelo) o con `puente_flow.py abrir`. Si la que estaba
+pestaña se muda sola a la ventana propia al Empezar/Seguir (salvo clics en curso o una subida; 29-11) o con `puente_flow.py abrir`. Si la que estaba
 fija deja de ser propia y sola, se suelta (NOTOPMOST).
 
 Quién hace qué: la EXTENSIÓN sólo DICE cuál es (foto.ventana_corrida: windowId + propia + pestañas + bounds en DIP + estado +
@@ -63,6 +63,23 @@ costado, con una AppBar de Windows (SHAppBarMessage ABM_NEW · QUERYPOS · SETPO
     reserva). Un puente VIEJO (sin sin_franja) con la reserva puesta la achicaba a 687 y peleaba contra el mínimo de Brave (~500 px).
   · CLI: `ventana_flow.py franja --estado` (qué hay y el área) · `franja --soltar` (YA; con una corrida viva el puente la vuelve
     a poner: para que no vuelva, `puente_flow.py ajustes --ventana-fija no`).
+
+(29-11, Leandro «arreglá y dejá clean el re-sizing de las ventanas: ventana ÚNICA de Cola Flow en el tercio derecho, y el resto la
+otra ventana») Por qué casi nunca quedaba armada, y qué cambió (el diseño de arriba NO cambia):
+  · La MUDANZA al Seguir no pasaba nunca: control.js aPropia pedía «nada en vuelo» con el criterio de RECARGAR (CF.ocupado + la
+    memoria de la pestaña) y además «la corrida está pausa»; tras una pausa siempre hay un video generándose o «preparando un
+    envío» → la pestaña se quedaba en la ventana de Leandro y acá sólo se veía «sin fijar — … no la toco». Mudar no recarga (misma
+    pestaña, Flow sigue generando): ahora la frenan sólo los clics en curso o una subida (comun.js CF.noMudar).
+  · DOS «propias»: `abrir` creaba una y la mudanza otra (hasta 10 anotadas). Ahora UNA sola anotada; si ya hay una propia con sólo
+    pestañas de Flow (las de `abrir`), la de la corrida ENTRA ahí (tabs.move) y esas se cierran (son de Cola Flow).
+  · Las ventanas NO maximizadas de otros programas debajo de la franja quedaban tapadas (Windows sólo acomoda las maximizadas):
+    Fijador._correr_otras las corre a 0–1180 (correr_fuera) sin activarlas, una vez por corrida; al soltar la franja vuelven a su
+    lugar si siguen donde las dejé (_devolver_otras). Si el puente muere de golpe, quedan corridas (la franja sí se suelta sola).
+  · La pausa automática por RECARGA («Se recargó la pestaña» / «Se cortó (¿se cerró Chrome?)», cartel 'recarga') no se retoma
+    sola: ahora cuenta como SIN corrida (PAUSAS_ESPERAN_SEGUIR) y suelta; antes dejaba la pantalla partida hasta el próximo Seguir.
+  · Sigue abierto (no es de este archivo): con 740 px Flow esconde el ⚙ («vídeos silenciosos» pide la mano, IMPREVISTOS 23-11 G) y
+    la ventana sin foco puede dejar un clic sin entrar (27-11); con la ventana TOPMOST y visible Chrome no la da por tapada, pero el
+    foco del SO no se roba nunca (diseño).
 """
 from __future__ import annotations
 
@@ -76,6 +93,10 @@ TOL = 2           # px: ya está en su lugar (nada de parpadeo por 1 px)
 TOL_MATCH = 3     # px: el rectángulo de la extensión (DIP → px) contra el de Windows
 CADA_S = 1.5      # cada cuánto mira (una ventana minimizada vuelve sola en ≤ 1,5 s)
 PAUSA_PEDIDA = "En pausa (pedida)"   # = el comienzo de content.js MSG_PAUSA: la pausa de Leandro / `mando pausa` (sin cartel)
+# (29-11) pausas automáticas que NO se retoman solas (cartel de comun.js; la de «Se recargó la pestaña» / «Se cortó (¿se cerró
+# Chrome?)»): esperan un Seguir de Leandro o de Claude, a veces horas → sin corrida (suelta). Vivo 29-11 03:02: con la pestaña en la
+# propia, la pausa «Se cortó» dejaba la pantalla partida y la ventana arriba de todo sin generar nada.
+PAUSAS_ESPERAN_SEGUIR = ("recarga",)
 
 SWP_NOSIZE, SWP_NOMOVE, SWP_NOACTIVATE = 0x1, 0x2, 0x10
 SWP_COLOCAR = SWP_NOACTIVATE                           # mover + tamaño + HWND_TOPMOST, en UNA llamada
@@ -160,6 +181,17 @@ def linea_franja(f) -> str | None:
         return (f"franja reservada: {l}–{r} (las ventanas MAXIMIZADAS usan el resto"
                 + (f": área de trabajo {tr[0]},{tr[1]}–{tr[2]},{tr[3]}" if tr else "") + ")")
     return "franja: sin reservar — " + str(f.get("motivo") or "?")
+
+
+def correr_fuera(vis, izq, der, ajustable=True) -> tuple:
+    """(29-11, Leandro «el resto la otra ventana») Lo VISIBLE (x, y, w, h) de una ventana NO maximizada que se mete en la franja →
+    adónde va para quedar entera en izq–der (el área libre, 0–1180): se corre a la izquierda lo justo (pegada a la franja) sin cambiar
+    el tamaño; si es más ancha que el área, ocupa el área entera (sólo si es `ajustable`; si no, queda pegada a izq). Alto y y, igual."""
+    x, y, w, h = (int(v) for v in vis)
+    izq, der = int(izq), int(der)
+    if w >= der - izq:
+        return (izq, y, der - izq if ajustable else w, h)
+    return (min(x, der - w) if x + w > der else x, y, w, h)
 
 
 def con_bordes(vis, bordes) -> tuple:
@@ -274,6 +306,8 @@ def corrida(foto) -> tuple[bool, str]:
     if est == "pausa":
         if not run.get("cartel") and str(run.get("msg") or "").startswith(PAUSA_PEDIDA):
             return False, "pausa pedida (Seguir la vuelve a fijar)"
+        if str((run.get("cartel") or {}).get("clave") or "") in PAUSAS_ESPERAN_SEGUIR:   # (29-11) no se retoma sola: no genera
+            return False, "pausa por " + str((run.get("cartel") or {}).get("corto") or "recarga")[:60] + " (Seguir la vuelve a fijar)"
         return True, "pausa automática (" + str((run.get("cartel") or {}).get("corto") or run.get("msg") or "?")[:60] + ")"
     if est == "frenado":
         return False, "la cola está frenada (Empezar / Seguir la vuelve a fijar)"
@@ -304,8 +338,8 @@ def linea(r: dict | None) -> str:
 def ajena(v: dict) -> str | None:
     """(Leandro 20-11 «NUNCA agarrar una ventana ya abierta») por qué NO se toca la ventana de la pestaña de Flow, o None si es la
     PROPIA de Cola Flow con UNA sola pestaña."""
-    remedio = (": no la toco · se muda sola a una ventana propia al Empezar/Seguir (con nada en vuelo) o abrí una: "
-               "puente_flow.py abrir")
+    remedio = (": no la toco · se muda sola a la ventana propia al Empezar/Seguir (salvo clics en curso o una subida) o abrí "
+               "una: puente_flow.py abrir")
     if "propia" not in v:
         return "la extensión no dice si la ventana es propia (v < 0.7.2.24: puente_flow.py recargar)" + remedio
     if v.get("propia") is not True:
@@ -330,6 +364,7 @@ class Fijador:
         self.bordes = None   # los bordes invisibles medidos con la ventana normal (para restaurarla directo a su lugar)
         self.ultimo = None
         self.obj = None
+        self.corridas = {}   # (29-11) las otras ventanas que corrí fuera de la franja: hwnd → (rect original, rect que le puse)
 
     def resumen(self) -> dict | None:
         return self.ultimo
@@ -360,6 +395,7 @@ class Fijador:
         if self.franja is not None:
             try:
                 self.franja.parar()
+                hizo += self._devolver_otras()
                 r["franja"] = {"activa": False, "motivo": f"{motivo}: el área de trabajo vuelve entera"}
             except Exception as e:
                 r["franja"] = {"activa": False, "motivo": f"error {e!r}"[:200]}
@@ -394,11 +430,14 @@ class Fijador:
             no_fija = isinstance(foto, dict) and (foto.get("cfg") or {}).get("ventanaFija") is False
             if no_fija or r.get("sin_corrida") or "soltar" in r["hizo"]:
                 self.franja.parar()
+                r["hizo"] += self._devolver_otras()
                 return {"activa": False, "motivo": ("--ventana-fija no: el área de trabajo vuelve entera" if no_fija
                                                     else "sin corrida: el área de trabajo vuelve entera" if r.get("sin_corrida")
                                                     else "la ventana de Flow ya no es la propia (ver «ventana:»): la solté")}
             if r.get("rect") and not r.get("motivo") and r.get("hwnd") is not None:
                 d = dict(self.franja.asegurar(r["hwnd"]))
+                if d.get("activa") and d.get("rect"):
+                    r["hizo"] += self._correr_otras(r, d["rect"])
             else:
                 d = dict(self.franja.estado())
             if r.get("trabajo"):
@@ -406,6 +445,46 @@ class Fijador:
             return d
         except Exception as e:   # nunca tira abajo el paso de la ventana
             return {"activa": False, "motivo": f"error {e!r}"[:200]}
+
+    def _correr_otras(self, r: dict, franja) -> list:
+        """(29-11, Leandro «el resto la otra ventana») Con la franja PUESTA, las ventanas NO maximizadas de otros programas que se
+        meten en ella (VS Code a 16–1820, p. ej.) se corren a 0–1180 (correr_fuera) SIN activarlas ni cambiar su orden. Cada una UNA
+        vez por corrida: si Leandro la vuelve a llevar a la derecha, queda donde la puso (nada de vaivén). Las maximizadas las
+        acomoda Windows y las de Brave, Brave (IMPREVISTOS 20-11); minimizadas, «siempre arriba» y pantalla completa, no se tocan.
+        `win` sin otras() (las de mentira viejas, otros sistemas) → nada."""
+        if not hasattr(self.win, "otras"):
+            return []
+        fl, ft, fr, fb = (int(v) for v in franja)
+        izq = int((r.get("trabajo") or (0,))[0])
+        hizo = []
+        for c in self.win.otras():
+            h = c["hwnd"]
+            if h == r.get("hwnd") or h in self.corridas or c.get("iconic") or c.get("zoomed") or c.get("topmost"):
+                continue
+            mx, my, mw, mh = (int(v) for v in (c.get("marco") or c["rect"]))
+            if mx + mw <= fl + TOL or mx >= fr or my >= fb or my + mh <= ft:   # no se mete en la franja (u otro monitor)
+                continue
+            vis = correr_fuera((mx, my, mw, mh), izq, fl, c.get("ajustable", True))
+            obj = con_bordes(vis, bordes_de(c))
+            self.win.mover_otra(h, obj)
+            self.corridas[h] = (tuple(c["rect"]), tuple(obj))
+            hizo.append(f"corrí la ventana {h} «{str(c.get('titulo') or '')[:40]}» a {_fmt(vis)}")
+        return hizo
+
+    def _devolver_otras(self) -> list:
+        """Al soltar la franja: cada ventana corrida vuelve a su lugar SI sigue donde la dejé (si Leandro la movió, la maximizó o la
+        minimizó, queda como él la dejó). Sin activarlas. Idempotente (la lista se vacía)."""
+        hizo = []
+        for h, (orig, puesto) in list(self.corridas.items()):
+            try:
+                i = self.win.info(h)
+            except Exception:
+                i = None
+            if i and not i.get("iconic") and not i.get("zoomed") and cerca(i.get("rect"), puesto):
+                self.win.mover_otra(h, orig)
+                hizo.append(f"devolví la ventana {h} a {_fmt(orig)}")
+        self.corridas.clear()
+        return hizo
 
     def _objetivo(self, foto) -> dict | None:
         if isinstance(foto, dict) and (foto.get("cfg") or {}).get("ventanaFija") is False:
@@ -911,6 +990,54 @@ class Win32:
         """HWND_NOTOPMOST: deja de estar «siempre arriba» (no la mueve ni la activa)."""
         self._px()
         self.u.SetWindowPos(hwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_FIJAR)
+
+    def otras(self) -> list:
+        """(29-11) Las ventanas de los DEMÁS programas que se pueden correr fuera de la franja: de nivel superior, visibles, sin dueño,
+        con título y barra de título, no minimizadas ni maximizadas, ni «siempre arriba», ni herramienta, ni ocultas por DWM (las de
+        UWP que no se ven), ni el escritorio / la barra, ni pantalla completa. Las de Brave no (Brave acomoda las suyas al área nueva;
+        la de Leandro no se toca)."""
+        self._px()
+        hs = []
+
+        def cb(h, _l):
+            if h and self.u.IsWindowVisible(h) and not self.u.GetWindow(h, 4):
+                hs.append(h)
+            return True
+
+        self.u.EnumWindows(self.ENUM(cb), 0)
+        out = []
+        for h in hs:
+            if self.u.GetWindowTextLengthW(h) <= 0 or self.u.IsIconic(h) or self.u.IsZoomed(h):
+                continue
+            ex, st = self.u.GetWindowLongW(h, -20), self.u.GetWindowLongW(h, -16)
+            if ex & (0x80 | 0x8) or (st & 0x00C00000) != 0x00C00000:   # WS_EX_TOOLWINDOW | WS_EX_TOPMOST · sin WS_CAPTION
+                continue
+            cl = self.c.create_unicode_buffer(64)
+            self.u.GetClassNameW(h, cl, 64)
+            if cl.value in ("Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd", FRANJA_CLASE):
+                continue
+            oculta = self.wt.DWORD()
+            if self.d.DwmGetWindowAttribute(h, 14, self.c.byref(oculta), 4) == 0 and oculta.value:   # DWMWA_CLOAKED
+                continue
+            if self._exe(h) == self.exe:
+                continue
+            i = self.info(h)
+            if not i:
+                continue
+            mon = self._monitor(h).rcMonitor
+            mx, my, mw, mh = i["marco"]
+            if mx <= mon.l and my <= mon.t and mx + mw >= mon.r and my + mh >= mon.b:   # pantalla completa
+                continue
+            i["ajustable"] = bool(st & 0x00040000)   # WS_THICKFRAME: se le puede cambiar el ancho
+            out.append(i)
+        return out
+
+    def mover_otra(self, hwnd, rect) -> None:
+        """Lugar y tamaño de una ventana ajena SIN activarla ni cambiarle el orden (SWP_NOACTIVATE | SWP_NOZORDER |
+        SWP_NOOWNERZORDER). Una de un programa elevado no se deja (UIPI): queda donde estaba y no se reintenta."""
+        self._px()
+        x, y, w, h = (int(v) for v in rect)
+        self.u.SetWindowPos(hwnd, None, x, y, w, h, SWP_NOACTIVATE | 0x4 | 0x200)
 
 
 # ===================================================================== el PROCESO de la franja (ventana oculta + AppBar + bucle)
