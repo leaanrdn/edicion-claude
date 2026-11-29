@@ -1,0 +1,12 @@
+{
+ "fecha": "29-11",
+ "quien": "Leandro",
+ "cita": "los carteles iniciales/textos no son obligatorios; obviamente en las replicas tampoco porque rige la referencia",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔⛔ Cartel inicial / textos: OPCIONALES (29-11)",
+ "reglas_texto": "⛔⛔⛔ (29-11, Leandro) El cartel inicial (texto estático del arranque) y los textos dinámicos/eventuales NO son obligatorios en ningún video: los decide Claude por pieza al editar (con los catálogos `Downloads/RECURSOS-EDICION.md` y `Downloads/CATALOGO-FORMATOS-IA.md`), variando por video. Si el doc madre trae un texto, sigue yendo verbatim. RÉPLICA: rige la referencia (cartel/textos sólo si la ref los tiene, como la ref). PISA «CARTEL / TEXTO ESTÁTICO EN TODOS LOS VIDEOS» (29-10 20:2x). Motivo: Leandro 29-11 al pedir que el editor Opus medium aplique formatos y recursos visuales.",
+ "skills": ["renovacion"],
+ "resumen": "Cartel inicial y textos dinámicos OPCIONALES (decide Claude por pieza); réplica = como su referencia",
+ "recordatorio": "Cartel inicial / textos dinámicos = opcionales, los decide Claude por pieza; réplica = como su ref (pisa «cartel en TODOS» 29-10)",
+ "pisa": ["CARTEL / TEXTO ESTÁTICO EN TODOS LOS VIDEOS"]
+}

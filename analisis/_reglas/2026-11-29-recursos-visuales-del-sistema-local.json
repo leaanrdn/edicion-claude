@@ -1,0 +1,16 @@
+{
+ "fecha": "29-11",
+ "quien": "Leandro",
+ "cita": "la medida fue porque te pedi subs bold y me hiciste cualquier cosa. te tuve que pedir explicitamente que subs bold como el sistema local",
+ "reglas_archivo": "reglas/SUBS-CARTELES-OVERLAYS.md",
+ "reglas_seccion": "## ⛔⛔⛔ Editor Opus medium: todo recurso visual = el del SISTEMA LOCAL (29-11)",
+ "reglas_texto": "⛔⛔⛔ (29-11, Leandro) Al editar con Opus medium (renovadas, réplicas y CUALQUIER proyecto: 3D, marca personal, formatos de prueba), todo formato visual y recurso (subtítulo, cartel, texto dinámico, insert, zoom, transición) pedido por nombre o por descripción («subs bold», «karaoke», «cartel negro») = el recurso del SISTEMA LOCAL: nombre → `Downloads/RECURSOS-EDICION.md` / `Downloads/CATALOGO-FORMATOS-IA.md` → su id → se renderiza con el motor (`editar.py`/`subs.py`/scripts de `scripts/componer/`). «bold» = K-BOLD. Nunca un estilo inventado ni un render propio (Remotion/ffmpeg a mano) salvo que Leandro lo pida para ESE video. Motivo: pidió «subs bold» y salió otra cosa; tuvo que aclarar «como el sistema local».",
+ "skills": ["renovacion", "edicion-aroll"],
+ "resumen": "Editor Opus: todo recurso visual pedido (p. ej. «subs bold» = K-BOLD) = el del sistema local vía RECURSOS-EDICION.md + motor; nunca inventado",
+ "recordatorio": "Recurso visual pedido («subs bold», cartel, texto) = el del SISTEMA LOCAL (RECURSOS-EDICION.md → id → motor); «bold» = K-BOLD; nunca inventado",
+ "imprevisto": {
+  "sintoma": "Leandro pidió «subs bold» editando con Opus y salió un estilo cualquiera; tuvo que pedir «como el sistema local»",
+  "causa": "el editor Opus no traducía el nombre al catálogo local (RECURSOS-EDICION.md) y la ficha no traía los recursos visuales",
+  "accion": "regla en SUBS-CARTELES-OVERLAYS § Editor Opus medium; resolvedor de nombres + sección de recursos en la ficha (HERRAMIENTA 29-11)"
+ }
+}
