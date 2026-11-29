@@ -112,7 +112,7 @@
   "_nota_a_la_vez_imagen": "0.7.2.40 (Leandro 28-11 «cupo separado 3 videos + 4 imágenes»): `a la vez` del panel = cupo de VIDEOS; las imágenes en vuelo tienen este cupo propio. 0 = como antes (cupo compartido). 0.7.2.42 (Leandro 29-11): 3.",
   "a_la_vez_imagen": 3,
   "_nota_ritmo_minuto": "0.7.2.42 (Leandro 29-11, FLOW-RAPIDO §1): cada cada_s una tanda de `videos` envíos de video mandados seguidos (pausa_s entre uno y otro; pisa la pausa del panel) y, aparte, una de `imagenes`; ≤ vuelo_max videos generándose (2 tandas superpuestas: la del minuto N baja mientras sale la del N+1; con esto `a la vez` del panel no limita los videos). Sin la pausa cada ~15 videos de ritmo_video. CF.ritmoMinuto (comun.js). null = como 0.7.2.41.",
-  "ritmo_minuto": {"videos": 3, "imagenes": 3, "cada_s": 60, "pausa_s": [1, 3], "vuelo_max": 6},
+  "ritmo_minuto": {"videos": 4, "imagenes": 3, "cada_s": 60, "pausa_s": [1, 3], "vuelo_max": 8},
   "_nota_enviar_antes_de_bajar": "0.7.2.42 (Leandro 29-11; H79/CHIARA: la extensión esperaba la bajada antes de mandar el próximo): un envío de imagen o video que puede salir YA va antes que una bajada pendiente (plan()). false = como antes (primero la bajada).",
   "enviar_antes_de_bajar": true,
   "_nota_dudoso_tope": "0.7.2.42 (27 y 28-11: un dudoso frenaba TODO 20-40 min; regla de Leandro: ninguna acción en Flow > 5 min): un dudoso frena los envíos nuevos sólo sus primeros dudoso_tope_s; después ocupa SÓLO su lugar y la corrida lo mira sola aunque haya algo en vuelo, y lo reenvía hasta dudoso_auto_reenvios veces si no salió nada. dudoso_pausa true = como antes (el dudoso pausa toda la corrida hasta un Seguir).",

@@ -38,17 +38,20 @@ const mk = (arr) => ({ cola: arr.map(L.normItem), envios: [], log: [], freno: nu
 const v = (id) => ({ id, tipo: 'video', prompt: 'Close-up of a coffee cup ' + id, dur: '4 s' });
 const im = (id) => ({ id, tipo: 'imagen', prompt: 'A red apple ' + id });
 // cadencia
-let st = mk([v('v1'), v('v2'), v('v3'), v('v4'), im('i1'), im('i2'), im('i3'), im('i4')]);
+let st = mk([v('v1'), v('v2'), v('v3'), v('v4'), v('v5'), im('i1'), im('i2'), im('i3'), im('i4')]);
 const T = 1000000;
 const enviar = (it, t) => { it.st = 'enviado'; it.t_envio = t; st.envios.push({ tipo: it.tipo, t, id: it.id }); };
 out.primero = L.puedeEnviar(st, 'video', T).item.id;
-for (const id of ['v1', 'v2', 'v3']) enviar(st.cola.find((i) => i.id === id), T);
+// 29-11: tanda de video = 4 (estándar de Leandro); imagen sigue en 3
+for (const id of ['v1', 'v2', 'v3', 'v4']) enviar(st.cola.find((i) => i.id === id), T);
 out.cuarto_mismo_min = L.puedeEnviar(st, 'video', T + 30000);
 out.imagen_aparte = L.puedeEnviar(st, 'imagen', T + 30000).sale;
+for (const id of ['i1', 'i2', 'i3']) enviar(st.cola.find((i) => i.id === id), T);
+out.imagen_cuarta = L.puedeEnviar(st, 'imagen', T + 30000).sale;
 out.cuarto_min_siguiente = L.puedeEnviar(st, 'video', T + 60001).sale;
-// tope 6 en vuelo: 6 videos en vuelo de minutos anteriores
-st = mk([1, 2, 3, 4, 5, 6, 7].map((k) => v('w' + k)));
-st.cola.slice(0, 6).forEach((it, k) => enviar(it, T - 200000 + k));
+// tope 8 en vuelo: 8 videos en vuelo de minutos anteriores
+st = mk([1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => v('w' + k)));
+st.cola.slice(0, 8).forEach((it, k) => enviar(it, T - 200000 + k));
 out.tope6 = L.puedeEnviar(st, 'video', T);
 st.freno = 'captcha';
 out.freno = L.puedeEnviar(st, 'imagen', T).sale;
@@ -64,6 +67,9 @@ out.atrib_titulo_no = L.atribuir(['n1', 'viejo', 'otro'], tarj, L.huellaPrompt('
 out.atrib_con_duenio = L.atribuir(['viejo', 'otro'], [{ ...tarj[0], duenio: 'v9' }, ...tarj.slice(1)], h, 1);
 out.atrib_ambigua = L.atribuir(['otro'], tarj, h, 1);
 out.atrib_mencion = L.huellaPrompt('@[MAY1437 M1N] standing at a vanity') === L.huellaPrompt('standing at a vanity');
+// (MEDIDO 29-11 frp-i2) mención en el MEDIO: la tarjeta muestra el nombre de la mención; la huella no puede cruzarla
+out.atrib_mencion_medio = L.atribuir([], [{ k: 'i2', texto: 'Vertical photo of the woman from MAY1437 M1N holding a coffee cup', duenio: '' }],
+  L.huellaPrompt('Vertical photo of the woman from @[MAY1437 M1N] holding a coffee cup'), 1);
 // errores
 out.c_inusual = L.clasificar('warning No se pudo completar la acción Detectamos actividad inusual. Ten en cuenta…');
 out.c_audio = L.clasificar('No se pudo generar el audio');
@@ -103,16 +109,18 @@ except Exception:
     sys.exit(1)
 
 chk("cadencia: sale el 1.º pendiente", o["primero"] == "v1")
-chk("cadencia: 4.º video en el mismo minuto NO sale", o["cuarto_mismo_min"]["sale"] is False and "tanda" in o["cuarto_mismo_min"]["motivo"], o["cuarto_mismo_min"]["motivo"])
+chk("cadencia: 5.º video en el mismo minuto NO sale (tanda de video = 4)", o["cuarto_mismo_min"]["sale"] is False and "tanda" in o["cuarto_mismo_min"]["motivo"], o["cuarto_mismo_min"].get("motivo"))
 chk("cadencia: imágenes van aparte (salen aunque la tanda de video esté llena)", o["imagen_aparte"] is True)
+chk("cadencia: 4.ª imagen en el mismo minuto NO sale (tanda de imagen = 3)", o["imagen_cuarta"] is False)
 chk("cadencia: al minuto siguiente sale", o["cuarto_min_siguiente"] is True)
-chk("tope 6 videos en vuelo", o["tope6"]["sale"] is False and "6" in o["tope6"]["motivo"], o["tope6"]["motivo"])
+chk("tope 8 videos en vuelo", o["tope6"]["sale"] is False and "8" in o["tope6"]["motivo"], o["tope6"]["motivo"])
 chk("freno: nada sale", o["freno"] is False)
 chk("atribución: la nueva con la huella", o["atrib_ok"] == "n1", str(o["atrib_ok"]))
 chk("atribución: nunca por título de una vieja", o["atrib_titulo_no"] is None, str(o["atrib_titulo_no"]))
 chk("atribución: la que ya tiene dueño no se toma", o["atrib_con_duenio"] is None, str(o["atrib_con_duenio"]))
 chk("atribución: 2 nuevas con la misma huella = AMBIGUA (no por orden)", o["atrib_ambigua"] == "AMBIGUA", str(o["atrib_ambigua"]))
 chk("huella sin las menciones @[…]", o["atrib_mencion"] is True)
+chk("huella con mención en el medio calza con la tarjeta (frp-i2, 29-11)", o["atrib_mencion_medio"] == "i2", str(o["atrib_mencion_medio"]))
 chk("error: inusual en tarjeta → reintentar", o["c_inusual"] == {"clase": "inusual", "accion": "reintentar"}, str(o["c_inusual"]))
 chk("error: audio → reintentar", o["c_audio"]["accion"] == "reintentar")
 chk("error: menores → error y seguir", o["c_menores"] == {"clase": "politica-menores", "accion": "error"}, str(o["c_menores"]))

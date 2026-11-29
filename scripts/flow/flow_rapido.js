@@ -23,9 +23,10 @@
 
   // ------------------------------------------------------------------ constantes (FLOW-RAPIDO.md § 1 y § 3)
   L.CFG = {
-    tanda: 3,                 // prompts por tanda y por tipo
+    tanda: 3,                 // prompts por tanda (imagen; y video si no hay tanda_video)
+    tanda_video: 4,           // 29-11 Leandro «que ese sea el estándar»: 4 videos DISTINTOS por minuto (medido 3,2 clips/min)
     ventana_ms: 60000,        // una tanda por tipo cada 60 s
-    tope_videos_vuelo: 6,     // 2 tandas superpuestas
+    tope_videos_vuelo: 8,     // 2 tandas de video superpuestas
     tope_imagenes_vuelo: 6,
     perdida_ms: 5 * 60000,    // tarjeta sin terminar a los 5 min (99 % trabado) = perdida → se reenvía
     sin_tarjeta_ms: 45000,    // envío que no mostró tarjeta en 45 s = no salió → se reenvía
@@ -42,8 +43,13 @@
   L.norm = (s) => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
 
   // la «huella» de texto de un prompt para reconocer su tarjeta mientras se genera (Flow muestra el prompt en la tarjeta y en su
-  // aria-label hasta que le pone título): los primeros 40 caracteres normalizados del texto (sin las menciones @[…])
-  L.huellaPrompt = (prompt) => L.norm(String(prompt || '').replace(/@\[[^\]]*\]/g, ' ')).slice(0, 40);
+  // aria-label hasta que le pone título): hasta 40 caracteres normalizados del 1.er tramo de TEXTO del prompt sin menciones (con ≥ 12;
+  // si no, el tramo siguiente). (MEDIDO 29-11, frp-i2: con la huella «…woman from holding…» —la mención sacada del medio— la tarjeta
+  // no calzaba, porque la tarjeta muestra «…woman from MAY1437 M1N holding…»: la huella no puede cruzar una mención)
+  L.huellaPrompt = (prompt) => {
+    const tramos = String(prompt || '').split(/@\[[^\]]*\]/).map((s) => L.norm(s)).filter(Boolean);
+    return (tramos.find((s) => s.length >= 12) || tramos[0] || '').slice(0, 40);
+  };
 
   // ítem de la cola → normalizado. Campos: id, tipo imagen|video, prompt, menciones [nombres] (además de las @[nombre] del
   // prompt), modo Fotogramas|Ingredientes (video), inicio (nombre de la imagen de inicio, Fotogramas), destino, dur ('4 s'|'6 s'|
@@ -74,7 +80,8 @@
     cfg = cfg || L.CFG;
     if (st.freno) return { sale: false, motivo: 'FRENO: ' + st.freno };
     const env = (st.envios || []).filter((e) => e.tipo === tipo && ahora - e.t < cfg.ventana_ms);
-    if (env.length >= cfg.tanda) {
+    const tanda = tipo === 'video' && cfg.tanda_video ? cfg.tanda_video : cfg.tanda;
+    if (env.length >= tanda) {
       const espera = Math.ceil((cfg.ventana_ms - (ahora - Math.min(...env.map((e) => e.t)))) / 1000);
       return { sale: false, motivo: 'tanda de ' + tipo + ' completa, la próxima en ' + espera + ' s', espera };
     }
@@ -436,7 +443,7 @@
       let t = tarjetaDe(it);
       if (!t && !it.k) {
         const lista = tarjetas().map((x, k) => ({ k, t: x, texto: textoTarjeta(x), duenio: x.getAttribute('data-fr') || '' }));
-        const k = L.atribuir([], lista, it.huella || L.huellaPrompt(it.prompt), 1);
+        const k = L.atribuir([], lista, L.huellaPrompt(it.prompt), 1);
         if (k !== null && k !== 'AMBIGUA') { t = lista[k].t; t.setAttribute('data-fr', it.id); }
         if (k === 'AMBIGUA') { it.st = 'dudoso'; it.error = 'tras un F5: 2+ tarjetas con su texto'; log('❓ ' + it.id + ' ' + it.error); continue; }
       }
@@ -466,19 +473,44 @@
         log('⟲ ' + it.id + ' sin terminar/sin tarjeta: vuelve a la cola (reenvío ' + it.reenvios + ')');
       } else if (v === 'error') { it.st = 'error'; it.error = 'perdida (sin terminar tras ' + L.CFG.reenvios + ' reenvíos)'; log('✖ ' + it.id + ' ' + it.error); }
     }
+    // tras un F5 la tarjeta que TERMINÓ durante la recarga ya no muestra el prompt (sólo su título): se reconoce por la FOTO de
+    // claves del tick anterior (persistida). Una sola terminada nueva sin dueño de un tipo + un solo ítem de ese tipo sin tarjeta
+    // = es ésa; si hay más de una de cada lado, DUDOSO (nunca por orden). MEDIDO 29-11: frp-i2 terminó durante un F5 y se perdía
+    const top = tarjetas().slice(0, 40);
+    if (st.conocidas && st.conocidas.length) {
+      const con = new Set(st.conocidas);
+      for (const tipo of ['video', 'imagen']) {
+        const huerf = st.cola.filter((i) => i.tipo === tipo && ['enviado', 'generando', 'reintento'].includes(i.st) && !tarjetaDe(i));
+        const nuevas = top.filter((t) => !t.getAttribute('data-fr') && esImagen(t) === (tipo === 'imagen') && claveTerminada(t) && !enCurso(t) && !con.has(claveTerminada(t)));
+        if (huerf.length === 1 && nuevas.length === 1) {
+          const it = huerf[0]; const t = nuevas[0];
+          t.setAttribute('data-fr', it.id); it.k = claveTerminada(t); it.titulo = t.getAttribute('aria-label') || ''; it.t_listo = Date.now();
+          it.st = it.bajar ? 'listo' : 'hecho'; log('✓ ' + it.id + ' reconocido tras la recarga (la única terminada nueva)');
+        } else if (huerf.length && nuevas.length) {
+          for (const it of huerf) if (it.st !== 'dudoso') { it.st = 'dudoso'; it.error = nuevas.length + ' terminadas nuevas tras la recarga para ' + huerf.length + ' ítems: bajar a mano por su texto'; log('❓ ' + it.id + ' ' + it.error); }
+        }
+      }
+    }
+    st.conocidas = top.map(claveTerminada).filter(Boolean);
     guardar();
     // UNA bajada por tick, ≥ 2 s de la anterior, apenas termina cada clip
-    const ab = st.cola.find((i) => i.st === 'listo');
-    if (ab && Date.now() - ULT_BAJADA >= L.CFG.entre_bajadas_ms) {
-      await conCandado('bajar', async () => {
+    // (MEDIDO 29-11: con 1 por tick salían cada ~11 s) hasta 3 por tick, siempre ≥ 2 s entre una y otra
+    for (let n = 0; n < 3; n++) {
+      const ab = st.cola.find((i) => i.st === 'listo');
+      if (!ab || st.armado) break;   // con un envío armado no se tocan menús: el Enter de Claude va a la caja
+      const falta = L.CFG.entre_bajadas_ms - (Date.now() - ULT_BAJADA);
+      if (falta > 0) await S(falta);
+      const ok = await conCandado('bajar', async () => {
         const t = tarjetaDe(ab);
-        if (!t) { ab.fallas_bajada = (ab.fallas_bajada || 0) + 1; if (ab.fallas_bajada > 20) { ab.st = 'error'; ab.error = 'no encuentro su tarjeta para bajarla'; } return; }
+        if (!t) { ab.fallas_bajada = (ab.fallas_bajada || 0) + 1; if (ab.fallas_bajada > 20) { ab.st = 'error'; ab.error = 'no encuentro su tarjeta para bajarla'; } return false; }
         const e = await bajar(ab, t);
         ULT_BAJADA = Date.now();
         if (e) { ab.fallas_bajada = (ab.fallas_bajada || 0) + 1; log('⚠ bajar ' + ab.id + ': ' + e); if (ab.fallas_bajada >= 3) { ab.st = 'error'; ab.error = 'bajada: ' + e; } }
         else { ab.st = 'bajado'; ab.t_bajado = Date.now(); log('⬇ ' + ab.id + ' → ' + ab.archivo); }
         guardar();
+        return !e;
       });
+      if (!ok) break;
     }
   }
 

@@ -61,10 +61,10 @@ const R = X.ritmo_minuto || {};
 out.rm = rm ? {
   vacia: rm(R, { inicio: 0, n: 0 }, ahora, 0, 1),
   misma: rm(R, { inicio: ahora - 5e3, n: 1 }, ahora, 1, 1),
-  llena: rm(R, { inicio: ahora - 5e3, n: 3 }, ahora, 3, 1),
-  minuto: rm(R, { inicio: ahora - 61e3, n: 3 }, ahora, 3, 1),
-  tope: rm(R, { inicio: ahora - 61e3, n: 3 }, ahora, 5, 2),
-  justo: rm(R, { inicio: ahora - 61e3, n: 3 }, ahora, 4, 2),
+  llena: rm(R, { inicio: ahora - 5e3, n: 4 }, ahora, 4, 1),
+  minuto: rm(R, { inicio: ahora - 61e3, n: 4 }, ahora, 4, 1),
+  tope: rm(R, { inicio: ahora - 61e3, n: 4 }, ahora, 7, 2),
+  justo: rm(R, { inicio: ahora - 61e3, n: 4 }, ahora, 6, 2),
   sin: rm(null, { inicio: ahora, n: 9 }, ahora, 99, 1),
   anota1: CF.tandaAnotar ? CF.tandaAnotar({ inicio: 0, n: 0 }, ahora, R) : 'NO_EXISTE',
   anota2: CF.tandaAnotar ? CF.tandaAnotar({ inicio: ahora - 5e3, n: 1 }, ahora, R) : 'NO_EXISTE',
@@ -116,16 +116,16 @@ chk("2 CF.ritmoMinuto existe", isinstance(rm, dict), repr(rm))
 if isinstance(rm, dict):
     chk("2 sin tanda: sale y abre tanda", rm["vacia"].get("sale") is True and rm["vacia"].get("nueva") is True, repr(rm["vacia"]))
     chk("2 2.º de la tanda: sale seguido (misma tanda)", rm["misma"].get("sale") is True and rm["misma"].get("nueva") is False, repr(rm["misma"]))
-    chk("2 tanda de 3 llena: espera al minuto", rm["llena"].get("sale") is False and 50e3 <= (rm["llena"].get("espera_ms") or 0) <= 56e3, repr(rm["llena"]))
+    chk("2 tanda de 4 llena: espera al minuto", rm["llena"].get("sale") is False and 50e3 <= (rm["llena"].get("espera_ms") or 0) <= 56e3, repr(rm["llena"]))
     chk("2 pasó el minuto: tanda nueva", rm["minuto"].get("sale") is True and rm["minuto"].get("nueva") is True, repr(rm["minuto"]))
-    chk("2 tope ≤ 6 videos en vuelo (5 + 2 no sale)", rm["tope"].get("sale") is False, repr(rm["tope"]))
-    chk("2 4 + 2 = 6 sí sale", rm["justo"].get("sale") is True, repr(rm["justo"]))
+    chk("2 tope ≤ 8 videos en vuelo (7 + 2 no sale)", rm["tope"].get("sale") is False, repr(rm["tope"]))
+    chk("2 6 + 2 = 8 sí sale", rm["justo"].get("sale") is True, repr(rm["justo"]))
     chk("2 sin ritmo_minuto = como antes (sale)", rm["sin"].get("sale") is True, repr(rm["sin"]))
     chk("2 CF.tandaAnotar abre / suma / reabre", rm["anota1"] == {"inicio": 1e12, "n": 1} and rm["anota2"].get("n") == 2 and rm["anota3"] == {"inicio": 1e12, "n": 1},
         f"{rm['anota1']} {rm['anota2']} {rm['anota3']}")
 RMc = X.get("ritmo_minuto") or {}
-chk("2 ext.ritmo_minuto: videos 3 · imágenes 3 · cada 60 s · pausa 1-3 s · ≤ 6 en vuelo",
-    RMc.get("videos") == 3 and RMc.get("imagenes") == 3 and RMc.get("cada_s") == 60 and RMc.get("pausa_s") == [1, 3] and RMc.get("vuelo_max") == 6, repr(RMc))
+chk("2 ext.ritmo_minuto: videos 4 (estándar 29-11) · imágenes 3 · cada 60 s · pausa 1-3 s · ≤ 8 en vuelo",
+    RMc.get("videos") == 4 and RMc.get("imagenes") == 3 and RMc.get("cada_s") == 60 and RMc.get("pausa_s") == [1, 3] and RMc.get("vuelo_max") == 8, repr(RMc))
 chk("2 imágenes de a 3 (a_la_vez_imagen y lote_imagenes)", X.get("a_la_vez_imagen") == 3 and X.get("lote_imagenes") == 3, f"{X.get('a_la_vez_imagen')} {X.get('lote_imagenes')}")
 chk("2 pausa_entre_envios_s = [1, 3]", T.get("pausa_entre_envios_s") == [1, 3], repr(T.get("pausa_entre_envios_s")))
 chk("2 las DOS copias de selectores.json iguales", sel_ext == sel_raiz, "extension-v2/selectores.json ≠ scripts/flow/selectores.json")

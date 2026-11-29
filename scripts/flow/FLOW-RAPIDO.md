@@ -8,7 +8,7 @@ Herramienta: `scripts/flow/flow_rapido.js` + `scripts/flow/flow_rapido.py` (Clau
 
 | qué | cada minuto | cómo |
 |---|---|---|
-| VIDEO | 1 tanda de **3 prompts** lanzada, generada y BAJADA | los 3 se mandan seguidos, sin esperar que termine el 1.º |
+| VIDEO | 1 tanda de **4 prompts distintos** lanzada, generada y BAJADA (29-11, pisa 3) | los 4 se mandan seguidos, sin esperar que termine el 1.º |
 | IMAGEN | 1 tanda de **3 prompts** (aparte de los videos) | ídem; Claude elige la candidata, siempre |
 
 - Meta = **3 clips/min**. Veo 3.1 Lite tarda ~1-1,1 min (medido 28-11): la tanda del minuto N baja mientras sale la del N+1.
@@ -18,6 +18,11 @@ Herramienta: `scripts/flow/flow_rapido.js` + `scripts/flow/flow_rapido.py` (Clau
 - Un solo generador por proyecto/pestaña (2 agentes o 2 sesiones en la misma cola = «actividad inusual» y colas pisadas).
 
 ## 2 · Bajada — la forma más rápida y sin perderse
+
+**Uso (29-11):** `flow_rapido.py mover <cola.json>` en 2.º plano → en Flow: `file_upload` de comun.js + flow_rapido.js + cola →
+`eval` → cada minuto un browser_batch 3× (`FR.armar('video')` + `key Return`) + 3× (`FR.armar('imagen')` + `key Return`) →
+`FR.estado()`. Receta exacta: `scripts/_RECETAS.md` § flow_rapido. Medido 29-11: 3 videos + 3 imágenes armados y enviados en
+19 s; los 3 videos 720x1280 3,92 s en disco con su id a los 57-80 s del 1.er envío; F5 en medio = reconocidos solos.
 
 1. **720p «Tamaño original»** (26-11, pisa 1080p): sale al instante (la 1080p reescala ~45-60 s por clip y frenaba el
    envío siguiente). Nunca 4K (el renglón «4K Reescalado · 50 créditos»).
@@ -60,3 +65,25 @@ Herramienta: `scripts/flow/flow_rapido.js` + `scripts/flow/flow_rapido.py` (Clau
 - Monitores vencen a los 30 min; `sleep` suelto está bloqueado → `until`/`for` con tope (≤ 5 min).
 - Dos sesiones no cargan cola en Cola Flow a la vez (no hay candado): mirar `estado` antes de `cola`.
 - Helpers JS que se escriben en una sesión se PIERDEN: lo que sirvió va a `flow_rapido.js`, no a la cola de la tanda.
+
+## 5 · Estándares (Leandro 29-11: «todo es VARIABLE, pero maneja estándares»)
+
+Ritmo, prompts por tanda y configuración se pueden cambiar para una tanda o un video cuando Leandro lo pide (sin
+volverlo default). Lo que rige si nadie dice otra cosa:
+
+| qué | estándar | de dónde |
+|---|---|---|
+| tanda de video | **4 prompts DISTINTOS por minuto**, lanzados juntos (medido 29-11: 2 tandas de 4 = 8 clips en 2,5 min ≈ 3,2 clips/min, 0 errores); tope 8 en vuelo | Leandro 29-11 «que ese sea el estándar» (pisa el 3) |
+| tanda de imagen | 3 prompts por minuto, aparte de los videos | Leandro 29-11 |
+| b-roll | **4 s · Veo 3.1 Lite [Lower Priority] · ×1** | 27-11 · 26-11 «x1, no x2» |
+| b-roll que salió mal | se rehace con la corrección de Leandro; en **Omni** si hay créditos (si no, Lite) | Leandro 29-11 |
+| a-roll | Veo 3.1 Lite, **Ingredientes** (nunca Fotogramas), 8 s; avatar de `Downloads/AVATARS` | 15-11 · 23-11 |
+| formato | 9:16 | — |
+| bajada | 720p «Tamaño original», archivo ya con su ID, apenas termina | 26-11 · 29-11 |
+| referencias | mención `@[nombre exacto]`, nunca el «+» ni el nombre entre «…» | 26-11 |
+| imagen | Claude elige la candidata, siempre, sin esperar a Leandro | 28-11 |
+| prompt de b-roll | cámara DECLARADA (static / handheld) · «Soft room ambience, no dialogue» · «no subtitles, no captions, no text» · sin música de fondo · un plano y una acción | 24-11 · 28-11 |
+| persona real (réplica) | sílabas por clip según SU cadencia medida, clip lleno de habla, tono tranquilo | 28-11 |
+| tiempos | ninguna acción en Flow > 5 min; mientras baja, se sigue generando | 25-11 · 24-11 |
+| avisos | «actividad inusual» en una tarjeta = reintentar y seguir; freno sólo desafío/captcha/costo ≠ 0 | 28-11 |
+| quién genera | UNA sola sesión/agente por proyecto de Flow | 24-11 |
