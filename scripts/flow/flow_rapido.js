@@ -343,7 +343,8 @@
   const sinExt = (s) => String(s || '').replace(/\.(png|jpe?g|webp)$/i, '').trim();
   function opcionExacta(nombre) {   // SÓLO la opción con un texto igual al nombre (con o sin extensión); empate de imagen/video → la imagen
     const quiero = [nombre, sinExt(nombre)].map(L.norm);
-    const igual = (o) => [o, ...qsa('*', o)].some((e) => (!e.children.length && quiero.includes(L.norm(e.textContent))) || quiero.includes(L.norm(e.getAttribute('aria-label') || '')) || quiero.includes(L.norm(sinExt(e.getAttribute('alt') || ''))));
+    // 29-11 noche: Flow titula la imagen SUBIDA con su extensión («GIALLO-H14.jpeg») → el texto también se compara sin extensión
+    const igual = (o) => [o, ...qsa('*', o)].some((e) => (!e.children.length && (quiero.includes(L.norm(e.textContent)) || quiero.includes(L.norm(sinExt(e.textContent))))) || quiero.includes(L.norm(e.getAttribute('aria-label') || '')) || quiero.includes(L.norm(sinExt(e.getAttribute('alt') || ''))));
     let m = opciones().filter(igual);
     if (m.length > 1) { const f = m.filter((o) => !qsa('*', o).some((e) => !e.children.length && /^v[ií]deo$/i.test(e.textContent.trim()))); if (f.length) m = f; }
     return m.length === 1 ? m[0] : null;
